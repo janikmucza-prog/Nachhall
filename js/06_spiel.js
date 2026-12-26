@@ -159,8 +159,10 @@ function sichererPlatz(k, x, y) {
   return best || [x, y];
 }
 function ladeKarte(id, x, y, dir) {
-  const k = KARTEN[id];
-  W = { karte: k, s: { x, y, px: x * TS, py: y * TS, dir: dir === undefined ? (W ? W.s.dir : 0) : dir, geht: 0, schritt: 0 }, fig: [], wesen: [], titelT: 150 };
+  const k = KARTEN[id], alt = W && W.s;
+  W = { karte: k, s: { x, y, px: x * TS, py: y * TS, dir: dir === undefined ? (alt ? alt.dir : 0) : dir, geht: 0, schritt: 0, sprung: 0 }, fig: [], wesen: [], titelT: 170, titelEin: 18, blaetter: [], fade: W && W.fade ? W.fade : 0 };
+  const py0 = y + 1 < k.h && !FEST.includes(k.z[Math.min(k.h - 1, y + 1)][x]) ? y + 1 : y;
+  W.partner = { x, y: py0, px: x * TS, py: py0 * TS, dir: W.s.dir, herz: 0, geht: 0 };
   for (const f of k.figuren || []) { if (f.id === 'wache' && SP.flags.starter) continue; if (f.id === 'bo_zelt' && SP.flags.boKampf) continue; if (f.id === 'ilva' && SP.flags.zeichen1) continue; W.fig.push(Object.assign({}, f)); }
   if (id === 'halle1' && SP.flags.halle1_offen) oeffneHalle();
   // Ein Spielstand aus einer frueheren Fassung kann auf einem Feld stehen, das heute ein Haus oder Baum ist: dann auf das naechste erreichbare Feld
@@ -180,10 +182,41 @@ function figurBei(x, y) { return W.fig.find(f => f.x === x && f.y === y); }
 function frei(x, y) { const c = kachel(x, y); return !FEST.includes(c) && c !== 'L' && !figurBei(x, y); }
 const DX = [0, 0, -1, 1], DY = [1, -1, 0, 0];     // 0 unten, 1 oben, 2 links, 3 rechts
 function oeffneHalle() { const z = KARTEN.halle1.z; for (let x = 1; x < 10; x++) z[3][x] = '_'; z[5][2] = 'Q'; z[5][8] = 'Q'; KARTEN.halle1.neu = true; }
+function partnerSchritt() {
+  if (!W.partner || !SP.team.length) return;
+  const p = W.partner, s = W.s;
+  const zx = p.x * TS, zy = p.y * TS;
+  if (p.px !== zx) p.px += Math.sign(zx - p.px) * 1.1;
+  if (p.py !== zy) p.py += Math.sign(zy - p.py) * 1.1;
+  if (p.herz > 0) p.herz--;
+  if (s.geht > 0 && Math.abs(p.px - zx) < 0.2 && Math.abs(p.py - zy) < 0.2) {
+    const vx = s.x - DX[s.dir], vy = s.y - DY[s.dir];
+    if (vx !== p.x || vy !== p.y) { p.x = vx; p.y = vy; p.dir = s.dir; }
+  }
+}
+function blaetterFlug() {
+  if (!W.blaetter) W.blaetter = [];
+  if (W.blaetter.length > 18 || bildNr % 3) return;
+  W.blaetter.push({ x: W.s.px * 2 + 8 + Math.random() * 16, y: W.s.py * 2 + 10, vx: (Math.random() - 0.5) * 1.4, vy: -0.6 - Math.random() * 0.8, t: 22 + Math.random() * 10, c: Math.random() < 0.5 ? '#6ec86a' : '#3e9a52' });
+}
+function starteWechsel(ziel, x, y, dir) {
+  if (W.wechsel) return;
+  W.wechsel = { ziel, x, y, dir, t: 12, phase: 'aus' };
+}
+function wechselSchritt() {
+  if (!W.wechsel) { if (W.fade > 0) W.fade--; return; }
+  const w = W.wechsel; w.t--;
+  if (w.phase === 'aus') { W.fade = Math.min(12, 12 - w.t); if (w.t <= 0) { ladeKarte(w.ziel, w.x, w.y, w.dir); W.wechsel = { phase: 'ein', t: 12 }; W.fade = 12; } }
+  else { W.fade = Math.max(0, w.t); if (w.t <= 0) W.wechsel = null; }
+}
 
 function weltSchritt() {
   const s = W.s; SP.zeit += 1 / 60;
   if (W.titelT > 0) W.titelT--;
+  if (W.titelEin > 0) W.titelEin--;
+  wechselSchritt();
+  if (W.wechsel) return;
+  if (W.blaetter) for (let i = W.blaetter.length - 1; i >= 0; i--) { const b = W.blaetter[i]; b.x += b.vx; b.y += b.vy; b.vy += 0.04; if (--b.t <= 0) W.blaetter.splice(i, 1); }
   // Kreaturen bewegen
   for (const e of W.wesen) {
     const zx = e.x * TS, zy = e.y * TS; if (e.px !== zx) e.px += Math.sign(zx - e.px) * 0.5; if (e.py !== zy) e.py += Math.sign(zy - e.py) * 0.5;
@@ -197,16 +230,20 @@ function weltSchritt() {
   if (sperre || UI.length) { ZIEH.rest = 0; return; }
   if (s.geht > 0) {
     const tempo = gehalten.b || ZIEH.weit ? 2 : 1; s.geht -= tempo; s.px += DX[s.dir] * tempo; s.py += DY[s.dir] * tempo; s.schritt += tempo;
-    if (s.geht <= 0) { s.px = s.x * TS; s.py = s.y * TS; angekommen(); }
+    if (s.sprung > 0) s.sprung--;
+    partnerSchritt();
+    if (kachel(s.x, s.y) === ',' || kachel(s.x - DX[s.dir], s.y - DY[s.dir]) === ',') blaetterFlug();
+    if (s.geht <= 0) { s.px = s.x * TS; s.py = s.y * TS; s.sprung = 0; angekommen(); }
     return;
   }
+  partnerSchritt();
   if (gedr.m) { klick(); hauptMenue(); return; }
   if (gedr.a) { ansprechen(); return; }
   if (ZIEH.rest > 0 && (gehalten.up || gehalten.down || gehalten.left || gehalten.right)) ZIEH.rest = 0;
   for (const [k, d] of [['down', 0], ['up', 1], ['left', 2], ['right', 3]]) if (gehalten[k] || (ZIEH.rest > 0 && ZIEH.restDir === k)) {
     if (ZIEH.rest > 0) ZIEH.rest--;
     s.dir = d; let nx = s.x + DX[d], ny = s.y + DY[d];
-    if (kachel(nx, ny) === 'L' && d === 0 && frei(nx, ny + 1)) { ny += 1; s.y = ny; s.geht = 32; ton(72, 0.1, 'square', 0.04); return; }
+    if (kachel(nx, ny) === 'L' && d === 0 && frei(nx, ny + 1)) { ny += 1; s.y = ny; s.geht = 32; s.sprung = 32; ton(72, 0.1, 'square', 0.04); return; }
     if (frei(nx, ny)) { s.x = nx; s.y = ny; s.geht = 16; } else ZIEH.rest = 0;
     return;
   }
@@ -214,7 +251,7 @@ function weltSchritt() {
 function angekommen() {
   const s = W.s, k = W.karte;
   const tor = (k.tore || []).find(t => t[0] === s.x && t[1] === s.y);
-  if (tor) { ton(60, 0.08, 'triangle', 0.06); ladeKarte(tor[2], tor[3], tor[4]); return; }
+  if (tor) { ton(60, 0.08, 'triangle', 0.06); starteWechsel(tor[2], tor[3], tor[4]); return; }
   const e = W.wesen.find(o => o.x === s.x && o.y === s.y); if (e) { wildKampf(e); return; }
   for (const f of W.fig) {       // Blickkontakt
     if (!f.kampf || SP.flags['k_' + f.id] || !f.sicht) continue;
@@ -225,6 +262,7 @@ async function ereignis(fn) { sperre++; try { await fn(); } catch (err) { consol
 function ansprechen() {
   const s = W.s; let x = s.x + DX[s.dir], y = s.y + DY[s.dir]; if (kachel(x, y) === 'c') { x += DX[s.dir]; y += DY[s.dir]; }
   const f = figurBei(x, y), c = kachel(x, y), k = W.karte, pos = x + ',' + y;
+  if (W.partner && SP.team.length && Math.round(W.partner.x) === x && Math.round(W.partner.y) === y) { W.partner.herz = 50; W.partner.dir = [1, 0, 3, 2][s.dir]; return; }
   if (f) { f.dir = [1, 0, 3, 2][s.dir]; if (f.kampf && !SP.flags['k_' + f.id]) return trainerKampf(f, false); if (f.kampf) return ereignis(() => rede(f.kampf.nach, f.kampf.name)); if (f.fn) return ereignis(() => EREIGNIS[f.fn](f)); return ereignis(() => rede(f.text, f.name)); }
   if (c === 'S' && k.schilder && k.schilder[pos]) return ereignis(() => sag(k.schilder[pos]));
   if (c === 'K') return ereignis(() => sag(k.ranken || 'Dichte Ranken.'));
@@ -454,8 +492,9 @@ function zeichneWelt() {
   const ky = bh <= 320 ? -Math.floor((320 - bh) / 2) : Math.round(Math.max(0, Math.min(bh - 320, s.py * 2 + 16 - 160)));
   ctx.setTransform(SC / 2, 0, 0, SC / 2, 0, 0);                    // feine Ebene: 480 x 320
   if (k.innen) { ctx.fillStyle = '#14101c'; ctx.fillRect(0, 0, 480, 320); }
-  const bew = [], schatten = (x, y) => { ctx.fillStyle = 'rgba(16,24,20,0.28)'; ctx.beginPath(); ctx.ellipse(x + 16, y + 30, 11, 4.2, 0, 0, Math.PI * 2); ctx.fill(); };
-  const grasVorn = (tx, ty) => { if (kachel(tx, ty) === ',') ctx.drawImage(hochBild(hochSaat(tx, ty), true), tx * K2 - 3 - kx, ty * K2 - 3 - ky); };
+  const bew = [], schatten = (x, y) => { ctx.fillStyle = 'rgba(16,24,20,0.28)'; ctx.beginPath(); ctx.ellipse(x + 16, y + 30, 12, 4.4, 0, 0, Math.PI * 2); ctx.fill(); };
+  const figur = (look, dir, fr, x, y) => ctx.drawImage(figurBild(look), dir * FIG_FRAMES * FIG_W, 0, FIG_W, FIG_H, x - 8, y - 24, FIG_W, FIG_H);
+  const grasVorn = (tx, ty) => { if (kachel(tx, ty) === ',') { const dx = Math.round(Math.sin(bildNr / 10 + tx) * 1.4); ctx.drawImage(hochBild(hochSaat(tx, ty), true), tx * K2 - 3 - kx + dx, ty * K2 - 3 - ky); } };
   // Wesen im hohen Gras bleiben verborgen: man sieht nur das Rascheln. Seltene rascheln kuerzer und seltener.
   for (const e of W.wesen) bew.push({ y: e.y * K2 + 2, z() {
     const unterwegs = e.px !== e.x * TS || e.py !== e.y * TS, takt = (bildNr + e.x * 37 + e.y * 91) % (e.selten ? 230 : 110); if (!unterwegs && takt >= (e.selten ? 20 : 38)) return;
@@ -463,19 +502,38 @@ function zeichneWelt() {
     ctx.drawImage(hochBild(hochSaat(e.x, e.y), false), x - 3 + dx, y - 4);
     for (let i = 0; i < 3; i++) { const p = ((bildNr + i * 9 + e.x * 5) % 26) / 26; ctx.fillStyle = i % 2 ? '#a2e684' : '#66c05e'; ctx.fillRect(Math.round(x + 7 + i * 8 + Math.sin(p * 6 + i) * 3), Math.round(y + 12 - p * 16), 2, 2); }
   } });
-  for (const f of W.fig) bew.push({ y: f.y * K2, z() { const x = f.x * K2 - kx, y = f.y * K2 - ky; schatten(x, y); if (f.wesen) ctx.drawImage(wesenBild(wesenNr(f.wesen), 'f', false, true), x - 8, y - 20 + Math.round(Math.sin(bildNr / 40) * 1)); else ctx.drawImage(figurBild(LOOK[f.look]), f.dir * FIG_FRAMES * FIG_W, 0, FIG_W, FIG_H, x, y - 16, FIG_W, FIG_H); grasVorn(f.x, f.y); if (f.ruf > 0) { f.ruf--; kasten(x + 8, y - 40, 16, 24, { c: '#fff' }); tx('!', x + 16, y - 37, { a: 'center', fett: true, c: '#c85040', g: 16 }); } } });
+  for (const f of W.fig) bew.push({ y: f.y * K2, z() { const x = f.x * K2 - kx, y = f.y * K2 - ky; schatten(x, y); if (f.wesen) ctx.drawImage(wesenBild(wesenNr(f.wesen), 'f', false, true), x - 8, y - 20 + Math.round(Math.sin(bildNr / 40) * 1)); else figur(LOOK[f.look], f.dir, 0, x, y); grasVorn(f.x, f.y); if (f.ruf > 0) { f.ruf--; ctx.fillStyle = '#fffaf0'; ctx.fillRect(x + 8, y - 46, 16, 18); ctx.fillStyle = '#c85040'; ctx.fillRect(x + 14, y - 42, 4, 8); ctx.fillRect(x + 14, y - 32, 4, 3); } } });
+  if (SP.team.length && W.partner && !k.innen) bew.push({ y: W.partner.py * 2, z() {
+    const p = W.partner, x = Math.round(p.px * 2) - kx, y = Math.round(p.py * 2) - ky, fr = (Math.abs(p.px - p.x * TS) + Math.abs(p.py - p.y * TS) > 0.4) ? ((bildNr >> 3) & 1) : 0;
+    schatten(x, y); ctx.drawImage(wesenBild(SP.team[0].nr, p.dir === 1 ? 'r' : 'f', SP.team[0].glanz, true), x - 8, y - 22 + (fr ? -1 : 0), 48, 48);
+    if (p.herz > 0) { ctx.fillStyle = '#f07090'; ctx.fillRect(x + 12, y - 36 - Math.round((50 - p.herz) / 8), 3, 3); ctx.fillRect(x + 16, y - 36 - Math.round((50 - p.herz) / 8), 3, 3); ctx.fillRect(x + 13, y - 34 - Math.round((50 - p.herz) / 8), 5, 3); }
+  } });
   const spieler = (geist) => {
-    const fr = s.geht > 0 ? [1, 0, 2, 0][(s.schritt >> 3) & 3] : 0, hop = s.geht > 16 ? -Math.round(Math.sin((32 - s.geht) / 32 * Math.PI) * 12) : 0, x = Math.round(s.px * 2) - kx, y = Math.round(s.py * 2) - ky;
-    if (geist) ctx.globalAlpha = 0.3; else schatten(x, y);
-    ctx.drawImage(figurBild(LOOK.spieler), (s.dir * FIG_FRAMES + fr) * FIG_W, 0, FIG_W, FIG_H, x, y - 16 + hop, FIG_W, FIG_H); ctx.globalAlpha = 1;
+    const fr = s.geht > 0 ? [1, 0, 2, 0][(s.schritt >> 3) & 3] : 0, hop = (s.sprung > 0 || s.geht > 16) ? -Math.round(Math.sin((32 - (s.sprung || s.geht)) / 32 * Math.PI) * 14) : 0, x = Math.round(s.px * 2) - kx, y = Math.round(s.py * 2) - ky;
+    if (geist) ctx.globalAlpha = 0.3; else { schatten(x, y + (hop ? 4 : 0)); if (hop) { ctx.fillStyle = 'rgba(16,24,20,0.18)'; ctx.beginPath(); ctx.ellipse(x + 16, y + 30, 8, 3, 0, 0, Math.PI * 2); ctx.fill(); } }
+    figur(LOOK.spieler, s.dir, fr, x, y + hop); ctx.globalAlpha = 1;
     if (!geist && !hop) { grasVorn(s.x, s.y); if (s.geht > 0) grasVorn(s.x - DX[s.dir], s.y - DY[s.dir]); }
   };
   bew.push({ y: s.py * 2 + 1, z() { spieler(false); } });
   const f = (SP.zeit % 2400) / 2400, dunkel = k.innen ? 0 : f >= 0.65 && f < 0.95 ? 1 : f >= 0.58 && f < 0.65 ? (f - 0.58) / 0.07 : f >= 0.95 ? (1 - f) / 0.05 : 0;
   zeichneKarte(ctx, k, kx, ky, 480, 320, bildNr, bew, dunkel, () => spieler(true));     // der blasse zweite Abdruck haelt die Figur hinter Kronen und Daechern sichtbar
-  if (!k.innen) zeichneAtmo(dunkel);
+  if (!k.innen) {
+    zeichneAtmo(dunkel);
+    for (let y = Math.floor(ky / K2); y <= Math.floor((ky + 320) / K2); y++) for (let x = Math.floor(kx / K2); x <= Math.floor((kx + 480) / K2); x++) {
+      if (y < 0 || x < 0 || y >= k.h || x >= k.w) continue;
+      const ch = k.z[y][x], ox = x * K2 - kx, oy = y * K2 - ky, sway = Math.round(Math.sin(bildNr / 14 + x * 0.7 + y) * 1.5);
+      if (ch === '*' || (ch === '.' && hashI(x, y, 90) < 0.34)) { ctx.fillStyle = '#f27aa2'; ctx.fillRect(ox + 10 + sway, oy + 12, 2, 2); ctx.fillStyle = '#f8d64e'; ctx.fillRect(ox + 18 - sway, oy + 18, 2, 2); }
+      if (k.titel === 'Lianenfurt' && ch === '~') { ctx.fillStyle = 'rgba(200,244,250,' + (0.18 + 0.1 * Math.sin(bildNr / 8 + x)).toFixed(3) + ')'; ctx.fillRect(ox + ((bildNr + x * 3) % 20), oy + 10 + ((y + (bildNr >> 3)) % 8), 8, 1); }
+    }
+    for (const b of W.blaetter || []) { ctx.fillStyle = b.c; ctx.fillRect(Math.round(b.x - kx), Math.round(b.y - ky), 2, 2); }
+  }
+  if (W.fade > 0) { ctx.fillStyle = 'rgba(8,10,16,' + (W.fade / 12).toFixed(3) + ')'; ctx.fillRect(0, 0, 480, 320); }
   ctx.setTransform(SC, 0, 0, SC, 0, 0);
-  if (W.titelT > 0 && !UI.length) { const a = Math.min(1, W.titelT / 30), w = breite(k.titel, 8) + 16; ctx.globalAlpha = a; kasten(4, 4, w, 16); tx(k.titel, 12, 8); ctx.globalAlpha = 1; }
+  if (W.titelT > 0 && !UI.length) {
+    const ein = W.titelEin > 0 ? (18 - W.titelEin) / 18 : 1, aus = W.titelT < 28 ? W.titelT / 28 : 1, a = Math.min(ein, aus);
+    const w = breite(k.titel, 8) + 16, bx = 4 - (1 - ein) * (w + 8);
+    ctx.globalAlpha = a; kasten(bx, 4, w, 16); tx(k.titel, bx + 8, 8); ctx.globalAlpha = 1;
+  }
 }
 function zeichneTitel() {
   ctx.setTransform(SC / 2, 0, 0, SC / 2, 0, 0); ctx.fillStyle = '#1a1f52'; ctx.fillRect(0, 0, 480, 320); ctx.drawImage(kampfHintergrund(true), 0, 88); ctx.setTransform(SC, 0, 0, SC, 0, 0);

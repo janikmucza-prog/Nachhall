@@ -401,6 +401,17 @@ function bodenSchmuck(k, X, at) {
       m.px(ox + 8, oy + 20, '#3e8a48'); m.px(ox + 20, oy + 22, '#2e7040'); m.px(ox + 16, oy + 17, '#6ec86a'); m.el(ox + 24, oy + 26, 3, 2, '#7a8a62');
     }
     if (ort === 'Farnpfad' && ch === '=') { m.el(ox + 10, oy + 18, 4, 2.4, '#c8c0ae'); m.el(ox + 22, oy + 12, 3.4, 2, '#b8b0a0'); m.px(ox + 9, oy + 17, '#efe8dc'); }
+    if (ort === 'Blätterdach' && (ch === 'H' || ch === 'D' && y >= 4 && y <= 6 && x >= 16)) {
+      m.re(ox, oy, 32, 32, '#8a8474');
+      for (let q = 2; q < 30; q += 8) for (let p = 2; p < 30; p += 8) { m.re(ox + p, oy + q, 7, 6, hashI(x + p, y + q, 3) < 0.5 ? '#9a9484' : '#7a7468'); m.px(ox + p + 1, oy + q + 1, '#b8b2a0'); }
+      if (ch === 'D' || (ch === 'H' && at(x, y + 1) !== 'H' && at(x, y + 1) !== 'D')) {
+        m.re(ox, oy + 22, 32, 4, '#c8c0ae'); m.re(ox, oy + 26, 32, 4, '#a8a090'); m.re(ox, oy + 30, 32, 2, '#6a6458');
+      }
+    }
+    if (ort === 'Blätterdach' && ch === '=' && at(x, y - 1) === 'D' && x >= 16 && x <= 22) {
+      m.re(ox + 4, oy + 2, 24, 6, '#c8c0ae'); m.re(ox + 2, oy + 10, 28, 6, '#b0a898'); m.re(ox, oy + 18, 32, 8, '#9a9484');
+      m.re(ox + 4, oy + 2, 24, 1, '#e0d8c8'); m.re(ox + 2, oy + 10, 28, 1, '#d0c8b8');
+    }
     if (ort === 'Blätterdach' && (ch === '=' || ch === ':')) {
       m.re(ox, oy, 32, 32, '#8a6238');
       for (let q = 1; q < 32; q += 6) { m.re(ox, oy + q, 32, 4, ((q / 6) | 0) % 2 ? '#c49658' : '#b48448'); m.re(ox, oy + q, 32, 1, '#e0b878'); }
@@ -479,8 +490,11 @@ function dschungelLicht(k, X) {
       }
     }
   }
-  const nFleck = tief ? 11 : dorf ? 7 : 8, alpha = dorf ? 0.18 : tief ? 0.14 : 0.15;
-  const warm = dorf ? 'rgba(255,246,185,' : tief ? 'rgba(214,232,150,' : 'rgba(236,240,168,';
+  const deck = tief ? 0.22 : dorf ? 0.14 : 0.17;
+  X.fillStyle = 'rgba(8,28,22,' + deck + ')';
+  for (let y = 0; y < k.h; y++) for (let x = 0; x < k.w; x++) if (k.z[y][x] !== '~' && k.z[y][x] !== 'B') X.fillRect(x * K2, y * K2, K2, K2);
+  const nFleck = tief ? 12 : dorf ? 8 : 9, alpha = dorf ? 0.22 : tief ? 0.16 : 0.18;
+  const warm = dorf ? 'rgba(255,246,185,' : tief ? 'rgba(230,236,150,' : 'rgba(244,240,170,';
   for (let y = 0; y < k.h; y++) for (let x = 0; x < k.w; x++) {
     const ch = k.z[y][x];
     if (!'.*,=:,u'.includes(ch) && ch !== '.') continue;
@@ -808,7 +822,18 @@ function zeichneKarte(X, k, kx, ky, vw, vh, nr, bew, dunkel, danach) {
         tor(x, x1, oben); x = x1 + 1;
       }
     }
-    for (let y = Math.floor(ky / K2) - 1; y <= Math.floor((ky + vh) / K2) + 3; y++) for (let x = Math.floor(kx / K2) - 1; x <= Math.floor((kx + vw) / K2) + 1; x++) if (y < 0 || x < 0 || y >= k.h || x >= k.w) { if (amAusgang(k, x, y)) continue; const at = (a, b) => kachelAussen(k, a, b); let tiefe = 0; while (tiefe < 2 && at(x, y - 1 - tiefe) === '#') tiefe++; if (!baumTrifftHaus(x, y, tiefe, kt.kaesten || [])) sicht.push(baumDing(x, y, tiefe)); }
+    for (let y = Math.floor(ky / K2) - 3; y <= Math.floor((ky + vh) / K2) + 3; y++) for (let x = Math.floor(kx / K2) - 2; x <= Math.floor((kx + vw) / K2) + 2; x++) if (y < 0 || x < 0 || y >= k.h || x >= k.w) { if (amAusgang(k, x, y)) continue; const at = (a, b) => kachelAussen(k, a, b); let tiefe = 0; while (tiefe < 2 && at(x, y - 1 - tiefe) === '#') tiefe++; if (!baumTrifftHaus(x, y, tiefe, kt.kaesten || [])) sicht.push(baumDing(x, y, tiefe)); }
+    for (let y = 0; y < k.h; y++) for (let x = 0; x < k.w; x++) {
+      if (k.z[y][x] !== '#') continue;
+      const rand = y <= 1 || x <= 1 || y >= k.h - 2 || x >= k.w - 2;
+      if (!rand || amAusgang(k, x, y) || baumTrifftHaus(x, y, 1, kt.kaesten || [])) continue;
+      const kr = baumDing(x, y, 2);
+      kr.t += y <= 1 ? 28 : y >= k.h - 2 ? 8 : 14;
+      kr.y += 10; sicht.push(kr);
+      if (y === 0 || y === 1) {
+        for (const off of [36, 48]) { const kr2 = baumDing(x, 0, 2); kr2.t += off; kr2.x += ((x + off) & 1) ? 8 : -8; kr2.y = 20 + off; sicht.push(kr2); }
+      }
+    }
   }
   for (const o of kt.dinge) if (o.x < kx + vw && o.x + o.b.width > kx && o.t < ky + vh && o.t + o.b.height > ky) sicht.push(o);
   for (const o of bew) sicht.push(o);
@@ -868,66 +893,75 @@ const MAL = {
 };
 
 const FIGUR_CACHE = {};
-const FIG_W = 32, FIG_H = 48, FIG_FRAMES = 3;
+const FIG_PX = 24, FIG_PY = 28, FIG_W = 48, FIG_H = 56, FIG_FRAMES = 3;
 function figurBild(look) {
   const key = JSON.stringify(look); if (FIGUR_CACHE[key]) return FIGUR_CACHE[key];
   const L = Object.assign({ haut: '#f0c49a', haar: '#5a3c22', hemd: '#c85040', hose: '#3a4a78', hut: null, lang: false }, look);
   const ton = (hex, f) => { const n = parseInt(hex.slice(1), 16), q = (v) => Math.max(0, Math.min(255, Math.round(v * f))); return '#' + [q(n >> 16), q((n >> 8) & 255), q(n & 255)].map(v => v.toString(16).padStart(2, '0')).join(''); };
   const blatt = document.createElement('canvas'); blatt.width = FIG_W * 12; blatt.height = FIG_H;
   const BX = blatt.getContext('2d'); BX.imageSmoothingEnabled = false;
+  const kopf = (x, y, cx, cy, rx, ry) => { const dx = (x + 0.5 - cx) / rx, dy = (y + 0.5 - cy) / ry; return dx * dx + dy * dy <= 1; };
   for (let d = 0; d < 4; d++) for (let fr = 0; fr < FIG_FRAMES; fr++) {
-    const c = document.createElement('canvas'); c.width = 16; c.height = 24; const x = c.getContext('2d');
+    const c = document.createElement('canvas'); c.width = FIG_PX; c.height = FIG_PY; const x = c.getContext('2d');
+    x.imageSmoothingEnabled = false;
     const px = (a, b, col) => { x.fillStyle = col; x.fillRect(a, b, 1, 1); };
     const re = (a, b, w, h, col) => { x.fillStyle = col; x.fillRect(a, b, w, h); };
-    const haut = L.haut, haut2 = ton(haut, 0.86), haar = L.haar, haar2 = ton(haar, 1.28), haar3 = ton(haar, 0.72);
+    const haut = L.haut, haut2 = ton(haut, 0.86), haut3 = ton(haut, 0.74), haar = L.haar, haar2 = ton(haar, 1.28), haar3 = ton(haar, 0.72);
     const hemd = L.hemd, hemd2 = ton(hemd, 1.18), hemd3 = ton(hemd, 0.74), hose = L.hose, hose2 = ton(hose, 0.78);
-    const schuh = '#3a2a22', schuh2 = '#5a4030', auge = '#2a2438';
+    const schuh = '#3a2a22', schuh2 = '#5a4030', auge = '#2a2030', iris = '#6a5848';
     const seit = d > 1, li = d === 2, vorn = d === 0, schritt = fr === 0 ? 0 : fr === 1 ? -1 : 1;
-    // legs and shoes, 4px tall
+    const cx = 12;
     if (!seit) {
-      const ly = 18 + (schritt < 0 ? 1 : 0), ry = 18 + (schritt > 0 ? 1 : 0);
-      re(5, ly, 2, 3, hose); re(9, ry, 2, 3, hose); px(5, ly, ton(hose, 1.15)); px(10, ry, hose2);
-      re(5, ly + 3, 2, 2, schuh); re(9, ry + 3, 2, 2, schuh2); px(5, ly + 3, '#c8b090');
+      const ly = 21 + (schritt < 0 ? 1 : 0), ry = 21 + (schritt > 0 ? 1 : 0);
+      re(8, ly, 3, 4, hose); re(13, ry, 3, 4, hose); px(8, ly, ton(hose, 1.15)); px(15, ry, hose2);
+      re(8, ly + 4, 3, 2, schuh); re(13, ry + 4, 3, 2, schuh2); px(8, ly + 4, '#c8b090');
     } else {
-      const hx = li ? -1 : 1, vor = 7 + schritt * hx, zur = 7 - schritt * hx;
-      re(vor, 18, 2, 3, hose); re(zur, 18, 2, 3, hose2);
-      re(vor + (li ? -1 : 1), 21, 3, 2, schuh); re(zur, 21, 2, 2, schuh2);
+      const hx = li ? -1 : 1, vor = 10 + schritt * hx, zur = 10 - schritt * hx;
+      re(vor, 21, 3, 4, hose); re(zur, 21, 3, 4, hose2);
+      re(vor + (li ? -1 : 1), 25, 4, 2, schuh); re(zur, 25, 3, 2, schuh2);
     }
-    // torso, collar, arms, hands
-    re(4, 12, 8, 6, hemd); re(4, 12, 1, 6, hemd2); re(11, 12, 1, 6, hemd3); re(5, 17, 6, 1, hemd3);
-    re(6, 11, 4, 1, haut2); re(6, 12, 4, 1, hemd2);
-    if (vorn) { re(7, 13, 2, 4, hemd3); px(8, 14, '#f0d060'); }
-    if (L.lang) { re(4, 16, 8, 2, ton(hemd, 0.88)); re(5, 18, 6, 1, ton(hemd, 0.8)); }
+    re(7, 14, 10, 7, hemd); re(7, 14, 2, 7, hemd2); re(15, 14, 2, 7, hemd3); re(8, 20, 8, 1, hemd3);
+    re(10, 13, 4, 1, haut2); re(10, 14, 4, 1, hemd2);
+    if (vorn) { re(11, 15, 2, 5, hemd3); px(12, 16, '#f0d060'); }
+    if (L.lang) { re(7, 19, 10, 3, ton(hemd, 0.88)); re(8, 22, 8, 1, ton(hemd, 0.8)); }
     if (!seit) {
-      const la = 12 + (schritt > 0 ? -1 : 0), ra = 12 + (schritt < 0 ? -1 : 0);
-      re(2, la, 2, 3, hemd2); re(12, ra, 2, 3, hemd3);
-      re(2, la + 3, 2, 2, haut); re(12, ra + 3, 2, 2, haut);
+      const la = 14 + (schritt > 0 ? -1 : 0), ra = 14 + (schritt < 0 ? -1 : 0);
+      re(4, la, 3, 4, hemd2); re(17, ra, 3, 4, hemd3);
+      re(4, la + 4, 3, 2, haut); re(17, ra + 4, 3, 2, haut);
+      px(4, la + 5, haut2); px(19, ra + 5, haut3);
     } else {
-      const ax = 6 + schritt * (li ? -1 : 1);
-      re(ax, 13, 2, 3, hemd3); re(ax, 16, 2, 2, haut);
+      const ax = 9 + schritt * (li ? -1 : 1);
+      re(ax, 15, 3, 4, hemd3); re(ax, 19, 3, 2, haut);
     }
-    // head: stepped pixel silhouette, eyes low on the face
-    re(4, 3, 8, 8, haut); re(3, 4, 10, 6, haut); re(5, 10, 6, 1, haut2); px(4, 9, haut2); px(11, 9, haut2);
+    for (let yy = 2; yy <= 13; yy++) for (let xx = 4; xx <= 19; xx++) if (kopf(xx, yy, cx, 8, 6.3, 5.6)) px(xx, yy, haut);
+    for (let yy = 10; yy <= 13; yy++) for (let xx = 7; xx <= 16; xx++) if (kopf(xx, yy, cx, 8.4, 5.2, 4.6)) px(xx, yy, yy > 11 ? haut2 : haut);
+    px(8, 11, haut2); px(15, 11, haut3); px(11, 12, haut2); px(12, 12, haut3);
     if (vorn) {
-      re(4, 2, 8, 3, haar); re(3, 3, 10, 2, haar); re(5, 1, 6, 1, haar2); re(4, 2, 6, 1, haar2);
-      re(3, 5, 2, 3, haar); re(11, 5, 2, 3, haar3); re(5, 4, 2, 1, haar); re(9, 4, 2, 1, haar);
-      if (L.lang) { re(2, 5, 2, 7, haar); re(12, 5, 2, 7, haar3); re(6, 1, 4, 1, haar2); }
-      re(5, 7, 1, 2, auge); re(10, 7, 1, 2, auge); px(5, 7, '#ffffff'); px(10, 7, '#ffffff');
-      px(4, 9, '#e8a090'); px(11, 9, '#e8a090');
+      for (let yy = 1; yy <= 7; yy++) for (let xx = 5; xx <= 18; xx++) if (kopf(xx, yy, cx, 6.2, 6.6, 4.8) && yy < 6) px(xx, yy, yy < 3 ? haar2 : haar);
+      re(6, 5, 3, 3, haar); re(15, 5, 3, 3, haar3); re(8, 5, 3, 2, haar); re(13, 5, 3, 2, haar3);
+      px(7, 6, haar); px(16, 6, haar3); px(10, 6, haar2); px(13, 6, haar);
+      if (L.lang) { re(5, 6, 2, 8, haar); re(17, 6, 2, 8, haar3); re(6, 13, 2, 2, haar); re(16, 13, 2, 2, haar3); }
+      re(8, 7, 2, 3, auge); re(14, 7, 2, 3, auge); px(8, 7, '#ffffff'); px(14, 7, '#ffffff'); px(9, 8, iris); px(15, 8, iris);
+      px(7, 10, '#e8a090'); px(16, 10, '#e8a090');
     } else if (d === 1) {
-      re(4, 2, 8, 8, haar); re(3, 3, 10, 6, haar); re(5, 1, 6, 1, haar2); re(11, 4, 2, 5, haar3);
-      if (L.lang) { re(3, 8, 10, 4, haar); re(12, 8, 2, 5, haar3); }
+      for (let yy = 1; yy <= 12; yy++) for (let xx = 5; xx <= 18; xx++) if (kopf(xx, yy, cx, 7.2, 6.7, 5.6)) px(xx, yy, yy < 4 ? haar2 : haar);
+      re(6, 8, 2, 4, haar3); re(16, 8, 2, 4, haar);
+      if (L.lang) { re(6, 10, 12, 4, haar); re(16, 12, 2, 4, haar3); }
     } else {
-      re(4, 2, 8, 3, haar); re(3, 3, 10, 2, haar); re(li ? 5 : 4, 1, 6, 1, haar2);
-      re(li ? 9 : 3, 4, 4, 5, haar); re(li ? 3 : 11, 5, 2, 3, haar3);
-      if (L.lang) re(li ? 10 : 3, 7, 3, 6, haar);
-      const ex = li ? 5 : 10; re(ex, 7, 1, 2, auge); px(ex, 7, '#ffffff');
+      for (let yy = 1; yy <= 7; yy++) for (let xx = 5; xx <= 18; xx++) if (kopf(xx, yy, cx + (li ? -0.4 : 0.4), 6.2, 6.4, 4.8) && yy < 6) px(xx, yy, haar);
+      re(li ? 13 : 6, 5, 4, 5, haar); re(li ? 6 : 15, 6, 2, 4, haar3);
+      if (L.lang) re(li ? 14 : 6, 8, 3, 7, haar);
+      const ex = li ? 8 : 13; re(ex, 7, 2, 3, auge); px(ex, 7, '#ffffff'); px(ex + 1, 8, iris);
+      px(li ? 8 : 15, 10, '#e8a090');
     }
     if (L.hut) {
       const U = L.hut, U2 = ton(U, 1.22), U3 = ton(U, 0.7);
-      re(2, 4, 12, 2, U); re(3, 5, 10, 1, U3); re(4, 1, 8, 3, U); re(5, 1, 5, 1, U2); re(4, 3, 8, 1, U3);
+      re(4, 5, 16, 2, U); re(5, 6, 14, 1, U3); re(7, 1, 10, 4, U); re(8, 1, 6, 1, U2); re(7, 4, 10, 1, U3);
+      re(3, 6, 3, 1, U); re(18, 6, 3, 1, U3); px(9, 2, U2);
     }
-    BX.drawImage(umriss(c, '#2c2430'), (d * FIG_FRAMES + fr) * FIG_W, 0, FIG_W, FIG_H);
+    const um = L.hut ? '#3a2418' : '#2c2438';
+    const fertig = umriss(c, um);
+    BX.drawImage(fertig, 0, 0, FIG_PX, FIG_PY, (d * FIG_FRAMES + fr) * FIG_W, 0, FIG_W, FIG_H);
   }
   FIGUR_CACHE[key] = blatt; return blatt;
 }
