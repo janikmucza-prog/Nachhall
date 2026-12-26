@@ -28,7 +28,8 @@ function wesenPalette(c, shiny) {
   const A = TYP_FARBE[c.t1], Bt = TYP_FARBE[c.t2 || c.t1];
   r(); const fc = c.feats && c.feats.c !== undefined ? +c.feats.c : (c.ti || 0); const th = A.th[fc % A.th.length];
   let h = th[0] + (r() - 0.5) * 12, s = th[1] * (0.9 + r() * 0.2), l = th[2] + (r() - 0.5) * 0.06;
-  l -= 0.02 * c.k; s = Math.min(1, s + 0.03 * c.k);
+  // Babys blasser und heller, die letzte Stufe satt und dunkler, der Farbton wandert mit
+  { const q = c.n > 1 ? c.k / (c.n - 1) : 0.6; if (c.n > 1) { l = Math.min(0.9, Math.max(0.22, l + 0.07 - q * 0.15)); s = Math.max(0, Math.min(1, s * (0.86 + q * 0.26))); h += (r2 => (r2 < 0.5 ? -1 : 1) * q * 16)((c.fseed >>> 7) % 10 / 10); } }
   let ah, as, al; const av = r();
   if (c.t2) { r(); const t2 = Bt.th[((c.ti || 0) * 2 + 1) % Bt.th.length]; ah = t2[0]; as = t2[1]; al = t2[2]; }
   else { r(); if (av < 0.45) { ah = A.a[0]; as = A.a[1]; al = A.a[2]; } else if (av < 0.7) { ah = h + 150 + av * 60; as = Math.max(.35, s * 0.8); al = l > 0.55 ? 0.4 : 0.66; } else { ah = h + 25; as = s; al = l > 0.5 ? l - 0.24 : l + 0.24; } }
@@ -71,7 +72,10 @@ function zeichneWesen(c, opt) {
   };
   const ev = c.n === 1 ? 0.65 : c.k / (c.n - 1);
   const stS = c.n === 3 ? [0.6, 0.8, 1][c.k] : c.n === 2 ? [0.68, 0.97][c.k] : 0.92;
-  let S = stS * f.sz * (c.tier === 'g' ? 1.1 : 1);
+  // Reife: Babys haben einen grossen Kopf und einen kurzen Koerper, Erwachsene sind gestreckt
+  const reif = c.n > 1 ? c.k / (c.n - 1) : -1, gleich = c.gleich;       // gleich: der Bauplan ist derselbe wie eine Stufe davor
+  if (reif >= 0) { const q = reif === 0 ? 0 : reif < 1 ? 1 : 2; f.hw *= [1.14, 1.0, 0.86][q]; f.hh *= [1.12, 1.0, 0.88][q]; f.bw *= [0.9, 1.0, 1.06][q]; f.bh *= [0.88, 1.02, 1.1][q]; }
+  let S = stS * f.sz * (c.tier === 'g' ? 1.1 : 1) * (reif >= 0.99 ? 0.88 : reif > 0 ? 0.95 : 1);
   if (opt.mini) S = lerp(S, 1, 0.6) * 0.92;
   S *= Z;
   const cx = G / 2, gy = Math.round(59 * Z);
@@ -280,6 +284,40 @@ function zeichneWesen(c, opt) {
     if (T('frost') && ev >= 0.4 && body) { for (const d of [-1, 1]) P.stamp(poly([cx + d * (body.x1 - body.x0) * 0.32, body.y0 + 2, cx + d * (body.x1 - body.x0) * 0.5 + d * 3 * S, body.y0 - 4 * S, cx + d * (body.x1 - body.x0) * 0.48, body.y0 + 5 * S]), X, { under: true }); }
   }
 
+  // ---------- Reifezeichen: was eine Entwicklung sichtbar dazubringt, je Typ geformt ----------
+  function zier(x, y, a, l, i) {
+    const w = l * 0.24, co = Math.cos(a), si = Math.sin(a), pt = (u, v) => [x + co * u - si * v, y + si * u + co * v], p = (...q) => { const o = []; for (let k = 0; k < q.length; k += 2) o.push(...pt(q[k] * l, q[k + 1] * l)); return poly(o); }, u = { under: true };
+    switch (c.t1) {
+      case 'glut': P.stamp(p(0, -0.26, 0.45, -0.3, 0.62, -0.1, 1.05, -0.16, 0.8, 0.12, 0.5, 0.3, 0, 0.26), E, u); P.stamp(p(0, -0.12, 0.4, -0.12, 0.66, 0, 0.35, 0.14, 0, 0.12), X, { over: [E], sep: false, flat: 1 }); break;
+      case 'flut': P.stamp(p(0, -0.3, 0.75, -0.38, 1, -0.1, 0.72, 0.02, 0.9, 0.26, 0.45, 0.3, 0, 0.3), A, u); P.stamp(lineC(...pt(l * 0.1, 0), ...pt(l * 0.85, -l * 0.12), Math.max(0, 0.4 * S)), X, { over: [A], sep: false, flat: 1 }); break;
+      case 'ranke': P.stamp(leaf(x, y, a, l * 1.05, w * 1.2), E, u); if (reif >= 0.99 && vi % 3 !== 1 && i % (vi % 3 ? 2 : 3) === 1 && !opt.mini) { const q = pt(l * 0.95, 0); for (let k = 0; k < 5; k++) P.stamp(ell(q[0] + Math.cos(k * 1.257) * 2 * S, q[1] + Math.sin(k * 1.257) * 2 * S, 1.6 * S, 1.6 * S), PK, {}); P.stamp(ell(q[0], q[1], 1.2 * S, 1.2 * S), X, { flat: 1 }); } break;
+      case 'fels': P.stamp(p(0, -0.34, 0.6, -0.3, 0.86, -0.08, 0.78, 0.22, 0, 0.34), A, u); break;
+      case 'sturm': P.stamp(leaf(x, y, a, l * 1.15, w), i % 2 ? M : A, u); break;
+      case 'funke': P.stamp(p(0, -0.2, 0.42, -0.24, 0.36, -0.02, 0.72, -0.1, 0.62, 0.1, 1.15, 0.04, 0.5, 0.3, 0.52, 0.12, 0, 0.22), X, Object.assign({ flat: 1 }, u)); break;
+      case 'frost': P.stamp(p(0, -0.18, 0.7, -0.2, 1.1, 0, 0.7, 0.2, 0, 0.18), X, u); P.stamp(p(0.05, -0.02, 0.7, -0.12, 1, 0, 0.3, 0.05), WH, { over: [X], sep: false, flat: 0 }); break;
+      case 'moder': P.stamp(bez(x, y, ...pt(l * 0.6, -l * 0.35), ...pt(l * 0.95, l * 0.1), w * 0.8, w * 0.25), A, u); { const q = pt(l * 0.98, l * 0.12); P.stamp(ell(q[0], q[1], w * 0.55, w * 0.55), X, u); } break;
+      case 'kraft': P.stamp(p(0, -0.26, 0.5, -0.24, 1, 0.02, 0.5, 0.2, 0, 0.26), i % 2 ? A : WH, u); break;
+      case 'schall': P.stamp(p(0, -0.1, 0.55, -0.16, 1, -0.42, 1, 0.42, 0.55, 0.16, 0, 0.1), A, u); { const q = pt(l, 0); P.stamp(ell(q[0], q[1], l * 0.14, l * 0.3), X, { over: [A], sep: false, flat: 2 }); } break;
+      case 'licht': P.stamp(p(0, -0.13, 1.15, 0, 0, 0.13), X, Object.assign({ flat: i % 2 ? 0 : 1 }, u)); break;
+      case 'schatten': P.stamp(bez(x, y, ...pt(l * 0.7, -l * 0.4), ...pt(l * 1.1, l * 0.25), w * 0.95, 0.5), i % 2 ? A : BK, u); break;
+      case 'traum': P.stamp(bez(x, y, ...pt(l * 0.5, -l * 0.4), ...pt(l * 0.9, 0), w * 0.6, w * 0.3), PK, u); { const q = pt(l * 1.0, 0); P.stamp(star(q[0], q[1], w * 1.15, w * 0.45, 5, a), X, Object.assign({ flat: 1 }, u)); } break;
+      case 'erz': P.stamp(p(0, -0.2, 0.8, -0.16, 1.1, 0.06, 0.7, 0.18, 0, 0.2), WH, Object.assign({ flat: 2 }, u)); break;
+      case 'schwarm': { const q = pt(l * 0.58, 0), o = []; for (let v = -1; v <= 1; v += 0.06) for (let t = -1; t <= 1; t += 0.04) if (v * v + t * t <= 1) o.push(...pt(l * 0.58 + t * l * 0.56, v * l * 0.23)); P.stamp(o, WH, Object.assign({ flat: i % 2 ? 0 : 2 }, u)); P.stamp(lineC(x, y, ...pt(l, 0), 0), A, { over: [WH], sep: false, flat: 1 }); break; }
+    }
+  }
+  function reifezeichen() {
+    if (c.arche === 'kokon' || !(body || head)) return;
+    const b = P.bounds(), h = head || { x: (b.x0 + b.x1) / 2, y: b.y0 + (b.y1 - b.y0) * 0.3, rx: (b.x1 - b.x0) * 0.25, ry: (b.y1 - b.y0) * 0.2 }, k = body || { x0: b.x0, x1: b.x1, y0: b.y0, y1: b.y1 }, voll = reif >= 0.99, seite = Math.abs(h.x - (k.x0 + k.x1) / 2) > (k.x1 - k.x0) * 0.22;
+    // Orte: Kamm auf dem Ruecken, Kragen um den Hals, Schwingen an den Flanken. Der Ort wechselt mit der Familie, die letzte Stufe hat zwei davon
+    const kamm = (l, n) => { const xa = seite ? (h.x < (k.x0 + k.x1) / 2 ? h.x + h.rx * 0.9 : k.x0) : k.x0 + (k.x1 - k.x0) * 0.12, xe = seite ? (h.x < (k.x0 + k.x1) / 2 ? k.x1 : h.x - h.rx * 0.9) : k.x1 - (k.x1 - k.x0) * 0.12; const orte = [];
+      for (let i = 0; i < n; i++) { const x = lerp(xa, xe, (i + 0.5) / n), xi = Math.round(x); if (xi < 0 || xi >= G) continue; let y = Math.max(0, Math.round(k.y0 - 2 * S)); while (y < G && !P.mat[y * G + xi]) y++; if (y < G) orte.push([x, y + 3 * S, -Math.PI / 2 + ((i + 0.5) / n - 0.5) * (seite ? 0.7 : 1.5), l * (0.72 + 0.5 * Math.sin((i + 0.5) / n * Math.PI)), i]); } orte.forEach(o => zier(...o)); };
+    const kragen = (l, n) => { for (let i = 0; i < n; i++) { const a = Math.PI * (seite ? -0.95 : -1.12) + i * Math.PI * (seite ? 1.5 : 1.24) / (n - 1); zier(h.x + Math.cos(a) * h.rx * 0.62, h.y + h.ry * 0.15 + Math.sin(a) * h.ry * 0.62, a, l + h.rx * 0.45, i); } };
+    const schwingen = (l, n) => { const x0 = (k.x0 + k.x1) / 2, y0 = k.y0 + (k.y1 - k.y0) * 0.32, br = (k.x1 - k.x0) * 0.3; for (const d of [-1, 1]) for (let i = 0; i < n; i++) { const a = -0.75 + i * 0.5; zier(x0 + d * br, y0, d > 0 ? a : Math.PI - a, l * (1.15 - i * 0.16) + br * 0.4, i); } };
+    const fliegt = ['vogelflug', 'falter', 'vogel', 'rochen', 'drache'].includes(c.arche), T3 = c.t1 === 'schwarm' ? 2 : vi % 3, ort = seite ? [kamm, kragen, kamm][T3] : [kragen, schwingen, kragen][T3];
+    if (!voll) { ort(7.5 * S, ort === kragen ? 7 : ort === kamm ? 4 : 2); return; }
+    if (gleich || c.n === 2) { (fliegt ? kragen : ort)(9.5 * S, ort === kragen || fliegt ? 11 : ort === kamm ? 6 : 3); const zweit = seite ? (ort === kamm ? kragen : kamm) : ort === kragen ? schwingen : kragen; if (!fliegt) zweit(8.5 * S, zweit === kragen ? 9 : zweit === kamm ? 5 : 3); }
+    else ort(8 * S, ort === kragen ? 9 : ort === kamm ? 5 : 3);
+  }
   // ---------- Bauplaene ----------
   const arche = c.arche;
   if (arche === 'kugel') {
@@ -1137,6 +1175,7 @@ function zeichneWesen(c, opt) {
   }
   muster();
   zubehoer();
+  if (reif > 0) reifezeichen();
   drawFace();
   // schwebende Notenzeichen fuer Schall, Runen fuer Traum (nur gross)
   if (!opt.mini && T('erz') && body && !B && c.arche !== 'golem') { const y = Math.round(body.y0 + (body.y1 - body.y0) * 0.62); for (let i = -1; i <= 1; i += 2) { const x = Math.round((body.x0 + body.x1) / 2 + i * (body.x1 - body.x0) * 0.28); if (P.get(x, y) === M && P.get(x, y + 2) === M) { P.set(x, y, X, 1); P.set(x, y + 1, X, 1); P.set(x + i, y + 2, X, 1); } } }

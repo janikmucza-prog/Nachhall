@@ -251,5 +251,12 @@ const WESEN_NAME = {};          // Name -> nr
     }
   }
 })();
+// Entwicklungen, die bisher denselben Koerper behielten, bekommen hier eine neue Gestalt. Alles andere der Familie bleibt.
+const GESTALT = {
+  Federik: 'vogel', Dornwacht: 'kaefer', Weitsatz: 'mantis', Prachtara: 'vogelflug', Stromotter: 'zwei', Konzertan: 'mantis', Bunthorn: 'vogel', Liedrik: 'vogel', Nektaria: 'vogelflug', Brandemse: 'kaefer', Teichlord: 'stelz', Nachtsegler: 'vogelflug', Rabenschalk: 'vogel',
+  Reißkiefer: 'trex', Glutmolch: 'drache', Sumpfgroll: 'golem', Donnerfink: 'vogelflug', Voltgrille: 'mantis', Orgelwind: 'vogelflug', Haubenzahn: 'drache', Tiefenahn: 'drache', Bleicholm: 'schlange', Kreischer: 'vogelflug', Schwadem: 'geist', Grauschwad: 'geist',
+};
+for (const n in GESTALT) if (WESEN_NAME[n]) WESEN[WESEN_NAME[n]].arche = GESTALT[n];
+for (const w of WESEN) if (w) w.gleich = w.k > 0 && WESEN[w.nr - 1].arche === w.arche;
 const WESEN_ANZAHL = WESEN.length - 1;
 function wesenNr(name) { const nr = WESEN_NAME[name]; if (!nr) throw new Error('Unbekannte Kreatur: ' + name); return nr; }
