@@ -191,8 +191,9 @@ function ladeKarte(id, x, y, dir) {
   if (bx < 0 || by < 0 || bx >= k.w || by >= k.h || FEST.includes(k.z[by][bx]) || k.z[by][bx] === 'L') { bx = x; by = Math.min(k.h - 1, y + 1); }
   W.partner = { x: bx, y: by, px: bx * TS, py: by * TS, dir: W.s.dir, herz: 0, geht: 0 };
   const weg = nichtDa(k);
-  for (const f of k.figuren || []) { if (f.id === 'wache' && SP.flags.starter) continue; if (f.id === 'bo_zelt' && SP.flags.boKampf) continue; if (f.id === 'ilva' && SP.flags.zeichen1) continue; if (weg.has(f)) continue; W.fig.push(Object.assign({}, f, { px: f.x * TS, py: f.y * TS, hx: f.x, hy: f.y, t: 50 + zufall(160), geht: 0, schritt: 0 })); }
+  for (const f of k.figuren || []) { if (f.id === 'wache' && SP.flags.starter) continue; if (f.id === 'bo_zelt' && SP.flags.boKampf) continue; if (f.id === 'ilva' && SP.flags.zeichen1) continue; if (weg.has(f) || (f.nurBis && SP.flags[f.nurBis])) continue; W.fig.push(Object.assign({}, f, { px: f.x * TS, py: f.y * TS, hx: f.x, hy: f.y, t: 50 + zufall(160), geht: 0, schritt: 0 })); }
   if (id === 'halle1' && SP.flags.halle1_offen) oeffneHalle();
+  if (typeof betreten === 'function') betreten(id, k);
   // Ein Spielstand aus einer frueheren Fassung kann auf einem Feld stehen, das heute ein Haus oder Baum ist: dann auf das naechste erreichbare Feld
   if (!frei(x, y) && !(k.tore || []).some(t => t[0] === x && t[1] === y)) { const p = sichererPlatz(k, x, y); W.s.x = p[0]; W.s.y = p[1]; W.s.px = p[0] * TS; W.s.py = p[1] * TS; }
   if (!SP.post) SP.post = []; if (SP.flags.brief1 && !SP.post.includes(1)) SP.post.push(1);            // Staende aus der ersten Fassung
@@ -282,6 +283,7 @@ function weltSchritt() {
 function angekommen() {
   const s = W.s, k = W.karte;
   const tor = (k.tore || []).find(t => t[0] === s.x && t[1] === s.y);
+  if (tor && k.nebel && tor[2] === k.nebel.ziel && !SP.flags[k.nebel.flag]) { ereignis(() => EREIGNIS.nebelKreis()); return; }
   if (tor) { ton(60, 0.08, 'triangle', 0.06); starteWechsel(tor[2], tor[3], tor[4]); return; }
   const e = W.wesen.find(o => o.x === s.x && o.y === s.y); if (e) { wildKampf(e); return; }
   for (const f of W.fig) {       // Blickkontakt
@@ -295,6 +297,7 @@ function ansprechen() {
   const f = figurBei(x, y), c = kachel(x, y), k = W.karte, pos = x + ',' + y;
   if (W.partner && SP.team.length && Math.round(W.partner.x) === x && Math.round(W.partner.y) === y) { W.partner.herz = 50; W.partner.dir = [1, 0, 3, 2][s.dir]; return; }
   if (f) { f.dir = [1, 0, 3, 2][s.dir]; if (f.kampf && !SP.flags['k_' + f.id]) return trainerKampf(f, false); if (f.kampf) return ereignis(() => rede(f.kampf.nach, f.kampf.name)); if (f.fn) return ereignis(() => EREIGNIS[f.fn](f)); return ereignis(() => rede(f.text, f.name)); }
+  if (k.taten && k.taten[pos]) return ereignis(() => EREIGNIS[k.taten[pos]](x, y));
   if (c === 'S' && k.schilder && k.schilder[pos]) return ereignis(() => sag(k.schilder[pos]));
   if (c === 'K') return ereignis(() => sag(k.ranken || 'Dichte Ranken.'));
   if (c === 'T') { const it = (k.items || []).find(i => i.x === x && i.y === y); if (it) return ereignis(async () => { ton(79, 0.2, 'square', 0.05); await sag(it.text); gib(it.item, it.n); SP.flags[it.flag] = 1; if (it.item === 'brief') SP.briefe++; k.z[y][x] = '.'; k.neu = true; await sag(ITEMS[it.item].name + ' eingesteckt.'); }); }
@@ -324,7 +327,7 @@ const EREIGNIS = {
     ton(72, 0.12, 'square', 0.05); await pause(8); ton(79, 0.3, 'square', 0.05);
     await sag(w.name + ' klettert aus dem Korb und stupst dich an.');
     await rede(['Wunderbar! Hier, deine Chronik. Und fünf Siegel.', 'Ein Siegel ist ein kleines Versprechen: Du bindest eine Kreatur, und sie vertraut dir. Schwäch sie vorher, dann gelingt es leichter.'], 'Ilva');
-    await sag('Chronik, 5 Siegel und 2 Heiltee erhalten.');
+    await sag('Chronik, Karte, 5 Siegel und 2 Heiltee erhalten.');
     W.fig = W.fig.filter(f => f.id !== 'wache');
   },
   async boZelt() {
@@ -372,7 +375,7 @@ const EREIGNIS = {
     for (const m of [67, 72, 76, 79, 84]) { ton(m, 0.25, 'square', 0.06); await pause(7); }
     await sag('Du erhältst das Wimmelzeichen und 3 Silbersiegel.');
     await rede(['Das Zeichen gehört dir. Und der Reim auch, wenn du willst.', 'Links gähnt, rechts lacht, die Mitte wacht. Meine Großmutter sagte, er sei älter als der Wald.', 'Ich halte das für einen Zeitvertreib. Aber die Ranken hören darauf. Komisch, nicht?'], 'Imme');
-    await sag('Der Weg nach Süden wird noch freigeschnitten. Hier endet der erste Abschnitt von Nachhall. Fortsetzung folgt.');
+    await rede('Der Waldhüter lässt dich jetzt nach Süden. Dort beginnt das Nebelmoor. Und such den Tempel am Dickichtweg! Meine Großmutter hat den Reim von dort.', 'Imme');
   },
 };
 
@@ -465,6 +468,7 @@ function zeichneWelt() {
   }
   if (W.fade > 0) { ctx.fillStyle = 'rgba(8,10,16,' + (W.fade / 12).toFixed(3) + ')'; ctx.fillRect(0, 0, 480, 320); }
   ctx.setTransform(SC, 0, 0, SC, 0, 0);
+  if (typeof zeichneStimmung === 'function') zeichneStimmung(k, kx, ky, dunkel);
   if (W.titelT > 0 && !UI.length) {
     const ein = W.titelEin > 0 ? (18 - W.titelEin) / 18 : 1, aus = W.titelT < 28 ? W.titelT / 28 : 1, a = Math.min(ein, aus);
     const w = breite(k.titel, 8) + 16, bx = 4 - (1 - ein) * (w + 8);
