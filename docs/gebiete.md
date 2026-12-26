@@ -30,3 +30,5 @@ In `js/02_wesen_gfx.js`: `HALTUNG` (je Bauplan und Stufe) und `HALTUNG_EIGEN` (v
 ### Alle übrigen Gruppen
 
 `zweibeiner()` mit `ZWEI_ART`, `ZWEI_WER`, `STELLUNG` (Tierart, Maße, Haltung, Gegenstand), `vogelNeu()` mit `VOGEL_WER`, `VOGEL_ART`, dazu `golemNeu()`, `geistNeu()`, `drachenNeu()`, `faultier()` und `haiNeu()`. Alle nutzen `kopfWerk`: Kopfkoordinaten in Kopfgrößen, links ist vorn. In `GESTALT` (`js/03_daten_wesen.js`) sind mehrere runde Babys jetzt Jungtiere ihrer Familie.
+
+Schlangen, Aale, Olme und Würmer: `schlangenNeu()` mit `bahn` (weiche Bahn durch Punkte), `rohr`, `rohrMuster` und `schlangenKopf`. Fische: `fischNeu()` und `haiNeu()`. Krebse und Skorpione: `krebsNeu()`. Neue Gruppen in `HANDGEBAUT` eintragen, damit Zufallszeichnung und Reifezeichen dort nicht mehr greifen.
