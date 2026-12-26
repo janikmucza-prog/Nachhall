@@ -39,4 +39,6 @@ Alle Namen sind Arbeitsnamen aus dem Spielkonzept oder daraus abgeleitet.
 
 ## Die 15 Typen
 
-Wild, Glut, Flut, Wuchs, Funke, Frost, Stein, Wind, Gift, Krabbel, Kraft, Spuk, Licht, Klang, Ahn.
+Glut, Flut, Ranke, Fels, Sturm, Funke, Frost, Moder, Kraft, Schall, Licht, Schatten, Traum, Erz, Schwarm.
+
+Dazu schlichte Attacken ohne Typ. Stärken, Schwächen und Zustände stehen im Dokument „Attacken und Typen“.

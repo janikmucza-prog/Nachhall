@@ -5,21 +5,21 @@
 // ===================================================================
 // Je Typ mehrere Farbwelten [h,s,l]; Akzent a, Element e, Leucht x
 const TYP_FARBE = {
-  wild:    { th: [[30, .4, .64], [30, .1, .62], [42, .36, .78], [14, .5, .48], [25, .35, .36], [34, .5, .56]], a: [20, .45, .34], e: [35, .5, .82], x: [48, .9, .6] },
-  glut:    { th: [[8, .82, .55], [24, .88, .56], [355, .5, .38], [38, .85, .56], [14, .7, .46]], a: [40, .25, .26], e: [28, .95, .55], x: [50, 1, .62] },
-  flut:    { th: [[214, .65, .58], [184, .6, .5], [226, .5, .42], [192, .5, .76], [202, .75, .5]], a: [215, .6, .36], e: [185, .7, .72], x: [50, .9, .65] },
-  wuchs:   { th: [[108, .55, .5], [140, .45, .36], [78, .6, .54], [28, .4, .42], [125, .4, .6]], a: [25, .45, .38], e: [100, .6, .42], x: [335, .8, .68] },
-  funke:   { th: [[236, .6, .62], [188, .7, .58], [230, .22, .36], [262, .5, .64], [205, .8, .62]], a: [50, .95, .58], e: [50, 1, .6], x: [52, 1, .64] },
-  frost:   { th: [[195, .45, .8], [210, .5, .62], [200, .15, .92], [250, .3, .82], [185, .6, .7]], a: [215, .55, .48], e: [190, .5, .92], x: [195, .9, .78] },
-  stein:   { th: [[30, .22, .52], [215, .12, .5], [36, .4, .66], [250, .08, .32], [90, .14, .5], [16, .3, .44]], a: [30, .2, .3], e: [35, .25, .7], x: [170, .7, .6] },
-  wind:    { th: [[205, .3, .82], [45, .3, .88], [205, .55, .68], [220, .1, .7], [170, .3, .8]], a: [205, .5, .56], e: [200, .3, .95], x: [45, .9, .65] },
-  gift:    { th: [[76, .6, .46], [160, .4, .38], [48, .6, .48], [55, .35, .34], [95, .45, .58]], a: [285, .4, .3], e: [95, .7, .55], x: [28, .9, .58] },
-  krabbel: { th: [[30, .68, .54], [5, .7, .52], [100, .55, .5], [230, .25, .28], [50, .85, .58], [16, .5, .4]], a: [28, .5, .26], e: [50, .8, .6], x: [100, .7, .55] },
-  kraft:   { th: [[14, .5, .54], [30, .45, .62], [215, .35, .5], [355, .55, .42], [24, .3, .4]], a: [215, .45, .36], e: [0, 0, .92], x: [0, .85, .55] },
-  spuk:    { th: [[120, .1, .8], [190, .2, .3], [45, .15, .86], [225, .3, .34], [165, .16, .62]], a: [200, .3, .34], e: [185, .4, .85], x: [58, .9, .65] },
-  licht:   { th: [[50, .65, .84], [50, .2, .93], [20, .55, .8], [195, .35, .88], [44, .8, .7]], a: [36, .75, .58], e: [50, 1, .8], x: [185, .8, .7] },
-  klang:   { th: [[318, .5, .64], [40, .6, .55], [18, .6, .5], [275, .4, .62], [335, .6, .52]], a: [255, .4, .38], e: [45, .8, .6], x: [45, .9, .62] },
-  ahn:     { th: [[164, .38, .46], [32, .45, .46], [262, .2, .44], [40, .22, .7], [180, .3, .32]], a: [35, .4, .5], e: [40, .55, .65], x: [35, .95, .6] },
+  glut:     { th: [[8, .82, .55], [24, .88, .56], [355, .5, .38], [38, .85, .56], [14, .7, .46]], a: [40, .25, .26], e: [28, .95, .55], x: [50, 1, .62] },
+  flut:     { th: [[214, .65, .58], [184, .6, .5], [226, .5, .42], [192, .5, .76], [202, .75, .5]], a: [215, .6, .36], e: [185, .7, .72], x: [50, .9, .65] },
+  ranke:    { th: [[108, .55, .5], [140, .45, .36], [78, .6, .54], [28, .4, .42], [125, .4, .6]], a: [25, .45, .38], e: [100, .6, .42], x: [335, .8, .68] },
+  fels:     { th: [[30, .22, .52], [215, .12, .5], [36, .4, .66], [250, .08, .32], [90, .14, .5], [16, .3, .44]], a: [30, .2, .3], e: [35, .25, .7], x: [170, .7, .6] },
+  sturm:    { th: [[205, .3, .82], [45, .3, .88], [205, .55, .68], [220, .1, .7], [170, .3, .8], [30, .35, .62]], a: [205, .5, .56], e: [200, .3, .95], x: [45, .9, .65] },
+  funke:    { th: [[236, .6, .62], [188, .7, .58], [230, .22, .36], [262, .5, .64], [205, .8, .62]], a: [50, .95, .58], e: [50, 1, .6], x: [52, 1, .64] },
+  frost:    { th: [[195, .45, .8], [210, .5, .62], [200, .15, .92], [250, .3, .82], [185, .6, .7]], a: [215, .55, .48], e: [190, .5, .92], x: [195, .9, .78] },
+  moder:    { th: [[76, .6, .46], [160, .4, .38], [48, .6, .48], [55, .35, .34], [95, .45, .58]], a: [285, .4, .3], e: [95, .7, .55], x: [28, .9, .58] },
+  kraft:    { th: [[14, .5, .54], [30, .45, .62], [215, .35, .5], [355, .55, .42], [24, .3, .4], [36, .5, .56]], a: [215, .45, .36], e: [0, 0, .92], x: [0, .85, .55] },
+  schall:   { th: [[318, .5, .64], [40, .6, .55], [18, .6, .5], [275, .4, .62], [335, .6, .52]], a: [255, .4, .38], e: [45, .8, .6], x: [45, .9, .62] },
+  licht:    { th: [[50, .65, .84], [50, .2, .93], [20, .55, .8], [195, .35, .88], [44, .8, .7]], a: [36, .75, .58], e: [50, 1, .8], x: [185, .8, .7] },
+  schatten: { th: [[265, .3, .32], [190, .2, .28], [230, .25, .24], [300, .2, .38], [250, .08, .5], [120, .1, .8]], a: [260, .3, .18], e: [280, .4, .62], x: [58, .9, .65] },
+  traum:    { th: [[330, .5, .78], [235, .45, .42], [280, .35, .7], [200, .4, .85], [310, .35, .56], [30, .3, .7]], a: [240, .45, .3], e: [50, .8, .8], x: [50, .95, .7] },
+  erz:      { th: [[210, .1, .68], [20, .55, .5], [45, .5, .55], [215, .2, .4], [170, .25, .55]], a: [20, .5, .35], e: [40, .4, .8], x: [190, .8, .7] },
+  schwarm:  { th: [[30, .68, .54], [5, .7, .52], [100, .55, .5], [230, .25, .28], [50, .85, .58], [16, .5, .4]], a: [28, .5, .26], e: [50, .8, .6], x: [100, .7, .55] },
 };
 function lerp(a, b, t) { return a + (b - a) * t; }
 
@@ -45,13 +45,12 @@ function wesenPalette(c, shiny) {
 }
 
 const OHR_STD = {
-  wild: ['spitz', 'rund', 'lang', 'schlapp', 'rund'], glut: ['spitz', 'flamme', 'spitz'], flut: ['flosse', 'rund', 'flosse'], wuchs: ['blatt', 'rund', 'blatt'],
-  funke: ['spitz', 'lang', 'spitz'], frost: ['spitz', 'rund'], stein: ['none', 'horn', 'rund'], wind: ['feder', 'spitz', 'feder'], gift: ['horn', 'spitz'],
-  krabbel: ['fuehler'], kraft: ['rund', 'spitz'], spuk: ['none', 'horn', 'spitz'], licht: ['lang', 'feder', 'spitz'], klang: ['rund', 'lang', 'trichter'], ahn: ['horn', 'flosse', 'horn'],
+  glut: ['spitz', 'flamme'], flut: ['flosse', 'rund'], ranke: ['blatt', 'rund'], funke: ['spitz', 'lang'], frost: ['spitz', 'rund'], fels: ['none', 'horn'], sturm: ['feder', 'spitz'], moder: ['horn', 'spitz'],
+  schwarm: ['fuehler'], kraft: ['rund', 'spitz'], schatten: ['none', 'horn', 'spitz'], licht: ['lang', 'feder'], schall: ['rund', 'trichter'], traum: ['lang', 'schlapp'], erz: ['horn', 'none'],
 };
 const SCHWEIF_STD = {
-  wild: ['duenn', 'busch', 'puschel'], glut: ['busch', 'duenn'], flut: ['flosse'], wuchs: ['blatt'], funke: ['blitz'], frost: ['busch', 'puschel'], stein: ['keule', 'none'],
-  wind: ['feder', 'busch'], gift: ['stachel', 'duenn'], krabbel: ['none'], kraft: ['duenn', 'none'], spuk: ['duenn', 'none'], licht: ['busch', 'duenn'], klang: ['duenn', 'puschel'], ahn: ['keule', 'stachel'],
+  glut: ['busch', 'duenn'], flut: ['flosse'], ranke: ['blatt'], funke: ['blitz'], frost: ['busch', 'puschel'], fels: ['keule', 'none'], sturm: ['feder', 'busch'], moder: ['stachel', 'duenn'],
+  schwarm: ['none'], kraft: ['duenn', 'none'], schatten: ['duenn', 'none'], licht: ['busch', 'duenn'], schall: ['duenn', 'puschel'], traum: ['puschel', 'busch'], erz: ['keule', 'stachel'],
 };
 
 // c: {fseed,k,n,t1,t2,arche,feats:{o,s,x:[]},tier}   opt: {view:'front'|'back', shiny, mini}
@@ -85,7 +84,7 @@ function zeichneWesen(c, opt) {
   let ohr = fe.o || ohrL[(vi * 3) % ohrL.length];
   let schweif = fe.s || schL[(vi * 5 + 1) % schL.length];
   let auge = vp(['dot', 'round', 'tall', 'gross', 'halb', 'round', 'knopf', 'dot', 'gross'], 4, 1);
-  if (ev >= 0.99 && c.n > 1 && (vi % 3 !== 1 || T('spuk') || T('ahn') || T('kraft') || T('gift'))) auge = 'fierce';
+  if (ev >= 0.99 && c.n > 1 && (vi % 3 !== 1 || T('schatten') || T('erz') || T('kraft') || T('moder'))) auge = 'fierce';
   else if (ev >= 0.5 && (auge === 'dot' || auge === 'knopf')) auge = 'round';
   if (fe.a) auge = fe.a;
   let mund = vp(['smile', 'w', 'line', 'open', 'smile', 'zahn'], 5, 2); if (ev >= 0.99 && vi % 2 === 0) mund = 'fang';
@@ -143,7 +142,7 @@ function zeichneWesen(c, opt) {
     const W = ew + 1, H = eh + 1 + tall;
     for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) P.set(x0 + i, y0 + j - tall, WH, (j === H - 1) ? 2 : 0);
     const px = side < 0 ? x0 + 1 : x0;
-    const pm = (T('spuk') || T('gift')) && ev >= 0.99 ? X : BK;
+    const pm = (T('schatten') || T('moder')) && ev >= 0.99 ? X : BK;
     for (let j = 1; j < H; j++) for (let i = 0; i < ew; i++) P.set(px + i, y0 + j - tall, pm, 1);
     if (ew >= 2) P.set(px, y0 + 1 - tall, WH, 0);
     if (halb) for (let i = -1; i <= W; i++) { P.set(x0 + i, y0 - tall, BK, 1); if (i >= 0 && i < W && H > 3) P.set(x0 + i, y0 - tall + 1, BK, 1); }
@@ -248,17 +247,17 @@ function zeichneWesen(c, opt) {
     if (has('kragen')) P.stamp(ell(hx, hy + hry * 0.85, hrx * 1.15, hry * 0.35), T('frost') ? WH : L);
     if (T('funke') && !opt.mini && ohr !== 'fuehler') for (const d of [-1, 1]) P.stamp(poly([hx + d * hrx * 0.8, hy - hry * 0.1, hx + d * (hrx + 3.5 * S), hy + hry * 0.25, hx + d * hrx * 0.8, hy + hry * 0.55]), M);
     ears(ohr, hx, hy, hrx, hry, Math.max(3 * Z, hrx * (0.62 + ev * 0.25)));
-    if (T('wuchs') && ohr !== 'blatt' && !has('keinSpross') && c.arche !== 'pflanze' && c.arche !== 'baum' && c.arche !== 'pilz') { P.stamp(leaf(hx, hy - hry * 0.85, -Math.PI / 2 - 0.6, hrx * 0.75, hrx * 0.22), E); P.stamp(leaf(hx, hy - hry * 0.85, -Math.PI / 2 + 0.6, hrx * 0.75, hrx * 0.22), E); }
+    if (T('ranke') && ohr !== 'blatt' && !has('keinSpross') && c.arche !== 'pflanze' && c.arche !== 'baum' && c.arche !== 'pilz') { P.stamp(leaf(hx, hy - hry * 0.85, -Math.PI / 2 - 0.6, hrx * 0.75, hrx * 0.22), E); P.stamp(leaf(hx, hy - hry * 0.85, -Math.PI / 2 + 0.6, hrx * 0.75, hrx * 0.22), E); }
     if (has('kamm') || (T('flut') && ev >= 0.5 && ohr !== 'flosse')) P.stamp(poly([hx - hrx * 0.3, hy - hry * 0.75, hx + hrx * 0.05, hy - hry * 1.55, hx + hrx * 0.4, hy - hry * 0.75]), A);
     if (T('glut') && ohr !== 'flamme' && schweif !== 'flamme' && !has('keinFeuer')) flame(hx, hy - hry * 0.75, hrx * 0.7);
   }
   function postHead(hx, hy, hrx, hry) {      // Dinge auf dem Kopf
-    if (has('horn') || (T('gift') && ev >= 0.5 && ohr !== 'horn' && vi % 2 === 1)) P.stamp(poly([hx - hrx * 0.16, hy - hry * 0.78, hx + hrx * 0.16, hy - hry * 0.78, hx, hy - hry * 1.5]), has('horn') ? WH : X);
+    if (has('horn') || (T('moder') && ev >= 0.5 && ohr !== 'horn' && vi % 2 === 1)) P.stamp(poly([hx - hrx * 0.16, hy - hry * 0.78, hx + hrx * 0.16, hy - hry * 0.78, hx, hy - hry * 1.5]), has('horn') ? WH : X);
     if (has('band') || (c.t1 === 'kraft' && vi % 3 !== 2)) { const y = Math.round(hy - hry * 0.52); P.stamp(rect(hx - hrx - 1, y, hrx * 2 + 3, Math.max(1, Math.round(1.6 * S))), PK, { over: [M], sep: false, flat: 0 }); }
     if (!B && T('licht') && !opt.mini && !has('keinJuwel')) { P.stamp(ell(hx, hy - hry * 0.55, Math.max(1, 1.5 * S), Math.max(1, 1.5 * S)), X, { sep: false, flat: 1 }); }
     if (has('halo') || (T('licht') && ev >= 0.99 && vi % 2 === 0)) { const y = hy - hry - 3.5 * S; P.stamp(ell(hx, y, hrx * 0.6, 1.9 * S), X, { flat: 1 }); const inn = ell(hx, y, hrx * 0.6 - 1.6, Math.max(0.3, 1.9 * S - 1.5)); for (let i = 0; i < inn.length; i += 2) if (P.get(inn[i], inn[i + 1]) === X) { P.set(inn[i], inn[i + 1], 0, 0); } }
-    if (has('stacheln') || (T('ahn') && ev >= 0.5 && vi % 3 !== 1)) for (let i = -1; i <= 1; i++) P.stamp(poly([hx + i * hrx * 0.42 - 1.6 * S, hy - hry * 0.8 + Math.abs(i) * hry * 0.2, hx + i * hrx * 0.42 + 1.6 * S, hy - hry * 0.8 + Math.abs(i) * hry * 0.2, hx + i * hrx * 0.5, hy - hry * 1.35 + Math.abs(i) * hry * 0.25]), A);
-    if (T('klang') && !opt.mini && vi % 3 === 0 && ohr !== 'trichter') { P.stamp(ell(hx + hrx * 0.9, hy - hry * 1.0, 1.6 * S, 1.3 * S), BK, { flat: 1 }); P.stamp(lineC(hx + hrx * 0.9 + 1.4 * S, hy - hry * 1.0, hx + hrx * 0.9 + 1.4 * S, hy - hry * 1.0 - 5 * S, 0), BK, { flat: 1 }); }
+    if (has('stacheln') || (T('erz') && ev >= 0.5 && vi % 3 !== 1)) for (let i = -1; i <= 1; i++) P.stamp(poly([hx + i * hrx * 0.42 - 1.6 * S, hy - hry * 0.8 + Math.abs(i) * hry * 0.2, hx + i * hrx * 0.42 + 1.6 * S, hy - hry * 0.8 + Math.abs(i) * hry * 0.2, hx + i * hrx * 0.5, hy - hry * 1.35 + Math.abs(i) * hry * 0.25]), A);
+    if (T('schall') && !opt.mini && vi % 3 === 0 && ohr !== 'trichter') { P.stamp(ell(hx + hrx * 0.9, hy - hry * 1.0, 1.6 * S, 1.3 * S), BK, { flat: 1 }); P.stamp(lineC(hx + hrx * 0.9 + 1.4 * S, hy - hry * 1.0, hx + hrx * 0.9 + 1.4 * S, hy - hry * 1.0 - 5 * S, 0), BK, { flat: 1 }); }
   }
   function muster() {
     if (zeich === 'socken') for (let y = Math.round(gy - 4.5 * S); y <= gy && y < G; y++) for (let x = 0; x < G; x++) if (P.mat[y * G + x] === M) P.mat[y * G + x] = L;
@@ -275,7 +274,7 @@ function zeichneWesen(c, opt) {
     }
     if (zeich === 'sattel' && body) P.stamp(ell((body.x0 + body.x1) / 2, body.y0 + (body.y1 - body.y0) * 0.22, (body.x1 - body.x0) * 0.32, (body.y1 - body.y0) * 0.3), A, { over: [M], keepSh: true });
     if (!has('glatt') && (has('streifen') || zeich === 'streifen' || (T('funke') && vi % 3 === 2))) { const b = body || P.bounds(); streifen(b.x0, b.x1, b.y0 + (b.y1 - b.y0) * 0.15, b.y1 - (b.y1 - b.y0) * 0.2, 3, A); }
-    else if (!has('glatt') && (has('flecken') || zeich === 'flecken' || (T('gift') && vi % 2 === 0))) flecken([M, T('gift') ? X : A], 5 + Math.round(ev * 3), 1.6 * S + 0.6);
+    else if (!has('glatt') && (has('flecken') || zeich === 'flecken' || (T('moder') && vi % 2 === 0))) flecken([M, T('moder') ? X : A], 5 + Math.round(ev * 3), 1.6 * S + 0.6);
     if (T('frost') && ev >= 0.4 && body) { for (const d of [-1, 1]) P.stamp(poly([cx + d * (body.x1 - body.x0) * 0.32, body.y0 + 2, cx + d * (body.x1 - body.x0) * 0.5 + d * 3 * S, body.y0 - 4 * S, cx + d * (body.x1 - body.x0) * 0.48, body.y0 + 5 * S]), X, { under: true }); }
   }
 
@@ -334,7 +333,7 @@ function zeichneWesen(c, opt) {
     if (B) tail(dr ? 'keule' : schweif, cx, byc + bry * 0.5, 10 * S, d0);
   } else if (arche === 'vier') {
     const fest = has('beinlang') || has('beinkurz') || has('wolle') || has('ruessel') || has('panzer') || has('stacheln') || has('lang');
-    const pose = fe.p || (fest ? 'steh' : (T('spuk') && vi % 2 === 0) ? 'schweb' : vp(['steh', 'sitz', 'steh', 'lieg', 'steh', 'sitz', 'steh'], 3, 1));
+    const pose = fe.p || (fest ? 'steh' : (T('schatten') && vi % 2 === 0) ? 'schweb' : vp(['steh', 'sitz', 'steh', 'lieg', 'steh', 'sitz', 'steh'], 3, 1));
     const legF = has('beinlang') ? 1.5 : has('beinkurz') ? 0.5 : vp([0.8, 1.15, 0.65, 1.0, 1.3], 1, 0), schn = has('schnauze') || (!has('flach') && vi % 3 === 0);
     const kg = vp([1, 1.12, 0.9, 1.05, 0.95], 2, 0) * (has('beinlang') ? 0.85 : 1);
     const brx = 15 * S * f.bw * (has('lang') ? 1.15 : 1), bry = 9 * S * f.bh * (has('beinlang') ? 0.85 : 1);
@@ -445,7 +444,7 @@ function zeichneWesen(c, opt) {
     }
     if (!opt.mini && (vi % 2 === 1 || has('ringe'))) for (let y = Math.round(gy - 34 * s); y < gy; y += Math.max(3, Math.round(5 * s))) for (let x = 0; x < G; x++) for (let k = 0; k < Math.max(1, Math.round(1.6 * s)); k++) if (P.get(x, y + k) === M) P.mat[(y + k) * G + x] = A;
     const hrx = 8.6 * s * f.hw, hry = 6.9 * s * f.hh;
-    if (!fe.o) ohr = T('ahn') ? 'horn' : T('flut') ? 'flosse' : vp(['none', 'horn', 'none', 'feder', 'none'], 3, 0);
+    if (!fe.o) ohr = T('erz') ? 'horn' : T('flut') ? 'flosse' : vp(['none', 'horn', 'none', 'feder', 'none'], 3, 0);
     preHead(hx, hy, hrx, hry);
     P.stamp(kopfForm(hx, hy, hrx, hry, vp(['rund', 'breit', 'dreieck', 'spitz'], 3, 1)), M, { cx: hx, cy: hy, rx: hrx, ry: hry });
     postHead(hx, hy, hrx, hry);
@@ -479,7 +478,7 @@ function zeichneWesen(c, opt) {
     if (!opt.mini) { P.set(bxc - brx + 1, byc + bry * 0.25, BK, 1); P.set(bxc - brx + 2, byc + bry * 0.3, BK, 1); }
   } else if (arche === 'raupe') {
     const hr = 8.5 * S, hx = cx - 12 * S, hy = gy - hr - 1.5 * Z;
-    for (let i = 4; i >= 1; i--) { const rr = (7.2 - i * 0.75) * S, x = hx + i * 7.3 * S, y = gy - rr - 1 * Z - (i % 2 ? 1.5 * S : 0); P.stamp(ell(x, gy - 1 * Z, 1.6 * S, 1.2 * Z), A); P.stamp(ell(x, y, rr, rr), i % 2 ? M : (T('gift') || has('wespe') ? A : M)); if (!opt.mini) P.stamp(ell(x, y - rr * 0.2, rr * 0.3, rr * 0.3), T('licht') ? X : L, { sep: false, flat: 0 }); }
+    for (let i = 4; i >= 1; i--) { const rr = (7.2 - i * 0.75) * S, x = hx + i * 7.3 * S, y = gy - rr - 1 * Z - (i % 2 ? 1.5 * S : 0); P.stamp(ell(x, gy - 1 * Z, 1.6 * S, 1.2 * Z), A); P.stamp(ell(x, y, rr, rr), i % 2 ? M : (T('moder') || has('wespe') ? A : M)); if (!opt.mini) P.stamp(ell(x, y - rr * 0.2, rr * 0.3, rr * 0.3), T('licht') ? X : L, { sep: false, flat: 0 }); }
     if (!fe.o) ohr = 'fuehler';
     preHead(hx, hy, hr, hr); P.stamp(ell(hx, hy, hr, hr), M); postHead(hx, hy, hr, hr);
     if (has('wespe') || has('horn1')) P.stamp(poly([hx - 1.3 * S, hy - hr * 0.8, hx + 1.3 * S, hy - hr * 0.8, hx, hy - hr - 5 * S]), X);
@@ -561,7 +560,7 @@ function zeichneWesen(c, opt) {
     else if (haube === 'kapuze') P.stamp(bez(cx, cyG - ry * 0.8, cx + 2 * S, cyG - ry * 1.6, cx + 8 * S, cyG - ry * 1.3, 3.5 * S, 1 * S), M);
     else if (haube === 'zipfel2') for (const d of [-1, 1]) P.stamp(poly([cx + d * rx * 0.25, cyG - ry * 0.8, cx + d * rx * 0.85, cyG - ry * 0.55, cx + d * rx * 0.8, cyG - ry * 1.4]), M);
     else if (haube === 'antenne') { P.stamp(lineC(cx, cyG - ry * 0.9, cx + 2 * S, cyG - ry * 1.5, Math.max(0, 0.5 * S)), M, { flat: 2 }); P.stamp(ell(cx + 2 * S, cyG - ry * 1.6, 2.4 * S, 2.4 * S), X, { flat: 1 }); }
-    if (!fe.o) ohr = gl ? 'none' : (T('spuk') && vi % 4 === 1 && haube === 'rund' ? 'horn' : 'none');
+    if (!fe.o) ohr = gl ? 'none' : (T('schatten') && vi % 4 === 1 && haube === 'rund' ? 'horn' : 'none');
     preHead(cx, cyG, rx, ry);
     const top = ell(cx, cyG, rx, ry); let form;
     switch (saum) {
@@ -589,7 +588,7 @@ function zeichneWesen(c, opt) {
     P.stamp(ell(cx - 12 * k, cyW + 4 * k, 4.5 * k, 3.6 * k), M); P.stamp(ell(cx + 12.5 * k, cyW + 4.5 * k, 4.2 * k, 3.4 * k), M);
     if (ev >= 0.5) for (let i = -1; i <= 1; i++) P.stamp(ell(cx + i * 7 * k, cyW + 10 * k, 5 * k, 3 * k), A, { under: true });
     if (ev >= 0.99 || T('funke')) for (const d of [-1, 1]) P.stamp(poly([cx + d * 6 * k, cyW + 11 * k, cx + d * 9 * k, cyW + 11 * k, cx + d * 6.5 * k, cyW + 15 * k, cx + d * 9 * k, cyW + 15 * k, cx + d * 4 * k, cyW + 21 * k, cx + d * 5.5 * k, cyW + 16.5 * k, cx + d * 3.5 * k, cyW + 16.5 * k]), X, { flat: 1 });
-    if (T('gift') && !opt.mini) for (let i = 0; i < 4; i++) P.stamp(ell(cx - 14 * k + i * 9.5 * k, cyW + 14 * k + (i % 2) * 3 * k, 1.8 * k, 1.8 * k), X);
+    if (T('moder') && !opt.mini) for (let i = 0; i < 4; i++) P.stamp(ell(cx - 14 * k + i * 9.5 * k, cyW + 14 * k + (i % 2) * 3 * k, 1.8 * k, 1.8 * k), X);
     body = { x0: cx - 17 * k, x1: cx + 17 * k, y0: cyW - 12 * k, y1: cyW + 11 * k };
     face = { x: cx, y: cyW + 0.5 * k, hr: 11 * k, ex: 0.4 }; head = { x: cx, y: cyW - 2 * k, rx: 12 * k, ry: 10 * k }; postHead(cx, cyW - 3 * k, 10 * k, 9 * k);
   } else if (arche === 'golem') {
@@ -702,7 +701,7 @@ function zeichneWesen(c, opt) {
     if (has('stacheln') || ev >= 0.5) for (let i = 0; i < 5; i++) { const x = bx - bl * 0.6 + i * bl * 0.3; P.stamp(poly([x - 2 * S, by - bh * 0.8, x + 2 * S, by - bh * 0.8, x + 0.5 * S, by - bh - (3 + ev * 3) * S]), A); }
     for (const x of [bx - bl * 0.62, bx + bl * 0.32]) P.stamp(cat(lineC(x, by + bh * 0.4, x - 2 * S, gy - 1, 1.8 * S), rect(x - 5 * S, gy - 1, 5.5 * S, 1)), M);
     const hx = bx - bl * 0.98, hy = by - bh * 0.3, hrx = 7.4 * S * f.hw, hry = 5.8 * S * f.hh;
-    if (!fe.o) ohr = T('ahn') ? 'horn' : T('flut') ? 'flosse' : 'none';
+    if (!fe.o) ohr = T('erz') ? 'horn' : T('flut') ? 'flosse' : 'none';
     preHead(hx, hy, hrx, hry);
     P.stamp(cat(ell(hx, hy, hrx, hry), ell(hx - hrx * 0.95, hy + hry * 0.3, hrx * (0.7 + ev * 0.25), hry * 0.62)), M);
     if (!opt.mini && !B) { for (let i = 0; i < hrx * 1.5; i++) P.set(hx - hrx * 1.6 + i, hy + hry * 0.5, BK, 1); if (ev >= 0.99) for (let i = 0; i < 3; i++) P.set(hx - hrx * 1.4 + i * 2.2, hy + hry * 0.5 + 1, WH, 0); }
@@ -752,7 +751,7 @@ function zeichneWesen(c, opt) {
     leg(bx - brx * 0.6, false); leg(bx + brx * 0.45, false);
     P.stamp(bez(bx - brx * 0.6, by - bry * 0.1, bx - brx * 1.05, by - bry - nk * 0.55, bx - brx * 1.1, by - bry - nk, 4.3 * S, 3.2 * S), M);
     const hx = bx - brx * 1.22, hy = by - bry - nk - 1.5 * S, hrx = 6.4 * S * f.hw, hry = 5.2 * S * f.hh;
-    if (!fe.o) ohr = T('ahn') ? 'none' : ohr;
+    if (!fe.o) ohr = T('erz') ? 'none' : ohr;
     preHead(hx, hy, hrx, hry);
     P.stamp(cat(ell(hx, hy, hrx, hry), ell(hx - hrx * 0.8, hy + hry * 0.25, hrx * 0.7, hry * 0.62)), M);
     if (!opt.mini && !B) P.set(hx - hrx * 1.3, hy + hry * 0.1, BK, 1);
@@ -805,7 +804,7 @@ function zeichneWesen(c, opt) {
     if (spr) P.stamp(bez(cx + 8 * S, y, cx + 15 * S, y - 16 * S, cx + 21 * S, gy, 2 * S, 0.7 * S), M);
     const fl = xs.find(v => v.startsWith('fl:')); if (fl) { P.stamp(ell(cx + 9 * S, y - 9 * S, 11 * S, 3.6 * S), WH, { flat: 2 }); P.stamp(ell(cx + 7 * S, y - 5.5 * S, 8 * S, 2.6 * S), WH, { flat: 0 }); }
     P.stamp(ell(cx + 11 * S, y - 1 * S, 8.5 * S * f.bw, 6.8 * S * f.bh), M); body = { x0: cx + 2 * S, x1: cx + 20 * S, y0: y - 8 * S, y1: y + 6 * S };
-    if (!opt.mini && (has('ringe') || T('gift') || T('funke'))) for (let i = 0; i < 3; i++) P.stamp(rect(cx + 7 * S + i * 4 * S, y - 9 * S, Math.max(1, 1.6 * S), 18 * S), A, { over: [M], keepSh: true });
+    if (!opt.mini && (has('ringe') || T('moder') || T('funke'))) for (let i = 0; i < 3; i++) P.stamp(rect(cx + 7 * S + i * 4 * S, y - 9 * S, Math.max(1, 1.6 * S), 18 * S), A, { over: [M], keepSh: true });
     if (T('glut')) flame(cx + 19 * S, y - 3 * S, 6 * S); if (T('licht')) P.stamp(ell(cx + 17 * S, y, 3.5 * S, 3.5 * S), X, { sep: false, flat: 1 });
     P.stamp(ell(cx + 1 * S, y, 5.2 * S, 4.4 * S), A);
     for (let i = -1; i <= 1; i++) P.stamp(bez(cx + i * 3 * S, y + 2 * S, cx + i * 6 * S - 3 * S, y - 2 * S, cx + i * 7 * S - 3 * S, gy, Math.max(0.6, 0.9 * S), 0.5), BK, { flat: 1 });
@@ -991,7 +990,7 @@ function zeichneWesen(c, opt) {
     if (has('stacheln') || ev >= 0.5) for (let i = 0; i < 4; i++) { const x = bx - brx * 0.2 + i * brx * 0.4, y = by - bry * (0.95 - i * 0.12); P.stamp(poly([x - 2 * S, y + 1.5 * S, x + 2.5 * S, y + 2.5 * S, x + 1.5 * S, y - 4.5 * S]), A, { under: true }); }
     for (let i = 0; i < 2; i++) P.stamp(lineC(bx - brx * 0.7, by - bry * 0.1 + i * 3 * S, bx - brx * 0.7 - 4.5 * S, by + bry * 0.1 + i * 3 * S, 0.9 * S), M);
     const hx = bx - brx * 0.95, hy = by - bry - 3 * S, hrx = 10 * S * f.hw, hry = 7.5 * S * f.hh;
-    if (!fe.o) ohr = (T('ahn') || T('stein')) ? 'horn' : 'none'; preHead(hx, hy, hrx, hry);
+    if (!fe.o) ohr = (T('erz') || T('fels')) ? 'horn' : 'none'; preHead(hx, hy, hrx, hry);
     P.stamp(ell(hx, hy, hrx, hry), M);
     P.stamp(ell(hx - hrx * 0.35, hy + hry * 0.75, hrx * 0.85, hry * 0.5), M);
     if (!opt.mini && !B) { for (let i = 0; i < 5; i++) P.set(hx - hrx * 1.05 + i * hrx * 0.3, hy + hry * 0.5, WH, 0); P.set(hx - hrx * 0.95, hy + hry * 0.1, BK, 1); }
@@ -1138,7 +1137,7 @@ function zeichneWesen(c, opt) {
   zubehoer();
   drawFace();
   // schwebende Notenzeichen fuer Klang, Runen fuer Ahn (nur gross)
-  if (!opt.mini && T('ahn') && body && !B && c.arche !== 'golem') { const y = Math.round(body.y0 + (body.y1 - body.y0) * 0.62); for (let i = -1; i <= 1; i += 2) { const x = Math.round((body.x0 + body.x1) / 2 + i * (body.x1 - body.x0) * 0.28); if (P.get(x, y) === M && P.get(x, y + 2) === M) { P.set(x, y, X, 1); P.set(x, y + 1, X, 1); P.set(x + i, y + 2, X, 1); } } }
+  if (!opt.mini && T('erz') && body && !B && c.arche !== 'golem') { const y = Math.round(body.y0 + (body.y1 - body.y0) * 0.62); for (let i = -1; i <= 1; i += 2) { const x = Math.round((body.x0 + body.x1) / 2 + i * (body.x1 - body.x0) * 0.28); if (P.get(x, y) === M && P.get(x, y + 2) === M) { P.set(x, y, X, 1); P.set(x, y + 1, X, 1); P.set(x + i, y + 2, X, 1); } } }
   return P;
 }
 
