@@ -10,7 +10,7 @@ const FEST = '#~^WRSFKPkc|ZHobTlwnuqxjYMAEdfstgpie';  // nicht begehbar
 // Zeichen drinnen: | Wand  _ Boden  m Matte  k Regal  b Bett  c Tresen  o Korb  P Q Hallenpflanze
 //   d Schreibtisch  t Tisch  f Farn  s Trophäenregal  g Gepäck  i Forschungstisch  p Säule  e Karte
 //   r Teppich  h Arenaboden  a Stufe  v Papier  (r, h, a, v sind begehbar)
-//   n Herd  u Bienenkorb  w Honigtopf
+//   n Herd oder Bank  u Bienenkorb  w Honigtopf  l Nachttisch  q Stuhl  j Spüle oder Brett
 const LOOK = {
   spieler: { haar: '#3a2a1c', hemd: '#e0a030', hose: '#4a5a8a', hut: '#c85040' },
   bo: { haar: '#d8a038', hemd: '#3a8a6a', hose: '#5a4630' },
@@ -30,8 +30,8 @@ const LOOK = {
 
 // ---------- Karten ----------
 // tore: [x,y,zielkarte,zx,zy]   figuren: {id,x,y,look,dir,text|fn,kampf,sicht}   wesen: [[Name,lvMin,lvMax,Gewicht,nacht?]]
-const RAST_INNEN = ['|||||||||', '|k_____k|', '|__ccc__|', '|_______|', '|b_____b|', '|__rrr__|', '||||m||||'];
-const KRAM_INNEN = ['|||||||||', '|k_____k|', '|__ccc__|', '|x_____x|', '|k_____k|', '|__rrr__|', '||||m||||'];
+const RAST_INNEN = ['|||||||||', '|k_____k|', '|__ccc__|', '|_rrrrr_|', '|b_t_n_b|', '|f_____f|', '||||m||||'];
+const KRAM_INNEN = ['|||||||||', '|k_____k|', '|__ccc__|', '|x_____x|', '|k_____k|', '|rrrrrrr|', '||||m||||'];
 const KARTEN = {
   wurzelheim: {
     titel: 'Wurzelheim', musik: 'dorf',
@@ -66,12 +66,12 @@ const KARTEN = {
   },
   haus_spieler: {
     titel: 'Zuhause', innen: true, stil: 'heim', musik: 'dorf',
-    z: ['|||||||||', '|k_d___b|', '|f_____b|', '|n______|', '|_ttc_f_|', '|__rrr__|', '||||m||||'],
+    z: ['|||||||||', '|k_d__lb|', '|f_____b|', '|n_j____|', '|qttc_f_|', '|_rrrrr_|', '||||m||||'],
     tore: [[4, 6, 'wurzelheim', 4, 5]], figuren: [{ id: 'mama', x: 5, y: 2, look: 'frau', dir: 0, fn: 'mama' }],
   },
   haus_bo: {
     titel: 'Bei Bo', innen: true, stil: 'bo', musik: 'dorf',
-    z: ['|||||||||', '|s_e___b|', '|g_____b|', '|_______|', '|_x__gf_|', '|__rrr__|', '||||m||||'],
+    z: ['|||||||||', '|s_e__lb|', '|g_____b|', '|_______|', '|q_tt_f_|', '|_rrrrr_|', '||||m||||'],
     tore: [[4, 6, 'wurzelheim', 17, 5]], figuren: [{ id: 'bopapa', x: 2, y: 3, look: 'mann', dir: 3, text: ['Bo ist schon wieder los. Der Junge sammelt alles.', 'Kreaturen, Steine, Ärger.'] }],
   },
   zelt: {
@@ -150,7 +150,7 @@ const KARTEN = {
   kraemer_l: { titel: 'Krämer', innen: true, stil: 'kram', musik: 'dorf', z: KRAM_INNEN, tore: [[4, 6, 'lianenfurt', 21, 5]], figuren: [{ id: 'kram_l', x: 4, y: 1, look: 'kraemer', dir: 0, fn: 'kraemer' }] },
   haus_l: {
     titel: 'Hütte', innen: true, stil: 'fischer', musik: 'dorf',
-    z: ['|||||||||', '|o_x___o|', '|g_____o|', '|_______|', '|_o__xg_|', '|__rrr__|', '||||m||||'],
+    z: ['|||||||||', '|o_x__lo|', '|g_____o|', '|_______|', '|q_tt_xg|', '|_rrrrr_|', '||||m||||'],
     tore: [[4, 6, 'lianenfurt', 12, 16]], figuren: [{ id: 'fischer', x: 5, y: 3, look: 'alt', dir: 2, text: ['Der Fluss trägt alles nach Süden.', 'Hüte, Schuhe, einmal sogar ein Schild mit der Bitte um Ruhe.'] }],
   },
   dickichtweg: {
@@ -225,18 +225,18 @@ const KARTEN = {
   },
   haus_b: {
     titel: 'Hütte', innen: true, stil: 'tee', musik: 'dorf',
-    z: ['|||||||||', '|k_d___k|', '|f_____f|', '|_______|', '|_tt___e|', '|__rrr__|', '||||m||||'],
+    z: ['|||||||||', '|k_d__lk|', '|f_____f|', '|_______|', '|q_tt__e|', '|_rrrrr_|', '||||m||||'],
     tore: [[4, 6, 'blaetterdach', 5, 5]], figuren: [{ id: 'haus_b_f', x: 5, y: 3, look: 'frau', dir: 2, text: ['Nachts leuchtet manchmal ein alter Schrein im Wald.', 'Geh nicht hin, sagen alle. Also gehen alle hin.'] }],
   },
   haus_b2: {
     titel: 'Hütte', innen: true, stil: 'seil', musik: 'dorf',
-    z: ['|||||||||', '|k_x___g|', '|g_____f|', '|_______|', '|_x__f_g|', '|__rrr__|', '||||m||||'],
+    z: ['|||||||||', '|k_x__lg|', '|g_____f|', '|_______|', '|q_tt_fg|', '|_rrrrr_|', '||||m||||'],
     tore: [[4, 6, 'blaetterdach', 21, 12]], figuren: [{ id: 'haus_b2_m', x: 2, y: 3, look: 'mann', dir: 3, text: ['Ein Zeichen der Hüterin öffnet neue Wege.', 'Mit dem zweiten lernst du, Ranken zu durchtrennen.'] }],
   },
   rasthaus_b: { titel: 'Rasthaus', innen: true, stil: 'rast', musik: 'dorf', z: RAST_INNEN, tore: [[4, 6, 'blaetterdach', 5, 12]], figuren: [{ id: 'heil_b', x: 4, y: 1, look: 'heilerin', dir: 0, fn: 'rasthaus' }, { id: 'kram_b', x: 6, y: 3, look: 'kraemer', dir: 2, fn: 'kraemer' }] },
   halle1: {
     titel: 'Halle von Blätterdach', innen: true, stil: 'halle', musik: 'halle',
-    z: ['|||||||||||', '|p__aaa__p|', '|u__aaa__u|', '|KKKKKKKKK|', '|w_______w|', '|_P__P__P_|', '|__hhhhh__|', '|__hhhhh__|', '|u_hhhhh_u|', '|w_______w|', '|||||m|||||'],
+    z: ['|||||||||||', '|p__aaa__p|', '|u__aaa__u|', '|KKKKKKKKK|', '|w_hhhhh_w|', '|_P__P__P_|', '|__hhhhh__|', '|__hhhhh__|', '|u_hhhhh_u|', '|w_hhhhh_w|', '|||||m|||||'],
     tore: [[5, 10, 'blaetterdach', 19, 6]],
     ranken: 'Die Ranken schlafen fest. Vielleicht weckt sie jemand, der den Reim kennt.',
     figuren: [
