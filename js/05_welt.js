@@ -30,6 +30,7 @@ const LOOK = {
 
 // ---------- Karten ----------
 // tore: [x,y,zielkarte,zx,zy]   figuren: {id,x,y,look,dir,text|fn,kampf,sicht}   wesen: [[Name,lvMin,lvMax,Gewicht,nacht?]]
+const HAUS_INNEN = ['|||||||||', '|k_____b|', '|______b|', '|_______|', '|__c____|', '|_______|', '||||m||||'];
 const RAST_INNEN = ['|||||||||', '|k_____k|', '|__ccc__|', '|_rrrrr_|', '|b_t_n_b|', '|f_____f|', '||||m||||'];
 const KRAM_INNEN = ['|||||||||', '|k_____k|', '|__ccc__|', '|x_____x|', '|k_____k|', '|rrrrrrr|', '||||m||||'];
 const KARTEN = {
