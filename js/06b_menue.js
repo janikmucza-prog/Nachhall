@@ -1,0 +1,245 @@
+'use strict';
+// ===================================================================
+// NACHHALL  -  Menueseiten: Hauptmenue, Team, Werte, Beutel, Briefe, Zeichen, Chronik
+// Gemalt wird mit den Stoffen und Symbolen aus 05c_symbole.js. Masse hier: 240 x 160.
+// ===================================================================
+const CHRONIK_TEXT = INHALT.chronik;
+const TINTE = '#3a2618', TINTE2 = '#7a5a3a', HELL = '#fdf0d0', DUNKEL = '#1c0f0a';
+function mb(c, x, y) { ctx.drawImage(c, x, y, c.width / 2, c.height / 2); }                  // Bild in feinen Punkten
+function mt(s, x, y, o) { tx(s, x, y, Object.assign({ c: HELL, schatten: DUNKEL }, o)); }    // heller Text auf Holz und Leder
+function passend(s, w, g) { if (breite(s, g) <= w) return s; while (s.length > 1 && breite(s + '.', g) > w) s = s.slice(0, -1); return s + '.'; }
+function goldRahmen(x, y, w, h) { const p = (a, b, c, d, f) => { ctx.fillStyle = f; ctx.fillRect(a, b, c, d); }; for (const [e, f] of [[0, '#3a1e10'], [0.5, '#ffe49a'], [1, '#e0a83e'], [1.5, '#7a4a18']]) { p(x + e, y + e, w - 2 * e, 0.5, f); p(x + e, y + h - e - 0.5, w - 2 * e, 0.5, f); p(x + e, y + e, 0.5, h - 2 * e, f); p(x + w - e - 0.5, y + e, 0.5, h - 2 * e, f); } }
+function strich(x, y, w) { ctx.fillStyle = 'rgba(112,70,40,0.45)'; ctx.fillRect(x, y, w, 0.5); }
+function reiter(liste, an, x, y, w) { liste.forEach((t, n) => { const q = x + n * (w + 2); mb(holzTafel(w * 2, 28, n === an, n), q, y); mt(t, q + w / 2, y + 3, { a: 'center', g: 7, c: n === an ? '#fff6d8' : '#d8bc94' }); }); }
+function reiterBei(px, py, zahl, x, y, w) { const n = Math.floor((px - x) / (w + 2)); return py >= y - 3 && py < y + 16 && n >= 0 && n < zahl ? n : -1; }
+function miniMitte(nr, cx, unten, glanz, art) {      // kleine Kreatur, unten buendig aufgestellt
+  let c = wesenBild(nr, 'f', glanz, true); const a = ausschnitt(c); if (art === 'skizze') c = skizze(c, 'm' + nr); else if (art === 'riss') c = schattenriss(c, 'm' + nr, '#c4a47a');
+  ctx.drawImage(c, a.x, a.y, a.w, a.h, Math.round((cx - a.w / 4) * 2) / 2, unten - a.h / 2, a.w / 2, a.h / 2);
+}
+function grossMitte(nr, cx, unten, hoch, glanz, art) {
+  let c = wesenBild(nr, 'f', glanz); const a = ausschnitt(c); if (art === 'skizze') c = skizze(c, 'g' + nr);
+  const oben = Math.max(0, a.h - hoch * 2);          // ragt eine Kreatur heraus, faellt unten nichts weg, nur die Buehne wird voll genutzt
+  ctx.drawImage(c, a.x, a.y, a.w, a.h, Math.round((cx - a.w / 4) * 2) / 2, unten - a.h / 2 + oben / 4, a.w / 2, a.h / 2);
+}
+async function mitKulisse(zeichne, fn) { const w = { zeichne, taste() { } }; UI.push(w); try { return await fn(); } finally { const i = UI.indexOf(w); if (i >= 0) UI.splice(i, 1); } }
+function tageszeit() { const f = (SP.zeit % 2400) / 2400; return f < 0.15 || f >= 0.95 ? 'Morgen' : f < 0.5 ? 'Tag' : f < 0.65 ? 'Abend' : 'Nacht'; }
+
+// ---------- Hauptmenue ----------
+function menueTafel(start) {
+  const tasten = getComputedStyle(document.getElementById('steuer')).display !== 'none';       // nur wo es Tasten auf dem Bildschirm gibt
+  const E = [['chronik', 'Chronik'], ['team', 'Team'], ['beutel', 'Beutel'], ['briefe', 'Briefe'], ['zeichen', 'Zeichen'], ['speichern', 'Speichern'], ['ton', tonAn ? 'Ton aus' : 'Ton an']].concat(tasten ? [['kreuz', mitKreuz ? 'Kreuz aus' : 'Kreuz an']] : [], [['zurueck', 'Zurück']]);
+  let i = Math.max(0, E.findIndex(e => e[0] === start)); const X = (n) => 86 + (n % 3) * 50, Y = (n) => 7 + Math.floor(n / 3) * 37;
+  const geb = Object.keys(SP.gebunden).length, min = Math.floor(SP.zeit / 60);
+  return fenster({
+    merk: 'hauptmenue', zeiger() { return i; },
+    zeichne() {
+      mb(holzGrund(1), 0, 0); mb(blattEcke(1, 2), 181, 0); mb(blattEcke(2, 3), 0, 118);
+      // Ausweis
+      mb(pergament(152, 218, 3), 5, 7); mb(typBuehne('ranke', 60, 68), 11, 13); goldRahmen(10.5, 12.5, 31, 35); ctx.drawImage(figurBild(LOOK.spieler), 0, 0, FIG_W, FIG_H, 18, 20, FIG_W / 2, FIG_H / 2);
+      tx(passend(SP.name, 32, 8), 45, 14, { fett: true, c: TINTE }); tx(tageszeit(), 45, 26, { g: 7, c: TINTE2 }); tx(passend(W.karte.titel, 64, 7), 11, 52, { g: 7, c: TINTE }); strich(11, 63, 64);
+      [['Marken', SP.geld], ['Zeichen', SP.zeichen.length], ['Spielzeit', Math.floor(min / 60) + ':' + String(min % 60).padStart(2, '0')]].forEach((z, n) => { tx(z[0], 11, 66 + n * 10, { g: 7, c: TINTE2 }); tx(String(z[1]), 75, 66 + n * 10, { g: 7, a: 'right', c: TINTE }); });
+      strich(11, 97.5, 64); tx('Chronik', 11, 99, { g: 6, c: TINTE2 }); tx(geb + '/' + WESEN_ANZAHL, 75, 99, { g: 6, a: 'right', c: TINTE }); balken(12, 109, 62, geb / WESEN_ANZAHL, '#d09030');
+      // Tafeln
+      E.forEach((e, n) => { const x = X(n), y = Y(n), an = n === i; mb(holzTafel(96, 70, an, n), x, y); ctx.globalAlpha = e[0] === 'team' && !SP.team.length ? 0.4 : 1; mb(symbolBild(e[0]), x + 12, y + 1.5 - (an ? Math.abs(Math.sin(bildNr / 14)) : 0)); ctx.globalAlpha = 1; mt(e[1], x + 24, y + 24.5, { a: 'center', g: 7, c: an ? '#fff6d8' : '#e4caa2' }); });
+      // Team auf einen Blick
+      for (let n = 0; n < 6; n++) { const x = 5 + n * 38.5, k = SP.team[n]; mb(holzTafel(74, 74, false, 11 + n), x, 119); if (!k) { ctx.fillStyle = 'rgba(20,10,8,0.35)'; ctx.fillRect(x + 11, 133, 15, 2); continue; } ctx.globalAlpha = k.kp > 0 ? 1 : 0.4; miniMitte(k.nr, x + 18.5, 144, k.glanz); ctx.globalAlpha = 1; balken(x + 6, 148, 25, k.kp / maxKP(k)); }
+    },
+    tipp(px, py) { if (py >= 119 && SP.team.length) { klick(); return this.fertig('team'); } for (let n = 0; n < E.length; n++) if (px >= X(n) && px < X(n) + 49 && py >= Y(n) && py < Y(n) + 36) { i = n; klick(); return this.fertig(E[n][0]); } },
+    taste(k) { const alt = i, z = E.length; if (k === 'left') i = (i + z - 1) % z; else if (k === 'right') i = (i + 1) % z; else if (k === 'up') i = i >= 3 ? i - 3 : Math.min(z - 1, i + 6); else if (k === 'down') i = i + 3 < z ? i + 3 : i % 3; else if (k === 'a') { klick(); return this.fertig(E[i][0]); } else if (k === 'b' || k === 'm') return this.fertig(null); if (alt !== i) ton(76, 0.03, 'square', 0.03); },
+  });
+}
+function hauptMenue() {
+  ereignis(async () => {
+    for (let was = 'chronik'; ;) {
+      was = await menueTafel(was); if (!was || was === 'zurueck') return;
+      if (was === 'chronik') await chronikMenue(); else if (was === 'team') { if (SP.team.length) await teamMenue(); } else if (was === 'beutel') await beutelMenue(); else if (was === 'briefe') await briefMenue(); else if (was === 'zeichen') await zeichenMenue();
+      else if (was === 'speichern') await sag(speichern() ? (WOLKE.bereit ? 'Gespeichert. Der Stand liegt in deinem Claude Konto und wandert mit auf andere Geräte.' : 'Gespeichert. Der Stand liegt in diesem Browser auf diesem Gerät.') + ' Das Spiel speichert auch von selbst.' : 'Speichern ist hier gerade nicht möglich.');
+      else if (was === 'ton') { tonAn = !tonAn; if (tonAn) { tonStart(); liedId = null; lied(W.karte.musik); } else if (liedZeit) clearTimeout(liedZeit); }
+      else if (was === 'kreuz') { setzeKreuz(!mitKreuz); await sag(mitKreuz ? 'Das Steuerkreuz ist wieder da.' : 'Das Steuerkreuz ist weg. Wisch über den Bildschirm, um zu laufen.'); }
+    }
+  });
+}
+
+// ---------- Team ----------
+function maleTeam(titel, i) {
+  mb(holzGrund(2), 0, 0); mt(titel, 8, 3, { fett: true }); mt(SP.team.length + ' von 6', 232, 4, { a: 'right', g: 7, c: '#d8bc94' });
+  for (let n = 0; n < 6; n++) {
+    const x = 4 + (n % 2) * 118, y = 17 + Math.floor(n / 2) * 47, k = SP.team[n];
+    if (!k) { mb(holzTafel(228, 90, false, 5), x, y); mt('frei', x + 57, y + 18, { a: 'center', g: 7, c: '#94714c' }); continue; }
+    const w = WESEN[k.nr], tot = k.kp <= 0; mb(pergament(228, 90, 20 + n), x, y); mb(typBuehne(w.t1, 68, 74, tot), x + 5, y + 4); miniMitte(k.nr, x + 22, y + 37 - (n === i && !tot ? Math.abs(Math.sin(bildNr / 12)) * 2 : 0), k.glanz, tot ? 'skizze' : '');
+    tx(passend(wesenName(k), 66, 8), x + 43, y + 3, { fett: true, c: TINTE }); tx('Lv ' + k.lv, x + 43, y + 14, { g: 7, c: TINTE2 }); mb(typMuenze(w.t1), x + 90, y + 14); if (w.t2) mb(typMuenze(w.t2), x + 100, y + 14);
+    balken(x + 44, y + 27, 64, k.kp / maxKP(k)); tx(k.kp + '/' + maxKP(k), x + 109, y + 32, { a: 'right', g: 7, c: TINTE }); if (tot || k.zustand) tx(tot ? 'besiegt' : ZUSTAND_NAME[k.zustand.art], x + 43, y + 32, { g: 7, c: '#b83a2c' });
+    if (n === i) goldRahmen(x - 1, y - 1, 116, 47);
+  }
+}
+function teamListe(o) {
+  o = o || {}; let i = Math.max(0, o.start || 0); const n = SP.team.length;
+  return fenster({
+    merk: 'team', zeiger() { return i; }, zeichne() { maleTeam(o.titel || 'Dein Team', i); },
+    tipp(px, py) { const q = Math.floor((py - 17) / 47) * 2 + (px >= 121 ? 1 : 0); if (py < 17 || q >= n) return; i = q; klick(); this.fertig(i); },
+    taste(k) { if (k === 'left') i = (i + n - 1) % n; else if (k === 'right') i = (i + 1) % n; else if (k === 'up') i = i >= 2 ? i - 2 : (i + 4 < n ? i + 4 : i + 2 < n ? i + 2 : i); else if (k === 'down') i = i + 2 < n ? i + 2 : (i % 2 || i + 1 >= n || i < 2 ? i % 2 : i + 1); else if (k === 'a') { klick(); this.fertig(i); } else if (k === 'b' && o.ab !== false) this.fertig(-1); },
+  });
+}
+async function teamMenue() {
+  for (let i = 0; ;) {
+    i = await teamListe({ start: i }); if (i < 0) return; const k = SP.team[i];
+    const j = await mitKulisse(() => maleTeam('Dein Team', i), () => wahl(['Ansehen', 'Nach vorn', 'Zurück'], { x: 78, y: 58, w: 84, zh: 14 }));
+    if (j === 0) await statusBild(k); else if (j === 1) { SP.team.splice(i, 1); SP.team.unshift(k); i = 0; }
+  }
+}
+
+// ---------- Werte und Attacken ----------
+function attackenText(A) {
+  const wer = (e) => e.wen === 'gegner' ? 'Gegner: ' : e.wen === 'team' ? 'Team: ' : 'Selbst: ', ch = (e) => e.chance && e.chance < 100 ? ' (' + e.chance + ' %)' : '';
+  const t = A.effekte.map(e => ({ zustand: () => 'Löst ' + ZUSTAND_NAME_LANG(e.wert) + ' aus' + ch(e), wert: () => wer(e) + WERT_NAME[e.wert] + (e.stufen > 0 ? ' +' : ' ') + e.stufen + ch(e), rueckstoss: () => e.prozent + ' % des Schadens als Rückstoß', mehrfach: () => 'Trifft ' + e.min + ' bis ' + e.max + ' Mal', saugen: () => 'Heilt um ' + e.prozent + ' % des Schadens', feld: () => 'Verändert das Feld für ' + e.runden + ' Runden', schild: () => 'Wehrt in dieser Runde alles ab', heilen: () => 'Heilt ' + (e.wen === 'team' ? 'das Team' : 'sich selbst') + ' um ' + e.prozent + ' %', aufladen: () => 'Lädt eine Runde auf', wechsel_erzwingen: () => 'Zwingt den Gegner zum Wechsel', stufen_weitergeben: () => 'Gibt Wertstufen weiter', fest: () => 'Macht immer ' + e.schaden + ' Schaden', kp_rest: () => 'Stärker, je weniger KP übrig sind', nachahmen: () => 'Ahmt die letzte Attacke des Gegners nach', opfer: () => 'Kostet die eigenen Kraftpunkte' }[e.was] || (() => ''))()).filter(Boolean);
+  if (A.prio > 0) t.push('Kommt zuerst dran'); else if (A.prio < 0) t.push('Kommt zuletzt dran'); return t.length ? t.join('. ') + '.' : 'Schaden ohne Zusatz.';
+}
+function ZUSTAND_NAME_LANG(z) { return ZUSTAND_NAME[z] || ({ rueckenwind: 'Rückenwind', wind: 'Rückenwind', ruestung: 'Rüstung', durchbruch: 'Durchbruch', geroell: 'Geröll' })[z] || z; }
+function statusBild(k) {
+  let seite = 0, a = 0; const R = ['Werte', 'Attacken', 'Wesen'];
+  return fenster({
+    merk: 'status',
+    zeichne() {
+      const w = WESEN[k.nr], g = GEMUET[k.gem], next = epFuerLevel(w.wachs, k.lv + 1), jetzt = epFuerLevel(w.wachs, k.lv);
+      mb(holzGrund(2), 0, 0); mb(typBuehne(w.t1, 160, 156), 5, 5); grossMitte(k.nr, 45, 77, 70, k.glanz); goldRahmen(4, 4, 82, 80); mb(typMuenze(w.t1), 8, 8); if (w.t2) mb(typMuenze(w.t2), 18, 8);
+      mb(pergament(164, 140, 31), 4, 86); tx(passend(wesenName(k), 68, 9), 10, 90, { g: 9, fett: true, c: TINTE }); tx('Lv ' + k.lv + (k.geschl === 1 ? '  ♂' : k.geschl === 2 ? '  ♀' : ''), 10, 103, { g: 7, c: TINTE2 });
+      tx('KP', 10, 114, { g: 7, c: TINTE2 }); tx(k.kp + '/' + maxKP(k), 80, 114, { a: 'right', g: 7, c: TINTE }); balken(11, 125, 68, k.kp / maxKP(k)); tx('Bis Lv ' + (k.lv + 1), 10, 131, { g: 7, c: TINTE2 }); tx(String(Math.max(0, next - k.ep)), 80, 131, { a: 'right', g: 7, c: TINTE }); balken(11, 142, 68, (k.ep - jetzt) / Math.max(1, next - jetzt), '#58a8e0');
+      reiter(R, seite, 90, 4, 47); mb(pergament(292, 274, 32), 90, 19);
+      if (seite === 0) {
+        tx('Wert', 158, 23, { a: 'right', g: 6, c: TINTE2 }); tx('Anlage', 166, 23, { g: 6, c: TINTE2 }); tx('Übung', 200, 23, { g: 6, c: TINTE2 });
+        for (let i = 0; i < 6; i++) { const y = 33 + i * 16, c = g.up !== g.dn && g.up === i ? '#b83a2c' : g.up !== g.dn && g.dn === i ? '#2c5aa0' : TINTE; if (i % 2 === 0) { ctx.fillStyle = 'rgba(150,100,50,0.13)'; ctx.fillRect(95, y - 1, 136, 16); } tx(['Kraftpunkte', 'Angriff', 'Verteid.', 'Sp. Angriff', 'Sp. Abwehr', 'Tempo'][i], 98, y + 2, { c, g: 7 }); tx(String(wertVon(k, i)), 160, y + 1, { a: 'right', fett: true, c: TINTE }); balken(167, y + 5, 26, k.anl[i] / 31, '#e8a030'); balken(201, y + 5, 26, k.ueb[i] / 252, '#58a8e0'); }
+        tx('Gemüt ' + g.name, 98, 132, { g: 7, c: TINTE }); tx(g.up === g.dn ? 'Es verändert keinen Wert.' : 'Rot steigt dadurch, Blau sinkt.', 98, 142, { g: 6, c: TINTE2 });
+      } else if (seite === 1) {
+        k.att.forEach((q, n) => { const A = ATTACKEN[q.id], y = 24 + n * 21; if (n === a) { ctx.fillStyle = 'rgba(216,150,60,0.35)'; ctx.fillRect(95, y - 1, 136, 20); } mb(typMuenze(A.typ), 97, y + 4); tx(passend(A.name, 84, 8), 110, y, { fett: true, c: TINTE }); tx(A.art === 'zustand' ? 'Zustand' : A.art === 'koerperlich' ? 'Körperlich' : 'Speziell', 110, y + 10, { g: 6, c: TINTE2 }); tx(q.e + '/' + A.einsaetze, 228, y + 5, { a: 'right', g: 7, c: q.e ? TINTE : '#b83a2c' }); });
+        const A = ATTACKEN[k.att[a].id]; strich(97, 110, 132); tx('Stärke ' + (A.staerke || 'keine'), 98, 112, { g: 7, c: TINTE }); tx('Genau ' + (A.genauigkeit || 'immer'), 228, 112, { a: 'right', g: 7, c: TINTE }); umbruch(attackenText(A), 130, 7).slice(0, 3).forEach((z, q) => tx(z, 98, 123 + q * 9.5, { g: 7, c: TINTE2 }));
+      } else {
+        umbruch(CHRONIK_TEXT[k.nr] || '', 130, 7).slice(0, 5).forEach((z, q) => tx(z, 98, 24 + q * 10, { g: 7, c: TINTE })); strich(97, 77, 132);
+        tx('Gemüt', 98, 80, { g: 7, c: TINTE2 }); tx(g.name, 228, 80, { a: 'right', g: 7, c: TINTE }); tx('Vertrauen', 98, 92, { g: 7, c: TINTE2 }); const v = k.vertraut > 200 ? 5 : k.vertraut > 150 ? 4 : k.vertraut > 110 ? 3 : k.vertraut > 60 ? 2 : 1; for (let q = 0; q < 5; q++) { ctx.fillStyle = q < v ? '#c84438' : '#d8bc8c'; const x = 189 + q * 8, y = 94; ctx.fillRect(x, y, 2.5, 2.5); ctx.fillRect(x + 3, y, 2.5, 2.5); ctx.fillRect(x, y + 1, 5.5, 2); ctx.fillRect(x + 1, y + 3, 3.5, 1); ctx.fillRect(x + 2, y + 4, 1.5, 1); }
+        tx('Schwach gegen', 98, 106, { g: 7, c: TINTE2 }); schwaechen(w).slice(0, 13).forEach((t, q) => mb(typMuenze(t), 98 + q * 10, 117)); tx('Übung gesamt', 98, 133, { g: 7, c: TINTE2 }); tx(k.ueb.reduce((p, q) => p + q, 0) + '/510', 228, 133, { a: 'right', g: 7, c: TINTE });
+      }
+    },
+    tipp(px, py) { const n = reiterBei(px, py, 3, 90, 4, 47); if (n >= 0) { seite = n; return klick(); } if (seite === 1 && px > 92) { const q = Math.floor((py - 23) / 21); if (q >= 0 && q < k.att.length) { a = q; klick(); } } },
+    taste(t) { if (t === 'left' || t === 'right' || t === 'a') { seite = (seite + (t === 'left' ? 2 : 1)) % 3; klick(); } else if (t === 'up' || t === 'down') { if (seite === 1) { a = (a + (t === 'up' ? k.att.length - 1 : 1)) % k.att.length; ton(76, 0.03, 'square', 0.03); } } else if (t === 'b') this.fertig(); },
+  });
+}
+
+// ---------- Beutel ----------
+const FAECHER = [['siegel', 'Siegel'], ['heilung', 'Heilung'], ['besonderes', 'Besonderes']], BEUTEL_PLATZ = { fach: 0, i: 0 };
+function beutelInhalt(f) { return Object.keys(ITEMS).filter(id => SP.beutel[id] && ITEMS[id].fach === FAECHER[f][0]); }
+function maleBeutel() {
+  const B = BEUTEL_PLATZ, L = beutelInhalt(B.fach), id = L[B.i]; mb(lederGrund(['#3a2014', '#52301e', '#6a4028', '#825234'], 2), 0, 0); mb(symbolBild('beutel'), 8, 5); mt(SP.geld + ' M', 80, 14, { a: 'right', c: '#ffe08a' });
+  reiter(FAECHER.map(f => f[1]), B.fach, 88, 6, 47); mb(pergament(292, 262, 41), 88, 23); mb(pergament(156, 238, 42), 6, 35);
+  if (!id) { tx('In diesem Fach ist nichts.', 161, 80, { a: 'center', g: 7, c: TINTE2 }); return; }
+  ctx.fillStyle = 'rgba(150,100,50,0.18)'; ctx.fillRect(22, 42, 46, 42); ctx.drawImage(dingBild(id), 29, 47, 32, 32); goldRahmen(21, 41, 48, 44); tx(ITEMS[id].name, 45, 88, { a: 'center', fett: true, c: TINTE }); umbruch(ITEMS[id].text, 66, 7).slice(0, 5).forEach((z, q) => tx(z, 12, 101 + q * 9.5, { g: 7, c: TINTE2 }));
+  L.forEach((q, n) => { const y = 28 + n * 20; if (n === B.i) { ctx.fillStyle = 'rgba(216,150,60,0.4)'; ctx.fillRect(93, y, 136, 19); } mb(dingBild(q), 96, y + 1.5); tx(ITEMS[q].name, 117, y + 5, { c: TINTE, fett: n === B.i }); tx('x' + SP.beutel[q], 225, y + 5, { a: 'right', g: 7, c: TINTE2 }); if (n) strich(94, y - 0.5, 134); });
+}
+function beutelSeite() {
+  const B = BEUTEL_PLATZ, fach = (n) => { B.fach = (n + 3) % 3; B.i = 0; klick(); }; B.i = Math.max(0, Math.min(B.i, beutelInhalt(B.fach).length - 1));
+  return fenster({
+    merk: 'beutel', zeiger() { return B.i; }, zeichne: maleBeutel,
+    tipp(px, py) { const n = reiterBei(px, py, 3, 88, 6, 47); if (n >= 0) return fach(n); const L = beutelInhalt(B.fach), q = Math.floor((py - 28) / 20); if (px < 90 || py < 28 || q >= L.length) return; if (q !== B.i) { B.i = q; return ton(76, 0.03, 'square', 0.03); } klick(); this.fertig(L[q]); },
+    taste(k) { const L = beutelInhalt(B.fach), z = L.length; if (k === 'left') fach(B.fach - 1); else if (k === 'right') fach(B.fach + 1); else if (k === 'b') this.fertig(null); else if (!z) return; else if (k === 'up') { B.i = (B.i + z - 1) % z; ton(76, 0.03, 'square', 0.03); } else if (k === 'down') { B.i = (B.i + 1) % z; ton(76, 0.03, 'square', 0.03); } else if (k === 'a') { klick(); this.fertig(L[B.i]); } },
+  });
+}
+async function beutelMenue() {
+  for (; ;) {
+    const id = await beutelSeite(); if (!id) return; const it = ITEMS[id], sage = (t) => mitKulisse(maleBeutel, () => sag(t));
+    if (it.heil || it.klar || it.weck) {
+      if (!SP.team.length) { await sage('Du hast noch keine Kreatur dabei.'); continue; }
+      const titel = it.name + ' für wen?', n = await teamListe({ titel }); if (n < 0) continue; const k = SP.team[n], amTeam = (t) => mitKulisse(() => maleTeam(titel, n), () => sag(t));
+      if (it.weck) { if (k.kp > 0) { await amTeam('Das hilft nur besiegten Kreaturen.'); continue; } k.kp = Math.floor(maxKP(k) / 2); }
+      else if (k.kp <= 0) { await amTeam(wesenName(k) + ' ist besiegt. Das hilft jetzt nicht.'); continue; }
+      else if (it.heil) { if (k.kp >= maxKP(k)) { await amTeam(wesenName(k) + ' ist schon gesund.'); continue; } k.kp = Math.min(maxKP(k), k.kp + it.heil); }
+      else if (it.klar) { if (!k.zustand) { await amTeam(wesenName(k) + ' fehlt nichts.'); continue; } k.zustand = null; }
+      gib(id, -1); ton(76, 0.2, 'triangle', 0.07); await amTeam(wesenName(k) + ' geht es besser.');
+    } else if (id === 'brief') await sage('Du hast ' + SP.briefe + ' Brief' + (SP.briefe === 1 ? '' : 'e') + ' von Ilva gefunden. Sie riechen nach Tinte und Farn.');
+    else await sage('Das lässt sich hier nicht benutzen.');
+  }
+}
+
+// ---------- Briefe ----------
+function briefZeilen(nr, w) {                         // Text und, in roter Tinte, die Kritzeleien am Rand
+  const b = INHALT.briefe.find(e => e.nr === nr), out = []; if (!b) return out;
+  b.text.replace(/\{SPIELER\}/g, SP.name).split(/\[Kritzelei: ([^\]]*)\]/).forEach((t, i) => { t = t.trim(); if (t) for (const z of umbruch(i % 2 ? '~ ' + t + ' ~' : t, w, 7)) out.push([z, i % 2]); }); return out;
+}
+function maleBrief(nr, x, y, w, h) {
+  const b = INHALT.briefe.find(e => e.nr === nr) || {}; mb(pergament(w * 2, h * 2, 50 + nr % 3), x, y); tx('Brief ' + nr, x + 9, y + 7, { fett: true, c: TINTE }); tx(b.fundort || '', x + w - 9, y + 8, { a: 'right', g: 6, c: TINTE2 }); strich(x + 9, y + 19, w - 18);
+  briefZeilen(nr, w - 20).forEach((z, q) => tx(z[0], x + (z[1] ? w / 2 : 10), y + 23 + q * 9.5, { g: 7, c: z[1] ? '#b0402e' : TINTE, a: z[1] ? 'center' : 'left' }));
+}
+function zeigeBrief(nr) {
+  return fenster({ merk: 'text:Brief ' + nr, zeichne() { ctx.fillStyle = 'rgba(16,10,16,0.55)'; ctx.fillRect(0, 0, 240, 160); maleBrief(nr, 32, 6, 176, 148); mb(dingBild('brief'), 187, 132); }, taste(k) { if (k === 'a' || k === 'b') { klick(); this.fertig(); } } });
+}
+async function briefMenue() {
+  if (!SP.post.length) return sag('Du hast noch keinen Brief von Ilva gefunden. Sie verliert sie überall.');
+  const L = SP.post.slice().sort((a, b) => a - b), n = L.length; let i = 0;
+  const ab = () => Math.max(0, Math.min(n - 6, i - 3));
+  const male = () => { mb(holzGrund(3), 0, 0); mt('Ilvas Briefe', 8, 4, { fett: true }); mt(n + ' von ' + INHALT.briefe.length, 232, 5, { a: 'right', g: 7, c: '#d8bc94' }); for (let q = 0; q < Math.min(6, n); q++) { const nr = L[ab() + q], y = 18 + q * 23, an = ab() + q === i; mb(holzTafel(132, 44, an, q), 5, y); mb(dingBild('brief'), 9, y + 3); mt('Brief ' + nr, 29, y + 2.5, { g: 7 }); mt(passend((INHALT.briefe.find(e => e.nr === nr) || {}).fundort || '', 38, 6), 29, y + 11.5, { g: 6, c: '#d8bc94' }); } maleBrief(L[i], 76, 18, 159, 137); };
+  for (; ;) {
+    const j = await fenster({ merk: 'briefe', zeiger() { return i; }, zeichne: male,
+      tipp(px, py) { const q = ab() + Math.floor((py - 18) / 23); if (px < 74 && py >= 18 && q < n) { i = q; klick(); } else if (px >= 74) { klick(); this.fertig(i); } },
+      taste(k) { if (k === 'up' || k === 'left') { i = (i + n - 1) % n; klick(); } else if (k === 'down' || k === 'right') { i = (i + 1) % n; klick(); } else if (k === 'a') { klick(); this.fertig(i); } else if (k === 'b') this.fertig(-1); } });
+    if (j < 0) return; await mitKulisse(male, () => zeigeBrief(L[j]));
+  }
+}
+
+// ---------- Zeichen ----------
+function zeichenMenue() {
+  return fenster({
+    merk: 'zeichen',
+    zeichne() {
+      mb(lederGrund(['#16283a', '#1f3a50', '#2a4c66', '#38607c'], 6), 0, 0); mt('Zeichen der Hallen', 10, 7, { fett: true }); mt(SP.zeichen.length + ' von 24', 230, 8, { a: 'right', g: 7, c: '#ffe08a' });
+      ['Grünwirr', 'Stufenland', 'Tieflicht'].forEach((r, z) => { const y = 21 + z * 38; mt(r, 10, y, { g: 7, c: '#b8d0e4' }); for (let q = 0; q < 8; q++) { const x = 10 + q * 28, nr = z * 8 + q; if (nr < SP.zeichen.length) { mb(abzeichenBild(nr), x + 4, y + 11); if ((bildNr + q * 20) % 150 < 14) { ctx.fillStyle = '#fff'; ctx.fillRect(x + 14, y + 13, 1, 5); ctx.fillRect(x + 12, y + 15, 5, 1); } } else { mb(schattenriss(abzeichenBild(0), 'abz', '#5a86a4'), x + 4, y + 11.5); mb(schattenriss(abzeichenBild(0), 'abz', '#122434'), x + 4, y + 11); } } });
+      mt(SP.zeichen.length ? 'Zuletzt: ' + SP.zeichen[SP.zeichen.length - 1] : 'Noch kein Zeichen einer Hüterin oder eines Hüters.', 120, 140, { a: 'center', g: 7 });
+    },
+    taste(k) { if (k === 'a' || k === 'b' || k === 'm') { klick(); this.fertig(); } },
+  });
+}
+
+// ---------- Chronik ----------
+let chronikStelle = 1;
+function fundorte(name) { const o = []; for (const id in KARTEN) { const w = KARTEN[id].wesen; if (w) for (const a of w.arten) if (a[0] === name) o.push(KARTEN[id].titel + (a[4] === 'nacht' ? ', nachts' : a[4] === 'selten' ? ', selten' : '')); } return o; }
+function entwicklungsText(w) { const e = w.evo; return !e ? '' : e.art === 'level' ? 'ab Lv ' + e.lv : e.art === 'nacht' ? 'ab Lv ' + e.lv + ', nachts' : e.art === 'tag' ? 'ab Lv ' + e.lv + ', tags' : e.art === 'vertraut' ? 'durch Vertrauen' : 'mit ' + (ITEMS[e.item] ? ITEMS[e.item].name : 'einem Fund'); }
+function chronikMenue() {
+  const F = ['Alle', 'Gesehen', 'Gebunden'], geb = Object.keys(SP.gebunden).length, ges = Object.keys(SP.gesehen).length, bereit = {};
+  let f = 0, L = [], i = 0, seite = 0;
+  const setze = (n) => { f = n; const nr = L[i] || chronikStelle; L = []; for (let q = 1; q <= WESEN_ANZAHL; q++) if (n === 0 || (n === 1 ? SP.gesehen[q] : SP.gebunden[q])) L.push(q); i = Math.max(0, L.indexOf(nr)); };
+  const geh = (n) => { if (!L.length) return; const s = i >> 4; i = Math.max(0, Math.min(L.length - 1, n)); chronikStelle = L[i]; ton(s === i >> 4 ? 76 : 64, 0.04, 'square', 0.03); }; setze(0);
+  return fenster({
+    merk: 'chronik', zeiger() { return i; },
+    zeichne() {
+      mb(buchBild(), 0, 0); reiter(F, f, 6, 0, 40); mt(geb + ' gebunden   ' + ges + ' gesehen', 233, 2, { a: 'right', g: 6, c: '#e4caa2' });
+      if (!L.length) { tx('Hier steht noch nichts.', 65, 74, { a: 'center', g: 7, c: TINTE2 }); return; }
+      // linke Seite: Bildtafel
+      const ab = (i >> 4) << 4; let neu = 0;
+      for (let q = 0; q < 16 && ab + q < L.length; q++) {
+        const nr = L[ab + q], x = 17 + (q % 4) * 24, y = 21 + Math.floor(q / 4) * 29.5, sieht = SP.gesehen[nr], hat = SP.gebunden[nr];
+        ctx.fillStyle = hat ? 'rgba(255,252,236,0.75)' : 'rgba(150,104,60,0.13)'; ctx.fillRect(x, y, 23, 28); ctx.strokeStyle = 'rgba(112,70,40,0.45)'; ctx.lineWidth = 0.5; ctx.strokeRect(x + 0.25, y + 0.25, 22.5, 27.5);
+        if (!bereit[nr] && neu < 2) { wesenBild(nr, 'f', false, true); bereit[nr] = 1; neu++; }           // hoechstens zwei neue Bilder je Takt, damit das Blaettern nicht stockt
+        if (bereit[nr]) { ctx.save(); ctx.beginPath(); ctx.rect(x + 0.5, y + 0.5, 22, 20.5); ctx.clip(); miniMitte(nr, x + 11.5, y + 21, false, hat ? '' : sieht ? 'skizze' : 'riss'); ctx.restore(); }
+        tx(String(nr).padStart(3, '0'), x + 11.5, y + 21, { a: 'center', g: 5.5, c: hat ? '#a8402e' : TINTE2 }); if (ab + q === i) goldRahmen(x - 1, y - 1, 25, 30);
+      }
+      const zahl = Math.ceil(L.length / 16); tx('Seite ' + ((i >> 4) + 1) + ' von ' + zahl, 65, 141, { a: 'center', g: 6, c: TINTE2 }); if (ab > 0) tx('◀', 20, 140, { g: 7, c: '#a8402e' }); if (ab + 16 < L.length) tx('▶', 110, 140, { a: 'right', g: 7, c: '#a8402e' });
+      // rechte Seite: Eintrag
+      const nr = L[i], w = WESEN[nr], sieht = SP.gesehen[nr], hat = SP.gebunden[nr], X = 129, B = 95;
+      tx(sieht ? passend(w.name, 72, 9) : '? ? ?', X, 19.5, { g: 9, fett: true, c: TINTE }); tx('Nr. ' + nr, X + B, 21, { a: 'right', g: 6, c: TINTE2 });
+      if (!sieht) { mb(typBuehne('schlicht', 190, 120, true), X, 32); goldRahmen(X - 1, 31, B + 2, 62); mt('?', X + B / 2, 43, { a: 'center', g: 30, c: '#f6e6c0', schatten: '#8a6a44' }); umbruch('Noch nicht entdeckt. Vielleicht raschelt es irgendwo im hohen Gras.', B, 7).forEach((z, q) => tx(z, X, 97 + q * 9, { g: 7, c: TINTE2 })); return; }
+      if (seite === 0) {
+        mb(typBuehne(w.t1, 190, 120, !hat), X, 32); ctx.save(); ctx.beginPath(); ctx.rect(X, 32, B, 60); ctx.clip(); grossMitte(nr, X + B / 2, 88, 55, false, hat ? '' : 'skizze'); ctx.restore(); goldRahmen(X - 1, 31, B + 2, 62); mb(typMuenze(w.t1), X + 3, 35); if (w.t2) mb(typMuenze(w.t2), X + 13, 35);
+        if (hat) ctx.drawImage(dingBild('siegel'), X + B - 14, 79, 16, 16);
+        umbruch(hat ? CHRONIK_TEXT[nr] || '' : 'Gesehen, aber noch nicht gebunden. Mit einem Siegel wird aus der Skizze ein Eintrag.', B, 7).slice(0, 6).forEach((z, q) => tx(z, X, 95 + q * 8.6, { g: 7, c: TINTE }));
+      } else {
+        mb(typMuenze(w.t1), X, 32); tx(TYP_NAME[w.t1], X + 11, 32.5, { g: 7, c: TINTE }); if (w.t2) { mb(typMuenze(w.t2), X + 48, 32); tx(TYP_NAME[w.t2], X + 59, 32.5, { g: 7, c: TINTE }); } strich(X, 43, B);
+        tx('Familie', X, 44, { g: 6, c: TINTE2 }); for (let q = 0; q < w.n; q++) { const m = w.erste + q, cx = X + B * (q + 0.5) / w.n; miniMitte(m, cx, 77, false, SP.gebunden[m] ? '' : SP.gesehen[m] ? 'skizze' : 'riss'); if (m === nr) { ctx.fillStyle = '#c84438'; ctx.fillRect(cx - 5, 78.5, 10, 1); } if (q < w.n - 1) tx('▶', X + B * (q + 1) / w.n, 62, { a: 'center', g: 6, c: '#a8402e' }); }
+        tx(hat && w.evo ? 'Entwicklung ' + entwicklungsText(w) : hat ? 'Letzte Stufe' : '', X, 81, { g: 6, c: TINTE }); strich(X, 91, B);
+        tx('Schwach gegen', X, 92, { g: 6, c: TINTE2 }); if (hat) schwaechen(w).slice(0, 9).forEach((t, q) => mb(typMuenze(t), X + q * 10.5, 101)); else tx('noch unbekannt', X, 101, { g: 7, c: TINTE }); strich(X, 113, B);
+        const o = fundorte(w.name); tx('Fundort', X, 114, { g: 6, c: TINTE2 }); (o.length ? o : ['noch unbekannt']).slice(0, 2).forEach((t, q) => tx(passend(t, B, 7), X, 122 + q * 9, { g: 7, c: TINTE }));
+      }
+      ctx.fillStyle = seite ? '#c4a47a' : '#a8402e'; ctx.fillRect(X + B / 2 - 4, 148, 3, 2); ctx.fillStyle = seite ? '#a8402e' : '#c4a47a'; ctx.fillRect(X + B / 2 + 1, 148, 3, 2);
+    },
+    tipp(px, py) {
+      const r = reiterBei(px, py, 3, 6, 0, 40); if (r >= 0) { setze(r); return klick(); } if (px >= 122) { seite = 1 - seite; return klick(); }
+      if (py >= 138) return geh(px < 65 ? i - 16 : i + 16); const s = Math.floor((px - 17) / 24), z = Math.floor((py - 21) / 29.5), n = ((i >> 4) << 4) + z * 4 + s; if (s >= 0 && s < 4 && z >= 0 && z < 4 && n < L.length) { if (n === i) { seite = 1 - seite; klick(); } else geh(n); }
+    },
+    taste(k) { if (k === 'left') geh(i - 1); else if (k === 'right') geh(i + 1); else if (k === 'up') geh(i - 4); else if (k === 'down') geh(i + 4); else if (k === 'a') { seite = 1 - seite; klick(); } else if (k === 'm') { setze((f + 1) % 3); klick(); } else if (k === 'b') this.fertig(); },
+  });
+}

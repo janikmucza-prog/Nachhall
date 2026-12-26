@@ -25,5 +25,6 @@ async def main():
             if not nur or name in nur: await zeig(name, code)
         await b.close()
 SEITEN = [('haupt', "hauptMenue()"), ('team', "teamListe()"), ('werte', "statusBild(SP.team[0])"), ('attacken', "statusBild(SP.team[0]); druck('right', true); bild(); druck('right', false)"), ('beutel', "beutelMenue()"), ('chronik', "chronikMenue()"),
-          ('briefe', "briefMenue()")]
+          ('chronik2', "chronikStelle = 4; chronikMenue(); druck('a', true); bild(); druck('a', false)"), ('chronik3', "chronikStelle = 5; chronikMenue()"), ('wesen', "statusBild(SP.team[3]); druck('left', true); bild(); druck('left', false)"),
+          ('briefe', "briefMenue()"), ('brief', "zeigeBrief(3)"), ('zeichen', "zeichenMenue()")]
 if __name__ == '__main__': asyncio.run(main())

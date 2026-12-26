@@ -11,10 +11,10 @@ window.T = {
   fehler: [],
   weiter() { return new Promise(r => { const c = new MessageChannel(); c.port1.onmessage = () => r(); c.port2.postMessage(0); }); },
   async bilder(n) { for (let i = 0; i < n; i++) { try { bild(); } catch (e) { T.fehler.push(String(e && e.stack || e).slice(0, 400)); } await T.weiter(); } },
-  neu() { UI.length = 0; K = null; SP = neuerStand('Test'); SP.flags.intro = 1; SP.flags.starter = 'Zündel'; SP.flags.boKampf = 1; SP.team = [neueKreatur(wesenNr('Zündel'), 15)]; gib('siegel', 5); gib('heiltee', 5); modus = 'welt'; ladeKarte('wurzelheim', 8, 12, 0); },
+  neu() { LEUTE.still = true; UI.length = 0; K = null; SP = neuerStand('Test'); SP.flags.intro = 1; SP.flags.starter = 'Zündel'; SP.flags.boKampf = 1; SP.team = [neueKreatur(wesenNr('Zündel'), 15)]; gib('siegel', 5); gib('silbersiegel', 5); modus = 'welt'; ladeKarte('wurzelheim', 8, 12, 0); },
   // eine freie Bahn suchen: n Felder in einer Reihe, kein hohes Gras, kein Tor, niemand im Weg
   bahn(n) { const k = W.karte, tor = (x, y) => (k.tore || []).some(t => t[0] === x && t[1] === y);
-    for (let y = 1; y < k.h - 1; y++) for (let x = 1; x + n < k.w - 1; x++) { let ok = true; for (let i = 0; i < n && ok; i++) ok = frei(x + i, y) && '.=:*'.includes(kachel(x + i, y)) && !tor(x + i, y); if (ok && frei(x, y - 1) && frei(x, y - 2) && '.=:*'.includes(kachel(x, y - 1))) return { x, y }; }
+    for (let y = 1; y < k.h - 1; y++) for (let x = 1; x + n < k.w - 1; x++) { let ok = true; for (let i = 0; i < n && ok; i++) ok = frei(x + i, y) && '.=:*'.includes(kachel(x + i, y)) && !tor(x + i, y); if (ok && [0, 1, 2].every(i => frei(x + i, y - 1)) && frei(x, y - 2) && '.=:*'.includes(kachel(x, y - 1))) return { x, y }; }
     return null; },
   lage() { const r = cv.getBoundingClientRect(), q = (id) => { const e = document.getElementById(id), b = e.getBoundingClientRect(); return getComputedStyle(e).display === 'none' || b.width === 0 ? null : [Math.round(b.left), Math.round(b.top), Math.round(b.right), Math.round(b.bottom)]; };
     return { bild: [Math.round(r.left), Math.round(r.top), Math.round(r.right), Math.round(r.bottom)], kreuz: getComputedStyle(document.querySelector('.kreuz')).display !== 'none', a: q('ta'), b: q('tb'), m: q('tm'), hinweis: q('hinweis'), fenster: [innerWidth, innerHeight] }; },
@@ -117,20 +117,19 @@ async def main():
             await pg.evaluate("druck('m', true)"); await bilder(2); await pg.evaluate("druck('m', false)"); await bilder(4)
             genau = await pg.evaluate("tippGenau(12)")
             pos = lambda lx, ly: (bx0 + lx / 240 * (bx1 - bx0), by0 + ly / 160 * (by1 - by0))
-            zeichen = pos(190, 4 + 5 + 4 * 12 + 6)                               # fuenfter Eintrag: Zeichen
+            zeichen = pos(160, 60)                               # fuenfter Eintrag: Zeichen
             await finger('touchStart', [zeichen]); await finger('touchEnd', []); await bilder(6)
             zeiger = await pg.evaluate("UI[UI.length - 1].zeiger ? UI[UI.length - 1].zeiger() : -1")
-            if not genau: await finger('touchStart', [zeichen]); await finger('touchEnd', []); await bilder(6)
             oben = await pg.evaluate("UI.length ? (UI[UI.length - 1].merk || 'wahl') : ''")
-            melde(oben.startswith('text:Du hast noch kein Zeichen') and (genau or zeiger == 4), name + ' Menue tippen', {'sofort': genau, 'oben': oben[:34]})
-            for _ in range(6):                                                    # Text wegtippen, bis das Menue wieder oben liegt
+            melde(oben == 'zeichen', name + ' Menue tippen', {'sofort': genau, 'oben': oben[:34]})
+            await pg.evaluate("druck('b', true)"); await bilder(2); await pg.evaluate("druck('b', false)"); await bilder(6)
+            for _ in range(0):
                 if not (await pg.evaluate("UI.length ? (UI[UI.length - 1].merk || 'wahl') : ''")).startswith('text:'): break
                 await finger('touchStart', [pos(60, 130)]); await finger('touchEnd', []); await bilder(8)
             # Beutel: der erste Tipp zeigt die Beschreibung, der zweite waehlt
-            beutel = pos(190, 4 + 5 + 2 * 12 + 6)
+            beutel = pos(210, 24)
             await finger('touchStart', [beutel]); await finger('touchEnd', []); await bilder(6)
-            if not genau: await finger('touchStart', [beutel]); await finger('touchEnd', []); await bilder(6)
-            zweite = pos(60, 14 + 5 + 12 + 6)
+            zweite = pos(150, 57)
             await finger('touchStart', [zweite]); await finger('touchEnd', []); await bilder(6)
             nachEins = await pg.evaluate("(window.__f = UI[UI.length - 1], { n: UI.length, zeiger: UI[UI.length - 1].zeiger ? UI[UI.length - 1].zeiger() : -1 })")
             await finger('touchStart', [zweite]); await finger('touchEnd', []); await bilder(6)
@@ -140,9 +139,9 @@ async def main():
             await pg.evaluate("UI.length = 0; sperre = 0"); await bilder(3)
             await pg.evaluate("druck('m', true)"); await bilder(2); await pg.evaluate("druck('m', false)"); await bilder(4)
             await finger('touchStart', [(mx, my)]); await finger('touchMove', [(mx, my + 30)]); await bilder(6)
-            z1 = await pg.evaluate("UI[UI.length - 1].zeiger()"); await bilder(30)
+            z1 = await pg.evaluate("UI[UI.length - 1].zeiger()"); await bilder(24)
             z2 = await pg.evaluate("UI[UI.length - 1].zeiger()"); await finger('touchEnd', []); await bilder(4)
-            melde(z1 == 1 and 3 <= z2 <= 5, name + ' Menue ziehen', {'nachKurz': z1, 'nachHalten': z2})
+            melde(z1 == 3 and z2 != z1, name + ' Menue ziehen', {'nachKurz': z1, 'nachHalten': z2})
             await pg.evaluate("UI.length = 0; sperre = 0"); await bilder(3)
 
             # ---------- Kreuz zuschalten ----------

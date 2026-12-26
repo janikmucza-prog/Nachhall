@@ -164,6 +164,13 @@ function baueBaeume() {
   }
 }
 function baumNr(x, y) { const z = hashI(x, y, 5); if (z < 0.16) return 4 + Math.floor(hashI(x, y, 9) * 3); if (z < 0.28) return 7 + Math.floor(hashI(x, y, 8) * 2); if (z < 0.36) return 9 + Math.floor(hashI(x, y, 4) * 3); return Math.floor(hashI(x, y, 9) * 4); }
+const KRONEN = new WeakMap();
+function kronenStueck(b, h) {
+  let c = KRONEN.get(b); if (c) return c;
+  c = document.createElement('canvas'); c.width = b.width; c.height = Math.max(h, Math.round(b.height * 0.62));
+  const g = c.getContext('2d'); g.imageSmoothingEnabled = false; g.drawImage(b, 0, 0, b.width, h, 0, 0, b.width, h);
+  KRONEN.set(b, c); return c;
+}
 function baumDing(x, y, tiefe) {
   const b = BAUM[Math.min(2, tiefe)][baumNr(x, y)], bx = x * K2 + 16 - (b.width >> 1) + Math.round((hashI(x, y, 3) - 0.5) * 2), by = y * K2 + 31;
   return { y: y * K2 + 31, x: bx, t: by - b.height, b, s: [x * K2 + 18, by + 2, 14 + Math.min(2, tiefe) * 3] };
@@ -826,12 +833,14 @@ function zeichneKarte(X, k, kx, ky, vw, vh, nr, bew, dunkel, danach) {
     for (let y = 0; y < k.h; y++) for (let x = 0; x < k.w; x++) {
       if (k.z[y][x] !== '#') continue;
       const rand = y <= 1 || x <= 1 || y >= k.h - 2 || x >= k.w - 2;
-      if (!rand || amAusgang(k, x, y) || baumTrifftHaus(x, y, 1, kt.kaesten || [])) continue;
+      if (!rand || amAusgang(k, x, y)) continue;
+      if (y > 0 && baumTrifftHaus(x, y, 1, kt.kaesten || [])) continue;
       const kr = baumDing(x, y, 2);
       kr.t += y <= 1 ? 28 : y >= k.h - 2 ? 8 : 14;
       kr.y += 10; sicht.push(kr);
-      if (y === 0 || y === 1) {
-        for (const off of [36, 48]) { const kr2 = baumDing(x, 0, 2); kr2.t += off; kr2.x += ((x + off) & 1) ? 8 : -8; kr2.y = 20 + off; sicht.push(kr2); }
+      if (y === 0) {
+        const krone = (dy, dx) => { const b = baumDing(x, 0, 2).b, h = Math.round(b.height * 0.62), c = kronenStueck(b, h); sicht.push({ y: 8 + dy, x: x * K2 + 16 - (b.width >> 1) + dx, t: dy - 10, b: c }); };
+        krone(0, (x & 1) ? 8 : -6); krone(12, (x & 1) ? -7 : 9); krone(22, (x & 1) ? 5 : -5);
       }
     }
   }
@@ -900,67 +909,75 @@ function figurBild(look) {
   const ton = (hex, f) => { const n = parseInt(hex.slice(1), 16), q = (v) => Math.max(0, Math.min(255, Math.round(v * f))); return '#' + [q(n >> 16), q((n >> 8) & 255), q(n & 255)].map(v => v.toString(16).padStart(2, '0')).join(''); };
   const blatt = document.createElement('canvas'); blatt.width = FIG_W * 12; blatt.height = FIG_H;
   const BX = blatt.getContext('2d'); BX.imageSmoothingEnabled = false;
-  const kopf = (x, y, cx, cy, rx, ry) => { const dx = (x + 0.5 - cx) / rx, dy = (y + 0.5 - cy) / ry; return dx * dx + dy * dy <= 1; };
   for (let d = 0; d < 4; d++) for (let fr = 0; fr < FIG_FRAMES; fr++) {
     const c = document.createElement('canvas'); c.width = FIG_PX; c.height = FIG_PY; const x = c.getContext('2d');
     x.imageSmoothingEnabled = false;
-    const px = (a, b, col) => { x.fillStyle = col; x.fillRect(a, b, 1, 1); };
+    const px = (a, b, col) => { if (a < 0 || b < 0 || a >= FIG_PX || b >= FIG_PY) return; x.fillStyle = col; x.fillRect(a, b, 1, 1); };
     const re = (a, b, w, h, col) => { x.fillStyle = col; x.fillRect(a, b, w, h); };
-    const haut = L.haut, haut2 = ton(haut, 0.86), haut3 = ton(haut, 0.74), haar = L.haar, haar2 = ton(haar, 1.28), haar3 = ton(haar, 0.72);
-    const hemd = L.hemd, hemd2 = ton(hemd, 1.18), hemd3 = ton(hemd, 0.74), hose = L.hose, hose2 = ton(hose, 0.78);
-    const schuh = '#3a2a22', schuh2 = '#5a4030', auge = '#2a2030', iris = '#6a5848';
+    const ell = (cx, cy, rx, ry, col) => { for (let yy = Math.floor(cy - ry); yy <= Math.ceil(cy + ry); yy++) for (let xx = Math.floor(cx - rx); xx <= Math.ceil(cx + rx); xx++) { const dx = (xx + 0.5 - cx) / rx, dy = (yy + 0.5 - cy) / ry; if (dx * dx + dy * dy <= 1) px(xx, yy, col); } };
+    const haut = L.haut, haut2 = ton(haut, 0.88), haut3 = ton(haut, 0.74), wange = '#e8a090';
+    const haar = L.haar, haar2 = ton(haar, 1.32), haar3 = ton(haar, 0.7);
+    const hemd = L.hemd, hemd2 = ton(hemd, 1.16), hemd3 = ton(hemd, 0.72), hose = L.hose, hose2 = ton(hose, 0.76), hose3 = ton(hose, 1.12);
+    const schuh = '#3a281c', schuh2 = '#5a4030', auge = '#241c28', iris = '#6d7ea8';
     const seit = d > 1, li = d === 2, vorn = d === 0, schritt = fr === 0 ? 0 : fr === 1 ? -1 : 1;
-    const cx = 12;
+    const cx = seit ? (li ? 11.2 : 12.8) : 12;
     if (!seit) {
-      const ly = 21 + (schritt < 0 ? 1 : 0), ry = 21 + (schritt > 0 ? 1 : 0);
-      re(8, ly, 3, 4, hose); re(13, ry, 3, 4, hose); px(8, ly, ton(hose, 1.15)); px(15, ry, hose2);
-      re(8, ly + 4, 3, 2, schuh); re(13, ry + 4, 3, 2, schuh2); px(8, ly + 4, '#c8b090');
+      const ly = 21 + (schritt < 0 ? 2 : 0), ry = 21 + (schritt > 0 ? 2 : 0);
+      re(8, ly, 3, 4, hose); re(13, ry, 3, 4, hose2); px(8, ly, hose3); px(15, ry + 1, hose2);
+      re(7, ly + 4, 4, 2, schuh); re(13, ry + 4, 4, 2, schuh2); px(8, ly + 4, '#d8c4a0');
+      if (schritt) { re(schritt < 0 ? 13 : 8, 25, 3, 1, hose2); }
     } else {
-      const hx = li ? -1 : 1, vor = 10 + schritt * hx, zur = 10 - schritt * hx;
-      re(vor, 21, 3, 4, hose); re(zur, 21, 3, 4, hose2);
-      re(vor + (li ? -1 : 1), 25, 4, 2, schuh); re(zur, 25, 3, 2, schuh2);
+      const hx = li ? -1 : 1, vor = 10 + schritt * hx, zur = 11 - schritt * hx;
+      re(vor, 22, 3, 3, hose); re(zur, 22, 3, 3, hose2);
+      re(vor + (li ? -1 : 0), 25, 4, 2, schuh); re(zur, 25, 3, 2, schuh2);
     }
-    re(7, 14, 10, 7, hemd); re(7, 14, 2, 7, hemd2); re(15, 14, 2, 7, hemd3); re(8, 20, 8, 1, hemd3);
-    re(10, 13, 4, 1, haut2); re(10, 14, 4, 1, hemd2);
-    if (vorn) { re(11, 15, 2, 5, hemd3); px(12, 16, '#f0d060'); }
-    if (L.lang) { re(7, 19, 10, 3, ton(hemd, 0.88)); re(8, 22, 8, 1, ton(hemd, 0.8)); }
+    ell(cx, 18.2, 5.2, 3.4, hemd); re(Math.round(cx) - 4, 16, 8, 5, hemd);
+    re(Math.round(cx) - 4, 16, 2, 5, hemd2); re(Math.round(cx) + 2, 16, 2, 5, hemd3);
+    re(Math.round(cx) - 3, 20, 6, 1, hemd3);
+    px(Math.round(cx) - 1, 15, haut2); px(Math.round(cx), 15, haut);
+    if (vorn) { re(11, 17, 2, 3, hemd3); px(12, 17, '#f2d56a'); }
+    if (L.lang) { ell(cx, 21.4, 5.6, 2.2, ton(hemd, 0.9)); re(Math.round(cx) - 5, 20, 10, 2, ton(hemd, 0.84)); }
     if (!seit) {
-      const la = 14 + (schritt > 0 ? -1 : 0), ra = 14 + (schritt < 0 ? -1 : 0);
-      re(4, la, 3, 4, hemd2); re(17, ra, 3, 4, hemd3);
-      re(4, la + 4, 3, 2, haut); re(17, ra + 4, 3, 2, haut);
-      px(4, la + 5, haut2); px(19, ra + 5, haut3);
+      const la = 16 + (schritt > 0 ? -2 : schritt < 0 ? 1 : 0), ra = 16 + (schritt < 0 ? -2 : schritt > 0 ? 1 : 0);
+      re(4, la, 2, 4, hemd2); re(18, ra, 2, 4, hemd3);
+      re(4, la + 4, 2, 2, haut); re(18, ra + 4, 2, 2, haut2);
+      px(4, la, hemd2); px(19, ra + 3, hemd3);
     } else {
-      const ax = 9 + schritt * (li ? -1 : 1);
-      re(ax, 15, 3, 4, hemd3); re(ax, 19, 3, 2, haut);
+      const ax = Math.round(cx) + (li ? -1 : 0) + schritt * (li ? -1 : 1);
+      re(ax, 16, 2, 4, seit && li ? hemd2 : hemd3); re(ax, 20, 2, 2, haut);
     }
-    for (let yy = 2; yy <= 13; yy++) for (let xx = 4; xx <= 19; xx++) if (kopf(xx, yy, cx, 8, 6.3, 5.6)) px(xx, yy, haut);
-    for (let yy = 10; yy <= 13; yy++) for (let xx = 7; xx <= 16; xx++) if (kopf(xx, yy, cx, 8.4, 5.2, 4.6)) px(xx, yy, yy > 11 ? haut2 : haut);
-    px(8, 11, haut2); px(15, 11, haut3); px(11, 12, haut2); px(12, 12, haut3);
+    ell(cx, 9.1, 7.1, 6.3, haut);
+    ell(cx, 11.4, 5.4, 3.6, haut2);
+    ell(cx, 8.6, 6.4, 5.2, haut);
+    px(Math.round(cx) - 4, 12, haut2); px(Math.round(cx) + 4, 12, haut3);
+    px(Math.round(cx) - 1, 13, haut2); px(Math.round(cx), 13, haut3);
     if (vorn) {
-      for (let yy = 1; yy <= 7; yy++) for (let xx = 5; xx <= 18; xx++) if (kopf(xx, yy, cx, 6.2, 6.6, 4.8) && yy < 6) px(xx, yy, yy < 3 ? haar2 : haar);
-      re(6, 5, 3, 3, haar); re(15, 5, 3, 3, haar3); re(8, 5, 3, 2, haar); re(13, 5, 3, 2, haar3);
-      px(7, 6, haar); px(16, 6, haar3); px(10, 6, haar2); px(13, 6, haar);
-      if (L.lang) { re(5, 6, 2, 8, haar); re(17, 6, 2, 8, haar3); re(6, 13, 2, 2, haar); re(16, 13, 2, 2, haar3); }
-      re(8, 7, 2, 3, auge); re(14, 7, 2, 3, auge); px(8, 7, '#ffffff'); px(14, 7, '#ffffff'); px(9, 8, iris); px(15, 8, iris);
-      px(7, 10, '#e8a090'); px(16, 10, '#e8a090');
+      ell(cx, 6.4, 7.3, 4.6, haar); ell(cx, 5.2, 6.4, 3.4, haar2);
+      re(6, 6, 3, 3, haar); re(15, 6, 3, 3, haar3); px(8, 8, haar); px(11, 8, haar2); px(14, 8, haar); px(16, 7, haar3);
+      px(5, 8, haar); px(18, 8, haar3); px(7, 7, haar2); px(12, 7, haar);
+      if (L.lang) { re(4, 8, 2, 8, haar); re(18, 8, 2, 8, haar3); px(5, 15, haar); px(18, 15, haar3); re(5, 14, 2, 2, haar); re(17, 14, 2, 2, haar3); }
+      re(9, 9, 2, 3, auge); re(13, 9, 2, 3, auge);
+      px(9, 9, '#f7f4ee'); px(13, 9, '#f7f4ee'); px(10, 10, iris); px(14, 10, iris);
+      px(8, 12, wange); px(15, 12, wange);
     } else if (d === 1) {
-      for (let yy = 1; yy <= 12; yy++) for (let xx = 5; xx <= 18; xx++) if (kopf(xx, yy, cx, 7.2, 6.7, 5.6)) px(xx, yy, yy < 4 ? haar2 : haar);
-      re(6, 8, 2, 4, haar3); re(16, 8, 2, 4, haar);
-      if (L.lang) { re(6, 10, 12, 4, haar); re(16, 12, 2, 4, haar3); }
+      ell(cx, 8.2, 7.3, 6.2, haar); ell(cx, 6.2, 6.2, 3.6, haar2);
+      re(6, 10, 2, 4, haar3); re(16, 10, 2, 4, haar);
+      if (L.lang) { re(6, 12, 12, 4, haar); re(16, 14, 2, 3, haar3); }
     } else {
-      for (let yy = 1; yy <= 7; yy++) for (let xx = 5; xx <= 18; xx++) if (kopf(xx, yy, cx + (li ? -0.4 : 0.4), 6.2, 6.4, 4.8) && yy < 6) px(xx, yy, haar);
-      re(li ? 13 : 6, 5, 4, 5, haar); re(li ? 6 : 15, 6, 2, 4, haar3);
-      if (L.lang) re(li ? 14 : 6, 8, 3, 7, haar);
-      const ex = li ? 8 : 13; re(ex, 7, 2, 3, auge); px(ex, 7, '#ffffff'); px(ex + 1, 8, iris);
-      px(li ? 8 : 15, 10, '#e8a090');
+      ell(cx, 6.6, 6.8, 4.6, haar); ell(cx + (li ? -0.6 : 0.6), 5.4, 5.6, 3.2, haar2);
+      re(li ? 14 : 6, 7, 3, 5, haar); re(li ? 6 : 15, 8, 2, 4, haar3);
+      if (L.lang) re(li ? 15 : 6, 9, 2, 7, haar);
+      const ex = li ? 8 : 13; re(ex, 9, 2, 3, auge); px(ex, 9, '#f7f4ee'); px(ex + (li ? 0 : 1), 10, iris);
+      px(li ? 7 : 16, 12, wange);
     }
     if (L.hut) {
-      const U = L.hut, U2 = ton(U, 1.22), U3 = ton(U, 0.7);
-      re(4, 5, 16, 2, U); re(5, 6, 14, 1, U3); re(7, 1, 10, 4, U); re(8, 1, 6, 1, U2); re(7, 4, 10, 1, U3);
-      re(3, 6, 3, 1, U); re(18, 6, 3, 1, U3); px(9, 2, U2);
+      const U = L.hut, U2 = ton(U, 1.24), U3 = ton(U, 0.68);
+      ell(cx, 4.4, 6.2, 3.3, U); ell(cx, 3.2, 4.6, 2.2, U2);
+      re(Math.round(cx) - 8, 6, 16, 1, U); re(Math.round(cx) - 7, 7, 14, 1, U3);
+      px(Math.round(cx) - 8, 6, U3); px(Math.round(cx) + 7, 6, U3); px(Math.round(cx) - 2, 2, U2);
+      if (seit) { re(li ? 3 : 14, 6, 7, 1, U); px(li ? 3 : 20, 6, U3); }
     }
-    const um = L.hut ? '#3a2418' : '#2c2438';
-    const fertig = umriss(c, um);
+    const fertig = umriss(c, L.hut ? '#3a2418' : '#2a2434');
     BX.drawImage(fertig, 0, 0, FIG_PX, FIG_PY, (d * FIG_FRAMES + fr) * FIG_W, 0, FIG_W, FIG_H);
   }
   FIGUR_CACHE[key] = blatt; return blatt;
