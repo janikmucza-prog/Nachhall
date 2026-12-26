@@ -353,6 +353,91 @@ function hochFeld(m, ox, oy, seed, nurVorn) {
     hochHalm(m, ox + 1 + s * 8 + z * 4, oy + 7 + reihe * 7 + Math.round(zx * 3), Math.floor(z * 5 + s + reihe));
   }
 }
+function stegArt(at, x, y) { return at(x, y) === 'B'; }
+function stegLand(ch) { return ch === '=' || ch === ':' || ch === '.' || ch === 'D'; }
+function stegSpanne(at, x, y, dx, dy) {
+  let vor = 0, nach = 0;
+  while (stegArt(at, x - dx * (vor + 1), y - dy * (vor + 1))) vor++;
+  while (stegArt(at, x + dx * (nach + 1), y + dy * (nach + 1))) nach++;
+  return [vor, vor + nach + 1];
+}
+function maleSteg(m, x, y, at) {
+  const ox = x * K2, oy = y * K2;
+  const nB = stegArt(at, x, y - 1), sB = stegArt(at, x, y + 1), wB = stegArt(at, x - 1, y), eB = stegArt(at, x + 1, y);
+  const nL = stegLand(at(x, y - 1)), sL = stegLand(at(x, y + 1)), wL = stegLand(at(x - 1, y)), eL = stegLand(at(x + 1, y));
+  const quer = (wB || eB || wL || eL) && !(nB || sB) && !((nL || sL) && !(wB || eB));
+  const holz = '#6a4428', plankA = '#c49658', plankB = '#b48448', licht = '#e0b878', fuge = '#5a3a1e', pfahl = '#5a3a22', pfahlH = '#8a6238', seil = '#e4d2a4', seilD = '#c4b088';
+  m.re(ox, oy, 32, 32, holz);
+  if (!quer) {
+    const links = wB ? 0 : 3, rechts = eB ? 32 : 29;
+    for (let q = 0; q < 32; q += 5) {
+      const ton = ((q / 5) | 0) % 2 ? plankA : plankB;
+      m.re(ox + links, oy + q, rechts - links, 4, ton);
+      m.re(ox + links, oy + q, rechts - links, 1, licht);
+      m.re(ox + links, oy + q + 4, rechts - links, 1, fuge);
+      if (!wB) m.px(ox + links + 1, oy + q + 2, '#8a5a30');
+      if (!eB) m.px(ox + rechts - 2, oy + q + 2, '#8a5a30');
+    }
+    const [vor, lang] = stegSpanne(at, x, y, 0, 1);
+    const seilY = (q) => Math.round(Math.sin(((vor * 32 + q) / Math.max(1, lang * 32 - 1)) * Math.PI) * 4);
+    if (!wB) {
+      m.re(ox, oy, 3, 32, pfahl); m.re(ox, oy, 1, 32, pfahlH); m.re(ox + 2, oy, 1, 32, '#3e2814');
+      if (!nB) { m.re(ox - 1, oy, 5, 4, '#3e2814'); m.re(ox, oy, 3, 2, '#c4a46a'); m.px(ox + 1, oy + 1, '#2e7a44'); }
+      if (!sB) { m.re(ox - 1, oy + 28, 5, 4, '#3e2814'); m.re(ox, oy + 30, 3, 2, '#c4a46a'); }
+      for (let q = 0; q < 32; q++) { const sag = seilY(q); m.px(ox + 2, oy + q, seil); m.px(ox + 3, oy + Math.min(31, 5 + sag), seilD); if ((q + vor) % 7 === 0) m.px(ox + 3, oy + q, '#f0e4c4'); }
+    }
+    if (!eB) {
+      m.re(ox + 29, oy, 3, 32, pfahl); m.re(ox + 31, oy, 1, 32, pfahlH); m.re(ox + 29, oy, 1, 32, '#3e2814');
+      if (!nB) { m.re(ox + 28, oy, 5, 4, '#3e2814'); m.re(ox + 29, oy, 3, 2, '#c4a46a'); m.px(ox + 30, oy + 1, '#2e7a44'); }
+      if (!sB) { m.re(ox + 28, oy + 28, 5, 4, '#3e2814'); m.re(ox + 29, oy + 30, 3, 2, '#c4a46a'); }
+      for (let q = 0; q < 32; q++) { const sag = seilY(q); m.px(ox + 29, oy + q, seil); m.px(ox + 28, oy + Math.min(31, 5 + sag), seilD); if ((q + vor) % 7 === 0) m.px(ox + 28, oy + q, '#f0e4c4'); }
+    }
+  } else {
+    const oben = nB ? 0 : 3, unten = sB ? 32 : 29;
+    for (let q = 0; q < 32; q += 5) {
+      const ton = ((q / 5) | 0) % 2 ? plankA : plankB;
+      m.re(ox + q, oy + oben, 4, unten - oben, ton);
+      m.re(ox + q, oy + oben, 1, unten - oben, licht);
+      m.re(ox + q + 4, oy + oben, 1, unten - oben, fuge);
+    }
+    const [vor, lang] = stegSpanne(at, x, y, 1, 0);
+    const seilY = (q) => Math.round(Math.sin(((vor * 32 + q) / Math.max(1, lang * 32 - 1)) * Math.PI) * 3);
+    if (!nB) {
+      m.re(ox, oy, 32, 3, pfahl); m.re(ox, oy, 32, 1, pfahlH);
+      for (let q = 0; q < 32; q++) { const sag = seilY(q); m.px(ox + q, oy + 2, seil); m.px(ox + q, oy + Math.min(31, 4 + sag), seilD); }
+      if (!wB) { m.re(ox, oy - 1, 4, 5, '#3e2814'); m.re(ox, oy, 3, 2, '#c4a46a'); }
+      if (!eB) { m.re(ox + 28, oy - 1, 4, 5, '#3e2814'); m.re(ox + 29, oy, 3, 2, '#c4a46a'); }
+    }
+    if (!sB) {
+      m.re(ox, oy + 29, 32, 3, pfahl); m.re(ox, oy + 31, 32, 1, '#3e2814');
+      for (let q = 0; q < 32; q++) { const sag = seilY(q); m.px(ox + q, oy + 29, seil); m.px(ox + q, oy + Math.max(0, 27 - sag), seilD); }
+      if (at(x, y + 1) === '~') {
+        m.re(ox + 5, oy + 30, 3, 8, '#4a301c'); m.re(ox + 5, oy + 30, 1, 8, '#7a5430');
+        m.re(ox + 24, oy + 30, 3, 8, '#3e2814'); m.re(ox + 24, oy + 30, 1, 8, '#6a4a2c');
+        m.re(ox + 4, oy + 36, 5, 1, '#1a5060'); m.re(ox + 23, oy + 36, 5, 1, '#1a5060');
+      }
+    }
+  }
+  if (at(x, y + 1) === '~') { m.x.fillStyle = 'rgba(10,36,48,0.28)'; m.x.fillRect(ox + 1, oy + 32, 30, 5); }
+  if (at(x - 1, y) === '~' && !wB) { m.x.fillStyle = 'rgba(10,36,48,0.22)'; m.x.fillRect(ox - 4, oy + 2, 4, 28); }
+  if (at(x + 1, y) === '~' && !eB) { m.x.fillStyle = 'rgba(10,36,48,0.22)'; m.x.fillRect(ox + 32, oy + 2, 4, 28); }
+}
+function maleAnleger(m, ox, oy) {
+  m.re(ox + 2, oy + 18, 28, 12, '#8a8474');
+  m.re(ox + 2, oy + 18, 28, 2, '#c8c0ae');
+  m.re(ox + 2, oy + 28, 28, 2, '#5e5a52');
+  for (let i = 4; i < 28; i += 7) { m.re(ox + i, oy + 20, 6, 8, hashI(ox + i, oy, 4) < 0.5 ? '#9a9484' : '#7a7468'); m.px(ox + i + 1, oy + 21, '#d4d0c4'); }
+  m.re(ox + 4, oy + 16, 24, 3, '#b48448'); m.re(ox + 4, oy + 16, 24, 1, '#e0b878');
+}
+function maleSchilf(m, x, y, hoch) {
+  m.re(x, y - hoch, 1, hoch, '#2a6a38'); m.px(x, y - hoch, '#6cbc62');
+  m.re(x + 2, y - hoch + 3, 1, hoch - 2, '#1f5c34'); m.px(x + 2, y - hoch + 3, '#4ea056');
+  m.px(x + 1, y - 2, '#3e8a48'); m.re(x - 1, y - 1, 4, 2, '#245c34');
+}
+function maleLilie(m, x, y) {
+  m.el(x, y, 5, 2.4, '#2e7a48'); m.el(x - 1, y - 1, 3.2, 1.6, '#4ea056'); m.px(x + 1, y - 1, '#8ed878');
+  m.px(x + 3, y, '#1f5c34'); m.px(x - 3, y + 1, '#246040');
+}
 function bodenSchmuck(k, X, at) {
   const m = malAuf(X, 5);
   for (let y = 0; y < k.h; y++) for (let x = 0; x < k.w; x++) {
@@ -383,13 +468,7 @@ function bodenSchmuck(k, X, at) {
     const ch = k.z[y][x], ox = x * K2, oy = y * K2;
     if (ch === ',') { m.x.fillStyle = 'rgba(16,62,32,0.12)'; m.x.fillRect(ox + 1, oy + 2, 30, 28); hochFeld(m, ox, oy, (x * 131 + y * 17) % 16, false); }
     else if (ch === 'B') {
-      m.re(ox + 3, oy, 26, 32, '#6a4428');
-      for (let q = 0; q < 32; q += 6) { m.re(ox + 5, oy + q, 22, 5, ((q / 6) | 0) % 2 ? '#c49658' : '#b48448'); m.re(ox + 5, oy + q, 22, 1, '#e0b878'); m.re(ox + 5, oy + q + 5, 22, 1, '#5a3a1e'); }
-      for (const a of [2, 27]) {
-        m.re(ox + a, oy, 3, 32, '#5a3a22'); m.re(ox + a, oy, 1, 32, '#8a6238');
-        m.re(ox + a - 1, oy + 2, 5, 3, '#3e2814'); m.re(ox + a, oy + 2, 3, 1, '#c4a46a');
-      }
-      for (let q = 0; q < 32; q++) { const sag = Math.round(Math.sin(q / 31 * Math.PI) * 3); m.px(ox + 3, oy + q, '#d8c49a'); m.px(ox + 28, oy + q, '#c4b088'); m.px(ox + 4, oy + 6 + sag, '#e8d8b0'); m.px(ox + 27, oy + 6 + sag, '#d8c8a0'); }
+      maleSteg(m, x, y, at);
     } else if (ch === 'L') {
       m.re(ox, oy + 8, 32, 18, '#6e5234'); for (let q = 11; q < 26; q += 4) { m.re(ox, oy + q, 32, 1, '#4e3a22'); m.re(ox, oy + q + 1, 32, 1, '#8e6c42'); m.px(ox + ((q * 3) % 28), oy + q + 2, '#a88858'); }
       for (let i = 0; i < 32; i++) m.re(ox + i, oy + 6 + ((i * 5 + x) % 3), 1, 4, i % 4 ? '#4ea056' : '#86cc6c');
@@ -429,12 +508,20 @@ function bodenSchmuck(k, X, at) {
       if (at(x - 1, y) === ':') m.re(ox, oy, 3, 32, '#c9c2b2');
       if (at(x + 1, y) === ':') m.re(ox + 29, oy, 3, 32, '#c9c2b2');
     }
-    if (ch === 'B') {
-      if (at(x, y - 1) !== 'B') { m.re(ox + 4, oy, 24, 3, '#c49658'); m.re(ox + 4, oy, 24, 1, '#e0b878'); }
-      if (at(x, y + 1) !== 'B') { m.re(ox + 4, oy + 29, 24, 3, '#b48448'); }
-    }
     if (ort === 'Dickichtweg' && (ch === '.' || ch === ',')) { m.px(ox + 6, oy + 8, '#1a4a30'); m.px(ox + 20, oy + 18, '#143828'); if (hashI(x, y, 12) < 0.35) { m.re(ox + 14, oy + 4, 1, 10, '#2a6a3c'); m.px(ox + 15, oy + 8, '#4e9a52'); } }
-    if (ort === 'Lianenfurt' && (ch === ':' || ch === '.') && (at(x, y + 1) === '~' || at(x, y - 1) === '~')) { m.px(ox + 4, oy + 28, '#3e8a52'); m.px(ox + 18, oy + 4, '#2e7040'); m.re(ox + 8, oy + 26, 6, 2, '#6a8a58'); }
+    if (ort === 'Lianenfurt' && (ch === ':' || ch === '=' || ch === '.') && (at(x, y + 1) === '~' || at(x, y + 1) === 'B' || at(x, y - 1) === '~' || at(x, y - 1) === 'B')) {
+      if (at(x, y + 1) === 'B' || at(x, y - 1) === 'B') maleAnleger(m, ox, oy);
+      if (at(x, y + 1) === '~' || at(x, y - 1) === '~') {
+        maleSchilf(m, ox + 3, oy + (at(x, y + 1) === '~' ? 30 : 8), 11 + (hashI(x, y, 3) * 5 | 0));
+        if (hashI(x, y, 8) < 0.7) maleSchilf(m, ox + 22, oy + (at(x, y + 1) === '~' ? 29 : 10), 9 + (hashI(x, y, 6) * 4 | 0));
+        m.re(ox + 10, oy + 26, 7, 2, '#6a8a58'); m.px(ox + 12, oy + 25, '#8aaa68');
+      }
+    }
+    if (ort === 'Lianenfurt' && ch === '~') {
+      if (at(x, y - 1) !== '~' && at(x, y - 1) !== 'B' && hashI(x, y, 14) < 0.55) maleLilie(m, ox + 10 + (hashI(x, y, 15) * 10 | 0), oy + 8);
+      if (at(x, y + 1) !== '~' && at(x, y + 1) !== 'B' && hashI(x, y, 16) < 0.5) maleLilie(m, ox + 8 + (hashI(x, y, 17) * 12 | 0), oy + 22);
+      if ((at(x - 1, y) === 'B' || at(x + 1, y) === 'B') && hashI(x, y, 18) < 0.45) maleLilie(m, ox + 14, oy + 16);
+    }
   }
 }
 function dschungelLicht(k, X) {
@@ -679,6 +766,111 @@ function zubehoer(name, v) {
   }
   ZUBEHOER[key] = umriss(m.c, kontur); return ZUBEHOER[key];
 }
+function bootBild(v) {
+  const key = 'boot' + (v || 0); if (ZUBEHOER[key]) return ZUBEHOER[key];
+  const art = v || 0, spiegel = art & 1, mahag = art & 2;
+  const W = 92, Hh = 46, m = mal(W, Hh, 41 + art);
+  const H = mahag ? ['#2a140c', '#5a2a1c', '#7c3e28', '#a85638', '#d07850'] : ['#2a1a0e', '#5a3a1c', '#7e5428', '#a87438', '#d4a056'];
+  const innen = mahag ? '#3e2016' : '#3e2a16', bank = mahag ? '#d09060' : '#e0b46a', bankH = mahag ? '#f0c090' : '#f6d898';
+  const cx = 46;
+  for (let y = 32; y <= 42; y++) {
+    const t = (y - 32) / 10, hw = Math.round(34 - t * 10);
+    m.re(cx - hw, y, hw * 2, 1, t < 0.4 ? '#154858' : '#113c4a');
+    if ((y & 1) === 0) { m.re(cx - hw + 6, y, 9, 1, '#3a96a6'); m.re(cx + 8, y, 8, 1, '#2a7e90'); }
+  }
+  const halb = (y) => {
+    if (y <= 0) return 2;
+    if (y === 1) return 6;
+    if (y === 2) return 11;
+    if (y === 3) return 16;
+    if (y === 4) return 21;
+    if (y >= 20) return 3;
+    if (y === 19) return 8;
+    if (y === 18) return 13;
+    if (y === 17) return 18;
+    if (y === 16) return 23;
+    return 28 - Math.abs(y - 10);
+  };
+  for (let y = 0; y <= 20; y++) {
+    const hw = halb(y), yy = 7 + y, x0 = cx - hw, x1 = cx + hw;
+    for (let x = x0; x <= x1; x++) {
+      const kante = x <= x0 + 1 || x >= x1 - 1;
+      const deck = y <= 3 || y >= 17;
+      let col;
+      if (kante || y === 0 || y === 20) col = H[0];
+      else if (deck) col = (x + y) & 1 ? H[3] : H[2];
+      else if (y === 4 || y === 16) col = H[1];
+      else col = innen;
+      if (!kante && !deck && ((x + 2) % 7 === 0)) col = H[1];
+      m.px(spiegel ? W - 1 - x : x, yy, col);
+    }
+  }
+  const re = (x, y, w, h, col) => { if (spiegel) m.re(W - x - w, y, w, h, col); else m.re(x, y, w, h, col); };
+  const px = (x, y, col) => m.px(spiegel ? W - 1 - x : x, y, col);
+  re(22, 13, 18, 3, bank); re(22, 13, 18, 1, bankH); re(23, 15, 16, 1, H[1]);
+  re(52, 15, 16, 3, bank); re(52, 15, 16, 1, bankH); re(53, 17, 14, 1, H[1]);
+  re(30, 12, 28, 1, H[4]); re(32, 20, 24, 1, H[2]);
+  re(26, 11, 2, 16, '#6a4a28'); re(26, 11, 1, 16, '#d4b078');
+  re(24, 10, 7, 2, '#8a6238'); re(24, 10, 7, 1, '#e8c888');
+  re(58, 19, 20, 2, '#7a5228'); re(76, 17, 8, 4, '#b07840'); re(77, 18, 6, 2, '#e0b878'); re(82, 18, 2, 2, '#8a5a30');
+  re(10, 16, 8, 1, '#e4d2a4'); re(7, 14, 4, 2, '#d0bc90'); re(5, 10, 2, 6, '#f0e4c4'); re(4, 6, 2, 5, '#e4d2a4'); re(3, 3, 3, 2, '#c4b088');
+  px(cx, 7, H[4]); px(cx - 1, 8, H[3]); px(cx + 1, 8, H[3]);
+  px(cx, 27, H[1]);
+  ZUBEHOER[key] = umriss(m.c, '#241810'); return ZUBEHOER[key];
+}
+function netzBild(v) {
+  const key = 'netz' + (v || 0); if (ZUBEHOER[key]) return ZUBEHOER[key];
+  const m = mal(46, 58, 61 + (v || 0));
+  m.re(4, 10, 4, 46, '#5a3a22'); m.re(4, 10, 1, 46, '#8a6238'); m.re(7, 10, 1, 46, '#3e2814');
+  m.re(38, 10, 4, 46, '#4a2e1a'); m.re(38, 10, 1, 46, '#7a5430'); m.re(41, 10, 1, 46, '#3e2814');
+  m.re(3, 6, 40, 5, '#8a6238'); m.re(3, 6, 40, 1, '#d4b078'); m.re(3, 10, 40, 1, '#5a3a1e');
+  m.re(2, 5, 6, 3, '#3e2814'); m.re(38, 5, 6, 3, '#3e2814');
+  m.px(6, 8, '#2e7a44'); m.px(39, 8, '#2e7a44');
+  const links = 9, rechts = 36;
+  const bogen = (x, tief) => Math.round(Math.sin((x - links) / (rechts - links) * Math.PI) * tief);
+  for (let x = links; x <= rechts; x++) {
+    const oben = 12 + Math.round(bogen(x, 2) * 0.3), unten = 30 + bogen(x, 16);
+    m.px(x, oben, '#f0e4c4');
+    m.px(x, unten, '#c4a46a'); m.px(x, unten + 1, '#a88858');
+    if ((x - links) % 4 === 0) {
+      for (let y = oben + 1; y < unten; y++) {
+        const zug = Math.round(bogen(x, 3) * ((y - oben) / Math.max(1, unten - oben)));
+        m.px(x, y + zug, (y + x) & 1 ? '#d8c49a' : '#c4b088');
+      }
+    }
+  }
+  for (let k = 0; k < 4; k++) {
+    for (let x = links; x <= rechts; x++) {
+      const y = 16 + k * 5 + bogen(x, 4 + k * 3);
+      m.px(x, y, k & 1 ? '#e8d8b0' : '#d0bc90');
+      if ((x + k) % 5 === 0) m.px(x, y + 1, '#b8a070');
+    }
+  }
+  for (const x of [14, 22, 30]) { const y = 32 + bogen(x, 16); m.px(x, y + 2, '#c4b088'); m.px(x, y + 3, '#a88858'); }
+  m.re(18, 36, 3, 2, '#c47838'); m.px(19, 36, '#e8b060'); m.px(27, 40, '#8aa0a8');
+  ZUBEHOER[key] = umriss(m.c, '#241810'); return ZUBEHOER[key];
+}
+function korbBild(v) {
+  const key = 'korb' + (v || 0); if (ZUBEHOER[key]) return ZUBEHOER[key];
+  const m = mal(22, 20, 71 + (v || 0));
+  if (v) {
+    m.re(4, 6, 14, 12, '#8a6238'); m.re(4, 6, 14, 2, '#c4a46a'); m.re(4, 16, 14, 2, '#5a3a1e');
+    m.re(4, 10, 14, 1, '#6a4a2c'); m.re(4, 13, 14, 1, '#6a4a2c'); m.re(3, 8, 16, 2, '#5a5a62'); m.re(3, 14, 16, 2, '#5a5a62');
+    m.el(11, 6, 7, 2.2, '#c49658'); m.el(11, 6, 4, 1.2, '#6a4428');
+  } else {
+    m.el(11, 12, 9, 6, '#8a6238'); m.el(11, 11, 8, 5, '#c49658'); m.el(11, 10, 6, 3.4, '#6a4428');
+    for (let i = 0; i < 5; i++) m.re(4, 8 + i * 2, 14, 1, i & 1 ? '#a87840' : '#8a5a30');
+    m.re(6, 7, 10, 2, '#e0b878'); m.px(8, 9, '#d07050'); m.px(12, 10, '#c4a060');
+  }
+  ZUBEHOER[key] = umriss(m.c, '#241810'); return ZUBEHOER[key];
+}
+function seilrolleBild() {
+  const key = 'seilrolle'; if (ZUBEHOER[key]) return ZUBEHOER[key];
+  const m = mal(18, 14, 77);
+  m.el(9, 8, 7, 4.4, '#c4b088'); m.el(9, 8, 5, 3, '#e4d2a4'); m.el(9, 8, 2.4, 1.5, '#8a7048');
+  m.px(4, 7, '#f0e4c4'); m.px(13, 9, '#a89068'); m.re(12, 10, 5, 1, '#d8c49a');
+  ZUBEHOER[key] = umriss(m.c, '#241810'); return ZUBEHOER[key];
+}
 const BUSCH = []; function busch(x, y) { if (!BUSCH.length) for (let i = 0; i < 4; i++) BUSCH.push(buschBild(21 + i * 3, i % 2, i === 1 ? 1 : i === 3 ? 2 : 0)); return BUSCH[Math.floor(hashI(x, y, 6) * 4)]; }
 
 const WURZEL_BILD = { c: null };
@@ -818,6 +1010,13 @@ function kartenTeile(k) {
     else if (ch === 'Y') { const o = mitte(zubehoer('bambus'), x, y, 2); o.s = [x * K2 + 16, y * K2 + 29, 12]; d.push(o); }
     else if (ch === 'M') { const o = mitte(zubehoer('stand'), x, y, 1); o.s = [x * K2 + 16, y * K2 + 30, 16]; d.push(o); }
     else if (ch === 'F') d.push(mitte(zubehoer('zaun', (at(x, y - 1) === 'F' ? 1 : 0) | (at(x + 1, y) === 'F' ? 2 : 0) | (at(x, y + 1) === 'F' ? 4 : 0) | (at(x - 1, y) === 'F' ? 8 : 0)), x, y, 1));
+  }
+  if (k.titel === 'Lianenfurt') {
+    const lege = (b, x, y, dy) => { const o = mitte(b, x, y, dy); d.push(o); return o; };
+    for (const [x, y, v, dx] of [[3, 10, 0, 0], [11, 10, 2, 0], [20, 10, 1, 0]]) if (at(x, y) === '~') { const o = lege(bootBild(v), x, y, 6); o.x += dx; }
+    for (const [x, y, v] of [[2, 8, 0], [24, 8, 1], [9, 12, 0], [17, 12, 1], [25, 8, 0]]) if (at(x, y) !== '~' && at(x, y) !== 'B') lege(netzBild(v), x, y, -1);
+    for (const [x, y, v] of [[4, 8, 0], [21, 8, 1], [8, 12, 1], [23, 12, 0]]) if ('=:.'.includes(at(x, y))) lege(korbBild(v), x, y, -2);
+    for (const [x, y] of [[3, 9], [22, 11]]) if (at(x, y) === 'B') lege(seilrolleBild(), x, y, -3);
   }
   if (k.titel === 'Wurzelheim') {
     let x0 = k.w, y0 = k.h, x1 = 0, y1 = 0, hat = false;
