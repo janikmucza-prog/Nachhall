@@ -141,16 +141,29 @@ function beutelSeite() {
     taste(k) { const L = beutelInhalt(B.fach), z = L.length; if (k === 'left') fach(B.fach - 1); else if (k === 'right') fach(B.fach + 1); else if (k === 'b') this.fertig(null); else if (!z) return; else if (k === 'up') { B.i = (B.i + z - 1) % z; ton(76, 0.03, 'square', 0.03); } else if (k === 'down') { B.i = (B.i + 1) % z; ton(76, 0.03, 'square', 0.03); } else if (k === 'a') { klick(); this.fertig(L[B.i]); } },
   });
 }
+// Heilmittel, gleich ob unterwegs oder im Kampf: erst pruefen, dann anwenden
+function hilftNicht(it, k) {
+  if (it.weck) return k.kp > 0 ? 'Das hilft nur besiegten Kreaturen.' : ''; if (k.kp <= 0) return wesenName(k) + ' ist besiegt. Das hilft jetzt nicht.';
+  if (it.heil) return k.kp >= maxKP(k) ? wesenName(k) + ' ist schon gesund.' : ''; if (it.klar) return k.zustand ? '' : wesenName(k) + ' fehlt nichts.'; return 'Das lässt sich hier nicht benutzen.';
+}
+function wendeAn(it, k) { if (it.weck) { k.kp = Math.max(1, Math.floor(maxKP(k) / 2)); k.zustand = null; } else if (it.heil) k.kp = Math.min(maxKP(k), k.kp + it.heil); else if (it.klar) k.zustand = null; }
+// Beutel im Kampf: liefert den Zug oder nichts, wenn man es sich anders ueberlegt
+async function kampfBeutel(wild) {
+  for (; ;) {
+    const id = await beutelSeite(); if (!id) return null; const it = ITEMS[id], sage = (t) => mitKulisse(maleBeutel, () => sag(t));
+    if (it.bind) { if (wild) return { art: 'siegel', id }; await sage('Kreaturen anderer lassen sich nicht binden.'); continue; }
+    if (!(it.heil || it.klar || it.weck)) { await sage('Das hilft im Kampf nicht.'); continue; }
+    const titel = it.name + ' für wen?', n = await teamListe({ titel, start: Math.max(0, SP.team.indexOf(K.ich.k)) }); if (n < 0) continue;
+    const k = SP.team[n], grund = hilftNicht(it, k); if (grund) { await mitKulisse(() => maleTeam(titel, n), () => sag(grund)); continue; } return { art: 'mittel', id, k };
+  }
+}
 async function beutelMenue() {
   for (; ;) {
     const id = await beutelSeite(); if (!id) return; const it = ITEMS[id], sage = (t) => mitKulisse(maleBeutel, () => sag(t));
     if (it.heil || it.klar || it.weck) {
       if (!SP.team.length) { await sage('Du hast noch keine Kreatur dabei.'); continue; }
       const titel = it.name + ' für wen?', n = await teamListe({ titel }); if (n < 0) continue; const k = SP.team[n], amTeam = (t) => mitKulisse(() => maleTeam(titel, n), () => sag(t));
-      if (it.weck) { if (k.kp > 0) { await amTeam('Das hilft nur besiegten Kreaturen.'); continue; } k.kp = Math.floor(maxKP(k) / 2); }
-      else if (k.kp <= 0) { await amTeam(wesenName(k) + ' ist besiegt. Das hilft jetzt nicht.'); continue; }
-      else if (it.heil) { if (k.kp >= maxKP(k)) { await amTeam(wesenName(k) + ' ist schon gesund.'); continue; } k.kp = Math.min(maxKP(k), k.kp + it.heil); }
-      else if (it.klar) { if (!k.zustand) { await amTeam(wesenName(k) + ' fehlt nichts.'); continue; } k.zustand = null; }
+      const grund = hilftNicht(it, k); if (grund) { await amTeam(grund); continue; } wendeAn(it, k);
       gib(id, -1); ton(76, 0.2, 'triangle', 0.07); await amTeam(wesenName(k) + ' geht es besser.');
     } else if (id === 'brief') await sage('Du hast ' + SP.briefe + ' Brief' + (SP.briefe === 1 ? '' : 'e') + ' von Ilva gefunden. Sie riechen nach Tinte und Farn.');
     else await sage('Das lässt sich hier nicht benutzen.');

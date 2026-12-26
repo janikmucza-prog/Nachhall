@@ -85,6 +85,19 @@ ABSCHNITTE = {
     UI.length = 0; K = null; sperre = 0;
   } catch (e) { f.push('ausnahme ' + String(e && e.stack || e).slice(0, 300)); }
   Math.random = echt; aus.ok = f.length === 0; aus.fehl = f; return aus; }'''),
+'N': ("Beutel im Kampf", r'''async () => { const aus = {}, bis = async () => { for (let i = 0; i < 900 && K; i++) { const u = UI[UI.length - 1]; if (u && u.merk === 'kampf') return true; await T.taste('a', 3); } return false; };
+  for (const wild of [true, false]) {
+    T.neu(30); BEUTEL_PLATZ.fach = 0; SP.beutel = { siegel: 3, heiltee: 5, klartee: 2, weckwurz: 1 }; const a = SP.team[0], b = neueKreatur(wesenNr('Tschilp'), 12); b.kp = 0; SP.team.push(b); a.kp = 10; const r = {};
+    const p = kampf([neueKreatur(wesenNr('Raupert'), 2)], { wild, name: 'Test' }); p.catch(e => T.fehler.push(String(e))); r.menue = await bis(); a.kp = 10; K.ich.zeig = 10;
+    await T.taste('right', 3); await T.taste('a', 5); r.beutelOffen = UI[UI.length - 1].merk === 'beutel';
+    if (!wild) { await T.taste('a', 5); r.siegelAbgelehnt = (UI[UI.length - 1].merk || '').startsWith('text:Kreaturen anderer'); for (let i = 0; i < 9 && UI[UI.length - 1].merk !== 'beutel'; i++) await T.taste('b', 4); }
+    await T.taste('b', 4); r.zurueck = UI[UI.length - 1].merk === 'kampf'; await T.taste('right', 3); await T.taste('a', 5);
+    await T.taste('right', 3); await T.taste('a', 5); r.fuerWen = UI[UI.length - 1].merk === 'team'; await T.taste('a', 5); await bis(); r.tee = SP.beutel.heiltee; r.kp = a.kp; r.anzeige = Math.round(K.ich.zeig) === a.kp;
+    await T.taste('right', 3); await T.taste('a', 5); BEUTEL_PLATZ.i = 2; await T.bilder(2); await T.taste('a', 5); await T.taste('right', 3); await T.taste('a', 5); await bis(); r.geweckt = b.kp; r.wurz = SP.beutel.weckwurz || 0;
+    r.gut = r.menue && r.beutelOffen && r.zurueck && r.fuerWen && r.tee === 4 && r.kp > 15 && r.anzeige && b.kp > 0 && r.wurz === 0 && (wild || r.siegelAbgelehnt); aus[wild ? 'wild' : 'trainer'] = r;
+    for (let i = 0; i < 900 && K; i++) await T.taste('a', 3);
+  }
+  UI.length = 0; sperre = 0; aus.ok = aus.wild.gut && aus.trainer.gut; return aus; }'''),
 'M': ("Leute laufen", r'''async () => { T.neu(12); const aus = {}, f = []; SP.zeit = 100;
   for (const id of ['wurzelheim', 'lianenfurt', 'blaetterdach', 'farnpfad', 'dickichtweg']) {
     const alle = KARTEN[id].figuren.filter(q => q.id.startsWith('d:')).length, gesehen = new Set(); let max = 0;

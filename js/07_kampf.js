@@ -197,17 +197,14 @@ async function kampf(gegner, o) {
     // ---- Wahl des Spielers ----
     let zug = K.ich.lade ? { art: 'att', att: K.ich.lade } : null;
     while (!zug) {
-      const i = await wahl(['Kampf', 'Siegel', 'Team', o.wild ? 'Flucht' : 'Aufgeben'], { x: 138, y: 118, w: 100, spalten: 2, zh: 16, ab: false, c: '#fff7e6', merk: 'kampf' });
+      const i = await wahl(['Kampf', 'Beutel', 'Team', o.wild ? 'Flucht' : 'Aufgeben'], { x: 138, y: 118, w: 100, spalten: 2, zh: 16, ab: false, c: '#fff7e6', merk: 'kampf' });
       if (i === 0) {
         const att = K.ich.k.att, leer = att.every(a => a.e <= 0);
         if (leer) { zug = { art: 'att', att: { id: 'schlicht_27', e: 1 } }; break; }
         const j = await wahl(att.map(a => ({ text: ATTACKEN[a.id].name, grau: a.e <= 0 })), { x: 0, y: 116, w: 150, spalten: 2, zh: 16, c: '#fff7e6', merk: 'attacke', info(n) { const a = ATTACKEN[att[n].id]; kasten(150, 116, 90, 44, { c: '#fff7e6' }); typSchild(a.typ, 156, 121); tx(a.art === 'zustand' ? 'Zustand' : a.art === 'koerperlich' ? 'Körper' : 'Spezial', 190, 122, { g: 6, c: '#6a5a4a' }); tx(a.staerke ? 'Stärke ' + a.staerke : 'Genau ' + a.genauigkeit, 156, 133, { g: 7 }); tx('Einsätze ' + att[n].e + '/' + a.einsaetze, 156, 144, { g: 7 }); } });
         if (j >= 0) { if (att[j].e <= 0) await melde('Keine Einsätze mehr übrig.'); else zug = { art: 'att', att: att[j] }; }
       } else if (i === 1) {
-        if (!o.wild) { await melde('Kreaturen anderer lassen sich nicht binden.'); continue; }
-        const vorrat = ['siegel', 'silbersiegel', 'goldsiegel'].filter(id => SP.beutel[id]); if (!vorrat.length) { await melde('Du hast keine Siegel mehr.'); continue; }
-        const j = vorrat.length === 1 ? 0 : await wahl(vorrat.map(id => ({ text: ITEMS[id].name, rechts: 'x' + SP.beutel[id] })), { x: 120, y: 70, w: 116 });
-        if (j >= 0) zug = { art: 'siegel', id: vorrat[j] };
+        zug = await kampfBeutel(o.wild);
       } else if (i === 2) {
         if (K.ich.k.zustand && K.ich.k.zustand.art === 'umrankt') { await melde(name(K.ich) + ' ist umrankt und kann nicht weg.'); continue; }
         const nk = await waehleNaechsten(false); if (nk) zug = { art: 'wechsel', k: nk };
@@ -231,6 +228,9 @@ async function kampf(gegner, o) {
       }
       K.er.weg = false; K.fx = null; await melde(['Das Siegel hält nicht.', 'Fast! Es hat kurz gewackelt.', 'Beinahe gebunden!', 'So knapp!'][Math.min(3, wackel)]);
       await fuehreAus(K.er, gz);
+    } else if (zug.art === 'mittel') {
+      const it = ITEMS[zug.id], k = zug.k; gib(zug.id, -1); await melde('Du gibst ' + wesenName(k) + ' ' + it.name + '.'); wendeAn(it, k); ton(76, 0.2, 'triangle', 0.07); if (k === K.ich.k) await zeigeKP(K.ich);
+      await melde(it.weck ? wesenName(k) + ' ist wieder auf den Beinen.' : wesenName(k) + ' geht es besser.'); await fuehreAus(K.er, gz);
     } else if (zug.art === 'flucht') {
       K.flucht++; const sp = kWert(K.ich, 5), se = kWert(K.er, 5);
       if (sp >= se || zufall(256) < (Math.floor(sp * 128 / Math.max(1, se)) + 30 * K.flucht) % 256) { ton(67, 0.15, 'square', 0.05); await melde('Du entkommst.'); ergebnis = 'flucht'; break; }
