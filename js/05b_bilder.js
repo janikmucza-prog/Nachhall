@@ -696,12 +696,12 @@ function riesenwurzelBild() {
   const blueten = [[cx - 40, 32, BLUETE[1]], [cx + 18, 20, BLUETE[0]], [cx + 58, 44, BLUETE[2]], [cx - 8, 52, BLUETE[1]], [cx - 70, 46, BLUETE[3]], [cx + 74, 30, BLUETE[1]], [cx + 4, 12, BLUETE[2]], [cx - 28, 70, BLUETE[0]]];
   const lianen = [[cx - 46, 78, 28], [cx - 18, 92, 22], [cx + 22, 90, 26], [cx + 50, 76, 24], [cx + 8, 100, 18]];
   const wurzeln = [
-    { tip: 12, fuss: cx - 22, obenTip: 196, obenFuss: 180, boden: 210 },
-    { tip: w - 12, fuss: cx + 22, obenTip: 196, obenFuss: 180, boden: 210 },
-    { tip: 26, fuss: cx - 14, obenTip: 214, obenFuss: 190, boden: 228 },
-    { tip: w - 26, fuss: cx + 14, obenTip: 214, obenFuss: 190, boden: 228 },
-    { tip: cx - 40, fuss: cx - 8, obenTip: 226, obenFuss: 198, boden: 240 },
-    { tip: cx + 42, fuss: cx + 8, obenTip: 226, obenFuss: 198, boden: 240 }
+    [[cx - 16, 190, 12], [cx - 44, 194, 11], [cx - 70, 198, 9], [cx - 92, 204, 7], [14, 208, 5]],
+    [[cx + 16, 190, 12], [cx + 44, 194, 11], [cx + 70, 198, 9], [cx + 92, 204, 7], [w - 14, 208, 5]],
+    [[cx - 12, 196, 11], [cx - 36, 202, 10], [cx - 58, 210, 8], [cx - 78, 216, 6], [26, 220, 5]],
+    [[cx + 12, 196, 11], [cx + 36, 202, 10], [cx + 58, 210, 8], [cx + 78, 216, 6], [w - 26, 220, 5]],
+    [[cx - 8, 200, 10], [cx - 22, 208, 9], [cx - 36, 216, 7], [cx - 46, 222, 5]],
+    [[cx + 8, 200, 10], [cx + 22, 208, 9], [cx + 36, 216, 7], [cx + 46, 222, 5]]
   ];
   const c = formBild(w, h, (x, y) => {
     const laub = kronenTon(haufen, x, y);
@@ -733,29 +733,45 @@ function riesenwurzelBild() {
       }
     }
     let treffer = null;
-    for (const r of wurzeln) {
-      const links = Math.min(r.tip, r.fuss), rechts = Math.max(r.tip, r.fuss);
-      if (x < links || x > rechts) continue;
-      const t = Math.max(0, Math.min(1, (x - r.fuss) / (r.tip - r.fuss)));
-      const ruecken = Math.round(r.obenFuss + (r.obenTip - r.obenFuss) * t + Math.sin(t * 5.2) * 1.5);
-      let sohle = r.boden - Math.round(t * 2), kopf = ruecken;
-      if (t > 0.7) { const mitte = (ruecken + sohle) / 2, halb = Math.max(2, (sohle - ruecken) * (1 - (t - 0.7) / 0.38) * 0.5); kopf = Math.round(mitte - halb); sohle = Math.round(mitte + halb); }
-      if (y >= kopf && y <= sohle) treffer = { r, t, ruecken: kopf, sohle };
+    for (const linie of wurzeln) {
+      for (let i = 0; i < linie.length - 1; i++) {
+        const [x0, y0, r0] = linie[i], [x1, y1, r1] = linie[i + 1];
+        const n = Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0), 1);
+        for (let s = 0; s <= n; s++) {
+          const t = s / n, px = x0 + (x1 - x0) * t, py = y0 + (y1 - y0) * t, rr = r0 + (r1 - r0) * t;
+          const dx = x - px, dy = (y - py) / 0.82, d = Math.sqrt(dx * dx + dy * dy);
+          if (d <= rr && (!treffer || d / rr < treffer.nah)) treffer = { nah: d / rr, dy: y - py, rr, t: (i + t) / (linie.length - 1) };
+        }
+      }
     }
     if (treffer) {
-      const { t, ruecken, sohle } = treffer;
-      if (y <= ruecken + 2) return ((x + y) & 3) === 0 ? [92, 158, 70] : [54, 124, 60];
-      if (y >= sohle - 1 || y === ruecken + 3) return [42, 28, 18];
-      if (x < cx && y < ruecken + 7) return RINDE[3];
-      if (x > cx + 8) return RINDE[1];
-      return t > 0.7 ? RINDE[1] : RINDE[2];
+      if (treffer.dy < -treffer.rr * 0.25) return ((x + y) & 3) === 0 ? [92, 158, 70] : [54, 124, 60];
+      if (treffer.nah > 0.78) return [42, 28, 18];
+      if (treffer.dy < 0 && x < cx) return RINDE[3];
+      if (x > cx + 6 || treffer.dy > treffer.rr * 0.25) return RINDE[1];
+      return RINDE[2];
     }
     const pilz = (px, py, rot) => {
       if (y === py + 3 && x >= px && x <= px + 1) return [232, 220, 190];
       if (y >= py && y <= py + 2 && x >= px - 2 && x <= px + 3) return y === py ? (rot ? [232, 92, 72] : [236, 228, 210]) : (rot ? [196, 64, 52] : [210, 200, 180]);
       return null;
     };
-    for (const [px, py, rot] of [[28, 220, 1], [52, 232, 0], [176, 230, 1], [198, 218, 0], [88, 238, 1], [142, 238, 0]]) { const f = pilz(px, py, rot); if (f) return f; }
+    for (const [px, py, rot] of [[24, 220, 1], [58, 234, 0], [174, 232, 1], [204, 218, 0], [96, 240, 1], [136, 240, 0]]) { const f = pilz(px, py, rot); if (f) return f; }
+    const moos = (mx, my) => {
+      if (y === my && x >= mx && x <= mx + 4) return [62, 132, 64];
+      if (y === my - 1 && x >= mx + 1 && x <= mx + 3) return [92, 158, 70];
+      if (y === my + 1 && x >= mx + 1 && x <= mx + 3) return [36, 96, 52];
+      return null;
+    };
+    for (const [mx, my] of [[40, 214], [68, 206], [160, 206], [188, 214], [78, 228], [150, 228], [108, 230], [124, 230], [cx - 2, 226]]) { const f = moos(mx, my); if (f) return f; }
+    const buschlein = (bx, by) => {
+      const dx = (x - bx) / 6, dy = (y - by) / 4, d = dx * dx + dy * dy;
+      if (d > 1) return null;
+      if (dy < -0.25) return [92, 168, 78];
+      if (dy > 0.35) return [28, 86, 48];
+      return [46, 122, 62];
+    };
+    for (const [bx, by] of [[48, 220], [70, 214], [162, 214], [184, 220], [86, 232], [146, 232], [cx, 234]]) { const f = buschlein(bx, by); if (f) return f; }
     const farn = (fx, fy) => {
       if (x === fx && y >= fy && y <= fy + 8) return [30, 92, 52];
       if (y >= fy + 1 && y <= fy + 2 && x >= fx - 5 && x <= fx - 1) return [42, 122, 64];
@@ -764,7 +780,7 @@ function riesenwurzelBild() {
       if (y >= fy + 3 && y <= fy + 4 && x >= fx + 1 && x <= fx + 6) return [42, 122, 64];
       return null;
     };
-    for (const [fx, fy] of [[22, 214], [46, 224], [186, 222], [208, 212], [78, 234], [150, 234]]) { const f = farn(fx, fy); if (f) return f; }
+    for (const [fx, fy] of [[20, 216], [54, 226], [178, 224], [210, 214], [74, 236], [156, 236], [100, 242], [132, 242]]) { const f = farn(fx, fy); if (f) return f; }
     for (const [bx, by, col] of [[34, 228, [242, 122, 162]], [64, 236, [248, 214, 78]], [168, 234, [244, 240, 232]], [192, 226, [122, 168, 242]], [104, 242, [242, 154, 78]], [128, 242, [242, 122, 162]]]) {
       if (x === bx && y >= by && y <= by + 3) return [42, 127, 60];
       if (y >= by - 1 && y <= by + 1 && x >= bx - 1 && x <= bx + 1) return x === bx && y === by ? [255, 244, 200] : col;
