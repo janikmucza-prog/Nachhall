@@ -11,7 +11,7 @@ window.T = {
   fehler: [],
   weiter() { return new Promise(r => { const c = new MessageChannel(); c.port1.onmessage = () => r(); c.port2.postMessage(0); }); },
   async bilder(n) { for (let i = 0; i < n; i++) { try { bild(); } catch (e) { T.fehler.push(String(e && e.stack || e).slice(0, 400)); } await T.weiter(); } },
-  neu() { UI.length = 0; K = null; SP = neuerStand('Test'); SP.flags.intro = 1; SP.flags.starter = 'Zündel'; SP.flags.boKampf = 1; SP.team = [neueKreatur(wesenNr('Zündel'), 15)]; gib('siegel', 5); gib('silbersiegel', 5); modus = 'welt'; ladeKarte('wurzelheim', 8, 12, 0); },
+  neu() { LEUTE.still = true; UI.length = 0; K = null; SP = neuerStand('Test'); SP.flags.intro = 1; SP.flags.starter = 'Zündel'; SP.flags.boKampf = 1; SP.team = [neueKreatur(wesenNr('Zündel'), 15)]; gib('siegel', 5); gib('silbersiegel', 5); modus = 'welt'; ladeKarte('wurzelheim', 8, 12, 0); },
   // eine freie Bahn suchen: n Felder in einer Reihe, kein hohes Gras, kein Tor, niemand im Weg
   bahn(n) { const k = W.karte, tor = (x, y) => (k.tore || []).some(t => t[0] === x && t[1] === y);
     for (let y = 1; y < k.h - 1; y++) for (let x = 1; x + n < k.w - 1; x++) { let ok = true; for (let i = 0; i < n && ok; i++) ok = frei(x + i, y) && '.=:*'.includes(kachel(x + i, y)) && !tor(x + i, y); if (ok && [0, 1, 2].every(i => frei(x + i, y - 1)) && frei(x, y - 2) && '.=:*'.includes(kachel(x, y - 1))) return { x, y }; }

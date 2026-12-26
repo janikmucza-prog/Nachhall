@@ -158,10 +158,37 @@ function sichererPlatz(k, x, y) {
   while (offen.length) { const [a, b] = offen.pop(); for (const [dx, dy] of N4) { const c = a + dx, e = b + dy, key = c + ',' + e; if (seen.has(key) || !frei(c, e)) continue; seen.add(key); offen.push([c, e]); const d = Math.abs(c - x) + Math.abs(e - y); if (d < bd && !(k.tore || []).some(t => t[0] === c && t[1] === e)) { bd = d; best = [c, e]; } } }
   return best || [x, y];
 }
+// ---------- Leute: nie alle gleichzeitig unterwegs, und wer keinen festen Platz hat, laeuft herum ----------
+const LEUTE = { alle: false, still: false };       // nur fuer Tests
+const FESTER_PLATZ = /Fischer|Angler|Krämer|Koch|Wäscherin|Brunnen|Brücke|Lagerfeuer|Fährmann|Wächter|Schuster|Wirtin/;
+function nichtDa(k) {                               // wer gerade nicht draussen ist. Alle fuenf Minuten sind andere da, so trifft man mit der Zeit jeden
+  const L = (k.figuren || []).filter(f => String(f.id).startsWith('d:')); if (LEUTE.alle || k.innen) return new Set();
+  const n = nacht() ? 1 : k.wesen ? 3 : 4; if (L.length <= n) return new Set();
+  L.sort((a, b) => hashStr(a.id) - hashStr(b.id)); const ab = Math.floor(SP.zeit / 300) * n, da = new Set(); for (let i = 0; i < n; i++) da.add(L[(ab + i) % L.length]); return new Set(L.filter(f => !da.has(f)));
+}
+function gehtHerum(f) { return !f.fn && !f.kampf && !f.sicht && !f.wesen && f.id !== 'wache' && f.text && !W.karte.innen && !FESTER_PLATZ.test(f.name || ''); }
+function platzFuer(f, x, y) { return '.=:*B'.includes(kachel(x, y)) && frei(x, y) && !(x === W.s.x && y === W.s.y) && !(W.karte.tore || []).some(t => Math.abs(t[0] - x) + Math.abs(t[1] - y) < 2); }
+function schickeLos(f, d) { f.vx = f.x; f.vy = f.y; f.dir = d; f.x += DX[d]; f.y += DY[d]; f.geht = 32; }
+function leuteSchritt() {
+  const s = W.s, ruhe = sperre || UI.length || LEUTE.still;
+  for (const f of W.fig) {
+    if (f.geht > 0) { f.geht--; f.schritt++; f.px += DX[f.dir] * 0.5; f.py += DY[f.dir] * 0.5; if (!f.geht) { f.px = f.x * TS; f.py = f.y * TS; } continue; }
+    if (ruhe || f.kampf || f.fn || f.wesen || f.sicht || !f.text || --f.t > 0) continue;
+    if (s.x + DX[s.dir] === f.x && s.y + DY[s.dir] === f.y) { f.t = 40; continue; }                    // wer angeschaut wird, bleibt stehen
+    const d = zufall(4), nx = f.x + DX[d], ny = f.y + DY[d];
+    if (!gehtHerum(f) || Math.random() < 0.2) { f.dir = d; f.t = 90 + zufall(200); continue; }
+    if (Math.abs(nx - f.hx) > 3 || Math.abs(ny - f.hy) > 3 || !platzFuer(f, nx, ny)) { f.t = 6; continue; }
+    schickeLos(f, d); f.t = Math.random() < 0.6 ? 1 : 60 + zufall(170);
+  }
+}
+function ausweichen(f, d) {                         // steht jemand im Weg und der Spieler draengt, macht er Platz
+  if (f.geht || !gehtHerum(f)) return; const quer = d < 2 ? [2, 3, d] : [0, 1, d]; for (const q of quer) if (platzFuer(f, f.x + DX[q], f.y + DY[q])) { schickeLos(f, q); f.t = 60; return; }
+}
 function ladeKarte(id, x, y, dir) {
   const k = KARTEN[id];
   W = { karte: k, s: { x, y, px: x * TS, py: y * TS, dir: dir === undefined ? (W ? W.s.dir : 0) : dir, geht: 0, schritt: 0 }, fig: [], wesen: [], titelT: 150 };
-  for (const f of k.figuren || []) { if (f.id === 'wache' && SP.flags.starter) continue; if (f.id === 'bo_zelt' && SP.flags.boKampf) continue; if (f.id === 'ilva' && SP.flags.zeichen1) continue; W.fig.push(Object.assign({}, f)); }
+  const weg = nichtDa(k);
+  for (const f of k.figuren || []) { if (f.id === 'wache' && SP.flags.starter) continue; if (f.id === 'bo_zelt' && SP.flags.boKampf) continue; if (f.id === 'ilva' && SP.flags.zeichen1) continue; if (weg.has(f)) continue; W.fig.push(Object.assign({}, f, { px: f.x * TS, py: f.y * TS, hx: f.x, hy: f.y, t: 50 + zufall(160), geht: 0, schritt: 0 })); }
   if (id === 'halle1' && SP.flags.halle1_offen) oeffneHalle();
   // Ein Spielstand aus einer frueheren Fassung kann auf einem Feld stehen, das heute ein Haus oder Baum ist: dann auf das naechste erreichbare Feld
   if (!frei(x, y) && !(k.tore || []).some(t => t[0] === x && t[1] === y)) { const p = sichererPlatz(k, x, y); W.s.x = p[0]; W.s.y = p[1]; W.s.px = p[0] * TS; W.s.py = p[1] * TS; }
@@ -176,7 +203,7 @@ function setzeWesen() {
   let r = Math.random() * sum, art = arten[0]; for (const a of arten) { r -= a[3]; if (r <= 0) { art = a; break; } }
   for (let v = 0; v < 60; v++) { const x = zufall(k.w), y = zufall(k.h); if (k.z[y][x] !== ',' || W.wesen.some(e => e.x === x && e.y === y) || (Math.abs(x - W.s.x) + Math.abs(y - W.s.y) < 4)) continue; W.wesen.push({ nr: wesenNr(art[0]), lv: art[1] + zufall(art[2] - art[1] + 1), x, y, px: x * TS, py: y * TS, t: 30 + zufall(90), selten: art[4] === 'selten', glanz: Math.random() < 1 / 8192 }); return; }
 }
-function figurBei(x, y) { return W.fig.find(f => f.x === x && f.y === y); }
+function figurBei(x, y) { return W.fig.find(f => (f.x === x && f.y === y) || (f.geht > 16 && f.vx === x && f.vy === y)); }
 function frei(x, y) { const c = kachel(x, y); return !FEST.includes(c) && c !== 'L' && !figurBei(x, y); }
 const DX = [0, 0, -1, 1], DY = [1, -1, 0, 0];     // 0 unten, 1 oben, 2 links, 3 rechts
 function oeffneHalle() { const z = KARTEN.halle1.z; for (let x = 1; x < 10; x++) z[3][x] = '_'; z[5][2] = 'Q'; z[5][8] = 'Q'; KARTEN.halle1.neu = true; }
@@ -194,6 +221,7 @@ function weltSchritt() {
     if (kachel(nx, ny) === ',' && !W.wesen.some(o => o !== e && o.x === nx && o.y === ny)) { e.x = nx; e.y = ny; if (nx === s.x && ny === s.y && !s.geht) { wildKampf(e); return; } }
   }
   if (W.karte.wesen && W.wesen.length < W.karte.wesen.zahl && bildNr % 420 === 0) setzeWesen();
+  leuteSchritt();
   if (sperre || UI.length) { ZIEH.rest = 0; return; }
   if (s.geht > 0) {
     const tempo = gehalten.b || ZIEH.weit ? 2 : 1; s.geht -= tempo; s.px += DX[s.dir] * tempo; s.py += DY[s.dir] * tempo; s.schritt += tempo;
@@ -204,10 +232,10 @@ function weltSchritt() {
   if (gedr.a) { ansprechen(); return; }
   if (ZIEH.rest > 0 && (gehalten.up || gehalten.down || gehalten.left || gehalten.right)) ZIEH.rest = 0;
   for (const [k, d] of [['down', 0], ['up', 1], ['left', 2], ['right', 3]]) if (gehalten[k] || (ZIEH.rest > 0 && ZIEH.restDir === k)) {
-    if (ZIEH.rest > 0) ZIEH.rest--;
+    if (ZIEH.rest > 0) ZIEH.rest--; if (s.dir !== d || !s.schub) s.schub = 0;
     s.dir = d; let nx = s.x + DX[d], ny = s.y + DY[d];
     if (kachel(nx, ny) === 'L' && d === 0 && frei(nx, ny + 1)) { ny += 1; s.y = ny; s.geht = 32; ton(72, 0.1, 'square', 0.04); return; }
-    if (frei(nx, ny)) { s.x = nx; s.y = ny; s.geht = 16; } else ZIEH.rest = 0;
+    if (frei(nx, ny)) { s.x = nx; s.y = ny; s.geht = 16; } else { ZIEH.rest = 0; const f = figurBei(nx, ny); if (f && ++s.schub > 24) { s.schub = 0; ausweichen(f, d); } }
     return;
   }
 }
@@ -345,7 +373,7 @@ function zeichneWelt() {
     ctx.drawImage(hochBild(hochSaat(e.x, e.y), false), x - 3 + dx, y - 4);
     for (let i = 0; i < 3; i++) { const p = ((bildNr + i * 9 + e.x * 5) % 26) / 26; ctx.fillStyle = i % 2 ? '#a2e684' : '#66c05e'; ctx.fillRect(Math.round(x + 7 + i * 8 + Math.sin(p * 6 + i) * 3), Math.round(y + 12 - p * 16), 2, 2); }
   } });
-  for (const f of W.fig) bew.push({ y: f.y * K2, z() { const x = f.x * K2 - kx, y = f.y * K2 - ky; schatten(x, y); if (f.wesen) ctx.drawImage(wesenBild(wesenNr(f.wesen), 'f', false, true), x - 8, y - 20 + Math.round(Math.sin(bildNr / 40) * 1)); else ctx.drawImage(figurBild(LOOK[f.look]), f.dir * FIG_FRAMES * FIG_W, 0, FIG_W, FIG_H, x, y - 16, FIG_W, FIG_H); grasVorn(f.x, f.y); if (f.ruf > 0) { f.ruf--; kasten(x + 8, y - 40, 16, 24, { c: '#fff' }); tx('!', x + 16, y - 37, { a: 'center', fett: true, c: '#c85040', g: 16 }); } } });
+  for (const f of W.fig) bew.push({ y: Math.round(f.py * 2), z() { const x = Math.round(f.px * 2) - kx, y = Math.round(f.py * 2) - ky; schatten(x, y); if (f.wesen) ctx.drawImage(wesenBild(wesenNr(f.wesen), 'f', false, true), x - 8, y - 20 + Math.round(Math.sin(bildNr / 40) * 1)); else ctx.drawImage(figurBild(LOOK[f.look]), (f.dir * FIG_FRAMES + (f.geht > 0 ? [1, 0, 2, 0][(f.schritt >> 3) & 3] : 0)) * FIG_W, 0, FIG_W, FIG_H, x, y - 16, FIG_W, FIG_H); grasVorn(f.x, f.y); if (f.ruf > 0) { f.ruf--; kasten(x + 8, y - 40, 16, 24, { c: '#fff' }); tx('!', x + 16, y - 37, { a: 'center', fett: true, c: '#c85040', g: 16 }); } } });
   const spieler = (geist) => {
     const fr = s.geht > 0 ? [1, 0, 2, 0][(s.schritt >> 3) & 3] : 0, hop = s.geht > 16 ? -Math.round(Math.sin((32 - s.geht) / 32 * Math.PI) * 12) : 0, x = Math.round(s.px * 2) - kx, y = Math.round(s.py * 2) - ky;
     if (geist) ctx.globalAlpha = 0.3; else schatten(x, y);

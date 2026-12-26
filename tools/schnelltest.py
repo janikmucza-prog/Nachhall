@@ -85,7 +85,16 @@ ABSCHNITTE = {
     UI.length = 0; K = null; sperre = 0;
   } catch (e) { f.push('ausnahme ' + String(e && e.stack || e).slice(0, 300)); }
   Math.random = echt; aus.ok = f.length === 0; aus.fehl = f; return aus; }'''),
-'L': ("Briefe und Leute", r'''async () => { T.neu(12); const aus = {};
+'M': ("Leute laufen", r'''async () => { T.neu(12); const aus = {}, f = []; SP.zeit = 100;
+  for (const id of ['wurzelheim', 'lianenfurt', 'blaetterdach', 'farnpfad', 'dickichtweg']) {
+    const alle = KARTEN[id].figuren.filter(q => q.id.startsWith('d:')).length, gesehen = new Set(); let max = 0;
+    for (let z = 0; z < 24; z++) { SP.zeit = z * 300; ladeKarte(id, 1, 1, 0); const d = W.fig.filter(q => q.id.startsWith('d:')); max = Math.max(max, d.length); d.forEach(q => gesehen.add(q.id)); }
+    SP.zeit = 100; ladeKarte(id, W.karte.tore[0][0], W.karte.tore[0][1], 0); W.wesen = []; const vor = W.fig.map(q => q.x + ',' + q.y), bew = new Set();
+    for (let i = 0; i < 1500; i++) { weltSchritt(); const orte = new Set(); W.fig.forEach((q, n) => { if (q.x + ',' + q.y !== vor[n]) bew.add(n); const o = q.x + ',' + q.y; if (orte.has(o)) f.push(id + ' doppelt ' + o); orte.add(o); if (FEST.includes(kachel(q.x, q.y)) && !q.wesen && q.geht) f.push(id + ' in Wand ' + o); if (q.x === W.s.x && q.y === W.s.y) f.push(id + ' auf Spieler'); }); }
+    aus[id] = { alle, gleichzeitig: max, getroffen: gesehen.size, amOrt: W.fig.length, gelaufen: bew.size }; if (gesehen.size !== alle || max > 4 || !bew.size) f.push(id);
+  }
+  aus.ok = !f.length; aus.fehl = f.slice(0, 5); return aus; }'''),
+'L': ("Briefe und Leute", r'''async () => { T.neu(12); LEUTE.alle = true; const aus = {};
   ladeKarte('farnpfad', 2, 14, 3); aus.briefDa = W.karte.z[14][3] === 'E'; await T.taste('a', 4); const n = await T.bisFrei(300); aus.post = SP.post.slice(); aus.feldDanach = W.karte.z[14][3];
   ladeKarte('farnpfad', 2, 14, 3); aus.bleibtWeg = W.karte.z[14][3] === '.';
   await T.taste('m', 6); await T.taste('down', 2); await T.taste('a', 4); aus.menue = UI.map(f => f.merk || 'wahl').length; await T.taste('a', 4); aus.liest = (UI[UI.length - 1].merk || '').startsWith('text:'); for (let i = 0; i < 40 && !T.frei(); i++) await T.taste('b', 3);
@@ -93,7 +102,7 @@ ABSCHNITTE = {
   ladeKarte('dickichtweg', 9, 7, 0); await T.taste('a', 4); aus.doesel = (UI[UI.length - 1] || {}).merk || ''; await T.bisFrei(100);
   const neu = neuerStand('Zweite'); const alt = SP; SP = neu; SP.team = alt.team; ladeKarte('farnpfad', 2, 14, 3); aus.neuerStandBriefWiederDa = W.karte.z[14][3] === 'E'; SP = alt;
   let leute = 0, briefe = 0; for (const id in KARTEN) { leute += (KARTEN[id].figuren || []).filter(f => f.name).length; briefe += (KARTEN[id].briefe || []).length; } aus.leute = leute; aus.briefe = briefe;
-  aus.ok = aus.briefDa && n >= 0 && aus.post.length === 1 && aus.post[0] === 1 && aus.feldDanach === '.' && aus.bleibtWeg && aus.liest && aus.oma.includes('Früher hat der Wald') && aus.doesel.includes('Dösel') && aus.neuerStandBriefWiederDa && briefe === 20 && T.frei();
+  aus.ok = aus.briefDa && n >= 0 && aus.post.length === 1 && aus.post[0] === 1 && aus.feldDanach === '.' && aus.bleibtWeg && aus.liest && aus.oma.includes('Früher hat der Wald') && aus.doesel.includes('Dösel') && aus.neuerStandBriefWiederDa && briefe === 20 && T.frei(); LEUTE.alle = false;
   return aus; }'''),
 'Z': ("Zufallstasten auf allen Karten", r"""async () => { T.neu(14); SP.team.push(neueKreatur(wesenNr('Tschilp'), 12)); SP.geld = 900; let z = 12345; const zuf = (n) => { z = (z * 1103515245 + 12345) & 0x7fffffff; return z % n; };
   const tasten = ['up', 'down', 'left', 'right', 'up', 'down', 'left', 'right', 'a', 'a', 'a', 'b', 'm']; const orte = []; let haenger = 0, kaempfe = 0;
