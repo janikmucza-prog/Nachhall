@@ -255,6 +255,8 @@ const WESEN_NAME = {};          // Name -> nr
 const GESTALT = {
   Federik: 'vogel', Dornwacht: 'kaefer', Weitsatz: 'mantis', Prachtara: 'vogelflug', Stromotter: 'zwei', Konzertan: 'mantis', Bunthorn: 'vogel', Liedrik: 'vogel', Nektaria: 'vogelflug', Brandemse: 'kaefer', Teichlord: 'stelz', Nachtsegler: 'vogelflug', Rabenschalk: 'vogel',
   Reißkiefer: 'trex', Glutmolch: 'drache', Sumpfgroll: 'golem', Donnerfink: 'vogelflug', Voltgrille: 'mantis', Orgelwind: 'vogelflug', Haubenzahn: 'drache', Tiefenahn: 'drache', Bleicholm: 'schlange', Kreischer: 'vogelflug', Schwadem: 'geist', Grauschwad: 'geist',
+  // Babys sind Jungtiere ihrer eigenen Familie
+  Zündel: 'vier', Nagwitz: 'zwei', Mümmel: 'zwei', Glimm: 'zwei', Wumms: 'zwei', Wühlmade: 'raupe', Kullerkies: 'golem', Rufel: 'golem', Flechtling: 'golem', Mucks: 'geist',
 };
 for (const n in GESTALT) if (WESEN_NAME[n]) WESEN[WESEN_NAME[n]].arche = GESTALT[n];
 // Leitmerkmal von Hand gewaehlt, wo der Name oder die Rolle es nahelegt. Der Rest folgt der Familie.

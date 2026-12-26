@@ -26,3 +26,7 @@ In `js/02_wesen_gfx.js`: `HALTUNG` (je Bauplan und Stufe) und `HALTUNG_EIGEN` (v
 ### Vierbeiner
 
 `vierbeiner()` in `js/02_wesen_gfx.js` zeichnet alle 49 Vierbeiner. `VIER_ART` ordnet jeder Kreatur Tierart und Haltung zu, `TIERART` enthält die Maße, `GANG` die Stellung der vier Beine mit Gelenken. `BLICK` legt fest, welche Endformen freundlich oder stolz schauen, abgeleitet aus den Texten der Chronik.
+
+### Alle übrigen Gruppen
+
+`zweibeiner()` mit `ZWEI_ART`, `ZWEI_WER`, `STELLUNG` (Tierart, Maße, Haltung, Gegenstand), `vogelNeu()` mit `VOGEL_WER`, `VOGEL_ART`, dazu `golemNeu()`, `geistNeu()`, `drachenNeu()`, `faultier()` und `haiNeu()`. Alle nutzen `kopfWerk`: Kopfkoordinaten in Kopfgrößen, links ist vorn. In `GESTALT` (`js/03_daten_wesen.js`) sind mehrere runde Babys jetzt Jungtiere ihrer Familie.
