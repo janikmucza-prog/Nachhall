@@ -176,6 +176,16 @@ function baumTrifftHaus(x, y, tiefe, kaesten) {
   const o = baumDing(x, y, tiefe), l = o.x - 2, r = o.x + o.b.width + 2, t = o.t - 2, b = o.t + o.b.height + 2;
   return kaesten.some(k => l < k.r && r > k.l && t < k.b && b > k.t);
 }
+function amAusgang(k, x, y) {
+  const nah = (yy) => yy >= 0 && yy < k.h && (yy <= 2 || yy >= k.h - 3);
+  for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) {
+    const a = x + dx, b = y + dy;
+    if (a >= 0 && a < k.w && nah(b) && k.z[b][a] === '=') return true;
+  }
+  if (y < 0) for (let dx = -1; dx <= 1; dx++) { const a = Math.max(0, Math.min(k.w - 1, x + dx)); if (k.z[0][a] === '=' || k.z[1][a] === '=') return true; }
+  if (y >= k.h) for (let dx = -1; dx <= 1; dx++) { const a = Math.max(0, Math.min(k.w - 1, x + dx)); if (k.z[k.h - 1][a] === '=' || k.z[k.h - 2][a] === '=') return true; }
+  return false;
+}
 function hausKaesten(k) {
   const out = [], gesehen = new Set();
   for (let y = 0; y < k.h; y++) for (let x = 0; x < k.w; x++) {
@@ -379,15 +389,21 @@ function bodenSchmuck(k, X, at) {
   const ort = k.titel;
   for (let y = 0; y < k.h; y++) for (let x = 0; x < k.w; x++) {
     const ch = k.z[y][x], ox = x * K2, oy = y * K2;
-    if (ort === 'Wurzelheim' && (ch === '.' || ch === '*') && (at(x - 1, y) === '#' || at(x + 1, y) === '#' || at(x, y - 1) === '#' || at(x, y + 1) === '#')) {
-      m.li(ox + 2, oy + 24, ox + 16, oy + 18, '#6a4a2c'); m.li(ox + 16, oy + 18, ox + 30, oy + 26, '#8a6840'); m.li(ox + 4, oy + 26, ox + 18, oy + 20, '#4a3420');
-      m.px(ox + 10, oy + 20, '#3e8a48'); m.px(ox + 22, oy + 22, '#2e7040');
+    if (ort === 'Wurzelheim' && (ch === '.' || ch === '*' || ch === '^' || ch === 'u') && (at(x - 1, y) === '#' || at(x + 1, y) === '#' || at(x, y - 1) === '#' || at(x, y + 1) === '#' || x <= 2 || x >= k.w - 3)) {
+      m.li(ox + 1, oy + 28, ox + 14, oy + 16, '#5a3e24'); m.li(ox + 2, oy + 27, ox + 15, oy + 15, '#8a6840'); m.li(ox + 14, oy + 16, ox + 30, oy + 24, '#6a4a2c');
+      m.li(ox + 4, oy + 30, ox + 18, oy + 20, '#4a3420'); m.re(ox + 12, oy + 18, 8, 3, '#6a4a2c');
+      m.px(ox + 8, oy + 20, '#3e8a48'); m.px(ox + 20, oy + 22, '#2e7040'); m.px(ox + 16, oy + 17, '#6ec86a'); m.el(ox + 24, oy + 26, 3, 2, '#7a8a62');
     }
     if (ort === 'Farnpfad' && ch === '=') { m.el(ox + 10, oy + 18, 4, 2.4, '#c8c0ae'); m.el(ox + 22, oy + 12, 3.4, 2, '#b8b0a0'); m.px(ox + 9, oy + 17, '#efe8dc'); }
     if (ort === 'Blätterdach' && (ch === '=' || ch === ':')) {
       m.re(ox, oy + 2, 32, 28, '#8a6238');
       for (let q = 3; q < 30; q += 6) { m.re(ox + 1, oy + q, 30, 4, (q / 6) % 2 ? '#c49658' : '#b48448'); m.re(ox + 1, oy + q, 30, 1, '#e0b878'); }
       m.re(ox, oy + 2, 32, 1, '#5a3a22'); m.re(ox, oy + 29, 32, 1, '#5a3a22');
+      const rand = (dx, dy) => { const c = at(x + dx, y + dy); return c !== '=' && c !== ':'; };
+      if (rand(0, -1)) { m.re(ox, oy, 32, 2, '#6a4528'); for (let i = 2; i < 32; i += 10) { m.re(ox + i, oy - 6, 3, 8, '#8a6238'); m.re(ox + i, oy - 6, 3, 1, '#c4a46a'); } }
+      if (rand(0, 1)) { m.re(ox, oy + 30, 32, 2, '#5a3a22'); for (let i = 4; i < 32; i += 10) m.re(ox + i, oy + 26, 3, 6, '#6a4528'); }
+      if (rand(-1, 0)) { m.re(ox, oy, 2, 32, '#6a4528'); m.re(ox, oy + 4, 3, 8, '#8a6238'); }
+      if (rand(1, 0)) { m.re(ox + 30, oy, 2, 32, '#5a3a22'); m.re(ox + 29, oy + 6, 3, 8, '#8a6238'); }
     }
     if (ort === 'Dickichtweg' && (ch === '.' || ch === ',')) { m.px(ox + 6, oy + 8, '#1a4a30'); m.px(ox + 20, oy + 18, '#143828'); if (hashI(x, y, 12) < 0.35) { m.re(ox + 14, oy + 4, 1, 10, '#2a6a3c'); m.px(ox + 15, oy + 8, '#4e9a52'); } }
     if (ort === 'Lianenfurt' && (ch === ':' || ch === '.') && (at(x, y + 1) === '~' || at(x, y - 1) === '~')) { m.px(ox + 4, oy + 28, '#3e8a52'); m.px(ox + 18, oy + 4, '#2e7040'); m.re(ox + 8, oy + 26, 6, 2, '#6a8a58'); }
@@ -408,8 +424,8 @@ function dachMalen(m, x0, x1, yF, yT, ein, P, art) {
     const y = yF + r * 6, f = Math.min(1, (y + 7 - yF) / (yT - yF)), xa = x0 + Math.round(ein * (1 - f)), xb = x1 - Math.round(ein * (1 - f));
     for (let x = xa - ((r & 1) ? br / 2 : 0); x < xb; x += br) {
       const l = Math.max(xa, x), rr = Math.min(xb, x + br); if (rr - l < 2) continue;
-      const hz = hashI(x, r, 77), rel = ((l + rr) / 2 - x0) / w, ton = rel < 0.26 ? 2 : rel > 0.76 ? 0 : 1, t2 = Math.min(3, ton + (hz > 0.72 ? 1 : 0));
-      m.re(l, y, rr - l, 8, P[t2]); m.re(l, y + 1, rr - l, 1, P[Math.min(3, t2 + 1)]); m.re(l, y + 7, rr - l, 1, P[0]); m.re(rr - 1, y + 2, 1, 5, P[Math.max(0, t2 - 1)]);
+      const hz = hashI(x, r, 77), rel = ((l + rr) / 2 - x0) / w, hoch = 1 - r / Math.max(1, reihen - 1), ton = rel < 0.22 ? 3 : rel > 0.78 ? 0 : hoch > 0.55 ? 2 : 1, t2 = Math.min(3, ton + (hz > 0.78 ? 1 : 0));
+      m.re(l, y, rr - l, 7, P[t2]); m.re(l, y + 1, rr - l, 1, P[Math.min(3, t2 + 1)]); m.re(l, y + 6, rr - l, 1, P[0]); m.re(rr - 1, y + 2, 1, 4, P[Math.max(0, t2 - 1)]);
       if (art === 'stroh') for (let i = l + 1; i < rr - 1; i += 2) if (hashI(i, r, 5) < 0.5) m.re(i, y + 2, 1, 4, P[Math.max(0, t2 - 1)]);
       if (art === 'blatt' && rr - l > 8) m.re((l + rr) >> 1, y + 2, 1, 5, P[Math.max(0, t2 - 1)]);
     }
@@ -458,8 +474,8 @@ function hausBild(art, bw, bh, tuer, seed) {
     m.el(tx0 + 11, wo + 16, 8, 6, '#e0bc50'); m.el(tx0 + 11, wo + 16, 5, 4, '#3e8a52'); m.re(tx0 + 9, wo + 13, 4, 7, '#f4dc88'); m.px(tx0 + 11, wo + 12, '#fff6c8');
     for (let i = 0; i < bw; i++) { if (Math.abs(i - tuer) < 2) continue; const fx = 12 + i * 32 + 10, fy = wo + 8; m.re(fx, fy + 4, 12, 26, '#3a2a1c'); m.el(fx + 6, fy + 5, 6, 5, '#3a2a1c'); m.re(fx + 2, fy + 5, 8, 23, '#e8b84a'); m.el(fx + 6, fy + 6, 4, 4, '#f8dc80'); fenster.push([fx + 2, fy + 5, 8, 23]); }
     for (const a of [tx0 - 40, tx0 + 48]) if (a > 10 && a < w - 22) { m.re(a, wo - 10, 14, 2, HOLZ[1]); m.re(a + 2, wo - 8, 10, 34, '#e0a030'); m.re(a + 2, wo - 8, 3, 34, '#f0c050'); m.re(a + 9, wo - 8, 3, 34, '#b87c20'); m.el(a + 7, wo + 8, 3, 4, '#3e8a52'); }
-    dachMalen(m, 0, w, 10, wo - 2, 22, P, 'blatt');
-    dachMalen(m, 18, w - 18, 2, 16, 10, G, 'stroh');
+    dachMalen(m, 2, w - 2, 14, wo - 2, 18, P, 'blatt');
+    dachMalen(m, 22, w - 22, 6, 16, 8, G, 'stroh');
     m.re(24, 1, w - 48, 5, G[3]); m.re(24, 1, w - 48, 2, '#fff4c0');
     m.re(0, wo - 1, w, 4, P[0]); m.re(2, wo + 3, w - 4, 3, 'rgba(36,28,24,0.28)');
     m.re(tx0 - 10, wo + 6, 42, 18, '#fffaf0'); m.re(tx0 - 10, wo + 6, 42, 2, '#ffffff'); m.re(tx0 - 10, wo + 22, 42, 2, '#c8a040');
@@ -488,9 +504,10 @@ function hausBild(art, bw, bh, tuer, seed) {
       m.re(tx0 - 1, wu - 32, 24, 32, '#3a2a1c'); m.re(tx0 + 1, wu - 30, 20, 30, '#6a4528'); m.re(tx0 + 16, wu - 16, 2, 3, '#e0c060');
     }
     m.re(tx0 - 4, wu, 30, 3, '#ddd6c8');
-    dachMalen(m, 0, w, 6, wo + 6, 14, P, 'stroh');
-    m.re(12, 1, w - 24, 6, P[0]); m.re(12, 1, w - 24, 2, P[3]);
-    m.re(0, wo + 4, w, 4, P[0]); m.re(2, wo + 8, w - 4, 3, 'rgba(36,28,24,0.3)');
+    dachMalen(m, 2, w - 2, 12, wo + 4, 12, P, 'stroh');
+    m.re(16, 8, w - 32, 5, P[0]); m.re(16, 8, w - 32, 2, P[3]);
+    m.re(0, wo + 2, w, 4, P[0]); m.re(2, wo + 6, w - 4, 3, 'rgba(36,28,24,0.3)');
+    for (let i = 0; i < 4; i++) { m.re(2 + i, wo + 1 - i, 2, 2, P[1]); m.re(w - 4 - i, wo + 1 - i, 2, 2, P[0]); }
     if (rast) {
       for (const lx of [tx0 - 16, tx0 + 32]) { m.re(lx, wu - 22, 4, 20, '#5a5248'); m.re(lx - 4, wu - 30, 12, 10, '#f0d878'); m.re(lx - 3, wu - 29, 10, 4, '#fff6c8'); m.re(lx - 4, wu - 20, 12, 2, '#c4a050'); m.re(lx - 2, wu - 32, 8, 2, '#6a6258'); licht.push([lx + 2, wu - 26]); }
       m.re(tx0 - 4, wo + 10, 30, 16, '#fffaf2'); m.re(tx0 - 4, wo + 10, 30, 2, '#ffffff'); m.re(tx0 - 4, wo + 24, 30, 2, '#2e8a4a');
@@ -521,9 +538,10 @@ function hausBild(art, bw, bh, tuer, seed) {
     m.re(tx0 - 8, wu - 8, 6, 5, '#a85a40'); m.re(tx0 - 7, wu - 12, 4, 4, '#4e9444'); m.px(tx0 - 6, wu - 13, '#e87898');
     const fy = wo + (bh >= 3 ? 16 : 10);
     for (let i = 0; i < bw; i++) { if (i === tuer) continue; fensterMalen(m, 12 + i * 32 + 7, fy, 'heim', fenster); }
-    dachMalen(m, 2, w - 2, 8, wo + 5, 14, P, heimDach === 'blatt' ? 'blatt' : heimDach);
-    m.re(16, 3, w - 32, 5, P[0]); m.re(16, 3, w - 32, 2, P[3]);
-    m.re(2, wo + 3, w - 4, 4, P[0]); m.re(3, wo + 7, w - 6, 3, 'rgba(36,28,24,0.32)');
+    dachMalen(m, 4, w - 4, 14, wo + 3, 12, P, heimDach === 'blatt' ? 'blatt' : heimDach);
+    m.re(18, 10, w - 36, 4, P[0]); m.re(18, 10, w - 36, 1, P[3]);
+    m.re(2, wo + 1, w - 4, 4, P[0]); m.re(3, wo + 5, w - 6, 3, 'rgba(36,28,24,0.32)');
+    for (let i = 0; i < 4; i++) { m.re(3 + i, wo - i, 2, 2, P[2]); m.re(w - 5 - i, wo - i, 2, 2, P[0]); }
     if (heimDach !== 'blatt') { const cx = w - 44; m.re(cx, 1, 10, 14, '#8a5040'); m.re(cx, 1, 10, 2, '#c9c2b2'); }
     for (let x = 10; x < w - 10; x += 11) if (hashI(x, 4, seed) < 0.45) { m.re(x, wo + 4, 1, 6, '#2e7a44'); m.px(x + 1, wo + 8, '#6ec86a'); }
     licht.push([tx0 + 11, wu - 18]);
@@ -575,7 +593,7 @@ function kartenTeile(k) {
   const d = [], at = (x, y) => (y < 0 || x < 0 || y >= k.h || x >= k.w) ? '#' : k.z[y][x], mitte = (b, x, y, dy) => ({ y: y * K2 + 31, x: x * K2 + 16 - (b.width >> 1), t: y * K2 + 31 + (dy || 0) - b.height, b });
   for (let y = 0; y < k.h; y++) for (let x = 0; x < k.w; x++) {
     const ch = k.z[y][x];
-    if (ch === '#') { let tiefe = 0; while (tiefe < 2 && at(x, y - 1 - tiefe) === '#') tiefe++; const baum = baumDing(x, y, tiefe); baum.baum = true; baum.tx = x; baum.ty = y; baum.tiefe = tiefe; d.push(baum); }
+    if (ch === '#' && !amAusgang(k, x, y)) { let tiefe = 0; while (tiefe < 2 && at(x, y - 1 - tiefe) === '#') tiefe++; const baum = baumDing(x, y, tiefe); baum.baum = true; baum.tx = x; baum.ty = y; baum.tiefe = tiefe; d.push(baum); }
     else if (ch === 'u') { const o = mitte(busch(x, y), x, y, -2); o.s = [x * K2 + 16, y * K2 + 27, 12]; d.push(o); }
     else if (ch === 'l') { const o = mitte(zubehoer('laterne'), x, y); o.s = [x * K2 + 16, y * K2 + 29, 8]; o.licht = [[x * K2 + 16, y * K2 + 5, 1]]; d.push(o); }
     else if (ch === 'A') { const o = mitte(zubehoer('steinlaterne'), x, y); o.s = [x * K2 + 16, y * K2 + 29, 9]; o.licht = [[x * K2 + 16, y * K2 + 8, 1]]; d.push(o); }
@@ -609,7 +627,7 @@ function kartenTeile(k) {
   for (const c of boden) {
     const X = c.getContext('2d');
     X.fillStyle = '#5fa84f';
-    for (let y = 0; y < k.h; y++) for (let x = 0; x < k.w; x++) if (k.z[y][x] === '#' && baumTrifftHaus(x, y, 1, kaesten)) X.fillRect(x * K2, y * K2, K2, K2);
+    for (let y = 0; y < k.h; y++) for (let x = 0; x < k.w; x++) if (k.z[y][x] === '#' && (baumTrifftHaus(x, y, 1, kaesten) || amAusgang(k, x, y))) X.fillRect(x * K2, y * K2, K2, K2);
     X.fillStyle = 'rgba(20,38,46,0.24)';
     for (const o of d) if (o.s) { const rx = o.s[2], ry = o.s[3] || Math.max(3, Math.round(rx * 0.36)); for (let j = -ry; j < ry; j++) { const q = (j + 0.5) / ry, hw = Math.round(Math.sqrt(1 - q * q) * rx); X.fillRect(o.s[0] - hw + 4, o.s[1] + j + 3, hw * 2, 1); } }
   }
@@ -619,7 +637,14 @@ function zeichneKarte(X, k, kx, ky, vw, vh, nr, bew, dunkel, danach) {
   baueBaeume(); const kt = kartenTeile(k), sicht = [];
   if (!k.innen) { X.fillStyle = '#1a4a32'; X.fillRect(0, 0, vw, vh); }
   X.drawImage(kt.boden[kt.boden.length > 1 ? (nr >> 4) % kt.boden.length : 0], -kx, -ky);
-  if (!k.innen) for (let y = Math.floor(ky / K2) - 1; y <= Math.floor((ky + vh) / K2) + 3; y++) for (let x = Math.floor(kx / K2) - 1; x <= Math.floor((kx + vw) / K2) + 1; x++) if (y < 0 || x < 0 || y >= k.h || x >= k.w) { const at = (a, b) => (b < 0 || a < 0 || b >= k.h || a >= k.w) ? '#' : k.z[b][a]; let tiefe = 0; while (tiefe < 2 && at(x, y - 1 - tiefe) === '#') tiefe++; if (!baumTrifftHaus(x, y, tiefe, kt.kaesten || [])) sicht.push(baumDing(x, y, tiefe)); }
+  if (!k.innen) {
+    X.fillStyle = '#d8be86';
+    for (let x = 0; x < k.w; x++) {
+      if (k.z[0][x] === '=') X.fillRect(x * K2 - kx, -ky - K2 * 2, K2, K2 * 2);
+      if (k.z[k.h - 1][x] === '=') X.fillRect(x * K2 - kx, k.h * K2 - ky, K2, K2 * 2);
+    }
+    for (let y = Math.floor(ky / K2) - 1; y <= Math.floor((ky + vh) / K2) + 3; y++) for (let x = Math.floor(kx / K2) - 1; x <= Math.floor((kx + vw) / K2) + 1; x++) if (y < 0 || x < 0 || y >= k.h || x >= k.w) { if (amAusgang(k, x, y)) continue; const at = (a, b) => (b < 0 || a < 0 || b >= k.h || a >= k.w) ? '#' : k.z[b][a]; let tiefe = 0; while (tiefe < 2 && at(x, y - 1 - tiefe) === '#') tiefe++; if (!baumTrifftHaus(x, y, tiefe, kt.kaesten || [])) sicht.push(baumDing(x, y, tiefe)); }
+  }
   for (const o of kt.dinge) if (o.x < kx + vw && o.x + o.b.width > kx && o.t < ky + vh && o.t + o.b.height > ky) sicht.push(o);
   for (const o of bew) sicht.push(o);
   sicht.sort((a, b) => a.y - b.y);
