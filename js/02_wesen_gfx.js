@@ -1138,7 +1138,7 @@ function zeichneWesen(c, opt) {
   muster();
   zubehoer();
   drawFace();
-  // schwebende Notenzeichen fuer Klang, Runen fuer Ahn (nur gross)
+  // schwebende Notenzeichen fuer Schall, Runen fuer Traum (nur gross)
   if (!opt.mini && T('erz') && body && !B && c.arche !== 'golem') { const y = Math.round(body.y0 + (body.y1 - body.y0) * 0.62); for (let i = -1; i <= 1; i += 2) { const x = Math.round((body.x0 + body.x1) / 2 + i * (body.x1 - body.x0) * 0.28); if (P.get(x, y) === M && P.get(x, y + 2) === M) { P.set(x, y, X, 1); P.set(x, y + 1, X, 1); P.set(x + i, y + 2, X, 1); } } }
   return P;
 }

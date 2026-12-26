@@ -1,0 +1,207 @@
+{
+  "hinweis": "Typentabelle nach dem Dokument Attacken und Typen. Das Spiel liest diese Datei über js/00_inhalte.js (erzeugt mit node tools/inhalte.js).",
+  "regeln": {
+    "stark": 2,
+    "abwehr": 0.5,
+    "eigener_typ": 0.5,
+    "immunitaeten": false,
+    "typ_bonus": 1.5,
+    "schlicht": "ohne Typ, immer normal, kein Bonus"
+  },
+  "typen": {
+    "glut": {
+      "name": "Glut",
+      "zustand": "brand",
+      "stark": [
+        "ranke",
+        "frost",
+        "schatten"
+      ],
+      "schwach": [
+        "flut",
+        "fels"
+      ]
+    },
+    "flut": {
+      "name": "Flut",
+      "zustand": "durchnaesst",
+      "stark": [
+        "glut",
+        "fels"
+      ],
+      "schwach": [
+        "ranke",
+        "funke",
+        "moder"
+      ]
+    },
+    "ranke": {
+      "name": "Ranke",
+      "zustand": "umrankt",
+      "stark": [
+        "flut",
+        "funke"
+      ],
+      "schwach": [
+        "glut",
+        "frost",
+        "schwarm"
+      ]
+    },
+    "fels": {
+      "name": "Fels",
+      "zustand": "geroell",
+      "stark": [
+        "glut",
+        "funke",
+        "schwarm"
+      ],
+      "schwach": [
+        "flut",
+        "kraft",
+        "erz"
+      ]
+    },
+    "sturm": {
+      "name": "Sturm",
+      "zustand": "rueckenwind",
+      "stark": [
+        "moder",
+        "schwarm",
+        "schall"
+      ],
+      "schwach": [
+        "funke",
+        "frost"
+      ]
+    },
+    "funke": {
+      "name": "Funke",
+      "zustand": "starre",
+      "stark": [
+        "flut",
+        "sturm",
+        "erz"
+      ],
+      "schwach": [
+        "ranke",
+        "fels"
+      ]
+    },
+    "frost": {
+      "name": "Frost",
+      "zustand": "frostbiss",
+      "stark": [
+        "sturm",
+        "ranke"
+      ],
+      "schwach": [
+        "glut",
+        "kraft",
+        "erz"
+      ]
+    },
+    "moder": {
+      "name": "Moder",
+      "zustand": "faeule",
+      "stark": [
+        "kraft",
+        "flut"
+      ],
+      "schwach": [
+        "sturm",
+        "licht"
+      ]
+    },
+    "kraft": {
+      "name": "Kraft",
+      "zustand": "durchbruch",
+      "stark": [
+        "fels",
+        "erz",
+        "frost"
+      ],
+      "schwach": [
+        "moder",
+        "traum"
+      ]
+    },
+    "schall": {
+      "name": "Schall",
+      "zustand": "droehnen",
+      "stark": [
+        "traum",
+        "erz"
+      ],
+      "schwach": [
+        "sturm",
+        "schatten"
+      ]
+    },
+    "licht": {
+      "name": "Licht",
+      "zustand": "geblendet",
+      "stark": [
+        "schatten",
+        "moder"
+      ],
+      "schwach": [
+        "traum",
+        "erz",
+        "schwarm"
+      ]
+    },
+    "schatten": {
+      "name": "Schatten",
+      "zustand": "furcht",
+      "stark": [
+        "traum",
+        "schall"
+      ],
+      "schwach": [
+        "glut",
+        "licht"
+      ]
+    },
+    "traum": {
+      "name": "Traum",
+      "zustand": "schlaf",
+      "stark": [
+        "kraft",
+        "licht"
+      ],
+      "schwach": [
+        "schall",
+        "schatten",
+        "schwarm"
+      ]
+    },
+    "erz": {
+      "name": "Erz",
+      "zustand": "ruestung",
+      "stark": [
+        "frost",
+        "licht",
+        "fels"
+      ],
+      "schwach": [
+        "funke",
+        "kraft",
+        "schall"
+      ]
+    },
+    "schwarm": {
+      "name": "Schwarm",
+      "zustand": "gewimmel",
+      "stark": [
+        "ranke",
+        "traum",
+        "licht"
+      ],
+      "schwach": [
+        "fels",
+        "sturm"
+      ]
+    }
+  }
+}

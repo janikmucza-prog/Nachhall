@@ -10,7 +10,7 @@ Alle Namen sind Arbeitsnamen aus dem Spielkonzept oder daraus abgeleitet.
 | Ilva Kritz | Die Mentorin. Zerstreute Forscherin, überall liegen ihre Briefe voller Kritzeleien. Ihre Hütte steht an der Splitterküste. Am Anfang ist sie zu Besuch in Wurzelheim. |
 | Bo | Der Rivale. Freund aus dem Heimatdorf, sammelt aus purem Spaß und ist immer einen Schritt voraus. |
 | Zunft der Leisen | Gegenspieler. Schleichen auf Zehenspitzen, flüstern, hängen Schilder mit der Bitte um Ruhe auf und radieren Seiten aus fremden Chroniken. Ein Mitglied heißt „ein Leiser“ oder „eine Leise“. Erst komisch, später mit ernstem Grund. |
-| Imme | Hüterin der ersten Halle in Blätterdach. Typ Krabbel. Bewacht einen Kinderreim, ohne zu ahnen, dass er ein Bruchstück der alten Geschichte ist. |
+| Imme | Hüterin der ersten Halle in Blätterdach. Typ Schwarm. Bewacht einen Kinderreim, ohne zu ahnen, dass er ein Bruchstück der alten Geschichte ist. |
 
 ## Orte in Grünwirr, erste Hälfte
 

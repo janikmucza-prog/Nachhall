@@ -1,0 +1,14 @@
+{
+  "hinweis": "Welche Arten sich an welche Signaturattacke erinnern. Schlüssel ist die id der Attacke, Wert die Liste der Kreaturennamen. Bisher nur die drei Schläfer aus dem Dokument Attacken und Typen; der Rest folgt mit der Zuordnung der 30 Signaturattacken.",
+  "zuordnung": {
+    "ranke_19": [
+      "Urwurz"
+    ],
+    "licht_19": [
+      "Gebirgon"
+    ],
+    "schall_19": [
+      "Tiefatem"
+    ]
+  }
+}
