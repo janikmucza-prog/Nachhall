@@ -35,6 +35,12 @@ const MAL = {
     for (let i = 0; i < 4; i++) m.el(m.r() * 32, m.r() * 32, 2.5 + m.r() * 3.5, 1.5 + m.r() * 2, '#58a85a');
     for (let i = 0; i < 16; i++) { const a = Math.floor(m.r() * 31), b = Math.floor(m.r() * 29); m.re(a, b, 1, 2 + (i % 2), i % 3 ? '#3a8242' : '#6cbc64'); if (i % 4 === 0) m.px(a + 1, b, '#7fcc74'); }
     if (m.r() < 0.22) { const a = 4 + m.r() * 24, b = 4 + m.r() * 24, f = m.r() < 0.5 ? '#ffffff' : '#f8e070'; m.px(a - 1, b, f); m.px(a + 1, b, f); m.px(a, b - 1, f); m.px(a, b + 1, f); m.px(a, b, '#f0a030'); }
+    // Kleinkram, der die Wiese lebendig macht: Buesche, Pilze, Kiesel, Klee
+    const z = m.r();
+    if (z < 0.07) { const a = 8 + m.r() * 16, b = 12 + m.r() * 12; m.el(a, b + 3, 7, 3, '#34783e'); m.el(a, b, 7, 5, '#1f6a34'); m.el(a - 1, b - 1, 5.5, 3.8, '#2e8a40'); m.el(a - 2, b - 2, 3, 2, '#4cae52'); m.px(a - 3, b - 3, '#86d874'); m.px(a + 3, b + 1, '#e8603a'); m.px(a - 1, b + 2, '#e8603a'); }
+    else if (z < 0.1) { const a = 8 + m.r() * 16, b = 10 + m.r() * 14; for (const [dx, dy, gr] of [[0, 0, 3], [6, 3, 2]]) { m.re(a + dx - 1, b + dy, 2, 3 + gr, '#f0e4c8'); m.px(a + dx, b + dy + 1, '#c8b890'); m.el(a + dx, b + dy, gr + 1, gr * 0.7 + 0.6, '#c8503c'); m.px(a + dx - 1, b + dy - 1, '#fff0e0'); m.px(a + dx + 1, b + dy, '#fff0e0'); } }
+    else if (z < 0.15) { for (let i = 0; i < 3; i++) { const a = 5 + m.r() * 22, b = 6 + m.r() * 20, g = 1.2 + m.r() * 1.4; m.el(a, b + 1, g + 0.6, g * 0.7, '#3a8242'); m.el(a, b, g, g * 0.7, '#8e8c84'); m.px(a - 1, b - 1, '#c8c6be'); m.px(a + 1, b, '#62605a'); } }
+    else if (z < 0.2) { const a = 6 + m.r() * 18, b = 6 + m.r() * 18; for (const [dx, dy] of [[0, 0], [4, 1], [2, 4], [6, 5], [-1, 5]]) { m.el(a + dx, b + dy, 1.8, 1.4, '#2e8a40'); m.px(a + dx, b + dy, '#6ccc68'); } }
   },
   farn(m) {
     MAL.gras(m); m.el(16, 27, 15, 5, '#34783e');
@@ -77,6 +83,7 @@ const MAL = {
     m.re(0, 0, 32, 32, '#76883a');
     for (let y = 0; y < 32; y += 6) for (let xx = ((y / 6) % 2) * -4; xx < 32; xx += 8) { m.re(xx, y, 7, 5, '#8c9f44'); m.re(xx, y, 7, 1, '#a9bb5c'); m.re(xx, y + 5, 8, 1, '#4f6224'); m.re(xx + 7, y, 1, 5, '#62762c'); m.px(xx + 2, y + 2, '#a9bb5c'); m.px(xx + 4, y + 3, '#62762c'); m.px(xx + 3, y + 4, '#7c9040'); }
     if (o) { m.re(0, 0, 32, 4, '#bccc6c'); m.re(0, 0, 32, 1, '#e0eaa0'); m.re(0, 4, 32, 1, '#5a6e28'); for (let i = 0; i < 32; i += 3) m.px(i, 3, '#94a850'); }
+    if (o && r && !l) { m.re(14, 6, 10, 14, '#7a5648'); m.re(14, 6, 3, 14, '#9a7260'); m.re(22, 6, 2, 14, '#553a30'); for (let y = 9; y < 20; y += 4) m.re(14, y, 10, 1, '#553a30'); m.re(12, 4, 14, 3, '#9a8a80'); m.re(12, 4, 14, 1, '#c4b8ae'); m.re(15, 5, 8, 1, '#2a2018'); }
     if (u) { for (let i = 0; i < 32; i++) m.re(i, 29 + ((i * 7) % 3 === 0 ? 1 : 0), 1, 3, '#3e4e1c'); m.re(0, 28, 32, 1, '#566a26'); }
     if (l) { m.re(0, 0, 2, 32, '#4f6224'); m.re(2, 0, 1, 32, '#9db04e'); } if (r) { m.re(30, 0, 2, 32, '#3e4e1c'); }
   },

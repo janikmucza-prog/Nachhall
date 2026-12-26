@@ -2,7 +2,7 @@
 // ===================================================================
 // NACHHALL  -  Spielkern: Eingabe, Anzeige, Welt, Kampf, Menues, Spielstand
 // ===================================================================
-const LW = 240, LH = 160, SCHRIFT = "'Pixelify Sans','Trebuchet MS',Verdana,sans-serif", SPEICHER = 'nachhall_spielstand_v1';
+const LW = 240, LH = 160, SCHRIFT = "'DotGothic16','Trebuchet MS',Verdana,sans-serif", SGR = 1.12, SPEICHER = 'nachhall_spielstand_v1';
 let cv, ctx, SC = 4, bildNr = 0;
 let SP = null;                          // Spielstand
 let W = null;                           // Welt zur Laufzeit
@@ -36,11 +36,13 @@ function lied(id) {
 
 // ---------- Zeichenhilfen ----------
 function tx(s, x, y, o) {
-  o = o || {}; ctx.font = (o.fett ? 'bold ' : '') + (o.g || 8) + 'px ' + SCHRIFT; ctx.textBaseline = 'top'; ctx.textAlign = o.a || 'left';
-  if (o.schatten) { ctx.fillStyle = o.schatten; ctx.fillText(s, x + 0.6, y + 0.6); }
-  ctx.fillStyle = o.c || '#2a2438'; ctx.fillText(s, x, y);
+  // fett: die duenne Rasterschrift bekommt eine feine Kontur in der eigenen Farbe, das bleibt sauberer als kuenstlicher Fettdruck
+  o = o || {}; const g = (o.g || 8) * SGR; ctx.font = g + 'px ' + SCHRIFT; ctx.textBaseline = 'alphabetic'; ctx.textAlign = o.a || 'left';
+  const yy = y + (o.g || 8), d = g / 16; ctx.lineJoin = 'miter'; ctx.miterLimit = 2; ctx.lineWidth = g / (g > 16 ? 22 : 38);
+  if (o.schatten) { ctx.fillStyle = ctx.strokeStyle = o.schatten; ctx.fillText(s, x + d * 1.5, yy + d * 1.5); if (o.fett) ctx.strokeText(s, x + d * 1.5, yy + d * 1.5); }
+  ctx.fillStyle = ctx.strokeStyle = o.c || '#2a2438'; ctx.fillText(s, x, yy); if (o.fett) ctx.strokeText(s, x, yy);
 }
-function breite(s, g) { ctx.font = (g || 8) + 'px ' + SCHRIFT; return ctx.measureText(s).width; }
+function breite(s, g) { ctx.font = (g || 8) * SGR + 'px ' + SCHRIFT; return ctx.measureText(s).width; }
 function kasten(x, y, w, h, o) {
   // Rahmen in halben Punkten: dunkle Kontur mit runden Ecken, Goldrand mit Glanz und Schatten, innere Fuge, Flaeche
   o = o || {}; const r = (a, b, c, d, f) => { ctx.fillStyle = f; ctx.fillRect(x + a / 2, y + b / 2, c / 2, d / 2); }, W2 = w * 2, H2 = h * 2;
@@ -73,6 +75,7 @@ function sag(text, o) {
   o = o || {}; const zeilen = umbruch(text, 222, 8), seiten = []; for (let i = 0; i < zeilen.length; i += 3) seiten.push(zeilen.slice(i, i + 3));
   let s = 0, z = 0; const lang = () => seiten[s].join('').length;
   return fenster({
+    merk: 'text:' + String(text).slice(0, 60),
     zeichne() { z += 1.2; kasten(0, 116, 240, 44); if (o.wer) { kasten(4, 104, breite(o.wer, 7) + 12, 14, { c: '#fff7e6' }); tx(o.wer, 10, 107, { g: 7, c: '#8a4a2a' }); } let n = Math.floor(z); for (let i = 0; i < seiten[s].length; i++) { const t = seiten[s][i].slice(0, Math.max(0, n)); n -= seiten[s][i].length; tx(t, 9, 122 + i * 11.5); } if (z >= lang() && (bildNr >> 4) % 2) { ctx.fillStyle = '#c85040'; ctx.fillRect(226, 150, 5, 2); ctx.fillRect(227, 152, 3, 1); ctx.fillRect(228, 153, 1, 1); } },
     taste(k) { if (k !== 'a' && k !== 'b') return; if (z < lang()) { z = 999; return; } klick(); if (s < seiten.length - 1) { s++; z = 0; } else this.fertig(); },
   });
@@ -82,6 +85,7 @@ function wahl(opts, o) {
   o = o || {}; const sp = o.spalten || 1, zh = o.zh || 12, sicht = o.sicht || 7; let i = o.start || 0, ab = 0;
   const w = o.w || Math.max(...opts.map(t => breite(String(t.text || t), 8))) * sp + 22 * sp, zeilen = Math.min(sicht, Math.ceil(opts.length / sp)), h = zeilen * zh + 10, x = o.x !== undefined ? o.x : 240 - w - 2, y = o.y !== undefined ? o.y : 114 - h;
   return fenster({
+    merk: o.merk,
     zeichne() { kasten(x, y, w, h, o); if (o.titel) tx(o.titel, x + 6, y - 9, { g: 7, c: '#fff', schatten: '#2a2438' }); for (let k = 0; k < zeilen * sp; k++) { const n = ab * sp + k; if (n >= opts.length) break; const cx0 = x + 6 + (k % sp) * ((w - 8) / sp), cy0 = y + 6 + Math.floor(k / sp) * zh, e = opts[n]; if (n === i) { ctx.fillStyle = '#c85040'; ctx.fillRect(cx0, cy0 + 1, 2, 5); ctx.fillRect(cx0 + 2, cy0 + 2, 1, 3); ctx.fillRect(cx0 + 3, cy0 + 3, 1, 1); } tx(String(e.text || e), cx0 + 7, cy0 - 1, { c: e.grau ? '#9a94a8' : '#2a2438' }); if (e.rechts) tx(e.rechts, x + w - 6, cy0 - 1, { a: 'right', c: '#6a5a4a', g: 7 }); } if (o.info) o.info(i); },
     taste(k) { const alt = i; if (k === 'up') i -= sp; else if (k === 'down') i += sp; else if (k === 'left' && sp > 1) i--; else if (k === 'right' && sp > 1) i++; else if (k === 'a') { klick(); return this.fertig(i); } else if (k === 'b' && o.ab !== false) return this.fertig(-1); i = (i + opts.length) % opts.length; if (i !== alt) ton(76, 0.03, 'square', 0.03); if (i < ab * sp) ab = Math.floor(i / sp); if (i >= (ab + sicht) * sp) ab = Math.floor(i / sp) - sicht + 1; },
   });
@@ -361,7 +365,7 @@ async function kampf(gegner, o) {
   };
   const waehleNaechsten = async (zwang) => {
     for (; ;) {
-      const i = await teamListe({ titel: 'Wen schickst du?', ab: !zwang }); if (i < 0) return false;
+      const i = await teamListe({ titel: 'Wen schickst du?', ab: !zwang, start: SP.team.findIndex(q => q.kp > 0 && q !== K.ich.k) }); if (i < 0) return false;
       const k = SP.team[i]; if (k.kp <= 0) { await melde(wesenName(k) + ' kann nicht mehr kämpfen.'); continue; } if (k === K.ich.k) { await melde(wesenName(k) + ' kämpft schon.'); continue; }
       K.ich = neuSeite(k, true); teil.add(k); await melde('Los, ' + wesenName(k) + '!'); return true;
     }
@@ -371,7 +375,7 @@ async function kampf(gegner, o) {
     // ---- Wahl des Spielers ----
     let zug = null;
     while (!zug) {
-      const i = await wahl(['Kampf', 'Siegel', 'Team', o.wild ? 'Flucht' : 'Aufgeben'], { x: 138, y: 118, w: 100, spalten: 2, zh: 16, ab: false, c: '#fff7e6' });
+      const i = await wahl(['Kampf', 'Siegel', 'Team', o.wild ? 'Flucht' : 'Aufgeben'], { x: 138, y: 118, w: 100, spalten: 2, zh: 16, ab: false, c: '#fff7e6', merk: 'kampf' });
       if (i === 0) {
         const att = K.ich.k.att, leer = att.every(a => a.e <= 0);
         if (leer) { zug = { art: 'att', att: { id: 'schlicht_27', e: 1 } }; break; }
@@ -459,7 +463,7 @@ async function pruefeEntwicklung(k) {
 
 // ---------- Menues ----------
 function teamListe(o) {
-  o = o || {}; let i = 0;
+  o = o || {}; let i = Math.max(0, o.start || 0);
   return fenster({
     zeichne() { ctx.fillStyle = '#3a5a48'; ctx.fillRect(0, 0, 240, 160); tx(o.titel || 'Team', 8, 4, { c: '#fff', fett: true }); SP.team.forEach((k, n) => { const y = 16 + n * 23; kasten(6, y, 228, 22, { c: n === i ? '#fff7e6' : '#e6dcc4', rand: n === i ? '#c85040' : '#b8a878' }); ctx.drawImage(wesenBild(k.nr, 'f', k.glanz, true), 9, y - 2, 24, 24); tx(wesenName(k), 36, y + 3, { fett: true }); tx('Lv ' + k.lv, 36, y + 12, { g: 7, c: '#6a5a4a' }); balken(120, y + 7, 70, k.kp / maxKP(k)); tx(k.kp + '/' + maxKP(k), 228, y + 3, { a: 'right', g: 7 }); if (k.zustand) tx(ZUSTAND_NAME[k.zustand.art], 120, y + 12, { g: 6, c: '#c85040' }); else if (k.kp <= 0) tx('besiegt', 120, y + 12, { g: 6, c: '#c85040' }); }); },
     taste(k) { if (k === 'up') i = (i + SP.team.length - 1) % SP.team.length; else if (k === 'down') i = (i + 1) % SP.team.length; else if (k === 'a') { klick(); this.fertig(i); } else if (k === 'b' && o.ab !== false) this.fertig(-1); },
@@ -594,7 +598,8 @@ function zeichneKampf() {
 function zeichneTitel() {
   ctx.setTransform(SC / 2, 0, 0, SC / 2, 0, 0); ctx.fillStyle = '#1a1f52'; ctx.fillRect(0, 0, 480, 320); ctx.drawImage(kampfHintergrund(true), 0, 88); ctx.setTransform(SC, 0, 0, SC, 0, 0);
   for (let i = 0; i < 5; i++) { const r = ((bildNr / 2 + i * 40) % 200); ctx.strokeStyle = 'rgba(240,224,160,' + (0.3 * (1 - r / 200)).toFixed(3) + ')'; ctx.lineWidth = 0.5; ctx.beginPath(); ctx.ellipse(120, 40, r, r * 0.42, 0, 0, 7); ctx.stroke(); }
-  tx('NACHHALL', 120, 20, { g: 30, a: 'center', fett: true, c: '#f6e6a8', schatten: '#0c1030' });
+  { const titel = [...'NACHHALL'], g = 30; ctx.font = g * SGR + 'px ' + SCHRIFT; const ws = titel.map(ch => ctx.measureText(ch).width + 3); let x = 120 - ws.reduce((a, b) => a + b, 0) / 2 + 1.5;
+    titel.forEach((ch, i) => { const y = 16 + Math.round(Math.sin(bildNr / 28 - i * 0.7) * 3) / 2; tx(ch, x, y + 1.5, { g, c: '#a8782c', fett: true, schatten: '#0c1030' }); tx(ch, x, y, { g, c: '#f6e6a8', fett: true }); x += ws[i]; }); }
   tx('Ein Sammelspiel vom Erinnern', 120, 54, { a: 'center', c: '#d8e6ff', schatten: '#0c1030' });
   const zeig = [wesenNr('Knospel'), wesenNr('Zündel'), wesenNr('Plitsch')]; zeig.forEach((nr, i) => { const x = 2 + i * 46, y = 84 + (i === 1 ? 6 : 0) - Math.round(Math.abs(Math.sin(bildNr / 24 + i * 1.3)) * 3); schattenOval(x + 32, 143 + (i === 1 ? 6 : 0), 13, 2.5); ctx.drawImage(wesenBild(nr), x, y, 64, 64); });
 }
@@ -613,12 +618,17 @@ function bild() {
 }
 function druck(k, an) { if (an && !gehalten[k]) { gedr[k] = true; tonStart(); if (AC && AC.state === 'suspended') AC.resume(); } gehalten[k] = an; }
 function groesse() {
-  const r = document.getElementById('rahmen'), breit = r.clientWidth, hoch = r.clientHeight;
-  SC = Math.max(2, Math.min(10, 2 * Math.floor(Math.min(breit / LW, hoch / LH) * (window.devicePixelRatio || 1) / 2)));
-  cv.width = LW * SC; cv.height = LH * SC; const f = Math.min(breit / LW, hoch / LH); cv.style.width = Math.floor(LW * f) + 'px'; cv.style.height = Math.floor(LH * f) + 'px';
+  // Das Bild fuellt den Rahmen. Gerechnet wird mit dem naechsten geraden Massstab darueber und dann weich verkleinert:
+  // so bleiben alle Bildpunkte gleich gross, auch wenn der Bildschirm kein glattes Vielfaches hergibt.
+  const r = document.getElementById('rahmen'), breit = Math.max(120, r.clientWidth - 12), hoch = Math.max(80, r.clientHeight - 12);
+  const f = Math.min(breit / LW, hoch / LH), ziel = f * (window.devicePixelRatio || 1), neu = Math.max(2, Math.min(10, 2 * Math.ceil(ziel / 2 - 0.02)));
+  cv.style.width = Math.floor(LW * f) + 'px'; cv.style.height = Math.floor(LH * f) + 'px'; cv.style.imageRendering = neu >= ziel - 0.05 ? 'auto' : 'pixelated';
+  if (neu !== SC || cv.width !== LW * neu) { SC = neu; cv.width = LW * SC; cv.height = LH * SC; }
 }
 function start(heiss) {
-  cv = document.getElementById('bild'); ctx = cv.getContext('2d'); baueBaeume(); groesse(); addEventListener('resize', groesse);
+  cv = document.getElementById('bild'); ctx = cv.getContext('2d'); baueBaeume(); groesse(); addEventListener('resize', groesse); addEventListener('orientationchange', () => setTimeout(groesse, 200)); if (window.ResizeObserver) new ResizeObserver(groesse).observe(document.getElementById('rahmen'));
+  for (const n of ['gesturestart', 'gesturechange', 'dblclick', 'contextmenu']) document.addEventListener(n, e => e.preventDefault()); document.addEventListener('touchmove', e => e.preventDefault(), { passive: false });
+  const wecken = () => { tonStart(); if (AC && AC.state === 'suspended') AC.resume(); }; for (const n of ['pointerup', 'touchend', 'click', 'keydown']) addEventListener(n, wecken);
   const TASTEN = { ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'left', ArrowRight: 'right', w: 'up', s: 'down', a: 'left', d: 'right', z: 'a', y: 'a', Enter: 'a', ' ': 'a', x: 'b', Escape: 'b', Backspace: 'b', m: 'm', Shift: 'm', Tab: 'm' };
   addEventListener('keydown', e => { const k = TASTEN[e.key] || TASTEN[e.key.toLowerCase()]; if (k) { druck(k, true); e.preventDefault(); } });
   addEventListener('keyup', e => { const k = TASTEN[e.key] || TASTEN[e.key.toLowerCase()]; if (k) { druck(k, false); e.preventDefault(); } });
@@ -626,7 +636,9 @@ function start(heiss) {
     const k = b.dataset.t, an = (e) => { e.preventDefault(); b.classList.add('an'); druck(k, true); }, aus = (e) => { e.preventDefault(); b.classList.remove('an'); druck(k, false); };
     b.addEventListener('pointerdown', an); b.addEventListener('pointerup', aus); b.addEventListener('pointercancel', aus); b.addEventListener('pointerleave', aus); b.addEventListener('contextmenu', e => e.preventDefault());
   }
-  const lauf = () => { try { bild(); } catch (err) { console.error(err); } requestAnimationFrame(lauf); };
+  // fester Takt von 60 Schritten je Sekunde, egal wie schnell der Bildschirm ist (iPad Pro zeigt 120 Bilder)
+  let letzte = 0, rest = 0;
+  const lauf = (t) => { rest += Math.min(100, t - (letzte || t)); letzte = t; let n = 0; while (rest >= 15 && n < 4) { rest -= 1000 / 60; n++; try { bild(); } catch (err) { console.error(err); } } if (n === 4 || rest < -5) rest = 0; requestAnimationFrame(lauf); };
   if (!window.__ohneSchleife) requestAnimationFrame(lauf);
   if (window.claude && window.claude.hot && window.claude.hot.snapshot) try { window.claude.hot.snapshot(() => (SP && W ? (speichern(), SP) : {})); } catch (e) { }
   if (heiss && heiss.v === 1 && heiss.name) { SP = heiss; modus = 'welt'; ladeKarte(SP.karte, SP.x, SP.y, SP.dir); } else titel();

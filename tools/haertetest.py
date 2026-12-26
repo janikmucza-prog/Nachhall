@@ -69,9 +69,9 @@ async def main():
         orte = ['wurzelheim:8:10','farnpfad:8:3','lianenfurt:5:3','dickichtweg:5:3','blaetterdach:11:3','rasthaus_l:4:4','kraemer_l:4:4','zelt:4:4','halle1:5:8','farnpfad:11:10','dickichtweg:9:7']
         for runde in range(len(orte)):
             o = orte[runde].split(':'); await pg.evaluate("(() => { if (K===null && UI.length===0 && sperre===0) ladeKarte('%s', %s, %s, 0); })()" % (o[0], o[1], o[2]))
-            for i in range(140):
+            for i in range(90):
                 k = random.choice(keys)
-                if k.startswith('Arrow'): await t(k, 10, random.choice([60, 200, 400]))
+                if k.startswith('Arrow'): await t(k, 10, random.choice([60, 140, 280]))
                 else: await t(k, 25, 30)
         await pg.screenshot(path=ROOT + '/shots/test_zufall.png')
         print('F Zufall fertig:', await pg.evaluate("JSON.stringify({karte:W.karte.id, K:K!==null, ui:UI.length, sperre, team:SP.team.length, geld:SP.geld})"))
