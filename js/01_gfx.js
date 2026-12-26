@@ -85,35 +85,49 @@ class Pix {
       let s = 0;
       if (o.flat !== undefined) s = o.flat === true ? 0 : o.flat;
       else {
-        const nx = (x - cx) / rx, ny = (y - cy) / ry, d = -(nx * 0.55 + ny * 0.8);
-        if (this.fein) {         // feine Aufloesung: fuenf Stufen mit Raster an den Uebergaengen
-          const chk = (x + y) & 1;
-          if (d > 0.76) s = 4; else if (d > 0.7) s = chk ? 4 : 1; else if (d > 0.44) s = 1; else if (d > 0.38) s = chk ? 1 : 0;
-          else if (d < -0.74) s = 5; else if (d < -0.68) s = chk ? 5 : 2; else if (d < -0.36) s = 2; else if (d < -0.3) s = chk ? 2 : 0;
-        } else if (d > 0.5) s = 1; else if (d < -0.4) s = 2;
+        const nx = (x - cx) / rx, ny = (y - cy) / ry;
+        if (this.fein) {         // rundes Licht von oben links, die Schattenkante folgt der Oberflaeche (Fell, Federn, Stein)
+          const li = -nx * 0.42 - ny * 0.62 + Math.sqrt(Math.max(0, 1 - (nx * nx + ny * ny) * 0.92)) * 0.66, k2 = li + this.kante(x, y), klein = rx < 5 || ry < 4;
+          if (li > 0.985 && !klein && this.haut === 'glatt') s = 4; else if (li > 0.88) s = 1; else if (k2 > 0.24) s = 0; else if (k2 > -0.22 || klein) s = 2; else s = 5;
+        } else { const d = -(nx * 0.55 + ny * 0.8); if (d > 0.5) s = 1; else if (d < -0.4) s = 2; }
       }
       if (seamSelf) s = 3;
       this.sh[k] = s;
     }
     return this;
   }
-  // RGBA Daten mit Kontur
-  // Textur und Kantenlicht fuer die feine Aufloesung
-  veredeln(seed) {
-    // feine Oberflaeche: wenige kurze Striche statt Rauschen, dazu eine Lichtkante oben links
-    const w = this.w, h = this.h; let a = seed | 0;
-    for (let y = 1; y < h - 2; y++) for (let x = 1; x < w - 2; x++) {
-      const k = y * w + x, m = this.mat[k]; if (!m) continue;
-      a = Math.imul(a ^ (x * 374761393 + y * 668265263), 1274126177); const z = ((a ^ (a >>> 13)) >>> 0) % 1000;
-      if (m === 1 || m === 3) {
-        const s = this.sh[k];
-        if (s === 0 && z < 11) { this.sh[k] = 2; const k2 = k + w + 1; if (this.mat[k2] === m && this.sh[k2] === 0) this.sh[k2] = 2; }
-        else if (s === 0 && z < 20) { this.sh[k] = 1; const k2 = k + 1; if (this.mat[k2] === m && this.sh[k2] === 0) this.sh[k2] = 1; }
-        else if (s === 2 && z < 10) this.sh[k] = 5;
-        else if (s === 1 && z < 8) this.sh[k] = 4;
-      }
-      if (!this.mat[k - w] && !this.mat[k - 1] && (this.sh[k] === 0 || this.sh[k] === 1) && m !== 6) this.sh[k] = 4;
+  // Unruhe der Schattenkante je Oberflaeche
+  kante(x, y) {
+    const u = this.w / 128; x /= u; y /= u;
+    switch (this.haut) {
+      case 'fell': { const t = (((x + Math.floor(y / 5) * 3) % 6) + 6) % 6; return (t < 3 ? t : 6 - t) * 0.05 - 0.07; }
+      case 'feder': { const t = Math.abs((((x + (Math.floor(y / 6) & 1) * 4) % 8) + 8) % 8 - 4); return 0.05 - t * 0.035; }
+      case 'schuppe': { const t = Math.abs((((x + (Math.floor(y / 4) & 1) * 3) % 6) + 6) % 6 - 3); return 0.04 - t * 0.035; }
+      case 'stein': { const a = Math.floor((x + y * 0.45) / 7), b = Math.floor((y - x * 0.3) / 6); let h = Math.imul(a * 73856093 ^ b * 19349663, 1274126177); h = ((h ^ (h >>> 13)) >>> 0) % 100; return h / 100 * 0.34 - 0.17; }
+      default: return 0;
     }
+  }
+  // Oberflaeche nach Art: Fellbueschel, Federreihen, Schuppen, Risse, Blattadern, Nieten
+  veredeln(seed) {
+    const w = this.w, h = this.h, u = w / 128, rr = mulberry(seed ^ 0x3c1), haut = this.haut || 'glatt';
+    const tiefer = [2, 0, 5, 3, 1, 5], ist = (k) => this.mat[k] === 1 || this.mat[k] === 3;
+    const dunkel = (x, y) => { x = Math.round(x); y = Math.round(y); if (x < 1 || y < 1 || x >= w - 1 || y >= h - 1) return; const k = y * w + x; if (ist(k) && this.sh[k] !== 3) neu[k] = tiefer[this.sh[k]] + 1; };
+    const neu = new Uint8Array(w * h);
+    if (haut === 'fell') {
+      for (let y = 3; y < h; y += 8 * u) for (let x = 3; x < w; x += 9 * u) { if (rr() < 0.42) continue; const a = x + rr() * 6 * u, b = y + rr() * 5 * u, d = rr() < 0.5 ? 1 : -1; for (const [p, q] of [[0, 0], [1, 1], [2, 2], [3, 1], [4, 0]]) dunkel(a + d * p * u, b + q * u); }
+    } else if (haut === 'feder' || haut === 'schuppe') {
+      const bx = (haut === 'feder' ? 8 : 6) * u, by = (haut === 'feder' ? 7 : 5) * u;
+      for (let z = 0, y = 2; y < h; y += by, z++) for (let q = 0, x = (z & 1) * bx / 2; x < w; x += bx, q++) { if (rr() < (haut === 'feder' ? 0.5 : 0.42)) continue; for (let i = -bx / 2 + 1; i < bx / 2; i++) dunkel(x + i, y + by * 0.45 * (1 - Math.pow(i / (bx / 2), 2))); }
+    } else if (haut === 'stein') {
+      for (let n = 0; n < 9; n++) { let x = rr() * w, y = rr() * h; const l = (5 + rr() * 8) * u; let d = rr() < 0.5 ? 1 : -1; for (let i = 0; i < l; i++) { dunkel(x, y); y += 1; if (rr() < 0.55) x += d; if (rr() < 0.18) d = -d; } }
+      for (let n = 0; n < 60; n++) { const x = Math.floor(rr() * w), y = Math.floor(rr() * h); dunkel(x, y); dunkel(x + 1, y); }
+    } else if (haut === 'blatt') {
+      for (let y = 4; y < h; y += 11 * u) for (let x = 4; x < w; x += 12 * u) { if (rr() < 0.5) continue; const a = x + rr() * 6, b = y + rr() * 6; for (let i = 0; i < 7 * u; i++) dunkel(a + i * 0.5, b + i); for (let i = 1; i < 4 * u; i++) { dunkel(a + 1.5 * u - i, b + 3 * u - i * 0.4); dunkel(a + 1.5 * u + i, b + 3 * u - i * 0.6); } }
+    } else if (haut === 'metall') {
+      for (let y = 6; y < h; y += 13 * u) for (let x = 6; x < w; x += 13 * u) { const k = Math.round(y) * w + Math.round(x); if (ist(k) && this.sh[k] !== 3) { dunkel(x, y); dunkel(x + 1, y); dunkel(x, y + 1); dunkel(x + 1, y + 1); const o = k - w - 1; if (ist(o)) neu[o] = 5; } }
+    }
+    for (let k = 0; k < neu.length; k++) if (neu[k]) this.sh[k] = neu[k] - 1;
+    for (let y = 1; y < h - 1; y++) for (let x = 1; x < w - 1; x++) { const k = y * w + x, m = this.mat[k]; if (m && m !== 6 && m !== 9 && !this.mat[k - w] && !this.mat[k - 1] && this.sh[k] === 0) this.sh[k] = 1; }
   }
   render(pal) {
     const w = this.w, h = this.h, out = new Uint8ClampedArray(w * h * 4);

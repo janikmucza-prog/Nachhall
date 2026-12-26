@@ -30,19 +30,25 @@ function wesenPalette(c, shiny) {
   let h = th[0] + (r() - 0.5) * 12, s = th[1] * (0.9 + r() * 0.2), l = th[2] + (r() - 0.5) * 0.06;
   // Babys blasser und heller, die letzte Stufe satt und dunkler, der Farbton wandert mit
   { const q = c.n > 1 ? c.k / (c.n - 1) : 0.6; if (c.n > 1) { l = Math.min(0.9, Math.max(0.22, l + 0.07 - q * 0.15)); s = Math.max(0, Math.min(1, s * (0.86 + q * 0.26))); h += (r2 => (r2 < 0.5 ? -1 : 1) * q * (q === 1 && (c.fseed >>> 11) % 4 === 0 ? 44 : 14))((c.fseed >>> 7) % 10 / 10); } }
+  // klare Farben: nur wer blass sein soll, darf blass sein
+  if (!['licht', 'frost', 'schatten', 'erz', 'fels', 'traum'].includes(c.t1)) { l = Math.min(l, 0.75); s = Math.max(s, 0.42); }
   let ah, as, al; const av = r();
   if (c.t2) { r(); const t2 = Bt.th[((c.ti || 0) * 2 + 1) % Bt.th.length]; ah = t2[0]; as = t2[1]; al = t2[2]; }
   else { r(); if (av < 0.45) { ah = A.a[0]; as = A.a[1]; al = A.a[2]; } else if (av < 0.7) { ah = h + 150 + av * 60; as = Math.max(.35, s * 0.8); al = l > 0.55 ? 0.4 : 0.66; } else { ah = h + 25; as = s; al = l > 0.5 ? l - 0.24 : l + 0.24; } }
   if (Math.abs(al - l) < 0.13 && Math.abs(((ah - h + 540) % 360) - 180) < 40) al = l > 0.55 ? al - 0.2 : al + 0.2;
-  const E = c.t2 && r() < 0.5 ? Bt.e : A.e, X = c.t2 ? Bt.x : A.x;
+  if (Math.abs(al - l) < 0.2) al = l > 0.5 ? l - 0.24 : l + 0.24;
+  // ein einziger Akzent je Familie, nur Flammen behalten ihre eigene Farbe
+  r(); const X = c.t2 ? Bt.x : A.x, E = c.t1 === 'glut' || c.t2 === 'glut' ? TYP_FARBE.glut.e : X;
   const bv = r();
   let bh = hueToward(h, 50, 14), bs = s * 0.45, bl = Math.min(0.93, l + 0.24);
   if (bv < 0.25) { bh = 45; bs = 0.2; bl = 0.92; } else if (bv < 0.4 && l > 0.6) { bh = h; bs = s; bl = l - 0.2; }
+  // Augenfarbe der Familie, immer deutlich anders als der Koerper
+  const iris = [45, 190, 340, 125, 275, 20, 212].filter(q => Math.abs(((q - h + 540) % 360) - 180) > 55), ih = iris[((c.fam || c.nr || 1) * 3) % iris.length];
   if (shiny) { h += 165; ah += 165; bh += 165; }
   return [null, ramp(h, s, l), ramp(bh, bs, bl), ramp(ah, as, al), ramp(E[0], E[1], E[2]),
     [[255, 255, 255], [250, 250, 244], [202, 208, 226], [44, 40, 60], [255, 255, 255], [168, 176, 204]],
     [[84, 80, 104], [34, 30, 48], [26, 22, 38], [18, 14, 28], [120, 116, 144], [20, 16, 30]],
-    ramp(X[0], X[1], X[2]), ramp(350, 0.75, 0.68)];
+    ramp(X[0], X[1], X[2]), ramp(350, 0.75, 0.68), ramp(ih, 0.85, 0.52), ramp(28, 0.42, 0.36), ramp(112, 0.45, 0.42)];
 }
 
 const OHR_STD = {
@@ -55,12 +61,42 @@ const SCHWEIF_STD = {
 };
 
 // c: {fseed,k,n,t1,t2,arche,feats:{o,s,x:[]},tier}   opt: {view:'front'|'back', shiny, mini}
+const HAUT_ART = {
+  fell: ['vier', 'zwei', 'igel'], feder: ['vogel', 'vogelflug', 'vogelseite', 'eule', 'pinguin', 'stelz'], schuppe: ['echse', 'schlange', 'drache', 'fisch', 'trex', 'langhals'],
+  stein: ['golem', 'panzer', 'totem', 'tafel', 'kristall'], blatt: ['pflanze', 'baum', 'blume', 'kaktus', 'pilz', 'gnom', 'fangmaul'], metall: ['ritter', 'gong', 'glocke', 'gabel'],
+};
+function hautVon(c) {
+  if (c.t1 === 'erz' && !['vier', 'zwei', 'vogel', 'vogelflug', 'vogelseite'].includes(c.arche)) return 'metall';
+  if (c.t1 === 'fels' && c.arche !== 'vier' && c.arche !== 'vogelflug') return 'stein';
+  for (const k in HAUT_ART) if (HAUT_ART[k].includes(c.arche)) return k;
+  return 'glatt';
+}
+// Haltung je Bauplan und Stufe [Baby, Mitte, Endform]. neig: vorlehnen, lauer: Kopf tief und Hinterteil hoch (negativ: aufgerichtet),
+// dreh: Grad nach vorn, duck: Hoehe, welle: Schwung im Koerper, hoch: ueber dem Boden, kopfueber: haengt an einem Ast
+const HALTUNG = {
+  vier: [{ lauer: 0.24 }, { lauer: -0.14, neig: 0.05 }, { lauer: 0.2, neig: 0.1 }], zwei: [{ dreh: 8 }, { neig: -0.12 }, { neig: 0.15 }], langhals: [{ neig: 0.08 }, { neig: 0.1 }, { neig: 0.14 }],
+  kugel: [{ dreh: 10, hoch: 5 }, { dreh: 8 }, { dreh: 8 }], tropfen: [{ welle: 3 }, { welle: 4 }, { welle: 4 }], drache: [{ dreh: 6 }, { neig: 0.12 }, { neig: 0.14 }],
+  vogelseite: [{ dreh: -9 }, { dreh: 10 }, { dreh: 12 }], vogel: [{ dreh: 8 }, { dreh: -8, hoch: 3 }, { dreh: 6 }], vogelflug: [{ dreh: 12, hoch: 6 }, { dreh: 15, hoch: 6 }, { dreh: 19, hoch: 6 }],
+  falter: [{ dreh: 10, hoch: 4 }, { dreh: -10, hoch: 5 }, { dreh: 12, hoch: 6 }], raupe: [{ welle: 3 }, {}, {}], ameise: [{ lauer: 0.16 }, { lauer: -0.16 }, { lauer: 0.12 }], kaefer: [{ dreh: 7 }, { neig: 0.08 }, { dreh: -6 }],
+  mantis: [{ neig: 0.1 }, { neig: 0.16 }, { neig: 0.12 }], pilz: [{ neig: 0.1 }, { neig: -0.1 }, { welle: 3 }], robbe: [{ dreh: -9 }, { dreh: -7 }, {}], schlange: [{ welle: 4 }, { welle: 5 }, { neig: 0.16, welle: 4 }],
+  frosch: [{ dreh: -8, hoch: 5 }, { duck: 0.92 }, { duck: 0.93, neig: 0.08 }], blume: [{ welle: 3 }, { welle: 5 }, { welle: 5 }], geist: [{ welle: 5, hoch: 3 }, { welle: 6, hoch: 3 }, { welle: 7, neig: 0.08, hoch: 3 }],
+  echse: [{ lauer: 0.16 }, { lauer: 0.14 }, { lauer: 0.14 }], trex: [{ dreh: 7 }, { dreh: 10 }, { dreh: 12 }], golem: [{ dreh: 5 }, { neig: 0.08 }, { neig: 0.1 }], fisch: [{ dreh: -16, hoch: 5 }, { dreh: 12, hoch: 4 }, { dreh: -14, hoch: 5 }],
+  krebs: [{ dreh: 8 }, { dreh: -6 }, { duck: 0.94 }], qualle: [{ welle: 4 }, { welle: 5 }, { welle: 5 }], stelz: [{ neig: 0.1 }, { neig: 0.12 }, { neig: 0.12 }], eule: [{ dreh: -9 }, { dreh: 6 }, { dreh: 6 }], flamme: [{ welle: 4 }, { welle: 5 }, { welle: 6 }],
+  wolke: [{ hoch: 5 }, { hoch: 5 }, { hoch: 4 }], maske: [{ dreh: -10 }, { dreh: 8 }, { dreh: 6 }], glocke: [{ dreh: 12 }, { dreh: -8 }, { dreh: 6 }], stern: [{ dreh: 12 }, { dreh: -9, hoch: 4 }, { dreh: 8, hoch: 5 }], wirbel: [{ welle: 4 }, { welle: 6 }, { welle: 6 }],
+  orb: [{ hoch: 5 }, { hoch: 5 }, { hoch: 5 }], pinguin: [{ dreh: 9 }, { neig: -0.1 }, { neig: -0.08 }], krake: [{ welle: 3 }, { welle: 5 }, { welle: 5 }], rochen: [{ dreh: 12, hoch: 5 }, { dreh: 16, hoch: 5 }, { dreh: 16, hoch: 5 }], wal: [{ dreh: -10 }, { dreh: -10 }, { dreh: -10 }],
+  pflanze: [{ neig: -0.1 }, { neig: 0.1 }, {}], kristall: [{ dreh: 8 }, { neig: 0.08 }, { neig: 0.06 }], gabel: [{ dreh: 9 }, { dreh: 9 }, { dreh: 9 }], schnecke: [{ neig: 0.08 }, { neig: 0.1 }, {}], kaktus: [{ dreh: 7 }, { neig: 0.06 }, {}],
+};
+// von Hand: wer haengt, wer besonders stolz oder besonders geduckt ist
+const HALTUNG_EIGEN = {
+  Hangel: { kopfueber: 1 }, 'Dösel': { kopfueber: 1 }, 'Trödelast': { kopfueber: 1 }, 'Böenfalk': { dreh: 26, hoch: 8 }, 'Messeraar': { dreh: 26, hoch: 8 }, 'Fangfürst': { lauer: 0.3, neig: 0.12 }, Finsterfell: { lauer: 0.28, neig: 0.12 }, Schattwolf: { lauer: 0.26, neig: 0.1 },
+  Moorgeweih: { lauer: -0.2 }, 'Zwölfender': { lauer: -0.2 }, Gipfelram: { lauer: 0.24 }, 'Gähnor': { duck: 0.93 }, Mammutan: { lauer: -0.14 }, Faustram: { neig: 0.24 }, Sprungohr: { dreh: -10, hoch: 6 }, Haifürst: { dreh: -20, hoch: 6 },
+};
 function zeichneWesen(c, opt) {
   opt = opt || {};
   const B = opt.view === 'back';
   const G = opt.mini ? 48 : opt.gross ? 192 : 128; // Rastergroesse (doppelte Aufloesung, gross fuer die Rueckansicht im Kampf)
   const Z = G / 64;                             // Zoom
-  const P = new Pix(G, G); P.fein = !opt.mini;
+  const P = new Pix(G, G); P.fein = !opt.mini; P.haut = hautVon(c); P.set1 = P.set.bind(P);
   const U = Math.max(1, Math.round(G / 64));   // Blockgroesse fuer Einzelpunkte
   if (U > 1) { const s0 = P.set.bind(P); P.set = (x, y, m, sh) => { x = Math.round(x); y = Math.round(y); for (let j = 0; j < U; j++) for (let i = 0; i < U; i++) s0(x + i, y + j, m, sh); }; }
   const r = mulberry(c.fseed);
@@ -77,9 +113,9 @@ function zeichneWesen(c, opt) {
   if (reif >= 0) { const q = reif === 0 ? 0 : reif < 1 ? 1 : 2; f.hw *= [1.14, 1.0, 0.86][q]; f.hh *= [1.12, 1.0, 0.88][q]; f.bw *= [0.9, 1.0, 1.06][q]; f.bh *= [0.88, 1.02, 1.1][q]; }
   let S = stS * f.sz * (c.tier === 'g' ? 1.1 : 1) * (reif >= 0.99 ? 0.88 : reif > 0 ? 0.95 : 1);
   if (opt.mini) S = lerp(S, 1, 0.6) * 0.92;
-  S *= Z;
+  S *= Z * (opt._k || 1);
   const cx = G / 2, gy = Math.round(59 * Z);
-  const M = 1, L = 2, A = 3, E = 4, WH = 5, BK = 6, X = 7, PK = 8;
+  const M = 1, L = 2, A = 3, E = 4, WH = 5, BK = 6, X = 7, PK = 8, AU = 9, HZ = 10, BL = 11;
   const fe = c.feats || {}, xs = fe.x || [];
   const has = (n) => xs.includes(n);
   const T = (t) => c.t1 === t || c.t2 === t;
@@ -94,6 +130,7 @@ function zeichneWesen(c, opt) {
   else if (ev >= 0.5 && (auge === 'dot' || auge === 'knopf')) auge = 'round';
   if (fe.a) auge = fe.a;
   let mund = vp(['smile', 'w', 'line', 'open', 'smile', 'zahn'], 5, 2); if (ev >= 0.99 && vi % 2 === 0) mund = 'fang';
+  if (reif === 0) mund = vp(['lachen', 'smile', 'lachen', 'w', 'zahn'], 2, 0); else if (reif > 0 && reif < 0.99) mund = vp(['grins', 'smile', 'zahn', 'grins'], 3, 0); else if (reif >= 0.99 && mund !== 'fang') mund = vp(['grins', 'line', 'fang'], 1, 0);
   const kopf = fe.k || vp(['rund', 'breit', 'dreieck', 'eckig', 'birne', 'hoch', 'herz', 'spitz'], 5, 2);
   const zeich = fe.z || vp(['none', 'maske', 'blesse', 'socken', 'sattel', 'wange', 'halb', 'kehle', 'flecken', 'ohrspitz', 'streifen', 'stirn'], 7, 1);
   const zub = fe.zb || vp(['none', 'schal', 'none', 'halsband', 'schleife', 'none', 'krone', 'feder', 'umhang', 'none', 'kette', 'kappe', 'none', 'blume', 'rucksack', 'brille'], 3, 0);
@@ -132,7 +169,42 @@ function zeichneWesen(c, opt) {
       case 'brille': if (face && !face.single && !B) { const ex = Math.max(1.6, face.hr * (face.ex || 0.44)); for (const d of [-1, 1]) { P.stamp(ell(face.x + d * ex, face.y, face.hr * 0.32, face.hr * 0.32), BK, { sep: false, flat: 1 }); P.stamp(ell(face.x + d * ex, face.y, face.hr * 0.32 - 1.1, face.hr * 0.32 - 1.1), WH, { sep: false, flat: 2 }); } } break;
     }
   }
+  // Augen in feiner Aufloesung: Babys gross und glaenzend, Mitte frech mit Braue, Endform mit eigenem Blick
+  function augeFein(xc, yc, side, hr, big) {
+    const st = reif < 0 ? (c.tier === 's' || c.tier === undefined ? vi % 3 : 2) : reif === 0 ? 0 : reif < 0.99 ? 1 : 2, art = (c.fam || c.nr || 1) % 4, b = big || 1, g = (rx, ry) => [Math.max(2.6 * Z / 2, hr * rx * b), Math.max(3 * Z / 2, hr * ry * b)];
+    const ruhig0 = st === 2 && (T('flut') || T('traum') || T('frost') || T('licht') || T('ranke'));
+    let [rw, rh] = st === 0 ? (art === 1 ? g(0.21, 0.24) : art === 2 ? g(0.22, 0.36) : g(0.27, 0.34)) : st === 1 ? g(0.22, 0.24) : ruhig0 ? g(0.24, 0.25) : g(0.26, 0.22);
+    if (st === 0) { rw = Math.max(rw, 3 * Z / 2); rh = Math.max(rh, 4 * Z / 2); }
+    if (!(face && face.single)) rw = Math.min(rw, Math.max(2.6, Math.abs(xc - (face ? face.x : xc)) - 0.8)); const set = P.set1, dick = Math.max(1, Math.round(Z * 0.9));
+    const strich = (x0, y0, x1, y1, m, sh) => { const n = Math.max(1, Math.ceil(Math.hypot(x1 - x0, y1 - y0) * 1.5)); for (let i = 0; i <= n; i++) for (let q = 0; q < dick; q++) set(x0 + (x1 - x0) * i / n, y0 + (y1 - y0) * i / n + q, m, sh); };
+    if (opt.zu || auge === 'sleepy') { for (let i = -Math.round(rw); i <= Math.round(rw); i++) { const y = yc + rh * 0.35 - Math.pow(i / rw, 2) * rh * 0.45; for (let q = 0; q < dick; q++) set(xc + i, y + q, BK, 1); } return; }
+    const leucht = auge === 'glow', nase = -side;                              // nase: Richtung zur Gesichtsmitte
+    const wild = st === 2 && (T('schatten') || T('glut') || T('moder') || auge === 'schlitz' || art === 3), ruhig = st === 2 && !wild && (T('flut') || T('traum') || T('frost') || T('licht') || T('ranke')), dunkel = st === 2 && (T('schatten') || T('moder'));
+    const lid = (dx) => st === 2 ? (ruhig ? -0.6 + dx * nase * 0.12 : -0.3 + dx * nase * 0.5) : st === 1 ? (art === 2 ? -0.3 : -0.8) : -2;
+    for (let j = -Math.ceil(rh) - 1; j <= Math.ceil(rh) + 1; j++) for (let i = -Math.ceil(rw) - 1; i <= Math.ceil(rw) + 1; i++) {
+      const dx = i / rw, dy = j / rh, d = Math.hypot(dx, dy); if (d > 1.02 || dy < lid(dx)) continue;
+      const x = xc + i, y = yc + j, nahLid = dy < lid(dx) + dick * 1.3 / rh;
+      if (st === 0) {
+        if (leucht) { set(x, y, X, d < 0.6 ? 1 : 0); continue; }
+        if (d > 0.86 || art === 1 || dy < 0.12) set(x, y, BK, 1); else if (rw > 5 && Math.hypot(dx, dy) < 0.45) set(x, y, BK, 1); else set(x, y, AU, dy > 0.5 ? 1 : 0);
+        continue;
+      }
+      if (nahLid) { set(x, y, BK, 1); continue; }
+      if (d > 0.88) { set(x, y, M, 3); continue; }
+      if (leucht) { set(x, y, X, d < 0.5 ? 4 : 1); continue; }
+      const ix = (dx - nase * 0.14) * rw / Math.min(rw, rh), iy = (dy - (st === 2 ? 0.08 : 0.05)) * rh / Math.min(rw, rh), di = Math.hypot(ix, iy);
+      if (di < 0.78) { if (wild ? Math.abs(ix) < 0.2 : di < 0.4) set(x, y, BK, 1); else set(x, y, AU, iy > 0.25 ? 1 : 0); }
+      else if (dunkel) set(x, y, BK, 0); else set(x, y, WH, dy < lid(dx) + 0.55 ? 2 : 0);
+    }
+    // Glanzpunkte
+    const gl = Math.max(1, Math.round(rw * (st === 0 ? 0.5 : 0.26)));
+    if (!leucht) { const gx = Math.round(xc - rw * (st === 0 ? 0.5 : 0.3)), gy0 = Math.round(yc - rh * (st === 0 ? 0.6 : 0.22)); for (let q = 0; q < gl; q++) for (let i = 0; i < gl; i++) set(gx + i, gy0 + q, WH, 0); if (st === 0 && rw > 3.5) set(xc + rw * 0.4, yc + rh * 0.35, WH, 0); }
+    // Brauen und Lidwinkel
+    if (st === 1 && art !== 2) { const hoch = side > 0 || art === 0 ? 1 : 0, y = yc - rh * (hoch ? 1.5 : 1.2); strich(xc - side * rw * 0.8, y + (hoch ? 0 : rh * 0.25), xc + side * rw * 0.9, y - (hoch ? rh * 0.1 : rh * 0.12), M, 3); }
+    if (st === 2) { const y = yc + rh * lid(-nase); strich(xc - nase * rw * 0.8, y + rh * 0.1, xc - nase * rw * 1.3, y - rh * (ruhig ? -0.05 : 0.3), BK, 1); }
+  }
   function eyeAt(xc, yc, side, hr, big) {
+    if (P.fein) return augeFein(xc, yc, side, hr, big);
     let ew = Math.max(1, Math.round(hr * 0.25 * (big || 1))), eh = Math.max(opt.mini ? 1 : 2, Math.round(hr * 0.36 * (big || 1)));
     if (opt.mini) { ew = Math.max(1, Math.min(3, ew)); eh = Math.max(2, Math.min(4, eh)); }
     const x0 = Math.round(xc - ew / 2), y0 = Math.round(yc - eh / 2);
@@ -162,6 +234,8 @@ function zeichneWesen(c, opt) {
       case 'smile': if (wide) { p(-2, 0, BK, 1); p(-1, 1, BK, 1); p(0, 1, BK, 1); p(1, 1, BK, 1); p(2, 0, BK, 1); } else { p(-1, 0, BK, 1); p(0, 1, BK, 1); p(1, 0, BK, 1); } break;
       case 'w': p(-2, 0, BK, 1); p(-1, 1, BK, 1); p(0, 0, BK, 1); p(1, 1, BK, 1); p(2, 0, BK, 1); break;
       case 'line': for (let i = -1; i <= 1; i++) p(i, 0, BK, 1); break;
+      case 'lachen': { const e = Math.max(1, Math.round(Z * 0.6)), z = ['#######', '#ooooo#', '.#ooo#.', '..###..'], q = P.set1; z.forEach((r, j) => [...r].forEach((q0, i) => { if (q0 !== '.') for (let a = 0; a < e; a++) for (let b = 0; b < e; b++) q(x + (i - 3) * e + a, y + j * e + b, q0 === '#' ? BK : PK, q0 === '#' ? 1 : 0); })); break; }
+      case 'grins': p(-2, 0, BK, 1); p(-1, 1, BK, 1); p(0, 1, BK, 1); p(1, 0, BK, 1); p(2, -1, BK, 1); p(1, 1, WH, 0); break;
       case 'open': for (let i = -1; i <= 1; i++) { p(i, 0, BK, 1); p(i, 1, PK, 0); } if (wide) p(0, 2, PK, 2); break;
       case 'fang': for (let i = -2; i <= 2; i++) p(i, 0, BK, 1); p(-2, 1, WH, 0); p(2, 1, WH, 0); break;
       case 'zahn': for (let i = -1; i <= 1; i++) p(i, 0, BK, 1); p(0, 1, WH, 0); if (wide) p(1, 1, WH, 0); break;
@@ -171,10 +245,39 @@ function zeichneWesen(c, opt) {
   function drawFace() {
     if (!face || B) return;
     const { x, y, hr } = face; const ex = Math.max(1.6, hr * (face.ex || 0.44));
-    if (face.single) { eyeAt(x, y, -1, hr, 1.25); return; }
+    if (face.single) { eyeAt(x, y, P.fein ? 1 : -1, hr, P.fein ? 1.05 : 1.25); return; }
     eyeAt(x - ex, y, -1, hr, face.big); eyeAt(x + ex, y, 1, hr, face.big);
     if (!face.noMouth) mouthAt(x, y + hr * 0.42, hr);
-    if (f.cheek && ev < 0.6 && hr > 7 * U && !opt.mini && !T('funke')) for (const d of [-1, 1]) P.stamp(ell(x + d * (ex + 2.5 * U), y + hr * 0.32, 1.6 * U, 1.1 * U), PK, { over: [M, L], sep: false, flat: 0 });
+    if ((f.cheek || reif === 0) && ev < 0.6 && hr > 7 * U && !opt.mini && !T('funke')) for (const d of [-1, 1]) P.stamp(ell(x + d * (ex + 2.5 * U), y + hr * 0.32, 1.6 * U, 1.1 * U), PK, { over: [M, L], sep: false, flat: 0 });
+  }
+  // Haltung: das fertige Bild wird gelehnt, gedreht, geduckt; das Gesicht wandert mit und wird erst danach gezeichnet
+  function haltung() {
+    if (opt.mini) return;
+    const q = reif < 0 ? 2 : reif === 0 ? 0 : reif < 0.99 ? 1 : 2; let p = HALTUNG_EIGEN[c.name] || (HALTUNG[c.arche] || [])[q]; if (!p) return;
+    const eigen = !!HALTUNG_EIGEN[c.name], st = eigen ? 1 : [1, 0.75, 1.2, 0.9][vi % 4], seit = !eigen && ['kugel', 'vogel', 'falter', 'kaefer', 'krebs', 'maske', 'glocke', 'stern', 'kristall', 'pilz', 'blume', 'golem', 'pinguin', 'zwei', 'vogelflug'].includes(c.arche) && vi % 2 ? -1 : 1;
+    // Pflanzenfresser und Horntraeger stehen aufrecht, Raeuber schleichen
+    if (!eigen && c.arche === 'vier' && q === 2 && (has('hoerner') || has('geweih') || has('wolle') || has('ruessel') || has('beinlang') || vi % 3 === 1)) p = { lauer: -0.16 };
+    const b = P.bounds(); if (b.x1 < 0) return; const mx = (b.x0 + b.x1) / 2, my = (b.y0 + b.y1) / 2, h = b.y1 - b.y0 + 1, base = b.y1;
+    const w = (p.dreh || 0) * st * seit * Math.PI / 180, ca = Math.cos(w), sa = Math.sin(w), ne = (p.neig || 0) * st * seit, la = (p.lauer || 0) * st, du = p.duck || 1, we = (p.welle || 0) * Z * st * (vi % 2 ? -1 : 1);
+    const inv = (x, y) => {
+      if (w) { const dx = x - mx, dy = y - my; x = mx + dx * ca - dy * sa; y = my + dx * sa + dy * ca; }
+      if (p.kopfueber) y = b.y0 + b.y1 - y;
+      if (we) { const t = (base - y) / h; x -= we * Math.sin(t * 5.2) * Math.max(0, t); }
+      if (ne) x += ne * (base - y);
+      if (la) { const a = la * (mx - x) / h; y = (y - a * base) / (1 - a); }
+      if (du !== 1) { y = base - (base - y) / du; x = mx + (x - mx) * Math.sqrt(du); }
+      return [x, y];
+    };
+    const R = Math.round(G * 0.3); let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9; const da = [];
+    for (let y = -R; y < G + R; y++) for (let x = -R; x < G + R; x++) { const [a, e] = inv(x, y), xx = Math.round(a), yy = Math.round(e); if (xx < 0 || yy < 0 || xx >= G || yy >= G) continue; const k = yy * G + xx; if (!P.mat[k]) continue; da.push(x, y, k); if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+    const platz = p.kopfueber ? 8 * Z : 1; if (!da.length || x1 - x0 > G - 3 || y1 - y0 > G - 3 - platz) return;
+    let sy = Math.round((p.kopfueber ? base - 3 * Z : base - (p.hoch || 0) * Z) - y1); if (y0 + sy < platz) sy = Math.min(Math.ceil(platz - y0), G - 2 - y1);
+    let sx = 0; if (x0 < 1) sx = 1 - x0; else if (x1 > G - 2) sx = G - 2 - x1;
+    const mat = new Uint8Array(G * G), sh = new Uint8Array(G * G);
+    for (let i = 0; i < da.length; i += 3) { const k = (da[i + 1] + sy) * G + da[i] + sx; mat[k] = P.mat[da[i + 2]]; sh[k] = P.sh[da[i + 2]]; }
+    P.mat = mat; P.sh = sh;
+    if (face) { let x = face.x, y = p.kopfueber ? b.y0 + b.y1 - face.y : face.y; for (let i = 0; i < 40; i++) { const [a, e] = inv(x, y); x += (face.x - a) * 0.7; y += (face.y - e) * 0.7 * (p.kopfueber ? -1 : 1); } face.x = x + sx; face.y = y + sy; if (p.kopfueber) face.noMouth = true; }
+    if (p.kopfueber) { const y = y0 + sy + 2 * Z; P.stamp(bez(cx - 27 * Z, y + 1.5 * Z, cx, y - 2 * Z, cx + 27 * Z, y + 0.5 * Z, 2.3 * Z, 1.5 * Z), HZ); for (const [dx, a] of [[-22, -2.2], [-15, 0.9], [17, -0.8], [24, 0.7]]) P.stamp(leaf(cx + dx * Z, y, a, 7 * Z, 2 * Z), BL); }
   }
   function flame(x, y, s, o) {
     P.stamp(poly([x - s * 0.45, y, x - s * 0.55, y - s * 0.5, x - s * 0.2, y - s * 0.7, x - s * 0.05, y - s * 1.3, x + s * 0.3, y - s * 0.85, x + s * 0.55, y - s * 0.45, x + s * 0.4, y]), E, o);
@@ -329,10 +432,10 @@ function zeichneWesen(c, opt) {
     };
     const vorgabe = { maehne: 'kragen', stern: 'kragen', baum: 'keim', pilz: 'keim', blume: 'kragen', glocke: 'schwingen', totem: 'schwingen', fisch: 'kamm', schlange: ['kamm', 'horn', 'kragen'][c.fam % 3], kristall: 'keim', wolke: 'horn', maske: 'horn', kaefer: 'horn', krebs: 'keim', panzer: 'keim', schnecke: 'keim' }[c.arche];
     const wahl = seite ? ['kamm', 'keim', 'schweif', 'horn', 'schultern', 'keim', 'schweif', 'kragen'] : fliegt ? ['horn', 'keim', 'schweif', 'horn', 'kragen'] : ['schwingen', 'horn', 'schultern', 'keim', 'schweif', 'schwingen', 'kragen'];
-    const ort = c.leit || vorgabe || wahl[(c.fam * 5 + 2) % wahl.length];
+    let ort = c.leit || vorgabe || wahl[(c.fam * 5 + 2) % wahl.length]; if (c.arche === 'falter' && ort === 'schweif') ort = 'horn';
     O[ort === 'schwingen' && fliegt ? 'horn' : ort](st);
     // die Ueberraschung der letzten Stufe: ein zweites, anderes Merkmal
-    if (st === 2 && c.n > 1 && c.gleich) { const zwei = { kamm: 'horn', keim: seite ? 'schultern' : 'schwingen', horn: seite ? 'schweif' : 'schwingen', schweif: seite ? 'kamm' : 'horn', schultern: 'horn', schwingen: 'horn', kragen: seite ? 'kamm' : 'schultern' }[ort]; O[fliegt && zwei === 'schwingen' ? 'schweif' : zwei](1); }
+    if (st === 2 && c.n > 1 && c.gleich) { const zwei = { kamm: 'horn', keim: seite ? 'schultern' : 'schwingen', horn: seite ? 'schweif' : 'schwingen', schweif: seite ? 'kamm' : 'horn', schultern: 'horn', schwingen: 'horn', kragen: seite ? 'kamm' : 'schultern' }[ort]; if (c.arche !== 'falter') O[fliegt && zwei === 'schwingen' ? 'schweif' : zwei](1); }
   }
   // ---------- Bauplaene ----------
   const arche = c.arche;
@@ -1192,6 +1295,8 @@ function zeichneWesen(c, opt) {
   muster();
   zubehoer();
   if (reif >= 0 && !(reif === 0 && opt.mini)) reifezeichen();
+  if (!opt.mini && (opt._k || 1) > 0.7) { const b = P.bounds(); if (b.y0 <= 0 || b.x0 <= 0 || b.x1 >= G - 1) return zeichneWesen(c, Object.assign({}, opt, { _k: (opt._k || 1) * 0.92 })); }
+  haltung();
   drawFace();
   // schwebende Notenzeichen fuer Schall, Runen fuer Traum (nur gross)
   if (!opt.mini && T('erz') && body && !B && c.arche !== 'golem') { const y = Math.round(body.y0 + (body.y1 - body.y0) * 0.62); for (let i = -1; i <= 1; i += 2) { const x = Math.round((body.x0 + body.x1) / 2 + i * (body.x1 - body.x0) * 0.28); if (P.get(x, y) === M && P.get(x, y + 2) === M) { P.set(x, y, X, 1); P.set(x, y + 1, X, 1); P.set(x + i, y + 2, X, 1); } } }
