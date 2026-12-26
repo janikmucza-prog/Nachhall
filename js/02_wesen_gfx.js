@@ -39,8 +39,8 @@ function wesenPalette(c, shiny) {
   if (bv < 0.25) { bh = 45; bs = 0.2; bl = 0.92; } else if (bv < 0.4 && l > 0.6) { bh = h; bs = s; bl = l - 0.2; }
   if (shiny) { h += 165; ah += 165; bh += 165; }
   return [null, ramp(h, s, l), ramp(bh, bs, bl), ramp(ah, as, al), ramp(E[0], E[1], E[2]),
-    [[255, 255, 255], [250, 250, 244], [202, 208, 226], [44, 40, 60]],
-    [[84, 80, 104], [34, 30, 48], [26, 22, 38], [18, 14, 28]],
+    [[255, 255, 255], [250, 250, 244], [202, 208, 226], [44, 40, 60], [255, 255, 255], [168, 176, 204]],
+    [[84, 80, 104], [34, 30, 48], [26, 22, 38], [18, 14, 28], [120, 116, 144], [20, 16, 30]],
     ramp(X[0], X[1], X[2]), ramp(350, 0.75, 0.68)];
 }
 
@@ -57,9 +57,11 @@ const SCHWEIF_STD = {
 function zeichneWesen(c, opt) {
   opt = opt || {};
   const B = opt.view === 'back';
-  const G = opt.mini ? 24 : 64;                 // Rastergroesse
+  const G = opt.mini ? 48 : opt.gross ? 192 : 128; // Rastergroesse (doppelte Aufloesung, gross fuer die Rueckansicht im Kampf)
   const Z = G / 64;                             // Zoom
-  const P = new Pix(G, G);
+  const P = new Pix(G, G); P.fein = !opt.mini;
+  const U = Math.max(1, Math.round(G / 64));   // Blockgroesse fuer Einzelpunkte
+  if (U > 1) { const s0 = P.set.bind(P); P.set = (x, y, m, sh) => { x = Math.round(x); y = Math.round(y); for (let j = 0; j < U; j++) for (let i = 0; i < U; i++) s0(x + i, y + j, m, sh); }; }
   const r = mulberry(c.fseed);
   const pk = (arr) => arr[Math.floor(r() * arr.length) % arr.length];
   const f = {
@@ -128,7 +130,7 @@ function zeichneWesen(c, opt) {
   }
   function eyeAt(xc, yc, side, hr, big) {
     let ew = Math.max(1, Math.round(hr * 0.25 * (big || 1))), eh = Math.max(opt.mini ? 1 : 2, Math.round(hr * 0.36 * (big || 1)));
-    if (opt.mini) { ew = Math.max(1, Math.min(2, ew)); eh = Math.max(1, Math.min(2, eh)); }
+    if (opt.mini) { ew = Math.max(1, Math.min(3, ew)); eh = Math.max(2, Math.min(4, eh)); }
     const x0 = Math.round(xc - ew / 2), y0 = Math.round(yc - eh / 2);
     let st = opt.mini ? 'dot' : auge;
     if (st === 'gross') { ew += 1; eh += 1; st = 'round'; }
@@ -151,15 +153,15 @@ function zeichneWesen(c, opt) {
   function mouthAt(x, y, hr) {
     x = Math.round(x); y = Math.round(y);
     if (opt.mini) return;
-    const wide = hr >= 9;
+    const wide = hr >= 9 * U, p = (a, b, m, sh) => P.set(x + a * U, y + b * U, m, sh);
     switch (mund) {
-      case 'smile': if (wide) { P.set(x - 2, y, BK, 1); P.set(x - 1, y + 1, BK, 1); P.set(x, y + 1, BK, 1); P.set(x + 1, y + 1, BK, 1); P.set(x + 2, y, BK, 1); } else { P.set(x - 1, y, BK, 1); P.set(x, y + 1, BK, 1); P.set(x + 1, y, BK, 1); } break;
-      case 'w': P.set(x - 2, y, BK, 1); P.set(x - 1, y + 1, BK, 1); P.set(x, y, BK, 1); P.set(x + 1, y + 1, BK, 1); P.set(x + 2, y, BK, 1); break;
-      case 'line': for (let i = -1; i <= 1; i++) P.set(x + i, y, BK, 1); break;
-      case 'open': for (let i = -1; i <= 1; i++) { P.set(x + i, y, BK, 1); P.set(x + i, y + 1, PK, 0); } if (wide) P.set(x, y + 2, PK, 2); break;
-      case 'fang': for (let i = -2; i <= 2; i++) P.set(x + i, y, BK, 1); P.set(x - 2, y + 1, WH, 0); P.set(x + 2, y + 1, WH, 0); break;
-      case 'zahn': for (let i = -1; i <= 1; i++) P.set(x + i, y, BK, 1); P.set(x, y + 1, WH, 0); if (wide) P.set(x + 1, y + 1, WH, 0); break;
-      case 'zickzack': for (let i = -3; i <= 3; i++) P.set(x + i, y + (Math.abs(i) % 2), BK, 1); break;
+      case 'smile': if (wide) { p(-2, 0, BK, 1); p(-1, 1, BK, 1); p(0, 1, BK, 1); p(1, 1, BK, 1); p(2, 0, BK, 1); } else { p(-1, 0, BK, 1); p(0, 1, BK, 1); p(1, 0, BK, 1); } break;
+      case 'w': p(-2, 0, BK, 1); p(-1, 1, BK, 1); p(0, 0, BK, 1); p(1, 1, BK, 1); p(2, 0, BK, 1); break;
+      case 'line': for (let i = -1; i <= 1; i++) p(i, 0, BK, 1); break;
+      case 'open': for (let i = -1; i <= 1; i++) { p(i, 0, BK, 1); p(i, 1, PK, 0); } if (wide) p(0, 2, PK, 2); break;
+      case 'fang': for (let i = -2; i <= 2; i++) p(i, 0, BK, 1); p(-2, 1, WH, 0); p(2, 1, WH, 0); break;
+      case 'zahn': for (let i = -1; i <= 1; i++) p(i, 0, BK, 1); p(0, 1, WH, 0); if (wide) p(1, 1, WH, 0); break;
+      case 'zickzack': for (let i = -3; i <= 3; i++) p(i, Math.abs(i) % 2, BK, 1); break;
     }
   }
   function drawFace() {
@@ -168,7 +170,7 @@ function zeichneWesen(c, opt) {
     if (face.single) { eyeAt(x, y, -1, hr, 1.25); return; }
     eyeAt(x - ex, y, -1, hr, face.big); eyeAt(x + ex, y, 1, hr, face.big);
     if (!face.noMouth) mouthAt(x, y + hr * 0.42, hr);
-    if (f.cheek && ev < 0.6 && hr > 7 && !opt.mini && !T('funke')) { P.set(Math.round(x - ex - 2), Math.round(y + hr * 0.3), PK, 0); P.set(Math.round(x + ex + 2), Math.round(y + hr * 0.3), PK, 0); }
+    if (f.cheek && ev < 0.6 && hr > 7 * U && !opt.mini && !T('funke')) for (const d of [-1, 1]) P.stamp(ell(x + d * (ex + 2.5 * U), y + hr * 0.32, 1.6 * U, 1.1 * U), PK, { over: [M, L], sep: false, flat: 0 });
   }
   function flame(x, y, s, o) {
     P.stamp(poly([x - s * 0.45, y, x - s * 0.55, y - s * 0.5, x - s * 0.2, y - s * 0.7, x - s * 0.05, y - s * 1.3, x + s * 0.3, y - s * 0.85, x + s * 0.55, y - s * 0.45, x + s * 0.4, y]), E, o);
@@ -1144,7 +1146,7 @@ function zeichneWesen(c, opt) {
 // Fertiges Bild als Canvas
 function wesenCanvas(c, opt) {
   opt = opt || {};
-  const P = zeichneWesen(c, opt), pal = wesenPalette(c, opt.shiny), data = P.render(pal);
+  const P = zeichneWesen(c, opt), pal = wesenPalette(c, opt.shiny); if (P.fein) P.veredeln(c.fseed); const data = P.render(pal);
   const cv = document.createElement('canvas'); cv.width = P.w; cv.height = P.h;
   const ctx = cv.getContext('2d'); const id = ctx.createImageData(P.w, P.h);
   if (opt.view === 'back') { for (let y = 0; y < P.h; y++) for (let x = 0; x < P.w; x++) { const a = (y * P.w + x) * 4, b = (y * P.w + (P.w - 1 - x)) * 4; id.data[a] = data[b]; id.data[a + 1] = data[b + 1]; id.data[a + 2] = data[b + 2]; id.data[a + 3] = data[b + 3]; } }

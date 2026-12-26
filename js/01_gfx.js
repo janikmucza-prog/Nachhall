@@ -26,13 +26,15 @@ function hueToward(h, target, amt) {
   if (Math.abs(d) < amt) return target;
   return h + Math.sign(d) * amt;
 }
-// Farbrampe: [hell, basis, schatten, kontur]
+// Farbrampe: [hell, basis, schatten, kontur, glanzlicht, tiefer schatten]
 function ramp(h, s, l) {
   return [
-    hsl2rgb(hueToward(h, 55, 9), s * 0.85, Math.min(0.97, l + 0.15 + (1 - l) * 0.12)),
+    hsl2rgb(hueToward(h, 55, 9), s * 0.85, Math.min(0.97, l + 0.13 + (1 - l) * 0.1)),
     hsl2rgb(h, s, l),
-    hsl2rgb(hueToward(h, 255, 12), Math.min(1, s * 1.05 + 0.03), l * 0.74),
+    hsl2rgb(hueToward(h, 255, 12), Math.min(1, s * 1.05 + 0.03), l * 0.76),
     hsl2rgb(hueToward(h, 255, 20), s * 0.6, Math.max(0.07, l * 0.26)),
+    hsl2rgb(hueToward(h, 55, 16), s * 0.7, Math.min(0.985, l + 0.25 + (1 - l) * 0.2)),
+    hsl2rgb(hueToward(h, 255, 22), Math.min(1, s * 1.1 + 0.05), l * 0.55),
   ];
 }
 const N4 = [[1, 0], [-1, 0], [0, 1], [0, -1]];
@@ -82,13 +84,37 @@ class Pix {
       if (o.keepSh) continue;
       let s = 0;
       if (o.flat !== undefined) s = o.flat === true ? 0 : o.flat;
-      else { const nx = (x - cx) / rx, ny = (y - cy) / ry; const d = -(nx * 0.55 + ny * 0.8); if (d > 0.5) s = 1; else if (d < -0.4) s = 2; }
+      else {
+        const nx = (x - cx) / rx, ny = (y - cy) / ry, d = -(nx * 0.55 + ny * 0.8);
+        if (this.fein) {         // feine Aufloesung: fuenf Stufen mit Raster an den Uebergaengen
+          const chk = (x + y) & 1;
+          if (d > 0.76) s = 4; else if (d > 0.7) s = chk ? 4 : 1; else if (d > 0.44) s = 1; else if (d > 0.38) s = chk ? 1 : 0;
+          else if (d < -0.74) s = 5; else if (d < -0.68) s = chk ? 5 : 2; else if (d < -0.36) s = 2; else if (d < -0.3) s = chk ? 2 : 0;
+        } else if (d > 0.5) s = 1; else if (d < -0.4) s = 2;
+      }
       if (seamSelf) s = 3;
       this.sh[k] = s;
     }
     return this;
   }
   // RGBA Daten mit Kontur
+  // Textur und Kantenlicht fuer die feine Aufloesung
+  veredeln(seed) {
+    // feine Oberflaeche: wenige kurze Striche statt Rauschen, dazu eine Lichtkante oben links
+    const w = this.w, h = this.h; let a = seed | 0;
+    for (let y = 1; y < h - 2; y++) for (let x = 1; x < w - 2; x++) {
+      const k = y * w + x, m = this.mat[k]; if (!m) continue;
+      a = Math.imul(a ^ (x * 374761393 + y * 668265263), 1274126177); const z = ((a ^ (a >>> 13)) >>> 0) % 1000;
+      if (m === 1 || m === 3) {
+        const s = this.sh[k];
+        if (s === 0 && z < 11) { this.sh[k] = 2; const k2 = k + w + 1; if (this.mat[k2] === m && this.sh[k2] === 0) this.sh[k2] = 2; }
+        else if (s === 0 && z < 20) { this.sh[k] = 1; const k2 = k + 1; if (this.mat[k2] === m && this.sh[k2] === 0) this.sh[k2] = 1; }
+        else if (s === 2 && z < 10) this.sh[k] = 5;
+        else if (s === 1 && z < 8) this.sh[k] = 4;
+      }
+      if (!this.mat[k - w] && !this.mat[k - 1] && (this.sh[k] === 0 || this.sh[k] === 1) && m !== 6) this.sh[k] = 4;
+    }
+  }
   render(pal) {
     const w = this.w, h = this.h, out = new Uint8ClampedArray(w * h * 4);
     for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {

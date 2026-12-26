@@ -252,4 +252,4 @@ const WESEN_NAME = {};          // Name -> nr
   }
 })();
 const WESEN_ANZAHL = WESEN.length - 1;
-function W(name) { const nr = WESEN_NAME[name]; if (!nr) throw new Error('Unbekannte Kreatur: ' + name); return nr; }
+function wesenNr(name) { const nr = WESEN_NAME[name]; if (!nr) throw new Error('Unbekannte Kreatur: ' + name); return nr; }
