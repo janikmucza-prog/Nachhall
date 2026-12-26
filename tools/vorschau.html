@@ -1,0 +1,17 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Nachhall Vorschau</title>
+<style>body{margin:0;background:#20283a;font:11px sans-serif;color:#e8ecf4}canvas{image-rendering:pixelated;display:block}</style></head><body>
+<canvas id="c"></canvas>
+<script src="../js/01_gfx.js"></script><script src="../js/02_wesen_gfx.js"></script><script src="../js/03_daten_wesen.js"></script>
+<script>
+const q=new URLSearchParams(location.search);const von=+(q.get('von')||1),bis=+(q.get('bis')||WESEN_ANZAHL),cols=+(q.get('cols')||12),sc=+(q.get('sc')||2),view=q.get('view')||'front',mini=q.get('mini')==='1';
+const G=mini?24:64,cw=G*sc+8,ch=G*sc+16,n=bis-von+1,rows=Math.ceil(n/cols);
+const cv=document.getElementById('c');cv.width=cols*cw;cv.height=rows*ch;const x=cv.getContext('2d');x.imageSmoothingEnabled=false;
+x.fillStyle='#20283a';x.fillRect(0,0,cv.width,cv.height);
+let err=0;
+for(let i=0;i<n;i++){const w=WESEN[von+i];const cx=(i%cols)*cw,cy=Math.floor(i/cols)*ch;
+ x.fillStyle=(Math.floor(i/cols)+i%cols)%2?'#2a3448':'#263044';x.fillRect(cx,cy,cw,ch);
+ try{const im=wesenCanvas(w,{view,mini,shiny:q.get('shiny')==='1'});x.drawImage(im,cx+4,cy+2,G*sc,G*sc);}catch(e){err++;console.log('FEHLER',w.name,e.message);x.fillStyle='red';x.fillRect(cx,cy,10,10);}
+ x.fillStyle=TYP_RGB[w.t1];x.fillRect(cx+2,cy+ch-12,4,9);if(w.t2){x.fillStyle=TYP_RGB[w.t2];x.fillRect(cx+7,cy+ch-12,4,9);}
+ x.fillStyle='#e8ecf4';x.font=(mini?8:10)+'px sans-serif';x.fillText((mini?'':w.nr+' ')+w.name,cx+13,cy+ch-4);}
+document.title='fertig '+WESEN_ANZAHL+' err '+err;
+</script></body></html>
