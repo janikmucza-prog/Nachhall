@@ -36,6 +36,7 @@ const ANIM_DAUER = (a) => a.art === 'zustand' ? 30 : a.staerke <= 45 ? 22 : a.st
 
 async function kampf(gegner, o) {
   o = o || {}; const altesLied = liedId; lied(o.lied || 'kampf');
+  for (const k of SP.team) if (k.zustand) k.zustand.n = 0;                       // die Faeule faengt in jedem Kampf wieder klein an
   K = { ich: null, er: null, lagerIch: neuLager(), lagerEr: neuLager(), feld: null, o, gegner, fx: null, flucht: 0, ein: 60 };
   const neuSeite = (k, eigen) => ({ k, eigen, st: {}, zeig: k.kp, blink: 0, weg: false, lade: null, schild: false, schildFolge: 0, letzte: null, lager: eigen ? K.lagerIch : K.lagerEr });
   K.ich = neuSeite(ersterFitter(), true); K.er = neuSeite(gegner[0], false);
@@ -165,7 +166,7 @@ async function kampf(gegner, o) {
     if (L.durchbruch > 0) L.durchbruch--; if (L.geroell > 0 && L.geroell < 90) L.geroell--; L.ruestRunde = false;
     if (!zu || k.kp <= 0) return;
     let s = 0;
-    if (zu.art === 'brand') s = maxKP(k) / 8; else if (zu.art === 'faeule') { zu.n++; s = maxKP(k) * zu.n / 16; } else if (zu.art === 'gewimmel') s = maxKP(k) / 16;
+    if (zu.art === 'brand') s = maxKP(k) / 8; else if (zu.art === 'faeule') { zu.n = Math.min(4, (zu.n || 0) + 1); s = maxKP(k) * zu.n / 16; } else if (zu.art === 'gewimmel') s = maxKP(k) / 16;
     else if (['umrankt', 'geblendet'].includes(zu.art) && --zu.rest <= 0) { k.zustand = null; return melde(name(seite) + ' ist wieder frei.'); }
     if (s > 0) { k.kp = Math.max(0, k.kp - Math.max(1, Math.floor(s))); seite.blink = 16; await zeigeKP(seite); await melde(name(seite) + ' leidet unter ' + ZUSTAND_NAME[zu.art] + '.'); }
   };
@@ -271,6 +272,7 @@ async function kampf(gegner, o) {
     K = null; heileTeam(); ladeKarte(SP.rast.karte, SP.rast.x, SP.rast.y, 0); return false;
   }
   for (const k of SP.team) if (k.zustand && ['furcht', 'umrankt', 'droehnen', 'geblendet'].includes(k.zustand.art)) k.zustand = null;
+  { const krank = SP.team.filter(k => k.kp > 0 && k.zustand); if (krank.length) await melde(krank.length > 1 ? krank.length + ' Kreaturen leiden noch unter einem Zustand. Klartee oder das Rasthaus hilft.' : wesenName(krank[0]) + ' leidet noch unter ' + ZUSTAND_NAME[krank[0].zustand.art] + '. Klartee oder das Rasthaus hilft.'); }
   K = null; liedId = null; lied(altesLied || W.karte.musik);
   return ergebnis === 'sieg' || ergebnis === 'gebunden';
 
@@ -284,9 +286,9 @@ async function kampf(gegner, o) {
       if (k.lv >= 100) continue; k.ep += ep;
       if (k === K.ich.k) await melde(wesenName(k) + ' erhält ' + ep + ' Erfahrung.');
       while (k.lv < 100 && k.ep >= epFuerLevel(WESEN[k.nr].wachs, k.lv + 1)) {
-        const vor = maxKP(k); k.lv++; k.kp += maxKP(k) - vor; k.vertraut = Math.min(255, k.vertraut + 3); if (k === K.ich.k) K.ich.zeig = k.kp;
+        const vor = maxKP(k), werte = [0, 1, 2, 3, 4, 5].map(i => wertVon(k, i)); k.lv++; k.kp += maxKP(k) - vor; k.vertraut = Math.min(255, k.vertraut + 3); if (k === K.ich.k) K.ich.zeig = k.kp;
         ton(72, 0.1, 'square', 0.05); await pause(5); ton(79, 0.2, 'square', 0.05);
-        await melde(wesenName(k) + ' erreicht Level ' + k.lv + '!');
+        await melde(wesenName(k) + ' erreicht Level ' + k.lv + '!'); await zeigeAufstieg(k, werte);
         for (const e of lernliste(WESEN[k.nr])) if (e[0] === k.lv) await lerneAttacke(k, e[1]);
       }
     }
@@ -294,6 +296,13 @@ async function kampf(gegner, o) {
   }
 }
 
+// Was der Aufstieg gebracht hat: alter Wert, Zuwachs, neuer Wert
+function zeigeAufstieg(k, alt) {
+  let t = 0; return fenster({ merk: 'aufstieg', zeichne() {
+    t++; mb(pergament(224, 200, 71), 122, 8); mb(typMuenze(WESEN[k.nr].t1), 128, 13); tx(passend(wesenName(k), 62, 8), 140, 12, { fett: true, c: TINTE }); tx('Lv ' + k.lv, 228, 13, { a: 'right', g: 7, c: TINTE2 }); strich(128, 25, 100);
+    ['Kraftpunkte', 'Angriff', 'Verteidigung', 'Sp. Angriff', 'Sp. Abwehr', 'Tempo'].forEach((n, i) => { const neu = wertVon(k, i), y = 28 + i * 12.5; tx(n, 128, y, { g: 7, c: TINTE }); if (t > 8 + i * 4) tx('+' + (neu - alt[i]), 204, y, { a: 'right', g: 7, fett: true, c: neu > alt[i] ? '#2e8a3c' : '#a89878' }); tx(String(neu), 228, y, { a: 'right', fett: true, c: TINTE }); });
+  }, taste(q) { if (q !== 'a' && q !== 'b') return; if (t < 34) { t = 34; return; } klick(); this.fertig(); } });
+}
 async function pruefeEntwicklung(k) {
   const e = WESEN[k.nr].evo; if (!e || k.kp <= 0) return;
   const ok = e.art === 'level' ? k.lv >= e.lv : e.art === 'nacht' ? k.lv >= e.lv && nacht() : e.art === 'tag' ? k.lv >= e.lv && !nacht() : e.art === 'vertraut' ? k.vertraut >= 160 && k.lv >= 12 : false;
