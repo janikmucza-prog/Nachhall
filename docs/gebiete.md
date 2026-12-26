@@ -22,3 +22,7 @@ Jede Familie hat ein Leitmerkmal an einem Ort (`LEIT` in `js/03_daten_wesen.js`,
 ## Ausdruck der Wesen
 
 In `js/02_wesen_gfx.js`: `HALTUNG` (je Bauplan und Stufe) und `HALTUNG_EIGEN` (von Hand je Name) lehnen, drehen, ducken oder hängen das fertige Bild. `augeFein` zeichnet die Augen je Stufe, `hautVon` wählt die Oberfläche (Fell, Federn, Schuppen, Stein, Blatt, Metall, glatt), `wesenPalette` hält zwei Hauptfarben und einen Akzent. Im Kampf atmen und blinzeln die Wesen (`maleWesen` in `js/07_kampf.js`), die Entwicklung läuft über `entwicklungsSzene`.
+
+### Vierbeiner
+
+`vierbeiner()` in `js/02_wesen_gfx.js` zeichnet alle 49 Vierbeiner. `VIER_ART` ordnet jeder Kreatur Tierart und Haltung zu, `TIERART` enthält die Maße, `GANG` die Stellung der vier Beine mit Gelenken. `BLICK` legt fest, welche Endformen freundlich oder stolz schauen, abgeleitet aus den Texten der Chronik.
