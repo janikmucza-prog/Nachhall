@@ -152,6 +152,7 @@ function zeichneStimmung(k, kx, ky, dunkel) {
 }
 function betreten(id, k) {
   SP.besucht = SP.besucht || {}; SP.besucht[id] = 1; W.lat = []; W.reim = [];
+  if (k.schneise) { const soll = SP.flags['schnitt_' + id] ? '.' : 'K'; for (const [x, y] of k.schneise) if (k.z[y][x] !== soll) { k.z[y][x] = soll; k.neu = true; } }
   if (id === 'tempel1') { for (let x = 0; x < k.w; x++) if (k.z[3][x] === 'K' || (k.krypta && k.krypta.includes(x))) { k.krypta = k.krypta || []; if (!k.krypta.includes(x)) k.krypta.push(x); k.z[3][x] = SP.flags.krypta ? '_' : 'K'; } k.neu = true; }
 }
 
@@ -188,6 +189,16 @@ Object.assign(EREIGNIS, {
   async archivKorb() { if (SP.flags.archiv2) return sag('Radiergummikrümel. Eine erstaunliche Menge.'); SP.flags.archiv2 = 1; gib('goldsiegel', 1); await sag('Ein Korb voller Radiergummikrümel. Ganz unten klebt ein Zettel:'); await rede(['„Moorlager wird aufgelöst. Alles ins Archiv, Stufenland, hinter das dritte lachende Gesicht.“', '„Bitte leise umziehen. Danke. Die Leisen.“'], 'Zettel'); await sag('Darunter liegt ein vergessenes Goldsiegel.'); },
   async treppenWaechter() { await rede(['Die Treppe ins Stufenland wird gerade gezählt. Niemand darf drauf, sonst fangen sie von vorn an.', 'Komm später wieder. Bis dahin ist hier Schluss.'], 'Treppenwächter'); },
   async insel() { if (SP.flags.insel) return sag('In der Nische glimmt ein kleines Licht. Der Stein ist warm.'); await sag('Ein alter Schrein mitten im See. In der Nische glimmt ein Licht. Du beugst dich vor.'); W.geweih = 150; for (const t of [57, 64, 69]) { ton(t, 0.7, 'triangle', 0.06); await pause(26); } await pause(80); SP.flags.insel = 1; const nr = wesenNr('Moorgeweih'); SP.gesehen[nr] = 1; await sag('Etwas Großes geht durch den Nebel. In seinem Geweih hängen Lichter wie Träume. Es sieht dich an. Dann ist da nur noch Nebel.'); await sag('Die Chronik erhält eine Skizze: Moorgeweih.'); },
+  async schneise() {
+    const g = WEGKUENSTE[0], k = W.karte; if (SP.zeichen.length < g.ab) return rede(['Dichte Ranken versperren den Weg. Dahinter raschelt etwas.', 'Dafür brauchst du die Wegkunst Schneise. Die bekommst du mit dem ersten Hallenzeichen.'], '');
+    const wer = SP.team.find(q => q.kp > 0 && g.kann(WESEN[q.nr])); if (!wer) return sag('Dichte Ranken. Für die Schneise brauchst du eine Kreatur mit Klauen oder Klingen im Team. In der Statusseite steht, wer das kann.');
+    if (!(await frage('Dichte Ranken. Soll ' + wesenName(wer) + ' sie mit Schneise durchtrennen?'))) return;
+    for (let i = 0; i < 4; i++) { ton(80 - i * 4, 0.09, 'sawtooth', 0.05); await pause(9); } SP.flags['schnitt_' + k.id] = 1; for (const [x, y] of k.schneise) k.z[y][x] = '.'; k.neu = true; await sag('Ratsch! ' + wesenName(wer) + ' schüttelt sich die Blätter aus dem Gesicht. Der Weg ist frei.');
+  },
+  async farnwedel() {
+    const nr = wesenNr('Farnwedel'); if (SP.gebunden[nr] || SP.flags.farnwedel) return sag('Ein Busch. Diesmal wirklich nur ein Busch.'); if (!(await frage('Ein auffällig großer Busch. Er atmet. Anstupsen?'))) return;
+    ton(45, 0.5, 'sawtooth', 0.06); await sag('Der Busch hebt den Kopf. Weit oben. Sehr weit oben.'); const sieg = await kampf([neueKreatur(nr, 13)], { wild: true }); if (SP.gebunden[nr]) await sag('Ilva hatte recht: ein Farnwedel. Sie wird begeistert sein.'); else if (sieg) { SP.flags.farnwedel = 1; await sag('Farnwedel stapft beleidigt davon.'); }
+  },
   // Tempel
   async gesicht(x, y) {
     const k = W.karte, g = k.gesichter.find(q => q[0] === x && q[1] === y)[2], text = { L: 'Ein steinernes Gesicht. Sein Mund steht weit offen, es gähnt.', R: 'Ein steinernes Gesicht. Es lacht über etwas, das sehr lange her ist.', M: 'Ein steinernes Gesicht. Es tut nichts. Es schaut dich an.' }[g];
@@ -227,9 +238,9 @@ Object.assign(EREIGNIS, {
 // ---------- Die Karte ----------
 const KARTEN_ORTE = {      // Stelle auf dem Blatt, Art, Name
   moosgarten: [96, 24, 'wild'], wurzelheim: [56, 34, 'dorf'], farnpfad: [58, 56, 'wild'], flussaue: [112, 60, 'fluss'], lianenfurt: [70, 78, 'dorf'], dickichtweg: [58, 99, 'wild'], tempelhain: [22, 90, 'tempel'], blaetterdach: [76, 118, 'dorf'],
-  irrweg: [112, 117, 'moor'], stelzenried: [136, 98, 'dorf'], schilfsee: [138, 124, 'moor'],
+  verwachsen: [27, 116, 'wild'], irrweg: [112, 117, 'moor'], stelzenried: [136, 98, 'dorf'], schilfsee: [138, 124, 'moor'],
 };
-const KARTEN_WEGE = [['moosgarten', 'wurzelheim'], ['wurzelheim', 'farnpfad'], ['farnpfad', 'lianenfurt'], ['flussaue', 'lianenfurt'], ['lianenfurt', 'dickichtweg'], ['dickichtweg', 'tempelhain'], ['dickichtweg', 'blaetterdach'], ['blaetterdach', 'irrweg'], ['irrweg', 'stelzenried'], ['stelzenried', 'schilfsee']];
+const KARTEN_WEGE = [['moosgarten', 'wurzelheim'], ['wurzelheim', 'farnpfad'], ['farnpfad', 'lianenfurt'], ['flussaue', 'lianenfurt'], ['lianenfurt', 'dickichtweg'], ['dickichtweg', 'tempelhain'], ['dickichtweg', 'blaetterdach'], ['dickichtweg', 'verwachsen'], ['blaetterdach', 'irrweg'], ['irrweg', 'stelzenried'], ['stelzenried', 'schilfsee']];
 function ortAussen(id) { const gesehen = new Set(); while (id && !KARTEN_ORTE[id] && !gesehen.has(id)) { gesehen.add(id); const t = KARTEN[id].tore || []; id = (t.find(q => KARTEN_ORTE[q[2]]) || t.find(q => !gesehen.has(q[2])) || [])[2]; } return id; }
 function kartenZeichen(art) {
   return stoff('kz' + art, () => { const m = mal(28, 28, 2); if (art === 'dorf') { vieleck(m, [[2, 14], [10, 5], [18, 14]], '#c85040'); vieleck(m, [[2, 14], [10, 5], [11, 6], [6, 14]], '#e87a5a'); m.re(4, 14, 12, 9, '#f4e6c4'); m.re(8, 17, 4, 6, '#6a4426'); vieleck(m, [[13, 17], [19, 10], [26, 17]], '#4a8ac0'); m.re(15, 17, 9, 7, '#e8d4a8'); m.re(18, 19, 3, 5, '#6a4426'); }

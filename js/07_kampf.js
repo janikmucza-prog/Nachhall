@@ -26,11 +26,11 @@ function trainerKampf(f, gesehen) {
 }
 // Eine Kreatur erinnert sich an eine Attacke. Bei vier Attacken fragt das Spiel, welche weichen soll.
 async function lerneAttacke(k, id) {
-  const a = ATTACKEN[id]; if (!a || k.att.some(x => x.id === id)) return false;
+  const a = ATTACKEN[id]; if (!a || k.att.some(x => x.id === id)) return false; merkeAttacke(k, id);
   if (k.att.length < 4) { k.att.push({ id, e: a.einsaetze }); ton(79, 0.2, 'square', 0.05); await sag(wesenName(k) + ' erinnert sich an ' + a.name + '!'); return true; }
-  if (!(await frage(wesenName(k) + ' könnte sich an ' + a.name + ' erinnern, müsste dafür aber eine Attacke vergessen. Vergessen?'))) return false;
-  const i = await wahl(k.att.map(x => ATTACKEN[x.id].name), { x: 120, y: 60, w: 116, titel: 'Welche vergessen?' }); if (i < 0) return false;
-  const alt = ATTACKEN[k.att[i].id].name; k.att[i] = { id, e: a.einsaetze }; await sag(wesenName(k) + ' vergisst ' + alt + ' und erinnert sich an ' + a.name + '.'); return true;
+  if (!(await frage(wesenName(k) + ' könnte sich an ' + a.name + ' erinnern, hat aber schon vier Attacken. Eine austauschen?'))) return false;
+  const i = await wahl(k.att.map(x => ATTACKEN[x.id].name), { x: 120, y: 60, w: 116, titel: 'Welche austauschen?' }); if (i < 0) return false;
+  const alt = ATTACKEN[k.att[i].id].name; merkeAttacke(k, k.att[i].id); k.att[i] = { id, e: a.einsaetze }; await sag(wesenName(k) + ' legt ' + alt + ' beiseite und nutzt jetzt ' + a.name + '. Im Team kannst du jederzeit tauschen.'); return true;
 }
 const ANIM_DAUER = (a) => a.art === 'zustand' ? 30 : a.staerke <= 45 ? 22 : a.staerke <= 70 ? 32 : a.staerke <= 95 ? 43 : 62;
 

@@ -19,6 +19,10 @@ const GEBIETE = {
     marken: { 1: { innen: 'tempel1' }, 2: { item: 'goldsiegel', n: 1, text: 'Ein Goldsiegel, halb im Boden versunken.' }, 3: { figur: 'Leiser auf Wache', look: 'leise', dir: 2, sicht: 6, kampf: { name: 'Ein Leiser', team: [['Mucks', 9], ['Husch', 9]], geld: 220, vor: 'Hier steht nichts. Nur ein Hügel. Mit Treppe. Und Tür. GEH NACH HAUSE.', nach: 'Drinnen ist es auch nicht schöner. Sagen wir jedenfalls allen.' } }, 4: { an: 'dickichtweg', oben: true, x: 14 }, 5: { figur: 'Ruinenforscherin Oda', look: 'wanderer', text: ['Dieser Tempel steht auf keiner Karte. Jemand hat ihn aus allen herausradiert.', 'An den Wänden sind drei Gesichter. Eins gähnt, eins lacht, eins schaut einfach zurück.', 'Es gibt doch diesen Kinderreim in Blätterdach. Wie ging der gleich?'] } },
     extras: [{ bild: 'tempel', x: 9, y: 7 }],
     wesen: { zahl: 9, arten: [['Happs', 7, 9, 18], ['Zissel', 7, 9, 18], ['Tröt', 7, 9, 14], ['Knollrich', 7, 9, 18], ['Flechtling', 7, 9, 14], ['Pirsch', 8, 9, 8], ['Rassel', 8, 9, 7, 'selten'], ['Munkel', 8, 9, 20, 'nacht'], ['Glimm', 7, 9, 20, 'nacht']] } },
+  verwachsen: { titel: 'Verwachsener Pfad', musik: 'weg', z: [
+    '######################', '#######........#######', '#####....**2*....#####', '####...,,,..,,,...####', '####..,,,,..,,,,..####', '###..,,,,....,,,,..###', '###..,,,..^^..,,,..###', '####......^^......####', '###.u..,,....,,..u.###', '###...,,,,..,,,,...###', '##.1..,,,....,,,..####', '####......==......####', '######....=....#######', '########..=..#########', '##########3###########'],
+    marken: { 1: { item: 'goldsiegel', n: 1, text: 'Zwischen den Wurzeln steckt ein Goldsiegel. Hier war lange niemand.' }, 2: { tat: 'farnwedel' }, 3: { an: 'dickichtweg', feld: [0, 10] } },
+    wesen: { zahl: 8, arten: [['Knollrich', 8, 11, 18], ['Piekknirps', 8, 11, 16], ['Happs', 9, 11, 14], ['Flechtling', 9, 11, 14], ['Tupfkitz', 9, 11, 12], ['Tauknosp', 8, 11, 14], ['Pirsch', 9, 11, 8], ['Merk', 11, 12, 3, 'selten'], ['Dämmerpilz', 8, 11, 20, 'nacht'], ['Funkelkorn', 9, 11, 14, 'nacht']] } },
   // ---------- Der versunkene Tempel ----------
   tempel1: { titel: 'Tempel, Halle der Gesichter', innen: true, tempel: 1, musik: 'halle', z: [
     '|||||||||||||||||||', '|c___c||_3_||c___c|', '|_1___||___||___2_|', '|_____||KKK||_____|', '|c___c||___||c___c|', '|||_|||___|||||_|||', '|_________________|', '|_c__,,__4__,,__c_|', '|___,,,_____,,,___|', '|____,_______,____|', '|_c_____c_c_____c_|', '|_________________|', '||||||||_m_||||||||', '||||||||||||||||||||'],
@@ -60,6 +64,7 @@ const GEBIETE_INNEN = {
   haus_archiv: { titel: 'Verlassenes Haus', innen: true, musik: 'halle', z: ['|||||||||', '|k_k_k_k|', '|_______|', '|__o____|', '|_______|', '|_______|', '||||m||||'], taten: { '1,1': 'archivRegal', '3,1': 'archivRegal', '5,1': 'archivRegal', '7,1': 'archivRegal', '3,3': 'archivKorb' } },
   haus_stelz: { titel: 'Hütte auf Stelzen', innen: true, musik: 'dorf', z: HAUS_INNEN, figuren: [{ id: 'g:stelz', x: 2, y: 3, look: 'opa', dir: 3, name: 'Alter Moorgänger', text: ['Mein Großvater sprach von einem Versprechen. Zwischen uns und ihnen.', 'Was genau versprochen war, wusste er nicht mehr. Nur, dass wir es waren, die es gebrochen haben.'] }] },
 };
+KARTEN.haus_b2.figuren[0].text = ['Ein Zeichen der Hüterin öffnet neue Wege.', 'Mit dem ersten kannst du Ranken durchtrennen lassen. Wegkunst Schneise heißt das.'];
 (function baueGebiete() {
   const rand = [];
   for (const id in GEBIETE) {
@@ -73,6 +78,7 @@ const GEBIETE_INNEN = {
       if (m.an) { z[y][x] = '='; rand.push([id, x, y, m]); }
       else if (m.innen) { z[y][x] = '='; rand.push([id, x, y, m]); }
       else if (m.item) { z[y][x] = 'T'; k.items.push({ x, y, item: m.item, n: m.n, flag: 'fund_' + id + c, text: m.text, unter: grund }); }
+      else if (m.tat) { z[y][x] = 'u'; k.taten[x + ',' + y] = m.tat; }
       else if (m.extra) { z[y][x] = 'k'; k.extras.push({ bild: m.extra, x, y }); k.taten[x + ',' + y] = m.extra; }
       else { z[y][x] = grund; const f = { id: m.id || 'g:' + id + c, x, y, look: m.look, dir: m.dir || 0, name: m.figur }; for (const e of ['text', 'fn', 'sicht', 'nurBis']) if (m[e]) f[e] = m[e]; if (m.kampf) f.kampf = Object.assign({ name: m.figur }, m.kampf); k.figuren.push(f); }
     }
@@ -94,6 +100,8 @@ const GEBIETE_INNEN = {
     const k = KARTEN[id], innenFeld = (kk, a, b) => kk.innen ? (kk.z[b + 1] && '_:'.includes(kk.z[b + 1][a]) ? [a, b + 1] : [a, b - 1]) : [a, b === 0 ? 1 : b === kk.h - 1 ? b - 1 : b + 1];
     if (m.innen) { const z = KARTEN[m.innen], z0 = z.marke && rand.find(r => r[0] === m.innen && r[3].innen === id); if (z0) { const a = innenFeld(z, z0[1], z0[2]); k.tore.push([x, y, m.innen, a[0], a[1]]); } else { let mx = 0, my = 0; z.z.forEach((r, q) => r.forEach((c, p) => { if (c === 'm') { mx = p; my = q; } })); k.tore.push([x, y, m.innen, mx, my - 1]); z.tore.push([mx, my, id, x, y + 1]); } continue; }
     if (m.marke !== undefined) { const z = KARTEN[m.an], [a, b] = z.marke[m.marke], p = innenFeld(z, a, b); k.tore.push([x, y, m.an, p[0], p[1]]); continue; }
+    if (m.feld) { const D = KARTEN[m.an], [a, b] = m.feld; D.schneise = []; D.taten = D.taten || {}; for (let q = 0; q < D.w && D.z[b][a + q] === 'K'; q++) { D.schneise.push([a + q, b]); D.taten[(a + q) + ',' + b] = 'schneise'; } if (!D.schneise.length) throw new Error('Keine Ranken fuer die Schneise: ' + m.an); for (const f of D.figuren) if (f.y === b && f.x <= a + D.schneise.length) f.y++;       // niemand steht direkt vor den Ranken
+      D.tore.push([a, b, id, x, y - 1]); k.tore.push([x, y, m.an, a + 1, b]); continue; }
     if (m.an === 'blaetterdach') { const B = KARTEN.blaetterdach; for (let q = 0; q < B.w; q++) if (B.z[B.h - 1][q] === 'K') B.z[B.h - 1][q] = q === 11 ? '=' : '#'; B.tore.push([11, B.h - 1, id, x, y + 1]); k.tore.push([x, y, 'blaetterdach', 11, B.h - 2]); B.figuren.push({ id: 'waldhueter', x: 11, y: B.h - 2, look: 'wanderer', dir: 1, fn: 'waldhueter', nurBis: 'zeichen1' }); continue; }
     const [a, b] = oeffne(m.an, m.oben, m.x); KARTEN[m.an].tore.push([a, b, id, x, y - 1]); k.tore.push([x, y, m.an, a, b === 0 ? 1 : b - 1]);
   }

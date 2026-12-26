@@ -9,6 +9,8 @@
 <style>
   html, body { margin: 0; height: 100%; background: #14121c; color: #e8e0cc; overflow: hidden; font-family: 'DotGothic16', 'Trebuchet MS', sans-serif; touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; overscroll-behavior: none; }
   #seite { position: fixed; inset: 0; display: flex; flex-direction: column; padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); box-sizing: border-box; background: radial-gradient(ellipse at 50% 30%, #241f36 0%, #14121c 70%); }
+  #update { flex: 0 0 auto; align-self: stretch; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 14px; padding: 6px 12px; background: #d8a84a; color: #2a1c10; font-size: 15px; text-align: center; position: relative; z-index: 6; } #update[hidden] { display: none; }
+  #updateknopf { font: inherit; min-height: 36px; padding: 4px 14px; border: 2px solid #2a1c10; border-radius: 8px; background: #2a1c10; color: #ffeec4; touch-action: manipulation; }
   /* Das Bild liegt frei in seinem Rahmen, damit seine Groesse die Aufteilung nie verschiebt */
   #rahmen { flex: 1 1 0; align-self: stretch; min-width: 0; min-height: 0; position: relative; overflow: hidden; }
   #bild { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); background: #000; border-radius: 6px; box-shadow: 0 0 0 2px #2a2438, 0 0 0 4px #d8a84a, 0 0 0 5px #2a2438; }
@@ -58,6 +60,7 @@
 </head>
 <body>
 <div id="seite">
+  <div id="update" role="status" hidden><span id="updatetext"></span><button id="updateknopf" type="button">Speichern und neu laden</button></div>
   <div id="rahmen"><canvas id="bild" width="960" height="640"></canvas></div>
   <div id="steuer">
     <div id="hinweis"><span class="mk">A wählt und spricht, B bricht ab und rennt</span><span class="ok"><span>Wischen: laufen</span><span>Weit wischen: rennen</span><span>Tippen: wählen und sprechen</span></span></div>
@@ -86,6 +89,7 @@
 <script src="js/06b_menue.js"></script>
 <script src="js/07_kampf.js"></script>
 <script src="js/08_gebiete.js"></script>
+<script src="js/09_update.js"></script>
 <script>
   (function () {
     var hot = window.claude && window.claude.hot;

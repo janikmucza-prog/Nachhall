@@ -146,7 +146,7 @@ function laden() {
   return lokal;
 }
 function gib(item, n) { SP.beutel[item] = (SP.beutel[item] || 0) + (n || 1); if (SP.beutel[item] <= 0) delete SP.beutel[item]; }
-function heileTeam() { for (const k of SP.team) { k.kp = maxKP(k); k.zustand = null; for (const a of k.att) a.e = ATTACKEN[a.id] ? ATTACKEN[a.id].einsaetze : 10; } }
+function heileTeam() { for (const k of SP.team) { k.rest = {}; k.kp = maxKP(k); k.zustand = null; for (const a of k.att) a.e = ATTACKEN[a.id] ? ATTACKEN[a.id].einsaetze : 10; } }
 function nacht() { const f = (SP.zeit % 2400) / 2400; return f >= 0.65 && f < 0.95; }
 function ersterFitter() { return SP.team.find(k => k.kp > 0); }
 
@@ -373,7 +373,7 @@ const EREIGNIS = {
     if (!sieg) return;
     SP.flags.zeichen1 = 1; SP.zeichen.push('Wimmelzeichen'); gib('silbersiegel', 3);
     for (const m of [67, 72, 76, 79, 84]) { ton(m, 0.25, 'square', 0.06); await pause(7); }
-    await sag('Du erhältst das Wimmelzeichen und 3 Silbersiegel.');
+    await sag('Du erhältst das Wimmelzeichen und 3 Silbersiegel.'); await sag('Neue Wegkunst: Schneise! Kreaturen mit Klauen oder Klingen können jetzt Ranken durchtrennen. Alle Wegkünste stehen im Menü unter Zeichen.');
     await rede(['Das Zeichen gehört dir. Und der Reim auch, wenn du willst.', 'Links gähnt, rechts lacht, die Mitte wacht. Meine Großmutter sagte, er sei älter als der Wald.', 'Ich halte das für einen Zeitvertreib. Aber die Ranken hören darauf. Komisch, nicht?'], 'Imme');
     await rede('Der Waldhüter lässt dich jetzt nach Süden. Dort beginnt das Nebelmoor. Und such den Tempel am Dickichtweg! Meine Großmutter hat den Reim von dort.', 'Imme');
   },
@@ -546,7 +546,7 @@ function start(heiss) {
     if (ZIEH.dir) druck(ZIEH.dir, false); ZIEH.id = null; ZIEH.dir = null; ZIEH.weit = false;
   };
   document.addEventListener('pointerdown', e => {
-    if ((e.target.closest && e.target.closest('[data-t]')) || (e.pointerType === 'mouse' && e.button !== 0)) return;
+    if ((e.target.closest && e.target.closest('[data-t],#update')) || (e.pointerType === 'mouse' && e.button !== 0)) return;
     finger.set(e.pointerId, { x: e.clientX, y: e.clientY, t: performance.now(), still: true, bild: !!imBild(e) });
     if (!mitKreuz && ZIEH.id === null) { ZIEH.id = e.pointerId; ZIEH.ax = ZIEH.x = ZIEH.sx = e.clientX; ZIEH.ay = ZIEH.y = ZIEH.sy = e.clientY; ZIEH.t0 = performance.now(); ZIEH.rest = 0; ZIEH.dir = null; ZIEH.weit = false; }
   });
@@ -563,6 +563,7 @@ function start(heiss) {
   const lauf = (t) => { rest += Math.min(100, t - (letzte || t)); letzte = t; let n = 0; while (rest >= 15 && n < 4) { rest -= 1000 / 60; n++; try { bild(); } catch (err) { console.error(err); } } if (n === 4 || rest < -5) rest = 0; requestAnimationFrame(lauf); };
   if (!window.__ohneSchleife) requestAnimationFrame(lauf);
   if (window.claude && window.claude.hot && window.claude.hot.snapshot) try { window.claude.hot.snapshot(() => (SP && W ? (speichern(true), SP) : {})); } catch (e) { }
+  updateStart(); if (!(heiss && heiss.v === 1 && heiss.name)) heiss = updateWeiter() || heiss;
   if (heiss && heiss.v === 1 && heiss.name) { SP = heiss; WOLKE.geladenT = SP.gespeichert || 0; modus = 'welt'; ladeKarte(SP.karte, SP.x, SP.y, SP.dir); } else titel();
   const sichern = () => { if (modus === 'welt' && W && SP && !K && sperre === 0) { speichern(true); wolkeSchreib(); } }; document.addEventListener('visibilitychange', () => { if (document.hidden) sichern(); }); addEventListener('pagehide', sichern);
 }
