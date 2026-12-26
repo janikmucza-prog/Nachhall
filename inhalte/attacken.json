@@ -1,0 +1,7434 @@
+[
+  {
+    "id": "glut_01",
+    "name": "Gluttatze",
+    "typ": "glut",
+    "art": "koerperlich",
+    "staerke": 40,
+    "genauigkeit": 100,
+    "einsaetze": 30,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "koerper_leicht",
+    "effekte": [],
+    "anim": {
+      "bewegung": "vorstoss",
+      "form": "kugel",
+      "treffer": "wackeln"
+    }
+  },
+  {
+    "id": "glut_02",
+    "name": "Kohleramme",
+    "typ": "glut",
+    "art": "koerperlich",
+    "staerke": 65,
+    "genauigkeit": 100,
+    "einsaetze": 20,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "koerper_mittel",
+    "effekte": [],
+    "anim": {
+      "bewegung": "vorstoss",
+      "form": "splitter",
+      "treffer": "zurueckstossen"
+    }
+  },
+  {
+    "id": "glut_03",
+    "name": "Loderschlag",
+    "typ": "glut",
+    "art": "koerperlich",
+    "staerke": 90,
+    "genauigkeit": 95,
+    "einsaetze": 15,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "koerper_stark",
+    "effekte": [],
+    "anim": {
+      "bewegung": "vorstoss",
+      "form": "kugel",
+      "treffer": "beben"
+    }
+  },
+  {
+    "id": "glut_04",
+    "name": "Schmelzsturz",
+    "typ": "glut",
+    "art": "koerperlich",
+    "staerke": 120,
+    "genauigkeit": 85,
+    "einsaetze": 5,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "koerper_gewaltig",
+    "effekte": [
+      {
+        "was": "rueckstoss",
+        "prozent": 25
+      }
+    ],
+    "anim": {
+      "bewegung": "sprung",
+      "form": "welle",
+      "treffer": "verdunkeln"
+    }
+  },
+  {
+    "id": "glut_05",
+    "name": "Glutsplitter",
+    "typ": "glut",
+    "art": "speziell",
+    "staerke": 40,
+    "genauigkeit": 100,
+    "einsaetze": 30,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "spezial_leicht",
+    "effekte": [],
+    "anim": {
+      "bewegung": "schuetteln",
+      "form": "kugel",
+      "treffer": "wackeln"
+    }
+  },
+  {
+    "id": "glut_06",
+    "name": "Aschebogen",
+    "typ": "glut",
+    "art": "speziell",
+    "staerke": 65,
+    "genauigkeit": 100,
+    "einsaetze": 20,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "spezial_mittel",
+    "effekte": [],
+    "anim": {
+      "bewegung": "schuetteln",
+      "form": "splitter",
+      "treffer": "verdunkeln"
+    }
+  },
+  {
+    "id": "glut_07",
+    "name": "Flammengischt",
+    "typ": "glut",
+    "art": "speziell",
+    "staerke": 90,
+    "genauigkeit": 95,
+    "einsaetze": 15,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "spezial_stark",
+    "effekte": [],
+    "anim": {
+      "bewegung": "aufladen",
+      "form": "regen",
+      "treffer": "beben"
+    }
+  },
+  {
+    "id": "glut_08",
+    "name": "Essenbrand",
+    "typ": "glut",
+    "art": "speziell",
+    "staerke": 120,
+    "genauigkeit": 85,
+    "einsaetze": 5,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "spezial_gewaltig",
+    "effekte": [
+      {
+        "was": "wert",
+        "wert": "spezangriff",
+        "stufen": -2,
+        "wen": "selbst",
+        "chance": 100
+      }
+    ],
+    "anim": {
+      "bewegung": "drehen",
+      "form": "regen",
+      "treffer": "beben"
+    }
+  },
+  {
+    "id": "glut_09",
+    "name": "Zündhusch",
+    "typ": "glut",
+    "art": "koerperlich",
+    "staerke": 40,
+    "genauigkeit": 100,
+    "einsaetze": 30,
+    "prio": 1,
+    "ziel": "gegner",
+    "platz": "erstschlag",
+    "effekte": [],
+    "anim": {
+      "bewegung": "vorstoss",
+      "form": "ring",
+      "treffer": "einfaerben"
+    }
+  },
+  {
+    "id": "glut_10",
+    "name": "Funkenregen",
+    "typ": "glut",
+    "art": "speziell",
+    "staerke": 40,
+    "genauigkeit": 95,
+    "einsaetze": 20,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "mehrfach",
+    "effekte": [
+      {
+        "was": "mehrfach",
+        "min": 2,
+        "max": 5
+      }
+    ],
+    "anim": {
+      "bewegung": "drehen",
+      "form": "splitter",
+      "treffer": "wackeln"
+    }
+  },
+  {
+    "id": "glut_11",
+    "name": "Sengfunke",
+    "typ": "glut",
+    "art": "speziell",
+    "staerke": 75,
+    "genauigkeit": 95,
+    "einsaetze": 15,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "effekt_zustand",
+    "effekte": [
+      {
+        "was": "zustand",
+        "wert": "brand",
+        "chance": 30
+      }
+    ],
+    "anim": {
+      "bewegung": "schuetteln",
+      "form": "welle",
+      "treffer": "zurueckstossen"
+    }
+  },
+  {
+    "id": "glut_12",
+    "name": "Rußwoge",
+    "typ": "glut",
+    "art": "speziell",
+    "staerke": 65,
+    "genauigkeit": 100,
+    "einsaetze": 15,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "effekt_wert",
+    "effekte": [
+      {
+        "was": "wert",
+        "wert": "verteidigung",
+        "stufen": -1,
+        "wen": "gegner",
+        "chance": 100
+      }
+    ],
+    "anim": {
+      "bewegung": "schuetteln",
+      "form": "kugel",
+      "treffer": "verdunkeln"
+    }
+  },
+  {
+    "id": "glut_13",
+    "name": "Zehrglut",
+    "typ": "glut",
+    "art": "koerperlich",
+    "staerke": 65,
+    "genauigkeit": 100,
+    "einsaetze": 10,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "effekt_saugen",
+    "effekte": [
+      {
+        "was": "saugen",
+        "prozent": 50
+      }
+    ],
+    "anim": {
+      "bewegung": "vorstoss",
+      "form": "welle",
+      "treffer": "verdunkeln"
+    }
+  },
+  {
+    "id": "glut_14",
+    "name": "Glimmflocke",
+    "typ": "glut",
+    "art": "zustand",
+    "staerke": 0,
+    "genauigkeit": 85,
+    "einsaetze": 15,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "zustand_typ",
+    "effekte": [
+      {
+        "was": "zustand",
+        "wert": "brand",
+        "chance": 100
+      }
+    ],
+    "anim": {
+      "bewegung": "aufladen",
+      "form": "regen",
+      "treffer": "wackeln"
+    }
+  },
+  {
+    "id": "glut_15",
+    "name": "Schüratem",
+    "typ": "glut",
+    "art": "zustand",
+    "staerke": 0,
+    "genauigkeit": 100,
+    "einsaetze": 20,
+    "prio": 0,
+    "ziel": "selbst",
+    "platz": "zustand_staerken",
+    "effekte": [
+      {
+        "was": "wert",
+        "wert": "angriff",
+        "stufen": 1,
+        "wen": "selbst",
+        "chance": 100
+      },
+      {
+        "was": "wert",
+        "wert": "spezangriff",
+        "stufen": 1,
+        "wen": "selbst",
+        "chance": 100
+      }
+    ],
+    "anim": {
+      "bewegung": "aufladen",
+      "form": "wirbel",
+      "treffer": "verdunkeln"
+    }
+  },
+  {
+    "id": "glut_16",
+    "name": "Herdwärme",
+    "typ": "glut",
+    "art": "zustand",
+    "staerke": 0,
+    "genauigkeit": 100,
+    "einsaetze": 10,
+    "prio": 0,
+    "ziel": "team",
+    "platz": "zustand_feld",
+    "effekte": [
+      {
+        "was": "feld",
+        "wert": "brand",
+        "runden": 5
+      }
+    ],
+    "anim": {
+      "bewegung": "schuetteln",
+      "form": "welle",
+      "treffer": "aufblitzen"
+    }
+  },
+  {
+    "id": "glut_17",
+    "name": "Aschemantel",
+    "typ": "glut",
+    "art": "zustand",
+    "staerke": 0,
+    "genauigkeit": 100,
+    "einsaetze": 10,
+    "prio": 1,
+    "ziel": "selbst",
+    "platz": "schutz_schild",
+    "effekte": [
+      {
+        "was": "schild"
+      }
+    ],
+    "anim": {
+      "bewegung": "aufladen",
+      "form": "regen",
+      "treffer": "aufblitzen"
+    }
+  },
+  {
+    "id": "glut_18",
+    "name": "Wärmfeuer",
+    "typ": "glut",
+    "art": "zustand",
+    "staerke": 0,
+    "genauigkeit": 100,
+    "einsaetze": 10,
+    "prio": 0,
+    "ziel": "team",
+    "platz": "schutz_hilfe",
+    "effekte": [
+      {
+        "was": "heilen",
+        "prozent": 25,
+        "wen": "team"
+      }
+    ],
+    "anim": {
+      "bewegung": "aufleuchten",
+      "form": "wolke",
+      "treffer": "aufblitzen"
+    }
+  },
+  {
+    "id": "glut_19",
+    "name": "Kammfeuer",
+    "typ": "glut",
+    "art": "koerperlich",
+    "staerke": 100,
+    "genauigkeit": 95,
+    "einsaetze": 10,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "signatur_1",
+    "effekte": [
+      {
+        "was": "zustand",
+        "wert": "brand",
+        "chance": 30
+      },
+      {
+        "was": "wert",
+        "wert": "tempo",
+        "stufen": 1,
+        "wen": "selbst",
+        "chance": 30
+      }
+    ],
+    "anim": {
+      "bewegung": "stampfen",
+      "form": "regen",
+      "treffer": "beben"
+    }
+  },
+  {
+    "id": "glut_20",
+    "name": "Greifenbrand",
+    "typ": "glut",
+    "art": "speziell",
+    "staerke": 90,
+    "genauigkeit": 90,
+    "einsaetze": 5,
+    "prio": 0,
+    "ziel": "alle_gegner",
+    "platz": "signatur_2",
+    "effekte": [
+      {
+        "was": "zustand",
+        "wert": "brand",
+        "chance": 30
+      }
+    ],
+    "anim": {
+      "bewegung": "aufleuchten",
+      "form": "regen",
+      "treffer": "beben"
+    }
+  },
+  {
+    "id": "flut_01",
+    "name": "Tropfenstoß",
+    "typ": "flut",
+    "art": "koerperlich",
+    "staerke": 40,
+    "genauigkeit": 100,
+    "einsaetze": 30,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "koerper_leicht",
+    "effekte": [],
+    "anim": {
+      "bewegung": "sprung",
+      "form": "ring",
+      "treffer": "wackeln"
+    }
+  },
+  {
+    "id": "flut_02",
+    "name": "Gischthieb",
+    "typ": "flut",
+    "art": "koerperlich",
+    "staerke": 65,
+    "genauigkeit": 100,
+    "einsaetze": 20,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "koerper_mittel",
+    "effekte": [],
+    "anim": {
+      "bewegung": "sprung",
+      "form": "welle",
+      "treffer": "aufblitzen"
+    }
+  },
+  {
+    "id": "flut_03",
+    "name": "Brandungsstoß",
+    "typ": "flut",
+    "art": "koerperlich",
+    "staerke": 90,
+    "genauigkeit": 95,
+    "einsaetze": 15,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "koerper_stark",
+    "effekte": [],
+    "anim": {
+      "bewegung": "vorstoss",
+      "form": "welle",
+      "treffer": "beben"
+    }
+  },
+  {
+    "id": "flut_04",
+    "name": "Brechersturz",
+    "typ": "flut",
+    "art": "koerperlich",
+    "staerke": 120,
+    "genauigkeit": 85,
+    "einsaetze": 5,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "koerper_gewaltig",
+    "effekte": [
+      {
+        "was": "rueckstoss",
+        "prozent": 25
+      }
+    ],
+    "anim": {
+      "bewegung": "sprung",
+      "form": "regen",
+      "treffer": "zurueckstossen"
+    }
+  },
+  {
+    "id": "flut_05",
+    "name": "Flutring",
+    "typ": "flut",
+    "art": "speziell",
+    "staerke": 40,
+    "genauigkeit": 100,
+    "einsaetze": 30,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "spezial_leicht",
+    "effekte": [],
+    "anim": {
+      "bewegung": "schuetteln",
+      "form": "ring",
+      "treffer": "aufblitzen"
+    }
+  },
+  {
+    "id": "flut_06",
+    "name": "Stromstrahl",
+    "typ": "flut",
+    "art": "speziell",
+    "staerke": 65,
+    "genauigkeit": 100,
+    "einsaetze": 20,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "spezial_mittel",
+    "effekte": [],
+    "anim": {
+      "bewegung": "aufladen",
+      "form": "schnitt",
+      "treffer": "zurueckstossen"
+    }
+  },
+  {
+    "id": "flut_07",
+    "name": "Sogwoge",
+    "typ": "flut",
+    "art": "speziell",
+    "staerke": 90,
+    "genauigkeit": 95,
+    "einsaetze": 15,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "spezial_stark",
+    "effekte": [],
+    "anim": {
+      "bewegung": "drehen",
+      "form": "wirbel",
+      "treffer": "zurueckstossen"
+    }
+  },
+  {
+    "id": "flut_08",
+    "name": "Tiefenflut",
+    "typ": "flut",
+    "art": "speziell",
+    "staerke": 120,
+    "genauigkeit": 85,
+    "einsaetze": 5,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "spezial_gewaltig",
+    "effekte": [
+      {
+        "was": "aufladen"
+      }
+    ],
+    "anim": {
+      "bewegung": "drehen",
+      "form": "wirbel",
+      "treffer": "beben"
+    }
+  },
+  {
+    "id": "flut_09",
+    "name": "Quellsprung",
+    "typ": "flut",
+    "art": "koerperlich",
+    "staerke": 40,
+    "genauigkeit": 100,
+    "einsaetze": 30,
+    "prio": 1,
+    "ziel": "gegner",
+    "platz": "erstschlag",
+    "effekte": [],
+    "anim": {
+      "bewegung": "sprung",
+      "form": "splitter",
+      "treffer": "aufblitzen"
+    }
+  },
+  {
+    "id": "flut_10",
+    "name": "Prasselguss",
+    "typ": "flut",
+    "art": "speziell",
+    "staerke": 40,
+    "genauigkeit": 95,
+    "einsaetze": 20,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "mehrfach",
+    "effekte": [
+      {
+        "was": "mehrfach",
+        "min": 2,
+        "max": 5
+      }
+    ],
+    "anim": {
+      "bewegung": "drehen",
+      "form": "schnitt",
+      "treffer": "aufblitzen"
+    }
+  },
+  {
+    "id": "flut_11",
+    "name": "Schwallbogen",
+    "typ": "flut",
+    "art": "speziell",
+    "staerke": 75,
+    "genauigkeit": 95,
+    "einsaetze": 15,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "effekt_zustand",
+    "effekte": [
+      {
+        "was": "zustand",
+        "wert": "durchnaesst",
+        "chance": 30
+      }
+    ],
+    "anim": {
+      "bewegung": "aufladen",
+      "form": "welle",
+      "treffer": "wackeln"
+    }
+  },
+  {
+    "id": "flut_12",
+    "name": "Trübstrom",
+    "typ": "flut",
+    "art": "speziell",
+    "staerke": 65,
+    "genauigkeit": 100,
+    "einsaetze": 15,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "effekt_wert",
+    "effekte": [
+      {
+        "was": "wert",
+        "wert": "genauigkeit",
+        "stufen": -1,
+        "wen": "gegner",
+        "chance": 100
+      }
+    ],
+    "anim": {
+      "bewegung": "aufladen",
+      "form": "welle",
+      "treffer": "einfaerben"
+    }
+  },
+  {
+    "id": "flut_13",
+    "name": "Sickerzug",
+    "typ": "flut",
+    "art": "speziell",
+    "staerke": 65,
+    "genauigkeit": 100,
+    "einsaetze": 10,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "effekt_saugen",
+    "effekte": [
+      {
+        "was": "saugen",
+        "prozent": 50
+      }
+    ],
+    "anim": {
+      "bewegung": "schuetteln",
+      "form": "strahl",
+      "treffer": "einfaerben"
+    }
+  },
+  {
+    "id": "flut_14",
+    "name": "Nieseldunst",
+    "typ": "flut",
+    "art": "zustand",
+    "staerke": 0,
+    "genauigkeit": 90,
+    "einsaetze": 15,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "zustand_typ",
+    "effekte": [
+      {
+        "was": "zustand",
+        "wert": "durchnaesst",
+        "chance": 100
+      }
+    ],
+    "anim": {
+      "bewegung": "schuetteln",
+      "form": "regen",
+      "treffer": "einfaerben"
+    }
+  },
+  {
+    "id": "flut_15",
+    "name": "Stillwasser",
+    "typ": "flut",
+    "art": "zustand",
+    "staerke": 0,
+    "genauigkeit": 100,
+    "einsaetze": 20,
+    "prio": 0,
+    "ziel": "selbst",
+    "platz": "zustand_staerken",
+    "effekte": [
+      {
+        "was": "wert",
+        "wert": "verteidigung",
+        "stufen": 1,
+        "wen": "selbst",
+        "chance": 100
+      },
+      {
+        "was": "wert",
+        "wert": "spezabwehr",
+        "stufen": 1,
+        "wen": "selbst",
+        "chance": 100
+      }
+    ],
+    "anim": {
+      "bewegung": "schuetteln",
+      "form": "welle",
+      "treffer": "einfaerben"
+    }
+  },
+  {
+    "id": "flut_16",
+    "name": "Gezeitenlauf",
+    "typ": "flut",
+    "art": "zustand",
+    "staerke": 0,
+    "genauigkeit": 100,
+    "einsaetze": 10,
+    "prio": 0,
+    "ziel": "team",
+    "platz": "zustand_feld",
+    "effekte": [
+      {
+        "was": "feld",
+        "wert": "durchnaesst",
+        "runden": 5
+      }
+    ],
+    "anim": {
+      "bewegung": "aufleuchten",
+      "form": "welle",
+      "treffer": "aufblitzen"
+    }
+  },
+  {
+    "id": "flut_17",
+    "name": "Wellenwand",
+    "typ": "flut",
+    "art": "zustand",
+    "staerke": 0,
+    "genauigkeit": 100,
+    "einsaetze": 10,
+    "prio": 1,
+    "ziel": "selbst",
+    "platz": "schutz_schild",
+    "effekte": [
+      {
+        "was": "schild"
+      }
+    ],
+    "anim": {
+      "bewegung": "aufladen",
+      "form": "welle",
+      "treffer": "aufblitzen"
+    }
+  },
+  {
+    "id": "flut_18",
+    "name": "Quellsegen",
+    "typ": "flut",
+    "art": "zustand",
+    "staerke": 0,
+    "genauigkeit": 100,
+    "einsaetze": 10,
+    "prio": 0,
+    "ziel": "team",
+    "platz": "schutz_hilfe",
+    "effekte": [
+      {
+        "was": "heilen",
+        "prozent": 30,
+        "wen": "team"
+      }
+    ],
+    "anim": {
+      "bewegung": "aufleuchten",
+      "form": "regen",
+      "treffer": "wackeln"
+    }
+  },
+  {
+    "id": "flut_19",
+    "name": "Strudelkrone",
+    "typ": "flut",
+    "art": "speziell",
+    "staerke": 100,
+    "genauigkeit": 95,
+    "einsaetze": 10,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "signatur_1",
+    "effekte": [
+      {
+        "was": "zustand",
+        "wert": "durchnaesst",
+        "chance": 30
+      },
+      {
+        "was": "saugen",
+        "prozent": 25
+      }
+    ],
+    "anim": {
+      "bewegung": "drehen",
+      "form": "strahl",
+      "treffer": "beben"
+    }
+  },
+  {
+    "id": "flut_20",
+    "name": "Riffbrecher",
+    "typ": "flut",
+    "art": "koerperlich",
+    "staerke": 105,
+    "genauigkeit": 90,
+    "einsaetze": 5,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "signatur_2",
+    "effekte": [
+      {
+        "was": "wert",
+        "wert": "verteidigung",
+        "stufen": -1,
+        "wen": "gegner",
+        "chance": 100
+      }
+    ],
+    "anim": {
+      "bewegung": "stampfen",
+      "form": "regen",
+      "treffer": "verdunkeln"
+    }
+  },
+  {
+    "id": "ranke_01",
+    "name": "Triebschlag",
+    "typ": "ranke",
+    "art": "koerperlich",
+    "staerke": 40,
+    "genauigkeit": 100,
+    "einsaetze": 30,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "koerper_leicht",
+    "effekte": [],
+    "anim": {
+      "bewegung": "sprung",
+      "form": "splitter",
+      "treffer": "einfaerben"
+    }
+  },
+  {
+    "id": "ranke_02",
+    "name": "Dornpeitsche",
+    "typ": "ranke",
+    "art": "koerperlich",
+    "staerke": 65,
+    "genauigkeit": 100,
+    "einsaetze": 20,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "koerper_mittel",
+    "effekte": [],
+    "anim": {
+      "bewegung": "sprung",
+      "form": "wirbel",
+      "treffer": "aufblitzen"
+    }
+  },
+  {
+    "id": "ranke_03",
+    "name": "Astwucht",
+    "typ": "ranke",
+    "art": "koerperlich",
+    "staerke": 90,
+    "genauigkeit": 95,
+    "einsaetze": 15,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "koerper_stark",
+    "effekte": [],
+    "anim": {
+      "bewegung": "vorstoss",
+      "form": "wirbel",
+      "treffer": "beben"
+    }
+  },
+  {
+    "id": "ranke_04",
+    "name": "Wurzelsturz",
+    "typ": "ranke",
+    "art": "koerperlich",
+    "staerke": 120,
+    "genauigkeit": 85,
+    "einsaetze": 5,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "koerper_gewaltig",
+    "effekte": [
+      {
+        "was": "rueckstoss",
+        "prozent": 25
+      }
+    ],
+    "anim": {
+      "bewegung": "stampfen",
+      "form": "wirbel",
+      "treffer": "zurueckstossen"
+    }
+  },
+  {
+    "id": "ranke_05",
+    "name": "Blattwirbel",
+    "typ": "ranke",
+    "art": "speziell",
+    "staerke": 40,
+    "genauigkeit": 100,
+    "einsaetze": 30,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "spezial_leicht",
+    "effekte": [],
+    "anim": {
+      "bewegung": "schuetteln",
+      "form": "schnitt",
+      "treffer": "wackeln"
+    }
+  },
+  {
+    "id": "ranke_06",
+    "name": "Pollenstrahl",
+    "typ": "ranke",
+    "art": "speziell",
+    "staerke": 65,
+    "genauigkeit": 100,
+    "einsaetze": 20,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "spezial_mittel",
+    "effekte": [],
+    "anim": {
+      "bewegung": "aufladen",
+      "form": "strahl",
+      "treffer": "wackeln"
+    }
+  },
+  {
+    "id": "ranke_07",
+    "name": "Kronenböe",
+    "typ": "ranke",
+    "art": "speziell",
+    "staerke": 90,
+    "genauigkeit": 95,
+    "einsaetze": 15,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "spezial_stark",
+    "effekte": [],
+    "anim": {
+      "bewegung": "drehen",
+      "form": "bodenriss",
+      "treffer": "einfaerben"
+    }
+  },
+  {
+    "id": "ranke_08",
+    "name": "Urwaldbruch",
+    "typ": "ranke",
+    "art": "speziell",
+    "staerke": 120,
+    "genauigkeit": 85,
+    "einsaetze": 5,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "spezial_gewaltig",
+    "effekte": [
+      {
+        "was": "wert",
+        "wert": "spezangriff",
+        "stufen": -2,
+        "wen": "selbst",
+        "chance": 100
+      }
+    ],
+    "anim": {
+      "bewegung": "aufladen",
+      "form": "bodenriss",
+      "treffer": "zurueckstossen"
+    }
+  },
+  {
+    "id": "ranke_09",
+    "name": "Knospenstich",
+    "typ": "ranke",
+    "art": "koerperlich",
+    "staerke": 40,
+    "genauigkeit": 100,
+    "einsaetze": 30,
+    "prio": 1,
+    "ziel": "gegner",
+    "platz": "erstschlag",
+    "effekte": [],
+    "anim": {
+      "bewegung": "sprung",
+      "form": "schnitt",
+      "treffer": "aufblitzen"
+    }
+  },
+  {
+    "id": "ranke_10",
+    "name": "Kernenwurf",
+    "typ": "ranke",
+    "art": "speziell",
+    "staerke": 40,
+    "genauigkeit": 95,
+    "einsaetze": 20,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "mehrfach",
+    "effekte": [
+      {
+        "was": "mehrfach",
+        "min": 2,
+        "max": 5
+      }
+    ],
+    "anim": {
+      "bewegung": "schuetteln",
+      "form": "schnitt",
+      "treffer": "einfaerben"
+    }
+  },
+  {
+    "id": "ranke_11",
+    "name": "Schlinggriff",
+    "typ": "ranke",
+    "art": "koerperlich",
+    "staerke": 75,
+    "genauigkeit": 95,
+    "einsaetze": 15,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "effekt_zustand",
+    "effekte": [
+      {
+        "was": "zustand",
+        "wert": "umrankt",
+        "chance": 30
+      }
+    ],
+    "anim": {
+      "bewegung": "vorstoss",
+      "form": "wirbel",
+      "treffer": "einfaerben"
+    }
+  },
+  {
+    "id": "ranke_12",
+    "name": "Moosfall",
+    "typ": "ranke",
+    "art": "speziell",
+    "staerke": 65,
+    "genauigkeit": 100,
+    "einsaetze": 15,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "effekt_wert",
+    "effekte": [
+      {
+        "was": "wert",
+        "wert": "tempo",
+        "stufen": -1,
+        "wen": "gegner",
+        "chance": 100
+      }
+    ],
+    "anim": {
+      "bewegung": "aufladen",
+      "form": "schnitt",
+      "treffer": "einfaerben"
+    }
+  },
+  {
+    "id": "ranke_13",
+    "name": "Saftzug",
+    "typ": "ranke",
+    "art": "speziell",
+    "staerke": 65,
+    "genauigkeit": 100,
+    "einsaetze": 10,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "effekt_saugen",
+    "effekte": [
+      {
+        "was": "saugen",
+        "prozent": 50
+      }
+    ],
+    "anim": {
+      "bewegung": "aufladen",
+      "form": "schnitt",
+      "treffer": "aufblitzen"
+    }
+  },
+  {
+    "id": "ranke_14",
+    "name": "Wurzelfessel",
+    "typ": "ranke",
+    "art": "zustand",
+    "staerke": 0,
+    "genauigkeit": 90,
+    "einsaetze": 15,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "zustand_typ",
+    "effekte": [
+      {
+        "was": "zustand",
+        "wert": "umrankt",
+        "chance": 100
+      }
+    ],
+    "anim": {
+      "bewegung": "zurueckweichen",
+      "form": "wirbel",
+      "treffer": "verdunkeln"
+    }
+  },
+  {
+    "id": "ranke_15",
+    "name": "Rindenkraft",
+    "typ": "ranke",
+    "art": "zustand",
+    "staerke": 0,
+    "genauigkeit": 100,
+    "einsaetze": 20,
+    "prio": 0,
+    "ziel": "selbst",
+    "platz": "zustand_staerken",
+    "effekte": [
+      {
+        "was": "wert",
+        "wert": "verteidigung",
+        "stufen": 2,
+        "wen": "selbst",
+        "chance": 100
+      }
+    ],
+    "anim": {
+      "bewegung": "zurueckweichen",
+      "form": "regen",
+      "treffer": "wackeln"
+    }
+  },
+  {
+    "id": "ranke_16",
+    "name": "Grüngeflecht",
+    "typ": "ranke",
+    "art": "zustand",
+    "staerke": 0,
+    "genauigkeit": 100,
+    "einsaetze": 10,
+    "prio": 0,
+    "ziel": "team",
+    "platz": "zustand_feld",
+    "effekte": [
+      {
+        "was": "feld",
+        "wert": "umrankt",
+        "runden": 5
+      }
+    ],
+    "anim": {
+      "bewegung": "aufladen",
+      "form": "wolke",
+      "treffer": "aufblitzen"
+    }
+  },
+  {
+    "id": "ranke_17",
+    "name": "Dornenhecke",
+    "typ": "ranke",
+    "art": "zustand",
+    "staerke": 0,
+    "genauigkeit": 100,
+    "einsaetze": 10,
+    "prio": 1,
+    "ziel": "selbst",
+    "platz": "schutz_schild",
+    "effekte": [
+      {
+        "was": "schild"
+      }
+    ],
+    "anim": {
+      "bewegung": "zurueckweichen",
+      "form": "welle",
+      "treffer": "verdunkeln"
+    }
+  },
+  {
+    "id": "ranke_18",
+    "name": "Blütenruhe",
+    "typ": "ranke",
+    "art": "zustand",
+    "staerke": 0,
+    "genauigkeit": 100,
+    "einsaetze": 10,
+    "prio": 0,
+    "ziel": "team",
+    "platz": "schutz_hilfe",
+    "effekte": [
+      {
+        "was": "heilen",
+        "prozent": 25,
+        "wen": "team"
+      }
+    ],
+    "anim": {
+      "bewegung": "zurueckweichen",
+      "form": "wirbel",
+      "treffer": "aufblitzen"
+    }
+  },
+  {
+    "id": "ranke_19",
+    "name": "Urwurz-Ruf",
+    "typ": "ranke",
+    "art": "speziell",
+    "staerke": 90,
+    "genauigkeit": 95,
+    "einsaetze": 5,
+    "prio": 0,
+    "ziel": "alle_gegner",
+    "platz": "signatur_1",
+    "effekte": [
+      {
+        "was": "zustand",
+        "wert": "umrankt",
+        "chance": 50
+      },
+      {
+        "was": "saugen",
+        "prozent": 25
+      }
+    ],
+    "anim": {
+      "bewegung": "stampfen",
+      "form": "bodenriss",
+      "treffer": "beben"
+    }
+  },
+  {
+    "id": "ranke_20",
+    "name": "Kronenspeer",
+    "typ": "ranke",
+    "art": "koerperlich",
+    "staerke": 100,
+    "genauigkeit": 95,
+    "einsaetze": 10,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "signatur_2",
+    "effekte": [
+      {
+        "was": "wert",
+        "wert": "verteidigung",
+        "stufen": 1,
+        "wen": "selbst",
+        "chance": 30
+      }
+    ],
+    "anim": {
+      "bewegung": "stampfen",
+      "form": "wirbel",
+      "treffer": "verdunkeln"
+    }
+  },
+  {
+    "id": "fels_01",
+    "name": "Kieselschlag",
+    "typ": "fels",
+    "art": "koerperlich",
+    "staerke": 40,
+    "genauigkeit": 100,
+    "einsaetze": 30,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "koerper_leicht",
+    "effekte": [],
+    "anim": {
+      "bewegung": "sprung",
+      "form": "kugel",
+      "treffer": "einfaerben"
+    }
+  },
+  {
+    "id": "fels_02",
+    "name": "Brockenstoß",
+    "typ": "fels",
+    "art": "koerperlich",
+    "staerke": 65,
+    "genauigkeit": 100,
+    "einsaetze": 20,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "koerper_mittel",
+    "effekte": [],
+    "anim": {
+      "bewegung": "vorstoss",
+      "form": "welle",
+      "treffer": "aufblitzen"
+    }
+  },
+  {
+    "id": "fels_03",
+    "name": "Klippenstampf",
+    "typ": "fels",
+    "art": "koerperlich",
+    "staerke": 90,
+    "genauigkeit": 95,
+    "einsaetze": 15,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "koerper_stark",
+    "effekte": [],
+    "anim": {
+      "bewegung": "vorstoss",
+      "form": "bodenriss",
+      "treffer": "einfaerben"
+    }
+  },
+  {
+    "id": "fels_04",
+    "name": "Berglawine",
+    "typ": "fels",
+    "art": "koerperlich",
+    "staerke": 120,
+    "genauigkeit": 85,
+    "einsaetze": 5,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "koerper_gewaltig",
+    "effekte": [
+      {
+        "was": "rueckstoss",
+        "prozent": 25
+      }
+    ],
+    "anim": {
+      "bewegung": "sprung",
+      "form": "regen",
+      "treffer": "verdunkeln"
+    }
+  },
+  {
+    "id": "fels_05",
+    "name": "Staubsplitter",
+    "typ": "fels",
+    "art": "speziell",
+    "staerke": 40,
+    "genauigkeit": 100,
+    "einsaetze": 30,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "spezial_leicht",
+    "effekte": [],
+    "anim": {
+      "bewegung": "schuetteln",
+      "form": "splitter",
+      "treffer": "einfaerben"
+    }
+  },
+  {
+    "id": "fels_06",
+    "name": "Schieferwelle",
+    "typ": "fels",
+    "art": "speziell",
+    "staerke": 65,
+    "genauigkeit": 100,
+    "einsaetze": 20,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "spezial_mittel",
+    "effekte": [],
+    "anim": {
+      "bewegung": "schuetteln",
+      "form": "kugel",
+      "treffer": "zurueckstossen"
+    }
+  },
+  {
+    "id": "fels_07",
+    "name": "Gesteinsstoß",
+    "typ": "fels",
+    "art": "speziell",
+    "staerke": 90,
+    "genauigkeit": 95,
+    "einsaetze": 15,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "spezial_stark",
+    "effekte": [],
+    "anim": {
+      "bewegung": "stampfen",
+      "form": "bodenriss",
+      "treffer": "zurueckstossen"
+    }
+  },
+  {
+    "id": "fels_08",
+    "name": "Schluchtspalt",
+    "typ": "fels",
+    "art": "speziell",
+    "staerke": 120,
+    "genauigkeit": 85,
+    "einsaetze": 5,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "spezial_gewaltig",
+    "effekte": [
+      {
+        "was": "wert",
+        "wert": "verteidigung",
+        "stufen": -1,
+        "wen": "selbst",
+        "chance": 100
+      },
+      {
+        "was": "wert",
+        "wert": "spezabwehr",
+        "stufen": -1,
+        "wen": "selbst",
+        "chance": 100
+      }
+    ],
+    "anim": {
+      "bewegung": "aufleuchten",
+      "form": "bodenriss",
+      "treffer": "zurueckstossen"
+    }
+  },
+  {
+    "id": "fels_09",
+    "name": "Kieselhusch",
+    "typ": "fels",
+    "art": "koerperlich",
+    "staerke": 40,
+    "genauigkeit": 100,
+    "einsaetze": 30,
+    "prio": 1,
+    "ziel": "gegner",
+    "platz": "erstschlag",
+    "effekte": [],
+    "anim": {
+      "bewegung": "sprung",
+      "form": "kugel",
+      "treffer": "aufblitzen"
+    }
+  },
+  {
+    "id": "fels_10",
+    "name": "Schotterhagel",
+    "typ": "fels",
+    "art": "koerperlich",
+    "staerke": 40,
+    "genauigkeit": 95,
+    "einsaetze": 20,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "mehrfach",
+    "effekte": [
+      {
+        "was": "mehrfach",
+        "min": 2,
+        "max": 5
+      }
+    ],
+    "anim": {
+      "bewegung": "sprung",
+      "form": "splitter",
+      "treffer": "wackeln"
+    }
+  },
+  {
+    "id": "fels_11",
+    "name": "Geröllschub",
+    "typ": "fels",
+    "art": "koerperlich",
+    "staerke": 75,
+    "genauigkeit": 95,
+    "einsaetze": 15,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "effekt_zustand",
+    "effekte": [
+      {
+        "was": "zustand",
+        "wert": "geroell",
+        "chance": 30
+      }
+    ],
+    "anim": {
+      "bewegung": "vorstoss",
+      "form": "strahl",
+      "treffer": "wackeln"
+    }
+  },
+  {
+    "id": "fels_12",
+    "name": "Grusdruck",
+    "typ": "fels",
+    "art": "koerperlich",
+    "staerke": 65,
+    "genauigkeit": 100,
+    "einsaetze": 15,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "effekt_wert",
+    "effekte": [
+      {
+        "was": "wert",
+        "wert": "tempo",
+        "stufen": -1,
+        "wen": "gegner",
+        "chance": 100
+      }
+    ],
+    "anim": {
+      "bewegung": "vorstoss",
+      "form": "welle",
+      "treffer": "wackeln"
+    }
+  },
+  {
+    "id": "fels_13",
+    "name": "Spaltzehrer",
+    "typ": "fels",
+    "art": "speziell",
+    "staerke": 65,
+    "genauigkeit": 100,
+    "einsaetze": 10,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "effekt_saugen",
+    "effekte": [
+      {
+        "was": "saugen",
+        "prozent": 50
+      }
+    ],
+    "anim": {
+      "bewegung": "drehen",
+      "form": "splitter",
+      "treffer": "zurueckstossen"
+    }
+  },
+  {
+    "id": "fels_14",
+    "name": "Geröllsaat",
+    "typ": "fels",
+    "art": "zustand",
+    "staerke": 0,
+    "genauigkeit": 100,
+    "einsaetze": 15,
+    "prio": 0,
+    "ziel": "alle_gegner",
+    "platz": "zustand_typ",
+    "effekte": [
+      {
+        "was": "zustand",
+        "wert": "geroell",
+        "chance": 100
+      }
+    ],
+    "anim": {
+      "bewegung": "drehen",
+      "form": "regen",
+      "treffer": "verdunkeln"
+    }
+  },
+  {
+    "id": "fels_15",
+    "name": "Felsgrat",
+    "typ": "fels",
+    "art": "zustand",
+    "staerke": 0,
+    "genauigkeit": 100,
+    "einsaetze": 20,
+    "prio": 0,
+    "ziel": "selbst",
+    "platz": "zustand_staerken",
+    "effekte": [
+      {
+        "was": "wert",
+        "wert": "verteidigung",
+        "stufen": 2,
+        "wen": "selbst",
+        "chance": 100
+      }
+    ],
+    "anim": {
+      "bewegung": "schuetteln",
+      "form": "regen",
+      "treffer": "wackeln"
+    }
+  },
+  {
+    "id": "fels_16",
+    "name": "Stufenwall",
+    "typ": "fels",
+    "art": "zustand",
+    "staerke": 0,
+    "genauigkeit": 100,
+    "einsaetze": 10,
+    "prio": 0,
+    "ziel": "team",
+    "platz": "zustand_feld",
+    "effekte": [
+      {
+        "was": "feld",
+        "wert": "geroell",
+        "runden": 5
+      }
+    ],
+    "anim": {
+      "bewegung": "schuetteln",
+      "form": "wirbel",
+      "treffer": "einfaerben"
+    }
+  },
+  {
+    "id": "fels_17",
+    "name": "Quaderschild",
+    "typ": "fels",
+    "art": "zustand",
+    "staerke": 0,
+    "genauigkeit": 100,
+    "einsaetze": 10,
+    "prio": 1,
+    "ziel": "selbst",
+    "platz": "schutz_schild",
+    "effekte": [
+      {
+        "was": "schild"
+      }
+    ],
+    "anim": {
+      "bewegung": "zurueckweichen",
+      "form": "regen",
+      "treffer": "aufblitzen"
+    }
+  },
+  {
+    "id": "fels_18",
+    "name": "Lehmverband",
+    "typ": "fels",
+    "art": "zustand",
+    "staerke": 0,
+    "genauigkeit": 100,
+    "einsaetze": 10,
+    "prio": 0,
+    "ziel": "team",
+    "platz": "schutz_hilfe",
+    "effekte": [
+      {
+        "was": "heilen",
+        "prozent": 25,
+        "wen": "team"
+      },
+      {
+        "was": "wert",
+        "wert": "verteidigung",
+        "stufen": 1,
+        "wen": "team",
+        "chance": 100
+      }
+    ],
+    "anim": {
+      "bewegung": "drehen",
+      "form": "regen",
+      "treffer": "einfaerben"
+    }
+  },
+  {
+    "id": "fels_19",
+    "name": "Monolithfall",
+    "typ": "fels",
+    "art": "koerperlich",
+    "staerke": 110,
+    "genauigkeit": 90,
+    "einsaetze": 5,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "signatur_1",
+    "effekte": [
+      {
+        "was": "zustand",
+        "wert": "geroell",
+        "chance": 100
+      }
+    ],
+    "anim": {
+      "bewegung": "sprung",
+      "form": "strahl",
+      "treffer": "beben"
+    }
+  },
+  {
+    "id": "fels_20",
+    "name": "Gratbeben",
+    "typ": "fels",
+    "art": "speziell",
+    "staerke": 90,
+    "genauigkeit": 95,
+    "einsaetze": 10,
+    "prio": 0,
+    "ziel": "alle_gegner",
+    "platz": "signatur_2",
+    "effekte": [
+      {
+        "was": "wert",
+        "wert": "tempo",
+        "stufen": -1,
+        "wen": "gegner",
+        "chance": 100
+      }
+    ],
+    "anim": {
+      "bewegung": "stampfen",
+      "form": "welle",
+      "treffer": "beben"
+    }
+  },
+  {
+    "id": "sturm_01",
+    "name": "Böenstreif",
+    "typ": "sturm",
+    "art": "koerperlich",
+    "staerke": 40,
+    "genauigkeit": 100,
+    "einsaetze": 30,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "koerper_leicht",
+    "effekte": [],
+    "anim": {
+      "bewegung": "sprung",
+      "form": "schnitt",
+      "treffer": "einfaerben"
+    }
+  },
+  {
+    "id": "sturm_02",
+    "name": "Schwingenstoß",
+    "typ": "sturm",
+    "art": "koerperlich",
+    "staerke": 65,
+    "genauigkeit": 100,
+    "einsaetze": 20,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "koerper_mittel",
+    "effekte": [],
+    "anim": {
+      "bewegung": "vorstoss",
+      "form": "wirbel",
+      "treffer": "aufblitzen"
+    }
+  },
+  {
+    "id": "sturm_03",
+    "name": "Fallwindhieb",
+    "typ": "sturm",
+    "art": "koerperlich",
+    "staerke": 90,
+    "genauigkeit": 95,
+    "einsaetze": 15,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "koerper_stark",
+    "effekte": [],
+    "anim": {
+      "bewegung": "sprung",
+      "form": "wirbel",
+      "treffer": "zurueckstossen"
+    }
+  },
+  {
+    "id": "sturm_04",
+    "name": "Himmelssturz",
+    "typ": "sturm",
+    "art": "koerperlich",
+    "staerke": 120,
+    "genauigkeit": 85,
+    "einsaetze": 5,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "koerper_gewaltig",
+    "effekte": [
+      {
+        "was": "rueckstoss",
+        "prozent": 25
+      }
+    ],
+    "anim": {
+      "bewegung": "stampfen",
+      "form": "welle",
+      "treffer": "zurueckstossen"
+    }
+  },
+  {
+    "id": "sturm_05",
+    "name": "Lufthauch",
+    "typ": "sturm",
+    "art": "speziell",
+    "staerke": 40,
+    "genauigkeit": 100,
+    "einsaetze": 30,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "spezial_leicht",
+    "effekte": [],
+    "anim": {
+      "bewegung": "schuetteln",
+      "form": "schnitt",
+      "treffer": "aufblitzen"
+    }
+  },
+  {
+    "id": "sturm_06",
+    "name": "Föhnklinge",
+    "typ": "sturm",
+    "art": "speziell",
+    "staerke": 65,
+    "genauigkeit": 100,
+    "einsaetze": 20,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "spezial_mittel",
+    "effekte": [],
+    "anim": {
+      "bewegung": "aufladen",
+      "form": "wirbel",
+      "treffer": "zurueckstossen"
+    }
+  },
+  {
+    "id": "sturm_07",
+    "name": "Windsog",
+    "typ": "sturm",
+    "art": "speziell",
+    "staerke": 90,
+    "genauigkeit": 95,
+    "einsaetze": 15,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "spezial_stark",
+    "effekte": [],
+    "anim": {
+      "bewegung": "aufladen",
+      "form": "wirbel",
+      "treffer": "einfaerben"
+    }
+  },
+  {
+    "id": "sturm_08",
+    "name": "Sturmwand",
+    "typ": "sturm",
+    "art": "speziell",
+    "staerke": 120,
+    "genauigkeit": 85,
+    "einsaetze": 5,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "spezial_gewaltig",
+    "effekte": [
+      {
+        "was": "wert",
+        "wert": "spezabwehr",
+        "stufen": -2,
+        "wen": "selbst",
+        "chance": 100
+      }
+    ],
+    "anim": {
+      "bewegung": "aufladen",
+      "form": "bodenriss",
+      "treffer": "verdunkeln"
+    }
+  },
+  {
+    "id": "sturm_09",
+    "name": "Zugwind",
+    "typ": "sturm",
+    "art": "speziell",
+    "staerke": 40,
+    "genauigkeit": 100,
+    "einsaetze": 30,
+    "prio": 1,
+    "ziel": "gegner",
+    "platz": "erstschlag",
+    "effekte": [],
+    "anim": {
+      "bewegung": "schuetteln",
+      "form": "kugel",
+      "treffer": "aufblitzen"
+    }
+  },
+  {
+    "id": "sturm_10",
+    "name": "Federschauer",
+    "typ": "sturm",
+    "art": "koerperlich",
+    "staerke": 40,
+    "genauigkeit": 95,
+    "einsaetze": 20,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "mehrfach",
+    "effekte": [
+      {
+        "was": "mehrfach",
+        "min": 2,
+        "max": 5
+      }
+    ],
+    "anim": {
+      "bewegung": "sprung",
+      "form": "schnitt",
+      "treffer": "wackeln"
+    }
+  },
+  {
+    "id": "sturm_11",
+    "name": "Aufwindstoß",
+    "typ": "sturm",
+    "art": "speziell",
+    "staerke": 75,
+    "genauigkeit": 95,
+    "einsaetze": 15,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "effekt_zustand",
+    "effekte": [
+      {
+        "was": "zustand",
+        "wert": "rueckenwind",
+        "chance": 30
+      }
+    ],
+    "anim": {
+      "bewegung": "drehen",
+      "form": "kugel",
+      "treffer": "zurueckstossen"
+    }
+  },
+  {
+    "id": "sturm_12",
+    "name": "Gegenböe",
+    "typ": "sturm",
+    "art": "speziell",
+    "staerke": 65,
+    "genauigkeit": 100,
+    "einsaetze": 15,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "effekt_wert",
+    "effekte": [
+      {
+        "was": "wert",
+        "wert": "tempo",
+        "stufen": -1,
+        "wen": "gegner",
+        "chance": 100
+      }
+    ],
+    "anim": {
+      "bewegung": "aufladen",
+      "form": "schnitt",
+      "treffer": "wackeln"
+    }
+  },
+  {
+    "id": "sturm_13",
+    "name": "Atemzug",
+    "typ": "sturm",
+    "art": "speziell",
+    "staerke": 65,
+    "genauigkeit": 100,
+    "einsaetze": 10,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "effekt_saugen",
+    "effekte": [
+      {
+        "was": "saugen",
+        "prozent": 50
+      }
+    ],
+    "anim": {
+      "bewegung": "aufladen",
+      "form": "splitter",
+      "treffer": "einfaerben"
+    }
+  },
+  {
+    "id": "sturm_14",
+    "name": "Fahrtbrise",
+    "typ": "sturm",
+    "art": "zustand",
+    "staerke": 0,
+    "genauigkeit": 100,
+    "einsaetze": 15,
+    "prio": 0,
+    "ziel": "team",
+    "platz": "zustand_typ",
+    "effekte": [
+      {
+        "was": "zustand",
+        "wert": "rueckenwind",
+        "chance": 100
+      }
+    ],
+    "anim": {
+      "bewegung": "schuetteln",
+      "form": "wirbel",
+      "treffer": "aufblitzen"
+    }
+  },
+  {
+    "id": "sturm_15",
+    "name": "Thermikflug",
+    "typ": "sturm",
+    "art": "zustand",
+    "staerke": 0,
+    "genauigkeit": 100,
+    "einsaetze": 20,
+    "prio": 0,
+    "ziel": "selbst",
+    "platz": "zustand_staerken",
+    "effekte": [
+      {
+        "was": "wert",
+        "wert": "tempo",
+        "stufen": 2,
+        "wen": "selbst",
+        "chance": 100
+      }
+    ],
+    "anim": {
+      "bewegung": "zurueckweichen",
+      "form": "wirbel",
+      "treffer": "wackeln"
+    }
+  },
+  {
+    "id": "sturm_16",
+    "name": "Kammwind",
+    "typ": "sturm",
+    "art": "zustand",
+    "staerke": 0,
+    "genauigkeit": 100,
+    "einsaetze": 10,
+    "prio": 0,
+    "ziel": "team",
+    "platz": "zustand_feld",
+    "effekte": [
+      {
+        "was": "feld",
+        "wert": "rueckenwind",
+        "runden": 5
+      }
+    ],
+    "anim": {
+      "bewegung": "drehen",
+      "form": "wirbel",
+      "treffer": "verdunkeln"
+    }
+  },
+  {
+    "id": "sturm_17",
+    "name": "Wirbelvorhang",
+    "typ": "sturm",
+    "art": "zustand",
+    "staerke": 0,
+    "genauigkeit": 100,
+    "einsaetze": 10,
+    "prio": 1,
+    "ziel": "selbst",
+    "platz": "schutz_schild",
+    "effekte": [
+      {
+        "was": "schild"
+      }
+    ],
+    "anim": {
+      "bewegung": "aufladen",
+      "form": "wolke",
+      "treffer": "einfaerben"
+    }
+  },
+  {
+    "id": "sturm_18",
+    "name": "Frischluft",
+    "typ": "sturm",
+    "art": "zustand",
+    "staerke": 0,
+    "genauigkeit": 100,
+    "einsaetze": 10,
+    "prio": 0,
+    "ziel": "team",
+    "platz": "schutz_hilfe",
+    "effekte": [
+      {
+        "was": "heilen",
+        "prozent": 20,
+        "wen": "team"
+      },
+      {
+        "was": "wert",
+        "wert": "tempo",
+        "stufen": 1,
+        "wen": "team",
+        "chance": 100
+      }
+    ],
+    "anim": {
+      "bewegung": "drehen",
+      "form": "wirbel",
+      "treffer": "wackeln"
+    }
+  },
+  {
+    "id": "sturm_19",
+    "name": "Wolkenriss",
+    "typ": "sturm",
+    "art": "speziell",
+    "staerke": 100,
+    "genauigkeit": 95,
+    "einsaetze": 10,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "signatur_1",
+    "effekte": [
+      {
+        "was": "wert",
+        "wert": "tempo",
+        "stufen": 1,
+        "wen": "selbst",
+        "chance": 30
+      }
+    ],
+    "anim": {
+      "bewegung": "aufladen",
+      "form": "wolke",
+      "treffer": "beben"
+    }
+  },
+  {
+    "id": "sturm_20",
+    "name": "Aarsturm",
+    "typ": "sturm",
+    "art": "speziell",
+    "staerke": 90,
+    "genauigkeit": 95,
+    "einsaetze": 5,
+    "prio": 0,
+    "ziel": "alle_gegner",
+    "platz": "signatur_2",
+    "effekte": [
+      {
+        "was": "zustand",
+        "wert": "rueckenwind",
+        "chance": 50
+      }
+    ],
+    "anim": {
+      "bewegung": "aufladen",
+      "form": "wirbel",
+      "treffer": "beben"
+    }
+  },
+  {
+    "id": "funke_01",
+    "name": "Zackenhieb",
+    "typ": "funke",
+    "art": "koerperlich",
+    "staerke": 40,
+    "genauigkeit": 100,
+    "einsaetze": 30,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "koerper_leicht",
+    "effekte": [],
+    "anim": {
+      "bewegung": "vorstoss",
+      "form": "splitter",
+      "treffer": "einfaerben"
+    }
+  },
+  {
+    "id": "funke_02",
+    "name": "Knisterbiss",
+    "typ": "funke",
+    "art": "koerperlich",
+    "staerke": 65,
+    "genauigkeit": 100,
+    "einsaetze": 20,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "koerper_mittel",
+    "effekte": [],
+    "anim": {
+      "bewegung": "sprung",
+      "form": "splitter",
+      "treffer": "verdunkeln"
+    }
+  },
+  {
+    "id": "funke_03",
+    "name": "Spannungsstoß",
+    "typ": "funke",
+    "art": "koerperlich",
+    "staerke": 90,
+    "genauigkeit": 95,
+    "einsaetze": 15,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "koerper_stark",
+    "effekte": [],
+    "anim": {
+      "bewegung": "vorstoss",
+      "form": "strahl",
+      "treffer": "beben"
+    }
+  },
+  {
+    "id": "funke_04",
+    "name": "Blitzsturz",
+    "typ": "funke",
+    "art": "koerperlich",
+    "staerke": 120,
+    "genauigkeit": 85,
+    "einsaetze": 5,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "koerper_gewaltig",
+    "effekte": [
+      {
+        "was": "rueckstoss",
+        "prozent": 25
+      }
+    ],
+    "anim": {
+      "bewegung": "sprung",
+      "form": "strahl",
+      "treffer": "verdunkeln"
+    }
+  },
+  {
+    "id": "funke_05",
+    "name": "Zündzacke",
+    "typ": "funke",
+    "art": "speziell",
+    "staerke": 40,
+    "genauigkeit": 100,
+    "einsaetze": 30,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "spezial_leicht",
+    "effekte": [],
+    "anim": {
+      "bewegung": "schuetteln",
+      "form": "splitter",
+      "treffer": "wackeln"
+    }
+  },
+  {
+    "id": "funke_06",
+    "name": "Bogenfunke",
+    "typ": "funke",
+    "art": "speziell",
+    "staerke": 65,
+    "genauigkeit": 100,
+    "einsaetze": 20,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "spezial_mittel",
+    "effekte": [],
+    "anim": {
+      "bewegung": "schuetteln",
+      "form": "strahl",
+      "treffer": "verdunkeln"
+    }
+  },
+  {
+    "id": "funke_07",
+    "name": "Kettenschlag",
+    "typ": "funke",
+    "art": "speziell",
+    "staerke": 90,
+    "genauigkeit": 95,
+    "einsaetze": 15,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "spezial_stark",
+    "effekte": [],
+    "anim": {
+      "bewegung": "drehen",
+      "form": "kugel",
+      "treffer": "beben"
+    }
+  },
+  {
+    "id": "funke_08",
+    "name": "Himmelszacke",
+    "typ": "funke",
+    "art": "speziell",
+    "staerke": 120,
+    "genauigkeit": 85,
+    "einsaetze": 5,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "spezial_gewaltig",
+    "effekte": [
+      {
+        "was": "wert",
+        "wert": "spezangriff",
+        "stufen": -2,
+        "wen": "selbst",
+        "chance": 100
+      }
+    ],
+    "anim": {
+      "bewegung": "aufleuchten",
+      "form": "bodenriss",
+      "treffer": "beben"
+    }
+  },
+  {
+    "id": "funke_09",
+    "name": "Zuckfunke",
+    "typ": "funke",
+    "art": "speziell",
+    "staerke": 40,
+    "genauigkeit": 100,
+    "einsaetze": 30,
+    "prio": 1,
+    "ziel": "gegner",
+    "platz": "erstschlag",
+    "effekte": [],
+    "anim": {
+      "bewegung": "drehen",
+      "form": "ring",
+      "treffer": "einfaerben"
+    }
+  },
+  {
+    "id": "funke_10",
+    "name": "Prasselzacken",
+    "typ": "funke",
+    "art": "speziell",
+    "staerke": 40,
+    "genauigkeit": 95,
+    "einsaetze": 20,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "mehrfach",
+    "effekte": [
+      {
+        "was": "mehrfach",
+        "min": 2,
+        "max": 5
+      }
+    ],
+    "anim": {
+      "bewegung": "schuetteln",
+      "form": "splitter",
+      "treffer": "aufblitzen"
+    }
+  },
+  {
+    "id": "funke_11",
+    "name": "Lähmbogen",
+    "typ": "funke",
+    "art": "speziell",
+    "staerke": 75,
+    "genauigkeit": 95,
+    "einsaetze": 15,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "effekt_zustand",
+    "effekte": [
+      {
+        "was": "zustand",
+        "wert": "starre",
+        "chance": 30
+      }
+    ],
+    "anim": {
+      "bewegung": "drehen",
+      "form": "strahl",
+      "treffer": "verdunkeln"
+    }
+  },
+  {
+    "id": "funke_12",
+    "name": "Flimmernetz",
+    "typ": "funke",
+    "art": "speziell",
+    "staerke": 65,
+    "genauigkeit": 100,
+    "einsaetze": 15,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "effekt_wert",
+    "effekte": [
+      {
+        "was": "wert",
+        "wert": "tempo",
+        "stufen": -1,
+        "wen": "gegner",
+        "chance": 100
+      }
+    ],
+    "anim": {
+      "bewegung": "drehen",
+      "form": "strahl",
+      "treffer": "einfaerben"
+    }
+  },
+  {
+    "id": "funke_13",
+    "name": "Ladungszug",
+    "typ": "funke",
+    "art": "speziell",
+    "staerke": 65,
+    "genauigkeit": 100,
+    "einsaetze": 10,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "effekt_saugen",
+    "effekte": [
+      {
+        "was": "saugen",
+        "prozent": 50
+      }
+    ],
+    "anim": {
+      "bewegung": "schuetteln",
+      "form": "strahl",
+      "treffer": "zurueckstossen"
+    }
+  },
+  {
+    "id": "funke_14",
+    "name": "Starrfunke",
+    "typ": "funke",
+    "art": "zustand",
+    "staerke": 0,
+    "genauigkeit": 85,
+    "einsaetze": 15,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "zustand_typ",
+    "effekte": [
+      {
+        "was": "zustand",
+        "wert": "starre",
+        "chance": 100
+      }
+    ],
+    "anim": {
+      "bewegung": "drehen",
+      "form": "regen",
+      "treffer": "wackeln"
+    }
+  },
+  {
+    "id": "funke_15",
+    "name": "Hochladung",
+    "typ": "funke",
+    "art": "zustand",
+    "staerke": 0,
+    "genauigkeit": 100,
+    "einsaetze": 20,
+    "prio": 0,
+    "ziel": "selbst",
+    "platz": "zustand_staerken",
+    "effekte": [
+      {
+        "was": "wert",
+        "wert": "spezangriff",
+        "stufen": 1,
+        "wen": "selbst",
+        "chance": 100
+      },
+      {
+        "was": "wert",
+        "wert": "tempo",
+        "stufen": 1,
+        "wen": "selbst",
+        "chance": 100
+      }
+    ],
+    "anim": {
+      "bewegung": "aufladen",
+      "form": "wirbel",
+      "treffer": "wackeln"
+    }
+  },
+  {
+    "id": "funke_16",
+    "name": "Spannungsfeld",
+    "typ": "funke",
+    "art": "zustand",
+    "staerke": 0,
+    "genauigkeit": 100,
+    "einsaetze": 10,
+    "prio": 0,
+    "ziel": "team",
+    "platz": "zustand_feld",
+    "effekte": [
+      {
+        "was": "feld",
+        "wert": "starre",
+        "runden": 5
+      }
+    ],
+    "anim": {
+      "bewegung": "drehen",
+      "form": "ring",
+      "treffer": "verdunkeln"
+    }
+  },
+  {
+    "id": "funke_17",
+    "name": "Glimmschild",
+    "typ": "funke",
+    "art": "zustand",
+    "staerke": 0,
+    "genauigkeit": 100,
+    "einsaetze": 10,
+    "prio": 1,
+    "ziel": "selbst",
+    "platz": "schutz_schild",
+    "effekte": [
+      {
+        "was": "schild"
+      }
+    ],
+    "anim": {
+      "bewegung": "zurueckweichen",
+      "form": "welle",
+      "treffer": "einfaerben"
+    }
+  },
+  {
+    "id": "funke_18",
+    "name": "Impulsruf",
+    "typ": "funke",
+    "art": "zustand",
+    "staerke": 0,
+    "genauigkeit": 100,
+    "einsaetze": 10,
+    "prio": 0,
+    "ziel": "team",
+    "platz": "schutz_hilfe",
+    "effekte": [
+      {
+        "was": "wert",
+        "wert": "tempo",
+        "stufen": 1,
+        "wen": "team",
+        "chance": 100
+      }
+    ],
+    "anim": {
+      "bewegung": "schuetteln",
+      "form": "ring",
+      "treffer": "verdunkeln"
+    }
+  },
+  {
+    "id": "funke_19",
+    "name": "Gewitterkamm",
+    "typ": "funke",
+    "art": "koerperlich",
+    "staerke": 100,
+    "genauigkeit": 95,
+    "einsaetze": 10,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "signatur_1",
+    "effekte": [
+      {
+        "was": "zustand",
+        "wert": "starre",
+        "chance": 30
+      }
+    ],
+    "anim": {
+      "bewegung": "stampfen",
+      "form": "strahl",
+      "treffer": "zurueckstossen"
+    }
+  },
+  {
+    "id": "funke_20",
+    "name": "Spulenbruch",
+    "typ": "funke",
+    "art": "speziell",
+    "staerke": 90,
+    "genauigkeit": 95,
+    "einsaetze": 5,
+    "prio": 0,
+    "ziel": "alle_gegner",
+    "platz": "signatur_2",
+    "effekte": [
+      {
+        "was": "wert",
+        "wert": "spezabwehr",
+        "stufen": -1,
+        "wen": "gegner",
+        "chance": 30
+      }
+    ],
+    "anim": {
+      "bewegung": "aufladen",
+      "form": "strahl",
+      "treffer": "beben"
+    }
+  },
+  {
+    "id": "frost_01",
+    "name": "Reifkratzer",
+    "typ": "frost",
+    "art": "koerperlich",
+    "staerke": 40,
+    "genauigkeit": 100,
+    "einsaetze": 30,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "koerper_leicht",
+    "effekte": [],
+    "anim": {
+      "bewegung": "vorstoss",
+      "form": "schnitt",
+      "treffer": "aufblitzen"
+    }
+  },
+  {
+    "id": "frost_02",
+    "name": "Zapfenstoß",
+    "typ": "frost",
+    "art": "koerperlich",
+    "staerke": 65,
+    "genauigkeit": 100,
+    "einsaetze": 20,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "koerper_mittel",
+    "effekte": [],
+    "anim": {
+      "bewegung": "sprung",
+      "form": "splitter",
+      "treffer": "zurueckstossen"
+    }
+  },
+  {
+    "id": "frost_03",
+    "name": "Firnschlag",
+    "typ": "frost",
+    "art": "koerperlich",
+    "staerke": 90,
+    "genauigkeit": 95,
+    "einsaetze": 15,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "koerper_stark",
+    "effekte": [],
+    "anim": {
+      "bewegung": "vorstoss",
+      "form": "regen",
+      "treffer": "beben"
+    }
+  },
+  {
+    "id": "frost_04",
+    "name": "Gletscherfall",
+    "typ": "frost",
+    "art": "koerperlich",
+    "staerke": 120,
+    "genauigkeit": 85,
+    "einsaetze": 5,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "koerper_gewaltig",
+    "effekte": [
+      {
+        "was": "rueckstoss",
+        "prozent": 25
+      }
+    ],
+    "anim": {
+      "bewegung": "sprung",
+      "form": "wolke",
+      "treffer": "zurueckstossen"
+    }
+  },
+  {
+    "id": "frost_05",
+    "name": "Reifhauch",
+    "typ": "frost",
+    "art": "speziell",
+    "staerke": 40,
+    "genauigkeit": 100,
+    "einsaetze": 30,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "spezial_leicht",
+    "effekte": [],
+    "anim": {
+      "bewegung": "drehen",
+      "form": "splitter",
+      "treffer": "einfaerben"
+    }
+  },
+  {
+    "id": "frost_06",
+    "name": "Kristallbogen",
+    "typ": "frost",
+    "art": "speziell",
+    "staerke": 65,
+    "genauigkeit": 100,
+    "einsaetze": 20,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "spezial_mittel",
+    "effekte": [],
+    "anim": {
+      "bewegung": "drehen",
+      "form": "strahl",
+      "treffer": "wackeln"
+    }
+  },
+  {
+    "id": "frost_07",
+    "name": "Kältewoge",
+    "typ": "frost",
+    "art": "speziell",
+    "staerke": 90,
+    "genauigkeit": 95,
+    "einsaetze": 15,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "spezial_stark",
+    "effekte": [],
+    "anim": {
+      "bewegung": "aufladen",
+      "form": "bodenriss",
+      "treffer": "wackeln"
+    }
+  },
+  {
+    "id": "frost_08",
+    "name": "Schneelawine",
+    "typ": "frost",
+    "art": "speziell",
+    "staerke": 120,
+    "genauigkeit": 85,
+    "einsaetze": 5,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "spezial_gewaltig",
+    "effekte": [
+      {
+        "was": "wert",
+        "wert": "tempo",
+        "stufen": -2,
+        "wen": "selbst",
+        "chance": 100
+      }
+    ],
+    "anim": {
+      "bewegung": "aufleuchten",
+      "form": "wolke",
+      "treffer": "zurueckstossen"
+    }
+  },
+  {
+    "id": "frost_09",
+    "name": "Eishusch",
+    "typ": "frost",
+    "art": "koerperlich",
+    "staerke": 40,
+    "genauigkeit": 100,
+    "einsaetze": 30,
+    "prio": 1,
+    "ziel": "gegner",
+    "platz": "erstschlag",
+    "effekte": [],
+    "anim": {
+      "bewegung": "vorstoss",
+      "form": "splitter",
+      "treffer": "aufblitzen"
+    }
+  },
+  {
+    "id": "frost_10",
+    "name": "Graupelregen",
+    "typ": "frost",
+    "art": "speziell",
+    "staerke": 40,
+    "genauigkeit": 95,
+    "einsaetze": 20,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "mehrfach",
+    "effekte": [
+      {
+        "was": "mehrfach",
+        "min": 2,
+        "max": 5
+      }
+    ],
+    "anim": {
+      "bewegung": "drehen",
+      "form": "splitter",
+      "treffer": "aufblitzen"
+    }
+  },
+  {
+    "id": "frost_11",
+    "name": "Klirrhauch",
+    "typ": "frost",
+    "art": "speziell",
+    "staerke": 75,
+    "genauigkeit": 95,
+    "einsaetze": 15,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "effekt_zustand",
+    "effekte": [
+      {
+        "was": "zustand",
+        "wert": "frostbiss",
+        "chance": 30
+      }
+    ],
+    "anim": {
+      "bewegung": "schuetteln",
+      "form": "strahl",
+      "treffer": "wackeln"
+    }
+  },
+  {
+    "id": "frost_12",
+    "name": "Glättewelle",
+    "typ": "frost",
+    "art": "speziell",
+    "staerke": 65,
+    "genauigkeit": 100,
+    "einsaetze": 15,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "effekt_wert",
+    "effekte": [
+      {
+        "was": "wert",
+        "wert": "tempo",
+        "stufen": -1,
+        "wen": "gegner",
+        "chance": 100
+      }
+    ],
+    "anim": {
+      "bewegung": "drehen",
+      "form": "ring",
+      "treffer": "zurueckstossen"
+    }
+  },
+  {
+    "id": "frost_13",
+    "name": "Kältezug",
+    "typ": "frost",
+    "art": "speziell",
+    "staerke": 65,
+    "genauigkeit": 100,
+    "einsaetze": 10,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "effekt_saugen",
+    "effekte": [
+      {
+        "was": "saugen",
+        "prozent": 50
+      }
+    ],
+    "anim": {
+      "bewegung": "schuetteln",
+      "form": "splitter",
+      "treffer": "zurueckstossen"
+    }
+  },
+  {
+    "id": "frost_14",
+    "name": "Raureif",
+    "typ": "frost",
+    "art": "zustand",
+    "staerke": 0,
+    "genauigkeit": 85,
+    "einsaetze": 15,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "zustand_typ",
+    "effekte": [
+      {
+        "was": "zustand",
+        "wert": "frostbiss",
+        "chance": 100
+      }
+    ],
+    "anim": {
+      "bewegung": "drehen",
+      "form": "regen",
+      "treffer": "aufblitzen"
+    }
+  },
+  {
+    "id": "frost_15",
+    "name": "Eispanzerung",
+    "typ": "frost",
+    "art": "zustand",
+    "staerke": 0,
+    "genauigkeit": 100,
+    "einsaetze": 20,
+    "prio": 0,
+    "ziel": "selbst",
+    "platz": "zustand_staerken",
+    "effekte": [
+      {
+        "was": "wert",
+        "wert": "verteidigung",
+        "stufen": 1,
+        "wen": "selbst",
+        "chance": 100
+      },
+      {
+        "was": "wert",
+        "wert": "spezabwehr",
+        "stufen": 1,
+        "wen": "selbst",
+        "chance": 100
+      }
+    ],
+    "anim": {
+      "bewegung": "schuetteln",
+      "form": "regen",
+      "treffer": "verdunkeln"
+    }
+  },
+  {
+    "id": "frost_16",
+    "name": "Winterdecke",
+    "typ": "frost",
+    "art": "zustand",
+    "staerke": 0,
+    "genauigkeit": 100,
+    "einsaetze": 10,
+    "prio": 0,
+    "ziel": "team",
+    "platz": "zustand_feld",
+    "effekte": [
+      {
+        "was": "feld",
+        "wert": "frostbiss",
+        "runden": 5
+      }
+    ],
+    "anim": {
+      "bewegung": "aufladen",
+      "form": "wolke",
+      "treffer": "wackeln"
+    }
+  },
+  {
+    "id": "frost_17",
+    "name": "Kristallwand",
+    "typ": "frost",
+    "art": "zustand",
+    "staerke": 0,
+    "genauigkeit": 100,
+    "einsaetze": 10,
+    "prio": 1,
+    "ziel": "selbst",
+    "platz": "schutz_schild",
+    "effekte": [
+      {
+        "was": "schild"
+      }
+    ],
+    "anim": {
+      "bewegung": "schuetteln",
+      "form": "wolke",
+      "treffer": "aufblitzen"
+    }
+  },
+  {
+    "id": "frost_18",
+    "name": "Schneeruhe",
+    "typ": "frost",
+    "art": "zustand",
+    "staerke": 0,
+    "genauigkeit": 100,
+    "einsaetze": 10,
+    "prio": 0,
+    "ziel": "team",
+    "platz": "schutz_hilfe",
+    "effekte": [
+      {
+        "was": "heilen",
+        "prozent": 25,
+        "wen": "team"
+      }
+    ],
+    "anim": {
+      "bewegung": "zurueckweichen",
+      "form": "wolke",
+      "treffer": "verdunkeln"
+    }
+  },
+  {
+    "id": "frost_19",
+    "name": "Firnkrone",
+    "typ": "frost",
+    "art": "speziell",
+    "staerke": 100,
+    "genauigkeit": 95,
+    "einsaetze": 10,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "signatur_1",
+    "effekte": [
+      {
+        "was": "zustand",
+        "wert": "frostbiss",
+        "chance": 30
+      },
+      {
+        "was": "wert",
+        "wert": "tempo",
+        "stufen": -1,
+        "wen": "gegner",
+        "chance": 100
+      }
+    ],
+    "anim": {
+      "bewegung": "drehen",
+      "form": "wolke",
+      "treffer": "zurueckstossen"
+    }
+  },
+  {
+    "id": "frost_20",
+    "name": "Spaltfrost",
+    "typ": "frost",
+    "art": "koerperlich",
+    "staerke": 105,
+    "genauigkeit": 90,
+    "einsaetze": 5,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "signatur_2",
+    "effekte": [
+      {
+        "was": "zustand",
+        "wert": "frostbiss",
+        "chance": 30
+      }
+    ],
+    "anim": {
+      "bewegung": "stampfen",
+      "form": "wolke",
+      "treffer": "zurueckstossen"
+    }
+  },
+  {
+    "id": "moder_01",
+    "name": "Sporenstich",
+    "typ": "moder",
+    "art": "koerperlich",
+    "staerke": 40,
+    "genauigkeit": 100,
+    "einsaetze": 30,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "koerper_leicht",
+    "effekte": [],
+    "anim": {
+      "bewegung": "vorstoss",
+      "form": "kugel",
+      "treffer": "aufblitzen"
+    }
+  },
+  {
+    "id": "moder_02",
+    "name": "Schlickhieb",
+    "typ": "moder",
+    "art": "koerperlich",
+    "staerke": 65,
+    "genauigkeit": 100,
+    "einsaetze": 20,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "koerper_mittel",
+    "effekte": [],
+    "anim": {
+      "bewegung": "vorstoss",
+      "form": "ring",
+      "treffer": "verdunkeln"
+    }
+  },
+  {
+    "id": "moder_03",
+    "name": "Beißlauge",
+    "typ": "moder",
+    "art": "koerperlich",
+    "staerke": 90,
+    "genauigkeit": 95,
+    "einsaetze": 15,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "koerper_stark",
+    "effekte": [],
+    "anim": {
+      "bewegung": "sprung",
+      "form": "schnitt",
+      "treffer": "zurueckstossen"
+    }
+  },
+  {
+    "id": "moder_04",
+    "name": "Sumpfsturz",
+    "typ": "moder",
+    "art": "koerperlich",
+    "staerke": 120,
+    "genauigkeit": 85,
+    "einsaetze": 5,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "koerper_gewaltig",
+    "effekte": [
+      {
+        "was": "rueckstoss",
+        "prozent": 25
+      }
+    ],
+    "anim": {
+      "bewegung": "stampfen",
+      "form": "wolke",
+      "treffer": "beben"
+    }
+  },
+  {
+    "id": "moder_05",
+    "name": "Moderwolke",
+    "typ": "moder",
+    "art": "speziell",
+    "staerke": 40,
+    "genauigkeit": 100,
+    "einsaetze": 30,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "spezial_leicht",
+    "effekte": [],
+    "anim": {
+      "bewegung": "schuetteln",
+      "form": "kugel",
+      "treffer": "einfaerben"
+    }
+  },
+  {
+    "id": "moder_06",
+    "name": "Sudstrahl",
+    "typ": "moder",
+    "art": "speziell",
+    "staerke": 65,
+    "genauigkeit": 100,
+    "einsaetze": 20,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "spezial_mittel",
+    "effekte": [],
+    "anim": {
+      "bewegung": "schuetteln",
+      "form": "ring",
+      "treffer": "zurueckstossen"
+    }
+  },
+  {
+    "id": "moder_07",
+    "name": "Gärwoge",
+    "typ": "moder",
+    "art": "speziell",
+    "staerke": 90,
+    "genauigkeit": 95,
+    "einsaetze": 15,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "spezial_stark",
+    "effekte": [],
+    "anim": {
+      "bewegung": "aufladen",
+      "form": "welle",
+      "treffer": "beben"
+    }
+  },
+  {
+    "id": "moder_08",
+    "name": "Faulsturz",
+    "typ": "moder",
+    "art": "speziell",
+    "staerke": 120,
+    "genauigkeit": 85,
+    "einsaetze": 5,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "spezial_gewaltig",
+    "effekte": [
+      {
+        "was": "wert",
+        "wert": "verteidigung",
+        "stufen": -2,
+        "wen": "selbst",
+        "chance": 100
+      }
+    ],
+    "anim": {
+      "bewegung": "drehen",
+      "form": "regen",
+      "treffer": "zurueckstossen"
+    }
+  },
+  {
+    "id": "moder_09",
+    "name": "Tupfstich",
+    "typ": "moder",
+    "art": "koerperlich",
+    "staerke": 40,
+    "genauigkeit": 100,
+    "einsaetze": 30,
+    "prio": 1,
+    "ziel": "gegner",
+    "platz": "erstschlag",
+    "effekte": [],
+    "anim": {
+      "bewegung": "vorstoss",
+      "form": "ring",
+      "treffer": "aufblitzen"
+    }
+  },
+  {
+    "id": "moder_10",
+    "name": "Blasensalve",
+    "typ": "moder",
+    "art": "speziell",
+    "staerke": 40,
+    "genauigkeit": 95,
+    "einsaetze": 20,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "mehrfach",
+    "effekte": [
+      {
+        "was": "mehrfach",
+        "min": 2,
+        "max": 5
+      }
+    ],
+    "anim": {
+      "bewegung": "schuetteln",
+      "form": "ring",
+      "treffer": "einfaerben"
+    }
+  },
+  {
+    "id": "moder_11",
+    "name": "Schimmelguss",
+    "typ": "moder",
+    "art": "speziell",
+    "staerke": 75,
+    "genauigkeit": 95,
+    "einsaetze": 15,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "effekt_zustand",
+    "effekte": [
+      {
+        "was": "zustand",
+        "wert": "faeule",
+        "chance": 30
+      }
+    ],
+    "anim": {
+      "bewegung": "aufladen",
+      "form": "kugel",
+      "treffer": "verdunkeln"
+    }
+  },
+  {
+    "id": "moder_12",
+    "name": "Ätzschleier",
+    "typ": "moder",
+    "art": "speziell",
+    "staerke": 65,
+    "genauigkeit": 100,
+    "einsaetze": 15,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "effekt_wert",
+    "effekte": [
+      {
+        "was": "wert",
+        "wert": "spezabwehr",
+        "stufen": -1,
+        "wen": "gegner",
+        "chance": 100
+      }
+    ],
+    "anim": {
+      "bewegung": "schuetteln",
+      "form": "schnitt",
+      "treffer": "zurueckstossen"
+    }
+  },
+  {
+    "id": "moder_13",
+    "name": "Myzelzug",
+    "typ": "moder",
+    "art": "speziell",
+    "staerke": 65,
+    "genauigkeit": 100,
+    "einsaetze": 10,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "effekt_saugen",
+    "effekte": [
+      {
+        "was": "saugen",
+        "prozent": 50
+      }
+    ],
+    "anim": {
+      "bewegung": "aufladen",
+      "form": "welle",
+      "treffer": "zurueckstossen"
+    }
+  },
+  {
+    "id": "moder_14",
+    "name": "Fäulnisnebel",
+    "typ": "moder",
+    "art": "zustand",
+    "staerke": 0,
+    "genauigkeit": 85,
+    "einsaetze": 15,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "zustand_typ",
+    "effekte": [
+      {
+        "was": "zustand",
+        "wert": "faeule",
+        "chance": 100
+      }
+    ],
+    "anim": {
+      "bewegung": "schuetteln",
+      "form": "welle",
+      "treffer": "wackeln"
+    }
+  },
+  {
+    "id": "moder_15",
+    "name": "Sudhärtung",
+    "typ": "moder",
+    "art": "zustand",
+    "staerke": 0,
+    "genauigkeit": 100,
+    "einsaetze": 20,
+    "prio": 0,
+    "ziel": "selbst",
+    "platz": "zustand_staerken",
+    "effekte": [
+      {
+        "was": "wert",
+        "wert": "verteidigung",
+        "stufen": 1,
+        "wen": "selbst",
+        "chance": 100
+      },
+      {
+        "was": "wert",
+        "wert": "spezangriff",
+        "stufen": 1,
+        "wen": "selbst",
+        "chance": 100
+      }
+    ],
+    "anim": {
+      "bewegung": "drehen",
+      "form": "wolke",
+      "treffer": "aufblitzen"
+    }
+  },
+  {
+    "id": "moder_16",
+    "name": "Moorgrund",
+    "typ": "moder",
+    "art": "zustand",
+    "staerke": 0,
+    "genauigkeit": 100,
+    "einsaetze": 10,
+    "prio": 0,
+    "ziel": "alle_gegner",
+    "platz": "zustand_feld",
+    "effekte": [
+      {
+        "was": "feld",
+        "wert": "faeule",
+        "runden": 5
+      }
+    ],
+    "anim": {
+      "bewegung": "drehen",
+      "form": "welle",
+      "treffer": "wackeln"
+    }
+  },
+  {
+    "id": "moder_17",
+    "name": "Schleimhaut",
+    "typ": "moder",
+    "art": "zustand",
+    "staerke": 0,
+    "genauigkeit": 100,
+    "einsaetze": 10,
+    "prio": 1,
+    "ziel": "selbst",
+    "platz": "schutz_schild",
+    "effekte": [
+      {
+        "was": "schild"
+      }
+    ],
+    "anim": {
+      "bewegung": "schuetteln",
+      "form": "wirbel",
+      "treffer": "wackeln"
+    }
+  },
+  {
+    "id": "moder_18",
+    "name": "Gegensud",
+    "typ": "moder",
+    "art": "zustand",
+    "staerke": 0,
+    "genauigkeit": 100,
+    "einsaetze": 10,
+    "prio": 0,
+    "ziel": "team",
+    "platz": "schutz_hilfe",
+    "effekte": [
+      {
+        "was": "heilen",
+        "prozent": 25,
+        "wen": "team"
+      }
+    ],
+    "anim": {
+      "bewegung": "schuetteln",
+      "form": "wirbel",
+      "treffer": "verdunkeln"
+    }
+  },
+  {
+    "id": "moder_19",
+    "name": "Sporenkrone",
+    "typ": "moder",
+    "art": "speziell",
+    "staerke": 90,
+    "genauigkeit": 95,
+    "einsaetze": 10,
+    "prio": 0,
+    "ziel": "alle_gegner",
+    "platz": "signatur_1",
+    "effekte": [
+      {
+        "was": "zustand",
+        "wert": "faeule",
+        "chance": 30
+      }
+    ],
+    "anim": {
+      "bewegung": "aufleuchten",
+      "form": "welle",
+      "treffer": "zurueckstossen"
+    }
+  },
+  {
+    "id": "moder_20",
+    "name": "Ätzbiss",
+    "typ": "moder",
+    "art": "koerperlich",
+    "staerke": 100,
+    "genauigkeit": 95,
+    "einsaetze": 10,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "signatur_2",
+    "effekte": [
+      {
+        "was": "zustand",
+        "wert": "faeule",
+        "chance": 30
+      },
+      {
+        "was": "wert",
+        "wert": "verteidigung",
+        "stufen": -1,
+        "wen": "gegner",
+        "chance": 30
+      }
+    ],
+    "anim": {
+      "bewegung": "stampfen",
+      "form": "wolke",
+      "treffer": "verdunkeln"
+    }
+  },
+  {
+    "id": "kraft_01",
+    "name": "Knöchelstoß",
+    "typ": "kraft",
+    "art": "koerperlich",
+    "staerke": 40,
+    "genauigkeit": 100,
+    "einsaetze": 30,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "koerper_leicht",
+    "effekte": [],
+    "anim": {
+      "bewegung": "sprung",
+      "form": "kugel",
+      "treffer": "wackeln"
+    }
+  },
+  {
+    "id": "kraft_02",
+    "name": "Prankenhieb",
+    "typ": "kraft",
+    "art": "koerperlich",
+    "staerke": 65,
+    "genauigkeit": 100,
+    "einsaetze": 20,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "koerper_mittel",
+    "effekte": [],
+    "anim": {
+      "bewegung": "vorstoss",
+      "form": "schnitt",
+      "treffer": "zurueckstossen"
+    }
+  },
+  {
+    "id": "kraft_03",
+    "name": "Wuchtstoß",
+    "typ": "kraft",
+    "art": "koerperlich",
+    "staerke": 90,
+    "genauigkeit": 95,
+    "einsaetze": 15,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "koerper_stark",
+    "effekte": [],
+    "anim": {
+      "bewegung": "vorstoss",
+      "form": "bodenriss",
+      "treffer": "beben"
+    }
+  },
+  {
+    "id": "kraft_04",
+    "name": "Donnerwucht",
+    "typ": "kraft",
+    "art": "koerperlich",
+    "staerke": 120,
+    "genauigkeit": 85,
+    "einsaetze": 5,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "koerper_gewaltig",
+    "effekte": [
+      {
+        "was": "rueckstoss",
+        "prozent": 25
+      }
+    ],
+    "anim": {
+      "bewegung": "stampfen",
+      "form": "bodenriss",
+      "treffer": "verdunkeln"
+    }
+  },
+  {
+    "id": "kraft_05",
+    "name": "Druckstoß",
+    "typ": "kraft",
+    "art": "speziell",
+    "staerke": 40,
+    "genauigkeit": 100,
+    "einsaetze": 30,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "spezial_leicht",
+    "effekte": [],
+    "anim": {
+      "bewegung": "drehen",
+      "form": "kugel",
+      "treffer": "aufblitzen"
+    }
+  },
+  {
+    "id": "kraft_06",
+    "name": "Wuchtwelle",
+    "typ": "kraft",
+    "art": "speziell",
+    "staerke": 65,
+    "genauigkeit": 100,
+    "einsaetze": 20,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "spezial_mittel",
+    "effekte": [],
+    "anim": {
+      "bewegung": "schuetteln",
+      "form": "schnitt",
+      "treffer": "verdunkeln"
+    }
+  },
+  {
+    "id": "kraft_07",
+    "name": "Bannstrahl",
+    "typ": "kraft",
+    "art": "speziell",
+    "staerke": 90,
+    "genauigkeit": 95,
+    "einsaetze": 15,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "spezial_stark",
+    "effekte": [],
+    "anim": {
+      "bewegung": "aufladen",
+      "form": "strahl",
+      "treffer": "zurueckstossen"
+    }
+  },
+  {
+    "id": "kraft_08",
+    "name": "Bollwerkbruch",
+    "typ": "kraft",
+    "art": "speziell",
+    "staerke": 120,
+    "genauigkeit": 85,
+    "einsaetze": 5,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "spezial_gewaltig",
+    "effekte": [
+      {
+        "was": "aufladen"
+      }
+    ],
+    "anim": {
+      "bewegung": "aufleuchten",
+      "form": "regen",
+      "treffer": "zurueckstossen"
+    }
+  },
+  {
+    "id": "kraft_09",
+    "name": "Blitzhieb",
+    "typ": "kraft",
+    "art": "koerperlich",
+    "staerke": 40,
+    "genauigkeit": 100,
+    "einsaetze": 30,
+    "prio": 1,
+    "ziel": "gegner",
+    "platz": "erstschlag",
+    "effekte": [],
+    "anim": {
+      "bewegung": "vorstoss",
+      "form": "kugel",
+      "treffer": "einfaerben"
+    }
+  },
+  {
+    "id": "kraft_10",
+    "name": "Faustsalve",
+    "typ": "kraft",
+    "art": "koerperlich",
+    "staerke": 40,
+    "genauigkeit": 95,
+    "einsaetze": 20,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "mehrfach",
+    "effekte": [
+      {
+        "was": "mehrfach",
+        "min": 2,
+        "max": 5
+      }
+    ],
+    "anim": {
+      "bewegung": "vorstoss",
+      "form": "splitter",
+      "treffer": "wackeln"
+    }
+  },
+  {
+    "id": "kraft_11",
+    "name": "Schildspalter",
+    "typ": "kraft",
+    "art": "koerperlich",
+    "staerke": 75,
+    "genauigkeit": 95,
+    "einsaetze": 15,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "effekt_zustand",
+    "effekte": [
+      {
+        "was": "zustand",
+        "wert": "durchbruch",
+        "chance": 30
+      }
+    ],
+    "anim": {
+      "bewegung": "vorstoss",
+      "form": "welle",
+      "treffer": "einfaerben"
+    }
+  },
+  {
+    "id": "kraft_12",
+    "name": "Kniebrecher",
+    "typ": "kraft",
+    "art": "koerperlich",
+    "staerke": 65,
+    "genauigkeit": 100,
+    "einsaetze": 15,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "effekt_wert",
+    "effekte": [
+      {
+        "was": "wert",
+        "wert": "verteidigung",
+        "stufen": -1,
+        "wen": "gegner",
+        "chance": 100
+      }
+    ],
+    "anim": {
+      "bewegung": "vorstoss",
+      "form": "schnitt",
+      "treffer": "verdunkeln"
+    }
+  },
+  {
+    "id": "kraft_13",
+    "name": "Zehrhieb",
+    "typ": "kraft",
+    "art": "koerperlich",
+    "staerke": 65,
+    "genauigkeit": 100,
+    "einsaetze": 10,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "effekt_saugen",
+    "effekte": [
+      {
+        "was": "saugen",
+        "prozent": 50
+      }
+    ],
+    "anim": {
+      "bewegung": "sprung",
+      "form": "kugel",
+      "treffer": "verdunkeln"
+    }
+  },
+  {
+    "id": "kraft_14",
+    "name": "Wuchtfokus",
+    "typ": "kraft",
+    "art": "zustand",
+    "staerke": 0,
+    "genauigkeit": 100,
+    "einsaetze": 15,
+    "prio": 0,
+    "ziel": "selbst",
+    "platz": "zustand_typ",
+    "effekte": [
+      {
+        "was": "zustand",
+        "wert": "durchbruch",
+        "chance": 100
+      }
+    ],
+    "anim": {
+      "bewegung": "aufladen",
+      "form": "regen",
+      "treffer": "einfaerben"
+    }
+  },
+  {
+    "id": "kraft_15",
+    "name": "Kampfspannung",
+    "typ": "kraft",
+    "art": "zustand",
+    "staerke": 0,
+    "genauigkeit": 100,
+    "einsaetze": 20,
+    "prio": 0,
+    "ziel": "selbst",
+    "platz": "zustand_staerken",
+    "effekte": [
+      {
+        "was": "wert",
+        "wert": "angriff",
+        "stufen": 1,
+        "wen": "selbst",
+        "chance": 100
+      },
+      {
+        "was": "wert",
+        "wert": "verteidigung",
+        "stufen": 1,
+        "wen": "selbst",
+        "chance": 100
+      }
+    ],
+    "anim": {
+      "bewegung": "drehen",
+      "form": "welle",
+      "treffer": "verdunkeln"
+    }
+  },
+  {
+    "id": "kraft_16",
+    "name": "Arena-Druck",
+    "typ": "kraft",
+    "art": "zustand",
+    "staerke": 0,
+    "genauigkeit": 100,
+    "einsaetze": 10,
+    "prio": 0,
+    "ziel": "team",
+    "platz": "zustand_feld",
+    "effekte": [
+      {
+        "was": "feld",
+        "wert": "durchbruch",
+        "runden": 5
+      }
+    ],
+    "anim": {
+      "bewegung": "schuetteln",
+      "form": "welle",
+      "treffer": "verdunkeln"
+    }
+  },
+  {
+    "id": "kraft_17",
+    "name": "Blockhaltung",
+    "typ": "kraft",
+    "art": "zustand",
+    "staerke": 0,
+    "genauigkeit": 100,
+    "einsaetze": 10,
+    "prio": 1,
+    "ziel": "selbst",
+    "platz": "schutz_schild",
+    "effekte": [
+      {
+        "was": "schild"
+      }
+    ],
+    "anim": {
+      "bewegung": "drehen",
+      "form": "welle",
+      "treffer": "aufblitzen"
+    }
+  },
+  {
+    "id": "kraft_18",
+    "name": "Anspornruf",
+    "typ": "kraft",
+    "art": "zustand",
+    "staerke": 0,
+    "genauigkeit": 100,
+    "einsaetze": 10,
+    "prio": 0,
+    "ziel": "team",
+    "platz": "schutz_hilfe",
+    "effekte": [
+      {
+        "was": "wert",
+        "wert": "angriff",
+        "stufen": 1,
+        "wen": "team",
+        "chance": 100
+      }
+    ],
+    "anim": {
+      "bewegung": "aufleuchten",
+      "form": "regen",
+      "treffer": "aufblitzen"
+    }
+  },
+  {
+    "id": "kraft_19",
+    "name": "Ambossschlag",
+    "typ": "kraft",
+    "art": "koerperlich",
+    "staerke": 105,
+    "genauigkeit": 90,
+    "einsaetze": 5,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "signatur_1",
+    "effekte": [
+      {
+        "was": "zustand",
+        "wert": "durchbruch",
+        "chance": 100
+      }
+    ],
+    "anim": {
+      "bewegung": "sprung",
+      "form": "bodenriss",
+      "treffer": "beben"
+    }
+  },
+  {
+    "id": "kraft_20",
+    "name": "Fürstenpranke",
+    "typ": "kraft",
+    "art": "koerperlich",
+    "staerke": 100,
+    "genauigkeit": 95,
+    "einsaetze": 10,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "signatur_2",
+    "effekte": [
+      {
+        "was": "wert",
+        "wert": "angriff",
+        "stufen": 1,
+        "wen": "selbst",
+        "chance": 30
+      }
+    ],
+    "anim": {
+      "bewegung": "sprung",
+      "form": "bodenriss",
+      "treffer": "zurueckstossen"
+    }
+  },
+  {
+    "id": "schall_01",
+    "name": "Klopfschlag",
+    "typ": "schall",
+    "art": "koerperlich",
+    "staerke": 40,
+    "genauigkeit": 100,
+    "einsaetze": 30,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "koerper_leicht",
+    "effekte": [],
+    "anim": {
+      "bewegung": "vorstoss",
+      "form": "ring",
+      "treffer": "wackeln"
+    }
+  },
+  {
+    "id": "schall_02",
+    "name": "Paukenschlag",
+    "typ": "schall",
+    "art": "koerperlich",
+    "staerke": 65,
+    "genauigkeit": 100,
+    "einsaetze": 20,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "koerper_mittel",
+    "effekte": [],
+    "anim": {
+      "bewegung": "sprung",
+      "form": "ring",
+      "treffer": "verdunkeln"
+    }
+  },
+  {
+    "id": "schall_03",
+    "name": "Gongstoß",
+    "typ": "schall",
+    "art": "koerperlich",
+    "staerke": 90,
+    "genauigkeit": 95,
+    "einsaetze": 15,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "koerper_stark",
+    "effekte": [],
+    "anim": {
+      "bewegung": "vorstoss",
+      "form": "welle",
+      "treffer": "zurueckstossen"
+    }
+  },
+  {
+    "id": "schall_04",
+    "name": "Donnerhall",
+    "typ": "schall",
+    "art": "koerperlich",
+    "staerke": 120,
+    "genauigkeit": 85,
+    "einsaetze": 5,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "koerper_gewaltig",
+    "effekte": [
+      {
+        "was": "rueckstoss",
+        "prozent": 25
+      }
+    ],
+    "anim": {
+      "bewegung": "stampfen",
+      "form": "strahl",
+      "treffer": "beben"
+    }
+  },
+  {
+    "id": "schall_05",
+    "name": "Tonring",
+    "typ": "schall",
+    "art": "speziell",
+    "staerke": 40,
+    "genauigkeit": 100,
+    "einsaetze": 30,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "spezial_leicht",
+    "effekte": [],
+    "anim": {
+      "bewegung": "drehen",
+      "form": "kugel",
+      "treffer": "wackeln"
+    }
+  },
+  {
+    "id": "schall_06",
+    "name": "Echostrahl",
+    "typ": "schall",
+    "art": "speziell",
+    "staerke": 65,
+    "genauigkeit": 100,
+    "einsaetze": 20,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "spezial_mittel",
+    "effekte": [],
+    "anim": {
+      "bewegung": "aufladen",
+      "form": "ring",
+      "treffer": "wackeln"
+    }
+  },
+  {
+    "id": "schall_07",
+    "name": "Hallwoge",
+    "typ": "schall",
+    "art": "speziell",
+    "staerke": 90,
+    "genauigkeit": 95,
+    "einsaetze": 15,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "spezial_stark",
+    "effekte": [],
+    "anim": {
+      "bewegung": "aufladen",
+      "form": "schnitt",
+      "treffer": "beben"
+    }
+  },
+  {
+    "id": "schall_08",
+    "name": "Chorbruch",
+    "typ": "schall",
+    "art": "speziell",
+    "staerke": 120,
+    "genauigkeit": 85,
+    "einsaetze": 5,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "spezial_gewaltig",
+    "effekte": [
+      {
+        "was": "wert",
+        "wert": "spezangriff",
+        "stufen": -2,
+        "wen": "selbst",
+        "chance": 100
+      }
+    ],
+    "anim": {
+      "bewegung": "aufladen",
+      "form": "bodenriss",
+      "treffer": "beben"
+    }
+  },
+  {
+    "id": "schall_09",
+    "name": "Zirpknall",
+    "typ": "schall",
+    "art": "speziell",
+    "staerke": 40,
+    "genauigkeit": 100,
+    "einsaetze": 30,
+    "prio": 1,
+    "ziel": "gegner",
+    "platz": "erstschlag",
+    "effekte": [],
+    "anim": {
+      "bewegung": "schuetteln",
+      "form": "ring",
+      "treffer": "wackeln"
+    }
+  },
+  {
+    "id": "schall_10",
+    "name": "Echosalve",
+    "typ": "schall",
+    "art": "speziell",
+    "staerke": 40,
+    "genauigkeit": 95,
+    "einsaetze": 20,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "mehrfach",
+    "effekte": [
+      {
+        "was": "mehrfach",
+        "min": 2,
+        "max": 5
+      }
+    ],
+    "anim": {
+      "bewegung": "sprung",
+      "form": "ring",
+      "treffer": "aufblitzen"
+    }
+  },
+  {
+    "id": "schall_11",
+    "name": "Gellruf",
+    "typ": "schall",
+    "art": "speziell",
+    "staerke": 75,
+    "genauigkeit": 95,
+    "einsaetze": 15,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "effekt_zustand",
+    "effekte": [
+      {
+        "was": "zustand",
+        "wert": "droehnen",
+        "chance": 30
+      }
+    ],
+    "anim": {
+      "bewegung": "drehen",
+      "form": "welle",
+      "treffer": "zurueckstossen"
+    }
+  },
+  {
+    "id": "schall_12",
+    "name": "Misston",
+    "typ": "schall",
+    "art": "speziell",
+    "staerke": 65,
+    "genauigkeit": 100,
+    "einsaetze": 15,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "effekt_wert",
+    "effekte": [
+      {
+        "was": "wert",
+        "wert": "spezabwehr",
+        "stufen": -1,
+        "wen": "gegner",
+        "chance": 100
+      }
+    ],
+    "anim": {
+      "bewegung": "aufladen",
+      "form": "strahl",
+      "treffer": "verdunkeln"
+    }
+  },
+  {
+    "id": "schall_13",
+    "name": "Klangzug",
+    "typ": "schall",
+    "art": "speziell",
+    "staerke": 65,
+    "genauigkeit": 100,
+    "einsaetze": 10,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "effekt_saugen",
+    "effekte": [
+      {
+        "was": "saugen",
+        "prozent": 50
+      }
+    ],
+    "anim": {
+      "bewegung": "drehen",
+      "form": "strahl",
+      "treffer": "aufblitzen"
+    }
+  },
+  {
+    "id": "schall_14",
+    "name": "Dröhnruf",
+    "typ": "schall",
+    "art": "zustand",
+    "staerke": 0,
+    "genauigkeit": 90,
+    "einsaetze": 15,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "zustand_typ",
+    "effekte": [
+      {
+        "was": "zustand",
+        "wert": "droehnen",
+        "chance": 100
+      }
+    ],
+    "anim": {
+      "bewegung": "zurueckweichen",
+      "form": "ring",
+      "treffer": "einfaerben"
+    }
+  },
+  {
+    "id": "schall_15",
+    "name": "Einklang",
+    "typ": "schall",
+    "art": "zustand",
+    "staerke": 0,
+    "genauigkeit": 100,
+    "einsaetze": 20,
+    "prio": 0,
+    "ziel": "selbst",
+    "platz": "zustand_staerken",
+    "effekte": [
+      {
+        "was": "wert",
+        "wert": "spezangriff",
+        "stufen": 2,
+        "wen": "selbst",
+        "chance": 100
+      }
+    ],
+    "anim": {
+      "bewegung": "aufleuchten",
+      "form": "wirbel",
+      "treffer": "aufblitzen"
+    }
+  },
+  {
+    "id": "schall_16",
+    "name": "Hallraum",
+    "typ": "schall",
+    "art": "zustand",
+    "staerke": 0,
+    "genauigkeit": 100,
+    "einsaetze": 10,
+    "prio": 0,
+    "ziel": "team",
+    "platz": "zustand_feld",
+    "effekte": [
+      {
+        "was": "feld",
+        "wert": "droehnen",
+        "runden": 5
+      }
+    ],
+    "anim": {
+      "bewegung": "aufleuchten",
+      "form": "wirbel",
+      "treffer": "wackeln"
+    }
+  },
+  {
+    "id": "schall_17",
+    "name": "Klangglocke",
+    "typ": "schall",
+    "art": "zustand",
+    "staerke": 0,
+    "genauigkeit": 100,
+    "einsaetze": 10,
+    "prio": 1,
+    "ziel": "selbst",
+    "platz": "schutz_schild",
+    "effekte": [
+      {
+        "was": "schild"
+      }
+    ],
+    "anim": {
+      "bewegung": "aufladen",
+      "form": "wolke",
+      "treffer": "verdunkeln"
+    }
+  },
+  {
+    "id": "schall_18",
+    "name": "Weckton",
+    "typ": "schall",
+    "art": "zustand",
+    "staerke": 0,
+    "genauigkeit": 100,
+    "einsaetze": 10,
+    "prio": 0,
+    "ziel": "team",
+    "platz": "schutz_hilfe",
+    "effekte": [
+      {
+        "was": "heilen",
+        "prozent": 20,
+        "wen": "team"
+      },
+      {
+        "was": "wert",
+        "wert": "spezabwehr",
+        "stufen": 1,
+        "wen": "team",
+        "chance": 100
+      }
+    ],
+    "anim": {
+      "bewegung": "drehen",
+      "form": "welle",
+      "treffer": "einfaerben"
+    }
+  },
+  {
+    "id": "schall_19",
+    "name": "Tiefatem-Ruf",
+    "typ": "schall",
+    "art": "speziell",
+    "staerke": 90,
+    "genauigkeit": 95,
+    "einsaetze": 5,
+    "prio": 0,
+    "ziel": "alle_gegner",
+    "platz": "signatur_1",
+    "effekte": [
+      {
+        "was": "zustand",
+        "wert": "droehnen",
+        "chance": 50
+      }
+    ],
+    "anim": {
+      "bewegung": "aufladen",
+      "form": "regen",
+      "treffer": "zurueckstossen"
+    }
+  },
+  {
+    "id": "schall_20",
+    "name": "Kammerschlag",
+    "typ": "schall",
+    "art": "speziell",
+    "staerke": 95,
+    "genauigkeit": 95,
+    "einsaetze": 10,
+    "prio": 0,
+    "ziel": "alle_gegner",
+    "platz": "signatur_2",
+    "effekte": [
+      {
+        "was": "wert",
+        "wert": "spezabwehr",
+        "stufen": -1,
+        "wen": "gegner",
+        "chance": 30
+      }
+    ],
+    "anim": {
+      "bewegung": "drehen",
+      "form": "welle",
+      "treffer": "beben"
+    }
+  },
+  {
+    "id": "licht_01",
+    "name": "Glanzstreif",
+    "typ": "licht",
+    "art": "koerperlich",
+    "staerke": 40,
+    "genauigkeit": 100,
+    "einsaetze": 30,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "koerper_leicht",
+    "effekte": [],
+    "anim": {
+      "bewegung": "sprung",
+      "form": "ring",
+      "treffer": "einfaerben"
+    }
+  },
+  {
+    "id": "licht_02",
+    "name": "Strahlenstoß",
+    "typ": "licht",
+    "art": "koerperlich",
+    "staerke": 65,
+    "genauigkeit": 100,
+    "einsaetze": 20,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "koerper_mittel",
+    "effekte": [],
+    "anim": {
+      "bewegung": "sprung",
+      "form": "strahl",
+      "treffer": "aufblitzen"
+    }
+  },
+  {
+    "id": "licht_03",
+    "name": "Sonnenhieb",
+    "typ": "licht",
+    "art": "koerperlich",
+    "staerke": 90,
+    "genauigkeit": 95,
+    "einsaetze": 15,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "koerper_stark",
+    "effekte": [],
+    "anim": {
+      "bewegung": "sprung",
+      "form": "schnitt",
+      "treffer": "beben"
+    }
+  },
+  {
+    "id": "licht_04",
+    "name": "Zenitsturz",
+    "typ": "licht",
+    "art": "koerperlich",
+    "staerke": 120,
+    "genauigkeit": 85,
+    "einsaetze": 5,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "koerper_gewaltig",
+    "effekte": [
+      {
+        "was": "rueckstoss",
+        "prozent": 25
+      }
+    ],
+    "anim": {
+      "bewegung": "stampfen",
+      "form": "strahl",
+      "treffer": "verdunkeln"
+    }
+  },
+  {
+    "id": "licht_05",
+    "name": "Lichtsplitter",
+    "typ": "licht",
+    "art": "speziell",
+    "staerke": 40,
+    "genauigkeit": 100,
+    "einsaetze": 30,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "spezial_leicht",
+    "effekte": [],
+    "anim": {
+      "bewegung": "drehen",
+      "form": "ring",
+      "treffer": "aufblitzen"
+    }
+  },
+  {
+    "id": "licht_06",
+    "name": "Prismabogen",
+    "typ": "licht",
+    "art": "speziell",
+    "staerke": 65,
+    "genauigkeit": 100,
+    "einsaetze": 20,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "spezial_mittel",
+    "effekte": [],
+    "anim": {
+      "bewegung": "drehen",
+      "form": "strahl",
+      "treffer": "zurueckstossen"
+    }
+  },
+  {
+    "id": "licht_07",
+    "name": "Glanzwoge",
+    "typ": "licht",
+    "art": "speziell",
+    "staerke": 90,
+    "genauigkeit": 95,
+    "einsaetze": 15,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "spezial_stark",
+    "effekte": [],
+    "anim": {
+      "bewegung": "aufladen",
+      "form": "strahl",
+      "treffer": "einfaerben"
+    }
+  },
+  {
+    "id": "licht_08",
+    "name": "Sonnenbruch",
+    "typ": "licht",
+    "art": "speziell",
+    "staerke": 120,
+    "genauigkeit": 85,
+    "einsaetze": 5,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "spezial_gewaltig",
+    "effekte": [
+      {
+        "was": "aufladen"
+      }
+    ],
+    "anim": {
+      "bewegung": "aufleuchten",
+      "form": "strahl",
+      "treffer": "zurueckstossen"
+    }
+  },
+  {
+    "id": "licht_09",
+    "name": "Scheinhusch",
+    "typ": "licht",
+    "art": "speziell",
+    "staerke": 40,
+    "genauigkeit": 100,
+    "einsaetze": 30,
+    "prio": 1,
+    "ziel": "gegner",
+    "platz": "erstschlag",
+    "effekte": [],
+    "anim": {
+      "bewegung": "drehen",
+      "form": "kugel",
+      "treffer": "einfaerben"
+    }
+  },
+  {
+    "id": "licht_10",
+    "name": "Lichtschauer",
+    "typ": "licht",
+    "art": "speziell",
+    "staerke": 40,
+    "genauigkeit": 95,
+    "einsaetze": 20,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "mehrfach",
+    "effekte": [
+      {
+        "was": "mehrfach",
+        "min": 2,
+        "max": 5
+      }
+    ],
+    "anim": {
+      "bewegung": "drehen",
+      "form": "ring",
+      "treffer": "wackeln"
+    }
+  },
+  {
+    "id": "licht_11",
+    "name": "Blendstrahl",
+    "typ": "licht",
+    "art": "speziell",
+    "staerke": 75,
+    "genauigkeit": 95,
+    "einsaetze": 15,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "effekt_zustand",
+    "effekte": [
+      {
+        "was": "zustand",
+        "wert": "geblendet",
+        "chance": 30
+      }
+    ],
+    "anim": {
+      "bewegung": "schuetteln",
+      "form": "strahl",
+      "treffer": "aufblitzen"
+    }
+  },
+  {
+    "id": "licht_12",
+    "name": "Gleißen",
+    "typ": "licht",
+    "art": "speziell",
+    "staerke": 65,
+    "genauigkeit": 100,
+    "einsaetze": 15,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "effekt_wert",
+    "effekte": [
+      {
+        "was": "wert",
+        "wert": "genauigkeit",
+        "stufen": -1,
+        "wen": "gegner",
+        "chance": 100
+      }
+    ],
+    "anim": {
+      "bewegung": "aufladen",
+      "form": "strahl",
+      "treffer": "aufblitzen"
+    }
+  },
+  {
+    "id": "licht_13",
+    "name": "Glanzzug",
+    "typ": "licht",
+    "art": "speziell",
+    "staerke": 65,
+    "genauigkeit": 100,
+    "einsaetze": 10,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "effekt_saugen",
+    "effekte": [
+      {
+        "was": "saugen",
+        "prozent": 50
+      }
+    ],
+    "anim": {
+      "bewegung": "aufladen",
+      "form": "ring",
+      "treffer": "einfaerben"
+    }
+  },
+  {
+    "id": "licht_14",
+    "name": "Blendschein",
+    "typ": "licht",
+    "art": "zustand",
+    "staerke": 0,
+    "genauigkeit": 90,
+    "einsaetze": 15,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "zustand_typ",
+    "effekte": [
+      {
+        "was": "zustand",
+        "wert": "geblendet",
+        "chance": 100
+      }
+    ],
+    "anim": {
+      "bewegung": "aufleuchten",
+      "form": "regen",
+      "treffer": "einfaerben"
+    }
+  },
+  {
+    "id": "licht_15",
+    "name": "Klarblick",
+    "typ": "licht",
+    "art": "zustand",
+    "staerke": 0,
+    "genauigkeit": 100,
+    "einsaetze": 20,
+    "prio": 0,
+    "ziel": "selbst",
+    "platz": "zustand_staerken",
+    "effekte": [
+      {
+        "was": "wert",
+        "wert": "spezangriff",
+        "stufen": 1,
+        "wen": "selbst",
+        "chance": 100
+      },
+      {
+        "was": "wert",
+        "wert": "spezabwehr",
+        "stufen": 1,
+        "wen": "selbst",
+        "chance": 100
+      }
+    ],
+    "anim": {
+      "bewegung": "aufleuchten",
+      "form": "ring",
+      "treffer": "verdunkeln"
+    }
+  },
+  {
+    "id": "licht_16",
+    "name": "Morgenlicht",
+    "typ": "licht",
+    "art": "zustand",
+    "staerke": 0,
+    "genauigkeit": 100,
+    "einsaetze": 10,
+    "prio": 0,
+    "ziel": "team",
+    "platz": "zustand_feld",
+    "effekte": [
+      {
+        "was": "feld",
+        "wert": "geblendet",
+        "runden": 5
+      }
+    ],
+    "anim": {
+      "bewegung": "aufladen",
+      "form": "ring",
+      "treffer": "aufblitzen"
+    }
+  },
+  {
+    "id": "licht_17",
+    "name": "Spiegelglanz",
+    "typ": "licht",
+    "art": "zustand",
+    "staerke": 0,
+    "genauigkeit": 100,
+    "einsaetze": 10,
+    "prio": 1,
+    "ziel": "selbst",
+    "platz": "schutz_schild",
+    "effekte": [
+      {
+        "was": "schild"
+      }
+    ],
+    "anim": {
+      "bewegung": "aufleuchten",
+      "form": "ring",
+      "treffer": "einfaerben"
+    }
+  },
+  {
+    "id": "licht_18",
+    "name": "Heilschein",
+    "typ": "licht",
+    "art": "zustand",
+    "staerke": 0,
+    "genauigkeit": 100,
+    "einsaetze": 10,
+    "prio": 0,
+    "ziel": "team",
+    "platz": "schutz_hilfe",
+    "effekte": [
+      {
+        "was": "heilen",
+        "prozent": 35,
+        "wen": "team"
+      }
+    ],
+    "anim": {
+      "bewegung": "aufleuchten",
+      "form": "welle",
+      "treffer": "wackeln"
+    }
+  },
+  {
+    "id": "licht_19",
+    "name": "Stufenglanz",
+    "typ": "licht",
+    "art": "speziell",
+    "staerke": 90,
+    "genauigkeit": 95,
+    "einsaetze": 5,
+    "prio": 0,
+    "ziel": "alle_gegner",
+    "platz": "signatur_1",
+    "effekte": [
+      {
+        "was": "zustand",
+        "wert": "geblendet",
+        "chance": 50
+      }
+    ],
+    "anim": {
+      "bewegung": "aufleuchten",
+      "form": "bodenriss",
+      "treffer": "verdunkeln"
+    }
+  },
+  {
+    "id": "licht_20",
+    "name": "Seelenlicht",
+    "typ": "licht",
+    "art": "speziell",
+    "staerke": 100,
+    "genauigkeit": 95,
+    "einsaetze": 5,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "signatur_2",
+    "effekte": [
+      {
+        "was": "heilen",
+        "prozent": 25,
+        "wen": "team"
+      }
+    ],
+    "anim": {
+      "bewegung": "aufleuchten",
+      "form": "strahl",
+      "treffer": "verdunkeln"
+    }
+  },
+  {
+    "id": "schatten_01",
+    "name": "Huschenhieb",
+    "typ": "schatten",
+    "art": "koerperlich",
+    "staerke": 40,
+    "genauigkeit": 100,
+    "einsaetze": 30,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "koerper_leicht",
+    "effekte": [],
+    "anim": {
+      "bewegung": "vorstoss",
+      "form": "schnitt",
+      "treffer": "wackeln"
+    }
+  },
+  {
+    "id": "schatten_02",
+    "name": "Nachtkralle",
+    "typ": "schatten",
+    "art": "koerperlich",
+    "staerke": 65,
+    "genauigkeit": 100,
+    "einsaetze": 20,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "koerper_mittel",
+    "effekte": [],
+    "anim": {
+      "bewegung": "sprung",
+      "form": "schnitt",
+      "treffer": "verdunkeln"
+    }
+  },
+  {
+    "id": "schatten_03",
+    "name": "Dunkelstoß",
+    "typ": "schatten",
+    "art": "koerperlich",
+    "staerke": 90,
+    "genauigkeit": 95,
+    "einsaetze": 15,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "koerper_stark",
+    "effekte": [],
+    "anim": {
+      "bewegung": "sprung",
+      "form": "wirbel",
+      "treffer": "verdunkeln"
+    }
+  },
+  {
+    "id": "schatten_04",
+    "name": "Abgrundsturz",
+    "typ": "schatten",
+    "art": "koerperlich",
+    "staerke": 120,
+    "genauigkeit": 85,
+    "einsaetze": 5,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "koerper_gewaltig",
+    "effekte": [
+      {
+        "was": "rueckstoss",
+        "prozent": 25
+      }
+    ],
+    "anim": {
+      "bewegung": "sprung",
+      "form": "wirbel",
+      "treffer": "beben"
+    }
+  },
+  {
+    "id": "schatten_05",
+    "name": "Schlierhauch",
+    "typ": "schatten",
+    "art": "speziell",
+    "staerke": 40,
+    "genauigkeit": 100,
+    "einsaetze": 30,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "spezial_leicht",
+    "effekte": [],
+    "anim": {
+      "bewegung": "drehen",
+      "form": "schnitt",
+      "treffer": "einfaerben"
+    }
+  },
+  {
+    "id": "schatten_06",
+    "name": "Dämmerstrahl",
+    "typ": "schatten",
+    "art": "speziell",
+    "staerke": 65,
+    "genauigkeit": 100,
+    "einsaetze": 20,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "spezial_mittel",
+    "effekte": [],
+    "anim": {
+      "bewegung": "schuetteln",
+      "form": "wirbel",
+      "treffer": "zurueckstossen"
+    }
+  },
+  {
+    "id": "schatten_07",
+    "name": "Finsterwoge",
+    "typ": "schatten",
+    "art": "speziell",
+    "staerke": 90,
+    "genauigkeit": 95,
+    "einsaetze": 15,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "spezial_stark",
+    "effekte": [],
+    "anim": {
+      "bewegung": "drehen",
+      "form": "schnitt",
+      "treffer": "beben"
+    }
+  },
+  {
+    "id": "schatten_08",
+    "name": "Nachtbruch",
+    "typ": "schatten",
+    "art": "speziell",
+    "staerke": 120,
+    "genauigkeit": 85,
+    "einsaetze": 5,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "spezial_gewaltig",
+    "effekte": [
+      {
+        "was": "wert",
+        "wert": "verteidigung",
+        "stufen": -2,
+        "wen": "selbst",
+        "chance": 100
+      }
+    ],
+    "anim": {
+      "bewegung": "aufleuchten",
+      "form": "wolke",
+      "treffer": "beben"
+    }
+  },
+  {
+    "id": "schatten_09",
+    "name": "Schattenzuck",
+    "typ": "schatten",
+    "art": "koerperlich",
+    "staerke": 40,
+    "genauigkeit": 100,
+    "einsaetze": 30,
+    "prio": 1,
+    "ziel": "gegner",
+    "platz": "erstschlag",
+    "effekte": [],
+    "anim": {
+      "bewegung": "vorstoss",
+      "form": "schnitt",
+      "treffer": "einfaerben"
+    }
+  },
+  {
+    "id": "schatten_10",
+    "name": "Klingenschwarm",
+    "typ": "schatten",
+    "art": "koerperlich",
+    "staerke": 40,
+    "genauigkeit": 95,
+    "einsaetze": 20,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "mehrfach",
+    "effekte": [
+      {
+        "was": "mehrfach",
+        "min": 2,
+        "max": 5
+      }
+    ],
+    "anim": {
+      "bewegung": "drehen",
+      "form": "schnitt",
+      "treffer": "wackeln"
+    }
+  },
+  {
+    "id": "schatten_11",
+    "name": "Raunenstoß",
+    "typ": "schatten",
+    "art": "speziell",
+    "staerke": 75,
+    "genauigkeit": 95,
+    "einsaetze": 15,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "effekt_zustand",
+    "effekte": [
+      {
+        "was": "zustand",
+        "wert": "furcht",
+        "chance": 30
+      }
+    ],
+    "anim": {
+      "bewegung": "aufladen",
+      "form": "splitter",
+      "treffer": "wackeln"
+    }
+  },
+  {
+    "id": "schatten_12",
+    "name": "Truggriff",
+    "typ": "schatten",
+    "art": "koerperlich",
+    "staerke": 65,
+    "genauigkeit": 100,
+    "einsaetze": 15,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "effekt_wert",
+    "effekte": [
+      {
+        "was": "wert",
+        "wert": "angriff",
+        "stufen": -1,
+        "wen": "gegner",
+        "chance": 100
+      }
+    ],
+    "anim": {
+      "bewegung": "vorstoss",
+      "form": "strahl",
+      "treffer": "zurueckstossen"
+    }
+  },
+  {
+    "id": "schatten_13",
+    "name": "Schattenzug",
+    "typ": "schatten",
+    "art": "speziell",
+    "staerke": 65,
+    "genauigkeit": 100,
+    "einsaetze": 10,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "effekt_saugen",
+    "effekte": [
+      {
+        "was": "saugen",
+        "prozent": 50
+      }
+    ],
+    "anim": {
+      "bewegung": "aufladen",
+      "form": "splitter",
+      "treffer": "verdunkeln"
+    }
+  },
+  {
+    "id": "schatten_14",
+    "name": "Schreckblick",
+    "typ": "schatten",
+    "art": "zustand",
+    "staerke": 0,
+    "genauigkeit": 85,
+    "einsaetze": 15,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "zustand_typ",
+    "effekte": [
+      {
+        "was": "zustand",
+        "wert": "furcht",
+        "chance": 100
+      }
+    ],
+    "anim": {
+      "bewegung": "zurueckweichen",
+      "form": "wolke",
+      "treffer": "einfaerben"
+    }
+  },
+  {
+    "id": "schatten_15",
+    "name": "Tarnlist",
+    "typ": "schatten",
+    "art": "zustand",
+    "staerke": 0,
+    "genauigkeit": 100,
+    "einsaetze": 20,
+    "prio": 0,
+    "ziel": "selbst",
+    "platz": "zustand_staerken",
+    "effekte": [
+      {
+        "was": "wert",
+        "wert": "ausweichen",
+        "stufen": 1,
+        "wen": "selbst",
+        "chance": 100
+      },
+      {
+        "was": "wert",
+        "wert": "angriff",
+        "stufen": 1,
+        "wen": "selbst",
+        "chance": 100
+      }
+    ],
+    "anim": {
+      "bewegung": "zurueckweichen",
+      "form": "welle",
+      "treffer": "wackeln"
+    }
+  },
+  {
+    "id": "schatten_16",
+    "name": "Stilledecke",
+    "typ": "schatten",
+    "art": "zustand",
+    "staerke": 0,
+    "genauigkeit": 100,
+    "einsaetze": 10,
+    "prio": 0,
+    "ziel": "alle_gegner",
+    "platz": "zustand_feld",
+    "effekte": [
+      {
+        "was": "feld",
+        "wert": "furcht",
+        "runden": 5
+      }
+    ],
+    "anim": {
+      "bewegung": "drehen",
+      "form": "wolke",
+      "treffer": "einfaerben"
+    }
+  },
+  {
+    "id": "schatten_17",
+    "name": "Dunkelvorhang",
+    "typ": "schatten",
+    "art": "zustand",
+    "staerke": 0,
+    "genauigkeit": 100,
+    "einsaetze": 10,
+    "prio": 1,
+    "ziel": "selbst",
+    "platz": "schutz_schild",
+    "effekte": [
+      {
+        "was": "schild"
+      }
+    ],
+    "anim": {
+      "bewegung": "drehen",
+      "form": "wolke",
+      "treffer": "wackeln"
+    }
+  },
+  {
+    "id": "schatten_18",
+    "name": "Nachtruhe",
+    "typ": "schatten",
+    "art": "zustand",
+    "staerke": 0,
+    "genauigkeit": 100,
+    "einsaetze": 10,
+    "prio": 0,
+    "ziel": "selbst",
+    "platz": "schutz_hilfe",
+    "effekte": [
+      {
+        "was": "heilen",
+        "prozent": 40,
+        "wen": "selbst"
+      }
+    ],
+    "anim": {
+      "bewegung": "zurueckweichen",
+      "form": "welle",
+      "treffer": "aufblitzen"
+    }
+  },
+  {
+    "id": "schatten_19",
+    "name": "Mahrschnitt",
+    "typ": "schatten",
+    "art": "speziell",
+    "staerke": 100,
+    "genauigkeit": 95,
+    "einsaetze": 10,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "signatur_1",
+    "effekte": [
+      {
+        "was": "zustand",
+        "wert": "furcht",
+        "chance": 30
+      }
+    ],
+    "anim": {
+      "bewegung": "aufladen",
+      "form": "wolke",
+      "treffer": "zurueckstossen"
+    }
+  },
+  {
+    "id": "schatten_20",
+    "name": "Truhenbiss",
+    "typ": "schatten",
+    "art": "koerperlich",
+    "staerke": 105,
+    "genauigkeit": 90,
+    "einsaetze": 5,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "signatur_2",
+    "effekte": [
+      {
+        "was": "wert",
+        "wert": "verteidigung",
+        "stufen": -1,
+        "wen": "gegner",
+        "chance": 50
+      }
+    ],
+    "anim": {
+      "bewegung": "stampfen",
+      "form": "wirbel",
+      "treffer": "beben"
+    }
+  },
+  {
+    "id": "traum_01",
+    "name": "Wahnstreif",
+    "typ": "traum",
+    "art": "koerperlich",
+    "staerke": 40,
+    "genauigkeit": 100,
+    "einsaetze": 30,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "koerper_leicht",
+    "effekte": [],
+    "anim": {
+      "bewegung": "vorstoss",
+      "form": "ring",
+      "treffer": "einfaerben"
+    }
+  },
+  {
+    "id": "traum_02",
+    "name": "Schleierhieb",
+    "typ": "traum",
+    "art": "koerperlich",
+    "staerke": 65,
+    "genauigkeit": 100,
+    "einsaetze": 20,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "koerper_mittel",
+    "effekte": [],
+    "anim": {
+      "bewegung": "vorstoss",
+      "form": "wirbel",
+      "treffer": "verdunkeln"
+    }
+  },
+  {
+    "id": "traum_03",
+    "name": "Trugstoß",
+    "typ": "traum",
+    "art": "koerperlich",
+    "staerke": 90,
+    "genauigkeit": 95,
+    "einsaetze": 15,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "koerper_stark",
+    "effekte": [],
+    "anim": {
+      "bewegung": "sprung",
+      "form": "kugel",
+      "treffer": "zurueckstossen"
+    }
+  },
+  {
+    "id": "traum_04",
+    "name": "Alptraumfall",
+    "typ": "traum",
+    "art": "koerperlich",
+    "staerke": 120,
+    "genauigkeit": 85,
+    "einsaetze": 5,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "koerper_gewaltig",
+    "effekte": [
+      {
+        "was": "rueckstoss",
+        "prozent": 25
+      }
+    ],
+    "anim": {
+      "bewegung": "stampfen",
+      "form": "welle",
+      "treffer": "verdunkeln"
+    }
+  },
+  {
+    "id": "traum_05",
+    "name": "Traumwirbel",
+    "typ": "traum",
+    "art": "speziell",
+    "staerke": 40,
+    "genauigkeit": 100,
+    "einsaetze": 30,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "spezial_leicht",
+    "effekte": [],
+    "anim": {
+      "bewegung": "drehen",
+      "form": "ring",
+      "treffer": "aufblitzen"
+    }
+  },
+  {
+    "id": "traum_06",
+    "name": "Sternbogen",
+    "typ": "traum",
+    "art": "speziell",
+    "staerke": 65,
+    "genauigkeit": 100,
+    "einsaetze": 20,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "spezial_mittel",
+    "effekte": [],
+    "anim": {
+      "bewegung": "drehen",
+      "form": "kugel",
+      "treffer": "verdunkeln"
+    }
+  },
+  {
+    "id": "traum_07",
+    "name": "Nebelwoge",
+    "typ": "traum",
+    "art": "speziell",
+    "staerke": 90,
+    "genauigkeit": 95,
+    "einsaetze": 15,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "spezial_stark",
+    "effekte": [],
+    "anim": {
+      "bewegung": "drehen",
+      "form": "bodenriss",
+      "treffer": "wackeln"
+    }
+  },
+  {
+    "id": "traum_08",
+    "name": "Schlafbruch",
+    "typ": "traum",
+    "art": "speziell",
+    "staerke": 120,
+    "genauigkeit": 85,
+    "einsaetze": 5,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "spezial_gewaltig",
+    "effekte": [
+      {
+        "was": "aufladen"
+      }
+    ],
+    "anim": {
+      "bewegung": "aufleuchten",
+      "form": "wirbel",
+      "treffer": "beben"
+    }
+  },
+  {
+    "id": "traum_09",
+    "name": "Winkhauch",
+    "typ": "traum",
+    "art": "speziell",
+    "staerke": 40,
+    "genauigkeit": 100,
+    "einsaetze": 30,
+    "prio": 1,
+    "ziel": "gegner",
+    "platz": "erstschlag",
+    "effekte": [],
+    "anim": {
+      "bewegung": "drehen",
+      "form": "ring",
+      "treffer": "einfaerben"
+    }
+  },
+  {
+    "id": "traum_10",
+    "name": "Sternsplit",
+    "typ": "traum",
+    "art": "speziell",
+    "staerke": 40,
+    "genauigkeit": 95,
+    "einsaetze": 20,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "mehrfach",
+    "effekte": [
+      {
+        "was": "mehrfach",
+        "min": 2,
+        "max": 5
+      }
+    ],
+    "anim": {
+      "bewegung": "schuetteln",
+      "form": "splitter",
+      "treffer": "aufblitzen"
+    }
+  },
+  {
+    "id": "traum_11",
+    "name": "Schlummerhauch",
+    "typ": "traum",
+    "art": "speziell",
+    "staerke": 75,
+    "genauigkeit": 90,
+    "einsaetze": 15,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "effekt_zustand",
+    "effekte": [
+      {
+        "was": "zustand",
+        "wert": "schlaf",
+        "chance": 30
+      }
+    ],
+    "anim": {
+      "bewegung": "aufladen",
+      "form": "kugel",
+      "treffer": "aufblitzen"
+    }
+  },
+  {
+    "id": "traum_12",
+    "name": "Trugnebel",
+    "typ": "traum",
+    "art": "speziell",
+    "staerke": 65,
+    "genauigkeit": 100,
+    "einsaetze": 15,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "effekt_wert",
+    "effekte": [
+      {
+        "was": "wert",
+        "wert": "spezangriff",
+        "stufen": -1,
+        "wen": "gegner",
+        "chance": 100
+      }
+    ],
+    "anim": {
+      "bewegung": "aufladen",
+      "form": "ring",
+      "treffer": "zurueckstossen"
+    }
+  },
+  {
+    "id": "traum_13",
+    "name": "Erinnerzug",
+    "typ": "traum",
+    "art": "speziell",
+    "staerke": 65,
+    "genauigkeit": 100,
+    "einsaetze": 10,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "effekt_saugen",
+    "effekte": [
+      {
+        "was": "saugen",
+        "prozent": 50
+      }
+    ],
+    "anim": {
+      "bewegung": "aufladen",
+      "form": "kugel",
+      "treffer": "zurueckstossen"
+    }
+  },
+  {
+    "id": "traum_14",
+    "name": "Wiegennebel",
+    "typ": "traum",
+    "art": "zustand",
+    "staerke": 0,
+    "genauigkeit": 70,
+    "einsaetze": 15,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "zustand_typ",
+    "effekte": [
+      {
+        "was": "zustand",
+        "wert": "schlaf",
+        "chance": 100
+      }
+    ],
+    "anim": {
+      "bewegung": "drehen",
+      "form": "wirbel",
+      "treffer": "einfaerben"
+    }
+  },
+  {
+    "id": "traum_15",
+    "name": "Sinnensammlung",
+    "typ": "traum",
+    "art": "zustand",
+    "staerke": 0,
+    "genauigkeit": 100,
+    "einsaetze": 20,
+    "prio": 0,
+    "ziel": "selbst",
+    "platz": "zustand_staerken",
+    "effekte": [
+      {
+        "was": "wert",
+        "wert": "spezangriff",
+        "stufen": 1,
+        "wen": "selbst",
+        "chance": 100
+      },
+      {
+        "was": "wert",
+        "wert": "spezabwehr",
+        "stufen": 1,
+        "wen": "selbst",
+        "chance": 100
+      }
+    ],
+    "anim": {
+      "bewegung": "zurueckweichen",
+      "form": "wolke",
+      "treffer": "wackeln"
+    }
+  },
+  {
+    "id": "traum_16",
+    "name": "Traumschleier",
+    "typ": "traum",
+    "art": "zustand",
+    "staerke": 0,
+    "genauigkeit": 100,
+    "einsaetze": 10,
+    "prio": 0,
+    "ziel": "team",
+    "platz": "zustand_feld",
+    "effekte": [
+      {
+        "was": "feld",
+        "wert": "schlaf",
+        "runden": 5
+      }
+    ],
+    "anim": {
+      "bewegung": "zurueckweichen",
+      "form": "wirbel",
+      "treffer": "einfaerben"
+    }
+  },
+  {
+    "id": "traum_17",
+    "name": "Trugwand",
+    "typ": "traum",
+    "art": "zustand",
+    "staerke": 0,
+    "genauigkeit": 100,
+    "einsaetze": 10,
+    "prio": 1,
+    "ziel": "selbst",
+    "platz": "schutz_schild",
+    "effekte": [
+      {
+        "was": "schild"
+      }
+    ],
+    "anim": {
+      "bewegung": "zurueckweichen",
+      "form": "ring",
+      "treffer": "verdunkeln"
+    }
+  },
+  {
+    "id": "traum_18",
+    "name": "Heilschlummer",
+    "typ": "traum",
+    "art": "zustand",
+    "staerke": 0,
+    "genauigkeit": 100,
+    "einsaetze": 10,
+    "prio": 0,
+    "ziel": "selbst",
+    "platz": "schutz_hilfe",
+    "effekte": [
+      {
+        "was": "heilen",
+        "prozent": 50,
+        "wen": "selbst"
+      }
+    ],
+    "anim": {
+      "bewegung": "zurueckweichen",
+      "form": "wolke",
+      "treffer": "aufblitzen"
+    }
+  },
+  {
+    "id": "traum_19",
+    "name": "Mondschleier",
+    "typ": "traum",
+    "art": "speziell",
+    "staerke": 95,
+    "genauigkeit": 95,
+    "einsaetze": 5,
+    "prio": 0,
+    "ziel": "alle_gegner",
+    "platz": "signatur_1",
+    "effekte": [
+      {
+        "was": "zustand",
+        "wert": "schlaf",
+        "chance": 30
+      }
+    ],
+    "anim": {
+      "bewegung": "drehen",
+      "form": "bodenriss",
+      "treffer": "beben"
+    }
+  },
+  {
+    "id": "traum_20",
+    "name": "Ahnenruf",
+    "typ": "traum",
+    "art": "speziell",
+    "staerke": 100,
+    "genauigkeit": 95,
+    "einsaetze": 10,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "signatur_2",
+    "effekte": [
+      {
+        "was": "wert",
+        "wert": "spezabwehr",
+        "stufen": -1,
+        "wen": "gegner",
+        "chance": 50
+      }
+    ],
+    "anim": {
+      "bewegung": "aufleuchten",
+      "form": "wirbel",
+      "treffer": "zurueckstossen"
+    }
+  },
+  {
+    "id": "erz_01",
+    "name": "Blechkante",
+    "typ": "erz",
+    "art": "koerperlich",
+    "staerke": 40,
+    "genauigkeit": 100,
+    "einsaetze": 30,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "koerper_leicht",
+    "effekte": [],
+    "anim": {
+      "bewegung": "vorstoss",
+      "form": "schnitt",
+      "treffer": "aufblitzen"
+    }
+  },
+  {
+    "id": "erz_02",
+    "name": "Kupferramme",
+    "typ": "erz",
+    "art": "koerperlich",
+    "staerke": 65,
+    "genauigkeit": 100,
+    "einsaetze": 20,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "koerper_mittel",
+    "effekte": [],
+    "anim": {
+      "bewegung": "vorstoss",
+      "form": "ring",
+      "treffer": "zurueckstossen"
+    }
+  },
+  {
+    "id": "erz_03",
+    "name": "Schmiedehieb",
+    "typ": "erz",
+    "art": "koerperlich",
+    "staerke": 90,
+    "genauigkeit": 95,
+    "einsaetze": 15,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "koerper_stark",
+    "effekte": [],
+    "anim": {
+      "bewegung": "vorstoss",
+      "form": "schnitt",
+      "treffer": "beben"
+    }
+  },
+  {
+    "id": "erz_04",
+    "name": "Glockensturz",
+    "typ": "erz",
+    "art": "koerperlich",
+    "staerke": 120,
+    "genauigkeit": 85,
+    "einsaetze": 5,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "koerper_gewaltig",
+    "effekte": [
+      {
+        "was": "rueckstoss",
+        "prozent": 25
+      }
+    ],
+    "anim": {
+      "bewegung": "sprung",
+      "form": "bodenriss",
+      "treffer": "verdunkeln"
+    }
+  },
+  {
+    "id": "erz_05",
+    "name": "Erzsplitter",
+    "typ": "erz",
+    "art": "speziell",
+    "staerke": 40,
+    "genauigkeit": 100,
+    "einsaetze": 30,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "spezial_leicht",
+    "effekte": [],
+    "anim": {
+      "bewegung": "drehen",
+      "form": "splitter",
+      "treffer": "aufblitzen"
+    }
+  },
+  {
+    "id": "erz_06",
+    "name": "Silberstrahl",
+    "typ": "erz",
+    "art": "speziell",
+    "staerke": 65,
+    "genauigkeit": 100,
+    "einsaetze": 20,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "spezial_mittel",
+    "effekte": [],
+    "anim": {
+      "bewegung": "drehen",
+      "form": "schnitt",
+      "treffer": "verdunkeln"
+    }
+  },
+  {
+    "id": "erz_07",
+    "name": "Klingwoge",
+    "typ": "erz",
+    "art": "speziell",
+    "staerke": 90,
+    "genauigkeit": 95,
+    "einsaetze": 15,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "spezial_stark",
+    "effekte": [],
+    "anim": {
+      "bewegung": "aufladen",
+      "form": "schnitt",
+      "treffer": "verdunkeln"
+    }
+  },
+  {
+    "id": "erz_08",
+    "name": "Schmelzbruch",
+    "typ": "erz",
+    "art": "speziell",
+    "staerke": 120,
+    "genauigkeit": 85,
+    "einsaetze": 5,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "spezial_gewaltig",
+    "effekte": [
+      {
+        "was": "wert",
+        "wert": "tempo",
+        "stufen": -2,
+        "wen": "selbst",
+        "chance": 100
+      }
+    ],
+    "anim": {
+      "bewegung": "drehen",
+      "form": "bodenriss",
+      "treffer": "verdunkeln"
+    }
+  },
+  {
+    "id": "erz_09",
+    "name": "Spanhusch",
+    "typ": "erz",
+    "art": "koerperlich",
+    "staerke": 40,
+    "genauigkeit": 100,
+    "einsaetze": 30,
+    "prio": 1,
+    "ziel": "gegner",
+    "platz": "erstschlag",
+    "effekte": [],
+    "anim": {
+      "bewegung": "vorstoss",
+      "form": "splitter",
+      "treffer": "aufblitzen"
+    }
+  },
+  {
+    "id": "erz_10",
+    "name": "Bolzenhagel",
+    "typ": "erz",
+    "art": "koerperlich",
+    "staerke": 40,
+    "genauigkeit": 95,
+    "einsaetze": 20,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "mehrfach",
+    "effekte": [
+      {
+        "was": "mehrfach",
+        "min": 2,
+        "max": 5
+      }
+    ],
+    "anim": {
+      "bewegung": "vorstoss",
+      "form": "splitter",
+      "treffer": "einfaerben"
+    }
+  },
+  {
+    "id": "erz_11",
+    "name": "Plattenstoß",
+    "typ": "erz",
+    "art": "koerperlich",
+    "staerke": 75,
+    "genauigkeit": 95,
+    "einsaetze": 15,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "effekt_zustand",
+    "effekte": [
+      {
+        "was": "zustand",
+        "wert": "ruestung",
+        "chance": 30
+      }
+    ],
+    "anim": {
+      "bewegung": "vorstoss",
+      "form": "strahl",
+      "treffer": "aufblitzen"
+    }
+  },
+  {
+    "id": "erz_12",
+    "name": "Rosthauch",
+    "typ": "erz",
+    "art": "speziell",
+    "staerke": 65,
+    "genauigkeit": 100,
+    "einsaetze": 15,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "effekt_wert",
+    "effekte": [
+      {
+        "was": "wert",
+        "wert": "verteidigung",
+        "stufen": -1,
+        "wen": "gegner",
+        "chance": 100
+      }
+    ],
+    "anim": {
+      "bewegung": "drehen",
+      "form": "schnitt",
+      "treffer": "zurueckstossen"
+    }
+  },
+  {
+    "id": "erz_13",
+    "name": "Glanzsog",
+    "typ": "erz",
+    "art": "speziell",
+    "staerke": 65,
+    "genauigkeit": 100,
+    "einsaetze": 10,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "effekt_saugen",
+    "effekte": [
+      {
+        "was": "saugen",
+        "prozent": 50
+      }
+    ],
+    "anim": {
+      "bewegung": "aufladen",
+      "form": "splitter",
+      "treffer": "zurueckstossen"
+    }
+  },
+  {
+    "id": "erz_14",
+    "name": "Plattenkleid",
+    "typ": "erz",
+    "art": "zustand",
+    "staerke": 0,
+    "genauigkeit": 100,
+    "einsaetze": 15,
+    "prio": 0,
+    "ziel": "selbst",
+    "platz": "zustand_typ",
+    "effekte": [
+      {
+        "was": "zustand",
+        "wert": "ruestung",
+        "chance": 100
+      }
+    ],
+    "anim": {
+      "bewegung": "schuetteln",
+      "form": "regen",
+      "treffer": "aufblitzen"
+    }
+  },
+  {
+    "id": "erz_15",
+    "name": "Härteschmied",
+    "typ": "erz",
+    "art": "zustand",
+    "staerke": 0,
+    "genauigkeit": 100,
+    "einsaetze": 20,
+    "prio": 0,
+    "ziel": "selbst",
+    "platz": "zustand_staerken",
+    "effekte": [
+      {
+        "was": "wert",
+        "wert": "verteidigung",
+        "stufen": 2,
+        "wen": "selbst",
+        "chance": 100
+      }
+    ],
+    "anim": {
+      "bewegung": "zurueckweichen",
+      "form": "regen",
+      "treffer": "einfaerben"
+    }
+  },
+  {
+    "id": "erz_16",
+    "name": "Erzwall",
+    "typ": "erz",
+    "art": "zustand",
+    "staerke": 0,
+    "genauigkeit": 100,
+    "einsaetze": 10,
+    "prio": 0,
+    "ziel": "team",
+    "platz": "zustand_feld",
+    "effekte": [
+      {
+        "was": "feld",
+        "wert": "ruestung",
+        "runden": 5
+      }
+    ],
+    "anim": {
+      "bewegung": "aufleuchten",
+      "form": "ring",
+      "treffer": "aufblitzen"
+    }
+  },
+  {
+    "id": "erz_17",
+    "name": "Schildplatte",
+    "typ": "erz",
+    "art": "zustand",
+    "staerke": 0,
+    "genauigkeit": 100,
+    "einsaetze": 10,
+    "prio": 1,
+    "ziel": "selbst",
+    "platz": "schutz_schild",
+    "effekte": [
+      {
+        "was": "schild"
+      }
+    ],
+    "anim": {
+      "bewegung": "aufleuchten",
+      "form": "wolke",
+      "treffer": "wackeln"
+    }
+  },
+  {
+    "id": "erz_18",
+    "name": "Kittglanz",
+    "typ": "erz",
+    "art": "zustand",
+    "staerke": 0,
+    "genauigkeit": 100,
+    "einsaetze": 10,
+    "prio": 0,
+    "ziel": "selbst",
+    "platz": "schutz_hilfe",
+    "effekte": [
+      {
+        "was": "heilen",
+        "prozent": 40,
+        "wen": "selbst"
+      }
+    ],
+    "anim": {
+      "bewegung": "zurueckweichen",
+      "form": "ring",
+      "treffer": "wackeln"
+    }
+  },
+  {
+    "id": "erz_19",
+    "name": "Drachenstahl",
+    "typ": "erz",
+    "art": "koerperlich",
+    "staerke": 105,
+    "genauigkeit": 95,
+    "einsaetze": 5,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "signatur_1",
+    "effekte": [
+      {
+        "was": "zustand",
+        "wert": "ruestung",
+        "chance": 50
+      }
+    ],
+    "anim": {
+      "bewegung": "sprung",
+      "form": "strahl",
+      "treffer": "zurueckstossen"
+    }
+  },
+  {
+    "id": "erz_20",
+    "name": "Ritterlanze",
+    "typ": "erz",
+    "art": "koerperlich",
+    "staerke": 100,
+    "genauigkeit": 95,
+    "einsaetze": 10,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "signatur_2",
+    "effekte": [
+      {
+        "was": "wert",
+        "wert": "verteidigung",
+        "stufen": 1,
+        "wen": "selbst",
+        "chance": 50
+      }
+    ],
+    "anim": {
+      "bewegung": "sprung",
+      "form": "regen",
+      "treffer": "beben"
+    }
+  },
+  {
+    "id": "schwarm_01",
+    "name": "Fühlerstich",
+    "typ": "schwarm",
+    "art": "koerperlich",
+    "staerke": 40,
+    "genauigkeit": 100,
+    "einsaetze": 30,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "koerper_leicht",
+    "effekte": [],
+    "anim": {
+      "bewegung": "vorstoss",
+      "form": "splitter",
+      "treffer": "wackeln"
+    }
+  },
+  {
+    "id": "schwarm_02",
+    "name": "Zangengriff",
+    "typ": "schwarm",
+    "art": "koerperlich",
+    "staerke": 65,
+    "genauigkeit": 100,
+    "einsaetze": 20,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "koerper_mittel",
+    "effekte": [],
+    "anim": {
+      "bewegung": "vorstoss",
+      "form": "splitter",
+      "treffer": "verdunkeln"
+    }
+  },
+  {
+    "id": "schwarm_03",
+    "name": "Hornramme",
+    "typ": "schwarm",
+    "art": "koerperlich",
+    "staerke": 90,
+    "genauigkeit": 95,
+    "einsaetze": 15,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "koerper_stark",
+    "effekte": [],
+    "anim": {
+      "bewegung": "sprung",
+      "form": "kugel",
+      "treffer": "beben"
+    }
+  },
+  {
+    "id": "schwarm_04",
+    "name": "Wabensturz",
+    "typ": "schwarm",
+    "art": "koerperlich",
+    "staerke": 120,
+    "genauigkeit": 85,
+    "einsaetze": 5,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "koerper_gewaltig",
+    "effekte": [
+      {
+        "was": "rueckstoss",
+        "prozent": 25
+      }
+    ],
+    "anim": {
+      "bewegung": "sprung",
+      "form": "wolke",
+      "treffer": "verdunkeln"
+    }
+  },
+  {
+    "id": "schwarm_05",
+    "name": "Flügelstaub",
+    "typ": "schwarm",
+    "art": "speziell",
+    "staerke": 40,
+    "genauigkeit": 100,
+    "einsaetze": 30,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "spezial_leicht",
+    "effekte": [],
+    "anim": {
+      "bewegung": "drehen",
+      "form": "splitter",
+      "treffer": "einfaerben"
+    }
+  },
+  {
+    "id": "schwarm_06",
+    "name": "Summwelle",
+    "typ": "schwarm",
+    "art": "speziell",
+    "staerke": 65,
+    "genauigkeit": 100,
+    "einsaetze": 20,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "spezial_mittel",
+    "effekte": [],
+    "anim": {
+      "bewegung": "drehen",
+      "form": "splitter",
+      "treffer": "verdunkeln"
+    }
+  },
+  {
+    "id": "schwarm_07",
+    "name": "Schwärmstoß",
+    "typ": "schwarm",
+    "art": "speziell",
+    "staerke": 90,
+    "genauigkeit": 95,
+    "einsaetze": 15,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "spezial_stark",
+    "effekte": [],
+    "anim": {
+      "bewegung": "aufladen",
+      "form": "bodenriss",
+      "treffer": "einfaerben"
+    }
+  },
+  {
+    "id": "schwarm_08",
+    "name": "Heerflug",
+    "typ": "schwarm",
+    "art": "speziell",
+    "staerke": 120,
+    "genauigkeit": 85,
+    "einsaetze": 5,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "spezial_gewaltig",
+    "effekte": [
+      {
+        "was": "wert",
+        "wert": "verteidigung",
+        "stufen": -2,
+        "wen": "selbst",
+        "chance": 100
+      }
+    ],
+    "anim": {
+      "bewegung": "drehen",
+      "form": "bodenriss",
+      "treffer": "zurueckstossen"
+    }
+  },
+  {
+    "id": "schwarm_09",
+    "name": "Schwirrstich",
+    "typ": "schwarm",
+    "art": "koerperlich",
+    "staerke": 40,
+    "genauigkeit": 100,
+    "einsaetze": 30,
+    "prio": 1,
+    "ziel": "gegner",
+    "platz": "erstschlag",
+    "effekte": [],
+    "anim": {
+      "bewegung": "vorstoss",
+      "form": "kugel",
+      "treffer": "aufblitzen"
+    }
+  },
+  {
+    "id": "schwarm_10",
+    "name": "Stachelsalve",
+    "typ": "schwarm",
+    "art": "koerperlich",
+    "staerke": 40,
+    "genauigkeit": 95,
+    "einsaetze": 20,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "mehrfach",
+    "effekte": [
+      {
+        "was": "mehrfach",
+        "min": 2,
+        "max": 5
+      }
+    ],
+    "anim": {
+      "bewegung": "vorstoss",
+      "form": "kugel",
+      "treffer": "einfaerben"
+    }
+  },
+  {
+    "id": "schwarm_11",
+    "name": "Wimmelbiss",
+    "typ": "schwarm",
+    "art": "koerperlich",
+    "staerke": 75,
+    "genauigkeit": 95,
+    "einsaetze": 15,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "effekt_zustand",
+    "effekte": [
+      {
+        "was": "zustand",
+        "wert": "gewimmel",
+        "chance": 30
+      }
+    ],
+    "anim": {
+      "bewegung": "vorstoss",
+      "form": "wirbel",
+      "treffer": "wackeln"
+    }
+  },
+  {
+    "id": "schwarm_12",
+    "name": "Fadennetz",
+    "typ": "schwarm",
+    "art": "speziell",
+    "staerke": 65,
+    "genauigkeit": 100,
+    "einsaetze": 15,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "effekt_wert",
+    "effekte": [
+      {
+        "was": "wert",
+        "wert": "tempo",
+        "stufen": -1,
+        "wen": "gegner",
+        "chance": 100
+      }
+    ],
+    "anim": {
+      "bewegung": "aufladen",
+      "form": "splitter",
+      "treffer": "aufblitzen"
+    }
+  },
+  {
+    "id": "schwarm_13",
+    "name": "Nektarzug",
+    "typ": "schwarm",
+    "art": "koerperlich",
+    "staerke": 65,
+    "genauigkeit": 100,
+    "einsaetze": 10,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "effekt_saugen",
+    "effekte": [
+      {
+        "was": "saugen",
+        "prozent": 50
+      }
+    ],
+    "anim": {
+      "bewegung": "vorstoss",
+      "form": "wirbel",
+      "treffer": "zurueckstossen"
+    }
+  },
+  {
+    "id": "schwarm_14",
+    "name": "Brutwolke",
+    "typ": "schwarm",
+    "art": "zustand",
+    "staerke": 0,
+    "genauigkeit": 90,
+    "einsaetze": 15,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "zustand_typ",
+    "effekte": [
+      {
+        "was": "zustand",
+        "wert": "gewimmel",
+        "chance": 100
+      }
+    ],
+    "anim": {
+      "bewegung": "schuetteln",
+      "form": "wolke",
+      "treffer": "einfaerben"
+    }
+  },
+  {
+    "id": "schwarm_15",
+    "name": "Flügeltakt",
+    "typ": "schwarm",
+    "art": "zustand",
+    "staerke": 0,
+    "genauigkeit": 100,
+    "einsaetze": 20,
+    "prio": 0,
+    "ziel": "selbst",
+    "platz": "zustand_staerken",
+    "effekte": [
+      {
+        "was": "wert",
+        "wert": "tempo",
+        "stufen": 1,
+        "wen": "selbst",
+        "chance": 100
+      },
+      {
+        "was": "wert",
+        "wert": "angriff",
+        "stufen": 1,
+        "wen": "selbst",
+        "chance": 100
+      }
+    ],
+    "anim": {
+      "bewegung": "drehen",
+      "form": "wirbel",
+      "treffer": "aufblitzen"
+    }
+  },
+  {
+    "id": "schwarm_16",
+    "name": "Schwarmdecke",
+    "typ": "schwarm",
+    "art": "zustand",
+    "staerke": 0,
+    "genauigkeit": 100,
+    "einsaetze": 10,
+    "prio": 0,
+    "ziel": "alle_gegner",
+    "platz": "zustand_feld",
+    "effekte": [
+      {
+        "was": "feld",
+        "wert": "gewimmel",
+        "runden": 5
+      }
+    ],
+    "anim": {
+      "bewegung": "schuetteln",
+      "form": "wolke",
+      "treffer": "verdunkeln"
+    }
+  },
+  {
+    "id": "schwarm_17",
+    "name": "Kokonhülle",
+    "typ": "schwarm",
+    "art": "zustand",
+    "staerke": 0,
+    "genauigkeit": 100,
+    "einsaetze": 10,
+    "prio": 1,
+    "ziel": "selbst",
+    "platz": "schutz_schild",
+    "effekte": [
+      {
+        "was": "schild"
+      }
+    ],
+    "anim": {
+      "bewegung": "zurueckweichen",
+      "form": "regen",
+      "treffer": "verdunkeln"
+    }
+  },
+  {
+    "id": "schwarm_18",
+    "name": "Honigtropf",
+    "typ": "schwarm",
+    "art": "zustand",
+    "staerke": 0,
+    "genauigkeit": 100,
+    "einsaetze": 10,
+    "prio": 0,
+    "ziel": "team",
+    "platz": "schutz_hilfe",
+    "effekte": [
+      {
+        "was": "heilen",
+        "prozent": 25,
+        "wen": "team"
+      }
+    ],
+    "anim": {
+      "bewegung": "drehen",
+      "form": "wolke",
+      "treffer": "verdunkeln"
+    }
+  },
+  {
+    "id": "schwarm_19",
+    "name": "Wabensturm",
+    "typ": "schwarm",
+    "art": "speziell",
+    "staerke": 90,
+    "genauigkeit": 95,
+    "einsaetze": 10,
+    "prio": 0,
+    "ziel": "alle_gegner",
+    "platz": "signatur_1",
+    "effekte": [
+      {
+        "was": "zustand",
+        "wert": "gewimmel",
+        "chance": 50
+      }
+    ],
+    "anim": {
+      "bewegung": "drehen",
+      "form": "wolke",
+      "treffer": "beben"
+    }
+  },
+  {
+    "id": "schwarm_20",
+    "name": "Bernsteinstoß",
+    "typ": "schwarm",
+    "art": "koerperlich",
+    "staerke": 105,
+    "genauigkeit": 90,
+    "einsaetze": 5,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "signatur_2",
+    "effekte": [
+      {
+        "was": "wert",
+        "wert": "verteidigung",
+        "stufen": 1,
+        "wen": "selbst",
+        "chance": 50
+      }
+    ],
+    "anim": {
+      "bewegung": "sprung",
+      "form": "wolke",
+      "treffer": "beben"
+    }
+  },
+  {
+    "id": "schlicht_01",
+    "name": "Rempler",
+    "typ": "schlicht",
+    "art": "koerperlich",
+    "staerke": 40,
+    "genauigkeit": 100,
+    "einsaetze": 30,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "schaden",
+    "effekte": [],
+    "anim": {
+      "bewegung": "vorstoss",
+      "form": "kugel",
+      "treffer": "wackeln"
+    }
+  },
+  {
+    "id": "schlicht_02",
+    "name": "Stirnramme",
+    "typ": "schlicht",
+    "art": "koerperlich",
+    "staerke": 65,
+    "genauigkeit": 100,
+    "einsaetze": 20,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "schaden",
+    "effekte": [],
+    "anim": {
+      "bewegung": "vorstoss",
+      "form": "strahl",
+      "treffer": "verdunkeln"
+    }
+  },
+  {
+    "id": "schlicht_03",
+    "name": "Wuchtsprung",
+    "typ": "schlicht",
+    "art": "koerperlich",
+    "staerke": 90,
+    "genauigkeit": 95,
+    "einsaetze": 15,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "schaden",
+    "effekte": [],
+    "anim": {
+      "bewegung": "vorstoss",
+      "form": "kugel",
+      "treffer": "verdunkeln"
+    }
+  },
+  {
+    "id": "schlicht_04",
+    "name": "Rammsturz",
+    "typ": "schlicht",
+    "art": "koerperlich",
+    "staerke": 120,
+    "genauigkeit": 85,
+    "einsaetze": 5,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "schaden",
+    "effekte": [
+      {
+        "was": "rueckstoss",
+        "prozent": 25
+      }
+    ],
+    "anim": {
+      "bewegung": "sprung",
+      "form": "welle",
+      "treffer": "zurueckstossen"
+    }
+  },
+  {
+    "id": "schlicht_05",
+    "name": "Stoßwelle",
+    "typ": "schlicht",
+    "art": "speziell",
+    "staerke": 40,
+    "genauigkeit": 100,
+    "einsaetze": 30,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "schaden",
+    "effekte": [],
+    "anim": {
+      "bewegung": "drehen",
+      "form": "kugel",
+      "treffer": "aufblitzen"
+    }
+  },
+  {
+    "id": "schlicht_06",
+    "name": "Kraftring",
+    "typ": "schlicht",
+    "art": "speziell",
+    "staerke": 65,
+    "genauigkeit": 100,
+    "einsaetze": 20,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "schaden",
+    "effekte": [],
+    "anim": {
+      "bewegung": "aufladen",
+      "form": "kugel",
+      "treffer": "wackeln"
+    }
+  },
+  {
+    "id": "schlicht_07",
+    "name": "Sammelschuss",
+    "typ": "schlicht",
+    "art": "speziell",
+    "staerke": 90,
+    "genauigkeit": 95,
+    "einsaetze": 15,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "schaden",
+    "effekte": [],
+    "anim": {
+      "bewegung": "aufladen",
+      "form": "kugel",
+      "treffer": "beben"
+    }
+  },
+  {
+    "id": "schlicht_08",
+    "name": "Urknallstoß",
+    "typ": "schlicht",
+    "art": "speziell",
+    "staerke": 120,
+    "genauigkeit": 85,
+    "einsaetze": 5,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "schaden",
+    "effekte": [
+      {
+        "was": "aufladen"
+      }
+    ],
+    "anim": {
+      "bewegung": "aufleuchten",
+      "form": "strahl",
+      "treffer": "beben"
+    }
+  },
+  {
+    "id": "schlicht_09",
+    "name": "Aufrichten",
+    "typ": "schlicht",
+    "art": "zustand",
+    "staerke": 0,
+    "genauigkeit": 100,
+    "einsaetze": 25,
+    "prio": 0,
+    "ziel": "selbst",
+    "platz": "wert",
+    "effekte": [
+      {
+        "was": "wert",
+        "wert": "angriff",
+        "stufen": 2,
+        "wen": "selbst",
+        "chance": 100
+      }
+    ],
+    "anim": {
+      "bewegung": "aufleuchten",
+      "form": "regen",
+      "treffer": "verdunkeln"
+    }
+  },
+  {
+    "id": "schlicht_10",
+    "name": "Sammeln",
+    "typ": "schlicht",
+    "art": "zustand",
+    "staerke": 0,
+    "genauigkeit": 100,
+    "einsaetze": 25,
+    "prio": 0,
+    "ziel": "selbst",
+    "platz": "wert",
+    "effekte": [
+      {
+        "was": "wert",
+        "wert": "spezangriff",
+        "stufen": 2,
+        "wen": "selbst",
+        "chance": 100
+      }
+    ],
+    "anim": {
+      "bewegung": "aufladen",
+      "form": "ring",
+      "treffer": "verdunkeln"
+    }
+  },
+  {
+    "id": "schlicht_11",
+    "name": "Fester Stand",
+    "typ": "schlicht",
+    "art": "zustand",
+    "staerke": 0,
+    "genauigkeit": 100,
+    "einsaetze": 25,
+    "prio": 0,
+    "ziel": "selbst",
+    "platz": "wert",
+    "effekte": [
+      {
+        "was": "wert",
+        "wert": "verteidigung",
+        "stufen": 1,
+        "wen": "selbst",
+        "chance": 100
+      },
+      {
+        "was": "wert",
+        "wert": "spezabwehr",
+        "stufen": 1,
+        "wen": "selbst",
+        "chance": 100
+      }
+    ],
+    "anim": {
+      "bewegung": "aufleuchten",
+      "form": "wolke",
+      "treffer": "verdunkeln"
+    }
+  },
+  {
+    "id": "schlicht_12",
+    "name": "Knurrblick",
+    "typ": "schlicht",
+    "art": "zustand",
+    "staerke": 0,
+    "genauigkeit": 100,
+    "einsaetze": 30,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "wert",
+    "effekte": [
+      {
+        "was": "wert",
+        "wert": "verteidigung",
+        "stufen": -1,
+        "wen": "gegner",
+        "chance": 100
+      }
+    ],
+    "anim": {
+      "bewegung": "aufleuchten",
+      "form": "welle",
+      "treffer": "verdunkeln"
+    }
+  },
+  {
+    "id": "schlicht_13",
+    "name": "Drohblick",
+    "typ": "schlicht",
+    "art": "zustand",
+    "staerke": 0,
+    "genauigkeit": 100,
+    "einsaetze": 30,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "wert",
+    "effekte": [
+      {
+        "was": "wert",
+        "wert": "angriff",
+        "stufen": -1,
+        "wen": "gegner",
+        "chance": 100
+      }
+    ],
+    "anim": {
+      "bewegung": "schuetteln",
+      "form": "wolke",
+      "treffer": "wackeln"
+    }
+  },
+  {
+    "id": "schlicht_14",
+    "name": "Stolpertritt",
+    "typ": "schlicht",
+    "art": "zustand",
+    "staerke": 0,
+    "genauigkeit": 100,
+    "einsaetze": 25,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "wert",
+    "effekte": [
+      {
+        "was": "wert",
+        "wert": "tempo",
+        "stufen": -2,
+        "wen": "gegner",
+        "chance": 100
+      }
+    ],
+    "anim": {
+      "bewegung": "aufladen",
+      "form": "regen",
+      "treffer": "verdunkeln"
+    }
+  },
+  {
+    "id": "schlicht_15",
+    "name": "Verschnaufen",
+    "typ": "schlicht",
+    "art": "zustand",
+    "staerke": 0,
+    "genauigkeit": 100,
+    "einsaetze": 10,
+    "prio": 0,
+    "ziel": "selbst",
+    "platz": "hilfe",
+    "effekte": [
+      {
+        "was": "heilen",
+        "prozent": 50,
+        "wen": "selbst"
+      }
+    ],
+    "anim": {
+      "bewegung": "aufladen",
+      "form": "wirbel",
+      "treffer": "aufblitzen"
+    }
+  },
+  {
+    "id": "schlicht_16",
+    "name": "Abdecken",
+    "typ": "schlicht",
+    "art": "zustand",
+    "staerke": 0,
+    "genauigkeit": 100,
+    "einsaetze": 10,
+    "prio": 1,
+    "ziel": "selbst",
+    "platz": "hilfe",
+    "effekte": [
+      {
+        "was": "schild"
+      }
+    ],
+    "anim": {
+      "bewegung": "zurueckweichen",
+      "form": "ring",
+      "treffer": "aufblitzen"
+    }
+  },
+  {
+    "id": "schlicht_17",
+    "name": "Wegdrängen",
+    "typ": "schlicht",
+    "art": "zustand",
+    "staerke": 0,
+    "genauigkeit": 95,
+    "einsaetze": 15,
+    "prio": -1,
+    "ziel": "gegner",
+    "platz": "hilfe",
+    "effekte": [
+      {
+        "was": "wechsel_erzwingen"
+      }
+    ],
+    "anim": {
+      "bewegung": "aufleuchten",
+      "form": "ring",
+      "treffer": "wackeln"
+    }
+  },
+  {
+    "id": "schlicht_18",
+    "name": "Weiterreichen",
+    "typ": "schlicht",
+    "art": "zustand",
+    "staerke": 0,
+    "genauigkeit": 100,
+    "einsaetze": 15,
+    "prio": 0,
+    "ziel": "team",
+    "platz": "hilfe",
+    "effekte": [
+      {
+        "was": "stufen_weitergeben"
+      }
+    ],
+    "anim": {
+      "bewegung": "aufleuchten",
+      "form": "wirbel",
+      "treffer": "verdunkeln"
+    }
+  },
+  {
+    "id": "schlicht_19",
+    "name": "Beistand",
+    "typ": "schlicht",
+    "art": "zustand",
+    "staerke": 0,
+    "genauigkeit": 100,
+    "einsaetze": 10,
+    "prio": 0,
+    "ziel": "team",
+    "platz": "hilfe",
+    "effekte": [
+      {
+        "was": "heilen",
+        "prozent": 30,
+        "wen": "team"
+      }
+    ],
+    "anim": {
+      "bewegung": "aufladen",
+      "form": "welle",
+      "treffer": "verdunkeln"
+    }
+  },
+  {
+    "id": "schlicht_20",
+    "name": "Rückhalt",
+    "typ": "schlicht",
+    "art": "zustand",
+    "staerke": 0,
+    "genauigkeit": 100,
+    "einsaetze": 15,
+    "prio": 0,
+    "ziel": "team",
+    "platz": "hilfe",
+    "effekte": [
+      {
+        "was": "wert",
+        "wert": "verteidigung",
+        "stufen": 1,
+        "wen": "team",
+        "chance": 100
+      },
+      {
+        "was": "wert",
+        "wert": "spezabwehr",
+        "stufen": 1,
+        "wen": "team",
+        "chance": 100
+      }
+    ],
+    "anim": {
+      "bewegung": "aufleuchten",
+      "form": "wirbel",
+      "treffer": "einfaerben"
+    }
+  },
+  {
+    "id": "schlicht_21",
+    "name": "Punktstoß",
+    "typ": "schlicht",
+    "art": "koerperlich",
+    "staerke": 40,
+    "genauigkeit": 100,
+    "einsaetze": 20,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "besonders",
+    "effekte": [
+      {
+        "was": "fest",
+        "schaden": 40
+      }
+    ],
+    "anim": {
+      "bewegung": "vorstoss",
+      "form": "ring",
+      "treffer": "aufblitzen"
+    }
+  },
+  {
+    "id": "schlicht_22",
+    "name": "Maßschlag",
+    "typ": "schlicht",
+    "art": "speziell",
+    "staerke": 60,
+    "genauigkeit": 95,
+    "einsaetze": 15,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "besonders",
+    "effekte": [
+      {
+        "was": "fest",
+        "schaden": 60
+      }
+    ],
+    "anim": {
+      "bewegung": "aufladen",
+      "form": "kugel",
+      "treffer": "einfaerben"
+    }
+  },
+  {
+    "id": "schlicht_23",
+    "name": "Restkraft",
+    "typ": "schlicht",
+    "art": "koerperlich",
+    "staerke": 60,
+    "genauigkeit": 100,
+    "einsaetze": 15,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "besonders",
+    "effekte": [
+      {
+        "was": "kp_rest"
+      }
+    ],
+    "anim": {
+      "bewegung": "vorstoss",
+      "form": "strahl",
+      "treffer": "einfaerben"
+    }
+  },
+  {
+    "id": "schlicht_24",
+    "name": "Abgucken",
+    "typ": "schlicht",
+    "art": "zustand",
+    "staerke": 0,
+    "genauigkeit": 100,
+    "einsaetze": 15,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "besonders",
+    "effekte": [
+      {
+        "was": "nachahmen"
+      }
+    ],
+    "anim": {
+      "bewegung": "aufleuchten",
+      "form": "welle",
+      "treffer": "einfaerben"
+    }
+  },
+  {
+    "id": "schlicht_25",
+    "name": "Schnellgriff",
+    "typ": "schlicht",
+    "art": "koerperlich",
+    "staerke": 40,
+    "genauigkeit": 100,
+    "einsaetze": 30,
+    "prio": 1,
+    "ziel": "gegner",
+    "platz": "besonders",
+    "effekte": [],
+    "anim": {
+      "bewegung": "vorstoss",
+      "form": "ring",
+      "treffer": "wackeln"
+    }
+  },
+  {
+    "id": "schlicht_26",
+    "name": "Spätkonter",
+    "typ": "schlicht",
+    "art": "koerperlich",
+    "staerke": 80,
+    "genauigkeit": 100,
+    "einsaetze": 15,
+    "prio": -1,
+    "ziel": "gegner",
+    "platz": "besonders",
+    "effekte": [
+      {
+        "was": "wert",
+        "wert": "angriff",
+        "stufen": 1,
+        "wen": "selbst",
+        "chance": 30
+      }
+    ],
+    "anim": {
+      "bewegung": "vorstoss",
+      "form": "kugel",
+      "treffer": "zurueckstossen"
+    }
+  },
+  {
+    "id": "schlicht_27",
+    "name": "Notwehr",
+    "typ": "schlicht",
+    "art": "koerperlich",
+    "staerke": 50,
+    "genauigkeit": 100,
+    "einsaetze": 5,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "notfall",
+    "effekte": [
+      {
+        "was": "rueckstoss",
+        "prozent": 25
+      }
+    ],
+    "anim": {
+      "bewegung": "vorstoss",
+      "form": "schnitt",
+      "treffer": "einfaerben"
+    }
+  },
+  {
+    "id": "schlicht_28",
+    "name": "Letzter Halt",
+    "typ": "schlicht",
+    "art": "koerperlich",
+    "staerke": 100,
+    "genauigkeit": 95,
+    "einsaetze": 5,
+    "prio": 0,
+    "ziel": "gegner",
+    "platz": "notfall",
+    "effekte": [
+      {
+        "was": "kp_rest"
+      },
+      {
+        "was": "rueckstoss",
+        "prozent": 30
+      }
+    ],
+    "anim": {
+      "bewegung": "sprung",
+      "form": "welle",
+      "treffer": "beben"
+    }
+  },
+  {
+    "id": "schlicht_29",
+    "name": "Opfergabe",
+    "typ": "schlicht",
+    "art": "zustand",
+    "staerke": 0,
+    "genauigkeit": 100,
+    "einsaetze": 5,
+    "prio": 0,
+    "ziel": "team",
+    "platz": "notfall",
+    "effekte": [
+      {
+        "was": "opfer"
+      },
+      {
+        "was": "heilen",
+        "prozent": 100,
+        "wen": "team"
+      }
+    ],
+    "anim": {
+      "bewegung": "aufleuchten",
+      "form": "wolke",
+      "treffer": "einfaerben"
+    }
+  },
+  {
+    "id": "schlicht_30",
+    "name": "Allesgeben",
+    "typ": "schlicht",
+    "art": "koerperlich",
+    "staerke": 120,
+    "genauigkeit": 90,
+    "einsaetze": 5,
+    "prio": 0,
+    "ziel": "alle_gegner",
+    "platz": "notfall",
+    "effekte": [
+      {
+        "was": "opfer"
+      }
+    ],
+    "anim": {
+      "bewegung": "aufleuchten",
+      "form": "welle",
+      "treffer": "beben"
+    }
+  }
+]
