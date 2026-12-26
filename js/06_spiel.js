@@ -13,7 +13,7 @@ const gehalten = {}, gedr = {};
 // Finger: irgendwo ueber den Bildschirm wischen laeuft in diese Richtung, solange der Finger liegt. Tippen aufs Bild waehlt.
 // Zu sehen ist davon nichts, es gibt keinen Knueppel. Die Richtung zaehlt vom Aufsetzpunkt aus, und der wandert mit.
 const ZIEH = { id: null, ax: 0, ay: 0, x: 0, y: 0, dir: null, weit: false, tipp: null, rest: 0, restDir: null, t0: 0, sx: 0, sy: 0 }, ZIEH_TOT = 10, ZIEH_RENN = 44, ZIEH_MAX = 54, haltT = {};
-let mitKreuz = false; try { mitKreuz = localStorage.getItem('nachhall_kreuz') === '1'; } catch (e) { }
+let mitKreuz = true; try { mitKreuz = localStorage.getItem('nachhall_kreuz') !== '0'; } catch (e) { }       // Normalfall ist das Steuerkreuz, Wischen gibt es nur ohne
 function setzeKreuz(an) { mitKreuz = !!an; document.body.classList.toggle('mitkreuz', mitKreuz); try { localStorage.setItem('nachhall_kreuz', mitKreuz ? '1' : '0'); } catch (e) { } if (cv) groesse(); }
 // Sind die Zeilen auf diesem Bildschirm breit genug fuer den Finger, waehlt ein Tipp sofort. Sonst zeigt der erste Tipp nur hin.
 function tippGenau(zeile) { return cv ? zeile * cv.getBoundingClientRect().width / LW >= 30 : true; }
@@ -398,7 +398,7 @@ function hauptMenue() {
       else if (i === 4) await sag(SP.zeichen.length ? 'Deine Zeichen: ' + SP.zeichen.join(', ') + '.' : 'Du hast noch kein Zeichen einer Hüterin oder eines Hüters.');
       else if (i === 5) await sag(speichern() ? (WOLKE.bereit ? 'Gespeichert. Der Stand liegt in deinem Claude Konto und wandert mit auf andere Geräte.' : 'Gespeichert. Der Stand liegt in diesem Browser auf diesem Gerät.') + ' Das Spiel speichert auch von selbst.' : 'Speichern ist hier gerade nicht möglich.');
       else if (i === 6) { tonAn = !tonAn; if (tonAn) { tonStart(); liedId = null; lied(W.karte.musik); } else if (liedZeit) clearTimeout(liedZeit); }
-      else if (i === 7) { setzeKreuz(!mitKreuz); await sag(mitKreuz ? 'Das Steuerkreuz ist wieder da. Wischen geht weiterhin.' : 'Das Steuerkreuz ist weg. Wisch über den Bildschirm, um zu laufen.'); }
+      else if (i === 7) { setzeKreuz(!mitKreuz); await sag(mitKreuz ? 'Das Steuerkreuz ist wieder da.' : 'Das Steuerkreuz ist weg. Wisch über den Bildschirm, um zu laufen.'); }
     }
   });
 }
@@ -526,7 +526,7 @@ function start(heiss) {
   document.addEventListener('pointerdown', e => {
     if ((e.target.closest && e.target.closest('[data-t]')) || (e.pointerType === 'mouse' && e.button !== 0)) return;
     finger.set(e.pointerId, { x: e.clientX, y: e.clientY, t: performance.now(), still: true, bild: !!imBild(e) });
-    if (ZIEH.id === null) { ZIEH.id = e.pointerId; ZIEH.ax = ZIEH.x = ZIEH.sx = e.clientX; ZIEH.ay = ZIEH.y = ZIEH.sy = e.clientY; ZIEH.t0 = performance.now(); ZIEH.rest = 0; ZIEH.dir = null; ZIEH.weit = false; }
+    if (!mitKreuz && ZIEH.id === null) { ZIEH.id = e.pointerId; ZIEH.ax = ZIEH.x = ZIEH.sx = e.clientX; ZIEH.ay = ZIEH.y = ZIEH.sy = e.clientY; ZIEH.t0 = performance.now(); ZIEH.rest = 0; ZIEH.dir = null; ZIEH.weit = false; }
   });
   document.addEventListener('pointermove', e => {
     const f = finger.get(e.pointerId); if (!f) return; if (Math.hypot(e.clientX - f.x, e.clientY - f.y) >= ZIEH_TOT) f.still = false;

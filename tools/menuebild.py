@@ -1,0 +1,29 @@
+# Menuebild: macht Bilder von allen Menueseiten. Aufruf: python3 tools/menuebild.py ausgabeordner [breite hoehe]
+import asyncio, os, sys
+from playwright.async_api import async_playwright
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+AUS = sys.argv[1] if len(sys.argv) > 1 else ROOT + '/shots'
+B, H = (int(sys.argv[2]), int(sys.argv[3])) if len(sys.argv) > 3 else (1024, 768)
+ARGS = ['--no-sandbox', '--disable-background-networking', '--disable-component-update', '--disable-sync', '--no-first-run', '--allow-file-access-from-files']
+VOR = r"""(async () => {
+  UI.length = 0; K = null; SP = neuerStand('Jaro'); SP.flags.intro = 1; SP.zeit = 7300; SP.geld = 2480; SP.zeichen = ['Wimmelzeichen']; SP.post = [1, 2, 3, 5, 8];
+  SP.team = [['Lohfang', 18], ['Tschilp', 12], ['Kerno', 9], ['Schuhu', 14], ['Hangel', 11]].map(([n, l]) => neueKreatur(wesenNr(n), l)); SP.team[1].kp = Math.ceil(maxKP(SP.team[1]) * 0.4); SP.team[2].kp = 0; SP.team[3].zustand = { art: Object.keys(ZUSTAND_NAME)[0], t: 3 };
+  for (const [i, n] of [['siegel', 12], ['silbersiegel', 3], ['goldsiegel', 1], ['heiltee', 5], ['kraeutersud', 2], ['klartee', 1], ['weckwurz', 1], ['glutkern', 1], ['flutperle', 1], ['lichtsplitter', 1], ['frostkristall', 1]]) SP.beutel[i] = n;
+  for (const nr of [1, 4, 5, 7, 10, 11, 13, 14, 15, 19, 23, 25, 30, 33, 64, 123, 128]) SP.gesehen[nr] = 1; for (const nr of [4, 5, 10, 13, 25, 33, 128]) SP.gebunden[nr] = 1;
+  modus = 'welt'; ladeKarte('wurzelheim', 8, 12, 0); for (let i = 0; i < 3; i++) bild(); return 0; })()"""
+async def main():
+    async with async_playwright() as p:
+        b = await p.chromium.launch(executable_path='/usr/bin/google-chrome', args=ARGS)
+        cx = await b.new_context(viewport={'width': B, 'height': H}, has_touch=True, is_mobile=True, device_scale_factor=2)
+        pg = await cx.new_page(); pg.on('pageerror', lambda e: print('SEITENFEHLER', str(e)[:300])); pg.on('console', lambda m: m.type == 'error' and 'ERR_' not in m.text and print('KONSOLE', m.text[:300]))
+        await pg.add_init_script("window.__ohneSchleife = true;"); await pg.goto('file://' + ROOT + '/index.html'); await pg.wait_for_timeout(700)
+        async def zeig(name, code, n=30):
+            await pg.evaluate(VOR); await pg.evaluate("(async () => { " + code + "; for (let i = 0; i < %d; i++) { bild(); await new Promise(r => { const c = new MessageChannel(); c.port1.onmessage = r; c.port2.postMessage(0); }); } return 0; })()" % n)
+            await pg.locator('#bild').screenshot(path=AUS + '/menue_' + name + '.png')
+        nur = sys.argv[4:]
+        for name, code in SEITEN:
+            if not nur or name in nur: await zeig(name, code)
+        await b.close()
+SEITEN = [('haupt', "hauptMenue()"), ('team', "teamListe()"), ('werte', "statusBild(SP.team[0])"), ('attacken', "statusBild(SP.team[0]); druck('right', true); bild(); druck('right', false)"), ('beutel', "beutelMenue()"), ('chronik', "chronikMenue()"),
+          ('briefe', "briefMenue()")]
+if __name__ == '__main__': asyncio.run(main())

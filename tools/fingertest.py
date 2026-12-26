@@ -46,7 +46,15 @@ async def main():
             async def bilder(n): await pg.evaluate("T.bilder(%d)" % n)
 
             # ---------- Aufteilung ----------
-            await pg.evaluate("T.neu(); T.bilder(3)")
+            # Normalfall: Kreuz ist da, Wischen bewegt nichts, die Kreuztaste schon
+            await pg.evaluate("T.neu(); T.bilder(3)"); V = await pg.evaluate("T.lage()")
+            await pg.evaluate("(() => { const b = T.bahn(12); ladeKarte(W.karte.id, b.x, b.y, 0); })()"); await bilder(2)
+            sx = await pg.evaluate("W.s.x"); gx, gy = (V['bild'][0] + V['bild'][2]) / 2, (V['bild'][1] + V['bild'][3]) / 2
+            await finger('touchStart', [(gx, gy)]); await finger('touchMove', [(gx + 60, gy)]); await bilder(40); w1 = await pg.evaluate("W.s.x"); await finger('touchEnd', []); await bilder(30); w1 = max(w1, await pg.evaluate("W.s.x"))
+            r = await pg.evaluate("(() => { const b = document.querySelector('.kreuz .r').getBoundingClientRect(); return [b.left + b.width / 2, b.top + b.height / 2]; })()")
+            await finger('touchStart', [r]); await bilder(40); await finger('touchEnd', []); await bilder(30); w2 = await pg.evaluate("W.s.x")
+            melde(V['kreuz'] and w1 == sx and w2 >= sx + 2, name + ' Kreuz ist Normalfall', {'gewischt': w1 - sx, 'kreuz': w2 - sx})
+            await pg.evaluate("setzeKreuz(false); T.neu(); T.bilder(3)")
             L = await pg.evaluate("T.lage()")
             bx0, by0, bx1, by1 = L['bild']; tasten = [L[k] for k in 'abm' if L[k]]
             imFenster = all(t[0] >= 0 and t[1] >= 0 and t[2] <= w and t[3] <= h for t in tasten) and bx0 >= 0 and by0 >= 0 and bx1 <= w and by1 <= h
