@@ -3,8 +3,8 @@
 // NACHHALL  -  Welt: Kacheln, Figuren, Karten der ersten Region (Grünwirr, Anfang)
 // ===================================================================
 const TS = 16;
-const FEST = '#~^WRSFKPkc|ZHobTlwnuqxjYMAEdfstgpieO';  // nicht begehbar; O = Riesenwurzel
-// Zeichen draussen: # Baum  . Wiese  , hohes Gras  = Weg  : Pflaster  ~ Wasser  B Steg  * Blumen  L Absatz  S Schild  T Fund  K Ranken  ^ Fels
+const FEST = '#~^WRSFKPkc|ZHobTlwnuqxjYMAEdfstgpieOC';  // nicht begehbar; O = Riesenwurzel; C = Kronendach
+// Zeichen draussen: # Baum  . Wiese  , hohes Gras  = Weg  : Pflaster  ~ Wasser  B Steg  * Blumen  L Absatz  S Schild  T Fund  K Ranken  ^ Fels  C Kronendach
 //   R W D Haus mit Tuer  Z Zelt  H Halle  F Zaun  l Laterne  w Brunnen  n Bank  u Busch  q Stumpf  x Kiste und Fass  j Briefkasten
 //   Y Bambus  M Marktstand  A Steinlaterne  E Brief von Ilva (wird gesetzt)
 // Zeichen drinnen: | Wand  _ Boden  m Matte  k Regal  b Bett  c Tresen  o Korb  P Q Hallenpflanze
@@ -196,32 +196,32 @@ const KARTEN = {
     titel: 'Blätterdach', musik: 'dorf',
     z: [
       '##########===###############',
-      '#.........===..............#',
-      '#..RRRRR...=....HHHHHHHH...#',
-      '#..RRRRR...=....HHHHHHHH...#',
-      '#..WWDWW...=....HHHHHHHHY..#',
-      '#....=.....=....HHHDHHHH...#',
-      '#....==================....#',
-      '#.......n..=.l.M..l........#',
-      '#.*........=...............#',
-      '#..RRRRR.A::::A....RRRRR...#',
-      '#..RRRRR.:::w::....RRRRR.u.#',
-      '#..WWDWW.::::::....WWDWW...#',
-      '#....=================.....#',
-      '#...====================...#',
-      '#..........=...............#',
-      '#..u***u...=.....u**u......#',
-      '#..*****...=....*****....*.#',
-      '#..u***u...=.....u**u......#',
-      '#.........S=...............#',
+      '#CCCCCCCCC===CCCCCCCCCCCCCC#',
+      '#CCRRRRRCCC=CCCCHHHHHHHHCCC#',
+      '#CCRRRRRCCC=CCCCHHHHHHHHCCC#',
+      '#CCWWDWWCCC=BCCCHHHHHHHHYCC#',
+      '#CC=========CCCCHHHDHHHHCCC#',
+      '#CCC=================CCCCCC#',
+      '#CCC==nCCCC==lMMl=====CCCCC#',
+      '#CCC==CCCCC===========CCCCC#',
+      '#CCRRRRRCCC=CCCCCCCRRRRRCCC#',
+      '#CCRRRRRCCC=BCCCCCCRRRRRCCC#',
+      '#CCWWDWWCCC=BCCCCCCWWDWWCCC#',
+      '#CC=========B==========CCCC#',
+      '#CC=====================CCC#',
+      '#CC==CCCCCC=CCCCCCCCC==CCCC#',
+      '#CC==CCCCCC=CCCCCCCCCCCCCCC#',
+      '#CC========BBB=========CCCC#',
+      '#CCCCCCCCCC==CCCCCCCCCCCCCC#',
+      '#CCCCCCCCCS=CCCCCCCCCCCCCCC#',
       '##########KKK###############',
     ],
     tore: [[11, 0, 'dickichtweg', 11, 23], [5, 4, 'haus_b', 4, 5], [19, 5, 'halle1', 5, 9], [5, 11, 'rasthaus_b', 4, 5], [21, 11, 'haus_b2', 4, 5]],
     schilder: { '10,18': 'BLÄTTERDACH. Halle der Hüterin Imme. Wer oben wohnt, hört den Wald zuerst.' },
     ranken: 'Hier geht die Reise bald weiter. Der Weg nach Süden wird noch freigeschnitten. (Fortsetzung folgt.)',
     figuren: [
-      { id: 'reim', x: 13, y: 8, look: 'kind', dir: 0, text: ['Links gähnt, rechts lacht, die Mitte wacht!', 'Das singen wir beim Seilspringen. Keiner weiß, was es heißt.'] },
-      { id: 'alt_b', x: 16, y: 15, look: 'alt', dir: 2, text: ['Imme hütet die Halle und einen alten Kinderreim.', 'Sie hält ihn für einen Zeitvertreib. Ich bin mir da nicht so sicher.'] },
+      { id: 'reim', x: 16, y: 6, look: 'kind', dir: 0, text: ['Links gähnt, rechts lacht, die Mitte wacht!', 'Das singen wir beim Seilspringen. Keiner weiß, was es heißt.'] },
+      { id: 'alt_b', x: 16, y: 13, look: 'alt', dir: 2, text: ['Imme hütet die Halle und einen alten Kinderreim.', 'Sie hält ihn für einen Zeitvertreib. Ich bin mir da nicht so sicher.'] },
     ],
   },
   haus_b: {
@@ -260,15 +260,15 @@ const ORTSFIGUREN = {
   rasthaus_l: [['Wirtin vom Rasthaus', 6, 3, 'haendlerin', 2]],
   dickichtweg: [['Genervte Botin', 7, 1, 'bote', 0], ['Ungeduldiger Wanderer', 8, 7, 'wanderer', 3], ['Verschlafener Pilzsammler', 5, 11, 'opa', 0], ['Kind auf dem Baumstumpf', 11, 9, 'kind', 0], ['Ehrgeiziger Chronist', 4, 13, 'sammler', 0], ['Frau vor dem Nebenpfad', 2, 10, 'dame', 2],
     ['Junge mit Lupe', 17, 14, 'junge', 0], ['Wanderin mit Laterne', 3, 17, 'baeuerin', 0], ['Koch am Lagerfeuer', 15, 20, 'koch', 0], ['Alter Sammler', 3, 22, 'opa', 3], ['Mädchen mit Fernglas', 16, 22, 'maedchen', 1], ['Leiser auf Zehenspitzen', 8, 13, 'leise', 0]],
-  blaetterdach: [['Wächterin am Aufstieg', 12, 1, 'dame', 2], ['Mann ohne Hut', 7, 7, 'mann', 0], ['Zufriedene Hutmacherin', 24, 8, 'haendlerin', 0], ['Junge mit langer Leiter', 5, 8, 'junge', 0], ['Frau auf der Hängebrücke', 22, 14, 'frau', 0], ['Gärtner auf der Plattform', 9, 17, 'handwerker', 2],
-    ['Kind vor der Halle', 20, 7, 'kind', 1], ['Besucherin der Halle', 22, 6, 'dame', 2], ['Koch an der Tonschale', 16, 8, 'koch', 0], ['Alte Geschichtenerzählerin', 3, 14, 'oma', 0], ['Seilknüpferin', 24, 12, 'baeuerin', 0], ['Bote mit Posttasche', 13, 15, 'bote', 0]],
+  blaetterdach: [['Wächterin am Aufstieg', 12, 1, 'dame', 2], ['Mann ohne Hut', 7, 6, 'mann', 0], ['Zufriedene Hutmacherin', 21, 7, 'haendlerin', 2], ['Junge mit langer Leiter', 4, 5, 'junge', 0], ['Frau auf der Hängebrücke', 12, 11, 'frau', 0], ['Gärtner auf der Plattform', 6, 16, 'handwerker', 2],
+    ['Kind vor der Halle', 17, 7, 'kind', 1], ['Besucherin der Halle', 20, 6, 'dame', 2], ['Koch an der Tonschale', 20, 8, 'koch', 0], ['Alte Geschichtenerzählerin', 3, 15, 'oma', 0], ['Seilknüpferin', 22, 13, 'baeuerin', 0], ['Bote mit Posttasche', 3, 14, 'bote', 0]],
 };
 // Das Doesel, ueber das der halbe Dickichtweg redet, haengt wirklich quer ueber dem Pfad. Man geht aussen herum.
 KARTEN.dickichtweg.figuren.push({ id: 'doesel', x: 9, y: 8, wesen: 'Dösel', dir: 0, text: ['Das Dösel hängt quer über dem Pfad und schläft.', 'Es lächelt im Traum und rührt keinen Finger.'] });
 // ---------- Ilvas Briefe aus inhalte/briefe_mentorin.json: wo welcher liegt ----------
 const BRIEFORTE = { 1: ['farnpfad', 3, 14], 4: ['farnpfad', 17, 13], 5: ['farnpfad', 8, 11], 16: ['farnpfad', 17, 19], 2: ['zelt', 1, 5], 3: ['zelt', 7, 5], 15: ['wurzelheim', 24, 7],
   6: ['rasthaus_l', 1, 3], 7: ['lianenfurt', 2, 12], 8: ['kraemer_l', 1, 5], 17: ['lianenfurt', 25, 12], 9: ['dickichtweg', 10, 7], 10: ['dickichtweg', 1, 11], 11: ['dickichtweg', 17, 12], 18: ['dickichtweg', 17, 23],
-  12: ['blaetterdach', 8, 1], 13: ['blaetterdach', 25, 7], 14: ['blaetterdach', 2, 15], 19: ['blaetterdach', 26, 14], 20: ['blaetterdach', 21, 17] };
+  12: ['blaetterdach', 10, 1], 13: ['blaetterdach', 19, 8], 14: ['blaetterdach', 4, 14], 19: ['blaetterdach', 22, 14], 20: ['blaetterdach', 17, 16] };
 (function setzeInhalte() {
   for (const id in ORTSFIGUREN) for (const [figur, x, y, look, dir] of ORTSFIGUREN[id]) {
     const d = INHALT.dialoge.find(e => e.ort === ORT_NAME[id] && e.figur === figur); if (!d) throw new Error('Dialog fehlt in inhalte/dialoge_gruenwirr.json: ' + ORT_NAME[id] + ' / ' + figur);

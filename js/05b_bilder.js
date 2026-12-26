@@ -313,7 +313,7 @@ function bodenBild(k) {
       const p = idx * 4; d[p] = c[0]; d[p + 1] = c[1]; d[p + 2] = c[2]; d[p + 3] = 255;
     }
     const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const X = cv.getContext('2d'); X.imageSmoothingEnabled = false; X.putImageData(new ImageData(d, W, H), 0, 0);
-    bodenSchmuck(k, X, at); dschungelLicht(k, X); bilder.push(cv);
+    bodenSchmuck(k, X, at); dschungelLicht(k, X); if (k.titel === 'Blätterdach') maleBlaetterdach(k, X, at); bilder.push(cv);
   }
   return bilder;
 }
@@ -437,6 +437,165 @@ function maleSchilf(m, x, y, hoch) {
 function maleLilie(m, x, y) {
   m.el(x, y, 5, 2.4, '#2e7a48'); m.el(x - 1, y - 1, 3.2, 1.6, '#4ea056'); m.px(x + 1, y - 1, '#8ed878');
   m.px(x + 3, y, '#1f5c34'); m.px(x - 3, y + 1, '#246040');
+}
+const KRONE_TAL = [[8, 28, 24], [12, 40, 32], [16, 52, 38]];
+const KRONE_LAUB = LAUB[1];
+function kronenBodenFarbe(x, y) {
+  const gx = 18, gy = 15, ix = Math.floor(x / gx), iy = Math.floor(y / gy);
+  let deck = 0, licht = -1, nah = 9;
+  for (let j = iy - 1; j <= iy + 1; j++) for (let i = ix - 1; i <= ix + 1; i++) {
+    const cx = i * gx + 3 + hashI(i, j, 41) * 12, cy = j * gy + 2 + hashI(i, j, 42) * 10;
+    const rx = 10 + hashI(i, j, 43) * 6, ry = 7 + hashI(i, j, 44) * 5;
+    const dx = (x + 0.5 - cx) / rx, dy = (y + 0.5 - cy) / ry, d = dx * dx + dy * dy;
+    if (d < nah) nah = d;
+    if (d < 1.08) {
+      const h = 1.08 - d; if (h > deck) { deck = h; licht = -(dx * 0.52 + dy * 0.86); }
+    }
+  }
+  if (deck < 0.06) {
+    const t = KRONE_TAL[nah < 1.4 ? 1 : 0];
+    if (((x * 3 + y * 5) & 7) === 0) return [t[0] + 6, t[1] + 10, t[2] + 6];
+    return t;
+  }
+  let t = licht < -0.34 ? 0 : licht < -0.04 ? 1 : licht < 0.32 ? 2 : 3;
+  const bl = blattTon(x, y);
+  if (bl < 0) t = Math.max(0, t - 1); else if (bl > 0) t = Math.min(4, t + 1);
+  if (deck < 0.18) t = Math.max(0, t - 1);
+  const c = KRONE_LAUB[t];
+  if (((x + y * 3) & 11) === 0 && t >= 2) return [Math.min(255, c[0] + 18), Math.min(255, c[1] + 22), Math.min(255, c[2] + 10)];
+  return c;
+}
+function maleLaufsteg(m, x, y, at, bruecke) {
+  const ox = x * K2, oy = y * K2, hz = (s) => hashI(x, y, s);
+  const nC = at(x, y - 1) === 'C' || at(x, y - 1) === '#', sC = at(x, y + 1) === 'C' || at(x, y + 1) === '#';
+  const wC = at(x - 1, y) === 'C' || at(x - 1, y) === '#', eC = at(x + 1, y) === 'C' || at(x + 1, y) === '#';
+  const holz = '#5a381c', dunkel = '#3e2614', plankA = '#c49658', plankB = '#b48448', licht = '#e0b878', fuge = '#6a4424', nagel = '#8a5a30';
+  const seil = '#e4d2a4', seilD = '#b89a68', pfahl = '#5a3a22', pfahlH = '#8a6238';
+  if (bruecke) {
+    const quer = (at(x - 1, y) === 'B' || at(x + 1, y) === 'B' || ((at(x - 1, y) === '=' || at(x + 1, y) === '=') && at(x, y - 1) !== 'B' && at(x, y + 1) !== 'B' && at(x, y - 1) !== '=' && at(x, y + 1) !== '='));
+    if (!quer) {
+      m.re(ox + 7, oy, 18, 32, holz);
+      for (let q = 0; q < 32; q += 4) {
+        const ton = ((q / 4 + y) | 0) % 2 ? plankA : plankB;
+        m.re(ox + 8, oy + q, 16, 3, ton); m.re(ox + 8, oy + q, 16, 1, licht); m.re(ox + 8, oy + q + 3, 16, 1, fuge);
+        m.px(ox + 10, oy + q + 1, nagel); m.px(ox + 21, oy + q + 1, nagel);
+      }
+      m.re(ox + 5, oy, 3, 32, pfahl); m.re(ox + 5, oy, 1, 32, pfahlH);
+      m.re(ox + 24, oy, 3, 32, dunkel); m.re(ox + 26, oy, 1, 32, pfahl);
+      for (let q = 0; q < 32; q++) {
+        const sag = Math.round(Math.sin(((y * 32 + q) / 80) * Math.PI) * 4);
+        m.px(ox + 6, oy + q, seil); m.px(ox + 7, oy + Math.min(31, 3 + sag), seilD); if ((q + y) % 5 === 0) m.px(ox + 7, oy + q, '#f0e4c4');
+        m.px(ox + 25, oy + q, seil); m.px(ox + 24, oy + Math.min(31, 3 + sag), seilD); if ((q + y) % 5 === 0) m.px(ox + 24, oy + q, '#f0e4c4');
+      }
+      if (at(x, y - 1) !== 'B') { m.re(ox + 3, oy, 6, 7, pfahl); m.re(ox + 3, oy, 6, 2, pfahlH); m.re(ox + 23, oy, 6, 7, pfahl); m.re(ox + 23, oy, 6, 2, pfahlH); }
+      if (at(x, y + 1) !== 'B') { m.re(ox + 3, oy + 25, 6, 7, pfahl); m.re(ox + 23, oy + 25, 6, 7, dunkel); }
+    } else {
+      m.re(ox, oy + 7, 32, 18, holz);
+      for (let q = 0; q < 32; q += 4) {
+        const ton = ((q / 4 + x) | 0) % 2 ? plankA : plankB;
+        m.re(ox + q, oy + 8, 3, 16, ton); m.re(ox + q, oy + 8, 1, 16, licht); m.re(ox + q + 3, oy + 8, 1, 16, fuge);
+      }
+      m.re(ox, oy + 5, 32, 3, pfahl); m.re(ox, oy + 5, 32, 1, pfahlH);
+      m.re(ox, oy + 24, 32, 3, dunkel);
+      for (let q = 0; q < 32; q++) {
+        const sag = Math.round(Math.sin(((x * 32 + q) / 80) * Math.PI) * 4);
+        m.px(ox + q, oy + 6, seil); m.px(ox + q, oy + Math.min(31, 8 + sag), seilD);
+        m.px(ox + q, oy + 25, seil); m.px(ox + q, oy + Math.max(0, 23 - sag), seilD);
+      }
+      if (at(x - 1, y) !== 'B') { m.re(ox, oy + 3, 7, 6, pfahl); m.re(ox, oy + 3, 7, 2, pfahlH); m.re(ox, oy + 23, 7, 6, pfahl); }
+      if (at(x + 1, y) !== 'B') { m.re(ox + 25, oy + 3, 7, 6, pfahl); m.re(ox + 25, oy + 3, 7, 2, pfahlH); m.re(ox + 25, oy + 23, 7, 6, dunkel); }
+    }
+    return;
+  }
+  m.re(ox, oy, 32, 32, holz);
+  const quer = hz(12) > 0.55;
+  if (!quer) {
+    for (let q = 0; q < 32; q += 6) {
+      const ton = ((q / 6 + x + y) | 0) % 2 ? plankA : plankB, vers = ((q / 6 + x) & 1) * 3;
+      m.re(ox, oy + q, 32, 5, ton); m.re(ox, oy + q, 32, 1, licht); m.re(ox, oy + q + 5, 32, 1, fuge);
+      m.re(ox + 7 + vers, oy + q + 2, 5, 1, '#a87840'); m.px(ox + 4, oy + q + 3, nagel); m.px(ox + 27, oy + q + 2, nagel);
+    }
+  } else {
+    for (let q = 0; q < 32; q += 6) {
+      const ton = ((q / 6 + x) | 0) % 2 ? plankA : plankB;
+      m.re(ox + q, oy, 5, 32, ton); m.re(ox + q, oy, 1, 32, licht); m.re(ox + q + 5, oy, 1, 32, fuge);
+      m.px(ox + q + 2, oy + 6, nagel); m.px(ox + q + 3, oy + 24, nagel);
+    }
+  }
+  if (nC && y > 0) {
+    m.re(ox, oy, 32, 3, dunkel);
+    for (let i = 2; i < 30; i += 8) { m.re(ox + i, oy - 7, 3, 10, pfahl); m.re(ox + i, oy - 7, 3, 2, pfahlH); m.re(ox + i + 1, oy - 8, 1, 2, '#2e7a44'); }
+    for (let i = 0; i < 32; i++) { const sag = Math.round(Math.sin(i / 31 * Math.PI) * 2); m.px(ox + i, oy + 1, seil); m.px(ox + i, oy + 3 + sag, seilD); }
+  }
+  if (sC) {
+    m.re(ox, oy + 29, 32, 3, dunkel);
+    for (let i = 4; i < 30; i += 8) { m.re(ox + i, oy + 25, 3, 8, pfahl); m.re(ox + i, oy + 25, 1, 8, pfahlH); }
+    for (let i = 0; i < 32; i++) { const sag = Math.round(Math.sin(i / 31 * Math.PI) * 2); m.px(ox + i, oy + 29, seil); m.px(ox + i, oy + 27 - sag, seilD); }
+    m.re(ox + 2, oy + 32, 28, 3, '#1a3424'); m.re(ox + 4, oy + 35, 24, 2, '#12281c');
+  }
+  if (wC) { m.re(ox, oy, 3, 32, dunkel); for (let i = 3; i < 30; i += 8) { m.re(ox - 1, oy + i, 4, 7, pfahl); m.re(ox - 1, oy + i, 1, 7, pfahlH); } for (let i = 0; i < 32; i++) { m.px(ox + 1, oy + i, seil); m.px(ox + 3, oy + i, seilD); } }
+  if (eC) { m.re(ox + 29, oy, 3, 32, dunkel); for (let i = 5; i < 30; i += 8) { m.re(ox + 29, oy + i, 4, 7, pfahl); m.re(ox + 32, oy + i, 1, 7, '#3e2814'); } for (let i = 0; i < 32; i++) { m.px(ox + 30, oy + i, seil); m.px(ox + 28, oy + i, seilD); } }
+}
+function maleBaumdeck(m, x, y, at, halle) {
+  const ox = x * K2, oy = y * K2;
+  m.re(ox, oy, 32, 32, '#6a4424');
+  for (let q = 1; q < 32; q += 5) {
+    m.re(ox, oy + q, 32, 4, ((q / 5 + x) | 0) % 2 ? '#c49a5c' : '#b08648');
+    m.re(ox, oy + q, 32, 1, '#e0b878'); m.re(ox, oy + q + 4, 32, 1, '#5a381c');
+  }
+  if (halle) {
+    m.re(ox, oy, 32, 3, '#c49a30'); m.re(ox, oy, 32, 1, '#f4dc88'); m.re(ox, oy + 29, 32, 3, '#8a6820');
+    for (let i = 3; i < 29; i += 7) {
+      m.re(ox + i, oy + 4, 5, 4, '#e0bc50'); m.px(ox + i + 1, oy + 5, '#f4dc88'); m.px(ox + i + 3, oy + 5, '#fff4c0'); m.re(ox + i, oy + 8, 5, 1, '#8a6820');
+    }
+  }
+  if (at(x, y + 1) === 'C' || at(x, y + 1) === '=' || at(x, y + 1) === 'B') {
+    m.re(ox + 2, oy + 26, 8, 16, '#4a3420'); m.re(ox + 2, oy + 26, 2, 16, '#8a6840'); m.re(ox + 8, oy + 26, 2, 16, '#2a1c12');
+    m.re(ox + 22, oy + 26, 8, 18, '#3e2a18'); m.re(ox + 22, oy + 26, 2, 18, '#6a4a2c'); m.re(ox + 28, oy + 26, 2, 18, '#2a1c12');
+    m.re(ox + 1, oy + 40, 10, 2, '#1a3a28'); m.re(ox + 21, oy + 42, 10, 2, '#1a3a28');
+    m.re(ox + 10, oy + 30, 12, 3, '#5a3a22'); m.re(ox + 10, oy + 30, 12, 1, '#8a6238');
+  }
+}
+function maleKronenDeko(m, x, y, at) {
+  const ox = x * K2, oy = y * K2, hz = hashI(x, y, 61);
+  if (hz < 0.22) {
+    m.re(ox + 22, oy + 18, 7, 6, '#8a5a38'); m.re(ox + 22, oy + 18, 7, 1, '#c4a46a');
+    m.re(ox + 23, oy + 16, 5, 3, '#2e7a44'); m.px(ox + 24, oy + 15, '#6ec86a'); m.px(ox + 26, oy + 16, '#4ea056');
+  } else if (hz < 0.38) {
+    m.re(ox + 4, oy + 20, 9, 6, '#c4b088'); m.re(ox + 5, oy + 21, 7, 4, '#e4d2a4'); m.re(ox + 7, oy + 22, 3, 2, '#8a7048');
+    m.re(ox + 12, oy + 23, 5, 1, '#d8c49a'); m.px(ox + 4, oy + 20, '#8a7048'); m.px(ox + 12, oy + 25, '#a89068');
+  } else if (hz < 0.5) {
+    m.re(ox + 6, oy + 8, 2, 14, '#5a3a22'); m.re(ox + 4, oy + 6, 6, 5, '#f0d878'); m.re(ox + 5, oy + 7, 4, 2, '#fff6c8'); m.re(ox + 4, oy + 10, 6, 1, '#c4a050');
+  }
+  if (at(x, y + 1) === 'C' && hz > 0.4) { m.re(ox + 12, oy + 30, 1, 8, '#2e7a44'); m.px(ox + 13, oy + 34, '#6ec86a'); m.px(ox + 11, oy + 36, '#3e8a48'); }
+}
+function maleBlaetterdach(k, X, at) {
+  const W = k.w * K2, H = k.h * K2, im = X.getImageData(0, 0, W, H), d = im.data;
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+    const c = kronenBodenFarbe(x, y), p = (y * W + x) * 4;
+    d[p] = c[0]; d[p + 1] = c[1]; d[p + 2] = c[2]; d[p + 3] = 255;
+  }
+  X.putImageData(im, 0, 0);
+  const m = malAuf(X, 9);
+  for (let y = 0; y < k.h; y++) for (let x = 0; x < k.w; x++) {
+    const ch = k.z[y][x];
+    if (ch === 'C' || ch === '#') continue;
+    if (ch === 'B') maleLaufsteg(m, x, y, at, true);
+    else if (ch === '=' || ch === ':') {
+      maleLaufsteg(m, x, y, at, false);
+      if (y === 6 && x >= 16 && x <= 23) { m.re(x * K2, y * K2, 32, 2, '#c49a30'); m.re(x * K2, y * K2, 32, 1, '#f4dc88'); for (let i = 4; i < 28; i += 8) { m.px(x * K2 + i, y * K2 + 4, '#e0bc50'); m.px(x * K2 + i + 1, y * K2 + 5, '#f4dc88'); } }
+      if ((x === 16 || x === 23) && y === 6) { m.re(x * K2 + 14, y * K2 - 8, 3, 14, '#5a3a22'); m.re(x * K2 + 12, y * K2 - 14, 7, 7, '#f0d878'); m.re(x * K2 + 13, y * K2 - 13, 5, 2, '#fff6c8'); }
+      if (hashI(x, y, 70) < 0.28) maleKronenDeko(m, x, y, at);
+    }
+    else if ('RWDZH'.includes(ch) || (ch === 'D')) maleBaumdeck(m, x, y, at, ch === 'H' || (ch === 'D' && x >= 16));
+    else if ('nMlSAY'.includes(ch)) maleLaufsteg(m, x, y, at, false);
+  }
+  for (let y = 0; y < k.h; y++) for (let x = 0; x < k.w; x++) {
+    if (k.z[y][x] !== 'C') continue;
+    const ox = x * K2, oy = y * K2;
+    if (at(x, y - 1) === '#') { m.x.fillStyle = 'rgba(8,24,18,0.28)'; m.x.fillRect(ox, oy, 32, 7); }
+    if (at(x - 1, y) === '#') { m.x.fillStyle = 'rgba(8,24,18,0.22)'; m.x.fillRect(ox, oy, 6, 32); }
+  }
 }
 function bodenSchmuck(k, X, at) {
   const m = malAuf(X, 5);
@@ -617,7 +776,7 @@ function fensterMalen(m, fx, fy, art, liste) {
 const HAUS_CACHE = {};
 function hausBild(art, bw, bh, tuer, seed, ort) {
   const key = [art, bw, bh, tuer, seed, ort || ''].join(); if (HAUS_CACHE[key]) return HAUS_CACHE[key];
-  const w = bw * 32 + 24, wh = bh >= 3 ? 52 : 40, h = bh * 32 + (bh >= 3 ? 44 : 38), m = mal(w, h, seed + 3), wu = h - 3, wo = wu - wh, fenster = [], licht = [], tx0 = 12 + tuer * 32 + 5;
+  const w = bw * 32 + 24, wh = bh >= 3 ? 52 : 40, h = bh * 32 + (bh >= 3 ? 44 : 38) + (ort === 'Blätterdach' ? 18 : 0), m = mal(w, h, seed + 3), wu = h - 3 - (ort === 'Blätterdach' ? 18 : 0), wo = wu - wh, fenster = [], licht = [], tx0 = 12 + tuer * 32 + 5;
   if (art === 'zelt') {
     const mx = w / 2, c = formBild(w, h, (x, y) => {
       if (y < 12 || y > wu) return null; const f = Math.pow((y - 10) / (wu - 10), 0.62), hw = (w / 2 - 3) * f; if (Math.abs(x - mx) > hw) return null;
@@ -702,6 +861,11 @@ function hausBild(art, bw, bh, tuer, seed, ort) {
     const heimDach = krone ? 'blatt' : fluss ? (seed % 2 ? 'blatt' : 'stroh') : (seed % 2 ? 'palme' : 'stroh');
     const P = heimDach === 'palme' ? DACH.stroh : DACH[heimDach === 'blatt' ? 'blatt' : 'stroh'];
     if (krone) {
+      m.re(8, wu - 10, w - 16, 12, '#6a4424');
+      for (let q = 0; q < 10; q += 4) { m.re(8, wu - 10 + q, w - 16, 3, q % 8 ? '#c49658' : '#b48448'); m.re(8, wu - 10 + q, w - 16, 1, '#e0b878'); }
+      m.re(10, wu - 2, 7, 16, '#4a3420'); m.re(10, wu - 2, 2, 16, '#8a6840'); m.re(15, wu - 2, 2, 16, '#2a1c12');
+      m.re(w - 18, wu - 2, 7, 18, '#3e2a18'); m.re(w - 18, wu - 2, 2, 18, '#6a4a2c'); m.re(w - 13, wu - 2, 2, 18, '#2a1c12');
+      m.re(18, wu - 6, w - 36, 3, '#5a3a22'); m.re(18, wu - 6, w - 36, 1, '#8a6238');
       m.el(w / 2, wo + wh * 0.48, (w - 26) / 2, wh * 0.54, '#b88850');
       m.el(w / 2, wo + wh * 0.48, (w - 34) / 2, wh * 0.48, '#c4925c');
       for (let y = wo + 6; y < wu - 10; y += 5) m.re(20, y, w - 40, 1, '#8a6238');
@@ -1011,6 +1175,20 @@ function kartenTeile(k) {
     else if (ch === 'M') { const o = mitte(zubehoer('stand'), x, y, 1); o.s = [x * K2 + 16, y * K2 + 30, 16]; d.push(o); }
     else if (ch === 'F') d.push(mitte(zubehoer('zaun', (at(x, y - 1) === 'F' ? 1 : 0) | (at(x + 1, y) === 'F' ? 2 : 0) | (at(x, y + 1) === 'F' ? 4 : 0) | (at(x - 1, y) === 'F' ? 8 : 0)), x, y, 1));
   }
+  if (k.titel === 'Blätterdach') {
+    const stamm = (x, y, hoch) => {
+      const m = mal(16, hoch, x * 9 + y);
+      m.re(3, 0, 10, hoch, '#4a3420'); m.re(3, 0, 3, hoch, '#8a6840'); m.re(11, 0, 2, hoch, '#2a1c12');
+      for (let i = 4; i < hoch - 2; i += 7) { m.re(5, i, 6, 1, '#3e2a18'); m.px(8, i + 2, '#6a4a2c'); }
+      m.re(2, hoch - 3, 12, 3, '#1a3a28');
+      d.push({ y: y * K2 + 30, x: x * K2 + 8, t: y * K2 + 32 - hoch, b: umriss(m.c, '#241810') });
+    };
+    for (let y = 0; y < k.h; y++) for (let x = 0; x < k.w; x++) if ('RWH'.includes(k.z[y][x])) {
+      if (at(x - 1, y) === 'C') stamm(x - 1, y, 36);
+      if (at(x + 1, y) === 'C') stamm(x + 1, y, 32);
+      if (at(x, y + 1) === 'C') stamm(x, y + 1, 30);
+    }
+  }
   if (k.titel === 'Lianenfurt') {
     const lege = (b, x, y, dy) => { const o = mitte(b, x, y, dy); d.push(o); return o; };
     for (const [x, y, v, dx] of [[3, 10, 0, 0], [11, 10, 2, 0], [20, 10, 1, 0]]) if (at(x, y) === '~') { const o = lege(bootBild(v), x, y, 6); o.x += dx; }
@@ -1042,7 +1220,7 @@ function kartenTeile(k) {
   for (const c of boden) {
     const X = c.getContext('2d');
     X.fillStyle = '#5fa84f';
-    for (let y = 0; y < k.h; y++) for (let x = 0; x < k.w; x++) if (k.z[y][x] === '#' && baumTrifftHaus(x, y, 1, kaesten)) X.fillRect(x * K2, y * K2, K2, K2);
+    for (let y = 0; y < k.h; y++) for (let x = 0; x < k.w; x++) if (k.z[y][x] === '#' && baumTrifftHaus(x, y, 1, kaesten)) { if (k.titel === 'Blätterdach') { const c = kronenBodenFarbe(x * K2 + 16, y * K2 + 16); X.fillStyle = 'rgb(' + c[0] + ',' + c[1] + ',' + c[2] + ')'; } X.fillRect(x * K2, y * K2, K2, K2); }
     for (const o of d) if (o.s) {
       const rx = o.s[2], ry = o.s[3] || Math.max(3, Math.round(rx * 0.36));
       X.fillStyle = 'rgba(16,42,40,0.12)';
@@ -1055,7 +1233,7 @@ function kartenTeile(k) {
 }
 function zeichneKarte(X, k, kx, ky, vw, vh, nr, bew, dunkel, danach) {
   baueBaeume(); const kt = kartenTeile(k), sicht = [];
-  if (!k.innen) { X.fillStyle = '#1a4a32'; X.fillRect(0, 0, vw, vh); }
+  if (!k.innen) { X.fillStyle = k.titel === 'Blätterdach' ? '#0a2418' : '#1a4a32'; X.fillRect(0, 0, vw, vh); }
   X.drawImage(kt.boden[kt.boden.length > 1 ? (nr >> 4) % kt.boden.length : 0], -kx, -ky);
   if (k.innen && k.stil === 'halle') {
     for (let i = 0; i < 18; i++) {
