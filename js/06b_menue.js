@@ -35,7 +35,7 @@ function menueTafel(start) {
     zeichne() {
       mb(holzGrund(1), 0, 0); mb(blattEcke(1, 2), 181, 0); mb(blattEcke(2, 3), 0, 118);
       // Ausweis
-      mb(pergament(152, 218, 3), 5, 7); mb(typBuehne('ranke', 60, 68), 11, 13); goldRahmen(10.5, 12.5, 31, 35); ctx.drawImage(figurBild(LOOK.spieler), 0, 0, 34, 44, 17.5, 21, 17, 22);
+      mb(pergament(152, 218, 3), 5, 7); mb(typBuehne('ranke', 60, 68), 11, 13); goldRahmen(10.5, 12.5, 31, 35); ctx.drawImage(figurBild(LOOK.spieler), 0, 0, FIG_W, FIG_H, 18, 20, FIG_W / 2, FIG_H / 2);
       tx(passend(SP.name, 32, 8), 45, 14, { fett: true, c: TINTE }); tx(tageszeit(), 45, 26, { g: 7, c: TINTE2 }); tx(passend(W.karte.titel, 64, 7), 11, 52, { g: 7, c: TINTE }); strich(11, 63, 64);
       [['Marken', SP.geld], ['Zeichen', SP.zeichen.length], ['Spielzeit', Math.floor(min / 60) + ':' + String(min % 60).padStart(2, '0')]].forEach((z, n) => { tx(z[0], 11, 66 + n * 10, { g: 7, c: TINTE2 }); tx(String(z[1]), 75, 66 + n * 10, { g: 7, a: 'right', c: TINTE }); });
       strich(11, 97.5, 64); tx('Chronik', 11, 99, { g: 6, c: TINTE2 }); tx(geb + '/' + WESEN_ANZAHL, 75, 99, { g: 6, a: 'right', c: TINTE }); balken(12, 109, 62, geb / WESEN_ANZAHL, '#d09030');
