@@ -1,0 +1,13 @@
+<!doctype html><meta charset="utf-8"><title>Weltvorschau</title><body style="margin:0;background:#14121c">
+<script src="../js/01_gfx.js"></script><script src="../js/05_welt.js"></script><script src="../js/05b_bilder.js"></script>
+<script>
+// Zeigt eine Karte ohne Spiel: ?karte=farnpfad&rand=3&mass=1
+const P = new URLSearchParams(location.search), id = P.get('karte') || 'farnpfad', rand = +(P.get('rand') || 2), mass = +(P.get('mass') || 1), k = KARTEN[id];
+baueBaeume();
+const c = document.createElement('canvas'); c.width = (k.w + rand * 2) * K2; c.height = (k.h + rand * 2) * K2; c.style.cssText = 'image-rendering:pixelated;width:' + c.width * mass + 'px'; document.body.appendChild(c);
+const X = c.getContext('2d'); X.fillStyle = '#2a6a3c'; X.fillRect(0, 0, c.width, c.height);
+const t0 = performance.now();
+if (typeof zeichneKarte === 'function') zeichneKarte(X, k, -rand * K2, -rand * K2, c.width, c.height, 0, []);
+else { X.drawImage(bodenBild(k)[0], rand * K2, rand * K2); const d = []; for (let y = -rand; y < k.h + rand; y++) for (let x = -rand; x < k.w + rand; x++) { const ch = (y < 0 || x < 0 || y >= k.h || x >= k.w) ? '#' : k.z[y][x]; if (ch === '#') d.push([y, x]); } for (const [y, x] of d) { const b = BAUM[baumNr(x, y)]; X.drawImage(b, (x + rand) * K2 + 16 - (b.width >> 1) + Math.round((hashI(x, y, 3) - 0.5) * 8), (y + rand) * K2 + 30 - b.height + Math.round((hashI(x, y, 4) - 0.5) * 6)); } }
+document.title = 'ms ' + Math.round(performance.now() - t0);
+</script>

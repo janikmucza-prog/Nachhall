@@ -24,7 +24,7 @@ Die Attacken sind vorläufig. Sobald `inhalte/attacken.json` im Format aus `docs
 | `js/03_daten_wesen.js` | Die 386 Kreaturen: Namen, Typen, Baupläne, Werte |
 | `js/04_daten_kampf.js` | Typen, Zustände, Attacken, Gegenstände, Formeln |
 | `js/05_welt.js` | Karten, Figuren, Schilder |
-| `js/05b_bilder.js` | Kacheln 32 x 32, Bäume, Figuren, Kampfhintergrund |
+| `js/05b_bilder.js` | Bilder der Welt: weich geformter Boden, Wald aus großen Bäumen, Häuser, Zubehör, Figuren, Kampfhintergrund |
 | `js/06_spiel.js` | Ablauf: Welt, Kampf, Menüs, Speichern, Ton |
 | `fonts/` | Schrift DotGothic16 (SIL Open Font License) |
 | `inhalte/` | Texte: Chronik, Dialoge, Briefe, später die Attacken |
@@ -34,6 +34,12 @@ Die Attacken sind vorläufig. Sobald `inhalte/attacken.json` im Format aus `docs
 ## Testen
 
 `python3 tools/schnelltest.py` treibt das Spiel Bild für Bild an und prüft Entwicklung, Binden, Halle, Niederlage, Speichern, Trainer, Krämer und Zufallstasten auf allen Karten. `python3 tools/spieltest.py` spielt den Anfang im echten Tempo und legt Bilder in `shots/` ab. Beide brauchen Python mit Playwright und Chrome.
+
+## Karten ansehen und prüfen
+
+`tools/weltvorschau.html?karte=wurzelheim` zeigt eine Karte ohne Spiel. `node tools/kartentest.js` prüft Tore, Figuren, Schilder und ob alles erreichbar ist.
+
+Karten sind Zeichenraster in `js/05_welt.js`. Die Zeichen stehen dort im Kopf erklärt. Häuser entstehen aus zusammenhängenden Feldern `R`, `W` und einer Tür `D`. Welches Haus gemalt wird (Heim, Rasthaus, Krämer, Zelt, Halle), ergibt sich aus dem Ziel der Tür.
 
 ## Kreaturen ansehen
 
