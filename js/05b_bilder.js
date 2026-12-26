@@ -184,7 +184,7 @@ function bodenSchmuck(k, X, at) {
   const m = malAuf(X, 5);
   for (let y = 0; y < k.h; y++) for (let x = 0; x < k.w; x++) {
     const ch = k.z[y][x], ox = x * K2, oy = y * K2, hz = (s) => hashI(x, y, s);
-    if ('.*SlnuqxjFT^'.includes(ch)) {
+    if ('.*SlnuqxjFTE^'.includes(ch)) {
       for (let i = 0; i < 4; i++) { const a = hz(40 + i), b = hz(50 + i); if (a < 0.8) halmBueschel(m, ox + 2 + Math.floor(a * 30), oy + 2 + Math.floor(b * 26), b > 0.8); }
       if (ch === '*') for (let i = 0; i < 7; i++) blume(m, ox + 3 + Math.floor(hz(60 + i) * 26), oy + 3 + Math.floor(hz(70 + i) * 24), Math.floor(hz(80) * 3) + i);
       else if (hz(90) < 0.1) blume(m, ox + 6 + Math.floor(hz(91) * 20), oy + 6 + Math.floor(hz(92) * 18), Math.floor(hz(93) * 5));
@@ -317,6 +317,7 @@ function zubehoer(name, v) {
   else if (name === 'schild') { m = mal(28, 30, 7); kontur = '#2a1c14'; m.re(12, 14, 4, 15, HOLZ[1]); m.re(12, 14, 1, 15, HOLZ[2]); m.re(1, 2, 26, 15, HOLZ[1]); m.re(2, 3, 24, 13, '#d8b47c'); m.re(2, 3, 24, 2, '#f0d49c'); m.re(2, 14, 24, 2, '#b08a56'); m.re(5, 7, 18, 1, '#5e4024'); m.re(5, 10, 13, 1, '#5e4024'); m.re(5, 13, 16, 1, '#7a5a34'); m.px(3, 4, '#f0d060'); m.px(24, 4, '#f0d060'); }
   else if (name === 'fels') { m = mal(34, 30, 8 + (v || 0)); m.el(17, 19, 15, 10, '#5e6058'); m.el(16, 17, 14, 9, '#84867f'); m.el(13, 14, 9, 6, '#a4a69e'); m.el(11, 12, 4, 2.4, '#c8cac2'); m.li(15, 17, 20, 20, '#5e6058'); m.li(20, 20, 23, 19, '#5e6058'); m.li(8, 20, 11, 23, '#5e6058'); m.el(24, 11, 5, 3, '#3a8246'); m.el(23, 10, 3, 2, '#55a052'); m.px(22, 9, '#82c668'); m.el(7, 24, 4, 2, '#3a8246'); m.px(6, 23, '#82c668'); }
   else if (name === 'beutel') { m = mal(32, 32, 9); kontur = '#2a1c14'; const o = malAuf(m.x, 9, m.c); MAL.beutel(o); m.x.clearRect(0, 25, 32, 7); }
+  else if (name === 'brief') { m = mal(24, 22, 12); kontur = '#4a3a2a'; m.re(3, 6, 18, 13, '#f6eeda'); m.re(3, 6, 18, 2, '#fffaf0'); m.re(3, 17, 18, 2, '#d8ccb0'); m.li(3, 6, 12, 13, '#c8b890'); m.li(20, 6, 12, 13, '#c8b890'); m.el(12, 13, 2.6, 2.4, '#3e9a8a'); m.px(11, 12, '#7cd0c0'); m.px(21, 3, '#fff6c8'); m.px(22, 2, '#fff6c8'); m.px(23, 3, '#fff6c8'); m.px(22, 4, '#fff6c8'); m.px(2, 2, '#fff6c8'); }
   else if (name === 'ranken') { m = mal(36, 46, 10); kontur = '#0e2c26'; for (let i = 0; i < 6; i++) { const bx = 3 + i * 6; for (let y = 0; y < 44; y++) { const xx = bx + Math.sin(y * 0.4 + i * 1.7) * 3; m.re(xx, y, 3, 1, '#23683c'); m.px(xx, y, '#56aa55'); if (y % 5 === i % 5) { m.re(xx + 3, y - 1, 4, 3, '#33874a'); m.px(xx + 5, y - 1, '#90d272'); m.re(xx - 4, y + 1, 4, 3, '#33874a'); m.px(xx - 3, y + 1, '#56aa55'); } if (y % 11 === (i * 3) % 11) { m.px(xx + 1, y, '#f8c2ce'); m.px(xx + 2, y + 1, '#de86a0'); } } } }
   else if (name === 'zaun') {                                       // v: Nachbarn als Bits  1 Nord, 2 Ost, 4 Sued, 8 West
     m = mal(32, 34, 11); kontur = '#2a1c14'; const n = v || 0;
@@ -354,6 +355,7 @@ function kartenTeile(k) {
     else if (ch === 'S') { const o = mitte(zubehoer('schild'), x, y, -1); o.s = [x * K2 + 16, y * K2 + 29, 7]; d.push(o); }
     else if (ch === '^') { const o = mitte(zubehoer('fels', (x + y) % 2), x, y, -1); o.s = [x * K2 + 16, y * K2 + 28, 14]; d.push(o); }
     else if (ch === 'T') d.push(mitte(zubehoer('beutel'), x, y, -4));
+    else if (ch === 'E') d.push(mitte(zubehoer('brief'), x, y, -6));
     else if (ch === 'K') d.push(mitte(zubehoer('ranken'), x, y, 2));
     else if (ch === 'F') d.push(mitte(zubehoer('zaun', (at(x, y - 1) === 'F' ? 1 : 0) | (at(x + 1, y) === 'F' ? 2 : 0) | (at(x, y + 1) === 'F' ? 4 : 0) | (at(x - 1, y) === 'F' ? 8 : 0)), x, y, 1));
   }
@@ -400,7 +402,7 @@ function innenBild(k) {
     const ch = k.z[y][x], hash = (x * 73856093 ^ y * 19349663 ^ k.w * 83492791) >>> 0, m = malAuf(X, hash + 1);
     X.save(); X.translate(x * K2, y * K2); X.beginPath(); X.rect(0, 0, K2, K2); X.clip();
     if (ch === '|') MAL.wandInnen(m, at(x, y + 1) !== '|'); else MAL.boden(m);
-    switch (ch) { case 'K': MAL.ranken(m); break; case 'T': MAL.beutel(m); break; case 'P': MAL.pflanze(m, false); break; case 'Q': MAL.pflanze(m, true); break; case 'c': MAL.tresen(m); break; case 'k': MAL.regal(m); break; case 'b': MAL.bett(m); break; case 'm': MAL.matte(m); break; case 'o': MAL.korb(m); break; }
+    switch (ch) { case 'K': MAL.ranken(m); break; case 'T': MAL.beutel(m); break; case 'E': X.drawImage(zubehoer('brief'), 4, 6); break; case 'P': MAL.pflanze(m, false); break; case 'Q': MAL.pflanze(m, true); break; case 'c': MAL.tresen(m); break; case 'k': MAL.regal(m); break; case 'b': MAL.bett(m); break; case 'm': MAL.matte(m); break; case 'o': MAL.korb(m); break; }
     X.restore();
   }
   for (let y = 1; y < k.h; y++) for (let x = 0; x < k.w; x++) { const o = k.z[y - 1][x], ch = k.z[y][x]; if ((o === '|' && ch !== '|') || (o === 'c' && ch === '_')) { X.fillStyle = 'rgba(20,24,40,0.22)'; X.fillRect(x * K2, y * K2, K2, 5); X.fillStyle = 'rgba(20,24,40,0.12)'; X.fillRect(x * K2, y * K2 + 5, K2, 4); } }

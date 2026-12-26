@@ -2,6 +2,8 @@
 
 Diese Datei legt fest, wie die 330 Attacken aus dem Dokument „Attacken und Typen“ gespeichert werden, damit das Spiel sie ohne Nacharbeit laden und ausführen kann.
 
+Wie das Spiel jeden Baustein ausführt, steht in `docs/kampfregeln.md`.
+
 ## Speicherort
 
 Alle Attacken stehen in **einer** Datei:

@@ -3,12 +3,8 @@
 // NACHHALL  -  Kampfdaten: Typentabelle, Zustaende, Attacken, Items, Gemuet
 // Typen und Raster nach dem Dokument "Attacken und Typen".
 // ===================================================================
-const TYP_STARK = {
-  glut: ['ranke', 'frost', 'schatten'], flut: ['glut', 'fels'], ranke: ['flut', 'funke'], fels: ['glut', 'funke', 'schwarm'],
-  sturm: ['moder', 'schwarm', 'schall'], funke: ['flut', 'sturm', 'erz'], frost: ['sturm', 'ranke'], moder: ['kraft', 'flut'],
-  kraft: ['fels', 'erz', 'frost'], schall: ['traum', 'erz'], licht: ['schatten', 'moder'], schatten: ['traum', 'schall'],
-  traum: ['kraft', 'licht'], erz: ['frost', 'licht', 'fels'], schwarm: ['ranke', 'traum', 'licht'],
-};
+// Typentabelle aus inhalte/typen.json (ueber js/00_inhalte.js)
+const TYP_STARK = {}; for (const t of TYPEN) { if (!INHALT.typen[t]) throw new Error('Typ fehlt in inhalte/typen.json: ' + t); TYP_STARK[t] = INHALT.typen[t].stark; }
 // Wirkung einer Attacke vom Typ a auf ein Ziel mit Typ d: 2 stark, 0.5 wenn d gegen a stark ist oder gleicher Typ
 function typWirkung1(a, d) {
   if (a === 'schlicht' || !TYP_STARK[a]) return 1;
@@ -18,7 +14,7 @@ function typWirkung1(a, d) {
 }
 function typWirkung(a, t1, t2) { return typWirkung1(a, t1) * (t2 ? typWirkung1(a, t2) : 1); }
 
-const TYP_ZUSTAND = { glut: 'brand', flut: 'durchnaesst', ranke: 'umrankt', fels: 'geroell', sturm: 'rueckenwind', funke: 'starre', frost: 'frostbiss', moder: 'faeule', kraft: 'durchbruch', schall: 'droehnen', licht: 'geblendet', schatten: 'furcht', traum: 'schlaf', erz: 'ruestung', schwarm: 'gewimmel' };
+const TYP_ZUSTAND = {}; for (const t of TYPEN) TYP_ZUSTAND[t] = INHALT.typen[t].zustand;
 const ZUSTAND_NAME = { brand: 'Brand', durchnaesst: 'Nass', umrankt: 'Umrankt', starre: 'Starre', frostbiss: 'Frostbiss', faeule: 'Fäule', droehnen: 'Dröhnen', geblendet: 'Geblendet', furcht: 'Furcht', schlaf: 'Schlaf', gewimmel: 'Gewimmel' };
 const ZUSTAND_TEXT = {
   brand: 'steht in Brand', durchnaesst: 'ist durchnässt', umrankt: 'ist umrankt', starre: 'ist starr', frostbiss: 'hat Frostbiss', faeule: 'wird von Fäule befallen',
@@ -30,67 +26,59 @@ const WERT_NAME = { angriff: 'Angriff', verteidigung: 'Verteidigung', spezangrif
 const WERT_KURZ = ['KP', 'Angr', 'Vert', 'SpAn', 'SpAb', 'Tempo'];
 const WERT_IDX = { angriff: 1, verteidigung: 2, spezangriff: 3, spezabwehr: 4, tempo: 5 };
 
-// ---------- Vorlaeufige Attacken, bis inhalte/attacken.json vorliegt (gleiches Format) ----------
-let ATTACKEN = {};
-(function baueVorlaeufig() {
-  const add = (o) => { ATTACKEN[o.id] = Object.assign({ prio: 0, ziel: 'gegner', effekte: [], anim: {} }, o); };
-  const KURZ = { schwarm: 'Schwarm', schatten: 'Schatten' };
-  for (const t of TYPEN) {
-    const N = TYP_NAME[t], z = TYP_ZUSTAND[t], eigen = EIGEN_ZUSTAND.includes(z);
-    add({ id: t + '_01', name: N + 'splitter', typ: t, art: 'koerperlich', staerke: 40, genauigkeit: 100, einsaetze: 30, platz: 'koerper_leicht', anim: { bewegung: 'vorstoss', form: 'splitter', treffer: 'aufblitzen' } });
-    add({ id: t + '_02', name: N + 'schnitt', typ: t, art: 'koerperlich', staerke: 65, genauigkeit: 100, einsaetze: 20, platz: 'koerper_mittel', anim: { bewegung: 'sprung', form: 'schnitt', treffer: 'wackeln' } });
-    add({ id: t + '_03', name: N + 'sturz', typ: t, art: 'koerperlich', staerke: 90, genauigkeit: 95, einsaetze: 15, platz: 'koerper_stark', anim: { bewegung: 'sprung', form: 'bodenriss', treffer: 'beben' } });
-    add({ id: t + '_05', name: N + 'hauch', typ: t, art: 'speziell', staerke: 40, genauigkeit: 100, einsaetze: 30, platz: 'spezial_leicht', anim: { bewegung: 'aufleuchten', form: 'kugel', treffer: 'aufblitzen' } });
-    add({ id: t + '_06', name: N + 'welle', typ: t, art: 'speziell', staerke: 65, genauigkeit: 100, einsaetze: 20, platz: 'spezial_mittel', anim: { bewegung: 'aufleuchten', form: 'welle', treffer: 'einfaerben' } });
-    add({ id: t + '_07', name: N + 'strahl', typ: t, art: 'speziell', staerke: 90, genauigkeit: 95, einsaetze: 15, platz: 'spezial_stark', anim: { bewegung: 'aufladen', form: 'strahl', treffer: 'beben' } });
-    add({ id: t + '_09', name: N + 'blitz'.replace('blitz', t === 'funke' ? 'zucken' : 'huschen'), typ: t, art: 'koerperlich', staerke: 40, genauigkeit: 100, einsaetze: 25, prio: 1, platz: 'erstschlag', anim: { bewegung: 'vorstoss', form: 'schnitt', treffer: 'aufblitzen' } });
-    if (!eigen) add({ id: t + '_11', name: N + 'ring', typ: t, art: 'speziell', staerke: 55, genauigkeit: 100, einsaetze: 20, platz: 'effekt_zustand', effekte: [{ was: 'zustand', wert: z, chance: 30 }], anim: { bewegung: 'aufleuchten', form: 'ring', treffer: 'einfaerben' } });
-    else add({ id: t + '_11', name: N + 'ring', typ: t, art: 'speziell', staerke: 55, genauigkeit: 100, einsaetze: 20, platz: 'effekt_wert', effekte: [{ was: 'wert', wert: t === 'sturm' ? 'tempo' : 'verteidigung', stufen: -1, wen: 'gegner', chance: 30 }], anim: { bewegung: 'aufleuchten', form: 'ring', treffer: 'einfaerben' } });
-    add({ id: t + '_13', name: N + 'sog', typ: t, art: 'speziell', staerke: 50, genauigkeit: 100, einsaetze: 15, platz: 'effekt_saugen', effekte: [{ was: 'saugen', prozent: 50 }], anim: { bewegung: 'aufleuchten', form: 'wirbel', treffer: 'einfaerben' } });
-    if (!eigen) add({ id: t + '_14', name: N + 'wolke', typ: t, art: 'zustand', staerke: 0, genauigkeit: z === 'schlaf' ? 70 : 85, einsaetze: 15, platz: 'zustand_typ', effekte: [{ was: 'zustand', wert: z, chance: 100 }], anim: { bewegung: 'schuetteln', form: 'wolke' } });
-    add({ id: t + '_15', name: N + 'mut', typ: t, art: 'zustand', staerke: 0, genauigkeit: 100, einsaetze: 20, ziel: 'selbst', platz: 'zustand_staerken', effekte: [{ was: 'wert', wert: ['kraft', 'fels', 'erz', 'schwarm', 'glut'].includes(t) ? 'angriff' : ['sturm', 'funke'].includes(t) ? 'tempo' : 'spezangriff', stufen: 1, wen: 'selbst', chance: 100 }], anim: { bewegung: 'aufladen', form: 'ring' } });
-  }
-  add({ id: 'schlicht_01', name: 'Rempler', typ: 'schlicht', art: 'koerperlich', staerke: 40, genauigkeit: 100, einsaetze: 30, platz: 'schaden', anim: { bewegung: 'vorstoss', form: 'schnitt', treffer: 'wackeln' } });
-  add({ id: 'schlicht_02', name: 'Wuchtschlag', typ: 'schlicht', art: 'koerperlich', staerke: 65, genauigkeit: 100, einsaetze: 20, platz: 'schaden', anim: { bewegung: 'sprung', form: 'schnitt', treffer: 'wackeln' } });
-  add({ id: 'schlicht_05', name: 'Stupser', typ: 'schlicht', art: 'speziell', staerke: 40, genauigkeit: 100, einsaetze: 30, platz: 'schaden', anim: { bewegung: 'aufleuchten', form: 'kugel', treffer: 'aufblitzen' } });
-  add({ id: 'schlicht_09', name: 'Fixieren', typ: 'schlicht', art: 'zustand', staerke: 0, genauigkeit: 100, einsaetze: 30, platz: 'wert', effekte: [{ was: 'wert', wert: 'verteidigung', stufen: -1, wen: 'gegner', chance: 100 }], anim: { bewegung: 'schuetteln', form: 'ring' } });
-  add({ id: 'schlicht_10', name: 'Brummeln', typ: 'schlicht', art: 'zustand', staerke: 0, genauigkeit: 100, einsaetze: 30, platz: 'wert', effekte: [{ was: 'wert', wert: 'angriff', stufen: -1, wen: 'gegner', chance: 100 }], anim: { bewegung: 'schuetteln', form: 'welle' } });
-  add({ id: 'schlicht_15', name: 'Verschnaufen', typ: 'schlicht', art: 'zustand', staerke: 0, genauigkeit: 100, einsaetze: 10, ziel: 'selbst', platz: 'hilfe', effekte: [{ was: 'heilen', prozent: 50, wen: 'selbst' }], anim: { bewegung: 'aufladen', form: 'ring' } });
-  add({ id: 'schlicht_27', name: 'Zappeln', typ: 'schlicht', art: 'koerperlich', staerke: 40, genauigkeit: 100, einsaetze: 99, platz: 'notfall', effekte: [{ was: 'rueckstoss', prozent: 25 }], anim: { bewegung: 'schuetteln', form: 'schnitt', treffer: 'wackeln' } });
-})();
-// Fertige Attackenliste (Format docs/attacken_format.md) uebernehmen
+// ---------- Attacken aus inhalte/attacken.json (ueber js/00_inhalte.js), Format siehe docs/attacken_format.md ----------
+let ATTACKEN = {}, PLATZ = {};
 function ladeAttacken(liste) {
   if (!Array.isArray(liste) || liste.length < 50) return false;
-  const neu = {};
-  for (const a of liste) { if (!a || !a.id || !a.name || !a.typ) continue; neu[a.id] = Object.assign({ prio: 0, ziel: 'gegner', effekte: [], anim: {}, genauigkeit: 100, einsaetze: 20, staerke: 0 }, a); }
-  if (!neu.schlicht_27) neu.schlicht_27 = ATTACKEN.schlicht_27;
-  ATTACKEN = neu; return true;
+  const neu = {}, platz = {};
+  for (const a of liste) { if (!a || !a.id || !a.name || !a.typ) continue; neu[a.id] = Object.assign({ prio: 0, ziel: 'gegner', effekte: [], anim: {}, genauigkeit: 100, einsaetze: 20, staerke: 0 }, a); const key = a.typ + ':' + a.platz + (a.typ === 'schlicht' ? ':' + a.art : ''); if (!platz[key]) platz[key] = []; platz[key].push(a.id); }
+  ATTACKEN = neu; PLATZ = platz; for (const k in LERN_CACHE) delete LERN_CACHE[k]; return true;
 }
+const LERN_CACHE = {};
+ladeAttacken(INHALT.attacken);
+// Signaturattacken: nur fuer festgelegte Arten (inhalte/signaturen.json)
+const SIGNATUR = {}; for (const id in INHALT.signaturen) for (const n of INHALT.signaturen[id]) (SIGNATUR[n] = SIGNATUR[n] || []).push(id);
 
-// Lernliste einer Art: vor allem eigene Typen, dazu schlichte Attacken
+// Lernliste einer Art nach dem Dokument: bis Level 60 etwa alle fuenf Level eine Attacke, die meisten aus den eigenen Typen,
+// dazu eine fremde, die gegen einen Schwaechetyp stark ist, und nie eine aus einem Typ, gegen den die Art schwach ist.
+function schwaechen(w) { return TYPEN.filter(t => typWirkung(t, w.t1, w.t2) > 1); }
+function nebentyp(w) {
+  const schwach = schwaechen(w), kand = TYPEN.filter(t => t !== w.t1 && t !== w.t2 && !schwach.includes(t) && TYP_STARK[t].some(z => schwach.includes(z)));
+  if (!kand.length) return null;
+  kand.sort((a, b) => TYP_STARK[b].filter(z => schwach.includes(z)).length - TYP_STARK[a].filter(z => schwach.includes(z)).length || hashStr(a + w.fam) - hashStr(b + w.fam));
+  return kand[0];
+}
 function lernliste(w) {
-  const koerp = w.basis[1] >= w.basis[3];
-  const von = (typ, platz) => Object.values(ATTACKEN).find(a => a.typ === typ && a.platz === platz);
-  const erste = (typ, plaetze) => { for (const p of plaetze) { const a = von(typ, p); if (a) return a.id; } return null; };
-  const t1 = w.t1, t2 = w.t2 || w.t1, L = [];
+  if (LERN_CACHE[w.nr]) return LERN_CACHE[w.nr];
+  const koerp = w.basis[1] >= w.basis[3], t1 = w.t1, t2 = w.t2, L = [];
+  const erste = (typ, plaetze) => { for (const p of plaetze) { const ids = PLATZ[typ + ':' + p]; if (ids) return ids[0]; } return null; };
   const push = (lv, id) => { if (id && !L.some(e => e[1] === id)) L.push([lv, id]); };
-  const leicht = koerp ? ['koerper_leicht', 'spezial_leicht'] : ['spezial_leicht', 'koerper_leicht'];
-  const mittel = koerp ? ['koerper_mittel', 'spezial_mittel'] : ['spezial_mittel', 'koerper_mittel'];
-  const stark = koerp ? ['koerper_stark', 'spezial_stark'] : ['spezial_stark', 'koerper_stark'];
-  push(1, Object.values(ATTACKEN).find(a => a.typ === 'schlicht' && a.platz === 'schaden' && a.art === (koerp ? 'koerperlich' : 'speziell')).id);
-  push(1, erste('schlicht', ['wert']));
-  push(4, erste(t1, leicht));
-  push(8, erste(t2, w.t2 ? leicht : leicht.slice().reverse()));
-  push(12, erste(t1, ['effekt_zustand', 'effekt_wert']));
-  push(16, erste(t1, ['erstschlag']));
-  push(20, erste(t1, mittel));
-  push(24, erste(t1, ['zustand_typ', 'zustand_staerken']));
-  push(28, erste(t2, w.t2 ? mittel : ['effekt_saugen']));
-  push(33, erste(t1, ['zustand_staerken', 'schutz_hilfe']));
-  push(38, erste(t1, stark));
-  push(44, erste(t2, w.t2 ? stark : ['mehrfach', 'effekt_saugen']));
-  push(50, erste(t1, koerp ? ['koerper_gewaltig'] : ['spezial_gewaltig']));
-  return L.sort((a, b) => a[0] - b[0]);
+  const art = (stufe) => koerp ? ['koerper_' + stufe, 'spezial_' + stufe] : ['spezial_' + stufe, 'koerper_' + stufe];
+  const schlicht = (platz, a) => (PLATZ['schlicht:' + platz + ':' + a] || []).map(id => ATTACKEN[id]);
+  const sSchaden = schlicht('schaden', koerp ? 'koerperlich' : 'speziell').sort((a, b) => a.staerke - b.staerke), sWert = schlicht('wert', 'zustand');
+  push(1, sSchaden[0] && sSchaden[0].id);
+  push(1, sWert.length ? sWert[w.fam % sWert.length].id : null);
+  push(4, erste(t1, art('leicht')));
+  push(8, t2 ? erste(t2, art('leicht')) : erste(t1, art('leicht').reverse()));
+  push(12, erste(t1, w.fam % 2 ? ['effekt_wert', 'zustand_typ'] : ['zustand_typ', 'effekt_wert']));
+  push(16, erste(t1, w.basis[5] >= 60 ? ['erstschlag', 'mehrfach'] : ['mehrfach', 'erstschlag']));
+  push(20, erste(t1, art('mittel')));
+  const nt = nebentyp(w); push(25, nt ? erste(nt, art('mittel')) : sSchaden[1] && sSchaden[1].id);
+  push(30, erste(t1, ['zustand_staerken']));
+  push(35, t2 ? erste(t2, art('mittel')) : erste(t1, ['effekt_zustand', 'effekt_saugen']));
+  push(40, erste(t1, art('stark')));
+  push(45, erste(t1, [['schutz_schild'], ['schutz_hilfe'], ['zustand_feld']][w.fam % 3]));
+  push(50, t2 ? erste(t2, art('stark')) : erste(t1, ['effekt_saugen', 'effekt_zustand']));
+  push(60, erste(t1, art('gewaltig')));
+  for (const id of SIGNATUR[w.name] || []) push(w.tier === 'g' || w.tier === 'y' ? 1 : 52, id);
+  L.sort((a, b) => a[0] - b[0]); LERN_CACHE[w.nr] = L; return L;
+}
+// Bei jeder Entwicklung erinnert sich die Kreatur an eine Attacke, die nicht auf der Lernliste steht
+function entwicklungsAttacke(w) {
+  const hat = new Set(lernliste(w).map(e => e[1])), koerp = w.basis[1] >= w.basis[3];
+  const wunsch = w.k >= 2 || w.k === w.n - 1 ? [koerp ? 'spezial_stark' : 'koerper_stark', 'schutz_schild', 'zustand_feld', 'schutz_hilfe'] : ['effekt_saugen', 'effekt_zustand', 'mehrfach', 'erstschlag', 'effekt_wert'];
+  for (const p of wunsch) for (const t of [w.t1, w.t2]) { const ids = t && PLATZ[t + ':' + p]; if (ids && !hat.has(ids[0])) return ids[0]; }
+  return null;
 }
 
 // ---------- Gemuet: 25 Stueck, eines hebt, eines senkt um 10 Prozent ----------

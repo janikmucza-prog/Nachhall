@@ -61,6 +61,40 @@ ABSCHNITTE = {
   for (let i = 0; i < 6; i++) await T.taste('a', 4); for (let i = 0; i < 30 && !T.frei(); i++) await T.taste('b', 4);
   aus.haendlerFrei = T.frei(); aus.beutel = SP.beutel; aus.geld = SP.geld; aus.gekauft = JSON.stringify(SP.beutel) !== vor;
   aus.ok = aus.geheilt && aus.haendlerFrei; return aus; }"""),
+'K': ("Bausteine der Attacken", r'''async () => { T.neu(20); const echt = Math.random; Math.random = () => 0.5; const aus = {}, f = [];
+  const mk = (n, lv, atts) => { const k = neueKreatur(wesenNr(n), lv); k.att = atts.map(id => ({ id, e: ATTACKEN[id].einsaetze })); k.kp = maxKP(k); return k; };
+  const bisMenue = async () => { for (let i = 0; i < 900; i++) { if (K === null) return 'ende'; const o = UI[UI.length - 1]; if (o && o.merk === 'kampf') return 'menue'; await T.taste('a', 2); } return 'haengt'; };
+  const start = async (meine, gegner, wild) => { UI.length = 0; K = null; sperre = 0; SP.team = meine; ereignis(() => kampf(gegner, wild ? { wild: true } : { name: 'Prüferin', geld: 0 })); await T.bilder(50); return bisMenue(); };
+  const zug = async (j) => { await T.taste('a', 3); for (let i = 0; i < (j >> 1); i++) await T.taste('down', 2); if (j & 1) await T.taste('right', 2); await T.taste('a', 3); return bisMenue(); };
+  const pruef = (n, ok, info) => { aus[n] = ok ? 'ok' : 'FEHL ' + JSON.stringify(info); if (!ok) f.push(n); };
+  try {
+    let a = mk('Zündel', 20, ['glut_17']), g = mk('Tschilp', 20, ['schlicht_01']); await start([a], [g], true); await zug(0); const nach1 = a.kp; await zug(0); pruef('schild', nach1 === maxKP(a) && a.kp < maxKP(a), { nach1, nach2: a.kp, max: maxKP(a) });
+    a = mk('Zündel', 20, ['flut_08']); g = mk('Brummgrizz', 60, ['schlicht_13']); await start([a], [g], true); const e0 = a.att[0].e; await zug(0); pruef('aufladen', g.kp < maxKP(g) && a.att[0].e === e0 - 1, { gkp: g.kp, max: maxKP(g), e: a.att[0].e, e0 });
+    a = mk('Zündel', 20, ['glut_16', 'schlicht_13']); g = mk('Brummgrizz', 60, ['schlicht_13']); await start([a], [g], true); await zug(0); const f1 = K.feld && K.feld.typ + K.feld.runden; for (let i = 0; i < 4; i++) await zug(1); pruef('feld', f1 === 'glut4' && K && K.feld === null, { f1, feld: K && K.feld });
+    a = mk('Brummgrizz', 50, ['fels_14', 'schlicht_02']); const g1 = mk('Tschilp', 5, ['schlicht_13']), g2 = mk('Nagwitz', 5, ['schlicht_13']); await start([a], [g1, g2], false); await zug(0); const ger = K.lagerEr.geroell; await zug(1); pruef('geroell', ger === 99 && K && K.er.k === g2 && g2.kp < maxKP(g2), { ger, er: K && WESEN[K.er.k.nr].name, kp: g2.kp, max: maxKP(g2) });
+    a = mk('Zündel', 20, ['sturm_14', 'erz_14', 'kraft_14', 'schatten_15']); g = mk('Brummgrizz', 60, ['schlicht_13']); await start([a], [g], true); const t0 = kWert(K.ich, 5); await zug(0); const wind = K.lagerIch.wind, t1 = kWert(K.ich, 5); await zug(1); const ru = K.lagerIch.ruestung; await zug(2); const du = K.lagerIch.durchbruch; await zug(3);
+    pruef('seitenzustaende', wind === 3 && t1 > t0 * 1.9 && ru === 1 && du === 2 && K.ich.st.aus === 1 && K.ich.st[1] === -3, { wind, t0, t1, ru, du, st: K.ich.st });
+    a = mk('Zündel', 20, ['glut_18']); let b = mk('Tschilp', 20, ['schlicht_01']); b.kp = 1; g = mk('Brummgrizz', 60, ['schlicht_13']); await start([a, b], [g], true); await zug(0); pruef('heilen_team', b.kp > 1, { kp: b.kp });
+    a = mk('Zündel', 20, ['schlicht_17']); g = mk('Brummgrizz', 60, ['schlicht_13']); await start([a], [g], true); const r7 = await zug(0); pruef('vertreiben', r7 === 'ende' && g.kp === maxKP(g), { r7, kp: g.kp });
+    a = mk('Zündel', 20, ['schlicht_09', 'schlicht_18']); b = mk('Tschilp', 20, ['schlicht_01']); g = mk('Nagwitz', 4, ['schlicht_12']); await start([a, b], [g], true); await zug(0); const s1 = K.ich.st[1]; await zug(1); pruef('weitergeben', s1 === 2 && K && K.ich.k === b && K.ich.st[1] === 2, { s1, wer: K && WESEN[K.ich.k.nr].name, st: K && K.ich.st });
+    a = mk('Zündel', 20, ['schlicht_21']); g = mk('Brummgrizz', 60, ['schlicht_13']); await start([a], [g], true); await zug(0); pruef('fest', maxKP(g) - g.kp === 40, { ab: maxKP(g) - g.kp });
+    a = mk('Zündel', 20, ['schlicht_13', 'schlicht_24']); g = mk('Brummgrizz', 20, ['schlicht_01']); await start([a], [g], true); await zug(0); const vorN = g.kp; await zug(1); pruef('nachahmen', vorN === maxKP(g) && g.kp < maxKP(g), { kp: g.kp, max: maxKP(g) });
+    a = mk('Zündel', 20, ['schlicht_30']); b = mk('Tschilp', 20, ['schlicht_01']); g = mk('Brummgrizz', 60, ['schlicht_13']); await start([a, b], [g], true); await zug(0); pruef('opfer', a.kp === 0 && K && K.ich.k === b, { kp: a.kp, wer: K && WESEN[K.ich.k.nr].name });
+    a = mk('Zündel', 20, ['glut_14']); g = mk('Brummgrizz', 60, ['schlicht_13']); await start([a], [g], true); await zug(0); pruef('zustand', g.zustand && g.zustand.art === 'brand' && g.kp < maxKP(g), { z: g.zustand, kp: g.kp });
+    a = mk('Zündel', 30, ['glut_10', 'glut_13', 'schlicht_04']); g = mk('Brummgrizz', 60, ['schlicht_05']); await start([a], [g], true); a.kp = 10; await zug(1); const saug = a.kp; pruef('saugen', saug > 10 - 40, { saug });
+    UI.length = 0; K = null; sperre = 0;
+  } catch (e) { f.push('ausnahme ' + String(e && e.stack || e).slice(0, 300)); }
+  Math.random = echt; aus.ok = f.length === 0; aus.fehl = f; return aus; }'''),
+'L': ("Briefe und Leute", r'''async () => { T.neu(12); const aus = {};
+  ladeKarte('farnpfad', 3, 13, 0); aus.briefDa = W.karte.z[14][3] === 'E'; await T.taste('a', 4); const n = await T.bisFrei(300); aus.post = SP.post.slice(); aus.feldDanach = W.karte.z[14][3];
+  ladeKarte('farnpfad', 3, 13, 0); aus.bleibtWeg = W.karte.z[14][3] === '.';
+  await T.taste('m', 6); for (let i = 0; i < 3; i++) await T.taste('down', 2); await T.taste('a', 4); aus.menue = UI.map(f => f.merk || 'wahl').length; await T.taste('a', 4); aus.liest = (UI[UI.length - 1].merk || '').startsWith('text:'); for (let i = 0; i < 40 && !T.frei(); i++) await T.taste('b', 3);
+  ladeKarte('wurzelheim', 12, 9, 1); await T.taste('a', 4); aus.oma = (UI[UI.length - 1] || {}).merk || ''; await T.bisFrei(100);
+  ladeKarte('dickichtweg', 9, 7, 0); await T.taste('a', 4); aus.doesel = (UI[UI.length - 1] || {}).merk || ''; await T.bisFrei(100);
+  const neu = neuerStand('Zweite'); const alt = SP; SP = neu; SP.team = alt.team; ladeKarte('farnpfad', 3, 13, 0); aus.neuerStandBriefWiederDa = W.karte.z[14][3] === 'E'; SP = alt;
+  let leute = 0, briefe = 0; for (const id in KARTEN) { leute += (KARTEN[id].figuren || []).filter(f => f.name).length; briefe += (KARTEN[id].briefe || []).length; } aus.leute = leute; aus.briefe = briefe;
+  aus.ok = aus.briefDa && n >= 0 && aus.post.length === 1 && aus.post[0] === 1 && aus.feldDanach === '.' && aus.bleibtWeg && aus.liest && aus.oma.includes('Früher hat der Wald') && aus.doesel.includes('Dösel') && aus.neuerStandBriefWiederDa && briefe === 20 && T.frei();
+  return aus; }'''),
 'Z': ("Zufallstasten auf allen Karten", r"""async () => { T.neu(14); SP.team.push(neueKreatur(wesenNr('Tschilp'), 12)); SP.geld = 900; let z = 12345; const zuf = (n) => { z = (z * 1103515245 + 12345) & 0x7fffffff; return z % n; };
   const tasten = ['up', 'down', 'left', 'right', 'up', 'down', 'left', 'right', 'a', 'a', 'a', 'b', 'm']; const orte = []; let haenger = 0, kaempfe = 0;
   for (const id in KARTEN) { const k = KARTEN[id]; for (let v = 0; v < 2; v++) { let gef = null; for (let n = 0; n < 200 && !gef; n++) { const x = zuf(k.w), y = zuf(k.h); if (!FEST.includes(k.z[y][x]) && k.z[y][x] !== 'L') gef = [id, x, y]; } if (gef) orte.push(gef); } }

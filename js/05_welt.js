@@ -3,9 +3,9 @@
 // NACHHALL  -  Welt: Kacheln, Figuren, Karten der ersten Region (Grünwirr, Anfang)
 // ===================================================================
 const TS = 16;
-const FEST = '#~^WRSFKPkc|ZHobTlwnuqxj';  // nicht begehbar
+const FEST = '#~^WRSFKPkc|ZHobTlwnuqxjE';  // nicht begehbar
 // Zeichen draussen: # Baum  . Wiese  , hohes Gras  = Weg  : Pflaster  ~ Wasser  B Steg  * Blumen  L Absatz  S Schild  T Fund  K Ranken  ^ Fels
-//   R W D Haus mit Tuer  Z Zelt  H Halle  F Zaun  l Laterne  w Brunnen  n Bank  u Busch  q Stumpf  x Kiste und Fass  j Briefkasten
+//   R W D Haus mit Tuer  Z Zelt  H Halle  F Zaun  l Laterne  w Brunnen  n Bank  u Busch  q Stumpf  x Kiste und Fass  j Briefkasten  E Brief von Ilva (wird gesetzt)
 const LOOK = {
   spieler: { haar: '#3a2a1c', hemd: '#e0a030', hose: '#4a5a8a', hut: '#c85040' },
   bo: { haar: '#d8a038', hemd: '#3a8a6a', hose: '#5a4630' },
@@ -15,6 +15,12 @@ const LOOK = {
   heilerin: { haar: '#30281c', hemd: '#f4f0e0', hose: '#c86a4a', lang: true }, kraemer: { haar: '#8a5f38', hemd: '#c8a030', hose: '#5a4630', hut: '#5a3c22' },
   sammler: { haar: '#5a3c22', hemd: '#8a5ac8', hose: '#3a4a78', hut: '#e8dcc0' }, leise: { haar: '#2a2a3a', hemd: '#4a4a5a', hose: '#2a2a3a', hut: '#3a3a4a' },
   imme: { haar: '#30281c', hemd: '#e0a030', hose: '#30281c', lang: true }, schueler: { haar: '#8a5f38', hemd: '#e0c040', hose: '#30281c' },
+  oma: { haar: '#dcdcd4', hemd: '#8a6aa0', hose: '#5a4a6a', lang: true }, opa: { haar: '#c8c8c0', hemd: '#6a7a5a', hose: '#4a4038', hut: '#8a7a5a' },
+  junge: { haar: '#5a3c22', hemd: '#e07a3a', hose: '#4a5a8a' }, maedchen: { haar: '#b0522e', hemd: '#f0c040', hose: '#8a4a6a', lang: true },
+  baeuerin: { haar: '#8a5f38', hemd: '#5aa06a', hose: '#6a5a40', lang: true, hut: '#e8d48a' }, koch: { haar: '#30281c', hemd: '#f4f0e8', hose: '#5a5a62', hut: '#ffffff' },
+  bote: { haar: '#5a3c22', hemd: '#4a6aa8', hose: '#3a3a4a', hut: '#3a4a78' }, haendlerin: { haar: '#30281c', hemd: '#b8486a', hose: '#5a3a4a', lang: true },
+  wanderer: { haar: '#8a5f38', hemd: '#7a8a4a', hose: '#5a4630', hut: '#6a5a3a' }, fischer: { haar: '#6a6a6a', hemd: '#3e7a9a', hose: '#4a5a5a', hut: '#e8dcc0' },
+  dame: { haar: '#e0b050', hemd: '#7a5ac8', hose: '#4a3a6a', lang: true }, handwerker: { haar: '#30281c', hemd: '#a86a3a', hose: '#4a4038' },
 };
 
 // ---------- Karten ----------
@@ -27,8 +33,7 @@ const KARTEN = {
     tore: [[4, 4, 'haus_spieler', 4, 5], [17, 4, 'haus_bo', 4, 5], [21, 9, 'zelt', 4, 5], [8, 19, 'farnpfad', 8, 1]],
     schilder: { '3,11': 'WURZELHEIM. Zwischen den Wurzeln ist Platz für alle.' },
     figuren: [
-      { id: 'oma', x: 12, y: 8, look: 'alt', dir: 2, text: ['Früher hat der Wald nachts gesungen.', 'Oder ich war jünger. Eins von beiden.'] },
-      { id: 'kind1', x: 13, y: 13, look: 'kind', dir: 3, text: ['Im Farn wackelt es! Wenn du hinläufst, kommt was raus.', 'Manche laufen weg. Die sind die besten.'] },
+            { id: 'kind1', x: 13, y: 13, look: 'kind', dir: 3, text: ['Im hohen Gras raschelt es manchmal. Man sieht nicht, wer drin sitzt.', 'Wenn du hingehst, springt es heraus. Wenn du nicht willst, geh außen herum.'] },
       { id: 'wache', x: 8, y: 18, look: 'mann', dir: 1, fn: 'wacheWurzelheim' },
     ],
   },
@@ -43,10 +48,9 @@ const KARTEN = {
   },
   farnpfad: {
     titel: 'Farnpfad', musik: 'weg',
-    z: ['########=###########', '#.......=..........#', '#..,,,..=..,,,,....#', '#..,,,..=..,,,,..#.#', '#..,,,..=....,,..#.#', '#.......===......#.#', '####..#...=..###.#.#', '#......#..=..#S....#', '#.,,,..#..=..#######', '#.,,,,....=........#', '#.,,,,....=..,,,,..#', '#.........=..,,,,..#', '#LLLLLL...=..,,,...#', '#.........=........#', '#..T......=....*...#', '#####.....=..#######', '#.........=........#', '#..,,,,...=...,,,..#', '#..,,,,...=...,,,..#', '#.........=........#', '#....======........#', '#....=.............#', '#....=....*........#', '#....=.............#', '#####=##############'],
+    z: ['########=###########', '#.......=..........#', '#..,,,..=..,,,,....#', '#..,,,..=..,,,,..#.#', '#..,,,..=....,,..#.#', '#.......===......#.#', '####..#...=..###.#.#', '#......#..=..#S....#', '#.,,,..#..=..#######', '#.,,,,....=........#', '#.,,,,....=..,,,,..#', '#.........=..,,,,..#', '#LLLLLL...=..,,,...#', '#.........=........#', '#.........=....*...#', '#####.....=..#######', '#.........=........#', '#..,,,,...=...,,,..#', '#..,,,,...=...,,,..#', '#.........=........#', '#....======........#', '#....=.............#', '#....=....*........#', '#....=.............#', '#####=##############'],
     tore: [[8, 0, 'wurzelheim', 8, 18], [5, 24, 'lianenfurt', 5, 1]],
     schilder: { '14,7': 'Hier endet der Weg. Schön, dass du trotzdem gekommen bist.' },
-    items: [{ x: 3, y: 14, item: 'brief', n: 1, flag: 'brief1', text: 'Ein zerknitterter Brief: „Liebe Finderin, lieber Finder: Ich habe meinen Hut verloren. Er ist grün. Der Wald auch. Ilva“' }],
     wesen: { zahl: 7, arten: [['Tschilp', 2, 4, 30], ['Nagwitz', 2, 4, 30], ['Raupert', 2, 3, 20], ['Kerno', 3, 4, 10], ['Mümmel', 3, 4, 6, 'selten'], ['Schuhu', 3, 4, 20, 'nacht'], ['Husch', 3, 4, 15, 'nacht']] },
     figuren: [{ id: 'wanderer', x: 12, y: 16, look: 'mann', dir: 2, text: ['Geschwächte Kreaturen lassen sich leichter binden.', 'Ein Siegel ist ein kleines Versprechen. Halte es.'] }],
   },
@@ -56,7 +60,6 @@ const KARTEN = {
     tore: [[5, 0, 'farnpfad', 5, 23], [12, 4, 'rasthaus_l', 4, 5], [21, 4, 'kraemer_l', 4, 5], [12, 15, 'haus_l', 4, 5], [5, 19, 'dickichtweg', 5, 1]],
     schilder: { '2,13': 'LIANENFURT. Die Brücke wackelt. Das gehört so.' },
     figuren: [
-      { id: 'bruecke', x: 6, y: 8, look: 'kind', dir: 0, text: ['Wenn du über die Brücke rennst, wackelt sie.', 'Das ist das Beste an ihr.'] },
       { id: 'schuh', x: 14, y: 12, look: 'mann', dir: 0, text: ['Mir fehlt schon wieder ein Schuh. Der linke!', 'Immer der linke. Wer stiehlt nur linke Schuhe?'] },
       { id: 'fluest', x: 20, y: 17, look: 'frau', dir: 2, text: ['Neulich hing hier ein Schild: „Bitte Ruhe“.', 'Darunter stand ganz klein: „Danke. Die Leisen.“'] },
     ],
@@ -102,3 +105,32 @@ const KARTEN = {
   },
 };
 (function pruefeKarten() { for (const id in KARTEN) { const k = KARTEN[id]; k.id = id; k.h = k.z.length; k.w = Math.max(...k.z.map(r => r.length)); k.z = k.z.map(r => r.padEnd(k.w, k.innen ? '|' : '#').split('')); } })();
+
+// ---------- Leute aus inhalte/dialoge_gruenwirr.json: wer wo steht. [Figur, x, y, Aussehen, Blick] ----------
+const ORT_NAME = { wurzelheim: 'Wurzelheim', farnpfad: 'Farnpfad', lianenfurt: 'Lianenfurt', dickichtweg: 'Dickichtweg', blaetterdach: 'Blätterdach', rasthaus_l: 'Lianenfurt', zelt: 'Wurzelheim', kraemer_l: 'Lianenfurt' };
+const ORTSFIGUREN = {
+  wurzelheim: [['Alte Frau am Brunnen', 12, 8, 'oma', 2], ['Barfüßiger Junge', 6, 5, 'junge', 0], ['Wäscherin mit Korb', 20, 5, 'baeuerin', 0], ['Schuster vor der Werkstatt', 15, 5, 'handwerker', 0], ['Mürrischer Opa am Zaun', 6, 9, 'opa', 2],
+    ['Bos ältere Schwester', 16, 7, 'maedchen', 0], ['Gärtnerin an den Wurzeln', 13, 15, 'baeuerin', 3], ['Mädchen mit Kescher', 11, 15, 'maedchen', 3], ['Prahlerischer Dorfjunge', 5, 13, 'junge', 3], ['Neugierige Händlerin', 17, 11, 'haendlerin', 0], ['Kind vor Ilvas Zelt', 23, 10, 'kind', 2]],
+  farnpfad: [['Spaziergänger mit Stock', 6, 1, 'opa', 0], ['Verlegener Sammler', 13, 5, 'sammler', 2], ['Strenge Kräuterfrau', 3, 7, 'baeuerin', 0], ['Kichernder Junge', 16, 9, 'junge', 2], ['Verwirrter Holzfäller', 6, 13, 'handwerker', 3], ['Mädchen mit Lupe', 15, 13, 'maedchen', 0],
+    ['Erfahrener Waldläufer', 16, 16, 'wanderer', 2], ['Müder Bote', 7, 19, 'bote', 3], ['Stolzer Anfänger', 12, 21, 'kind', 2], ['Beerenpflückerin', 2, 20, 'dame', 3]],
+  lianenfurt: [['Junge auf der Brücke', 6, 8, 'kind', 0], ['Fischer am Steg', 3, 8, 'fischer', 0], ['Krämer am Ufer', 22, 8, 'kraemer', 0], ['Fährmann am Fluss', 18, 8, 'wanderer', 0], ['Mädchen am Geländer', 4, 12, 'maedchen', 1], ['Koch vor dem Rasthaus', 8, 5, 'koch', 0],
+    ['Stoffhändlerin', 24, 5, 'haendlerin', 0], ['Alter Brückenbauer', 7, 12, 'opa', 1], ['Reisende mit Chronik', 13, 7, 'dame', 0], ['Grinsender Anglerjunge', 12, 12, 'junge', 1], ['Wäscherin am Fluss', 20, 12, 'baeuerin', 1]],
+  rasthaus_l: [['Wirtin vom Rasthaus', 6, 3, 'haendlerin', 2]],
+  dickichtweg: [['Genervte Botin', 7, 1, 'bote', 0], ['Ungeduldiger Wanderer', 8, 7, 'wanderer', 3], ['Verschlafener Pilzsammler', 5, 11, 'opa', 0], ['Kind auf dem Baumstumpf', 11, 9, 'kind', 0], ['Ehrgeiziger Chronist', 4, 13, 'sammler', 0], ['Frau vor dem Nebenpfad', 2, 10, 'dame', 2],
+    ['Junge mit Lupe', 17, 14, 'junge', 0], ['Wanderin mit Laterne', 3, 17, 'baeuerin', 0], ['Koch am Lagerfeuer', 15, 20, 'koch', 0], ['Alter Sammler', 3, 22, 'opa', 3], ['Mädchen mit Fernglas', 16, 22, 'maedchen', 1], ['Leiser auf Zehenspitzen', 8, 13, 'leise', 0]],
+  blaetterdach: [['Wächterin am Aufstieg', 12, 1, 'dame', 2], ['Mann ohne Hut', 7, 7, 'mann', 0], ['Zufriedene Hutmacherin', 24, 8, 'haendlerin', 0], ['Junge mit langer Leiter', 5, 8, 'junge', 0], ['Frau auf der Hängebrücke', 22, 14, 'frau', 0], ['Gärtner auf der Plattform', 9, 17, 'handwerker', 2],
+    ['Kind vor der Halle', 20, 7, 'kind', 1], ['Besucherin der Halle', 22, 6, 'dame', 2], ['Koch an der Tonschale', 16, 8, 'koch', 0], ['Alte Geschichtenerzählerin', 3, 14, 'oma', 0], ['Seilknüpferin', 24, 12, 'baeuerin', 0], ['Bote mit Posttasche', 13, 15, 'bote', 0]],
+};
+// Das Doesel, ueber das der halbe Dickichtweg redet, haengt wirklich quer ueber dem Pfad. Man geht aussen herum.
+KARTEN.dickichtweg.figuren.push({ id: 'doesel', x: 9, y: 8, wesen: 'Dösel', dir: 0, text: ['Das Dösel hängt quer über dem Pfad und schläft.', 'Es lächelt im Traum und rührt keinen Finger.'] });
+// ---------- Ilvas Briefe aus inhalte/briefe_mentorin.json: wo welcher liegt ----------
+const BRIEFORTE = { 1: ['farnpfad', 3, 14], 4: ['farnpfad', 17, 13], 5: ['farnpfad', 8, 11], 16: ['farnpfad', 17, 19], 2: ['zelt', 1, 5], 3: ['zelt', 7, 5], 15: ['wurzelheim', 24, 7],
+  6: ['rasthaus_l', 1, 3], 7: ['lianenfurt', 2, 12], 8: ['kraemer_l', 1, 5], 17: ['lianenfurt', 25, 12], 9: ['dickichtweg', 10, 7], 10: ['dickichtweg', 1, 11], 11: ['dickichtweg', 17, 12], 18: ['dickichtweg', 17, 23],
+  12: ['blaetterdach', 8, 1], 13: ['blaetterdach', 25, 7], 14: ['blaetterdach', 2, 15], 19: ['blaetterdach', 26, 14], 20: ['blaetterdach', 21, 17] };
+(function setzeInhalte() {
+  for (const id in ORTSFIGUREN) for (const [figur, x, y, look, dir] of ORTSFIGUREN[id]) {
+    const d = INHALT.dialoge.find(e => e.ort === ORT_NAME[id] && e.figur === figur); if (!d) throw new Error('Dialog fehlt in inhalte/dialoge_gruenwirr.json: ' + ORT_NAME[id] + ' / ' + figur);
+    const k = KARTEN[id]; k.figuren = k.figuren || []; k.figuren.push({ id: 'd:' + figur, x, y, look, dir, text: d.text, name: figur });
+  }
+  for (const b of INHALT.briefe) { const o = BRIEFORTE[b.nr]; if (!o) throw new Error('Brief ohne Ort: ' + b.nr); const k = KARTEN[o[0]]; k.briefe = k.briefe || []; k.briefe.push({ nr: b.nr, x: o[1], y: o[2], unter: k.z[o[2]][o[1]] }); }
+})();
