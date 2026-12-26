@@ -425,6 +425,29 @@ async function titel() {
 }
 
 // ---------- Anzeige ----------
+function zeichneAtmo(dunkel) {
+  const nachtJetzt = dunkel > 0.35, n = nachtJetzt ? 14 : 20;
+  for (let i = 0; i < n; i++) {
+    const drift = nachtJetzt ? 0.08 : 0.14;
+    const x = ((hashI(i, 3, 21) * 480 + bildNr * drift + Math.sin(bildNr / 46 + i * 0.9) * 10) % 480 + 480) % 480;
+    const y = ((hashI(i, 7, 29) * 320 + Math.sin(bildNr / 58 + i * 1.1) * 12 + bildNr * 0.03) % 320 + 320) % 320;
+    const px = Math.round(x), py = Math.round(y);
+    if (nachtJetzt) {
+      const puls = 0.35 + 0.5 * (0.5 + 0.5 * Math.sin(bildNr / 11 + i * 1.7));
+      ctx.fillStyle = 'rgba(180,255,110,' + (0.18 * puls).toFixed(3) + ')';
+      ctx.fillRect(px - 1, py - 1, 4, 4);
+      ctx.fillStyle = 'rgba(220,255,140,' + (puls * Math.min(1, dunkel + 0.25)).toFixed(3) + ')';
+      ctx.fillRect(px, py, 2, 2);
+      ctx.fillStyle = 'rgba(255,255,210,' + (puls * 0.7).toFixed(3) + ')';
+      ctx.fillRect(px, py, 1, 1);
+    } else {
+      ctx.fillStyle = 'rgba(255,246,185,' + (0.28 + hashI(i, 9, 4) * 0.16).toFixed(3) + ')';
+      ctx.fillRect(px, py, 2, 2);
+      ctx.fillStyle = 'rgba(255,252,220,0.22)';
+      ctx.fillRect(px, py, 1, 1);
+    }
+  }
+}
 function zeichneWelt() {
   const s = W.s, k = W.karte, bw = k.w * K2, bh = k.h * K2;
   const kx = bw <= 480 ? -Math.floor((480 - bw) / 2) : Math.round(Math.max(0, Math.min(bw - 480, s.px * 2 + 16 - 240)));
@@ -450,6 +473,7 @@ function zeichneWelt() {
   bew.push({ y: s.py * 2 + 1, z() { spieler(false); } });
   const f = (SP.zeit % 2400) / 2400, dunkel = k.innen ? 0 : f >= 0.65 && f < 0.95 ? 1 : f >= 0.58 && f < 0.65 ? (f - 0.58) / 0.07 : f >= 0.95 ? (1 - f) / 0.05 : 0;
   zeichneKarte(ctx, k, kx, ky, 480, 320, bildNr, bew, dunkel, () => spieler(true));     // der blasse zweite Abdruck haelt die Figur hinter Kronen und Daechern sichtbar
+  if (!k.innen) zeichneAtmo(dunkel);
   ctx.setTransform(SC, 0, 0, SC, 0, 0);
   if (W.titelT > 0 && !UI.length) { const a = Math.min(1, W.titelT / 30), w = breite(k.titel, 8) + 16; ctx.globalAlpha = a; kasten(4, 4, w, 16); tx(k.titel, 12, 8); ctx.globalAlpha = 1; }
 }
