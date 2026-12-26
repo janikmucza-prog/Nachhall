@@ -773,8 +773,8 @@ function bootBild(v) {
   const H = mahag ? ['#2a140c', '#5a2a1c', '#7c3e28', '#a85638', '#d07850'] : ['#2a1a0e', '#5a3a1c', '#7e5428', '#a87438', '#d4a056'];
   const innen = mahag ? '#3e2016' : '#3e2a16', bank = mahag ? '#d09060' : '#e0b46a', bankH = mahag ? '#f0c090' : '#f6d898';
   const cx = 46;
-  for (let y = 32; y <= 42; y++) {
-    const t = (y - 32) / 10, hw = Math.round(34 - t * 10);
+  for (let y = 28; y <= 38; y++) {
+    const t = (y - 28) / 10, hw = Math.round(34 - t * 10);
     m.re(cx - hw, y, hw * 2, 1, t < 0.4 ? '#154858' : '#113c4a');
     if ((y & 1) === 0) { m.re(cx - hw + 6, y, 9, 1, '#3a96a6'); m.re(cx + 8, y, 8, 1, '#2a7e90'); }
   }
