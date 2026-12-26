@@ -26,11 +26,11 @@ function lerp(a, b, t) { return a + (b - a) * t; }
 function wesenPalette(c, shiny) {
   const r = mulberry(c.fseed ^ 0x51ed27);
   const A = TYP_FARBE[c.t1], Bt = TYP_FARBE[c.t2 || c.t1];
-  const th = A.th[Math.floor(r() * A.th.length)];
+  r(); const fc = c.feats && c.feats.c !== undefined ? +c.feats.c : (c.ti || 0); const th = A.th[fc % A.th.length];
   let h = th[0] + (r() - 0.5) * 12, s = th[1] * (0.9 + r() * 0.2), l = th[2] + (r() - 0.5) * 0.06;
   l -= 0.02 * c.k; s = Math.min(1, s + 0.03 * c.k);
   let ah, as, al; const av = r();
-  if (c.t2) { const t2 = Bt.th[Math.floor(r() * Bt.th.length)]; ah = t2[0]; as = t2[1]; al = t2[2]; }
+  if (c.t2) { r(); const t2 = Bt.th[((c.ti || 0) * 2 + 1) % Bt.th.length]; ah = t2[0]; as = t2[1]; al = t2[2]; }
   else { r(); if (av < 0.45) { ah = A.a[0]; as = A.a[1]; al = A.a[2]; } else if (av < 0.7) { ah = h + 150 + av * 60; as = Math.max(.35, s * 0.8); al = l > 0.55 ? 0.4 : 0.66; } else { ah = h + 25; as = s; al = l > 0.5 ? l - 0.24 : l + 0.24; } }
   if (Math.abs(al - l) < 0.13 && Math.abs(((ah - h + 540) % 360) - 180) < 40) al = l > 0.55 ? al - 0.2 : al + 0.2;
   const E = c.t2 && r() < 0.5 ? Bt.e : A.e, X = c.t2 ? Bt.x : A.x;
@@ -78,24 +78,63 @@ function zeichneWesen(c, opt) {
   const fe = c.feats || {}, xs = fe.x || [];
   const has = (n) => xs.includes(n);
   const T = (t) => c.t1 === t || c.t2 === t;
-  const ohrL = OHR_STD[c.t1] || ['rund'], schL = SCHWEIF_STD[c.t1] || ['duenn'];
-  let ohr = fe.o || ohrL[Math.floor(f.earR * ohrL.length)];
-  let schweif = fe.s || schL[Math.floor(f.tailR * schL.length)];
-  let auge = f.eye;
-  if (ev >= 0.99 && c.n > 1 && (f.v1 < 0.7 || T('spuk') || T('ahn') || T('kraft') || T('gift'))) auge = 'fierce';
-  else if (ev >= 0.5 && auge === 'dot') auge = 'round';
+  const vi = c.vi || 0;                                   // laufende Nummer der Familie innerhalb ihres Bauplans
+  const vp = (list, mul, add) => list[(vi * mul + (add || 0)) % list.length];
+  const ohrL = (OHR_STD[c.t1] || []).concat(['spitz', 'rund', 'lang', 'schlapp', 'none', 'buschel', 'gross', 'knick', 'horn', 'feder']);
+  const schL = (SCHWEIF_STD[c.t1] || []).concat(['duenn', 'busch', 'puschel', 'keule', 'none', 'ringel', 'quaste', 'stummel', 'stachel']);
+  let ohr = fe.o || ohrL[(vi * 3) % ohrL.length];
+  let schweif = fe.s || schL[(vi * 5 + 1) % schL.length];
+  let auge = vp(['dot', 'round', 'tall', 'gross', 'halb', 'round', 'knopf', 'dot', 'gross'], 4, 1);
+  if (ev >= 0.99 && c.n > 1 && (vi % 3 !== 1 || T('spuk') || T('ahn') || T('kraft') || T('gift'))) auge = 'fierce';
+  else if (ev >= 0.5 && (auge === 'dot' || auge === 'knopf')) auge = 'round';
   if (fe.a) auge = fe.a;
-  let mund = f.mouth; if (ev >= 0.99 && f.v2 < 0.5) mund = 'fang';
+  let mund = vp(['smile', 'w', 'line', 'open', 'smile', 'zahn'], 5, 2); if (ev >= 0.99 && vi % 2 === 0) mund = 'fang';
+  const kopf = fe.k || vp(['rund', 'breit', 'dreieck', 'eckig', 'birne', 'hoch', 'herz', 'spitz'], 5, 2);
+  const zeich = fe.z || vp(['none', 'maske', 'blesse', 'socken', 'sattel', 'wange', 'halb', 'kehle', 'flecken', 'ohrspitz', 'streifen', 'stirn'], 7, 1);
+  const zub = fe.zb || vp(['none', 'schal', 'none', 'halsband', 'schleife', 'none', 'krone', 'feder', 'umhang', 'none', 'kette', 'kappe', 'none', 'blume', 'rucksack', 'brille'], 3, 0);
+  let neck = null;
   let face = null;      // {x,y,hr,kind}
   let head = null;      // {x,y,rx,ry}
   let body = null;
 
   // ---------- Bausteine ----------
+  function kopfForm(hx, hy, rx, ry, kind) {
+    switch (kind) {
+      case 'breit': return ell(hx, hy, rx * 1.16, ry * 0.86);
+      case 'hoch': return ell(hx, hy, rx * 0.86, ry * 1.12);
+      case 'eckig': return poly([hx - rx * 0.72, hy - ry, hx + rx * 0.72, hy - ry, hx + rx, hy - ry * 0.6, hx + rx, hy + ry * 0.62, hx + rx * 0.72, hy + ry, hx - rx * 0.72, hy + ry, hx - rx, hy + ry * 0.62, hx - rx, hy - ry * 0.6]);
+      case 'dreieck': return cat(ell(hx, hy - ry * 0.2, rx * 1.1, ry * 0.75), poly([hx - rx * 1.05, hy - ry * 0.1, hx + rx * 1.05, hy - ry * 0.1, hx + rx * 0.3, hy + ry, hx - rx * 0.3, hy + ry]));
+      case 'birne': return cat(ell(hx, hy - ry * 0.3, rx * 0.75, ry * 0.7), ell(hx, hy + ry * 0.3, rx * 1.1, ry * 0.7));
+      case 'spitz': return cat(ell(hx, hy + ry * 0.1, rx, ry * 0.9), poly([hx - rx * 0.6, hy - ry * 0.5, hx + rx * 0.6, hy - ry * 0.5, hx, hy - ry * 1.45]));
+      case 'herz': return cat(ell(hx - rx * 0.45, hy - ry * 0.4, rx * 0.62, ry * 0.62), ell(hx + rx * 0.45, hy - ry * 0.4, rx * 0.62, ry * 0.62), ell(hx, hy + ry * 0.15, rx, ry * 0.85));
+      default: return ell(hx, hy, rx, ry);
+    }
+  }
+  function zubehoer() {
+    if (opt.mini || !head) return;
+    const hx = head.x, hy = head.y, hrx = head.rx, hry = head.ry, n = neck || { x: hx, y: hy + hry * 0.9, w: hrx * 0.8 };
+    switch (zub) {
+      case 'schal': P.stamp(rect(n.x - n.w, n.y - 1 * S, n.w * 2 + 1, Math.max(2, 2.6 * S)), X, { over: [M, L, A], sep: false }); P.stamp(rect(n.x + n.w * 0.4, n.y, Math.max(2, 2.4 * S), 6 * S), X); break;
+      case 'halsband': P.stamp(rect(n.x - n.w, n.y, n.w * 2 + 1, Math.max(1, 1.5 * S)), BK, { over: [M, L, A], sep: false, flat: 0 }); P.stamp(ell(n.x, n.y + 2 * S, 1.6 * S, 1.6 * S), X, { flat: 1 }); break;
+      case 'kette': for (let i = -2; i <= 2; i++) P.stamp(ell(n.x + i * n.w * 0.42, n.y + (2 - Math.abs(i)) * 0.9 * S, 1.2 * S, 1.2 * S), i === 0 ? X : WH, { over: [M, L, A], sep: false, flat: 0 }); break;
+      case 'schleife': { const x = hx + hrx * 0.62, y = hy - hry * 0.72; P.stamp(cat(poly([x, y, x - 4.5 * S, y - 3 * S, x - 4.5 * S, y + 3 * S]), poly([x, y, x + 4.5 * S, y - 3 * S, x + 4.5 * S, y + 3 * S])), PK); P.stamp(ell(x, y, 1.3 * S, 1.3 * S), PK, { flat: 2 }); break; }
+      case 'krone': { const y = hy - hry * 0.95; P.stamp(poly([hx - 4.5 * S, y, hx - 4.5 * S, y - 4.5 * S, hx - 2.2 * S, y - 2.2 * S, hx, y - 5.5 * S, hx + 2.2 * S, y - 2.2 * S, hx + 4.5 * S, y - 4.5 * S, hx + 4.5 * S, y]), X, { flat: 1 }); break; }
+      case 'feder': P.stamp(leaf(hx - hrx * 0.3, hy - hry * 0.8, -Math.PI / 2 - 0.5, 9 * S, 2 * S), X); break;
+      case 'kappe': { const e = ell(hx, hy - hry * 0.55, hrx * 0.85, hry * 0.6), o = []; for (let i = 0; i < e.length; i += 2) if (e[i + 1] <= hy - hry * 0.55) o.push(e[i], e[i + 1]); P.stamp(o, A); P.stamp(rect(hx - hrx * 1.0, hy - hry * 0.58, hrx * 1.3, Math.max(1, 1.6 * S)), A, { flat: 2 }); break; }
+      case 'blume': { const x = hx - hrx * 0.6, y = hy - hry * 0.75; for (let i = 0; i < 5; i++) { const a = i * Math.PI * 2 / 5; P.stamp(ell(x + Math.cos(a) * 2.4 * S, y + Math.sin(a) * 2.4 * S, 1.7 * S, 1.7 * S), PK); } P.stamp(ell(x, y, 1.3 * S, 1.3 * S), X, { flat: 1 }); break; }
+      case 'umhang': if (body) P.stamp(poly([n.x - n.w * 1.5, n.y, n.x + n.w * 1.5, n.y, body.x1 + 4 * S, body.y1 - 1 * S, body.x0 - 4 * S, body.y1 - 1 * S]), X, { under: true }); break;
+      case 'rucksack': if (body) P.stamp(ell(body.x1 + 1 * S, (body.y0 + body.y1) / 2, 5 * S, 6 * S), A, { under: true }); break;
+      case 'brille': if (face && !face.single && !B) { const ex = Math.max(1.6, face.hr * (face.ex || 0.44)); for (const d of [-1, 1]) { P.stamp(ell(face.x + d * ex, face.y, face.hr * 0.32, face.hr * 0.32), BK, { sep: false, flat: 1 }); P.stamp(ell(face.x + d * ex, face.y, face.hr * 0.32 - 1.1, face.hr * 0.32 - 1.1), WH, { sep: false, flat: 2 }); } } break;
+    }
+  }
   function eyeAt(xc, yc, side, hr, big) {
     let ew = Math.max(1, Math.round(hr * 0.25 * (big || 1))), eh = Math.max(opt.mini ? 1 : 2, Math.round(hr * 0.36 * (big || 1)));
     if (opt.mini) { ew = Math.max(1, Math.min(2, ew)); eh = Math.max(1, Math.min(2, eh)); }
     const x0 = Math.round(xc - ew / 2), y0 = Math.round(yc - eh / 2);
-    const st = opt.mini ? 'dot' : auge;
+    let st = opt.mini ? 'dot' : auge;
+    if (st === 'gross') { ew += 1; eh += 1; st = 'round'; }
+    if (st === 'knopf') { for (let j = 0; j < 2; j++) for (let i = 0; i < 2; i++) P.set(Math.round(xc) - 1 + i, Math.round(yc) + j, BK, 1); return; }
+    const halb = st === 'halb'; if (halb) st = 'round';
     if (st === 'sleepy') { for (let i = -1; i <= ew; i++) P.set(x0 + i, y0 + 1 + (i === -1 || i === ew ? -1 : 0), BK, 1); return; }
     if (st === 'glow') { for (let j = 0; j < eh; j++) for (let i = 0; i < ew + 1; i++) P.set(x0 + i, y0 + j, X, 0); P.set(x0, y0, X, 1); return; }
     if (st === 'dot') { for (let j = 0; j < eh; j++) for (let i = 0; i < ew; i++) P.set(x0 + i, y0 + j, BK, 1); if (ew >= 2 && eh >= 3) P.set(x0, y0, WH, 0); return; }
@@ -107,6 +146,7 @@ function zeichneWesen(c, opt) {
     const pm = (T('spuk') || T('gift')) && ev >= 0.99 ? X : BK;
     for (let j = 1; j < H; j++) for (let i = 0; i < ew; i++) P.set(px + i, y0 + j - tall, pm, 1);
     if (ew >= 2) P.set(px, y0 + 1 - tall, WH, 0);
+    if (halb) for (let i = -1; i <= W; i++) { P.set(x0 + i, y0 - tall, BK, 1); if (i >= 0 && i < W && H > 3) P.set(x0 + i, y0 - tall + 1, BK, 1); }
     if (st === 'fierce') { for (let i = -1; i <= W; i++) { const up = side < 0 ? (i < W / 2 ? 0 : 1) : (i < W / 2 ? 1 : 0); P.set(x0 + i, y0 - tall - 1 + up, BK, 1); if (up) P.set(x0 + i, y0 - tall, BK, 1); } }
   }
   function mouthAt(x, y, hr) {
@@ -119,6 +159,8 @@ function zeichneWesen(c, opt) {
       case 'line': for (let i = -1; i <= 1; i++) P.set(x + i, y, BK, 1); break;
       case 'open': for (let i = -1; i <= 1; i++) { P.set(x + i, y, BK, 1); P.set(x + i, y + 1, PK, 0); } if (wide) P.set(x, y + 2, PK, 2); break;
       case 'fang': for (let i = -2; i <= 2; i++) P.set(x + i, y, BK, 1); P.set(x - 2, y + 1, WH, 0); P.set(x + 2, y + 1, WH, 0); break;
+      case 'zahn': for (let i = -1; i <= 1; i++) P.set(x + i, y, BK, 1); P.set(x, y + 1, WH, 0); if (wide) P.set(x + 1, y + 1, WH, 0); break;
+      case 'zickzack': for (let i = -3; i <= 3; i++) P.set(x + i, y + (Math.abs(i) % 2), BK, 1); break;
     }
   }
   function drawFace() {
@@ -139,6 +181,9 @@ function zeichneWesen(c, opt) {
       const x = hx + d * hrx * 0.6, y = hy - hry * 0.7;
       switch (kind) {
         case 'spitz': P.stamp(poly([x - d * s * 0.5, y + s * 0.5, x + d * s * 0.5, y + s * 0.35, x + d * s * 0.4, y - s * 0.85]), M); if (!B && s > 4) P.stamp(poly([x - d * s * 0.1, y + s * 0.35, x + d * s * 0.3, y + s * 0.25, x + d * s * 0.3, y - s * 0.4]), L, { over: [M], sep: false, flat: 0 }); break;
+        case 'buschel': P.stamp(poly([x - d * s * 0.5, y + s * 0.5, x + d * s * 0.5, y + s * 0.35, x + d * s * 0.4, y - s * 0.85]), M); P.stamp(lineC(x + d * s * 0.4, y - s * 0.8, x + d * s * 0.6, y - s * 1.4, Math.max(0, 0.5 * S)), A, { flat: 2 }); break;
+        case 'gross': P.stamp(poly([hx + d * hrx * 0.55, hy - hry * 0.55, hx + d * (hrx + s * 1.0), hy - hry * 0.75, hx + d * (hrx + s * 1.15), hy + hry * 0.05, hx + d * (hrx + s * 0.5), hy + hry * 0.5, hx + d * hrx * 0.7, hy + hry * 0.2]), M); if (!B && s > 4) P.stamp(poly([hx + d * hrx * 0.85, hy - hry * 0.4, hx + d * (hrx + s * 0.8), hy - hry * 0.5, hx + d * (hrx + s * 0.85), hy, hx + d * (hrx + s * 0.4), hy + hry * 0.25]), L, { over: [M], sep: false, flat: 0 }); break;
+        case 'knick': P.stamp(poly([x - d * s * 0.5, y + s * 0.5, x + d * s * 0.5, y + s * 0.35, x + d * s * 0.4, y - s * 0.7]), M); P.stamp(poly([x + d * s * 0.1, y - s * 0.45, x + d * s * 0.45, y - s * 0.75, x + d * s * 0.8, y - s * 0.2]), A); break;
         case 'rund': P.stamp(ell(x + d * s * 0.1, y - s * 0.15, s * 0.48, s * 0.48), M); if (!B && s > 4) P.stamp(ell(x + d * s * 0.1, y - s * 0.1, s * 0.24, s * 0.24), L, { over: [M], sep: false, flat: 0 }); break;
         case 'lang': P.stamp(ell(x + d * s * 0.12, y - s * 0.85, s * 0.28, s * 1.0), M); if (!B && s > 4) P.stamp(ell(x + d * s * 0.12, y - s * 0.8, s * 0.12, s * 0.7), L, { over: [M], sep: false, flat: 0 }); break;
         case 'schlapp': P.stamp(ell(hx + d * hrx * 1.0, hy + hry * 0.1, s * 0.3, s * 0.8), A); break;
@@ -161,6 +206,9 @@ function zeichneWesen(c, opt) {
       case 'duenn': thin(); P.stamp(ell(tx, ty, s * 0.15, s * 0.15), A); break;
       case 'busch': P.stamp(bez(x, y, x + d * s * 0.9, y + s * 0.2, tx, ty, s * 0.2, s * 0.36), M); P.stamp(ell(tx + d * s * 0.05, ty - s * 0.12, s * 0.26, s * 0.26), L, { sep: false }); break;
       case 'puschel': P.stamp(ell(x + d * s * 0.25, y, s * 0.3, s * 0.3), L); break;
+      case 'ringel': P.stamp(cat(bez(x, y, x + d * s * 0.8, y + s * 0.2, x + d * s * 0.9, y - s * 0.5, s * 0.13, s * 0.12), bez(x + d * s * 0.9, y - s * 0.5, x + d * s * 0.95, y - s * 1.0, x + d * s * 0.5, y - s * 0.95, s * 0.12, s * 0.11), bez(x + d * s * 0.5, y - s * 0.95, x + d * s * 0.22, y - s * 0.9, x + d * s * 0.45, y - s * 0.6, s * 0.11, s * 0.09)), M); break;
+      case 'quaste': thin(); P.stamp(leaf(tx, ty, -Math.PI / 2 + d * 0.4, s * 0.55, s * 0.2), A); break;
+      case 'stummel': P.stamp(ell(x + d * s * 0.2, y - s * 0.05, s * 0.22, s * 0.18), M); break;
       case 'flamme': thin(); flame(tx, ty + s * 0.15, s * 0.75); break;
       case 'blatt': thin(); P.stamp(leaf(tx, ty, -Math.PI / 2 + d * 0.3, s * 0.8, s * 0.3), E); break;
       case 'flosse': P.stamp(bez(x, y, x + d * s * 0.8, y + s * 0.2, tx, ty + s * 0.2, s * 0.22, s * 0.12), M); P.stamp(poly([tx - d * s * 0.1, ty + s * 0.3, tx + d * s * 0.5, ty - s * 0.4, tx + d * s * 0.25, ty + s * 0.2, tx + d * s * 0.55, ty + s * 0.65]), A); break;
@@ -205,72 +253,128 @@ function zeichneWesen(c, opt) {
     if (T('glut') && ohr !== 'flamme' && schweif !== 'flamme' && !has('keinFeuer')) flame(hx, hy - hry * 0.75, hrx * 0.7);
   }
   function postHead(hx, hy, hrx, hry) {      // Dinge auf dem Kopf
-    if (has('horn') || (T('gift') && ev >= 0.5 && ohr !== 'horn' && f.v3 < 0.5)) P.stamp(poly([hx - hrx * 0.16, hy - hry * 0.78, hx + hrx * 0.16, hy - hry * 0.78, hx, hy - hry * 1.5]), has('horn') ? WH : X);
-    if (has('band') || (c.t1 === 'kraft' && f.v3 < 0.6)) { const y = Math.round(hy - hry * 0.52); P.stamp(rect(hx - hrx - 1, y, hrx * 2 + 3, Math.max(1, Math.round(1.6 * S))), PK, { over: [M], sep: false, flat: 0 }); }
+    if (has('horn') || (T('gift') && ev >= 0.5 && ohr !== 'horn' && vi % 2 === 1)) P.stamp(poly([hx - hrx * 0.16, hy - hry * 0.78, hx + hrx * 0.16, hy - hry * 0.78, hx, hy - hry * 1.5]), has('horn') ? WH : X);
+    if (has('band') || (c.t1 === 'kraft' && vi % 3 !== 2)) { const y = Math.round(hy - hry * 0.52); P.stamp(rect(hx - hrx - 1, y, hrx * 2 + 3, Math.max(1, Math.round(1.6 * S))), PK, { over: [M], sep: false, flat: 0 }); }
     if (!B && T('licht') && !opt.mini && !has('keinJuwel')) { P.stamp(ell(hx, hy - hry * 0.55, Math.max(1, 1.5 * S), Math.max(1, 1.5 * S)), X, { sep: false, flat: 1 }); }
-    if (has('halo') || (T('licht') && ev >= 0.99 && f.v4 < 0.5)) { const y = hy - hry - 3.5 * S; P.stamp(ell(hx, y, hrx * 0.6, 1.9 * S), X, { flat: 1 }); const inn = ell(hx, y, hrx * 0.6 - 1.6, Math.max(0.3, 1.9 * S - 1.5)); for (let i = 0; i < inn.length; i += 2) if (P.get(inn[i], inn[i + 1]) === X) { P.set(inn[i], inn[i + 1], 0, 0); } }
-    if (has('stacheln') || (T('ahn') && ev >= 0.5 && f.v4 < 0.6)) for (let i = -1; i <= 1; i++) P.stamp(poly([hx + i * hrx * 0.42 - 1.6 * S, hy - hry * 0.8 + Math.abs(i) * hry * 0.2, hx + i * hrx * 0.42 + 1.6 * S, hy - hry * 0.8 + Math.abs(i) * hry * 0.2, hx + i * hrx * 0.5, hy - hry * 1.35 + Math.abs(i) * hry * 0.25]), A);
-    if (T('klang') && !opt.mini && f.v3 > 0.6 && ohr !== 'trichter') { P.stamp(ell(hx + hrx * 0.9, hy - hry * 1.0, 1.6 * S, 1.3 * S), BK, { flat: 1 }); P.stamp(lineC(hx + hrx * 0.9 + 1.4 * S, hy - hry * 1.0, hx + hrx * 0.9 + 1.4 * S, hy - hry * 1.0 - 5 * S, 0), BK, { flat: 1 }); }
+    if (has('halo') || (T('licht') && ev >= 0.99 && vi % 2 === 0)) { const y = hy - hry - 3.5 * S; P.stamp(ell(hx, y, hrx * 0.6, 1.9 * S), X, { flat: 1 }); const inn = ell(hx, y, hrx * 0.6 - 1.6, Math.max(0.3, 1.9 * S - 1.5)); for (let i = 0; i < inn.length; i += 2) if (P.get(inn[i], inn[i + 1]) === X) { P.set(inn[i], inn[i + 1], 0, 0); } }
+    if (has('stacheln') || (T('ahn') && ev >= 0.5 && vi % 3 !== 1)) for (let i = -1; i <= 1; i++) P.stamp(poly([hx + i * hrx * 0.42 - 1.6 * S, hy - hry * 0.8 + Math.abs(i) * hry * 0.2, hx + i * hrx * 0.42 + 1.6 * S, hy - hry * 0.8 + Math.abs(i) * hry * 0.2, hx + i * hrx * 0.5, hy - hry * 1.35 + Math.abs(i) * hry * 0.25]), A);
+    if (T('klang') && !opt.mini && vi % 3 === 0 && ohr !== 'trichter') { P.stamp(ell(hx + hrx * 0.9, hy - hry * 1.0, 1.6 * S, 1.3 * S), BK, { flat: 1 }); P.stamp(lineC(hx + hrx * 0.9 + 1.4 * S, hy - hry * 1.0, hx + hrx * 0.9 + 1.4 * S, hy - hry * 1.0 - 5 * S, 0), BK, { flat: 1 }); }
   }
   function muster() {
+    if (zeich === 'socken') for (let y = Math.round(gy - 4.5 * S); y <= gy && y < G; y++) for (let x = 0; x < G; x++) if (P.mat[y * G + x] === M) P.mat[y * G + x] = L;
+    if (zeich === 'halb' && body) { const ym = Math.round((body.y0 + body.y1) / 2 + (body.y1 - body.y0) * 0.12); for (let y = Math.max(0, ym); y < G; y++) for (let x = 0; x < G; x++) if (P.mat[y * G + x] === M) P.mat[y * G + x] = A; }
+    if (zeich === 'ohrspitz' && head) { for (let y = 0; y < Math.round(head.y - head.ry * 1.08); y++) for (let x = 0; x < G; x++) if (P.mat[y * G + x] === M) P.mat[y * G + x] = A; }
     if (opt.mini) return;
-    if (has('streifen') || (!has('glatt') && (f.patR > 0.72 || (T('funke') && f.patR > 0.5)))) { const b = body || P.bounds(); streifen(b.x0, b.x1, b.y0 + (b.y1 - b.y0) * 0.15, b.y1 - (b.y1 - b.y0) * 0.2, 3, T('funke') ? A : A); }
-    else if (has('flecken') || (!has('glatt') && (f.patR < 0.22 || (T('gift') && f.patR < 0.5)))) flecken([M, T('gift') ? X : A], 5 + Math.round(ev * 3), 1.6 * S + 0.6);
+    if (head) {
+      const hx = head.x, hy = head.y;
+      if (zeich === 'maske' && face) P.stamp(ell(face.x, face.y, face.hr * (face.single ? 0.5 : 0.95), face.hr * 0.32), A, { over: [M], keepSh: true });
+      if (zeich === 'blesse') P.stamp(ell(hx, hy - head.ry * 0.45, head.rx * 0.2, head.ry * 0.55), L, { over: [M], keepSh: true });
+      if (zeich === 'stirn') P.stamp(star(hx, hy - head.ry * 0.5, Math.max(2, head.rx * 0.3), Math.max(1, head.rx * 0.12), 4, 0), X, { over: [M], keepSh: true });
+      if (zeich === 'kehle') P.stamp(ell(hx, hy + head.ry * 0.95, head.rx * 0.6, head.ry * 0.4), L, { over: [M], keepSh: true });
+      if (zeich === 'wange' && face && !face.single) for (const d of [-1, 1]) P.stamp(ell(face.x + d * face.hr * 0.8, face.y + face.hr * 0.4, Math.max(1, face.hr * 0.17), Math.max(1, face.hr * 0.13)), X, { over: [M], keepSh: true });
+    }
+    if (zeich === 'sattel' && body) P.stamp(ell((body.x0 + body.x1) / 2, body.y0 + (body.y1 - body.y0) * 0.22, (body.x1 - body.x0) * 0.32, (body.y1 - body.y0) * 0.3), A, { over: [M], keepSh: true });
+    if (!has('glatt') && (has('streifen') || zeich === 'streifen' || (T('funke') && vi % 3 === 2))) { const b = body || P.bounds(); streifen(b.x0, b.x1, b.y0 + (b.y1 - b.y0) * 0.15, b.y1 - (b.y1 - b.y0) * 0.2, 3, A); }
+    else if (!has('glatt') && (has('flecken') || zeich === 'flecken' || (T('gift') && vi % 2 === 0))) flecken([M, T('gift') ? X : A], 5 + Math.round(ev * 3), 1.6 * S + 0.6);
     if (T('frost') && ev >= 0.4 && body) { for (const d of [-1, 1]) P.stamp(poly([cx + d * (body.x1 - body.x0) * 0.32, body.y0 + 2, cx + d * (body.x1 - body.x0) * 0.5 + d * 3 * S, body.y0 - 4 * S, cx + d * (body.x1 - body.x0) * 0.48, body.y0 + 5 * S]), X, { under: true }); }
   }
 
   // ---------- Bauplaene ----------
   const arche = c.arche;
   if (arche === 'kugel') {
-    const Rr = 15 * S, ft = Math.max(1.2, 2.2 * S), rx = Rr * f.bw, ry = Rr * f.bh, by = gy - ft - ry * 0.97;
+    const Rr = 15 * S * vp([1, 0.92, 1.06], 1, 0), ft = Math.max(1.2, 2.2 * S), rx = Rr * f.bw, ry = Rr * f.bh, by = gy - ft - ry * 0.97;
     if (!B) tail(schweif, cx + f.tailDir * rx * 0.8, by + ry * 0.5, Rr * 0.95, f.tailDir);
-    if (has('fl:fee') || has('fl:insekt') || has('fl:fleder') || has('fl:vogel')) wings(xs.find(v => v.startsWith('fl:')).slice(3), cx, by - ry * 0.2, Rr * 1.3);
+    const fl = xs.find(v => v.startsWith('fl:')); if (fl) wings(fl.slice(3), cx, by - ry * 0.2, Rr * 1.3);
     for (const d of [-1, 1]) P.stamp(ell(cx + d * rx * 0.5, gy - ft * 0.6, rx * 0.34, ft), A);
     preHead(cx, by, rx, ry);
-    P.stamp(ell(cx, by, rx, ry), M); body = { x0: cx - rx, x1: cx + rx, y0: by - ry, y1: by + ry };
+    P.stamp(kopfForm(cx, by, rx, ry, kopf), M, { cx: cx, cy: by, rx: rx, ry: ry }); body = { x0: cx - rx, x1: cx + rx, y0: by - ry, y1: by + ry };
     if (!B) P.stamp(ell(cx, by + ry * 0.5, rx * 0.6, ry * 0.48), L, { over: [M], sep: false, cy: by, ry: ry, cx: cx, rx: rx });
-    for (const d of [-1, 1]) P.stamp(ell(cx + d * rx * 0.94, by + ry * 0.3, rx * 0.2, ry * 0.25), M);
+    const armK = vp(['stummel', 'hoch', 'keine', 'stummel'], 3, 1);
+    if (armK !== 'keine') for (const d of [-1, 1]) P.stamp(ell(cx + d * rx * 0.94, by + ry * (armK === 'hoch' ? -0.35 : 0.3), rx * 0.2, ry * 0.25), M);
     postHead(cx, by, rx, ry);
-    face = { x: cx, y: by - ry * 0.1, hr: rx, ex: 0.4 }; head = { x: cx, y: by, rx, ry };
+    face = { x: cx, y: by - ry * 0.1, hr: rx, ex: 0.4 }; head = { x: cx, y: by, rx, ry }; neck = { x: cx, y: by + ry * 0.55, w: rx * 0.7 };
     if (B) tail(schweif, cx, by + ry * 0.5, Rr * 0.8, f.tailDir);
   } else if (arche === 'zwei' || arche === 'drache') {
-    const dr = arche === 'drache';
-    const hrx = (dr ? 11.5 : 13) * S * f.hw, hry = (dr ? 10 : 11.5) * S * f.hh, brx = (dr ? 11 : 10) * S * f.bw, bry = (dr ? 12.5 : 11.5) * S * f.bh, ft = Math.max(1.3, 2.4 * S);
-    const byc = gy - ft - bry + 1; let hyc = byc - bry - hry * 0.42; if (dr && ev >= 0.99) hyc -= 3 * S;
+    const dr = arche === 'drache', kg = dr ? 1 : vp([1, 1.14, 0.88, 1.06, 0.94], 1, 0);
+    const rumpf = dr ? 'rund' : vp(['rund', 'birne', 'schlank', 'tonne', 'breit'], 2, 1);
+    const hrx = (dr ? 11.5 : 13) * S * f.hw * kg, hry = (dr ? 10 : 11.5) * S * f.hh * kg, brx = (dr ? 11 : 10) * S * f.bw * (rumpf === 'schlank' ? 0.8 : 1), bry = (dr ? 12.5 : 11.5) * S * f.bh, ft = Math.max(1.3, 2.4 * S);
+    const beinL = dr ? 0 : vp([0, 0.4, 0, 0.7, 0.2], 3, 2) * 8 * S;
+    const byc = gy - ft - bry + 1 - beinL; let hyc = byc - bry - hry * 0.42; if (dr && ev >= 0.99) hyc -= 3 * S;
     const d0 = f.tailDir;
     if (dr) { schweif = fe.s || (T('flut') ? 'flosse' : 'stachel'); if (!fe.o) ohr = 'horn'; }
-    if (!B) { if (dr) { P.stamp(bez(cx + d0 * brx * 0.5, byc + bry * 0.55, cx + d0 * (brx + 12 * S), byc + bry * 1.0, cx + d0 * (brx + 12 * S), byc - bry * 0.3, 4.2 * S, 1.7 * S), M); if (schweif === 'flamme') flame(cx + d0 * (brx + 12 * S), byc - bry * 0.25, 8 * S); else if (schweif === 'flosse') P.stamp(poly([cx + d0 * (brx + 10 * S), byc - bry * 0.2, cx + d0 * (brx + 17 * S), byc - bry * 0.9, cx + d0 * (brx + 13 * S), byc - bry * 0.2, cx + d0 * (brx + 17 * S), byc + bry * 0.3]), A); else P.stamp(poly([cx + d0 * (brx + 10 * S), byc - bry * 0.2, cx + d0 * (brx + 12 * S), byc - bry * 0.85, cx + d0 * (brx + 14 * S), byc - bry * 0.2]), A); } else tail(schweif, cx + d0 * brx * 0.7, byc + bry * 0.55, 12 * S, d0); }
+    if (!B) { if (dr) { P.stamp(bez(cx + d0 * brx * 0.5, byc + bry * 0.55, cx + d0 * (brx + 12 * S), byc + bry * 1.0, cx + d0 * (brx + 12 * S), byc - bry * 0.3, 4.2 * S, 1.7 * S), M); if (schweif === 'flosse') P.stamp(poly([cx + d0 * (brx + 10 * S), byc - bry * 0.2, cx + d0 * (brx + 17 * S), byc - bry * 0.9, cx + d0 * (brx + 13 * S), byc - bry * 0.2, cx + d0 * (brx + 17 * S), byc + bry * 0.3]), A); else P.stamp(poly([cx + d0 * (brx + 10 * S), byc - bry * 0.2, cx + d0 * (brx + 12 * S), byc - bry * 0.85, cx + d0 * (brx + 14 * S), byc - bry * 0.2]), A); } else tail(schweif, cx + d0 * brx * 0.7, byc + bry * 0.55, 12 * S, d0); }
     const fl = xs.find(v => v.startsWith('fl:'));
     if (fl) wings(fl.slice(3), cx, byc - bry * 0.45, 20 * S); else if (dr && ev >= 0.5) wings('fleder', cx, byc - bry * 0.5, (14 + ev * 8) * S);
+    if (beinL > 0) for (const d of [-1, 1]) P.stamp(rect(cx + d * brx * 0.5 - 2.2 * S, byc + bry * 0.6, 4.4 * S + 1, gy - byc - bry * 0.6 - 1), M);
     for (const d of [-1, 1]) { P.stamp(ell(cx + d * brx * 0.55, gy - ft * 0.55, brx * 0.42, ft), dr ? M : A); if (dr && !opt.mini) for (let i = -1; i <= 1; i++) P.set(cx + d * brx * 0.55 + i * 2 * S, gy, WH, 0); }
-    P.stamp(ell(cx, byc, brx, bry), M); body = { x0: cx - brx, x1: cx + brx, y0: byc - bry, y1: byc + bry };
+    let rumpfZ;
+    if (rumpf === 'birne') rumpfZ = cat(ell(cx, byc - bry * 0.3, brx * 0.78, bry * 0.7), ell(cx, byc + bry * 0.3, brx * 1.12, bry * 0.7));
+    else if (rumpf === 'tonne') rumpfZ = poly([cx - brx * 0.8, byc - bry, cx + brx * 0.8, byc - bry, cx + brx * 1.05, byc - bry * 0.3, cx + brx * 1.05, byc + bry * 0.5, cx + brx * 0.8, byc + bry, cx - brx * 0.8, byc + bry, cx - brx * 1.05, byc + bry * 0.5, cx - brx * 1.05, byc - bry * 0.3]);
+    else if (rumpf === 'breit') rumpfZ = poly([cx - brx * 1.2, byc - bry * 0.85, cx + brx * 1.2, byc - bry * 0.85, cx + brx * 1.1, byc - bry * 0.2, cx + brx * 0.7, byc + bry, cx - brx * 0.7, byc + bry, cx - brx * 1.1, byc - bry * 0.2]);
+    else rumpfZ = ell(cx, byc, brx, bry);
+    P.stamp(rumpfZ, M, { cx: cx, cy: byc, rx: brx, ry: bry }); body = { x0: cx - brx, x1: cx + brx, y0: byc - bry, y1: byc + bry };
     if (!B) { P.stamp(ell(cx, byc + bry * 0.18, brx * 0.62, bry * 0.72), L, { over: [M], sep: false, cx: cx, cy: byc, rx: brx, ry: bry }); if (dr && !opt.mini) for (let y = Math.round(byc - bry * 0.3); y < byc + bry * 0.8; y += Math.max(2, Math.round(3 * S))) for (let x = Math.round(cx - brx); x <= cx + brx; x++) if (P.get(x, y) === L) P.sh[y * G + x] = 2; }
-    if (has('trommel') && !B) { P.stamp(ell(cx, byc + bry * 0.15, brx * 0.7, bry * 0.6), WH, { sep: true }); P.stamp(ell(cx, byc + bry * 0.15, brx * 0.7, bry * 0.6), A, { over: [0], sep: false }); }
+    if (has('trommel') && !B) { P.stamp(ell(cx, byc + bry * 0.15, brx * 0.7, bry * 0.6), WH, { sep: true }); }
     if (dr && hyc < byc - bry - hry * 0.5) P.stamp(ell(cx, (byc - bry + hyc) / 2 + 2 * S, brx * 0.55, 5 * S), M, { sep: false });
-    for (const d of [-1, 1]) { if (has('armlang')) { P.stamp(bez(cx + d * brx * 0.85, byc - bry * 0.5, cx + d * (brx + 6 * S), byc, cx + d * (brx + 3.5 * S), gy - 5 * S, 2.6 * S, 2.2 * S), M); P.stamp(ell(cx + d * (brx + 3.5 * S), gy - 4 * S, 3 * S, 2.8 * S), A); } else P.stamp(ell(cx + d * brx * 0.98, byc - bry * 0.12, brx * 0.28, bry * 0.42), M); if (has('faust')) P.stamp(ell(cx + d * (brx * 1.05), byc + bry * 0.28, brx * 0.36, brx * 0.34), A); }
+    const armT = has('armlang') ? 'lang' : dr ? 'kurz' : (fe.arm || vp(['kurz', 'hoch', 'kurz', 'fluegel', 'kurz', 'lang'], 5, 1));
+    for (const d of [-1, 1]) {
+      if (armT === 'lang') { P.stamp(bez(cx + d * brx * 0.85, byc - bry * 0.5, cx + d * (brx + 6 * S), byc, cx + d * (brx + 3.5 * S), gy - 5 * S, 2.6 * S, 2.2 * S), M); P.stamp(ell(cx + d * (brx + 3.5 * S), gy - 4 * S, 3 * S, 2.8 * S), A); }
+      else if (armT === 'hoch') P.stamp(bez(cx + d * brx * 0.8, byc - bry * 0.45, cx + d * (brx + 5 * S), byc - bry * 0.6, cx + d * (brx + 4 * S), byc - bry * 1.25, 2.5 * S, 2.3 * S), M);
+      else if (armT === 'fluegel') P.stamp(leaf(cx + d * brx * 0.7, byc - bry * 0.45, d > 0 ? 0.7 : Math.PI - 0.7, brx * 1.5, brx * 0.42), A);
+      else P.stamp(ell(cx + d * brx * 0.98, byc - bry * 0.12, brx * 0.28, bry * 0.42), M);
+      if (has('faust')) P.stamp(ell(cx + d * (brx * 1.05), byc + bry * 0.28, brx * 0.36, brx * 0.34), A);
+    }
     preHead(cx, hyc, hrx, hry);
-    P.stamp(ell(cx, hyc, hrx, hry), M);
+    P.stamp(dr ? ell(cx, hyc, hrx, hry) : kopfForm(cx, hyc, hrx, hry, kopf), M, { cx: cx, cy: hyc, rx: hrx, ry: hry });
     if (dr && !B) { P.stamp(ell(cx, hyc + hry * 0.48, hrx * 0.6, hry * 0.42), M); if (!opt.mini) { P.set(cx - hrx * 0.22, hyc + hry * 0.4, BK, 1); P.set(cx + hrx * 0.22, hyc + hry * 0.4, BK, 1); } }
-    if (!dr && !B && (has('schnauze') || (!has('flach') && f.v4 < 0.45))) { P.stamp(ell(cx, hyc + hry * 0.42, hrx * 0.5, hry * 0.38), L, { over: [M], sep: false, flat: 0 }); if (!opt.mini) P.stamp(ell(cx, hyc + hry * 0.22, Math.max(0.8, 1.4 * S), Math.max(0.6, 1 * S)), BK, { sep: false, flat: 1 }); }
+    if (!dr && !B && (has('schnauze') || (!has('flach') && vi % 3 === 1))) { P.stamp(ell(cx, hyc + hry * 0.42, hrx * 0.5, hry * 0.38), L, { over: [M], sep: false, flat: 0 }); if (!opt.mini) P.stamp(ell(cx, hyc + hry * 0.22, Math.max(0.8, 1.4 * S), Math.max(0.6, 1 * S)), BK, { sep: false, flat: 1 }); }
     if (has('bart') && !B) P.stamp(ell(cx, hyc + hry * 0.85, hrx * 0.5, hry * 0.45), WH);
     postHead(cx, hyc, hrx, hry);
-    face = { x: cx, y: hyc + (dr ? -hry * 0.12 : hry * 0.08), hr: hrx, ex: dr ? 0.5 : 0.44, noMouth: dr }; head = { x: cx, y: hyc, rx: hrx, ry: hry };
+    face = { x: cx, y: hyc + (dr ? -hry * 0.12 : hry * 0.08), hr: hrx, ex: dr ? 0.5 : 0.44, noMouth: dr }; head = { x: cx, y: hyc, rx: hrx, ry: hry }; neck = { x: cx, y: byc - bry * 0.82, w: brx * 0.75 };
     if (B) tail(dr ? 'keule' : schweif, cx, byc + bry * 0.5, 10 * S, d0);
   } else if (arche === 'vier') {
-    const legF = has('beinlang') ? 1.5 : has('beinkurz') ? 0.5 : 0.75 + f.v3 * 0.5, schn = has('schnauze') || (!has('flach') && f.v4 < 0.4);
-    const brx = 15 * S * f.bw * (has('lang') ? 1.15 : 1), bry = 9 * S * f.bh * (has('beinlang') ? 0.85 : 1), hrx = 10.5 * S * f.hw * (has('beinlang') ? 0.85 : 1), hry = 9.5 * S * f.hh * (has('beinlang') ? 0.85 : 1), lh = Math.max(2.5, 8 * S * legF), lw = Math.max(1.2, 2.5 * S);
-    const bxc = cx + 5 * S, byc = gy - lh - bry + 2 * S, hxc = cx - 10.5 * S, hyc = byc - 5.5 * S;
-    const leg = (x, far) => P.stamp(cat(rect(x - lw, byc, lw * 2, gy - byc - 1), ell(x - 0.7 * S, gy - 1.5 * Z, lw + 0.9 * S, 1.5 * Z)), M, far ? { flat: 2 } : undefined);
-    tail(schweif, bxc + brx * 0.85, byc - bry * 0.25, 12 * S, 1);
-    leg(bxc - brx * 0.28, true); leg(bxc + brx * 0.78, true);
-    P.stamp(ell(bxc, byc, brx, bry), M); body = { x0: bxc - brx, x1: bxc + brx, y0: byc - bry, y1: byc + bry };
-    if (has('panzer')) { P.stamp(ell(bxc, byc - bry * 0.3, brx * 0.98, bry * 0.95), A); if (!opt.mini) { P.stamp(ell(bxc, byc - bry * 0.45, brx * 0.45, bry * 0.5), A); P.stamp(ell(bxc - brx * 0.55, byc - bry * 0.2, brx * 0.25, bry * 0.4), A); P.stamp(ell(bxc + brx * 0.55, byc - bry * 0.2, brx * 0.25, bry * 0.4), A); } }
-    else if (!B) P.stamp(ell(bxc, byc + bry * 0.7, brx * 0.8, bry * 0.4), L, { over: [M], sep: false, cx: bxc, cy: byc, rx: brx, ry: bry });
-    if (has('wolle')) { const rr = mulberry(c.fseed ^ 5); for (let i = 0; i < 9; i++) { const a = Math.PI + i * Math.PI / 8; P.stamp(ell(bxc + Math.cos(a) * brx * 0.85, byc + Math.sin(a) * bry * 0.75 - bry * 0.1, 4.2 * S + rr() * S, 3.8 * S), L); } P.stamp(ell(bxc, byc - bry * 0.2, brx * 0.7, bry * 0.6), L, { sep: false }); }
-    if (has('stacheln')) for (let i = 0; i < 5; i++) { const x = bxc - brx * 0.6 + i * brx * 0.33; P.stamp(poly([x - 2.4 * S, byc - bry * 0.75, x + 2.4 * S, byc - bry * 0.75, x + S, byc - bry - 6.5 * S]), A, { under: false }); }
-    leg(bxc - brx * 0.62, false); leg(bxc + brx * 0.44, false);
+    const fest = has('beinlang') || has('beinkurz') || has('wolle') || has('ruessel') || has('panzer') || has('stacheln') || has('lang');
+    const pose = fe.p || (fest ? 'steh' : (T('spuk') && vi % 2 === 0) ? 'schweb' : vp(['steh', 'sitz', 'steh', 'lieg', 'steh', 'sitz', 'steh'], 3, 1));
+    const legF = has('beinlang') ? 1.5 : has('beinkurz') ? 0.5 : vp([0.8, 1.15, 0.65, 1.0, 1.3], 1, 0), schn = has('schnauze') || (!has('flach') && vi % 3 === 0);
+    const kg = vp([1, 1.12, 0.9, 1.05, 0.95], 2, 0) * (has('beinlang') ? 0.85 : 1);
+    const brx = 15 * S * f.bw * (has('lang') ? 1.15 : 1), bry = 9 * S * f.bh * (has('beinlang') ? 0.85 : 1);
+    const hrx = 10.5 * S * f.hw * kg, hry = 9.5 * S * f.hh * kg, lw = Math.max(1.2, 2.5 * S) * (has('dick') ? 1.6 : 1), lh = Math.max(2.5, 8 * S * legF);
+    let bxc = cx + 5 * S, byc = gy - lh - bry + 2 * S, hxc = cx - 10.5 * S, hyc = byc - 5.5 * S;
+    const leg = (x, far, top) => { const t = top === undefined ? byc : top; P.stamp(cat(rect(x - lw, t, lw * 2, gy - t - 1), ell(x - 0.7 * S, gy - 1.5 * Z, lw + 0.9 * S, 1.5 * Z)), M, far ? { flat: 2 } : undefined); };
+    if (pose === 'sitz') {
+      const tx = cx + 2 * S, ty = gy - 14 * S;
+      tail(schweif, cx + 15 * S, gy - 6 * S, 11 * S, 1);
+      P.stamp(ell(cx + 7 * S, gy - 8.5 * S, 10.5 * S * f.bw, 8.5 * S), M);
+      P.stamp(ell(cx + 9 * S, gy - 1.6 * Z, 6.5 * S, 1.8 * Z), M);
+      leg(tx - 5 * S, true, ty);
+      P.stamp(ell(tx, ty, 8 * S * f.bw, 11.5 * S), M);
+      if (!B) P.stamp(ell(tx - 1.5 * S, ty + 2 * S, 4.6 * S, 8 * S), L, { over: [M], sep: false, flat: 0 });
+      leg(tx - 1 * S, false, ty + 3 * S);
+      body = { x0: cx - 6 * S, x1: cx + 17 * S, y0: gy - 24 * S, y1: gy }; hxc = cx - 4 * S; hyc = gy - 27 * S - hry * 0.2; neck = { x: tx - 1 * S, y: gy - 21 * S, w: 6 * S };
+    } else if (pose === 'lieg') {
+      const by2 = gy - 7.5 * S;
+      tail(schweif, cx + 18 * S, by2 - 1 * S, 10 * S, 1);
+      P.stamp(ell(cx + 5 * S, by2, 16 * S * f.bw, 7.2 * S), M);
+      if (!B) P.stamp(ell(cx + 5 * S, by2 + 4.5 * S, 13 * S, 2.6 * S), L, { over: [M], sep: false, flat: 0 });
+      for (const o of [0, 3.2]) P.stamp(ell(cx - 12 * S + o * S, gy - 1.8 * Z - o * 0.5, 5.5 * S, 2 * Z), M);
+      P.stamp(ell(cx + 14 * S, gy - 3 * S, 5.5 * S, 3.2 * S), M);
+      body = { x0: cx - 10 * S, x1: cx + 20 * S, y0: by2 - 7 * S, y1: gy }; hxc = cx - 9 * S; hyc = by2 - 8.5 * S - hry * 0.2; neck = { x: cx - 6 * S, y: by2 - 5 * S, w: 5 * S };
+    } else {
+      if (pose === 'schweb') { byc -= 3 * Z; hyc -= 3 * Z; }
+      tail(schweif, bxc + brx * 0.85, byc - bry * 0.25, 12 * S, 1);
+      if (pose === 'schweb') { for (let i = 0; i < 3; i++) P.stamp(bez(bxc - brx * 0.5 + i * brx * 0.55, byc + bry * 0.5, bxc - brx * 0.4 + i * brx * 0.55, byc + bry * 1.4, bxc - brx * 0.7 + i * brx * 0.55, byc + bry * (1.9 - (i % 2) * 0.4), 3 * S, 0.8 * S), M); }
+      else { leg(bxc - brx * 0.28, true); leg(bxc + brx * 0.78, true); }
+      P.stamp(ell(bxc, byc, brx, bry), M); body = { x0: bxc - brx, x1: bxc + brx, y0: byc - bry, y1: byc + bry };
+      if (has('panzer')) { P.stamp(ell(bxc, byc - bry * 0.3, brx * 0.98, bry * 0.95), A); if (!opt.mini) { P.stamp(ell(bxc, byc - bry * 0.45, brx * 0.45, bry * 0.5), A); P.stamp(ell(bxc - brx * 0.55, byc - bry * 0.2, brx * 0.25, bry * 0.4), A); P.stamp(ell(bxc + brx * 0.55, byc - bry * 0.2, brx * 0.25, bry * 0.4), A); } }
+      else if (!B) P.stamp(ell(bxc, byc + bry * 0.7, brx * 0.8, bry * 0.4), L, { over: [M], sep: false, cx: bxc, cy: byc, rx: brx, ry: bry });
+      if (has('wolle')) { const rr = mulberry(c.fseed ^ 5); for (let i = 0; i < 9; i++) { const a = Math.PI + i * Math.PI / 8; P.stamp(ell(bxc + Math.cos(a) * brx * 0.85, byc + Math.sin(a) * bry * 0.75 - bry * 0.1, 4.2 * S + rr() * S, 3.8 * S), L); } P.stamp(ell(bxc, byc - bry * 0.2, brx * 0.7, bry * 0.6), L, { sep: false }); }
+      if (has('stacheln')) for (let i = 0; i < 5; i++) { const x = bxc - brx * 0.6 + i * brx * 0.33; P.stamp(poly([x - 2.4 * S, byc - bry * 0.75, x + 2.4 * S, byc - bry * 0.75, x + S, byc - bry - 6.5 * S]), A); }
+      if (has('hoecker')) P.stamp(ell(bxc + brx * 0.1, byc - bry * 0.85, brx * 0.4, bry * 0.55), M);
+      if (pose !== 'schweb') { leg(bxc - brx * 0.62, false); leg(bxc + brx * 0.44, false); }
+      neck = { x: hxc + hrx * 0.55, y: hyc + hry * 0.85, w: hrx * 0.55 };
+    }
     preHead(hxc, hyc, hrx, hry);
-    P.stamp(ell(hxc, hyc, hrx, hry), M);
+    P.stamp(kopfForm(hxc, hyc, hrx, hry, kopf), M, { cx: hxc, cy: hyc, rx: hrx, ry: hry });
     if (schn) { P.stamp(ell(hxc - hrx * 0.85, hyc + hry * 0.32, hrx * 0.62, hry * 0.45), M); if (!B) { P.stamp(ell(hxc - hrx * 0.9, hyc + hry * 0.5, hrx * 0.5, hry * 0.25), L, { over: [M], sep: false, flat: 0 }); if (!opt.mini) P.stamp(ell(hxc - hrx * 1.38, hyc + hry * 0.2, Math.max(0.8, 1.3 * S), Math.max(0.6, 1 * S)), BK, { sep: false, flat: 1 }); } }
     else if (!B) { P.stamp(ell(hxc - hrx * 0.22, hyc + hry * 0.5, hrx * 0.52, hry * 0.4), L, { over: [M], sep: false, cx: hxc, cy: hyc, rx: hrx, ry: hry }); if (!opt.mini) P.stamp(ell(hxc - hrx * 0.3, hyc + hry * 0.28, Math.max(0.8, 1.3 * S), Math.max(0.6, 1 * S)), BK, { sep: false, flat: 1 }); }
     if (has('ruessel') && !B) P.stamp(bez(hxc - hrx * 0.3, hyc + hry * 0.3, hxc - hrx * 0.6, hyc + hry * 1.6, hxc - hrx * 1.1, hyc + hry * 1.3, 2.6 * S, 1.8 * S), M);
@@ -278,51 +382,100 @@ function zeichneWesen(c, opt) {
     postHead(hxc, hyc, hrx, hry);
     face = { x: hxc - hrx * 0.1, y: hyc - hry * 0.08, hr: hrx, ex: 0.42, noMouth: true }; head = { x: hxc, y: hyc, rx: hrx, ry: hry };
   } else if (arche === 'vogel') {
-    const brx = 10 * S * f.bw, bry = 12 * S * f.bh, hr = 8.6 * S * f.hw, lh = Math.max(2, 4 * S);
-    const byc = gy - lh - bry, hyc = byc - bry - hr * 0.3; const fled = has('fl:fleder');
-    for (let i = -1; i <= 1; i++) P.stamp(leaf(cx + i * 2 * S, byc + bry * 0.6, Math.PI / 2 + i * 0.4, 10 * S, 2.3 * S), i ? A : M);
-    if (ev >= 0.45 || fled) wings(fled ? 'fleder' : 'vogel', cx, byc - bry * 0.35, (13 + ev * 9) * S);
+    const fled = has('fl:fleder');
+    const brx = 10 * S * f.bw * vp([1, 0.85, 1.15, 0.95, 1.08], 2, 0), bry = 12 * S * f.bh * vp([1, 1.12, 0.9, 1.05], 3, 1), hr = 8.6 * S * f.hw * vp([1, 1.12, 0.9], 1, 0), lh = Math.max(2, vp([4, 3, 6.5, 4, 5], 3, 2) * S);
+    const byc = gy - lh - bry, hyc = byc - bry - hr * 0.3;
+    const schwanzT = fe.st || vp(['faecher', 'lang', 'kurz', 'gabel', 'hoch', 'faecher', 'lang'], 5, 1);
+    const kammT = has('kamm') ? vp(['drei', 'irokese', 'krone', 'locke'], 3, 0) : vp(['none', 'drei', 'none', 'locke', 'irokese', 'none', 'none'], 3, 2);
+    const schnT = has('langschnabel') ? vp(['lang', 'gross', 'nadel'], 1, 0) : vp(['kurz', 'haken', 'kurz', 'breit', 'kurz', 'haken'], 5, 0);
+    const tyy = byc + bry * 0.6;
+    switch (schwanzT) {
+      case 'lang': for (const d of [-1, 1]) P.stamp(bez(cx + d * 2 * S, tyy, cx + d * 6 * S, tyy + 8 * S, cx + d * 11 * S, gy + 1 * S, 1.8 * S, 0.8 * S), A); break;
+      case 'kurz': P.stamp(ell(cx, tyy + 3 * S, 4 * S, 3 * S), A); break;
+      case 'gabel': for (const d of [-1, 1]) P.stamp(leaf(cx + d * 1 * S, tyy, Math.PI / 2 + d * 0.5, 12 * S, 2 * S), A); break;
+      case 'hoch': for (let i = -1; i <= 1; i++) P.stamp(leaf(cx + f.tailDir * brx * 0.7, byc + bry * 0.2, (f.tailDir > 0 ? -0.9 : Math.PI + 0.9) + i * 0.3 * f.tailDir, 11 * S, 2 * S), i ? A : M); break;
+      case 'rad': for (let i = -3; i <= 3; i++) { const a = -Math.PI / 2 + i * 0.36; P.stamp(leaf(cx, byc, a, (17 + ev * 5) * S, 2.6 * S), i % 2 ? A : E); if (!opt.mini) P.stamp(ell(cx + Math.cos(a) * (14.5 + ev * 5) * S, byc + Math.sin(a) * (14.5 + ev * 5) * S, 1.8 * S, 1.8 * S), X, { sep: false, flat: 1 }); } break;
+      default: for (let i = -1; i <= 1; i++) P.stamp(leaf(cx + i * 2 * S, tyy, Math.PI / 2 + i * 0.4, 10 * S, 2.3 * S), i ? A : M);
+    }
+    if ((ev >= 0.45 || fled) && schwanzT !== 'rad') wings(fled ? 'fleder' : 'vogel', cx, byc - bry * 0.35, (13 + ev * 9) * S);
     for (const d of [-1, 1]) { P.stamp(lineC(cx + d * brx * 0.42, byc + bry * 0.7, cx + d * brx * 0.42, gy - 1, Math.max(0, 0.6 * S)), X, { flat: 2 }); P.stamp(rect(cx + d * brx * 0.42 - 1.5 * S, gy - 1, 3 * S + 1, 1), X, { flat: 2 }); }
     P.stamp(ell(cx, byc, brx, bry), M); body = { x0: cx - brx, x1: cx + brx, y0: byc - bry, y1: byc + bry };
     if (!B) P.stamp(ell(cx, byc + bry * 0.25, brx * 0.64, bry * 0.66), L, { over: [M], sep: false, cx: cx, cy: byc, rx: brx, ry: bry });
-    if (ev < 0.45 && !fled) for (const d of [-1, 1]) P.stamp(ell(cx + d * brx * 0.98, byc + bry * 0.05, 3.4 * S, 8 * S), A);
-    if (!fe.o) ohr = fled ? 'spitz' : (f.earR < 0.5 ? 'feder' : 'none');
+    if ((ev < 0.45 && !fled) || schwanzT === 'rad') for (const d of [-1, 1]) P.stamp(ell(cx + d * brx * 0.98, byc + bry * 0.05, 3.4 * S, 8 * S), A);
+    if (!fe.o) ohr = fled ? vp(['spitz', 'gross', 'knick'], 1, 0) : 'none';
     preHead(cx, hyc, hr, hr * 0.95);
-    if (has('kamm') || f.earR > 0.75) for (let i = -1; i <= 1; i++) P.stamp(leaf(cx + i * hr * 0.2, hyc - hr * 0.7, -Math.PI / 2 + i * 0.45, hr * 0.9, hr * 0.2), X);
+    if (kammT === 'drei') for (let i = -1; i <= 1; i++) P.stamp(leaf(cx + i * hr * 0.2, hyc - hr * 0.7, -Math.PI / 2 + i * 0.45, hr * 0.9, hr * 0.2), X);
+    else if (kammT === 'irokese') for (let i = -2; i <= 2; i++) P.stamp(poly([cx + i * hr * 0.24 - 1.5 * S, hyc - hr * 0.72 + Math.abs(i) * hr * 0.1, cx + i * hr * 0.24 + 1.5 * S, hyc - hr * 0.72 + Math.abs(i) * hr * 0.1, cx + i * hr * 0.24, hyc - hr * 1.5 + Math.abs(i) * hr * 0.22]), X);
+    else if (kammT === 'krone') P.stamp(poly([cx - 4.5 * S, hyc - hr * 0.8, cx - 4.5 * S, hyc - hr * 0.8 - 4.5 * S, cx - 2.2 * S, hyc - hr * 0.8 - 2.2 * S, cx, hyc - hr * 0.8 - 5.5 * S, cx + 2.2 * S, hyc - hr * 0.8 - 2.2 * S, cx + 4.5 * S, hyc - hr * 0.8 - 4.5 * S, cx + 4.5 * S, hyc - hr * 0.8]), X, { flat: 1 });
+    else if (kammT === 'locke') P.stamp(bez(cx, hyc - hr * 0.8, cx + 1 * S, hyc - hr * 1.9, cx + 6.5 * S, hyc - hr * 1.3, 1.4 * S, 0.8 * S), X);
     P.stamp(ell(cx, hyc, hr, hr * 0.95), M);
     if (has('schleier') && !B) P.stamp(ell(cx, hyc + hr * 0.05, hr * 0.8, hr * 0.7), L, { over: [M], sep: false });
     postHead(cx, hyc, hr, hr * 0.95);
-    face = { x: cx, y: hyc - hr * 0.08, hr: hr, ex: 0.46, noMouth: true, big: has('schleier') ? 1.3 : 1 }; head = { x: cx, y: hyc, rx: hr, ry: hr };
-    if (!B && !fled) P.stamp(poly([cx - hr * 0.3, hyc + hr * 0.18, cx + hr * 0.3, hyc + hr * 0.18, cx, hyc + hr * (has('langschnabel') ? 1.5 : 0.8)]), X, { flat: 0 });
+    face = { x: cx, y: hyc - hr * 0.08, hr: hr, ex: 0.46, noMouth: true }; head = { x: cx, y: hyc, rx: hr, ry: hr }; neck = { x: cx, y: byc - bry * 0.8, w: brx * 0.7 };
+    if (!B && !fled) {
+      const y0 = hyc + hr * 0.18;
+      if (schnT === 'lang') P.stamp(poly([cx - hr * 0.3, y0, cx + hr * 0.3, y0, cx, hyc + hr * 1.5]), X, { flat: 0 });
+      else if (schnT === 'haken') P.stamp(poly([cx - hr * 0.32, y0, cx + hr * 0.32, y0, cx + hr * 0.18, hyc + hr * 0.62, cx - hr * 0.12, hyc + hr * 1.0, cx - hr * 0.05, hyc + hr * 0.6]), X, { flat: 0 });
+      else if (schnT === 'breit') P.stamp(ell(cx, hyc + hr * 0.45, hr * 0.55, hr * 0.24), X, { flat: 0 });
+      else if (schnT === 'gross') { P.stamp(poly([cx - hr * 0.38, y0 - hr * 0.1, cx + hr * 0.38, y0 - hr * 0.1, cx + hr * 0.5, hyc + hr * 0.9, cx, hyc + hr * 1.5, cx - hr * 0.48, hyc + hr * 0.8]), X); if (!opt.mini) P.stamp(rect(cx - hr * 0.5, hyc + hr * 0.75, hr + 1, Math.max(1, 1.5 * S)), A, { over: [X], keepSh: true }); }
+      else if (schnT === 'nadel') P.stamp(lineC(cx, y0, cx, hyc + hr * 1.8, Math.max(0, 0.6 * S)), X, { flat: 2 });
+      else P.stamp(poly([cx - hr * 0.3, y0, cx + hr * 0.3, y0, cx, hyc + hr * 0.8]), X, { flat: 0 });
+    }
     if (!B && fled) { mund = 'fang'; face.noMouth = false; }
   } else if (arche === 'schlange') {
-    const s = S, d = f.tailDir;
-    P.stamp(bez(cx + d * 12 * s, gy - 6 * s, cx + d * 22 * s, gy - 4 * s, cx + d * 23 * s, gy - 15 * s, 2.7 * s, 1.1 * s), M);
-    if (has('rassel')) { for (let i = 0; i < 3; i++) P.stamp(ell(cx + d * 23 * s, gy - 16 * s - i * 3 * s, 2.2 * s, 1.6 * s), A); } else if (T('flut')) P.stamp(poly([cx + d * 21 * s, gy - 14 * s, cx + d * 27 * s, gy - 22 * s, cx + d * 23.5 * s, gy - 15 * s, cx + d * 28 * s, gy - 12 * s]), A);
-    P.stamp(ell(cx, gy - 6.5 * s, 17 * s * f.bw, 6.3 * s), M);
-    P.stamp(ell(cx - d * 1.5 * s, gy - 13.5 * s, 12.5 * s * f.bw, 5.6 * s), M);
-    body = { x0: cx - 15 * s, x1: cx + 15 * s, y0: gy - 19 * s, y1: gy };
-    if (has('haube') && ev >= 0.5) P.stamp(ell(cx - d * 2 * s, gy - 35 * s, 12 * s, 10 * s), A);
-    P.stamp(bez(cx + d * 3 * s, gy - 16 * s, cx + d * 13 * s, gy - 27 * s, cx - d * 1 * s, gy - 36 * s, 5.5 * s, 4.7 * s), M);
-    if (!B) P.stamp(bez(cx + d * 1.5 * s, gy - 17 * s, cx + d * 10.5 * s, gy - 27 * s, cx - d * 2.5 * s, gy - 35 * s, 2.3 * s, 2 * s), L, { over: [M], sep: false, flat: 0 });
-    const hx = cx - d * 2 * s, hy = gy - 39.5 * s, hrx = 8.6 * s * f.hw, hry = 6.9 * s * f.hh;
-    if (!fe.o) ohr = T('ahn') ? 'horn' : T('flut') ? 'flosse' : 'none';
+    const s = S, d = f.tailDir, aufr = vi % 3 === 2 && !has('haube');
+    let hx, hy;
+    if (aufr) {
+      P.stamp(bez(cx + d * 21 * s, gy - 9 * s, cx + d * 17 * s, gy - 1 * s, cx + d * 4 * s, gy - 3.8 * s, 1.2 * s, 4 * s), M);
+      if (has('rassel')) for (let i = 0; i < 3; i++) P.stamp(ell(cx + d * 21 * s, gy - 11 * s - i * 3 * s, 2.2 * s, 1.6 * s), A);
+      P.stamp(bez(cx + d * 4 * s, gy - 3.8 * s, cx - d * 15 * s, gy - 4 * s, cx - d * 9 * s, gy - 17 * s, 4.2 * s, 4.9 * s), M);
+      P.stamp(bez(cx - d * 9 * s, gy - 17 * s, cx - d * 3 * s, gy - 28 * s, cx + d * 2 * s, gy - 33 * s, 4.9 * s, 4.6 * s), M);
+      if (!B) P.stamp(bez(cx - d * 10.5 * s, gy - 16 * s, cx - d * 5 * s, gy - 27 * s, cx + d * 0.5 * s, gy - 32 * s, 2.2 * s, 2 * s), L, { over: [M], sep: false, flat: 0 });
+      body = { x0: cx - 14 * s, x1: cx + 16 * s, y0: gy - 30 * s, y1: gy }; hx = cx + d * 3 * s; hy = gy - 37 * s;
+    } else {
+      P.stamp(bez(cx + d * 12 * s, gy - 6 * s, cx + d * 22 * s, gy - 4 * s, cx + d * 23 * s, gy - 15 * s, 2.7 * s, 1.1 * s), M);
+      if (has('rassel')) { for (let i = 0; i < 3; i++) P.stamp(ell(cx + d * 23 * s, gy - 16 * s - i * 3 * s, 2.2 * s, 1.6 * s), A); } else if (T('flut')) P.stamp(poly([cx + d * 21 * s, gy - 14 * s, cx + d * 27 * s, gy - 22 * s, cx + d * 23.5 * s, gy - 15 * s, cx + d * 28 * s, gy - 12 * s]), A);
+      P.stamp(ell(cx, gy - 6.5 * s, 17 * s * f.bw, 6.3 * s), M);
+      P.stamp(ell(cx - d * 1.5 * s, gy - 13.5 * s, 12.5 * s * f.bw, 5.6 * s), M);
+      body = { x0: cx - 15 * s, x1: cx + 15 * s, y0: gy - 19 * s, y1: gy };
+      if (has('haube') && ev >= 0.5) P.stamp(ell(cx - d * 2 * s, gy - 35 * s, 12 * s, 10 * s), A);
+      P.stamp(bez(cx + d * 3 * s, gy - 16 * s, cx + d * 13 * s, gy - 27 * s, cx - d * 1 * s, gy - 36 * s, 5.5 * s, 4.7 * s), M);
+      if (!B) P.stamp(bez(cx + d * 1.5 * s, gy - 17 * s, cx + d * 10.5 * s, gy - 27 * s, cx - d * 2.5 * s, gy - 35 * s, 2.3 * s, 2 * s), L, { over: [M], sep: false, flat: 0 });
+      hx = cx - d * 2 * s; hy = gy - 39.5 * s;
+    }
+    if (!opt.mini && (vi % 2 === 1 || has('ringe'))) for (let y = Math.round(gy - 34 * s); y < gy; y += Math.max(3, Math.round(5 * s))) for (let x = 0; x < G; x++) for (let k = 0; k < Math.max(1, Math.round(1.6 * s)); k++) if (P.get(x, y + k) === M) P.mat[(y + k) * G + x] = A;
+    const hrx = 8.6 * s * f.hw, hry = 6.9 * s * f.hh;
+    if (!fe.o) ohr = T('ahn') ? 'horn' : T('flut') ? 'flosse' : vp(['none', 'horn', 'none', 'feder', 'none'], 3, 0);
     preHead(hx, hy, hrx, hry);
-    P.stamp(ell(hx, hy, hrx, hry), M);
+    P.stamp(kopfForm(hx, hy, hrx, hry, vp(['rund', 'breit', 'dreieck', 'spitz'], 3, 1)), M, { cx: hx, cy: hy, rx: hrx, ry: hry });
     postHead(hx, hy, hrx, hry);
+    if (!fe.a && auge !== 'fierce' && vi % 2 === 0) auge = 'schlitz';
     face = { x: hx, y: hy - hry * 0.1, hr: hrx, ex: 0.46, noMouth: true }; head = { x: hx, y: hy, rx: hrx, ry: hry };
     if (!B && !opt.mini) { P.set(hx, hy + hry + 1, PK, 0); P.set(hx, hy + hry + 2, PK, 0); P.set(hx - 1, hy + hry + 3, PK, 0); P.set(hx + 1, hy + hry + 3, PK, 0); }
   } else if (arche === 'fisch') {
-    const brx = 16 * S * f.bw, bry = 10 * S * f.bh, bxc = cx - 2.5 * S, byc = gy - 5 * Z - bry - 5 * S;
-    P.stamp(poly([bxc + brx * 0.7, byc, bxc + brx + 9 * S, byc - (8 + ev * 3) * S, bxc + brx + 5 * S, byc, bxc + brx + 9 * S, byc + (8 + ev * 3) * S]), A);
-    P.stamp(poly([bxc - brx * 0.45, byc - bry * 0.75, bxc + brx * 0.1, byc - bry - (5 + ev * 5) * S, bxc + brx * 0.5, byc - bry * 0.55]), A);
+    const ft = fe.ft || vp(['normal', 'kugel', 'hoch', 'lang', 'normal', 'hoch'], 1, 0);
+    const kx = ft === 'lang' ? 1.22 : ft === 'kugel' ? 0.82 : ft === 'hoch' ? 0.8 : 1, ky = ft === 'lang' ? 0.62 : ft === 'kugel' ? 1.25 : ft === 'hoch' ? 1.38 : 1;
+    const brx = 16 * S * f.bw * kx, bry = 10 * S * f.bh * ky, bxc = cx - 2.5 * S, byc = gy - 5 * Z - Math.max(bry, 9 * S) - 5 * S;
+    const tailT = vp(['gabel', 'faecher', 'sichel', 'gabel', 'schleier'], 3, 1), rueck = has('hai') ? 'hai' : vp(['dreieck', 'segel', 'stachel', 'dreieck', 'none'], 2, 0);
+    const tx = bxc + brx * 0.75;
+    if (tailT === 'faecher') P.stamp(ell(tx + 6 * S, byc, 5.5 * S, (7 + ev * 3) * S), A);
+    else if (tailT === 'sichel') P.stamp(poly([tx, byc - 1.5 * S, tx + 7 * S, byc - (10 + ev * 3) * S, tx + 9 * S, byc - (9 + ev * 3) * S, tx + 5 * S, byc, tx + 9 * S, byc + (9 + ev * 3) * S, tx + 7 * S, byc + (10 + ev * 3) * S, tx, byc + 1.5 * S]), A);
+    else if (tailT === 'schleier') for (let i = -1; i <= 1; i++) P.stamp(bez(tx, byc, tx + 7 * S, byc + i * 5 * S, tx + 12 * S, byc + i * 10 * S + 2 * S, 2.6 * S, 0.8 * S), i ? A : L);
+    else P.stamp(poly([tx, byc, bxc + brx + 9 * S, byc - (8 + ev * 3) * S, bxc + brx + 5 * S, byc, bxc + brx + 9 * S, byc + (8 + ev * 3) * S]), A);
+    if (rueck === 'segel') P.stamp(poly([bxc - brx * 0.55, byc - bry * 0.7, bxc - brx * 0.3, byc - bry - (7 + ev * 4) * S, bxc + brx * 0.2, byc - bry - (9 + ev * 4) * S, bxc + brx * 0.6, byc - bry - (5 + ev * 3) * S, bxc + brx * 0.65, byc - bry * 0.4]), A);
+    else if (rueck === 'stachel') for (let i = 0; i < 4; i++) { const x = bxc - brx * 0.5 + i * brx * 0.32; P.stamp(poly([x - 1.6 * S, byc - bry * 0.8, x + 1.6 * S, byc - bry * 0.8, x + 1 * S, byc - bry - (5 + ev * 2) * S]), A); }
+    else if (rueck === 'hai') P.stamp(poly([bxc - brx * 0.3, byc - bry * 0.8, bxc + brx * 0.25, byc - bry - 11 * S, bxc + brx * 0.4, byc - bry * 0.7]), M);
+    else if (rueck === 'dreieck') P.stamp(poly([bxc - brx * 0.45, byc - bry * 0.75, bxc + brx * 0.1, byc - bry - (5 + ev * 5) * S, bxc + brx * 0.5, byc - bry * 0.55]), A);
     P.stamp(poly([bxc - brx * 0.1, byc + bry * 0.75, bxc + brx * 0.25, byc + bry + 5 * S, bxc + brx * 0.45, byc + bry * 0.55]), A);
+    if (ft === 'kugel' && vi % 2 === 0 && !opt.mini) for (let i = 0; i < 10; i++) { const a = i * Math.PI / 5 + 0.3; if (Math.cos(a) < -0.75) continue; P.stamp(poly([bxc + Math.cos(a - 0.12) * brx * 0.95, byc + Math.sin(a - 0.12) * bry * 0.95, bxc + Math.cos(a) * (brx + 3.5 * S), byc + Math.sin(a) * (bry + 3.5 * S), bxc + Math.cos(a + 0.12) * brx * 0.95, byc + Math.sin(a + 0.12) * bry * 0.95]), A); }
     P.stamp(ell(bxc, byc, brx, bry), M); body = { x0: bxc - brx, x1: bxc + brx, y0: byc - bry, y1: byc + bry };
     P.stamp(ell(bxc - brx * 0.1, byc + bry * 0.6, brx * 0.82, bry * 0.5), L, { over: [M], sep: false, cx: bxc, cy: byc, rx: brx, ry: bry });
     P.stamp(ell(bxc + brx * 0.1, byc + bry * 0.25, 3.6 * S, 2.3 * S), A);
+    if (has('maul') && !B) { P.stamp(ell(bxc - brx * 0.62, byc + bry * 0.5, brx * 0.45, bry * 0.32), M); if (!opt.mini) for (let i = 0; i < 4; i++) P.set(bxc - brx * 0.98 + i * 2.2 * S, byc + bry * 0.28, WH, 0); }
+    if (has('barteln') && !B) for (let i = 0; i < 2; i++) P.stamp(bez(bxc - brx * 0.9, byc + bry * 0.3, bxc - brx - 4 * S, byc + bry * (0.5 + i * 0.5), bxc - brx - (2 + i * 3) * S, byc + bry * (1.1 + i * 0.4), 0.5, 0.5), BK, { flat: 1 });
     if (has('laterne')) { P.stamp(bez(bxc - brx * 0.5, byc - bry * 0.8, bxc - brx * 0.9, byc - bry * 1.9, bxc - brx * 1.25, byc - bry * 1.0, 0.5, 0.5), BK, { flat: 1 }); P.stamp(ell(bxc - brx * 1.25, byc - bry * 0.9, 2.4 * S, 2.4 * S), X, { flat: 1 }); }
-    if (ev >= 0.99 && !opt.mini) for (let i = 0; i < 3; i++) P.set(bxc - brx + 2 + i * 2, byc + bry * 0.32, WH, 0);
-    face = { x: bxc - brx * 0.52, y: byc - bry * 0.15, hr: bry * 1.05, single: true }; head = { x: bxc - brx * 0.4, y: byc, rx: bry, ry: bry };
+    if ((ev >= 0.99 || has('hai')) && !opt.mini) for (let i = 0; i < 3; i++) P.set(bxc - brx + 2 + i * 2, byc + bry * 0.32, WH, 0);
+    face = { x: bxc - brx * 0.52, y: byc - bry * 0.15, hr: Math.min(bry, 11 * S) * 1.05, single: true }; head = { x: bxc - brx * 0.4, y: byc, rx: bry, ry: bry };
     if (!opt.mini) { P.set(bxc - brx + 1, byc + bry * 0.25, BK, 1); P.set(bxc - brx + 2, byc + bry * 0.3, BK, 1); }
   } else if (arche === 'raupe') {
     const hr = 8.5 * S, hx = cx - 12 * S, hy = gy - hr - 1.5 * Z;
@@ -339,15 +492,25 @@ function zeichneWesen(c, opt) {
     face = { x: cx, y: yc - 6 * S, hr: rx * 0.85, ex: 0.45, noMouth: true }; head = { x: cx, y: yc - 6 * S, rx: rx, ry: 6 * S }; body = { x0: cx - rx, x1: cx + rx, y0: yc - 13 * S, y1: yc + 13 * S };
     if (T('licht')) P.stamp(ell(cx, yc + 5 * S, 2.5 * S, 2.5 * S), X, { sep: false, flat: 1 });
   } else if (arche === 'falter') {
-    const wsp = has('wespe') || has('schmal'), yb = gy - 5 * Z;
-    if (wsp) { for (const d of [-1, 1]) { P.stamp(ell(cx + d * 13 * S, yb - 33 * S, 11 * S, 4.6 * S), WH, { flat: 2 }); P.stamp(ell(cx + d * 11 * S, yb - 25 * S, 8 * S, 3.6 * S), WH, { flat: 0 }); } }
+    const fa = has('wespe') ? 'wespe' : has('libelle') || has('schmal') ? 'libelle' : has('biene') ? 'biene' : has('muecke') ? 'muecke' : has('motte') ? 'motte' : 'falter';
+    const yb = gy - 5 * Z; let hy = yb - 32.5 * S, hr = 6.8 * S;
+    if (fa === 'wespe') { for (const d of [-1, 1]) { P.stamp(ell(cx + d * 13 * S, yb - 33 * S, 11 * S, 4.6 * S), WH, { flat: 2 }); P.stamp(ell(cx + d * 11 * S, yb - 25 * S, 8 * S, 3.6 * S), WH, { flat: 0 }); } }
+    else if (fa === 'libelle') { for (const d of [-1, 1]) { P.stamp(ell(cx + d * 14.5 * S, yb - 29 * S, 13 * S, 2.6 * S), WH, { flat: 2 }); P.stamp(ell(cx + d * 12.5 * S, yb - 23.5 * S, 11 * S, 2.3 * S), WH, { flat: 0 }); } }
+    else if (fa === 'biene') { for (const d of [-1, 1]) P.stamp(ell(cx + d * 9 * S, yb - 27 * S, 6 * S, 4.5 * S), WH, { flat: 2 }); }
+    else if (fa === 'muecke') { for (const d of [-1, 1]) P.stamp(leaf(cx + d * 2 * S, yb - 24 * S, d > 0 ? -0.75 : Math.PI + 0.75, 15 * S, 2.4 * S), WH); for (const d of [-1, 1]) for (let i = 0; i < 3; i++) P.stamp(bez(cx + d * 2 * S, yb - 20 * S + i * 2 * S, cx + d * (11 + i * 2) * S, yb - (24 - i * 5) * S, cx + d * (13 + i * 2) * S, yb - (3 - i) * S, 0.5, 0.5), BK, { flat: 1 }); }
+    else if (fa === 'motte') { for (const d of [-1, 1]) { P.stamp(poly([cx + d * 2 * S, yb - 29 * S, cx + d * 22 * S, yb - 26 * S, cx + d * 19 * S, yb - 12 * S, cx + d * 9 * S, yb - 6 * S, cx + d * 3 * S, yb - 14 * S]), A); if (!opt.mini) { P.stamp(ell(cx + d * 14 * S, yb - 19 * S, 3.6 * S, 3.6 * S), X, { over: [A], sep: false, flat: 1 }); P.stamp(ell(cx + d * 14 * S, yb - 19 * S, 1.5 * S, 1.5 * S), BK, { over: [X], sep: false, flat: 1 }); } } }
     else { for (const d of [-1, 1]) { P.stamp(ell(cx + d * 13 * S, yb - 31 * S, 11.5 * S, 10.5 * S), A); P.stamp(ell(cx + d * 10 * S, yb - 14 * S, 8.5 * S, 8 * S), E); if (!opt.mini) { P.stamp(ell(cx + d * 15 * S, yb - 32 * S, 4.2 * S, 4.2 * S), X, { over: [A], sep: false, flat: 1 }); P.stamp(ell(cx + d * 11 * S, yb - 13 * S, 2.6 * S, 2.6 * S), L, { over: [E], sep: false, flat: 0 }); } } }
-    P.stamp(ell(cx, yb - 12 * S, 5.2 * S, 10 * S), M);
-    if (wsp && !opt.mini) { for (let i = 0; i < 3; i++) P.stamp(rect(cx - 6 * S, yb - 16 * S + i * 5 * S, 12 * S + 1, Math.max(1, 2 * S)), A, { over: [M], keepSh: true }); P.stamp(poly([cx - 2 * S, yb - 3 * S, cx + 2 * S, yb - 3 * S, cx, yb + 3 * S]), X); }
-    P.stamp(ell(cx, yb - 24 * S, 5 * S, 5 * S), M);
-    const hy = yb - 32.5 * S, hr = 6.8 * S;
+    if (fa === 'libelle') { P.stamp(lineC(cx, yb - 22 * S, cx + 1.5 * S, yb + 2 * S, 1.7 * S), M); if (!opt.mini) for (let i = 0; i < 4; i++) P.stamp(rect(cx - 3 * S, yb - 17 * S + i * 5 * S, 7 * S, Math.max(1, 1.4 * S)), A, { over: [M], keepSh: true }); P.stamp(ell(cx, yb - 25 * S, 4.2 * S, 4.6 * S), M); hy = yb - 32 * S; hr = 5.8 * S; }
+    else if (fa === 'muecke') { P.stamp(ell(cx, yb - 12 * S, 2.8 * S, 8.5 * S), M); P.stamp(ell(cx, yb - 22 * S, 3.8 * S, 4 * S), A); hy = yb - 29 * S; hr = 5 * S; }
+    else if (fa === 'biene') { P.stamp(ell(cx, yb - 14 * S, 9.5 * S * f.bw, 10.5 * S), M); if (!opt.mini) for (let i = 0; i < 3; i++) P.stamp(rect(cx - 11 * S, yb - 18 * S + i * 5 * S, 22 * S, Math.max(1, 2.2 * S)), A, { over: [M], keepSh: true }); P.stamp(poly([cx - 1.6 * S, yb - 4 * S, cx + 1.6 * S, yb - 4 * S, cx, yb + 1 * S]), BK, { flat: 1 }); hy = yb - 27 * S; hr = 7 * S; }
+    else {
+      P.stamp(ell(cx, yb - 12 * S, 5.2 * S, 10 * S), M);
+      if (fa === 'wespe' && !opt.mini) { for (let i = 0; i < 3; i++) P.stamp(rect(cx - 6 * S, yb - 16 * S + i * 5 * S, 12 * S + 1, Math.max(1, 2 * S)), A, { over: [M], keepSh: true }); P.stamp(poly([cx - 2 * S, yb - 3 * S, cx + 2 * S, yb - 3 * S, cx, yb + 3 * S]), X); }
+      P.stamp(ell(cx, yb - 24 * S, 5 * S, 5 * S), M);
+    }
     if (!fe.o) ohr = 'fuehler';
     preHead(cx, hy, hr, hr); P.stamp(ell(cx, hy, hr, hr * 0.92), M); postHead(cx, hy, hr, hr);
+    if (fa === 'muecke' && !B) P.stamp(lineC(cx, hy + hr * 0.5, cx - 2 * S, hy + hr + 7 * S, Math.max(0, 0.5 * S)), BK, { flat: 1 });
     face = { x: cx, y: hy, hr: hr, ex: 0.48, noMouth: true }; head = { x: cx, y: hy, rx: hr, ry: hr }; body = { x0: cx - 5 * S, x1: cx + 5 * S, y0: yb - 22 * S, y1: yb - 2 * S };
   } else if (arche === 'kaefer') {
     const brx = 13 * S * f.bw, bry = 12 * S * f.bh, byc = gy - bry - 2.5 * S, sp = has('spinne');
@@ -384,22 +547,42 @@ function zeichneWesen(c, opt) {
     face = { x: cx, y: gy - 17 * S, hr: tw * 1.2, ex: 0.5 }; head = { x: cx, y: gy - 40 * S, rx: 12 * S, ry: 9 * S }; body = { x0: cx - tw, x1: cx + tw, y0: gy - 27 * S, y1: gy };
   } else if (arche === 'geist' || arche === 'glocke') {
     const gl = arche === 'glocke';
-    const rx = 13 * S * f.bw, ry = 13 * S * f.bh, cyG = gy - 7 * Z - ry * 1.15 + (gl ? 3 * Z : 0);
+    const saum = gl ? 'glocke' : (fe.sm || vp(['wellen', 'fransen', 'spitze', 'mantel', 'tropf', 'zipfel', 'wellen'], 3, 0));
+    const haube = fe.hb || (has('hut') ? 'spitzhut' : vp(['rund', 'kapuze', 'zipfel2', 'rund', 'antenne', 'rund', 'rund'], 5, 2));
+    const armT = gl ? 'keine' : vp(['stummel', 'aermel', 'keine', 'hoch', 'stummel'], 2, 1);
+    const rx = 13 * S * f.bw * vp([1, 0.86, 1.12, 0.95], 3, 0), ry = 13 * S * f.bh * vp([1, 1.12, 0.92], 2, 1), cyG = gy - 7 * Z - ry * 1.15 + (gl ? 3 * Z : 0);
     const fl = xs.find(v => v.startsWith('fl:')); if (fl) wings(fl.slice(3), cx, cyG, 19 * S);
-    if (!gl) for (const d of [-1, 1]) P.stamp(ell(cx + d * rx * 1.08, cyG + ry * 0.3, rx * 0.28, ry * 0.2), M);
+    for (const d of [-1, 1]) {
+      if (armT === 'stummel') P.stamp(ell(cx + d * rx * 1.08, cyG + ry * 0.3, rx * 0.28, ry * 0.2), M);
+      else if (armT === 'aermel') P.stamp(poly([cx + d * rx * 0.8, cyG - ry * 0.1, cx + d * (rx + 7 * S), cyG + ry * 0.5, cx + d * (rx + 4 * S), cyG + ry * 0.95, cx + d * rx * 0.7, cyG + ry * 0.5]), M);
+      else if (armT === 'hoch') P.stamp(ell(cx + d * rx * 1.1, cyG - ry * 0.45, rx * 0.22, ry * 0.32), M);
+    }
     if (gl) { P.stamp(lineC(cx, cyG + ry * 0.6, cx, cyG + ry * 1.35, 0.7 * S), BK, { flat: 1 }); P.stamp(ell(cx, cyG + ry * 1.4, 3 * S, 3 * S), X); P.stamp(ell(cx, cyG - ry * 1.05, 3 * S, 3 * S), A); }
-    if (!fe.o) ohr = gl ? 'none' : (T('spuk') && f.earR < 0.4 ? 'horn' : 'none');
+    else if (haube === 'kapuze') P.stamp(bez(cx, cyG - ry * 0.8, cx + 2 * S, cyG - ry * 1.6, cx + 8 * S, cyG - ry * 1.3, 3.5 * S, 1 * S), M);
+    else if (haube === 'zipfel2') for (const d of [-1, 1]) P.stamp(poly([cx + d * rx * 0.25, cyG - ry * 0.8, cx + d * rx * 0.85, cyG - ry * 0.55, cx + d * rx * 0.8, cyG - ry * 1.4]), M);
+    else if (haube === 'antenne') { P.stamp(lineC(cx, cyG - ry * 0.9, cx + 2 * S, cyG - ry * 1.5, Math.max(0, 0.5 * S)), M, { flat: 2 }); P.stamp(ell(cx + 2 * S, cyG - ry * 1.6, 2.4 * S, 2.4 * S), X, { flat: 1 }); }
+    if (!fe.o) ohr = gl ? 'none' : (T('spuk') && vi % 4 === 1 && haube === 'rund' ? 'horn' : 'none');
     preHead(cx, cyG, rx, ry);
-    if (gl) { P.stamp(cat(ell(cx, cyG, rx * 0.9, ry), poly([cx - rx * 0.9, cyG, cx + rx * 0.9, cyG, cx + rx * 1.25, cyG + ry * 0.95, cx - rx * 1.25, cyG + ry * 0.95])), M); P.stamp(rect(cx - rx * 1.25, cyG + ry * 0.8, rx * 2.5 + 1, Math.max(1, 2 * S)), A, { over: [M], sep: false, flat: 2 }); }
-    else P.stamp(cat(ell(cx, cyG, rx, ry), poly([cx - rx, cyG, cx + rx, cyG, cx + rx, cyG + ry * 1.15, cx + rx * 0.66, cyG + ry * 0.82, cx + rx * 0.33, cyG + ry * 1.15, cx, cyG + ry * 0.82, cx - rx * 0.33, cyG + ry * 1.15, cx - rx * 0.66, cyG + ry * 0.82, cx - rx, cyG + ry * 1.15])), M, { cy: cyG, ry: ry * 1.1 });
+    const top = ell(cx, cyG, rx, ry); let form;
+    switch (saum) {
+      case 'glocke': form = cat(ell(cx, cyG, rx * 0.9, ry), poly([cx - rx * 0.9, cyG, cx + rx * 0.9, cyG, cx + rx * 1.25, cyG + ry * 0.95, cx - rx * 1.25, cyG + ry * 0.95])); break;
+      case 'fransen': form = cat(top, rect(cx - rx, cyG, rx * 2 + 1, ry * 0.6), bez(cx - rx * 0.6, cyG + ry * 0.5, cx - rx * 0.7, cyG + ry * 1.2, cx - rx * 0.5, cyG + ry * 1.5, rx * 0.32, 1), bez(cx, cyG + ry * 0.5, cx + 1 * S, cyG + ry * 1.0, cx, cyG + ry * 1.25, rx * 0.32, 1), bez(cx + rx * 0.6, cyG + ry * 0.5, cx + rx * 0.7, cyG + ry * 1.3, cx + rx * 0.8, cyG + ry * 1.6, rx * 0.32, 1)); break;
+      case 'spitze': form = cat(top, bez(cx, cyG + ry * 0.3, cx + rx * 0.2, cyG + ry * 1.3, cx + f.tailDir * rx * 0.95, cyG + ry * 1.5, rx * 0.85, 1 * S)); break;
+      case 'mantel': form = cat(top, poly([cx - rx, cyG, cx + rx, cyG, cx + rx * 1.4, cyG + ry * 1.15, cx - rx * 1.4, cyG + ry * 1.15])); break;
+      case 'tropf': form = cat(top, poly([cx - rx * 0.97, cyG + ry * 0.2, cx + rx * 0.97, cyG + ry * 0.2, cx, cyG + ry * 1.7])); break;
+      case 'zipfel': form = cat(top, poly([cx - rx, cyG, cx + rx, cyG, cx + rx, cyG + ry * 0.6, cx + rx * 0.5, cyG + ry * 1.35, cx, cyG + ry * 0.7, cx - rx * 0.5, cyG + ry * 1.35, cx - rx, cyG + ry * 0.6])); break;
+      default: form = cat(top, poly([cx - rx, cyG, cx + rx, cyG, cx + rx, cyG + ry * 1.15, cx + rx * 0.66, cyG + ry * 0.82, cx + rx * 0.33, cyG + ry * 1.15, cx, cyG + ry * 0.82, cx - rx * 0.33, cyG + ry * 1.15, cx - rx * 0.66, cyG + ry * 0.82, cx - rx, cyG + ry * 1.15]));
+    }
+    P.stamp(form, M, { cy: cyG, ry: ry * 1.1 });
+    if (gl) P.stamp(rect(cx - rx * 1.25, cyG + ry * 0.8, rx * 2.5 + 1, Math.max(1, 2 * S)), A, { over: [M], sep: false, flat: 2 });
     body = { x0: cx - rx, x1: cx + rx, y0: cyG - ry, y1: cyG + ry };
-    if (has('hut')) { P.stamp(ell(cx, cyG - ry * 0.8, rx * 1.1, 2.4 * S), A); P.stamp(poly([cx - rx * 0.6, cyG - ry * 0.8, cx + rx * 0.6, cyG - ry * 0.8, cx + rx * 0.2, cyG - ry * 1.9]), A); }
+    if (haube === 'spitzhut') { P.stamp(ell(cx, cyG - ry * 0.8, rx * 1.1, 2.4 * S), A); P.stamp(poly([cx - rx * 0.6, cyG - ry * 0.8, cx + rx * 0.6, cyG - ry * 0.8, cx + rx * 0.2, cyG - ry * 1.9]), A); }
     if (has('laterne')) { P.stamp(ell(cx + rx * 1.3, cyG + ry * 0.6, 3.5 * S, 4.2 * S), E); P.stamp(ell(cx + rx * 1.3, cyG + ry * 0.65, 1.6 * S, 2 * S), X, { over: [E], sep: false, flat: 1 }); }
     if (T('glut') && !has('laterne')) for (const d of [-1, 1]) flame(cx + d * rx * 1.45, cyG - ry * 0.2, 5 * S);
     if (T('frost') && !opt.mini) for (const d of [-1, 1]) P.stamp(star(cx + d * rx * 1.4, cyG - ry * 0.5, 3 * S, 1 * S, 4, 0), X, { flat: 1 });
     postHead(cx, cyG, rx, ry);
-    if (ev >= 0.5 && !fe.m) mund = f.v2 < 0.5 ? 'open' : 'fang';
-    face = { x: cx, y: cyG - ry * 0.05, hr: rx, ex: 0.42, big: 1.15 }; head = { x: cx, y: cyG, rx, ry };
+    if (ev >= 0.5 && !fe.m) mund = vp(['open', 'fang', 'zickzack', 'line'], 1, 0);
+    face = { x: cx, y: cyG - ry * 0.05, hr: rx, ex: 0.42, big: 1.15 }; head = { x: cx, y: cyG, rx, ry }; neck = { x: cx, y: cyG + ry * 0.55, w: rx * 0.8 };
   } else if (arche === 'wolke') {
     const cyW = gy - 20 * S - 4 * Z, k = S;
     P.stamp(cat(ell(cx - 10 * k, cyW + 2 * k, 8 * k, 7.5 * k), ell(cx + 10 * k, cyW + 2 * k, 8 * k, 7.5 * k), ell(cx - 4 * k, cyW - 5 * k, 9 * k, 8 * k), ell(cx + 5 * k, cyW - 4 * k, 8.5 * k, 7.5 * k), ell(cx, cyW + 4 * k, 11 * k, 7.5 * k)), M, { cy: cyW, ry: 13 * k });
@@ -410,19 +593,36 @@ function zeichneWesen(c, opt) {
     body = { x0: cx - 17 * k, x1: cx + 17 * k, y0: cyW - 12 * k, y1: cyW + 11 * k };
     face = { x: cx, y: cyW + 0.5 * k, hr: 11 * k, ex: 0.4 }; head = { x: cx, y: cyW - 2 * k, rx: 12 * k, ry: 10 * k }; postHead(cx, cyW - 3 * k, 10 * k, 9 * k);
   } else if (arche === 'golem') {
-    const brx = 13 * S * f.bw, bry = 12 * S * f.bh, lg = 6 * S, byc = gy - lg - bry + 2 * S;
+    const rumpf = fe.r || (has('truhe') ? 'block' : vp(['oktagon', 'kugel', 'block', 'trapez', 'stapel', 'oktagon', 'kugel'], 5, 1));
+    const armT = vp(['faust', 'saeule', 'duenn', 'schweb', 'faust'], 3, 0), schulter = vp(['zacken', 'kristall', 'none', 'moos', 'rohr'], 2, 1);
+    const brx = 13 * S * f.bw * vp([1, 0.9, 1.08], 1, 0), bry = 12 * S * f.bh * vp([1, 1.1, 0.9, 1], 3, 0), lg = 6 * S, byc = gy - lg - bry + 2 * S;
     for (const d of [-1, 1]) P.stamp(rect(cx + (d < 0 ? -brx * 0.8 : brx * 0.22), gy - lg - 1, brx * 0.6, lg + 1), A);
-    for (const d of [-1, 1]) { P.stamp(ell(cx + d * (brx + 4 * S), byc + 1 * S, 4.8 * S, 9.5 * S), M); P.stamp(ell(cx + d * (brx + 4.6 * S), byc + 10 * S, 5.6 * S, 4.6 * S), A); }
-    const sepHead = f.v1 > 0.4 && !has('kopflos');
-    if (sepHead) { const hy = byc - bry - 3 * S, hrx = 7.5 * S * f.hw, hry = 6.2 * S; if (!fe.o) ohr = 'none'; preHead(cx, hy, hrx, hry); P.stamp(poly([cx - hrx, hy - hry * 0.5, cx - hrx * 0.6, hy - hry, cx + hrx * 0.6, hy - hry, cx + hrx, hy - hry * 0.5, cx + hrx, hy + hry, cx - hrx, hy + hry]), M); head = { x: cx, y: hy, rx: hrx, ry: hry }; face = { x: cx, y: hy + hry * 0.05, hr: hrx, ex: 0.45, noMouth: true }; }
-    P.stamp(poly([cx - brx * 0.62, byc - bry, cx + brx * 0.62, byc - bry, cx + brx, byc - bry * 0.42, cx + brx, byc + bry * 0.5, cx + brx * 0.62, byc + bry, cx - brx * 0.62, byc + bry, cx - brx, byc + bry * 0.5, cx - brx, byc - bry * 0.42]), M);
+    for (const d of [-1, 1]) {
+      if (armT === 'saeule') { P.stamp(rect(cx + (d < 0 ? -(brx + 7 * S) : brx + 1 * S), byc - bry * 0.4, 6 * S + 1, bry * 1.4), M); P.stamp(rect(cx + (d < 0 ? -(brx + 7.5 * S) : brx + 0.5 * S), byc + bry * 0.8, 7 * S + 1, 3 * S), A); }
+      else if (armT === 'duenn') { P.stamp(bez(cx + d * brx * 0.9, byc - bry * 0.4, cx + d * (brx + 9 * S), byc, cx + d * (brx + 6 * S), byc + bry * 0.9, 1.8 * S, 1.4 * S), M); if (!opt.mini) for (let i = -1; i <= 1; i++) P.set(cx + d * (brx + 6 * S) + i * 1.5 * S, byc + bry * 0.9 + 2 * S, WH, 0); }
+      else if (armT === 'schweb') P.stamp(ell(cx + d * (brx + 6.5 * S), byc + bry * 0.25, 4.6 * S, 4.6 * S), A);
+      else { P.stamp(ell(cx + d * (brx + 4 * S), byc + 1 * S, 4.8 * S, 9.5 * S), M); P.stamp(ell(cx + d * (brx + 4.6 * S), byc + 10 * S, 5.6 * S, 4.6 * S), A); }
+    }
+    const sepHead = vi % 5 > 1 && !has('kopflos');
+    if (sepHead) { const hy = byc - bry - 3 * S, hrx = 7.5 * S * f.hw, hry = 6.2 * S; if (!fe.o) ohr = vp(['none', 'horn', 'none', 'spitz'], 1, 0); preHead(cx, hy, hrx, hry); P.stamp(vi % 2 ? ell(cx, hy, hrx, hry) : poly([cx - hrx, hy - hry * 0.5, cx - hrx * 0.6, hy - hry, cx + hrx * 0.6, hy - hry, cx + hrx, hy - hry * 0.5, cx + hrx, hy + hry, cx - hrx, hy + hry]), M); head = { x: cx, y: hy, rx: hrx, ry: hry }; face = { x: cx, y: hy + hry * 0.05, hr: hrx, ex: 0.45, noMouth: true }; }
+    if (rumpf === 'kugel') P.stamp(ell(cx, byc, brx * 1.02, bry), M);
+    else if (rumpf === 'block') P.stamp(rect(cx - brx * 0.92, byc - bry * 0.95, brx * 1.84 + 1, bry * 1.9), M, { cx: cx, rx: brx * 1.2 });
+    else if (rumpf === 'trapez') P.stamp(poly([cx - brx * 1.1, byc - bry, cx + brx * 1.1, byc - bry, cx + brx * 0.6, byc + bry, cx - brx * 0.6, byc + bry]), M);
+    else if (rumpf === 'stapel') { P.stamp(ell(cx, byc + bry * 0.45, brx, bry * 0.6), M); P.stamp(ell(cx + 1 * S, byc - bry * 0.42, brx * 0.82, bry * 0.58), M); }
+    else P.stamp(poly([cx - brx * 0.62, byc - bry, cx + brx * 0.62, byc - bry, cx + brx, byc - bry * 0.42, cx + brx, byc + bry * 0.5, cx + brx * 0.62, byc + bry, cx - brx * 0.62, byc + bry, cx - brx, byc + bry * 0.5, cx - brx, byc - bry * 0.42]), M);
     body = { x0: cx - brx, x1: cx + brx, y0: byc - bry, y1: byc + bry };
     if (!sepHead) { head = { x: cx, y: byc - bry * 0.3, rx: brx, ry: bry * 0.7 }; face = { x: cx, y: byc - bry * 0.25, hr: brx * 0.9, ex: 0.42, noMouth: false }; }
-    for (const d of [-1, 1]) P.stamp(poly([cx + d * brx * 0.45, byc - bry * 0.9, cx + d * brx * 1.05, byc - bry * 0.45, cx + d * (brx + 2 * S), byc - bry - (3 + ev * 4) * S]), T('licht') || T('frost') || has('kristall') ? X : A);
+    const kr = T('licht') || T('frost') || has('kristall');
+    for (const d of [-1, 1]) {
+      if (schulter === 'moos' && !kr) P.stamp(ell(cx + d * brx * 0.72, byc - bry * 0.92, 4.6 * S, 3 * S), E);
+      else if (schulter === 'rohr' && !kr) { P.stamp(rect(cx + d * brx * 0.62 - 1.5 * S, byc - bry - 5 * S, 3 * S + 1, 6 * S), A); P.stamp(ell(cx + d * brx * 0.62, byc - bry - 5.5 * S, 1.6 * S, 1.2 * S), X, { flat: 1 }); }
+      else if (schulter !== 'none' || kr) P.stamp(poly([cx + d * brx * 0.45, byc - bry * 0.9, cx + d * brx * 1.05, byc - bry * 0.45, cx + d * (brx + 2 * S), byc - bry - (3 + ev * 4) * S]), kr || schulter === 'kristall' ? X : A);
+    }
     if (!opt.mini) { const y0 = Math.round(byc + bry * 0.1); for (let i = 0; i < 6 * S; i++) { const x = Math.round(cx + brx * 0.3 + (i % 2)), y = y0 + i; if (P.get(x, y) === M) P.sh[y * G + x] = 3; } }
     if ((ev >= 0.99 || has('rune')) && !B) P.stamp(star(cx, byc + bry * 0.35, 3.6 * S, 1.6 * S, 4, Math.PI / 4), X, { sep: false, flat: 1 });
     if (has('truhe') && !B) { P.stamp(rect(cx - brx, byc - 1, brx * 2 + 1, Math.max(1, 2 * S)), BK, { over: [M], sep: false, flat: 1 }); for (let i = -2; i <= 2; i++) P.stamp(poly([cx + i * brx * 0.38 - 1.5 * S, byc + 1, cx + i * brx * 0.38 + 1.5 * S, byc + 1, cx + i * brx * 0.38, byc + 4.5 * S]), WH, { flat: 0, sep: false }); }
-    if (!fe.a && !has('truhe')) auge = T('stein') && f.v2 < 0.6 ? 'glow' : auge;
+    if (!fe.a && !has('truhe')) auge = vp(['glow', 'round', 'glow', 'zyklop', 'dot'], 2, 0) === 'zyklop' ? 'glow' : vp(['glow', 'round', 'glow', 'glow', 'dot'], 2, 0);
+    if (!fe.a && !has('truhe') && vi % 5 === 3 && face) face.single = true;
     if (sepHead) postHead(cx, head.y, head.rx, head.ry);
   } else if (arche === 'pilz' || arche === 'qualle') {
     const q = arche === 'qualle';
@@ -440,14 +640,35 @@ function zeichneWesen(c, opt) {
       face = { x: cx, y: syc + sry * 0.05, hr: srx, ex: 0.45 }; head = { x: cx, y: cyc - cry * 0.4, rx: crx, ry: cry * 0.6 };
     }
   } else if (arche === 'stern') {
-    const cyS = gy - 18 * S - 3 * Z, ro = 16 * S, n = has('sechs') ? 6 : has('vier') ? 4 : 5;
-    if (ev >= 0.5) P.stamp(star(cx, cyS, ro * 1.12, ro * 0.5, n, -Math.PI / 2 + Math.PI / n), A);
-    P.stamp(star(cx, cyS, ro, ro * 0.52, n, -Math.PI / 2), M);
-    P.stamp(ell(cx, cyS, ro * 0.5, ro * 0.5), M, { sep: false });
-    if (ev >= 0.99 && !opt.mini) for (let i = 0; i < 4; i++) { const a = f.v1 * 6 + i * Math.PI / 2; P.stamp(star(cx + Math.cos(a) * ro * 1.35, cyS + Math.sin(a) * ro * 1.1, 2.6 * S, 1 * S, 4, 0), X, { flat: 1 }); }
-    if (!B) P.stamp(ell(cx, cyS, ro * 0.2, ro * 0.2), X, { sep: false, flat: 1, over: [0] });
-    body = { x0: cx - ro, x1: cx + ro, y0: cyS - ro, y1: cyS + ro };
-    face = { x: cx, y: cyS - ro * 0.02, hr: ro * 0.55, ex: 0.45 }; head = { x: cx, y: cyS, rx: ro * 0.5, ry: ro * 0.5 };
+    const sv = has('seestern') ? 'seestern' : has('flocke') ? 'flocke' : has('sonne') ? 'sonne' : has('mond') ? 'mond' : has('komet') ? 'komet' : 'stern';
+    const cyS = gy - 18 * S - 3 * Z, ro = 16 * S, n = has('sechs') ? 6 : has('vier') ? 4 : has('acht') ? 8 : 5;
+    body = { x0: cx - ro * 0.5, x1: cx + ro * 0.5, y0: cyS - ro * 0.5, y1: cyS + ro * 0.5 };
+    if (sv === 'seestern') {
+      for (let i = 0; i < 5; i++) { const a = -Math.PI / 2 + i * Math.PI * 2 / 5; P.stamp(bez(cx, cyS, cx + Math.cos(a) * ro * 0.6, cyS + Math.sin(a) * ro * 0.6, cx + Math.cos(a + 0.18) * ro * (1.0 + ev * 0.12), cyS + Math.sin(a + 0.18) * ro * (1.0 + ev * 0.12), 5.4 * S, 2.3 * S), M); }
+      P.stamp(ell(cx, cyS, ro * 0.42, ro * 0.42), M, { sep: false });
+      if (!opt.mini) for (let i = 0; i < 5; i++) { const a = -Math.PI / 2 + i * Math.PI * 2 / 5; for (let k = 1; k <= 2; k++) P.stamp(ell(cx + Math.cos(a) * ro * 0.33 * k + Math.cos(a) * 3 * S, cyS + Math.sin(a) * ro * 0.33 * k + Math.sin(a) * 3 * S, 1.2 * S, 1.2 * S), X, { over: [M], keepSh: true }); }
+    } else if (sv === 'flocke') {
+      for (let i = 0; i < 6; i++) { const a = -Math.PI / 2 + i * Math.PI / 3, ex2 = cx + Math.cos(a) * ro, ey = cyS + Math.sin(a) * ro; P.stamp(lineC(cx, cyS, ex2, ey, 1.2 * S), i % 2 ? L : M); for (const q of [0.5, 0.78]) for (const d of [-1, 1]) P.stamp(lineC(cx + Math.cos(a) * ro * q, cyS + Math.sin(a) * ro * q, cx + Math.cos(a) * ro * q + Math.cos(a + d * 1.0) * ro * 0.26, cyS + Math.sin(a) * ro * q + Math.sin(a + d * 1.0) * ro * 0.26, Math.max(0, 0.6 * S)), X, { flat: 1 }); }
+      P.stamp(star(cx, cyS, ro * 0.5, ro * 0.43, 6, 0), M);
+    } else if (sv === 'sonne') {
+      const nr = 8 + Math.round(ev * 4);
+      for (let i = 0; i < nr; i++) { const a = i * Math.PI * 2 / nr, w = 0.2; P.stamp(poly([cx + Math.cos(a - w) * ro * 0.6, cyS + Math.sin(a - w) * ro * 0.6, cx + Math.cos(a) * ro * (i % 2 ? 1.05 : 0.9), cyS + Math.sin(a) * ro * (i % 2 ? 1.05 : 0.9), cx + Math.cos(a + w) * ro * 0.6, cyS + Math.sin(a + w) * ro * 0.6]), i % 2 ? X : A); }
+      P.stamp(ell(cx, cyS, ro * 0.62, ro * 0.62), M);
+    } else if (sv === 'mond') {
+      const e = ell(cx, cyS, ro * 0.85, ro * 0.85), o = []; for (let i = 0; i < e.length; i += 2) { const dx = (e[i] - (cx - ro * 0.42)) / (ro * 0.75), dy = (e[i + 1] - (cyS - ro * 0.12)) / (ro * 0.75); if (dx * dx + dy * dy > 1) o.push(e[i], e[i + 1]); }
+      P.stamp(o, M, { cx: cx, cy: cyS, rx: ro, ry: ro });
+      for (let i = 0; i < 1 + Math.round(ev * 2); i++) P.stamp(star(cx - ro * 0.45 + i * 3 * S, cyS - ro * 0.2 + i * 6 * S, 3 * S, 1.2 * S, 4, 0), X, { flat: 1 });
+      face = { x: cx + ro * 0.42, y: cyS + ro * 0.05, hr: ro * 0.45, single: true }; head = { x: cx + ro * 0.3, y: cyS - ro * 0.6, rx: ro * 0.3, ry: ro * 0.3 };
+    } else {
+      if (sv === 'komet') for (let i = -1; i <= 1; i++) P.stamp(bez(cx + ro * 0.2, cyS - ro * 0.1 + i * ro * 0.3, cx + ro * 0.9, cyS - ro * 0.5 + i * ro * 0.3, cx + ro * (1.5 - Math.abs(i) * 0.25), cyS - ro * (0.95 - Math.abs(i) * 0.1) + i * ro * 0.3, 3 * S, 0.6 * S), i ? X : L);
+      const rs = sv === 'komet' ? ro * 0.72 : ro, ox = sv === 'komet' ? -ro * 0.25 : 0, oy = sv === 'komet' ? ro * 0.15 : 0;
+      if (ev >= 0.5 && sv !== 'komet') P.stamp(star(cx, cyS, ro * 1.12, ro * 0.5, n, -Math.PI / 2 + Math.PI / n), A);
+      P.stamp(star(cx + ox, cyS + oy, rs, rs * 0.52, n, -Math.PI / 2), M);
+      P.stamp(ell(cx + ox, cyS + oy, rs * 0.5, rs * 0.5), M, { sep: false });
+      if (ev >= 0.99 && !opt.mini) for (let i = 0; i < 4; i++) { const a = f.v1 * 6 + i * Math.PI / 2; P.stamp(star(cx + Math.cos(a) * ro * 1.35, cyS + Math.sin(a) * ro * 1.1, 2.6 * S, 1 * S, 4, 0), X, { flat: 1 }); }
+      face = { x: cx + ox, y: cyS + oy - rs * 0.02, hr: rs * 0.55, ex: 0.45 }; head = { x: cx + ox, y: cyS + oy, rx: rs * 0.5, ry: rs * 0.5 };
+    }
+    if (!face) { face = { x: cx, y: cyS - ro * 0.02, hr: ro * 0.5, ex: 0.45 }; head = { x: cx, y: cyS, rx: ro * 0.5, ry: ro * 0.5 }; }
   } else if (arche === 'krebs') {
     const brx = 14 * S * f.bw, bry = 8.5 * S * f.bh, byc = gy - 5 * S - bry;
     for (const d of [-1, 1]) for (let i = 0; i < 3; i++) P.stamp(bez(cx + d * brx * 0.7, byc + bry * 0.3, cx + d * (brx + (3 + i * 2) * S), byc + bry * 0.2, cx + d * (brx + (2 + i * 3) * S), gy, Math.max(0.6, 1 * S), 0.5), A, { flat: 2 });
@@ -608,13 +829,41 @@ function zeichneWesen(c, opt) {
     if (!opt.mini) P.stamp(ell(cx - r0 * 0.4, by - r0 * 0.45, r0 * 0.2, r0 * 0.28), WH, { over: [M], sep: false, flat: 0 });
     body = { x0: cx - r0, x1: cx + r0, y0: by - r0, y1: by + r0 }; face = { x: cx, y: by + r0 * 0.1, hr: r0, ex: 0.4 }; head = { x: cx, y: by - r0 * 0.6, rx: r0 * 0.6, ry: r0 * 0.7 };
   } else if (arche === 'kristall') {
-    const n = 2 + Math.round(ev * 3), base = gy - 5 * S;
-    P.stamp(ell(cx, gy - 3.5 * S, 14 * S * f.bw, 4.5 * S), A);
-    const shd = (bx, len, wd, ang, mat) => { const tx = bx + Math.sin(ang) * len, ty = base - Math.cos(ang) * len, mx = bx + Math.sin(ang) * len * 0.3, my = base - Math.cos(ang) * len * 0.3; P.stamp(poly([bx - wd, base, mx - wd * 1.15, my, tx, ty, mx + wd * 1.15, my, bx + wd, base]), mat); };
-    for (let i = n - 1; i >= 0; i--) { const d = i % 2 ? 1 : -1, q = Math.ceil(i / 2 + 0.5); shd(cx + d * q * 6 * S, (20 - q * 4) * S, 3.2 * S, d * q * 0.35, i % 2 ? X : L); }
-    shd(cx, (24 + ev * 8) * S, 6.5 * S * f.bw, (f.v1 - 0.5) * 0.2, M);
-    body = { x0: cx - 7 * S, x1: cx + 7 * S, y0: gy - 30 * S, y1: gy };
-    face = { x: cx, y: gy - 13 * S, hr: 6.5 * S * f.bw, ex: 0.45, noMouth: true }; head = { x: cx, y: gy - 26 * S, rx: 5 * S, ry: 6 * S };
+    const kt = fe.kt || vp(['buendel', 'saeule', 'schweb', 'geode', 'wuerfel', 'buendel'], 1, 0), base = gy - 5 * S;
+    const shd = (bx, len, wd, ang, mat, b0) => { const bb = b0 === undefined ? base : b0, tx = bx + Math.sin(ang) * len, ty = bb - Math.cos(ang) * len, mx = bx + Math.sin(ang) * len * 0.3, my = bb - Math.cos(ang) * len * 0.3; P.stamp(poly([bx - wd, bb, mx - wd * 1.15, my, tx, ty, mx + wd * 1.15, my, bx + wd, bb]), mat); };
+    if (kt === 'saeule') {
+      const w = 7 * S * f.bw, h = (26 + ev * 8) * S;
+      P.stamp(ell(cx, gy - 3 * S, 12 * S, 4 * S), A); for (const d of [-1, 1]) shd(cx + d * 9 * S, 9 * S, 2.6 * S, d * 0.3, X);
+      P.stamp(poly([cx - w, base, cx - w, base - h * 0.75, cx, base - h, cx + w, base - h * 0.75, cx + w, base]), M, { cx: cx, rx: w * 1.2 });
+      if (!opt.mini) P.stamp(poly([cx - w * 0.2, base, cx - w * 0.2, base - h * 0.8, cx, base - h, cx + w * 0.35, base - h * 0.8, cx + w * 0.35, base]), L, { over: [M], keepSh: true });
+      body = { x0: cx - w, x1: cx + w, y0: base - h, y1: gy }; face = { x: cx, y: base - h * 0.4, hr: w * 1.1, ex: 0.45, noMouth: true }; head = { x: cx, y: base - h * 0.85, rx: w, ry: h * 0.15 };
+    } else if (kt === 'schweb') {
+      const cy0 = gy - 20 * S - 4 * Z, w = 10 * S * f.bw, h = 15 * S * f.bh;
+      P.stamp(poly([cx, cy0 - h, cx + w, cy0, cx, cy0 + h, cx - w, cy0]), M, { cy: cy0, ry: h });
+      if (!opt.mini) P.stamp(poly([cx, cy0 - h, cx + w * 0.35, cy0, cx, cy0 + h, cx - w * 0.3, cy0]), L, { over: [M], keepSh: true });
+      for (let i = 0; i < 2 + Math.round(ev * 2); i++) { const a = f.v1 * 6 + i * 1.6; P.stamp(poly([cx + Math.cos(a) * w * 1.7, cy0 + Math.sin(a) * h * 0.8 - 4 * S, cx + Math.cos(a) * w * 1.7 + 2.4 * S, cy0 + Math.sin(a) * h * 0.8, cx + Math.cos(a) * w * 1.7, cy0 + Math.sin(a) * h * 0.8 + 4 * S, cx + Math.cos(a) * w * 1.7 - 2.4 * S, cy0 + Math.sin(a) * h * 0.8]), X); }
+      body = { x0: cx - w, x1: cx + w, y0: cy0 - h, y1: cy0 + h }; face = { x: cx, y: cy0, hr: w * 0.9, ex: 0.42, noMouth: true }; head = { x: cx, y: cy0 - h * 0.5, rx: w * 0.5, ry: h * 0.5 };
+    } else if (kt === 'geode') {
+      const rx = 15 * S * f.bw, ry = 10 * S;
+      for (let i = -1; i <= 1; i++) shd(cx + i * 6.5 * S, (13 + (i ? 0 : 6) + ev * 5) * S, 3.4 * S, i * 0.3, i ? X : L, gy - 12 * S);
+      P.stamp(ell(cx, gy - ry - 1 * S, rx, ry), A); body = { x0: cx - rx, x1: cx + rx, y0: gy - 2 * ry, y1: gy };
+      if (!opt.mini) { const rr = mulberry(c.fseed ^ 41); for (let i = 0; i < 5; i++) P.stamp(ell(cx + (rr() - 0.5) * rx * 1.5, gy - ry - 1 * S + (rr() - 0.3) * ry, 1.6 * S, 1.3 * S), X, { over: [A], keepSh: true }); }
+      for (const d of [-1, 1]) P.stamp(ell(cx + d * rx * 0.55, gy - 1.4 * Z, 3.4 * S, 1.6 * Z), M);
+      face = { x: cx, y: gy - ry - 1 * S, hr: rx * 0.8, ex: 0.4 }; head = { x: cx, y: gy - ry * 1.6, rx: rx * 0.6, ry: ry * 0.5 };
+    } else if (kt === 'wuerfel') {
+      const n = 2 + Math.round(ev), w = 9 * S * f.bw;
+      for (let i = 0; i < n; i++) { const y = gy - 3 * S - i * w * 1.25 - w * 0.9, q = w * (1 - i * 0.14), o = (i % 2 ? 2 : -2) * S; P.stamp(poly([cx + o, y - q, cx + o + q, y, cx + o, y + q, cx + o - q, y]), i % 2 ? L : M); if (!opt.mini) P.stamp(lineC(cx + o, y - q + 1, cx + o, y + q - 1, 0), A, { over: [M, L], keepSh: true }); }
+      const ty = gy - 3 * S - (n - 1) * w * 1.25 - w * 0.9;
+      for (const d of [-1, 1]) P.stamp(star(cx + d * w * 1.6, ty + 2 * S, 3 * S, 1.2 * S, 4, 0), X, { flat: 1 });
+      body = { x0: cx - w, x1: cx + w, y0: ty - w, y1: gy }; face = { x: cx + ((n - 1) % 2 ? 2 : -2) * S, y: ty, hr: w * 0.8, ex: 0.4, noMouth: true }; head = { x: cx, y: ty - w * 0.5, rx: w * 0.5, ry: w * 0.5 };
+    } else {
+      const n = 2 + Math.round(ev * 3);
+      P.stamp(ell(cx, gy - 3.5 * S, 14 * S * f.bw, 4.5 * S), A);
+      for (let i = n - 1; i >= 0; i--) { const d = i % 2 ? 1 : -1, q = Math.ceil(i / 2 + 0.5); shd(cx + d * q * 6 * S, (20 - q * 4) * S, 3.2 * S, d * q * 0.35, i % 2 ? X : L); }
+      shd(cx, (24 + ev * 8) * S, 6.5 * S * f.bw, (f.v1 - 0.5) * 0.2, M);
+      body = { x0: cx - 7 * S, x1: cx + 7 * S, y0: gy - 30 * S, y1: gy };
+      face = { x: cx, y: gy - 13 * S, hr: 6.5 * S * f.bw, ex: 0.45, noMouth: true }; head = { x: cx, y: gy - 26 * S, rx: 5 * S, ry: 6 * S };
+    }
   } else if (arche === 'wirbel') {
     for (let i = 0; i < 5; i++) { const y = gy - 3 * S - i * 6.2 * S, rx = (4.5 + i * 2.8) * S * f.bw; P.stamp(ell(cx + (i % 2 ? 1.8 : -1.8) * S, y, rx, 3.9 * S), i % 2 ? L : M); }
     for (const d of [-1, 1]) P.stamp(bez(cx + d * 12 * S, gy - 23 * S, cx + d * 21 * S, gy - 27 * S, cx + d * 19 * S, gy - 16 * S, 2 * S, 0.8 * S), M);
@@ -762,7 +1011,9 @@ function zeichneWesen(c, opt) {
     face = { x: cx, y: hy + hr * 0.05, hr: hr, ex: 0.42, noMouth: true }; head = { x: cx, y: hy, rx: hr, ry: hr };
   } else if (arche === 'ritter') {
     const brx = 10 * S * f.bw, bry = 11 * S * f.bh, by = gy - 6 * S - bry + 2 * S, hr = 8.5 * S * f.hw, hy = by - bry - hr * 0.5;
-    for (const d of [-1, 1]) P.stamp(rect(cx + (d < 0 ? -brx * 0.75 : brx * 0.2), gy - 7 * S, brx * 0.55, 7 * S), A);
+    const gh = has('geisterhaft');
+    if (gh) P.stamp(poly([cx - brx * 0.85, by + bry * 0.8, cx + brx * 0.85, by + bry * 0.8, cx + brx * 0.7, gy + 1, cx + brx * 0.3, gy - 5 * S, cx, gy + 1, cx - brx * 0.35, gy - 5 * S, cx - brx * 0.7, gy + 1]), L);
+    else for (const d of [-1, 1]) P.stamp(rect(cx + (d < 0 ? -brx * 0.75 : brx * 0.2), gy - 7 * S, brx * 0.55, 7 * S), A);
     P.stamp(lineC(cx + brx + 5 * S, by + bry * 0.6, cx + brx + 5 * S, by - bry * 1.8, 0.8 * S), WH, { flat: 2 });
     P.stamp(poly([cx + brx + 3 * S, by - bry * 1.6, cx + brx + 7 * S, by - bry * 1.6, cx + brx + 5 * S, by - bry * 2.2]), WH);
     P.stamp(poly([cx - brx, by - bry * 0.8, cx + brx, by - bry * 0.8, cx + brx * 0.85, by + bry, cx - brx * 0.85, by + bry]), M); body = { x0: cx - brx, x1: cx + brx, y0: by - bry, y1: by + bry };
@@ -770,7 +1021,7 @@ function zeichneWesen(c, opt) {
     for (const d of [-1, 1]) P.stamp(ell(cx + d * brx * 1.05, by - bry * 0.45, brx * 0.4, bry * 0.35), A);
     P.stamp(poly([cx - brx - 7 * S, by - bry * 0.3, cx - brx + 2 * S, by - bry * 0.3, cx - brx + 2 * S, by + bry * 0.4, cx - brx - 2.5 * S, by + bry * 0.95, cx - brx - 7 * S, by + bry * 0.4]), L);
     if (!opt.mini) P.stamp(star(cx - brx - 2.5 * S, by + bry * 0.15, 2.6 * S, 1.1 * S, 4, 0), X, { sep: false, flat: 1 });
-    P.stamp(leaf(cx, hy - hr * 0.7, -Math.PI / 2 - 0.5, hr * (1.2 + ev * 0.5), hr * 0.28), X);
+    if (gh) { for (const d of [-1, 1]) P.stamp(poly([cx + d * hr * 0.5, hy - hr * 0.6, cx + d * hr * 1.5, hy - hr * 1.5, cx + d * hr * 0.9, hy - hr * 0.2]), M); flame(cx, hy - hr * 0.7, hr * 1.1); } else P.stamp(leaf(cx, hy - hr * 0.7, -Math.PI / 2 - 0.5, hr * (1.2 + ev * 0.5), hr * 0.28), X);
     P.stamp(ell(cx, hy, hr, hr * 0.95), M);
     if (!B) { P.stamp(rect(cx - hr * 0.7, hy - hr * 0.15, hr * 1.4 + 1, Math.max(2, hr * 0.38)), BK, { sep: false, flat: 1 }); P.stamp(rect(cx - 0.5, hy - hr * 0.15, 1, hr * 0.8), BK, { sep: false, flat: 1 }); }
     if (!fe.a) auge = 'glow';
@@ -793,8 +1044,98 @@ function zeichneWesen(c, opt) {
     if (!opt.mini) { P.stamp(rect(cx - w, by + 3.5 * S, w * 2 + 1, Math.max(1, 2 * S)), A, { over: [M], keepSh: true }); for (let i = -2; i <= 2; i++) P.stamp(rect(cx + i * w * 0.36, by + 6.5 * S, 1, 2), X, { over: [M], keepSh: true }); const y0 = Math.round(by - 9 * S); for (let i = 0; i < 6 * S; i++) { const x = Math.round(cx + w * 0.4 + (i % 3 === 1 ? 1 : 0)), yy = y0 + i; if (P.get(x, yy) === M) P.sh[yy * G + x] = 3; } }
     body = { x0: cx - w, x1: cx + w, y0: by - 11 * S, y1: gy }; face = { x: cx, y: by - 2.5 * S, hr: w, ex: 0.42 }; head = { x: cx, y: by - 15 * S, rx: w * 0.7, ry: 3 * S };
     if (ev >= 0.5 && !B && !opt.mini) { P.set(cx, by - 21.5 * S, BK, 1); P.set(cx + 4 * S, by - 21.5 * S, BK, 1); }
+  } else if (arche === 'vogelseite') {
+    const brx = 12 * S * f.bw * vp([1, 0.88, 1.12], 1, 0), bry = 8.5 * S * f.bh * vp([1, 1.15, 0.9, 1.05], 3, 1), lh = Math.max(2, vp([4, 6, 3, 8, 5], 2, 1) * S);
+    const bx = cx + 2 * S, by = gy - lh - bry, hr = 6.6 * S * f.hw * vp([1, 1.15, 0.9], 2, 0);
+    const hx = bx - brx * 0.85, hy = by - bry * 0.75 - hr * 0.3;
+    const schwanzT = fe.st || vp(['lang', 'hoch', 'faecher', 'kurz', 'gabel', 'schleppe'], 5, 2);
+    const schnT = fe.sn || (has('langschnabel') ? vp(['lang', 'gross', 'nadel'], 1, 1) : vp(['kurz', 'haken', 'kegel', 'kurz', 'breit'], 3, 0));
+    const kammT = has('kamm') ? vp(['locke', 'drei', 'haube'], 1, 0) : vp(['none', 'none', 'locke', 'none', 'drei', 'haube'], 5, 1);
+    const tx = bx + brx * 0.8, ty = by - bry * 0.1;
+    switch (schwanzT) {
+      case 'lang': P.stamp(leaf(tx, ty, 0.25, 15 * S, 2.4 * S), A); P.stamp(leaf(tx, ty, 0.0, 12 * S, 2 * S), M); break;
+      case 'hoch': for (let i = 0; i < 3; i++) P.stamp(leaf(tx - 1 * S, ty, -1.0 + i * 0.28, 11 * S, 2 * S), i % 2 ? M : A); break;
+      case 'faecher': for (let i = -2; i <= 2; i++) P.stamp(leaf(tx - 2 * S, ty, i * 0.3, 11 * S, 2.2 * S), i % 2 ? A : M); break;
+      case 'kurz': P.stamp(poly([tx - 2 * S, ty - 3 * S, tx + 6 * S, ty - 1 * S, tx - 2 * S, ty + 3 * S]), A); break;
+      case 'gabel': P.stamp(leaf(tx, ty, -0.35, 13 * S, 1.8 * S), A); P.stamp(leaf(tx, ty, 0.35, 13 * S, 1.8 * S), A); break;
+      default: for (let i = 0; i < 3; i++) P.stamp(bez(tx, ty, tx + 8 * S, ty + (2 + i * 3) * S, tx + (14 - i * 2) * S, gy - 1 * S - i * 1.5 * S, 1.8 * S, 0.8 * S), i % 2 ? M : A);
+    }
+    for (const o of [-2.5, 2]) { const x = bx + o * S; P.stamp(lineC(x, by + bry * 0.7, x - 1 * S, gy - 1, Math.max(0, 0.5 * S)), X, { flat: 2 }); P.stamp(rect(x - 3.5 * S, gy - 1, 4.5 * S + 1, 1), X, { flat: 2 }); }
+    P.stamp(ell(bx, by, brx, bry), M); body = { x0: bx - brx, x1: bx + brx, y0: by - bry, y1: by + bry };
+    if (!B) P.stamp(ell(bx - brx * 0.25, by + bry * 0.5, brx * 0.65, bry * 0.5), L, { over: [M], sep: false, cx: bx, cy: by, rx: brx, ry: bry });
+    const fT = vp(['an', 'hoch', 'an', 'spitz'], 3, 0);
+    if (ev >= 0.5 && fT === 'hoch') P.stamp(poly([bx - brx * 0.3, by - bry * 0.3, bx + brx * 0.2, by - bry - (10 + ev * 5) * S, bx + brx * 0.9, by - bry - (6 + ev * 4) * S, bx + brx * 0.6, by - bry * 0.1]), A);
+    else P.stamp(poly([bx - brx * 0.45, by - bry * 0.35, bx + brx * 0.5, by - bry * 0.5, bx + brx * (fT === 'spitz' ? 1.25 : 0.9), by + bry * 0.25, bx + brx * 0.1, by + bry * 0.45]), A);
+    if (kammT === 'locke') P.stamp(bez(hx, hy - hr * 0.8, hx + 1 * S, hy - hr * 1.9, hx + 6 * S, hy - hr * 1.3, 1.4 * S, 0.8 * S), X);
+    else if (kammT === 'drei') for (let i = -1; i <= 1; i++) P.stamp(leaf(hx + i * hr * 0.2, hy - hr * 0.7, -Math.PI / 2 + i * 0.45, hr * 1.0, hr * 0.22), X);
+    else if (kammT === 'haube') P.stamp(leaf(hx - hr * 0.2, hy - hr * 0.55, -0.55, hr * 1.9, hr * 0.42), X);
+    if (!fe.o) ohr = 'none';
+    preHead(hx, hy, hr, hr * 0.95);
+    P.stamp(ell(hx, hy, hr, hr * 0.95), M);
+    postHead(hx, hy, hr, hr * 0.95);
+    if (!B) {
+      const y0 = hy + hr * 0.1;
+      if (schnT === 'lang') P.stamp(poly([hx - hr * 0.7, y0 - 1.2 * S, hx - hr * 0.7, y0 + 1.6 * S, hx - hr - 10 * S, y0 + 1 * S]), X, { flat: 0 });
+      else if (schnT === 'gross') { P.stamp(poly([hx - hr * 0.6, y0 - 3 * S, hx - hr - 8 * S, y0 - 1 * S, hx - hr - 9 * S, y0 + 3 * S, hx - hr * 0.6, y0 + 3.2 * S]), X); if (!opt.mini) P.stamp(rect(hx - hr - 6 * S, y0 - 3 * S, Math.max(1, 1.5 * S), 7 * S), A, { over: [X], keepSh: true }); }
+      else if (schnT === 'nadel') P.stamp(lineC(hx - hr * 0.8, y0, hx - hr - 12 * S, y0 + 1 * S, Math.max(0, 0.5 * S)), X, { flat: 2 });
+      else if (schnT === 'haken') P.stamp(poly([hx - hr * 0.7, y0 - 1.6 * S, hx - hr - 4 * S, y0 - 0.5 * S, hx - hr - 3.5 * S, y0 + 3.5 * S, hx - hr * 0.7, y0 + 1.6 * S]), X, { flat: 0 });
+      else if (schnT === 'breit') P.stamp(ell(hx - hr - 1.5 * S, y0 + 1 * S, 4 * S, 1.8 * S), X, { flat: 0 });
+      else if (schnT === 'kegel') P.stamp(poly([hx - hr * 0.7, y0 - 2.4 * S, hx - hr - 4.5 * S, y0, hx - hr * 0.7, y0 + 2.4 * S]), X, { flat: 0 });
+      else P.stamp(poly([hx - hr * 0.75, y0 - 1.5 * S, hx - hr - 4 * S, y0 + 0.3 * S, hx - hr * 0.75, y0 + 1.8 * S]), X, { flat: 0 });
+    }
+    face = { x: hx - hr * 0.1, y: hy - hr * 0.15, hr: hr * 1.4, single: true }; head = { x: hx, y: hy, rx: hr, ry: hr }; neck = { x: hx + hr * 0.6, y: hy + hr * 0.95, w: hr * 0.6 };
+  } else if (arche === 'vogelflug') {
+    const brx = 7.5 * S * f.bw, bry = 10 * S * f.bh, cyF = gy - 21 * S - 3 * Z, hr = 7 * S * f.hw, span = (20 + ev * 6) * S, fled = has('fl:fleder');
+    const fT = fled ? 'haut' : (fe.fw || vp(['breit', 'sichel', 'gefingert', 'breit'], 1, 0));
+    for (const d of [-1, 1]) {
+      if (fT === 'lohe') { for (let i = 0; i < 3; i++) { const x = cx + d * (brx + (4 + i * 7) * S), y = cyF - bry * 0.1 - i * 2 * S; P.stamp(poly([x - d * 3 * S, y + 4 * S, x + d * 2 * S, y - (9 - i) * S, x + d * 6 * S, y - 2 * S, x + d * 9 * S, y - (7 - i) * S, x + d * 7 * S, y + 4 * S]), i % 2 ? X : E); } }
+      else if (fT === 'doppel') { P.stamp(poly([cx + d * brx * 0.6, cyF - bry * 0.5, cx + d * span * 0.75, cyF - bry * 1.3, cx + d * span, cyF - bry * 0.6, cx + d * span * 0.55, cyF - bry * 0.1, cx + d * brx * 0.6, cyF + bry * 0.1]), A); P.stamp(poly([cx + d * brx * 0.6, cyF + bry * 0.0, cx + d * span * 0.7, cyF + bry * 0.1, cx + d * span * 0.85, cyF + bry * 0.8, cx + d * span * 0.4, cyF + bry * 0.6, cx + d * brx * 0.6, cyF + bry * 0.5]), E); }
+      else if (fT === 'sichel') P.stamp(poly([cx + d * brx * 0.6, cyF - bry * 0.4, cx + d * span * 0.6, cyF - bry * 1.15, cx + d * span, cyF + bry * 0.1, cx + d * span * 0.55, cyF - bry * 0.3, cx + d * brx * 0.6, cyF + bry * 0.3]), A);
+      else if (fT === 'haut') { P.stamp(poly([cx + d * brx * 0.6, cyF - bry * 0.5, cx + d * span * 0.75, cyF - bry * 1.2, cx + d * span, cyF - bry * 0.2, cx + d * span * 0.8, cyF + bry * 0.1, cx + d * span * 0.72, cyF + bry * 0.6, cx + d * span * 0.5, cyF + bry * 0.25, cx + d * span * 0.38, cyF + bry * 0.75, cx + d * brx * 0.6, cyF + bry * 0.4]), A); if (!opt.mini) P.stamp(lineC(cx + d * brx, cyF - bry * 0.3, cx + d * span * 0.74, cyF - bry * 1.1, 0), M, { over: [A], sep: false, flat: 2 }); }
+      else {
+        P.stamp(poly([cx + d * brx * 0.6, cyF - bry * 0.5, cx + d * span * 0.7, cyF - bry * 0.9, cx + d * span, cyF - bry * 0.3, cx + d * span * 0.9, cyF + bry * 0.35, cx + d * span * 0.5, cyF + bry * 0.5, cx + d * brx * 0.6, cyF + bry * 0.4]), A);
+        if (fT === 'gefingert' && !opt.mini) for (let i = 0; i < 3; i++) P.stamp(leaf(cx + d * span * 0.9, cyF - bry * 0.1 + i * 2.4 * S, d > 0 ? 0.3 + i * 0.25 : Math.PI - 0.3 - i * 0.25, 5.5 * S, 1.3 * S), M);
+        P.stamp(poly([cx + d * span * 0.45, cyF + bry * 0.1, cx + d * span * 0.95, cyF - bry * 0.1, cx + d * span * 0.9, cyF + bry * 0.35, cx + d * span * 0.5, cyF + bry * 0.5]), L, { over: [A], sep: false });
+      }
+    }
+    const stf = fe.st || vp(['faecher', 'gabel', 'keil'], 2, 1);
+    if (stf === 'schleppe') for (let i = -1; i <= 1; i++) P.stamp(bez(cx + i * 2 * S, cyF + bry * 0.6, cx + i * 6 * S, cyF + bry * 1.5, cx + i * 9 * S, gy + 2 * S, 2 * S, 0.7 * S), i ? X : E);
+    else if (stf === 'gabel') for (const d of [-1, 1]) P.stamp(leaf(cx + d * 1 * S, cyF + bry * 0.6, Math.PI / 2 + d * 0.45, 11 * S, 2 * S), A);
+    else if (stf === 'keil') P.stamp(poly([cx - 3 * S, cyF + bry * 0.6, cx + 3 * S, cyF + bry * 0.6, cx + 5 * S, cyF + bry * 1.6, cx - 5 * S, cyF + bry * 1.6]), A);
+    else for (let i = -1; i <= 1; i++) P.stamp(leaf(cx + i * 2 * S, cyF + bry * 0.6, Math.PI / 2 + i * 0.38, 9.5 * S, 2.2 * S), i ? A : M);
+    for (const d of [-1, 1]) P.stamp(rect(cx + d * brx * 0.45 - 1 * S, cyF + bry * 0.9, 2 * S + 1, 2.5 * S), X, { flat: 2 });
+    P.stamp(ell(cx, cyF, brx, bry), M); body = { x0: cx - brx, x1: cx + brx, y0: cyF - bry, y1: cyF + bry };
+    if (!B) P.stamp(ell(cx, cyF + bry * 0.25, brx * 0.62, bry * 0.65), L, { over: [M], sep: false, cx: cx, cy: cyF, rx: brx, ry: bry });
+    const hy = cyF - bry - hr * 0.2;
+    if (!fe.o) ohr = fled ? 'horn' : 'none';
+    preHead(cx, hy, hr, hr * 0.95);
+    if (has('kamm')) { if (vi % 2) for (let i = -1; i <= 1; i++) P.stamp(leaf(cx + i * hr * 0.2, hy - hr * 0.7, -Math.PI / 2 + i * 0.45, hr * 1.0, hr * 0.22), X); else P.stamp(poly([cx - hr * 0.2, hy - hr * 0.7, cx + hr * 0.5, hy - hr * 1.7, cx + hr * 0.3, hy - hr * 0.7]), X); }
+    P.stamp(ell(cx, hy, hr, hr * 0.95), M);
+    postHead(cx, hy, hr, hr * 0.95);
+    if (!B) P.stamp(fled ? poly([cx - hr * 0.3, hy + hr * 0.2, cx + hr * 0.3, hy + hr * 0.2, cx, hy + hr * 1.3]) : poly([cx - hr * 0.32, hy + hr * 0.18, cx + hr * 0.32, hy + hr * 0.18, cx + hr * 0.18, hy + hr * 0.62, cx - hr * 0.12, hy + hr * 1.0, cx - hr * 0.05, hy + hr * 0.6]), X, { flat: 0 });
+    if (!fe.a && ev >= 0.5) auge = 'fierce';
+    face = { x: cx, y: hy - hr * 0.1, hr: hr, ex: 0.46, noMouth: true }; head = { x: cx, y: hy, rx: hr, ry: hr }; neck = { x: cx, y: cyF - bry * 0.8, w: brx * 0.75 };
+  } else if (arche === 'gong') {
+    const r0 = 12 * S * f.bw, cy0 = gy - 8 * S - r0;
+    for (const d of [-1, 1]) { P.stamp(rect(cx + d * (r0 + 4 * S) - 1.2 * S, cy0 - r0 - 4 * S, 2.4 * S + 1, r0 * 2 + 12 * S), A); P.stamp(ell(cx + d * (r0 + 4 * S), gy - 1.5 * Z, 4 * S, 1.8 * Z), A); }
+    P.stamp(rect(cx - r0 - 5.5 * S, cy0 - r0 - 5 * S, r0 * 2 + 11 * S + 1, Math.max(2, 2.6 * S)), A);
+    for (const d of [-1, 1]) P.stamp(lineC(cx + d * r0 * 0.5, cy0 - r0 - 3 * S, cx + d * r0 * 0.5, cy0 - r0 * 0.8, 0), BK, { flat: 1 });
+    P.stamp(ell(cx, cy0, r0, r0), M); body = { x0: cx - r0, x1: cx + r0, y0: cy0 - r0, y1: cy0 + r0 };
+    if (!opt.mini) P.stamp(ell(cx, cy0, r0 * 0.78, r0 * 0.78), M);
+    if (ev >= 0.5) { P.stamp(lineC(cx + r0 + 8 * S, cy0 + 2 * S, cx + r0 + 3 * S, cy0 + 9 * S, Math.max(0, 0.6 * S)), BK, { flat: 1 }); P.stamp(ell(cx + r0 + 8.5 * S, cy0 + 1 * S, 2.6 * S, 2.6 * S), X); }
+    face = { x: cx, y: cy0 - r0 * 0.05, hr: r0 * 0.75, ex: 0.42 }; head = { x: cx, y: cy0 - r0 * 0.5, rx: r0 * 0.6, ry: r0 * 0.5 };
+  } else if (arche === 'gabel') {
+    const w = 7 * S * f.bw, top = gy - 40 * S, mid = gy - 20 * S;
+    for (const d of [-1, 1]) for (let i = 0; i < 2; i++) P.stamp(bez(cx + d * (w + 5 + i * 3.5) * S, top + 2 * S, cx + d * (w + 7.5 + i * 3.5) * S, top + 8 * S, cx + d * (w + 5 + i * 3.5) * S, top + 14 * S, 0.5, 0.5), X, { flat: 1 });
+    for (const d of [-1, 1]) P.stamp(cat(rect(cx + d * w - 1.8 * S, top, 3.6 * S + 1, mid - top), ell(cx + d * w, top, 1.8 * S, 1.8 * S)), M, { cx: cx + d * w, rx: 3 * S });
+    P.stamp(rect(cx - w - 1.8 * S, mid - 2 * S, w * 2 + 3.6 * S + 1, 4 * S), M);
+    for (const d of [-1, 1]) P.stamp(ell(cx + d * 4 * S, gy - 1.5 * Z, 3 * S, 1.8 * Z), A);
+    P.stamp(ell(cx, gy - 10 * S, 7.5 * S, 8.5 * S), M); body = { x0: cx - 7.5 * S, x1: cx + 7.5 * S, y0: gy - 18 * S, y1: gy - 2 * S };
+    face = { x: cx, y: gy - 10.5 * S, hr: 7 * S, ex: 0.42 }; head = { x: cx, y: gy - 12 * S, rx: 7 * S, ry: 6 * S };
+    if (has('halo')) { const y = top - 5 * S; P.stamp(ell(cx, y, w * 1.2, 1.9 * S), X, { flat: 1 }); const inn = ell(cx, y, w * 1.2 - 1.6, Math.max(0.3, 1.9 * S - 1.5)); for (let i = 0; i < inn.length; i += 2) if (P.get(inn[i], inn[i + 1]) === X) P.set(inn[i], inn[i + 1], 0, 0); }
   }
   muster();
+  zubehoer();
   drawFace();
   // schwebende Notenzeichen fuer Klang, Runen fuer Ahn (nur gross)
   if (!opt.mini && T('ahn') && body && !B && c.arche !== 'golem') { const y = Math.round(body.y0 + (body.y1 - body.y0) * 0.62); for (let i = -1; i <= 1; i += 2) { const x = Math.round((body.x0 + body.x1) / 2 + i * (body.x1 - body.x0) * 0.28); if (P.get(x, y) === M && P.get(x, y + 2) === M) { P.set(x, y, X, 1); P.set(x, y + 1, X, 1); P.set(x + i, y + 2, X, 1); } } }
