@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Nachhall</title>
-<meta name="claude:search" content="Nachhall ist ein eigenes Sammel-Rollenspiel im Retro Pixel Look für den Browser. Man erkundet eine Dschungelwelt in Draufsicht, bindet Kreaturen mit Siegeln, trainiert ein Team und kämpft rundenbasiert. Steuerung per Touch Tasten oder Tastatur, auch am iPad. Andere Begriffe: Monster sammeln, Kreaturen fangen, RPG, Game.">
+<meta name="claude:search" content="Nachhall ist ein eigenes Sammel-Rollenspiel im Retro Pixel Look für den Browser. Man erkundet eine Dschungelwelt in Draufsicht, bindet Kreaturen mit Siegeln, trainiert ein Team und kämpft rundenbasiert. Steuerung mit dem Finger, Touch Tasten oder Tastatur, auch am iPad. Andere Begriffe: Monster sammeln, Kreaturen fangen, RPG, Game.">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <link rel="stylesheet" href="fonts/schrift.css">
 <style>
@@ -32,10 +32,26 @@
   /* Handy quer: Bild in voller Hoehe, Tasten halb durchsichtig darueber an den Seiten */
   @media (orientation: landscape) and (max-height: 620px) {
     #steuer { --k: 0.86; position: fixed; inset: 0; height: auto; pointer-events: none; } #steuer .t { pointer-events: auto; opacity: 0.74; } .kreuz::after { opacity: 0.74; }
+    body:not(.mitkreuz) #rahmen { margin-right: 110px; }   /* ohne Kreuz rueckt das Bild nach links, A und B liegen daneben */
     .kreuz { left: calc(10px + env(safe-area-inset-left)); top: auto; bottom: 14px; margin: 0; } #ta { right: calc(12px + env(safe-area-inset-right)); top: auto; bottom: 74px; margin: 0; } #tb { right: calc(84px + env(safe-area-inset-right)); top: auto; bottom: 16px; margin: 0; } #tm { top: 8px; left: auto; right: calc(12px + env(safe-area-inset-right)); margin: 0; } #hinweis { display: none; }
   }
   /* Maus und Tastatur: keine Tasten auf dem Bildschirm */
   @media (hover: hover) and (pointer: fine) { #steuer { display: none; } #rahmen { flex: 1 1 0; height: auto; max-height: none; margin-bottom: 30px; } #tastatur { display: block; } }
+  /* Ohne Steuerkreuz, der Normalfall: gelaufen wird mit dem Finger. Das Kreuz laesst sich im Menue zuschalten. */
+  body:not(.mitkreuz) .kreuz, body:not(.mitkreuz) .mk, body.mitkreuz .ok { display: none; }
+  .ok span { margin: 0 9px; white-space: nowrap; }
+  @media (orientation: landscape) and (min-height: 621px) {
+    /* Tablet quer: die Tasten liegen flach unter dem Bild, das Bild wird deutlich groesser */
+    body:not(.mitkreuz) #steuer { --k: 0.9; height: 82px; }
+    body:not(.mitkreuz) #ta, body:not(.mitkreuz) #tb { margin-top: calc(-37px * var(--k)); }
+    body:not(.mitkreuz) #tm { left: calc(20px * var(--k)); margin-left: 0; top: 50%; margin-top: calc(-19px * var(--k)); }
+    body:not(.mitkreuz) #hinweis { bottom: auto; top: 50%; transform: translate(-50%, -50%); }
+  }
+  @media (orientation: portrait) {
+    /* Hochformat: links unter dem Bild ist Platz zum Wischen, dort steht die Erklaerung */
+    body:not(.mitkreuz) #hinweis { display: block; left: calc(22px * var(--k)); right: calc(196px * var(--k)); top: 50%; bottom: auto; transform: translateY(-50%); white-space: normal; font-size: calc(14px * var(--k)); line-height: 1.35; }
+    body:not(.mitkreuz) .ok span { display: block; margin: 7px 0; white-space: normal; }
+  }
   #tastatur { display: none; position: fixed; bottom: 8px; left: 0; right: 0; text-align: center; font-size: 13px; color: #8a849c; }
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 </style>
@@ -44,7 +60,7 @@
 <div id="seite">
   <div id="rahmen"><canvas id="bild" width="960" height="640"></canvas></div>
   <div id="steuer">
-    <div id="hinweis">A wählt und spricht, B bricht ab und rennt</div>
+    <div id="hinweis"><span class="mk">A wählt und spricht, B bricht ab und rennt</span><span class="ok"><span>Wischen: laufen</span><span>Weit wischen: rennen</span><span>Tippen: wählen und sprechen</span></span></div>
     <div class="kreuz">
       <div class="t o" data-t="up">▲</div>
       <div class="t l" data-t="left">◀</div>

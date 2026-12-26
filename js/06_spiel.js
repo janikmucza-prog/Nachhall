@@ -10,6 +10,13 @@ let K = null;                           // laufender Kampf
 const UI = [];                          // Stapel der Fenster
 let sperre = 0, modus = 'titel';
 const gehalten = {}, gedr = {};
+// Finger: irgendwo ueber den Bildschirm wischen laeuft in diese Richtung, solange der Finger liegt. Tippen aufs Bild waehlt.
+// Zu sehen ist davon nichts, es gibt keinen Knueppel. Die Richtung zaehlt vom Aufsetzpunkt aus, und der wandert mit.
+const ZIEH = { id: null, ax: 0, ay: 0, x: 0, y: 0, dir: null, weit: false, tipp: null, rest: 0, restDir: null, t0: 0, sx: 0, sy: 0 }, ZIEH_TOT = 10, ZIEH_RENN = 44, ZIEH_MAX = 54, haltT = {};
+let mitKreuz = false; try { mitKreuz = localStorage.getItem('nachhall_kreuz') === '1'; } catch (e) { }
+function setzeKreuz(an) { mitKreuz = !!an; document.body.classList.toggle('mitkreuz', mitKreuz); try { localStorage.setItem('nachhall_kreuz', mitKreuz ? '1' : '0'); } catch (e) { } if (cv) groesse(); }
+// Sind die Zeilen auf diesem Bildschirm breit genug fuer den Finger, waehlt ein Tipp sofort. Sonst zeigt der erste Tipp nur hin.
+function tippGenau(zeile) { return cv ? zeile * cv.getBoundingClientRect().width / LW >= 30 : true; }
 const zufall = (n) => Math.floor(Math.random() * n);
 
 // ---------- Ton ----------
@@ -87,6 +94,16 @@ function wahl(opts, o) {
   return fenster({
     merk: o.merk,
     zeichne() { kasten(x, y, w, h, o); if (o.titel) tx(o.titel, x + 6, y - 9, { g: 7, c: '#fff', schatten: '#2a2438' }); for (let k = 0; k < zeilen * sp; k++) { const n = ab * sp + k; if (n >= opts.length) break; const cx0 = x + 6 + (k % sp) * ((w - 8) / sp), cy0 = y + 6 + Math.floor(k / sp) * zh, e = opts[n]; if (n === i) { ctx.fillStyle = '#c85040'; ctx.fillRect(cx0, cy0 + 1, 2, 5); ctx.fillRect(cx0 + 2, cy0 + 2, 1, 3); ctx.fillRect(cx0 + 3, cy0 + 3, 1, 1); } tx(String(e.text || e), cx0 + 7, cy0 - 1, { c: e.grau ? '#9a94a8' : '#2a2438' }); if (e.rechts) tx(e.rechts, x + w - 6, cy0 - 1, { a: 'right', c: '#6a5a4a', g: 7 }); } if (o.info) o.info(i); },
+    zeiger() { return i; },
+    tipp(px, py) {
+      const bw = (w - 8) / sp;
+      for (let k = 0; k < zeilen * sp; k++) {
+        const n = ab * sp + k; if (n >= opts.length) break; const cx0 = x + 4 + (k % sp) * bw, cy0 = y + 5 + Math.floor(k / sp) * zh;
+        if (px < cx0 || px >= cx0 + bw || py < cy0 || py >= cy0 + zh) continue;
+        if (n !== i && (o.info || !tippGenau(zh))) { i = n; ton(76, 0.03, 'square', 0.03); return; }     // gehoert eine Beschreibung dazu, zeigt der erste Tipp sie erst
+        i = n; klick(); return this.fertig(i);
+      }
+    },
     taste(k) { const alt = i; if (k === 'up') i -= sp; else if (k === 'down') i += sp; else if (k === 'left' && sp > 1) i--; else if (k === 'right' && sp > 1) i++; else if (k === 'a') { klick(); return this.fertig(i); } else if (k === 'b' && o.ab !== false) return this.fertig(-1); i = (i + opts.length) % opts.length; if (i !== alt) ton(76, 0.03, 'square', 0.03); if (i < ab * sp) ab = Math.floor(i / sp); if (i >= (ab + sicht) * sp) ab = Math.floor(i / sp) - sicht + 1; },
   });
 }
@@ -177,18 +194,20 @@ function weltSchritt() {
     if (kachel(nx, ny) === ',' && !W.wesen.some(o => o !== e && o.x === nx && o.y === ny)) { e.x = nx; e.y = ny; if (nx === s.x && ny === s.y && !s.geht) { wildKampf(e); return; } }
   }
   if (W.karte.wesen && W.wesen.length < W.karte.wesen.zahl && bildNr % 420 === 0) setzeWesen();
-  if (sperre || UI.length) return;
+  if (sperre || UI.length) { ZIEH.rest = 0; return; }
   if (s.geht > 0) {
-    const tempo = gehalten.b ? 2 : 1; s.geht -= tempo; s.px += DX[s.dir] * tempo; s.py += DY[s.dir] * tempo; s.schritt += tempo;
+    const tempo = gehalten.b || ZIEH.weit ? 2 : 1; s.geht -= tempo; s.px += DX[s.dir] * tempo; s.py += DY[s.dir] * tempo; s.schritt += tempo;
     if (s.geht <= 0) { s.px = s.x * TS; s.py = s.y * TS; angekommen(); }
     return;
   }
   if (gedr.m) { klick(); hauptMenue(); return; }
   if (gedr.a) { ansprechen(); return; }
-  for (const [k, d] of [['down', 0], ['up', 1], ['left', 2], ['right', 3]]) if (gehalten[k]) {
+  if (ZIEH.rest > 0 && (gehalten.up || gehalten.down || gehalten.left || gehalten.right)) ZIEH.rest = 0;
+  for (const [k, d] of [['down', 0], ['up', 1], ['left', 2], ['right', 3]]) if (gehalten[k] || (ZIEH.rest > 0 && ZIEH.restDir === k)) {
+    if (ZIEH.rest > 0) ZIEH.rest--;
     s.dir = d; let nx = s.x + DX[d], ny = s.y + DY[d];
     if (kachel(nx, ny) === 'L' && d === 0 && frei(nx, ny + 1)) { ny += 1; s.y = ny; s.geht = 32; ton(72, 0.1, 'square', 0.04); return; }
-    if (frei(nx, ny)) { s.x = nx; s.y = ny; s.geht = 16; }
+    if (frei(nx, ny)) { s.x = nx; s.y = ny; s.geht = 16; } else ZIEH.rest = 0;
     return;
   }
 }
@@ -293,6 +312,7 @@ function teamListe(o) {
   o = o || {}; let i = Math.max(0, o.start || 0);
   return fenster({
     zeichne() { ctx.fillStyle = '#3a5a48'; ctx.fillRect(0, 0, 240, 160); tx(o.titel || 'Team', 8, 4, { c: '#fff', fett: true }); SP.team.forEach((k, n) => { const y = 16 + n * 23; kasten(6, y, 228, 22, { c: n === i ? '#fff7e6' : '#e6dcc4', rand: n === i ? '#c85040' : '#b8a878' }); ctx.drawImage(wesenBild(k.nr, 'f', k.glanz, true), 9, y - 2, 24, 24); tx(wesenName(k), 36, y + 3, { fett: true }); tx('Lv ' + k.lv, 36, y + 12, { g: 7, c: '#6a5a4a' }); balken(120, y + 7, 70, k.kp / maxKP(k)); tx(k.kp + '/' + maxKP(k), 228, y + 3, { a: 'right', g: 7 }); if (k.zustand) tx(ZUSTAND_NAME[k.zustand.art], 120, y + 12, { g: 6, c: '#c85040' }); else if (k.kp <= 0) tx('besiegt', 120, y + 12, { g: 6, c: '#c85040' }); }); },
+    tipp(px, py) { const n = Math.floor((py - 16) / 23); if (px < 6 || px > 234 || n < 0 || n >= SP.team.length || py - 16 - n * 23 > 22) return; if (n !== i && !tippGenau(23)) { i = n; return; } i = n; klick(); this.fertig(i); },
     taste(k) { if (k === 'up') i = (i + SP.team.length - 1) % SP.team.length; else if (k === 'down') i = (i + 1) % SP.team.length; else if (k === 'a') { klick(); this.fertig(i); } else if (k === 'b' && o.ab !== false) this.fertig(-1); },
   });
 }
@@ -350,6 +370,7 @@ function chronikMenue() {
       if (SP.gesehen[nr]) { ctx.drawImage(wesenBild(nr), 146, 6, 64, 64); tx(w.name, 178, 72, { a: 'center', fett: true }); typSchild(w.t1, w.t2 ? 146 : 163, 84); if (w.t2) typSchild(w.t2, 180, 84); const t = SP.gebunden[nr] ? (CHRONIK_TEXT[nr] || 'Ein Eintrag der Chronik. Der Text dazu wird noch geschrieben.') : 'Gesehen, aber noch nicht gebunden.'; umbruch(t, 104, 7).slice(0, 5).forEach((z, q) => tx(z, 126, 98 + q * 10, { g: 7 })); }
       else { tx('?', 178, 40, { g: 30, a: 'center', c: '#d8c8a0' }); tx('Noch nicht entdeckt.', 178, 98, { a: 'center', g: 7, c: '#8a6a4a' }); }
     },
+    tipp(px, py) { const q = Math.floor((py - 29) / 12), ab = Math.max(0, Math.min(n - 10, i - 4)); if (px >= 4 && px < 116 && q >= 0 && q < 10 && ab + q !== i) { i = ab + q; ton(76, 0.03, 'square', 0.03); } },
     taste(k) { if (k === 'up') i = (i + n - 1) % n; else if (k === 'down') i = (i + 1) % n; else if (k === 'left') i = Math.max(0, i - 10); else if (k === 'right') i = Math.min(n - 1, i + 10); else if (k === 'b') this.fertig(); },
   });
 }
@@ -369,13 +390,15 @@ async function briefMenue() {
 function hauptMenue() {
   ereignis(async () => {
     for (; ;) {
-      const e = ['Chronik', 'Team', 'Beutel', 'Briefe', 'Zeichen', 'Speichern', tonAn ? 'Ton aus' : 'Ton an', 'Zurück'];
-      const i = await wahl(e.map((t, n) => ({ text: t, grau: n === 1 && !SP.team.length })), { x: 160, y: 4, w: 76, titel: '', sicht: 8 });
-      if (i < 0 || i === 7) return;
+      const tasten = getComputedStyle(document.getElementById('steuer')).display !== 'none';       // nur wo es Tasten auf dem Bildschirm gibt
+      const e = ['Chronik', 'Team', 'Beutel', 'Briefe', 'Zeichen', 'Speichern', tonAn ? 'Ton aus' : 'Ton an'].concat(tasten ? [mitKreuz ? 'Kreuz aus' : 'Kreuz an'] : [], ['Zurück']);
+      const i = await wahl(e.map((t, n) => ({ text: t, grau: n === 1 && !SP.team.length })), { x: 160, y: 4, w: 76, titel: '', sicht: 9 });
+      if (i < 0 || i === e.length - 1) return;
       if (i === 0) await chronikMenue(); else if (i === 1) { if (SP.team.length) await teamMenue(); } else if (i === 2) await beutelMenue(); else if (i === 3) await briefMenue();
       else if (i === 4) await sag(SP.zeichen.length ? 'Deine Zeichen: ' + SP.zeichen.join(', ') + '.' : 'Du hast noch kein Zeichen einer Hüterin oder eines Hüters.');
       else if (i === 5) await sag(speichern() ? (WOLKE.bereit ? 'Gespeichert. Der Stand liegt in deinem Claude Konto und wandert mit auf andere Geräte.' : 'Gespeichert. Der Stand liegt in diesem Browser auf diesem Gerät.') + ' Das Spiel speichert auch von selbst.' : 'Speichern ist hier gerade nicht möglich.');
       else if (i === 6) { tonAn = !tonAn; if (tonAn) { tonStart(); liedId = null; lied(W.karte.musik); } else if (liedZeit) clearTimeout(liedZeit); }
+      else if (i === 7) { setzeKreuz(!mitKreuz); await sag(mitKreuz ? 'Das Steuerkreuz ist wieder da. Wischen geht weiterhin.' : 'Das Steuerkreuz ist weg. Wisch über den Bildschirm, um zu laufen.'); }
     }
   });
 }
@@ -442,6 +465,11 @@ function bild() {
   bildNr++;
   // wartende Pausen
   for (let i = wartende.length - 1; i >= 0; i--) if (--wartende[i].n <= 0) wartende.splice(i, 1)[0].r();
+  // Finger: ein Tipp aufs Bild waehlt den getroffenen Eintrag. Wo es nichts zu treffen gibt, gilt er als A.
+  if (ZIEH.tipp) { const p = ZIEH.tipp, f = UI[UI.length - 1]; ZIEH.tipp = null; if (f && f.tipp) f.tipp(p.x, p.y); else gedr.a = true; }
+  // Eine gehaltene Richtung wiederholt sich in Fenstern, damit lange Listen nicht Druck fuer Druck gehen.
+  // Wer die Richtung schon aus der Welt mitbringt, loest nichts aus, bis er einmal loslaesst.
+  for (const k of ['up', 'down', 'left', 'right']) { if (!gehalten[k] || !UI.length) haltT[k] = gehalten[k] ? -1 : 0; else if (haltT[k] >= 0 && ++haltT[k] > 22 && haltT[k] % 6 === 0) gedr[k] = true; }
   // Eingabe an das oberste Fenster oder die Welt
   const oben = UI[UI.length - 1];
   if (oben) { for (const k in gedr) if (gedr[k] && oben.taste) { oben.taste(k); if (UI[UI.length - 1] !== oben) break; } }
@@ -462,7 +490,7 @@ function groesse() {
   if (neu !== SC || cv.width !== LW * neu) { SC = neu; cv.width = LW * SC; cv.height = LH * SC; }
 }
 function start(heiss) {
-  cv = document.getElementById('bild'); ctx = cv.getContext('2d'); baueBaeume(); groesse(); addEventListener('resize', groesse); addEventListener('orientationchange', () => setTimeout(groesse, 200)); if (window.ResizeObserver) new ResizeObserver(groesse).observe(document.getElementById('rahmen'));
+  cv = document.getElementById('bild'); ctx = cv.getContext('2d'); document.body.classList.toggle('mitkreuz', mitKreuz); baueBaeume(); groesse(); addEventListener('resize', groesse); addEventListener('orientationchange', () => setTimeout(groesse, 200)); if (window.ResizeObserver) new ResizeObserver(groesse).observe(document.getElementById('rahmen'));
   for (const n of ['gesturestart', 'gesturechange', 'dblclick', 'contextmenu']) document.addEventListener(n, e => e.preventDefault()); document.addEventListener('touchmove', e => e.preventDefault(), { passive: false });
   const wecken = () => { tonStart(); if (AC && AC.state === 'suspended') AC.resume(); }; for (const n of ['pointerup', 'touchend', 'click', 'keydown']) addEventListener(n, wecken);
   const TASTEN = { ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'left', ArrowRight: 'right', w: 'up', s: 'down', a: 'left', d: 'right', z: 'a', y: 'a', Enter: 'a', ' ': 'a', x: 'b', Escape: 'b', Backspace: 'b', m: 'm', Shift: 'm', Tab: 'm' };
@@ -472,6 +500,42 @@ function start(heiss) {
     const k = b.dataset.t, an = (e) => { e.preventDefault(); b.classList.add('an'); druck(k, true); }, aus = (e) => { e.preventDefault(); b.classList.remove('an'); druck(k, false); };
     b.addEventListener('pointerdown', an); b.addEventListener('pointerup', aus); b.addEventListener('pointercancel', aus); b.addEventListener('pointerleave', aus); b.addEventListener('contextmenu', e => e.preventDefault());
   }
+  // Finger (und Maus) ueberall ausser auf den Tasten: wischen haelt eine Richtung, ein kurzer Tipp aufs Bild waehlt
+  const finger = new Map();
+  const imBild = (e) => { const r = cv.getBoundingClientRect(); return e.clientX >= r.left && e.clientX < r.right && e.clientY >= r.top && e.clientY < r.bottom ? { x: (e.clientX - r.left) / r.width * LW, y: (e.clientY - r.top) / r.height * LH } : null; };
+  const ziehe = () => {
+    let dx = ZIEH.x - ZIEH.ax, dy = ZIEH.y - ZIEH.ay, d = Math.hypot(dx, dy);
+    if (d > ZIEH_MAX) { const f = (d - ZIEH_MAX) / d; ZIEH.ax += dx * f; ZIEH.ay += dy * f; dx -= dx * f; dy -= dy * f; d = ZIEH_MAX; }     // der Aufsetzpunkt wandert mit, so bleibt jede Wende kurz
+    let neu = null;
+    if (d >= (ZIEH.dir ? ZIEH_TOT * 0.6 : ZIEH_TOT)) {
+      const alt = ZIEH.dir, altQuer = alt === 'left' || alt === 'right', ax = Math.abs(dx), ay = Math.abs(dy);
+      const quer = !alt ? ax > ay : altQuer ? ax * 1.35 > ay : !(ay * 1.35 > ax);                                                  // die bisherige Achse haelt, bis die andere deutlich ueberwiegt
+      neu = quer ? (dx > 0 ? 'right' : 'left') : (dy > 0 ? 'down' : 'up');
+    }
+    if (neu !== ZIEH.dir) { if (ZIEH.dir) druck(ZIEH.dir, false); if (neu) druck(neu, true); ZIEH.dir = neu; }
+    ZIEH.weit = !!neu && d >= ZIEH_RENN;
+  };
+  const loslassen = (id, sauber) => {
+    finger.delete(id); if (id !== ZIEH.id) return;
+    if (sauber && ZIEH.dir && performance.now() - ZIEH.t0 < 320) {                       // kurzer Wisch: so weit gehen, wie gewischt wurde
+      const quer = ZIEH.dir === 'left' || ZIEH.dir === 'right', feld = cv.getBoundingClientRect().width / 15, weg = Math.abs(quer ? ZIEH.x - ZIEH.sx : ZIEH.y - ZIEH.sy);
+      ZIEH.restDir = ZIEH.dir; ZIEH.rest = Math.max(1, Math.min(6, Math.round(weg / feld)));
+    }
+    if (ZIEH.dir) druck(ZIEH.dir, false); ZIEH.id = null; ZIEH.dir = null; ZIEH.weit = false;
+  };
+  document.addEventListener('pointerdown', e => {
+    if ((e.target.closest && e.target.closest('[data-t]')) || (e.pointerType === 'mouse' && e.button !== 0)) return;
+    finger.set(e.pointerId, { x: e.clientX, y: e.clientY, t: performance.now(), still: true, bild: !!imBild(e) });
+    if (ZIEH.id === null) { ZIEH.id = e.pointerId; ZIEH.ax = ZIEH.x = ZIEH.sx = e.clientX; ZIEH.ay = ZIEH.y = ZIEH.sy = e.clientY; ZIEH.t0 = performance.now(); ZIEH.rest = 0; ZIEH.dir = null; ZIEH.weit = false; }
+  });
+  document.addEventListener('pointermove', e => {
+    const f = finger.get(e.pointerId); if (!f) return; if (Math.hypot(e.clientX - f.x, e.clientY - f.y) >= ZIEH_TOT) f.still = false;
+    if (e.pointerId === ZIEH.id) { ZIEH.x = e.clientX; ZIEH.y = e.clientY; ziehe(); }
+  });
+  document.addEventListener('pointerup', e => { const f = finger.get(e.pointerId), p = imBild(e); if (f && f.still && f.bild && p && performance.now() - f.t < 500) ZIEH.tipp = p; loslassen(e.pointerId, true); });
+  document.addEventListener('pointercancel', e => loslassen(e.pointerId));
+  const alleLos = () => { for (const id of [...finger.keys()]) loslassen(id); }; addEventListener('blur', alleLos); document.addEventListener('visibilitychange', () => { if (document.hidden) alleLos(); });
+  cv.addEventListener('touchstart', e => e.preventDefault(), { passive: false });     // keine Lupe, kein Doppeltipp-Zoom auf dem Bild
   // fester Takt von 60 Schritten je Sekunde, egal wie schnell der Bildschirm ist (iPad Pro zeigt 120 Bilder)
   let letzte = 0, rest = 0;
   const lauf = (t) => { rest += Math.min(100, t - (letzte || t)); letzte = t; let n = 0; while (rest >= 15 && n < 4) { rest -= 1000 / 60; n++; try { bild(); } catch (err) { console.error(err); } } if (n === 4 || rest < -5) rest = 0; requestAnimationFrame(lauf); };
