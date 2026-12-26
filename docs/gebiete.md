@@ -1,0 +1,16 @@
+# Weitere Gebiete
+
+Karten, Wesen und Leute stehen in `js/05d_gebiete.js`, Bilder, Stimmung und Ereignisse in `js/08_gebiete.js`. Beide hängen sich in die vorhandenen Dateien ein. An `js/05_welt.js` und `js/05b_bilder.js` (Groks Bereich) wurde dafür nichts geändert.
+
+- Grünwirr, freiwillig: Moosgarten (nördlich von Wurzelheim), Flussaue (nördlich von Lianenfurt), Tempelhain mit Tempel in drei Etagen (nördlich vom Dickichtweg).
+- Nebelmoor: Irrweg (Laternenrätsel), Stelzenried, Schilfsee. Zugang über das Südtor von Blätterdach, sobald das Wimmelzeichen da ist.
+- Die Level im Nebelmoor (11 bis 16) passen zum heutigen Stand mit einer Halle. Im Konzept folgt es erst nach acht Hallen. Kommen die Hallen 2 bis 8 dazu, müssen die Level dort steigen.
+- Tore in Groks Karten werden beim Laden an einer freien, erreichbaren Stelle in den Rand geschnitten. `node tools/kartentest.js` meldet, wenn das nach einer Kartenänderung nicht mehr geht.
+
+## Update-Leiste
+
+Vor jedem Hochladen `node tools/version.js` aufrufen. Das erhöht die Nummer in `js/09_update.js` und `version.json`. Offene Spiele auf GitHub Pages merken das innerhalb einer Minute, zeigen die Leiste, speichern und laden neu. Im Claude Artefakt schreibt Claude zusätzlich den Eintrag `spiel/update` mit derselben Nummer. Prüfen mit `python3 tools/updatetest.py`.
+
+## Wegkunst Schneise
+
+Im Konzept kommt sie mit dem zweiten Zeichen. Solange es nur eine Halle gibt, schaltet Immes Zeichen sie frei (`WEGKUENSTE` in `js/06b_menue.js`).

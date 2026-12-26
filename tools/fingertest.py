@@ -117,7 +117,7 @@ async def main():
             await pg.evaluate("druck('m', true)"); await bilder(2); await pg.evaluate("druck('m', false)"); await bilder(4)
             genau = await pg.evaluate("tippGenau(12)")
             pos = lambda lx, ly: (bx0 + lx / 240 * (bx1 - bx0), by0 + ly / 160 * (by1 - by0))
-            zeichen = pos(160, 60)                               # fuenfter Eintrag: Zeichen
+            zeichen = pos(210, 60)                               # sechster Eintrag: Zeichen
             await finger('touchStart', [zeichen]); await finger('touchEnd', []); await bilder(6)
             zeiger = await pg.evaluate("UI[UI.length - 1].zeiger ? UI[UI.length - 1].zeiger() : -1")
             oben = await pg.evaluate("UI.length ? (UI[UI.length - 1].merk || 'wahl') : ''")

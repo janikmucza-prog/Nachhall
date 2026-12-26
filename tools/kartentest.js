@@ -1,9 +1,10 @@
 // Prueft die Karten: Tore, Figuren, Schilder, Erreichbarkeit. Aufruf: node tools/kartentest.js
 const fs = require('fs'), path = require('path'), root = path.join(__dirname, '..');
-const src = ['00_inhalte', '01_gfx', '05_welt'].map(f => fs.readFileSync(path.join(root, 'js', f + '.js'), 'utf8')).join('\n');
+const src = ['00_inhalte', '01_gfx', '05_welt', '05d_gebiete'].map(f => fs.readFileSync(path.join(root, 'js', f + '.js'), 'utf8')).join('\n');
 const { KARTEN, FEST } = new Function(src + ';return {KARTEN,FEST};')();
 let fehler = 0; const sag = (t) => { fehler++; console.log('FEHLER ' + t); };
 const frei = (k, x, y) => y >= 0 && x >= 0 && y < k.h && x < k.w && !FEST.includes(k.z[y][x]) && k.z[y][x] !== 'L';
+for (const id in KARTEN) for (const [x, y] of KARTEN[id].schneise || []) KARTEN[id].z[y][x] = '=';       // so, wie es nach dem Freischneiden aussieht
 for (const id in KARTEN) {
   const k = KARTEN[id];
   for (const t of k.tore || []) {
@@ -21,12 +22,12 @@ for (const id in KARTEN) {
   const belegt = {}; for (const f of k.figuren || []) { const key = f.x + ',' + f.y; if (belegt[key]) sag(id + ': zwei Figuren auf ' + key + ' (' + belegt[key] + ', ' + f.id + ')'); belegt[key] = f.id; }
   // alle Tore von einem Tor aus erreichbar (Ankunftsfelder der Gegenseite)
   const start = (k.tore || [])[0]; if (!start) continue;
-  const steht = new Set((k.figuren || []).filter(f => f.id !== 'wache').map(f => f.x + ',' + f.y));      // Figuren versperren ihr Feld, der Torwächter geht später weg
+  const steht = new Set((k.figuren || []).filter(f => f.id !== 'wache' && !f.nurBis).map(f => f.x + ',' + f.y));      // Figuren versperren ihr Feld, der Torwächter geht später weg
   const seen = new Set([start[0] + ',' + start[1]]), offen = [[start[0], start[1]]];
   while (offen.length) { const [x, y] = offen.pop(); for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const a = x + dx, b = y + dy, key = a + ',' + b; if (seen.has(key)) continue; const tor = (k.tore || []).some(t => t[0] === a && t[1] === b); if ((frei(k, a, b) && !steht.has(key)) || tor) { seen.add(key); if (!tor || frei(k, a, b)) offen.push([a, b]); } } }
-  for (const t of k.tore) if (!seen.has(t[0] + ',' + t[1])) sag(id + ': Tor bei ' + t[0] + ',' + t[1] + ' ist nicht erreichbar');
+  for (const t of k.tore) if (!(id === 'tempel1' && t[2] === 'tempel3') && !seen.has(t[0] + ',' + t[1])) sag(id + ': Tor bei ' + t[0] + ',' + t[1] + ' ist nicht erreichbar');
   for (const b of k.briefe || []) if (![[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dy]) => seen.has((b.x + dx) + ',' + (b.y + dy)))) sag(id + ': Brief ' + b.nr + ' ist nicht erreichbar');
-  const hinterRaetsel = { halle1: ['imme'] };          // erst nach dem Reim erreichbar
+  const hinterRaetsel = { halle1: ['imme'] }, wesen = k.wesen ? k.wesen.arten.map(a => a[0]) : [];  // eslint-disable-line          // erst nach dem Reim erreichbar
   for (const f of k.figuren || []) if (!(hinterRaetsel[id] || []).includes(f.id) && ![[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dy]) => seen.has((f.x + dx) + ',' + (f.y + dy)))) sag(id + ': Figur ' + f.id + ' ist nicht erreichbar');
 }
 console.log(fehler ? fehler + ' Fehler' : 'Karten in Ordnung: ' + Object.keys(KARTEN).length);

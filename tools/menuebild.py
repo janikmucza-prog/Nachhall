@@ -26,5 +26,5 @@ async def main():
         await b.close()
 SEITEN = [('haupt', "hauptMenue()"), ('team', "teamListe()"), ('werte', "statusBild(SP.team[0])"), ('attacken', "statusBild(SP.team[0]); druck('right', true); bild(); druck('right', false)"), ('beutel', "beutelMenue()"), ('chronik', "chronikMenue()"),
           ('chronik2', "chronikStelle = 4; chronikMenue(); druck('a', true); bild(); druck('a', false)"), ('chronik3', "chronikStelle = 5; chronikMenue()"), ('wesen', "statusBild(SP.team[3]); druck('left', true); bild(); druck('left', false)"),
-          ('briefe', "briefMenue()"), ('brief', "zeigeBrief(3)"), ('zeichen', "zeichenMenue()")]
+          ('briefe', "briefMenue()"), ('brief', "zeigeBrief(3)"), ('zeichen', "zeichenMenue()"), ('wegkunst', "zeichenMenue(); druck('right', true); bild(); druck('right', false)"), ('tausch', "attackenWahl(SP.team[0], 1)"), ('verwachsen', "ladeKarte('verwachsen', 11, 4, 1); W.titelT = 0")]
 if __name__ == '__main__': asyncio.run(main())

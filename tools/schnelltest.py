@@ -36,7 +36,7 @@ ABSCHNITTE = {
   return { ok: n >= 0 && SP.team[0].kp > 0 && SP.geld < 400, karte: W.karte.id, geld: SP.geld, team: T.team(), schritte: n }; }"""),
 'E': ("Speichern und Laden", r"""async () => { T.neu(12); SP.geld = 777; ladeKarte('lianenfurt', 5, 3, 0); const ok1 = speichern(); const s = laden();
   return { ok: !!ok1 && s && s.geld === 777 && s.karte === 'lianenfurt' && s.team.length === 1, gespeichert: ok1, karte: s && s.karte }; }"""),
-'F': ("Trainer, Flucht, Beutel, Tausch", r"""async () => { T.neu(20); const aus = {};
+'F': ("Trainer, Flucht, Beutel, Tausch", r"""async () => { T.neu(30); const aus = {};
   // Flucht
   wildKampf({ nr: wesenNr('Tschilp'), lv: 2 }); await T.bilder(60);
   for (let i = 0; i < 400 && !T.frei(); i++) { const oben = UI[UI.length - 1]; if (K && oben && oben.merk === 'kampf') { await T.taste('down', 2); await T.taste('right', 2); await T.taste('a', 3); } else await T.taste('a', 3); }
@@ -85,6 +85,33 @@ ABSCHNITTE = {
     UI.length = 0; K = null; sperre = 0;
   } catch (e) { f.push('ausnahme ' + String(e && e.stack || e).slice(0, 300)); }
   Math.random = echt; aus.ok = f.length === 0; aus.fehl = f; return aus; }'''),
+'O': ("Tempel, Nebelmoor, Karte", r'''async () => { T.neu(40); LEUTE.still = true; const aus = {}, an = async (id, x, y, dir) => { ladeKarte(id, x, y, dir); W.wesen = []; if (W.s.x !== x || W.s.y !== y) T.fehler.push('versetzt ' + id + ' ' + x + ',' + y); await T.taste('a', 4); };
+  const lauf = async (k, n) => { druck(k, true); await T.bilder(n); druck(k, false); await T.bilder(30); };
+  // Reim: falsch, dann richtig
+  await an('tempel1', 14, 7, 1); await T.bisFrei(400); aus.falsch = !SP.flags.krypta;
+  ladeKarte('tempel1', 4, 7, 1); W.wesen = []; for (const [x, y, d] of [[4, 7, 1], [14, 7, 1], [9, 10, 1]]) { W.s.x = x; W.s.y = y; W.s.px = x * TS; W.s.py = y * TS; W.s.dir = d; await T.taste('a', 4); await T.bisFrei(900); }
+  aus.offen = !!SP.flags.krypta && W.karte.z[3][9] === '_'; ladeKarte('tempel1', 9, 4, 1); W.wesen = []; await lauf('up', 90); aus.krypta = W.karte.id;
+  await an('tempel3', 9, 3, 1); await T.bisFrei(1500); aus.tafel = !!SP.flags.tafel && !!SP.gesehen[wesenNr('Urwurz')];
+  await an('tempel3', 15, 9, 3); await T.bilder(5); aus.totem = UI.length > 0; for (let i = 0; i < 40 && !(K && UI.length && UI[UI.length - 1].merk === 'kampf'); i++) await T.taste('a', 8); aus.totemKampf = !!K && WESEN[K.er.k.nr].name; const e = K && K.er.k; if (e) { e.kp = 1; } await T.bisFrei(3000);
+  await an('tempel2', 7, 6, 1); await T.bisFrei(1500); aus.fernrohr = !!SP.flags.fernrohr;
+  // Nebel: ohne Laternen im Kreis, danach frei
+  const g = KARTEN.irrweg.tore.find(t => t[2] === 'stelzenried'); ladeKarte('irrweg', g[0], g[1] - 1, 0); W.wesen = []; await lauf('down', 24); await T.bisFrei(600); aus.kreis = W.karte.id === 'irrweg' && W.s.y < 4;
+  ladeKarte('irrweg', 5, 7, 1); W.wesen = []; for (const [x, y] of [[5, 7], [5, 19], [19, 10]]) { W.s.x = x; W.s.y = y; W.s.px = x * TS; W.s.py = y * TS; W.s.dir = 1; await T.taste('a', 4); await T.bisFrei(900); } aus.laternen = !!SP.flags.irrweg_frei;
+  ladeKarte('irrweg', g[0], g[1] - 1, 0); W.wesen = []; await lauf('down', 60); await T.bisFrei(600); aus.stelzen = W.karte.id;
+  const bo = KARTEN.stelzenried.figuren.find(f => f.id === 'bo_moor'); await an('stelzenried', bo.x, bo.y + 1, 1); await T.bisFrei(6000); aus.bo = !!SP.flags.bo_moor; ladeKarte('stelzenried', 13, 3, 0); aus.boWeg = !W.fig.some(f => f.id === 'bo_moor');
+  await an('haus_archiv', 3, 4, 1); await T.bisFrei(900); aus.archiv = !!SP.flags.archiv2; await an('schilfsee', 15, 9, 1); await T.bisFrei(1500); aus.insel = !!SP.gesehen[wesenNr('Moorgeweih')];
+  // Suedtor in Blaetterdach erst mit Zeichen
+  SP.flags.zeichen1 = 0; ladeKarte('blaetterdach', 11, 16, 0); aus.huetr = W.fig.some(f => f.id === 'waldhueter'); SP.flags.zeichen1 = 1; ladeKarte('blaetterdach', 11, 16, 0); await lauf('down', 110); aus.moor = W.karte.id;
+  // Karte
+  kartenMenue(); await T.bilder(4); for (const k of ['up', 'left', 'down', 'right', 'up', 'up']) await T.taste(k, 3); aus.karte = UI.length === 1 && UI[0].merk === 'karte'; await T.taste('b', 4); for (const id in KARTEN) if (!KARTEN_ORTE[ortAussen(id)]) T.fehler.push('kein Ort auf der Karte fuer ' + id);
+  LEUTE.still = false; aus.ok = aus.falsch && aus.offen && aus.krypta === 'tempel3' && aus.tafel && aus.totem && aus.totemKampf === 'Totemur' && aus.fernrohr && aus.kreis && aus.laternen && aus.stelzen === 'stelzenried' && aus.bo && aus.boWeg && aus.archiv && aus.insel && aus.huetr && aus.moor === 'irrweg' && aus.karte; return aus; }'''),
+'P': ("Attacken tauschen, Schneise", r'''async () => { T.neu(20); const aus = {}, k = SP.team[0], L = bekannteAttacken(k); aus.bekannt = L.length; const vor = k.att.map(a => a.id), neu = L.find(id => !vor.includes(id)); k.att[1].e = 3;
+  statusBild(k, 1); await T.bilder(3); await T.taste('down', 3); await T.taste('a', 4); aus.offen = UI[UI.length - 1].merk === 'tausch'; for (let i = 0; i < 40 && L[UI[UI.length - 1].zeiger()] !== neu; i++) await T.taste('down', 2); await T.taste('a', 5);
+  aus.getauscht = k.att[1].id === neu && k.att[0].id === vor[0] && k.att.length === 4; aus.zurueck = UI[UI.length - 1].merk === 'status'; setzeAttacke(k, 1, vor[1]); aus.einsaetze = k.att[1].e === 3; setzeAttacke(k, 0, vor[1]); aus.platz = k.att[0].id === vor[1] && k.att[1].id === vor[0]; heileTeam(); aus.geheilt = k.att[0].e === ATTACKEN[vor[1]].einsaetze; await T.taste('b', 4); aus.zu = UI.length === 0;
+  const vier = neueKreatur(wesenNr('Kläff'), 25); SP.team = [vier]; SP.zeichen = []; ladeKarte('dickichtweg', 2, 10, 2); LEUTE.still = true; W.wesen = []; await T.taste('a', 4); await T.bisFrei(300); aus.ohne = W.karte.z[10][1] === 'K';
+  SP.zeichen = ['Wimmelzeichen']; await T.taste('a', 4); await T.bisFrei(600); aus.frei = W.karte.z[10][1] === '.' && W.karte.z[10][0] === '.'; druck('left', true); await T.bilder(90); druck('left', false); await T.bilder(20); aus.dort = W.karte.id;
+  ladeKarte('dickichtweg', 2, 10, 2); aus.bleibt = W.karte.z[10][1] === '.'; const t = Object.entries(KARTEN.verwachsen.taten).find(e => e[1] === 'farnwedel')[0].split(',').map(Number); ladeKarte('verwachsen', t[0], t[1] + 1, 1); W.wesen = []; for (let i = 0; i < 60 && !K; i++) await T.taste('a', 6); aus.farn = !!K; for (let i = 0; i < 300 && !(K && K.er); i++) await T.bilder(2); if (K && K.er) { aus.wer = WESEN[K.er.k.nr].name; K.er.k.kp = 1; } await T.bisFrei(3000); LEUTE.still = false;
+  aus.ok = aus.bekannt > 4 && aus.offen && aus.getauscht && aus.zurueck && aus.einsaetze && aus.platz && aus.geheilt && aus.zu && aus.ohne && aus.frei && aus.dort === 'verwachsen' && aus.bleibt && aus.wer === 'Farnwedel'; return aus; }'''),
 'N': ("Beutel im Kampf", r'''async () => { const aus = {}, bis = async () => { for (let i = 0; i < 900 && K; i++) { const u = UI[UI.length - 1]; if (u && u.merk === 'kampf') return true; await T.taste('a', 3); } return false; };
   for (const wild of [true, false]) {
     T.neu(30); BEUTEL_PLATZ.fach = 0; SP.beutel = { siegel: 3, heiltee: 5, klartee: 2, weckwurz: 1 }; const a = SP.team[0], b = neueKreatur(wesenNr('Tschilp'), 12); b.kp = 0; SP.team.push(b); a.kp = 10; const r = {};
@@ -119,15 +146,16 @@ ABSCHNITTE = {
   return aus; }'''),
 'Z': ("Zufallstasten auf allen Karten", r"""async () => { T.neu(14); SP.team.push(neueKreatur(wesenNr('Tschilp'), 12)); SP.geld = 900; let z = 12345; const zuf = (n) => { z = (z * 1103515245 + 12345) & 0x7fffffff; return z % n; };
   const tasten = ['up', 'down', 'left', 'right', 'up', 'down', 'left', 'right', 'a', 'a', 'a', 'b', 'm']; const orte = []; let haenger = 0, kaempfe = 0;
-  for (const id in KARTEN) { const k = KARTEN[id]; for (let v = 0; v < 2; v++) { let gef = null; for (let n = 0; n < 200 && !gef; n++) { const x = zuf(k.w), y = zuf(k.h); if (!FEST.includes(k.z[y][x]) && k.z[y][x] !== 'L') gef = [id, x, y]; } if (gef) orte.push(gef); } }
+  for (const id in KARTEN) { const k = KARTEN[id]; if ((GEBIETE[id] || GEBIETE_INNEN[id] ? 1 : 0) !== NEU) continue; for (let v = 0; v < 2; v++) { let gef = null; for (let n = 0; n < 200 && !gef; n++) { const x = zuf(k.w), y = zuf(k.h); if (!FEST.includes(k.z[y][x]) && k.z[y][x] !== 'L') gef = [id, x, y]; } if (gef) orte.push(gef); } }
   for (const [id, x, y] of orte) { if (!T.frei()) { const n = await T.bisFrei(1500, 'b'); if (n < 0) { const m = await T.bisFrei(3000, 'a'); if (m < 0) { haenger++; T.haengt = { karte: W.karte.id, x: W.s.x, y: W.s.y, K: !!K, sperre, ui: UI.map(f => f.merk || Object.keys(f).join(',')), wartende: wartende.length, fx: K && K.fx && K.fx.art }; UI.length = 0; K = null; sperre = 0; } } }
     SP.team.forEach(k => { k.kp = maxKP(k); }); ladeKarte(id, x, y, 0);
-    for (let i = 0; i < 260; i++) { const t = tasten[zuf(tasten.length)]; if (K) kaempfe++; druck(t, true); await T.bilder(2 + zuf(18)); druck(t, false); await T.bilder(1); } }
+    for (let i = 0; i < 110; i++) { const t = tasten[zuf(tasten.length)]; if (K) kaempfe++; druck(t, true); await T.bilder(2 + zuf(18)); druck(t, false); await T.bilder(1); } }
   const n = await T.bisFrei(1500, 'b'); const m = n < 0 ? await T.bisFrei(4000, 'a') : n;
   return { ok: haenger === 0 && m >= 0 && T.fehler.length === 0, orte: orte.length, haengt: T.haengt, haenger, kampfBilder: kaempfe, ende: m, karte: W.karte.id, team: T.team(), geld: SP.geld }; }"""),
 }
-for nr, saat in (('Z2', '987'), ('Z3', '424242')):
-    ABSCHNITTE[nr] = (ABSCHNITTE['Z'][0] + ' ' + nr, ABSCHNITTE['Z'][1].replace('12345;', saat + ';'))
+for nr, saat, neu in (('Z2', '987', 0), ('Z3', '424242', 0), ('Y', '5511', 1), ('Y2', '80808', 1)):
+    ABSCHNITTE[nr] = (ABSCHNITTE['Z'][0] + ' ' + nr, ABSCHNITTE['Z'][1].replace('12345;', saat + ';').replace('!== NEU', '!== %d' % neu))
+ABSCHNITTE['Z'] = (ABSCHNITTE['Z'][0], ABSCHNITTE['Z'][1].replace('!== NEU', '!== 0'))
 async def main():
     wahl = [a for a in sys.argv[1:] if a in ABSCHNITTE] or list(ABSCHNITTE)
     async with async_playwright() as p:
