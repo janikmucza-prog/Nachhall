@@ -88,7 +88,7 @@ ABSCHNITTE = {
 'L': ("Briefe und Leute", r'''async () => { T.neu(12); const aus = {};
   ladeKarte('farnpfad', 3, 13, 0); aus.briefDa = W.karte.z[14][3] === 'E'; await T.taste('a', 4); const n = await T.bisFrei(300); aus.post = SP.post.slice(); aus.feldDanach = W.karte.z[14][3];
   ladeKarte('farnpfad', 3, 13, 0); aus.bleibtWeg = W.karte.z[14][3] === '.';
-  await T.taste('m', 6); for (let i = 0; i < 3; i++) await T.taste('down', 2); await T.taste('a', 4); aus.menue = UI.map(f => f.merk || 'wahl').length; await T.taste('a', 4); aus.liest = (UI[UI.length - 1].merk || '').startsWith('text:'); for (let i = 0; i < 40 && !T.frei(); i++) await T.taste('b', 3);
+  await T.taste('m', 6); await T.taste('down', 2); await T.taste('a', 4); aus.menue = UI.map(f => f.merk || 'wahl').length; await T.taste('a', 4); aus.liest = (UI[UI.length - 1].merk || '').startsWith('text:'); for (let i = 0; i < 40 && !T.frei(); i++) await T.taste('b', 3);
   ladeKarte('wurzelheim', 12, 9, 1); await T.taste('a', 4); aus.oma = (UI[UI.length - 1] || {}).merk || ''; await T.bisFrei(100);
   ladeKarte('dickichtweg', 9, 7, 0); await T.taste('a', 4); aus.doesel = (UI[UI.length - 1] || {}).merk || ''; await T.bisFrei(100);
   const neu = neuerStand('Zweite'); const alt = SP; SP = neu; SP.team = alt.team; ladeKarte('farnpfad', 3, 13, 0); aus.neuerStandBriefWiederDa = W.karte.z[14][3] === 'E'; SP = alt;
