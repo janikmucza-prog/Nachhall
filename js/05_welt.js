@@ -3,7 +3,7 @@
 // NACHHALL  -  Welt: Kacheln, Figuren, Karten der ersten Region (Grünwirr, Anfang)
 // ===================================================================
 const TS = 16;
-const FEST = '#~^WRSFKPkc|ZHobTlwnuqxjYMAEdfstgpie';  // nicht begehbar
+const FEST = '#~^WRSFKPkc|ZHobTlwnuqxjYMAEdfstgpieO';  // nicht begehbar; O = Riesenwurzel
 // Zeichen draussen: # Baum  . Wiese  , hohes Gras  = Weg  : Pflaster  ~ Wasser  B Steg  * Blumen  L Absatz  S Schild  T Fund  K Ranken  ^ Fels
 //   R W D Haus mit Tuer  Z Zelt  H Halle  F Zaun  l Laterne  w Brunnen  n Bank  u Busch  q Stumpf  x Kiste und Fass  j Briefkasten
 //   Y Bambus  M Marktstand  A Steinlaterne  E Brief von Ilva (wird gesetzt)
@@ -39,15 +39,15 @@ const KARTEN = {
       '##########################',
       '#..^....**..u....^...**..#',
       '#.RRRRR........RRRRRR..u.#',
-      '#.RRRRR....^...RRRRRR....#',
+      '#.RRRRR........RRRRRR....#',
       '#.WWDWW........WWDWWW....#',
       '#.j====================..#',
-      '#...**..==========....u..#',
-      '#..u**.u==A:::A.=..ZZZZZ.#',
-      '#...*...==:::w:.=.xZZZZZ.#',
-      '#..u....==A:::A.=..ZZDZZ.#',
-      '#.......===========...=..#',
-      '#..S===n=......n....^....#',
+      '#...**..=......=......u..#',
+      '#..u**..=OOOOOO=...ZZZZZ.#',
+      '#...*...=OOOOOO=.x.ZZZZZ.#',
+      '#..u....=OOOOOO=...ZZDZZ.#',
+      '#.......================.#',
+      '#..S===n=.w....n....^....#',
       '#..*....=..........*.....#',
       '#..***..=..........***...#',
       '#.......=============....#',
@@ -250,7 +250,7 @@ const KARTEN = {
 // ---------- Leute aus inhalte/dialoge_gruenwirr.json: wer wo steht. [Figur, x, y, Aussehen, Blick] ----------
 const ORT_NAME = { wurzelheim: 'Wurzelheim', farnpfad: 'Farnpfad', lianenfurt: 'Lianenfurt', dickichtweg: 'Dickichtweg', blaetterdach: 'Blätterdach', rasthaus_l: 'Lianenfurt', zelt: 'Wurzelheim', kraemer_l: 'Lianenfurt' };
 const ORTSFIGUREN = {
-  wurzelheim: [['Alte Frau am Brunnen', 12, 8, 'oma', 2], ['Barfüßiger Junge', 6, 5, 'junge', 0], ['Wäscherin mit Korb', 20, 5, 'baeuerin', 0], ['Schuster vor der Werkstatt', 15, 5, 'handwerker', 0], ['Mürrischer Opa am Zaun', 6, 9, 'opa', 2],
+  wurzelheim: [['Alte Frau am Brunnen', 12, 11, 'oma', 2], ['Barfüßiger Junge', 6, 5, 'junge', 0], ['Wäscherin mit Korb', 20, 5, 'baeuerin', 0], ['Schuster vor der Werkstatt', 15, 5, 'handwerker', 0], ['Mürrischer Opa am Zaun', 6, 9, 'opa', 2],
     ['Bos ältere Schwester', 16, 7, 'maedchen', 0], ['Gärtnerin an den Wurzeln', 13, 15, 'baeuerin', 3], ['Mädchen mit Kescher', 11, 15, 'maedchen', 3], ['Prahlerischer Dorfjunge', 5, 13, 'junge', 3], ['Neugierige Händlerin', 16, 11, 'haendlerin', 0], ['Kind vor Ilvas Zelt', 23, 10, 'kind', 2]],
   farnpfad: [['Spaziergänger mit Stock', 6, 1, 'opa', 0], ['Verlegener Sammler', 13, 5, 'sammler', 2], ['Strenge Kräuterfrau', 3, 7, 'baeuerin', 0], ['Kichernder Junge', 16, 9, 'junge', 2], ['Verwirrter Holzfäller', 6, 13, 'handwerker', 3], ['Mädchen mit Lupe', 15, 13, 'maedchen', 0],
     ['Erfahrener Waldläufer', 16, 16, 'wanderer', 2], ['Müder Bote', 7, 19, 'bote', 3], ['Stolzer Anfänger', 12, 21, 'kind', 2], ['Beerenpflückerin', 2, 20, 'dame', 3]],
