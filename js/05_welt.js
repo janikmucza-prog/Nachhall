@@ -187,7 +187,7 @@ const KARTEN = {
     ranken: 'Dichte Ranken versperren den Weg. Dahinter geht es weiter. Dafür braucht es die Wegkunst Schneise.',
     wesen: { zahl: 8, arten: [['Piekel', 4, 6, 25], ['Grashupf', 4, 6, 25], ['Zirp', 4, 6, 20], ['Hangel', 5, 6, 12], ['Knollhut', 5, 6, 10], ['Plappel', 5, 6, 10], ['Fauch', 6, 7, 5, 'selten'], ['Glubsch', 4, 6, 12], ['Fädel', 5, 6, 20, 'nacht']] },
     figuren: [
-      { id: 'sammler1', x: 6, y: 8, look: 'sammler', dir: 3, sicht: 3, kampf: { name: 'Sammlerin Tilda', team: [['Tschilp', 5], ['Nagwitz', 5]], geld: 120, vor: 'Halt! Ich brauche noch einen Eintrag in meiner Chronik. Zeig mal, was du hast!', nach: 'Na gut. Du hast die schöneren Kreaturen.' } },
+      { id: 'sammler1', x: 7, y: 7, look: 'sammler', dir: 3, sicht: 3, kampf: { name: 'Sammlerin Tilda', team: [['Tschilp', 5], ['Nagwitz', 5]], geld: 120, vor: 'Halt! Ich brauche noch einen Eintrag in meiner Chronik. Zeig mal, was du hast!', nach: 'Na gut. Du hast die schöneren Kreaturen.' } },
       { id: 'leise1', x: 12, y: 13, look: 'leise', dir: 2, sicht: 4, kampf: { name: 'Ein Leiser', team: [['Mucks', 7]], geld: 200, vor: 'Pssst. Du trampelst. Du raschelst. Du SAMMELST. Das weckt nur, was schlafen soll.', nach: 'Auch gut. Aber geh auf Zehenspitzen. Bitte.' } },
       { id: 'sammler2', x: 8, y: 19, look: 'sammler', dir: 3, sicht: 3, kampf: { name: 'Sammler Jorin', team: [['Raupert', 6], ['Grashupf', 6], ['Kerno', 6]], geld: 160, vor: 'Drei habe ich schon gebunden. Du wirst sehen!', nach: 'Drei reichen wohl nicht.' } },
     ],
