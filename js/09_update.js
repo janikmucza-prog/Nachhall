@@ -4,7 +4,7 @@
 // Die Nummer setzt tools/version.js, hier und in version.json. Auf einer gewoehnlichen Webseite fragt das Spiel version.json,
 // als Claude Artefakt den Eintrag spiel/update in der Datenbank (Claude schreibt ihn kurz vor dem Hochladen).
 // ===================================================================
-const SPIEL_V = 2;
+const SPIEL_V = 10;
 const UPDATE = { neu: 0, rest: 0, laedt: false, versucht: false };
 function updateMerker(k, v) { try { if (v === undefined) return sessionStorage.getItem(k); if (v === null) sessionStorage.removeItem(k); else sessionStorage.setItem(k, v); } catch (e) { } return null; }
 function updateDa(v) {
@@ -14,7 +14,7 @@ function updateDa(v) {
 function updateText() {
   const t = document.getElementById('updatetext'); if (UPDATE.laedt) t.textContent = 'Gespeichert. Das Spiel lädt neu.';
   else if (K) t.textContent = 'Update verfügbar. Nach dem Kampf wird gespeichert und neu geladen.';
-  else if (UPDATE.versucht) t.textContent = 'Update wird gerade eingespielt. Das Spiel lädt gleich von selbst neu.';
+  else if (UPDATE.versucht) t.textContent = 'Update liegt bereit. Dein Stand ist gespeichert: Spiel bitte einmal schließen und neu öffnen.';
   else t.textContent = 'Update verfügbar, bitte speichern. Automatisch in ' + Math.max(0, UPDATE.rest) + ' s.';
 }
 async function updateLaden() {
@@ -27,9 +27,13 @@ async function updateLaden() {
 function updateStart() {
   document.getElementById('updateknopf').addEventListener('click', updateLaden);
   setInterval(() => { if (!UPDATE.neu || UPDATE.laedt) return; if (!K && !UPDATE.versucht && UPDATE.rest > 0) UPDATE.rest--; updateText(); if (UPDATE.rest <= 0 && !K && sperre === 0 && !UPDATE.versucht) updateLaden(); }, 1000);
-  const claude = window.claude && typeof window.claude.use === 'function';
-  if (claude) window.claude.use('db').then(db => { if (db) db.doc('spiel/update').onSnapshot(s => { if (s && s.exists) updateDa((s.data() || {}).v); }, () => { }); }).catch(() => { });
-  else if (location.protocol.startsWith('http')) { const frag = () => fetch('version.json?' + Date.now(), { cache: 'no-store' }).then(r => r.json()).then(d => updateDa(d.v)).catch(() => { }); frag(); setInterval(() => { if (!document.hidden) frag(); }, 60000); document.addEventListener('visibilitychange', () => { if (!document.hidden) frag(); }); }
+  if (window.claude && typeof window.claude.use === 'function') window.claude.use('db').then(db => { if (!db) return; UPDATE.doc = db.doc('spiel/update'); try { UPDATE.doc.onSnapshot(s => { if (s && s.exists) updateDa((s.data() || {}).v); }, () => { }); } catch (e) { } updateSuchen(); }).catch(() => { });
+  // nicht allein auf die Meldung verlassen: selbst nachsehen, jede halbe Minute und immer, wenn man ins Spiel zurueckkommt
+  updateSuchen(); setInterval(() => { if (!document.hidden) updateSuchen(); }, 30000); for (const n of ['visibilitychange', 'pageshow', 'focus', 'online']) (n === 'visibilitychange' ? document : window).addEventListener(n, () => { if (!document.hidden) updateSuchen(); });
+}
+async function updateSuchen() {
+  const warte = (p) => Promise.race([p, new Promise(r => setTimeout(r, 5000))]).catch(() => { });
+  await Promise.all([UPDATE.doc ? warte(UPDATE.doc.get().then(s => { if (s && s.exists) updateDa((s.data() || {}).v); })) : 0, location.protocol.startsWith('http') ? warte(fetch('version.json?' + Date.now(), { cache: 'no-store' }).then(r => r.json()).then(d => updateDa(d.v))) : 0]);
 }
 // Nach dem Neuladen gleich dort weiterspielen, wo gespeichert wurde
 function updateWeiter() { if (updateMerker('nachhall_weiter') !== '1') return null; updateMerker('nachhall_weiter', null); return laden(); }

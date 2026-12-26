@@ -36,6 +36,7 @@ const ANIM_DAUER = (a) => a.art === 'zustand' ? 30 : a.staerke <= 45 ? 22 : a.st
 
 async function kampf(gegner, o) {
   o = o || {}; const altesLied = liedId; lied(o.lied || 'kampf');
+  for (const k of SP.team) if (k.zustand) k.zustand.n = 0;                       // die Faeule faengt in jedem Kampf wieder klein an
   K = { ich: null, er: null, lagerIch: neuLager(), lagerEr: neuLager(), feld: null, o, gegner, fx: null, flucht: 0, ein: 60 };
   const neuSeite = (k, eigen) => ({ k, eigen, st: {}, zeig: k.kp, blink: 0, weg: false, lade: null, schild: false, schildFolge: 0, letzte: null, lager: eigen ? K.lagerIch : K.lagerEr });
   K.ich = neuSeite(ersterFitter(), true); K.er = neuSeite(gegner[0], false);
@@ -165,7 +166,7 @@ async function kampf(gegner, o) {
     if (L.durchbruch > 0) L.durchbruch--; if (L.geroell > 0 && L.geroell < 90) L.geroell--; L.ruestRunde = false;
     if (!zu || k.kp <= 0) return;
     let s = 0;
-    if (zu.art === 'brand') s = maxKP(k) / 8; else if (zu.art === 'faeule') { zu.n++; s = maxKP(k) * zu.n / 16; } else if (zu.art === 'gewimmel') s = maxKP(k) / 16;
+    if (zu.art === 'brand') s = maxKP(k) / 8; else if (zu.art === 'faeule') { zu.n = Math.min(4, (zu.n || 0) + 1); s = maxKP(k) * zu.n / 16; } else if (zu.art === 'gewimmel') s = maxKP(k) / 16;
     else if (['umrankt', 'geblendet'].includes(zu.art) && --zu.rest <= 0) { k.zustand = null; return melde(name(seite) + ' ist wieder frei.'); }
     if (s > 0) { k.kp = Math.max(0, k.kp - Math.max(1, Math.floor(s))); seite.blink = 16; await zeigeKP(seite); await melde(name(seite) + ' leidet unter ' + ZUSTAND_NAME[zu.art] + '.'); }
   };
@@ -271,6 +272,7 @@ async function kampf(gegner, o) {
     K = null; heileTeam(); ladeKarte(SP.rast.karte, SP.rast.x, SP.rast.y, 0); return false;
   }
   for (const k of SP.team) if (k.zustand && ['furcht', 'umrankt', 'droehnen', 'geblendet'].includes(k.zustand.art)) k.zustand = null;
+  { const krank = SP.team.filter(k => k.kp > 0 && k.zustand); if (krank.length) await melde(krank.length > 1 ? krank.length + ' Kreaturen leiden noch unter einem Zustand. Klartee oder das Rasthaus hilft.' : wesenName(krank[0]) + ' leidet noch unter ' + ZUSTAND_NAME[krank[0].zustand.art] + '. Klartee oder das Rasthaus hilft.'); }
   K = null; liedId = null; lied(altesLied || W.karte.musik);
   return ergebnis === 'sieg' || ergebnis === 'gebunden';
 
@@ -284,9 +286,9 @@ async function kampf(gegner, o) {
       if (k.lv >= 100) continue; k.ep += ep;
       if (k === K.ich.k) await melde(wesenName(k) + ' erhält ' + ep + ' Erfahrung.');
       while (k.lv < 100 && k.ep >= epFuerLevel(WESEN[k.nr].wachs, k.lv + 1)) {
-        const vor = maxKP(k); k.lv++; k.kp += maxKP(k) - vor; k.vertraut = Math.min(255, k.vertraut + 3); if (k === K.ich.k) K.ich.zeig = k.kp;
+        const vor = maxKP(k), werte = [0, 1, 2, 3, 4, 5].map(i => wertVon(k, i)); k.lv++; k.kp += maxKP(k) - vor; k.vertraut = Math.min(255, k.vertraut + 3); if (k === K.ich.k) K.ich.zeig = k.kp;
         ton(72, 0.1, 'square', 0.05); await pause(5); ton(79, 0.2, 'square', 0.05);
-        await melde(wesenName(k) + ' erreicht Level ' + k.lv + '!');
+        await melde(wesenName(k) + ' erreicht Level ' + k.lv + '!'); await zeigeAufstieg(k, werte);
         for (const e of lernliste(WESEN[k.nr])) if (e[0] === k.lv) await lerneAttacke(k, e[1]);
       }
     }
@@ -294,23 +296,74 @@ async function kampf(gegner, o) {
   }
 }
 
+// Was der Aufstieg gebracht hat: alter Wert, Zuwachs, neuer Wert
+function zeigeAufstieg(k, alt) {
+  let t = 0; return fenster({ merk: 'aufstieg', zeichne() {
+    t++; mb(pergament(224, 200, 71), 122, 8); mb(typMuenze(WESEN[k.nr].t1), 128, 13); tx(passend(wesenName(k), 62, 8), 140, 12, { fett: true, c: TINTE }); tx('Lv ' + k.lv, 228, 13, { a: 'right', g: 7, c: TINTE2 }); strich(128, 25, 100);
+    ['Kraftpunkte', 'Angriff', 'Verteidigung', 'Sp. Angriff', 'Sp. Abwehr', 'Tempo'].forEach((n, i) => { const neu = wertVon(k, i), y = 28 + i * 12.5; tx(n, 128, y, { g: 7, c: TINTE }); if (t > 8 + i * 4) tx('+' + (neu - alt[i]), 204, y, { a: 'right', g: 7, fett: true, c: neu > alt[i] ? '#2e8a3c' : '#a89878' }); tx(String(neu), 228, y, { a: 'right', fett: true, c: TINTE }); });
+  }, taste(q) { if (q !== 'a' && q !== 'b') return; if (t < 34) { t = 34; return; } klick(); this.fertig(); } });
+}
+// Die Entwicklung als Moment: Licht sammelt sich, die Gestalten wechseln als Umriss, ein Blitz, dann die Enthuellung
+function entwicklungsSzene(alt, neu, glanz) {
+  const A = wesenBild(alt, 'f', glanz), Au = wesenBild(alt, 'f', glanz, false, true), N = wesenBild(neu, 'f', glanz), w = WESEN[neu], farbe = TYP_RGB[w.t1], farbe2 = TYP_RGB[w.t2 || w.t1], musik = liedId, ENDE = 350, BLITZ = 214; let t = 0, wechselAlt = false; lied(null);
+  const funken = []; for (let i = 0; i < 34; i++) funken.push({ a: i * 2.399, r: 60 + (i * 37) % 60, v: 0.6 + (i % 5) * 0.16, c: i % 3 ? farbe : i % 2 ? farbe2 : '#fff6d0' });
+  const gestalt = (b, m, deck) => { ctx.globalAlpha = deck; ctx.drawImage(b, 80, 12, 80, 80); if (m) { ctx.globalAlpha = m; ctx.drawImage(kampfMaske(b, '#fffbe8'), 80, 12, 80, 80); } ctx.globalAlpha = 1; };
+  const schein = (r, staerke) => { const g = ctx.createRadialGradient(120, 56, 2, 120, 56, r); g.addColorStop(0, farbe); g.addColorStop(1, 'rgba(0,0,0,0)'); ctx.globalAlpha = staerke; ctx.fillStyle = g; ctx.fillRect(0, 0, 240, 116); ctx.globalAlpha = 1; };
+  const strahlen = (n, dreh, deck, lang) => { ctx.globalAlpha = deck; ctx.fillStyle = '#fff2c0'; for (let i = 0; i < n; i++) { const a = dreh + i * Math.PI * 2 / n; ctx.beginPath(); ctx.moveTo(120, 56); ctx.lineTo(120 + Math.cos(a - 0.07) * lang, 56 + Math.sin(a - 0.07) * lang); ctx.lineTo(120 + Math.cos(a + 0.07) * lang, 56 + Math.sin(a + 0.07) * lang); ctx.fill(); } ctx.globalAlpha = 1; };
+  return fenster({
+    zeichne() {
+      t++; ctx.save(); ctx.beginPath(); ctx.rect(0, 0, 240, 116); ctx.clip(); ctx.fillStyle = '#141024'; ctx.fillRect(0, 0, 240, 116); ctx.globalAlpha = 0.35; ctx.fillStyle = '#2c2450'; for (let i = 0; i < 6; i++) ctx.fillRect(0, 92 + i * 4, 240, 2); ctx.globalAlpha = 1;
+      if (t < BLITZ) {
+        const q = Math.min(1, t / 80); schein(30 + t * 0.45, 0.25 + q * 0.5); if (t > 70) strahlen(9, t / 90, Math.min(0.3, (t - 70) / 300), 150);
+        for (const f of funken) { const lauf = (t * f.v + f.r) % 100, r = 100 - lauf, a = f.a + t / 60; ctx.globalAlpha = Math.min(1, lauf / 40); ctx.fillStyle = f.c; const gr = r < 40 ? 1 : 1.5; ctx.fillRect(120 + Math.cos(a) * r, 56 + Math.sin(a) * r * 0.75, gr, gr); } ctx.globalAlpha = 1;
+        if (t < 80) gestalt(t > 26 ? Au : A, Math.max(0, (t - 26) / 54), 1);
+        else { const takt = Math.max(3, 17 - (t - 80) / 9), w2 = Math.floor((t - 80) / takt) % 2 === 1; if (w2 !== wechselAlt) { wechselAlt = w2; ton(52 + (t - 80) / 5, 0.09, 'triangle', 0.06); } gestalt(w2 ? N : A, 1, 1); }
+        if (t < 80 && t % 16 === 0) ton(45 + t / 8, 0.35, 'sine', 0.06);
+        if (t > BLITZ - 14) { ctx.globalAlpha = (t - BLITZ + 14) / 14; ctx.fillStyle = '#fffdf2'; ctx.fillRect(0, 0, 240, 116); ctx.globalAlpha = 1; }
+      } else {
+        const q = t - BLITZ; if (q === 0) { ton(36, 0.7, 'sawtooth', 0.07); ton(84, 0.5, 'sine', 0.06); }
+        const folge = { 12: [67], 20: [72], 28: [76], 36: [79, 72], 52: [84, 76, 67], 62: [83], 70: [84, 79, 72, 60] }[q]; if (folge) for (const m of folge) ton(m, q === 70 ? 0.9 : 0.22, 'square', 0.035);
+        schein(95, 0.75); strahlen(12, q / 110, 0.22, 160);
+        // Ringwelle und auseinanderfliegende Funken
+        if (q < 46) { ctx.globalAlpha = 1 - q / 46; ctx.strokeStyle = '#fff6d0'; ctx.lineWidth = 2; ctx.beginPath(); ctx.ellipse(120, 58, q * 3, q * 1.9, 0, 0, 7); ctx.stroke(); ctx.globalAlpha = 1; }
+        for (const f of funken) { const r = Math.min(95, 12 + q * f.v * 1.5), y = 56 + Math.sin(f.a) * r * 0.7 + q * q * 0.0016; ctx.globalAlpha = Math.max(0, 1 - q / 125); ctx.fillStyle = f.c; ctx.fillRect(120 + Math.cos(f.a) * r, y, 1.5, 1.5); } ctx.globalAlpha = 1;
+        const satz = q > 44 && q < 70 ? -Math.abs(Math.sin((q - 44) / 26 * Math.PI * 2)) * 5 : 0; schattenOval(120, 87, 24, 3.4); ctx.save(); ctx.translate(0, satz); gestalt(N, Math.max(0, 1 - q / 34), 1); ctx.restore();
+        if (q < 16) { ctx.globalAlpha = 1 - q / 16; ctx.fillStyle = '#fffdf2'; ctx.fillRect(0, 0, 240, 116); ctx.globalAlpha = 1; }
+        if (q > 50) { const b = breite(w.name, 12) + 26, e = Math.min(1, (q - 50) / 10); ctx.fillStyle = 'rgba(20,16,36,0.82)'; ctx.fillRect(120 - b / 2 * e, 96, b * e, 17); ctx.fillStyle = farbe; ctx.fillRect(120 - b / 2 * e, 96, b * e, 1); ctx.fillRect(120 - b / 2 * e, 112, b * e, 1); if (e === 1) tx(w.name, 120, 99, { g: 12, a: 'center', fett: true, c: '#fff6e0' }); }
+      }
+      ctx.restore(); kasten(0, 116, 240, 44); if (t < BLITZ - 14) tx('Mit B lässt sich die Erinnerung anhalten.', 9, 122, { g: 7, c: '#6a5a4a' });
+      if (t > ENDE) { lied(musik); this.fertig(false); }
+    },
+    taste(q) { if (q === 'b' && t < BLITZ - 14) { lied(musik); this.fertig(true); } else if (q === 'a' && t > BLITZ + 80) { lied(musik); this.fertig(false); } },
+  });
+}
 async function pruefeEntwicklung(k) {
   const e = WESEN[k.nr].evo; if (!e || k.kp <= 0) return;
   const ok = e.art === 'level' ? k.lv >= e.lv : e.art === 'nacht' ? k.lv >= e.lv && nacht() : e.art === 'tag' ? k.lv >= e.lv && !nacht() : e.art === 'vertraut' ? k.vertraut >= 160 && k.lv >= 12 : false;
   if (!ok || k.keinEvo === k.lv) return;
   await sag('Was ist das? ' + wesenName(k) + ' erinnert sich an eine ältere Gestalt…');
-  let t = 0, abbruch = false; const alt = k.nr, neu = e.zu;
-  await fenster({ zeichne() { t++; ctx.fillStyle = '#1c1830'; ctx.fillRect(0, 0, 240, 116); const wechsel = Math.floor(t / Math.max(2, 14 - t / 12)) % 2; const b = wesenBild(t > 170 ? neu : wechsel ? neu : alt, 'f', k.glanz); ctx.globalAlpha = 1; ctx.drawImage(b, 88, 24, 64, 64); for (let i = 0; i < 8; i++) { const a = t / 20 + i * Math.PI / 4, r = 40 + Math.sin(t / 9) * 6; ctx.fillStyle = '#f0e0a0'; ctx.fillRect(120 + Math.cos(a) * r, 56 + Math.sin(a) * r * 0.7, 2, 2); } if (t % 20 === 0 && t < 170) ton(60 + t / 10, 0.1, 'triangle', 0.05); if (t > 200) this.fertig(); kasten(0, 116, 240, 44); tx(t < 170 ? 'Mit B lässt sich die Erinnerung anhalten.' : '', 9, 122, { g: 7, c: '#6a5a4a' }); }, taste(kk) { if (kk === 'b' && t < 170) { abbruch = true; this.fertig(); } } });
+  const alt = k.nr, neu = e.zu, abbruch = await entwicklungsSzene(alt, neu, k.glanz);
   if (abbruch) { k.keinEvo = k.lv; return sag(wesenName(k) + ' schüttelt sich und bleibt, wie es ist.'); }
   const altName = wesenName(k), vor = maxKP(k); k.nr = neu; k.kp += maxKP(k) - vor; SP.gesehen[neu] = 1; SP.gebunden[neu] = 1;
-  for (const m of [72, 76, 79, 84]) { ton(m, 0.2, 'square', 0.05); await pause(6); }
   await sag(altName + ' ist jetzt ' + WESEN[neu].name + '!');
   const bes = entwicklungsAttacke(WESEN[neu]); if (bes) await lerneAttacke(k, bes);       // jede Entwicklung bringt eine Attacke, die es nur auf diesem Weg gibt
 }
 
 // ---------- Anzeige des Kampfes mit Animationen aus dem Baukasten ----------
 const hell = (hex, f) => { const n = parseInt(hex.slice(1), 16), q = (v) => Math.max(0, Math.min(255, Math.round(f >= 1 ? v + (255 - v) * (f - 1) : v * f))); return 'rgb(' + q(n >> 16) + ',' + q((n >> 8) & 255) + ',' + q(n & 255) + ')'; };
+// Leben im Kampf: atmen, blinzeln, ausholen, umfallen
+const SCHWEBER = ['vogelflug', 'falter', 'geist', 'wolke', 'orb', 'fisch', 'rochen', 'qualle', 'wal', 'maske', 'stern', 'wirbel', 'flamme', 'krake'];
+let kampfUhr = 0;
+function maleWesen(b, x, y, g, nr, eigen, ruhig) {
+  const u = g / b.width, t = kampfUhr + (eigen ? 47 : 0), runde = (v) => Math.round(v * 2) / 2; x = runde(x);
+  if (SCHWEBER.includes(WESEN[nr].arche)) { ctx.drawImage(b, x, runde(y + (ruhig ? 0 : Math.sin(t / 22) * 1.6)), g, g); return; }
+  const o = ruhig ? 0 : Math.round((Math.sin(t / (WESEN[nr].k === 0 && WESEN[nr].n > 1 ? 13 : 20)) * 0.5 + 0.5) * (eigen ? 3 : 2)); y = runde(y);
+  if (!o) { ctx.drawImage(b, x, y, g, g); return; }
+  const q = Math.round(b.height * 0.66), d = Math.round(b.height * 0.08);          // Kopf und Brust heben sich, der Bauch dehnt sich, die Fuesse bleiben stehen
+  ctx.drawImage(b, 0, 0, b.width, q, x, y - o * u, g, q * u); ctx.drawImage(b, 0, q, b.width, d, x, y + (q - o) * u, g, (d + o) * u); ctx.drawImage(b, 0, q + d, b.width, b.height - q - d, x, y + (q + d) * u, g, (b.height - q - d) * u);
+}
 function zeichneKampf() {
+  kampfUhr++;
   const fx = K.fx, anim = fx && fx.art === 'anim' ? fx : null, an = anim ? anim.a.anim || {} : {}, p = anim ? Math.min(1, anim.t / anim.dauer) : 0;
   if (anim) anim.t++;
   const gr = anim ? (anim.a.art === 'zustand' ? 1 : anim.a.staerke <= 45 ? 1 : anim.a.staerke <= 70 ? 1.25 : anim.a.staerke <= 95 ? 1.5 : 1.9) : 1, trifft = anim && !anim.selbst && anim.a.art !== 'zustand' && p > 0.72;
@@ -323,19 +376,26 @@ function zeichneKampf() {
     const g = seite.eigen ? 96 : 64, ri = seite.eigen ? 1 : -1; let x = seite.eigen ? 12 - K.ein * 2 : 146 + K.ein * 2, y = seite.eigen ? 26 : 3, weiss = 0, ton2 = null;
     if (anim && anim.von === seite) {
       const s = Math.sin(Math.min(1, p / 0.6) * Math.PI);
-      if (an.bewegung === 'vorstoss') { x += ri * s * 16; y -= ri * s * 6; } else if (an.bewegung === 'sprung') { y -= Math.abs(Math.sin(Math.min(1, p / 0.7) * Math.PI)) * 14; x += ri * s * 6; }
+      if (an.bewegung === 'vorstoss') { const aus = p < 0.22 ? -Math.sin(p / 0.22 * Math.PI) * 6 : 0, vor = p < 0.22 ? 0 : Math.sin(Math.min(1, (p - 0.22) / 0.42) * Math.PI); x += ri * (vor * 22 + aus); y -= ri * vor * 8; } else if (an.bewegung === 'sprung') { y -= Math.abs(Math.sin(Math.min(1, p / 0.7) * Math.PI)) * 14; x += ri * s * 6; }
       else if (an.bewegung === 'schuetteln') x += p < 0.7 ? ((anim.t >> 1) & 1 ? 2 : -2) : 0; else if (an.bewegung === 'zurueckweichen') { x -= ri * s * 8; }
       else if (an.bewegung === 'drehen') x += Math.sin(p * Math.PI * 4) * 5 * (1 - p); else if (an.bewegung === 'stampfen') y += p < 0.3 ? -p * 20 : p < 0.4 ? 3 : 0;
       else if (an.bewegung === 'aufleuchten') weiss = Math.max(0, Math.sin(Math.min(1, p / 0.5) * Math.PI)) * 0.7; else if (an.bewegung === 'aufladen') weiss = (Math.sin(p * Math.PI * 6) * 0.5 + 0.5) * 0.4;
+      if (!an.bewegung || an.bewegung === 'aufleuchten' || an.bewegung === 'aufladen') y -= Math.abs(Math.sin(Math.min(1, p / 0.5) * Math.PI * 2)) * 4;      // jeder Angriff bekommt wenigstens einen kleinen Satz
     }
     if (trifft && anim.ziel === seite) {
       if (an.treffer === 'wackeln') x += ((anim.t >> 1) & 1 ? 3 : -3); else if (an.treffer === 'zurueckstossen') x -= ri * Math.sin((p - 0.72) / 0.28 * Math.PI) * 7;
       else if (an.treffer === 'aufblitzen') weiss = 0.85; else if (an.treffer === 'einfaerben') ton2 = anim.farbe;
     }
+    if (seite.weg && k.kp <= 0 && (seite.fall = (seite.fall || 0) + 1) < 24) {
+      const q = seite.fall / 24, b = wesenBild(k.nr, seite.eigen ? 'R' : 'f', k.glanz, false, !seite.eigen), n = Math.max(1, Math.round(b.height * (0.93 - q * 0.93)));
+      ctx.globalAlpha = 1 - q * 0.6; ctx.drawImage(b, 0, 0, b.width, n, Math.round(x * 2) / 2 + (seite.fall < 8 ? ((seite.fall >> 1) & 1 ? 1 : -1) : 0), y + g * 0.93 * q, g, g * n / b.height); ctx.globalAlpha = 1;
+    } else if (!seite.weg) seite.fall = 0;
     if (!seite.weg && !(seite.blink > 0 && (seite.blink >> 1) % 2)) {
       schattenOval(x + g / 2, (seite.eigen ? 26 : 3) + g * 0.925, g * 0.3, g * 0.05);
-      const b = wesenBild(k.nr, seite.eigen ? 'R' : 'f', k.glanz); ctx.drawImage(b, Math.round(x * 2) / 2, Math.round(y * 2) / 2, g, g);
-      if (weiss > 0 || ton2) { const t = kampfMaske(b, ton2 || '#ffffff'); ctx.globalAlpha = ton2 ? 0.5 : weiss; ctx.drawImage(t, Math.round(x * 2) / 2, Math.round(y * 2) / 2, g, g); ctx.globalAlpha = 1; }
+      const takt = (kampfUhr + (seite.eigen ? 90 : 0)) % 210, zu = (k.zustand && k.zustand.art === 'schlaf') || seite.blink > 0 || takt < 7 || (takt > 14 && takt < 20 && k.nr % 3 === 0);
+      if (!seite.eigen && takt === 60) wesenBild(k.nr, 'f', k.glanz, false, true);
+      const b = wesenBild(k.nr, seite.eigen ? 'R' : 'f', k.glanz, false, !seite.eigen && zu); maleWesen(b, x, y, g, k.nr, seite.eigen, !!(k.zustand && k.zustand.art === 'starre'));
+      if (weiss > 0 || ton2) { const t = kampfMaske(b, ton2 || '#ffffff'); ctx.globalAlpha = ton2 ? 0.5 : weiss; maleWesen(t, x, y, g, k.nr, seite.eigen, !!(k.zustand && k.zustand.art === 'starre')); ctx.globalAlpha = 1; }
       if (seite.schild) { ctx.strokeStyle = 'rgba(255,255,255,0.75)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.ellipse(x + g / 2, y + g * 0.55, g * 0.42, g * 0.46, 0, 0, 7); ctx.stroke(); ctx.strokeStyle = 'rgba(160,220,255,0.6)'; ctx.beginPath(); ctx.ellipse(x + g / 2, y + g * 0.55, g * 0.42 + 1.5, g * 0.46 + 1.5, 0, 0, 7); ctx.stroke(); }
     }
   }

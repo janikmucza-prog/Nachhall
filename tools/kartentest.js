@@ -30,5 +30,7 @@ for (const id in KARTEN) {
   const hinterRaetsel = { halle1: ['imme'] }, wesen = k.wesen ? k.wesen.arten.map(a => a[0]) : [];  // eslint-disable-line          // erst nach dem Reim erreichbar
   for (const f of k.figuren || []) if (!(hinterRaetsel[id] || []).includes(f.id) && ![[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dy]) => seen.has((f.x + dx) + ',' + (f.y + dy)))) sag(id + ': Figur ' + f.id + ' ist nicht erreichbar');
 }
+// Ausgaenge am Rand: jedes Wegfeld fuehrt hinaus, und zwei verschiedene Ausgaenge haben Wald zwischen sich
+for (const id in KARTEN) { const k = KARTEN[id]; if (k.innen) continue; for (const y of [0, k.h - 1]) { let vor = null; for (let x = 0; x < k.w; x++) { if (FEST.includes(k.z[y][x])) continue; const t = k.tore.find(t => t[0] === x && t[1] === y); if (!t) { sag(id + ': Wegfeld am Rand ohne Ausgang bei ' + x + ',' + y); continue; } if (vor && vor[1] !== t[2] && x - vor[0] < 3) sag(id + ': Ausgaenge nach ' + vor[1] + ' und ' + t[2] + ' liegen aneinander'); vor = [x, t[2]]; } } }
 console.log(fehler ? fehler + ' Fehler' : 'Karten in Ordnung: ' + Object.keys(KARTEN).length);
 process.exit(fehler ? 1 : 0);

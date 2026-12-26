@@ -26,9 +26,9 @@ async def main():
             await pg.evaluate("K=null;UI.length=0;sperre=0;0"); await pg.wait_for_timeout(4500); r = await pg.evaluate("[SPIEL_V, W&&W.karte.id]"); melde(r == [v + 2, 'farnpfad'], 'laedt danach von selbst', r); melde(not fehler, 'keine Seitenfehler', fehler[:2]); await cx.close()
             # Artefakt: Eintrag kommt vor der neuen Fassung, es darf keine Schleife geben
             cx = await b.new_context(); pg = await cx.new_page(); lade = []; pg.on('load', lambda _: lade.append(1))
-            await pg.add_init_script("window.claude={use:async n=>n==='db'?{doc:p=>({get:async()=>({exists:false,metadata:{}}),set:async()=>{},onSnapshot:f=>{setTimeout(()=>f(p==='spiel/update'?{exists:true,data:()=>({v:99})}:{exists:false}),400);return()=>{}}})}:n==='user'?{id:async()=>'u1'}:null}")
+            await pg.add_init_script("window.claude={use:async n=>n==='db'?{doc:p=>({get:async()=>p==='spiel/update'?{exists:true,data:()=>({v:99})}:{exists:false,metadata:{}},set:async()=>{},onSnapshot:f=>()=>{}})}:n==='user'?{id:async()=>'u1'}:null}")
             await pg.goto('http://127.0.0.1:8765/index.html'); await pg.wait_for_timeout(1500); await pg.evaluate(start); await pg.evaluate("UPDATE.rest=0;0"); await pg.wait_for_timeout(9000)
-            r = await pg.evaluate("[document.getElementById('updatetext').textContent, W&&W.karte.id]"); melde(len(lade) == 2 and 'eingespielt' in r[0] and r[1] == 'farnpfad', 'Artefakt: genau einmal neu geladen', [len(lade), r]); await b.close()
+            r = await pg.evaluate("[document.getElementById('updatetext').textContent, W&&W.karte.id]"); melde(len(lade) == 2 and 'liegt bereit' in r[0] and r[1] == 'farnpfad', 'Artefakt: genau einmal neu geladen', [len(lade), r]); await b.close()
     finally: srv.terminate()
     print('GESAMT ' + ('OK' if gut else 'FEHLER'))
 asyncio.run(main())

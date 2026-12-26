@@ -70,7 +70,7 @@ function balken(x, y, w, anteil, farbe) {
 }
 function umbruch(text, maxW, g) { const out = []; for (const absatz of String(text).split('\n')) { let z = ''; for (const wort of absatz.split(' ')) { const t = z ? z + ' ' + wort : wort; if (breite(t, g) > maxW && z) { out.push(z); z = wort; } else z = t; } out.push(z); } return out; }
 const BILD_CACHE = {};
-function wesenBild(nr, sicht, glanz, mini) { const key = nr + (sicht || 'f') + (glanz ? 'g' : '') + (mini ? 'm' : ''); if (!BILD_CACHE[key]) BILD_CACHE[key] = wesenCanvas(WESEN[nr], { view: sicht === 'r' || sicht === 'R' ? 'back' : 'front', gross: sicht === 'R', shiny: glanz, mini: mini }); return BILD_CACHE[key]; }
+function wesenBild(nr, sicht, glanz, mini, zu) { const key = nr + (sicht || 'f') + (glanz ? 'g' : '') + (mini ? 'm' : '') + (zu ? 'z' : ''); if (!BILD_CACHE[key]) BILD_CACHE[key] = wesenCanvas(WESEN[nr], { view: sicht === 'r' || sicht === 'R' ? 'back' : 'front', gross: sicht === 'R', shiny: glanz, mini: mini, zu: zu }); return BILD_CACHE[key]; }
 function schattenOval(cx, cy, rx, ry) { ctx.fillStyle = 'rgba(10,30,20,0.3)'; for (let j = -ry * 2; j < ry * 2; j++) { const d = (j + 0.5) / (ry * 2), hw = Math.round(Math.sqrt(1 - d * d) * rx * 2) / 2; ctx.fillRect(Math.round(cx * 2) / 2 - hw, Math.round(cy * 2) / 2 + j / 2, hw * 2, 0.5); } }
 function typSchild(t, x, y) { ctx.fillStyle = '#2a2438'; ctx.fillRect(x + 0.5, y, 29, 9); ctx.fillRect(x, y + 0.5, 30, 8); ctx.fillStyle = TYP_RGB[t]; ctx.fillRect(x + 1, y + 1, 28, 7); ctx.fillStyle = 'rgba(255,255,255,0.35)'; ctx.fillRect(x + 1, y + 1, 28, 1); ctx.fillStyle = 'rgba(0,0,0,0.2)'; ctx.fillRect(x + 1, y + 7, 28, 1); tx(TYP_NAME[t], x + 15, y + 1, { g: 6, a: 'center', c: ['licht', 'funke', 'sturm', 'frost', 'traum', 'erz', 'schlicht'].includes(t) ? '#2a2438' : '#fff' }); }
 
@@ -283,6 +283,7 @@ function weltSchritt() {
 function angekommen() {
   const s = W.s, k = W.karte;
   const tor = (k.tore || []).find(t => t[0] === s.x && t[1] === s.y);
+  if (tor && tor[5] && !SP.flags[tor[5]]) { ereignis(async () => { await EREIGNIS.waldhueter(); s.y--; s.py = s.y * TS; s.dir = 1; }); return; }
   if (tor && k.nebel && tor[2] === k.nebel.ziel && !SP.flags[k.nebel.flag]) { ereignis(() => EREIGNIS.nebelKreis()); return; }
   if (tor) { ton(60, 0.08, 'triangle', 0.06); starteWechsel(tor[2], tor[3], tor[4]); return; }
   const e = W.wesen.find(o => o.x === s.x && o.y === s.y); if (e) { wildKampf(e); return; }
@@ -403,7 +404,8 @@ async function titel() {
 
 // ---------- Anzeige ----------
 function zeichneAtmo(dunkel) {
-  const nachtJetzt = dunkel > 0.35, n = nachtJetzt ? 14 : 20;
+  if (dunkel <= 0.35) return;
+  const nachtJetzt = true, n = 14;
   for (let i = 0; i < n; i++) {
     const drift = nachtJetzt ? 0.08 : 0.14;
     const x = ((hashI(i, 3, 21) * 480 + bildNr * drift + Math.sin(bildNr / 46 + i * 0.9) * 10) % 480 + 480) % 480;
@@ -416,11 +418,6 @@ function zeichneAtmo(dunkel) {
       ctx.fillStyle = 'rgba(220,255,140,' + (puls * Math.min(1, dunkel + 0.25)).toFixed(3) + ')';
       ctx.fillRect(px, py, 2, 2);
       ctx.fillStyle = 'rgba(255,255,210,' + (puls * 0.7).toFixed(3) + ')';
-      ctx.fillRect(px, py, 1, 1);
-    } else {
-      ctx.fillStyle = 'rgba(255,246,185,' + (0.28 + hashI(i, 9, 4) * 0.16).toFixed(3) + ')';
-      ctx.fillRect(px, py, 2, 2);
-      ctx.fillStyle = 'rgba(255,252,220,0.22)';
       ctx.fillRect(px, py, 1, 1);
     }
   }
@@ -462,7 +459,7 @@ function zeichneWelt() {
       if (y < 0 || x < 0 || y >= k.h || x >= k.w) continue;
       const ch = k.z[y][x], ox = x * K2 - kx, oy = y * K2 - ky, sway = Math.round(Math.sin(bildNr / 14 + x * 0.7 + y) * 1.5);
       if (ch === '*' || (ch === '.' && hashI(x, y, 90) < 0.34)) { ctx.fillStyle = '#f27aa2'; ctx.fillRect(ox + 10 + sway, oy + 12, 2, 2); ctx.fillStyle = '#f8d64e'; ctx.fillRect(ox + 18 - sway, oy + 18, 2, 2); }
-      if (k.titel === 'Lianenfurt' && ch === '~') { ctx.fillStyle = 'rgba(200,244,250,' + (0.18 + 0.1 * Math.sin(bildNr / 8 + x)).toFixed(3) + ')'; ctx.fillRect(ox + ((bildNr + x * 3) % 20), oy + 10 + ((y + (bildNr >> 3)) % 8), 8, 1); }
+      if (ch === '~' && hashI(x, y, 19) > 0.84) { const gx = ox + 5 + (((bildNr >> 5) + x * 2) % 16), gy = oy + 10 + ((y + (bildNr >> 6)) % 10); ctx.fillStyle = '#d4f4f2'; ctx.fillRect(gx, gy, 3, 1); }
     }
     for (const b of W.blaetter || []) { ctx.fillStyle = b.c; ctx.fillRect(Math.round(b.x - kx), Math.round(b.y - ky), 2, 2); }
   }

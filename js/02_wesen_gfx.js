@@ -28,20 +28,27 @@ function wesenPalette(c, shiny) {
   const A = TYP_FARBE[c.t1], Bt = TYP_FARBE[c.t2 || c.t1];
   r(); const fc = c.feats && c.feats.c !== undefined ? +c.feats.c : (c.ti || 0); const th = A.th[fc % A.th.length];
   let h = th[0] + (r() - 0.5) * 12, s = th[1] * (0.9 + r() * 0.2), l = th[2] + (r() - 0.5) * 0.06;
-  l -= 0.02 * c.k; s = Math.min(1, s + 0.03 * c.k);
+  // Babys blasser und heller, die letzte Stufe satt und dunkler, der Farbton wandert mit
+  { const q = c.n > 1 ? c.k / (c.n - 1) : 0.6; if (c.n > 1) { l = Math.min(0.9, Math.max(0.22, l + 0.07 - q * 0.15)); s = Math.max(0, Math.min(1, s * (0.86 + q * 0.26))); h += (r2 => (r2 < 0.5 ? -1 : 1) * q * (q === 1 && (c.fseed >>> 11) % 4 === 0 ? 44 : 14))((c.fseed >>> 7) % 10 / 10); } }
+  // klare Farben: nur wer blass sein soll, darf blass sein
+  if (!['licht', 'frost', 'schatten', 'erz', 'fels', 'traum'].includes(c.t1)) { l = Math.min(l, 0.75); s = Math.max(s, 0.42); }
   let ah, as, al; const av = r();
   if (c.t2) { r(); const t2 = Bt.th[((c.ti || 0) * 2 + 1) % Bt.th.length]; ah = t2[0]; as = t2[1]; al = t2[2]; }
   else { r(); if (av < 0.45) { ah = A.a[0]; as = A.a[1]; al = A.a[2]; } else if (av < 0.7) { ah = h + 150 + av * 60; as = Math.max(.35, s * 0.8); al = l > 0.55 ? 0.4 : 0.66; } else { ah = h + 25; as = s; al = l > 0.5 ? l - 0.24 : l + 0.24; } }
   if (Math.abs(al - l) < 0.13 && Math.abs(((ah - h + 540) % 360) - 180) < 40) al = l > 0.55 ? al - 0.2 : al + 0.2;
-  const E = c.t2 && r() < 0.5 ? Bt.e : A.e, X = c.t2 ? Bt.x : A.x;
+  if (Math.abs(al - l) < 0.2) al = l > 0.5 ? l - 0.24 : l + 0.24;
+  // ein einziger Akzent je Familie, nur Flammen behalten ihre eigene Farbe
+  r(); const X = c.t2 ? Bt.x : A.x, E = c.t1 === 'glut' || c.t2 === 'glut' ? TYP_FARBE.glut.e : X;
   const bv = r();
   let bh = hueToward(h, 50, 14), bs = s * 0.45, bl = Math.min(0.93, l + 0.24);
   if (bv < 0.25) { bh = 45; bs = 0.2; bl = 0.92; } else if (bv < 0.4 && l > 0.6) { bh = h; bs = s; bl = l - 0.2; }
+  // Augenfarbe der Familie, immer deutlich anders als der Koerper
+  const iris = [45, 190, 340, 125, 275, 20, 212].filter(q => Math.abs(((q - h + 540) % 360) - 180) > 55), ih = iris[((c.fam || c.nr || 1) * 3) % iris.length];
   if (shiny) { h += 165; ah += 165; bh += 165; }
   return [null, ramp(h, s, l), ramp(bh, bs, bl), ramp(ah, as, al), ramp(E[0], E[1], E[2]),
     [[255, 255, 255], [250, 250, 244], [202, 208, 226], [44, 40, 60], [255, 255, 255], [168, 176, 204]],
     [[84, 80, 104], [34, 30, 48], [26, 22, 38], [18, 14, 28], [120, 116, 144], [20, 16, 30]],
-    ramp(X[0], X[1], X[2]), ramp(350, 0.75, 0.68)];
+    ramp(X[0], X[1], X[2]), ramp(350, 0.75, 0.68), ramp(ih, 0.85, 0.52), ramp(28, 0.42, 0.36), ramp(112, 0.45, 0.42), ramp(42, 0.9, 0.55)];
 }
 
 const OHR_STD = {
@@ -54,12 +61,107 @@ const SCHWEIF_STD = {
 };
 
 // c: {fseed,k,n,t1,t2,arche,feats:{o,s,x:[]},tier}   opt: {view:'front'|'back', shiny, mini}
+const HAUT_ART = {
+  fell: ['vier', 'zwei', 'igel'], feder: ['vogel', 'vogelflug', 'vogelseite', 'eule', 'pinguin', 'stelz'], schuppe: ['echse', 'schlange', 'drache', 'fisch', 'trex', 'langhals'],
+  stein: ['golem', 'panzer', 'totem', 'tafel', 'kristall'], blatt: ['pflanze', 'baum', 'blume', 'kaktus', 'pilz', 'gnom', 'fangmaul'], metall: ['ritter', 'gong', 'glocke', 'gabel'],
+};
+function hautVon(c) {
+  if (c.t1 === 'erz' && !['vier', 'zwei', 'vogel', 'vogelflug', 'vogelseite'].includes(c.arche)) return 'metall';
+  if (c.t1 === 'fels' && c.arche !== 'vier' && c.arche !== 'vogelflug') return 'stein';
+  for (const k in HAUT_ART) if (HAUT_ART[k].includes(c.arche)) return k;
+  return 'glatt';
+}
+// Haltung je Bauplan und Stufe [Baby, Mitte, Endform]. neig: vorlehnen, lauer: Kopf tief und Hinterteil hoch (negativ: aufgerichtet),
+// dreh: Grad nach vorn, duck: Hoehe, welle: Schwung im Koerper, hoch: ueber dem Boden, kopfueber: haengt an einem Ast
+const HALTUNG = {
+  langhals: [{ neig: 0.08 }, { neig: 0.1 }, { neig: 0.14 }],
+  kugel: [{ dreh: 10, hoch: 5 }, { dreh: 8 }, { dreh: 8 }], tropfen: [{ welle: 3 }, { welle: 4 }, { welle: 4 }],
+  vogelseite: [{ dreh: -9 }, { dreh: 10 }, { dreh: 12 }],
+  falter: [{ dreh: 10, hoch: 4 }, { dreh: -10, hoch: 5 }, { dreh: 12, hoch: 6 }], raupe: [{ welle: 3 }, {}, {}], ameise: [{ lauer: 0.16 }, { lauer: -0.16 }, { lauer: 0.12 }], kaefer: [{ dreh: 7 }, { neig: 0.08 }, { dreh: -6 }],
+  mantis: [{ neig: 0.1 }, { neig: 0.16 }, { neig: 0.12 }], pilz: [{ neig: 0.1 }, { neig: -0.1 }, { welle: 3 }], robbe: [{ dreh: -9 }, { dreh: -7 }, {}], schlange: [{ welle: 4 }, { welle: 5 }, { neig: 0.16, welle: 4 }],
+  frosch: [{ dreh: -8, hoch: 5 }, { duck: 0.92 }, { duck: 0.93, neig: 0.08 }], blume: [{ welle: 3 }, { welle: 5 }, { welle: 5 }],
+  echse: [{ lauer: 0.16 }, { lauer: 0.14 }, { lauer: 0.14 }], trex: [{ dreh: 7 }, { dreh: 10 }, { dreh: 12 }], fisch: [{ dreh: -16, hoch: 5 }, { dreh: 12, hoch: 4 }, { dreh: -14, hoch: 5 }],
+  krebs: [{ dreh: 8 }, { dreh: -6 }, { duck: 0.94 }], qualle: [{ welle: 4 }, { welle: 5 }, { welle: 5 }], stelz: [{ neig: 0.1 }, { neig: 0.12 }, { neig: 0.12 }], eule: [{ dreh: -9 }, { dreh: 6 }, { dreh: 6 }], flamme: [{ welle: 4 }, { welle: 5 }, { welle: 6 }],
+  wolke: [{ hoch: 5 }, { hoch: 5 }, { hoch: 4 }], maske: [{ dreh: -10 }, { dreh: 8 }, { dreh: 6 }], glocke: [{ dreh: 12 }, { dreh: -8 }, { dreh: 6 }], stern: [{ dreh: 12 }, { dreh: -9, hoch: 4 }, { dreh: 8, hoch: 5 }], wirbel: [{ welle: 4 }, { welle: 6 }, { welle: 6 }],
+  orb: [{ hoch: 5 }, { hoch: 5 }, { hoch: 5 }], pinguin: [{ dreh: 9 }, { neig: -0.1 }, { neig: -0.08 }], krake: [{ welle: 3 }, { welle: 5 }, { welle: 5 }], rochen: [{ dreh: 12, hoch: 5 }, { dreh: 16, hoch: 5 }, { dreh: 16, hoch: 5 }], wal: [{ dreh: -10 }, { dreh: -10 }, { dreh: -10 }],
+  pflanze: [{ neig: -0.1 }, { neig: 0.1 }, {}], kristall: [{ dreh: 8 }, { neig: 0.08 }, { neig: 0.06 }], gabel: [{ dreh: 9 }, { dreh: 9 }, { dreh: 9 }], schnecke: [{ neig: 0.08 }, { neig: 0.1 }, {}], kaktus: [{ dreh: 7 }, { neig: 0.06 }, {}],
+};
+// von Hand: wer haengt, wer besonders stolz oder besonders geduckt ist
+const HALTUNG_EIGEN = {
+};
+// ---------- Vierbeiner: Tierart je Familie und Haltung je Kreatur, abgeleitet aus der Chronik ----------
+// R Kopf, l halbe Laenge, d Bauch, b Beine, w Beindicke, h Hals, huf
+const TIERART = {
+  katze: { R: 9.8, l: 10.5, d: 6.4, b: 9.5, w: 1.9, h: 2 }, luchs: { R: 10.2, l: 11, d: 7, b: 11, w: 2.5, h: 1 }, tiger: { R: 11, l: 13, d: 8.2, b: 9, w: 3, h: 1 }, loewe: { R: 10.6, l: 12.5, d: 7.6, b: 11, w: 2.7, h: 2 },
+  wolf: { R: 9, l: 12, d: 7.2, b: 11.5, w: 2.1, h: 2 }, fuchs: { R: 9.4, l: 10.5, d: 6, b: 9.5, w: 1.7, h: 1 }, hund: { R: 9.8, l: 11, d: 7, b: 9.5, w: 2.4, h: 2 }, marder: { R: 8.4, l: 14, d: 5.6, b: 6, w: 1.9, h: 2 },
+  stinktier: { R: 8.6, l: 10, d: 7, b: 5.5, w: 2, h: 0 }, baer: { R: 11.4, l: 12, d: 10.2, b: 7, w: 3.6, h: 0 }, widder: { R: 9.2, l: 11, d: 9.2, b: 8.5, w: 2, h: 1, huf: 1 }, ziege: { R: 8.2, l: 10, d: 7.4, b: 11, w: 1.8, h: 4, huf: 1 },
+  schwein: { R: 9.8, l: 12, d: 9, b: 6, w: 2.3, h: -1, huf: 1 }, hirsch: { R: 7.6, l: 10.5, d: 6.4, b: 14, w: 1.5, h: 7, huf: 1 }, elefant: { R: 10.4, l: 11.5, d: 10.4, b: 9, w: 3.9, h: 1 }, nashorn: { R: 9.6, l: 13, d: 10, b: 7, w: 3.7, h: -1 },
+};
+const VIER_ART = { // Name: [Tierart, Haltung]
+  'Zündel': ['wolf', 'sitz'], Lohfang: ['wolf', 'trab'], 'Brandmähne': ['wolf', 'stolz'], 'Kläff': ['hund', 'spiel'], 'Spürtreu': ['hund', 'sitz'], Schnurr: ['katze', 'sitz'], Samtpfot: ['katze', 'sitz'], Fauch: ['tiger', 'spiel'], Streifpelz: ['tiger', 'schleich'], 'Fangfürst': ['tiger', 'lieg'],
+  'Tröt': ['elefant', 'trab'], 'Rüsselhorn': ['elefant', 'steh'], Mammutan: ['elefant', 'stolz'], Flacker: ['wolf', 'spiel'], Voltaro: ['wolf', 'trab'], Donnerwolf: ['wolf', 'heulsteh'], Zappel: ['marder', 'spiel'], Wuselblitz: ['marder', 'trab'], Donnerpelz: ['marder', 'schleich'],
+  Fuchsfunk: ['fuchs', 'trab'], Glutrute: ['fuchs', 'sitz'], Wuschel: ['widder', 'steh'], Wollwidder: ['widder', 'ansturm'], Grunzel: ['schwein', 'trab'], Keilrich: ['schwein', 'ansturm'], Tupfkitz: ['hirsch', 'lieg'], 'Zwölfender': ['hirsch', 'stolz'], 'Müffel': ['stinktier', 'steh'], Stinkfell: ['stinktier', 'stolz'],
+  Munkel: ['katze', 'schleich'], Zwielicht: ['katze', 'sprung'], Finsterfell: ['katze', 'stolz'], Winsel: ['wolf', 'heul'], Jaulwolf: ['wolf', 'trab'], Wachkatz: ['katze', 'sitz'], Sphinxa: ['katze', 'lieg'], 'Sonnenmähn': ['loewe', 'trab'], Meck: ['ziege', 'trab'], Bockhorn: ['ziege', 'steh'], Gipfelram: ['ziege', 'stolz'],
+  'Stößel': ['nashorn', 'trab'], Rammhorn: ['nashorn', 'ansturm'], Schneenas: ['fuchs', 'spiel'], Polarfux: ['fuchs', 'stolz'], Pirsch: ['luchs', 'schleich'], Mondluchs: ['luchs', 'stolz'], Grauwelp: ['wolf', 'lieg'], Schattwolf: ['wolf', 'schleich'], 'Gähnor': ['baer', 'sitz'], Moorgeweih: ['hirsch', 'stolz'],
+};
+// k Beinlaenge, r und c heben Hinterteil und Brust, f Fuesse [vorn nah, vorn fern, hinten nah, hinten fern] je [vor(-) oder zurueck, gehoben], o Kopf [x, y, Winkel]
+const GANG = {
+  steh: { k: 1, r: 0, c: 0, f: [[0, 0], [-2.5, 0], [0, 0], [3, 0]], o: [0, 0, 0] }, trab: { k: 1, r: 0, c: 0.5, f: [[-6, 3], [4.5, 0], [4.5, 0], [-5, 1.5]], o: [-1, 1, 0] }, stolz: { k: 1.05, r: -0.5, c: 2.5, f: [[-0.5, 0], [-5.5, 5], [1.5, 0], [4.5, 0]], o: [1, 3, 0.06] },
+  schleich: { k: 0.7, r: 3, c: -0.5, f: [[-8, 0], [3, 0], [5, 0], [-3, 0]], o: [-3.5, -4.5, -0.1] }, spiel: { k: 1, r: 1.5, c: -5.5, f: [[-9, 0], [-6, 0], [0, 0], [3.5, 0]], o: [-1, 1, 0.08] }, ansturm: { k: 0.95, r: 1.5, c: -1.5, f: [[-2, 0], [-7.5, 4], [5, 0], [-1, 0]], o: [-2, -4.5, -0.28] },
+  sprung: { k: 1.45, r: -1.5, c: 3, f: [[-10, 9], [-7, 11.5], [10, 6], [13, 8.5]], o: [-1, 1, 0.1] }, heulsteh: { k: 1, r: -0.5, c: 2, f: [[-1, 0], [-4, 0], [1.5, 0], [5, 0]], o: [3, 4, 0.75] },
+};
+// ---------- Zweibeiner: R Kopf, hr Huefte, cr Brust, t Rumpf, b Beine, a Arme, aw und bw Dicke ----------
+const ZWEI_ART = {
+  affe: { R: 9.4, hr: 6.6, cr: 6.6, t: 8.5, b: 7, a: 13.5, aw: 1.9, bw: 2.1 }, gorilla: { R: 8.6, hr: 7.4, cr: 10.4, t: 10.5, b: 5, a: 15, aw: 3.6, bw: 3 }, baer: { R: 10.6, hr: 9.6, cr: 8.6, t: 9.5, b: 4.5, a: 10, aw: 2.9, bw: 3.4 },
+  hase: { R: 8.8, hr: 7.2, cr: 5.6, t: 8.5, b: 7, a: 8.5, aw: 1.6, bw: 2.4 }, kaenguru: { R: 8.4, hr: 8.6, cr: 6.8, t: 11, b: 6, a: 9.5, aw: 2.1, bw: 2.9 }, biber: { R: 9.8, hr: 9.6, cr: 7.6, t: 8, b: 3.2, a: 8.5, aw: 2.1, bw: 2.6 },
+  otter: { R: 8.8, hr: 7, cr: 6.4, t: 13, b: 4, a: 9, aw: 2, bw: 2.4 }, maulwurf: { R: 9.2, hr: 10, cr: 9, t: 6.5, b: 2.8, a: 8.5, aw: 2.8, bw: 2.8 }, eichhorn: { R: 9.2, hr: 7.6, cr: 6, t: 7.5, b: 4.5, a: 8, aw: 1.6, bw: 2.3 },
+  echse: { R: 9.8, hr: 8.2, cr: 6.6, t: 8.5, b: 4.5, a: 8, aw: 2, bw: 2.7 }, stier: { R: 9.6, hr: 7.6, cr: 9.6, t: 9, b: 5.5, a: 11.5, aw: 3.1, bw: 2.9 }, zwerg: { R: 10, hr: 7.4, cr: 7, t: 6, b: 3.4, a: 9, aw: 2.3, bw: 2.6 },
+  nilpferd: { R: 11, hr: 11, cr: 9.4, t: 7.5, b: 3.6, a: 9, aw: 2.9, bw: 3.6 }, tanuki: { R: 9.8, hr: 10.6, cr: 7.8, t: 8.5, b: 3.4, a: 10.5, aw: 2.2, bw: 2.7 }, maki: { R: 9.2, hr: 7.6, cr: 6, t: 7.5, b: 4.5, a: 9.5, aw: 1.7, bw: 2 },
+  yeti: { R: 9, hr: 10, cr: 11.4, t: 9.5, b: 3.8, a: 14.5, aw: 4, bw: 4 }, faultier: { R: 9.6, hr: 8.6, cr: 8, t: 12, b: 9, a: 12, aw: 2.4, bw: 2.4 },
+};
+const ZWEI_WER = { // Name: [Art, Haltung, Gegenstand]
+  Rankiro: ['echse', 'schreit'], Welluk: ['echse', 'hueft'], Nagwitz: ['eichhorn', 'halten', 'nuss'], Nagbold: ['eichhorn', 'halten', 'nuss'], 'Mümmel': ['hase', 'steh'], Sprungohr: ['hase', 'sprung'], Hangel: ['affe', 'schwing'], Schwingo: ['affe', 'jubel', 'frucht'], Astkaiser: ['gorilla', 'brust'],
+  Stromotter: ['otter', 'hueft'], 'Dösel': ['faultier', 'haengt'], 'Trödelast': ['faultier', 'haengt'], Taps: ['baer', 'stolper'], Honigtatz: ['baer', 'halten', 'wabe'], Brummgrizz: ['baer', 'drohen'], Grabbax: ['maulwurf', 'graben'], Stollenherr: ['maulwurf', 'hueft'], Holzzahn: ['biber', 'halten', 'ast'], Dammwerk: ['biber', 'schulter', 'stamm'],
+  Wutglut: ['stier', 'drohen'], Knuff: ['kaenguru', 'box'], Boxerik: ['kaenguru', 'deckung'], Faustram: ['kaenguru', 'box'], Klopf: ['zwerg', 'schulter', 'hammer'], Moorwatz: ['nilpferd', 'schreit'], Bumm: ['tanuki', 'brust'], Schlagfell: ['tanuki', 'trommeln'], Paukenherr: ['tanuki', 'brust'], Wumms: ['stier', 'brust'], Donnerpauk: ['stier', 'trommeln'],
+  Noviz: ['maki', 'sitz'], Altmeister: ['maki', 'sitz'], Glimm: ['hase', 'steh'], Leuchtan: ['hase', 'schreit', 'laterne'], Schildbub: ['zwerg', 'halten', 'schild'], Bibber: ['baer', 'frieren'], Polartatz: ['baer', 'hueft'], Zottel: ['yeti', 'jubel'], Firnriese: ['yeti', 'schreit'],
+};
+// l, r: Arm links und rechts als [Ellbogen x, y, Hand x, y] in Armlaengen ab Schulter; f: Fuesse [x, gehoben] in Beinlaengen; k: Oberkoerper nach vorn; o: Kopf [x, y, Winkel]; h: ganzer Koerper hoch
+const STELLUNG = {
+  steh: { l: [-0.35, 0.45, -0.25, 0.95], r: [0.35, 0.45, 0.25, 0.95] }, hueft: { l: [-0.35, 0.5, -0.3, 1], r: [0.75, 0.25, 0.25, 0.62], o: [0, 1, 0.05] }, schreit: { l: [-0.5, 0.35, -0.95, 0.15], r: [0.5, 0.45, 0.55, 0.95], f: [[-0.75, 0.45], [0.55, 0]], k: -1.5 },
+  jubel: { l: [-0.55, -0.15, -0.55, -0.85], r: [0.6, -0.1, 0.65, -0.8], o: [0, 0.5, 0] }, drohen: { l: [-0.65, -0.15, -0.85, -0.75], r: [0.65, -0.15, 0.85, -0.75], f: [[-0.35, 0], [0.4, 0]], o: [-0.5, -0.5, -0.08] },
+  brust: { l: [-0.55, 0.42, -0.02, 0.4], r: [0.55, 0.12, 0.5, -0.4], f: [[-0.3, 0], [0.35, 0]], o: [0, 1, 0.08] }, trommeln: { l: [-0.55, -0.1, -0.45, -0.7], r: [0.6, 0.45, 0.15, 0.85], f: [[-0.3, 0], [0.35, 0]] },
+  halten: { l: [-0.45, 0.5, -0.05, 0.62], r: [0.45, 0.5, -0.05, 0.75] }, schulter: { l: [-0.35, 0.45, -0.2, 0.95], r: [0.6, 0.2, 0.42, -0.25] }, box: { l: [-0.65, 0.12, -1.3, -0.12], r: [0.5, 0.45, -0.15, 0.05], f: [[-0.7, 0], [0.6, 0]], k: -2.5 }, deckung: { l: [-0.6, 0.4, -0.55, -0.2], r: [0.45, 0.5, -0.05, -0.1], f: [[-0.4, 0], [0.5, 0]], k: -1 },
+  graben: { l: [-0.6, 0.15, -1.05, 0.5], r: [0.45, 0.35, -0.35, 0.65], k: -2, o: [-1, -1, -0.1] }, frieren: { l: [-0.4, 0.5, 0.25, 0.4], r: [0.5, 0.5, -0.3, 0.55], o: [0, -1, 0] }, stolper: { l: [-0.55, -0.05, -1.0, -0.3], r: [0.6, -0.05, 1.0, -0.3], f: [[-0.2, 0], [1.1, 0.8]], k: -5, o: [-1, -1, -0.12] },
+  sprung: { l: [-0.5, 0.0, -1.05, -0.2], r: [-0.1, 0.3, -0.75, 0.15], f: [[0.9, 0.55], [1.5, 0.95]], k: -6, h: 9, o: [-1, 0, 0.05] }, schwing: { l: [-0.2, -0.5, -0.05, -1.1], r: [0.55, 0.25, 0.95, -0.1], f: [[-0.8, 0.9], [0.5, 0.35]], h: 5, k: -1 }, sitz: { l: [-0.5, 0.45, -0.7, 0.85], r: [0.5, 0.45, 0.7, 0.85], sitz: 1 }, haengt: {},
+};
+// ---------- Voegel: Art und Haltung ----------
+const VOGEL_WER = {
+  Federik: ['falke', 'segeln'], 'Böenfalk': ['falke', 'sturz'], Plappel: ['papagei', 'sitz'], Echovogel: ['papagei', 'auf'], Prachtara: ['papagei', 'segeln'], Bunthorn: ['tukan', 'sitz'], Liedrik: ['saenger', 'singt'], Rabenschalk: ['rabe', 'sitz'], Lodrian: ['feuer', 'segeln'], 'Phönax': ['feuer', 'auf'],
+  Piep: ['floete', 'singt'], 'Flötan': ['floete', 'singt'], Orgelwind: ['floete', 'segeln'], Eitel: ['pfau', 'sitz'], Prunkrad: ['pfau', 'rad'], Lohgreif: ['adler', 'auf'], Nektaria: ['kolibri', 'segeln'], Donnerfink: ['fink', 'auf'], Messeraar: ['adler', 'sturz'], 'Sturmmöw': ['moewe', 'segeln'], Aschaar: ['feuer', 'segeln'], Sturmaar: ['adler', 'auf'],
+  Husch: ['fledermaus', 'auf'], Flattrix: ['fledermaus', 'auf'], Nachtsegler: ['fledermaus', 'segeln'], Urschwing: ['flugsaurier', 'auf'], Gleitzahn: ['flugsaurier', 'segeln'],
+};
+const VOGEL_ART = { // k Kopf, l Rumpflaenge, d Dicke, b Beine, w Fluegellaenge
+  falke: { k: 6.4, l: 9, d: 6.2, b: 4, w: 24 }, adler: { k: 7, l: 9.5, d: 7, b: 4.5, w: 25 }, papagei: { k: 7.6, l: 9, d: 6.2, b: 2.5, w: 21 }, tukan: { k: 7.6, l: 9.5, d: 7.2, b: 3, w: 18 }, saenger: { k: 7.4, l: 7.5, d: 7.4, b: 4.5, w: 16 }, rabe: { k: 7.2, l: 9.5, d: 6.8, b: 4.5, w: 20 }, feuer: { k: 6.2, l: 9, d: 5.4, b: 5, w: 24 },
+  floete: { k: 7, l: 8, d: 6.6, b: 4, w: 21 }, pfau: { k: 5.6, l: 9.5, d: 6.6, b: 6, w: 15 }, kolibri: { k: 6.6, l: 7, d: 4.6, b: 1.5, w: 20 }, fink: { k: 7.4, l: 7.5, d: 6.8, b: 4, w: 19 }, moewe: { k: 6.6, l: 9.5, d: 6, b: 3.5, w: 27 }, fledermaus: { k: 7.6, l: 5.5, d: 6, b: 2.5, w: 23 }, flugsaurier: { k: 6.4, l: 8, d: 5.2, b: 4, w: 25 },
+};
+const GOLEM_WER = { Kullerkies: 'geroell', Brockel: 'geroell', Felsgrimm: 'geroell', Lavamol: 'vulkan', Kratergroll: 'vulkan', Hammerarm: 'schmied', Ambossar: 'schmied', Sumpfgroll: 'sumpf', Batz: 'ton', Tonkoloss: 'ton', Rufel: 'hoehle', Widerhall: 'hoehle', Grottenchor: 'hoehle', Gletschor: 'eis', Kerb: 'rune', 'Runwächter': 'rune', Altvordern: 'rune', Flechtling: 'moos', Altmoos: 'moos', Truhgrimm: 'truhe', 'Gipfelhüne': 'berg' };
+// kopf: laken, kapuze, haar, wolke; saum: laken, rauch, kleid, wirbel, flosse, zacken; arm: aermel, kralle, keine, still, wind; x: Beiwerk
+const GEIST_WER = {
+  'Blütenfee': ['haar', 'bluete', 'aermel', 'fee'], Schwadem: ['wolke', 'rauch', 'keine', 'laub'], Laternix: ['kapuze', 'kleid', 'aermel', 'laterne'], Wabernis: ['laken', 'rauch', 'wind', ''], Nebelfrau: ['haar', 'rauch', 'aermel', 'schleier'], Buh: ['laken', 'laken', 'aermel', ''], Gruselin: ['laken', 'laken', 'kralle', 'maul'], Nachtmahr: ['mahr', 'rauch', 'kralle', ''],
+  Nixengeist: ['haar', 'flosse', 'aermel', 'muschel'], Mucks: ['kapuze', 'rauch', 'still', ''], Stillmar: ['kapuze', 'kleid', 'still', 'tuch'], Wimmer: ['laken', 'rauch', 'aermel', 'maul'], Klageweib: ['haar', 'zacken', 'kralle', 'maul'], 'Lüftchen': ['wind', 'wirbel', 'wind', ''], Brisella: ['wind', 'wirbel', 'wind', 'blaetter'], Zephyra: ['haar', 'wirbel', 'wind', 'blaetter'],
+  Grauschwad: ['wolke', 'rauch', 'keine', 'blitz'], 'Störgeist': ['wolke', 'zacken', 'kralle', 'blitz'], Kettgeist: ['helm', 'zacken', 'kralle', 'kette'], 'Flöckchen': ['kapuze', 'rauch', 'aermel', 'flocke'], Firnella: ['kapuze', 'kleid', 'aermel', 'flocke'], Winterra: ['haar', 'kleid', 'aermel', 'winter'], Frosthauch: ['laken', 'zacken', 'kralle', 'eis'], Eisschemen: ['kapuze', 'zacken', 'kralle', 'eis'],
+  Klabaut: ['hut', 'laken', 'aermel', ''], Wrackspuk: ['hut', 'zacken', 'aermel', 'laterne'], Angedenk: ['haar', 'kleid', 'aermel', 'buch'], Animara: ['haar', 'wirbel', 'aermel', 'fee'],
+};
+// Blick der Endformen: wer in der Chronik gutmuetig ist, schaut auch so
+const BLICK = {};
+'Baumhüter Blütenfee Lotosia Wurzelgnom Weitsatz Brummhorn Pfeilgift Bunthorn Liedrik Nektaria Brandemse Gürtelpanz Rabenschalk Spiralon Laternix Nebelfrau Grimasso Glockenhall Prismar Glanzritt Solarion Zephyra Wirbelon Schirmflug Donnerfink Tonkoloss Glimmhut Grottenchor Eisfrack Polartatz Firnriese Wrackspuk Sturmmöw Angedenk Uraltus Schriftwart Wabenbrumm Animara Spürtreu Mammutan Jaulwolf Sphinxa Sonnenmähn Moorgeweih Samtpfot Glutrute Stollenherr Wirbelfuß Perlmuta Urnengeist Kammerton'.split(' ').forEach(n => { BLICK[n] = 'freundlich'; });
+'Dornhaupt Flutrion Prachtara Astkaiser Konzertan Teichlord Reihkönig Phönax Uhubert Prunkrad Altmeister Aurelia Urwaldahn Altvordern Tiefenahn Zikkuron Paukenherr Orgelwind Polarhorn Lohgreif Mondwyrm Tiefenkron Totemur Fangfürst Zwölfender Gipfelram Brandmähne Polarfux Finsterfell Sternenmeer Winterra Trödelast Walrox Tortugar Haifürst Stromotter Gipfelhüne'.split(' ').forEach(n => { BLICK[n] = 'stolz'; });
 function zeichneWesen(c, opt) {
   opt = opt || {};
   const B = opt.view === 'back';
   const G = opt.mini ? 48 : opt.gross ? 192 : 128; // Rastergroesse (doppelte Aufloesung, gross fuer die Rueckansicht im Kampf)
   const Z = G / 64;                             // Zoom
-  const P = new Pix(G, G); P.fein = !opt.mini;
+  const P = new Pix(G, G); P.fein = !opt.mini; P.haut = hautVon(c); P.set1 = P.set.bind(P);
   const U = Math.max(1, Math.round(G / 64));   // Blockgroesse fuer Einzelpunkte
   if (U > 1) { const s0 = P.set.bind(P); P.set = (x, y, m, sh) => { x = Math.round(x); y = Math.round(y); for (let j = 0; j < U; j++) for (let i = 0; i < U; i++) s0(x + i, y + j, m, sh); }; }
   const r = mulberry(c.fseed);
@@ -71,11 +173,14 @@ function zeichneWesen(c, opt) {
   };
   const ev = c.n === 1 ? 0.65 : c.k / (c.n - 1);
   const stS = c.n === 3 ? [0.6, 0.8, 1][c.k] : c.n === 2 ? [0.68, 0.97][c.k] : 0.92;
-  let S = stS * f.sz * (c.tier === 'g' ? 1.1 : 1);
+  // Reife: Babys haben einen grossen Kopf und einen kurzen Koerper, Erwachsene sind gestreckt
+  const reif = c.n > 1 ? c.k / (c.n - 1) : -1, gleich = c.gleich;       // gleich: der Bauplan ist derselbe wie eine Stufe davor
+  if (reif >= 0) { const q = reif === 0 ? 0 : reif < 1 ? 1 : 2; f.hw *= [1.14, 1.0, 0.86][q]; f.hh *= [1.12, 1.0, 0.88][q]; f.bw *= [0.9, 1.0, 1.06][q]; f.bh *= [0.88, 1.02, 1.1][q]; }
+  let S = stS * f.sz * (c.tier === 'g' ? 1.1 : 1) * (reif >= 0.99 ? 0.88 : reif > 0 ? 0.95 : 1);
   if (opt.mini) S = lerp(S, 1, 0.6) * 0.92;
-  S *= Z;
+  S *= Z * (opt._k || 1);
   const cx = G / 2, gy = Math.round(59 * Z);
-  const M = 1, L = 2, A = 3, E = 4, WH = 5, BK = 6, X = 7, PK = 8;
+  const M = 1, L = 2, A = 3, E = 4, WH = 5, BK = 6, X = 7, PK = 8, AU = 9, HZ = 10, BL = 11, GO = 12;
   const fe = c.feats || {}, xs = fe.x || [];
   const has = (n) => xs.includes(n);
   const T = (t) => c.t1 === t || c.t2 === t;
@@ -90,10 +195,13 @@ function zeichneWesen(c, opt) {
   else if (ev >= 0.5 && (auge === 'dot' || auge === 'knopf')) auge = 'round';
   if (fe.a) auge = fe.a;
   let mund = vp(['smile', 'w', 'line', 'open', 'smile', 'zahn'], 5, 2); if (ev >= 0.99 && vi % 2 === 0) mund = 'fang';
+  if (reif === 0) mund = vp(['lachen', 'smile', 'lachen', 'w', 'zahn'], 2, 0); else if (reif > 0 && reif < 0.99) mund = vp(['grins', 'smile', 'zahn', 'grins'], 3, 0); else if (reif >= 0.99 && mund !== 'fang') mund = vp(['grins', 'line', 'fang'], 1, 0);
+  if (ev >= 0.99 && BLICK[c.name]) mund = BLICK[c.name] === 'freundlich' ? 'lachen' : 'line';
   const kopf = fe.k || vp(['rund', 'breit', 'dreieck', 'eckig', 'birne', 'hoch', 'herz', 'spitz'], 5, 2);
-  const zeich = fe.z || vp(['none', 'maske', 'blesse', 'socken', 'sattel', 'wange', 'halb', 'kehle', 'flecken', 'ohrspitz', 'streifen', 'stirn'], 7, 1);
-  const zub = fe.zb || vp(['none', 'schal', 'none', 'halsband', 'schleife', 'none', 'krone', 'feder', 'umhang', 'none', 'kette', 'kappe', 'none', 'blume', 'rucksack', 'brille'], 3, 0);
+  const zeich = fe.z || (['vier', 'zwei', 'vogel', 'vogelflug', 'golem', 'geist', 'drache'].includes(c.arche) ? 'none' : 0) || vp(['none', 'maske', 'blesse', 'socken', 'sattel', 'wange', 'halb', 'kehle', 'flecken', 'ohrspitz', 'streifen', 'stirn'], 7, 1);
+  const zub = c.arche === 'zwei' && fe.zb === 'kappe' || ['golem', 'geist', 'drache'].includes(c.arche) ? 'none' : fe.zb || 'none';          // Zubehoer nur, wenn es zur Kreatur gehoert
   let neck = null;
+  let auge2 = null;     // Auge im Profil in der Rueckansicht
   let face = null;      // {x,y,hr,kind}
   let head = null;      // {x,y,rx,ry}
   let body = null;
@@ -128,7 +236,44 @@ function zeichneWesen(c, opt) {
       case 'brille': if (face && !face.single && !B) { const ex = Math.max(1.6, face.hr * (face.ex || 0.44)); for (const d of [-1, 1]) { P.stamp(ell(face.x + d * ex, face.y, face.hr * 0.32, face.hr * 0.32), BK, { sep: false, flat: 1 }); P.stamp(ell(face.x + d * ex, face.y, face.hr * 0.32 - 1.1, face.hr * 0.32 - 1.1), WH, { sep: false, flat: 2 }); } } break;
     }
   }
+  // Augen in feiner Aufloesung: Babys gross und glaenzend, Mitte frech mit Braue, Endform mit eigenem Blick
+  function augeFein(xc, yc, side, hr, big) {
+    const st = reif < 0 ? (c.tier === 's' || c.tier === undefined ? vi % 3 : 2) : reif === 0 ? 0 : reif < 0.99 ? 1 : 2, art = (c.fam || c.nr || 1) % 4, b = big || 1, g = (rx, ry) => [Math.max(2.6 * Z / 2, hr * rx * b), Math.max(3 * Z / 2, hr * ry * b)];
+    const ruhig0 = st === 2 && (T('flut') || T('traum') || T('frost') || T('licht') || T('ranke'));
+    let [rw, rh] = st === 0 ? (art === 1 ? g(0.21, 0.24) : art === 2 ? g(0.22, 0.36) : g(0.27, 0.34)) : st === 1 ? g(0.22, 0.24) : ruhig0 ? g(0.24, 0.25) : g(0.26, 0.22);
+    if (st === 0) { rw = Math.max(rw, 3 * Z / 2); rh = Math.max(rh, 4 * Z / 2); }
+    if (!(face && face.single)) rw = Math.min(rw, Math.max(2.6, Math.abs(xc - (face ? face.x : xc)) - 0.8)); const set = P.set1, dick = Math.max(1, Math.round(Z * 0.9));
+    const strich = (x0, y0, x1, y1, m, sh) => { const n = Math.max(1, Math.ceil(Math.hypot(x1 - x0, y1 - y0) * 1.5)); for (let i = 0; i <= n; i++) for (let q = 0; q < dick; q++) set(x0 + (x1 - x0) * i / n, y0 + (y1 - y0) * i / n + q, m, sh); };
+    if (opt.zu || auge === 'sleepy' || (face && face.zu)) { for (let i = -Math.round(rw); i <= Math.round(rw); i++) { const y = yc + rh * 0.35 - Math.pow(i / rw, 2) * rh * 0.45; for (let q = 0; q < dick; q++) set(xc + i, y + q, BK, 1); } return; }
+    const blick = st === 2 ? BLICK[c.name] : null; if (blick === 'freundlich') { rw = Math.max(rw, hr * 0.23 * b); rh = hr * 0.29 * b; } else if (blick === 'stolz') rh = hr * 0.24 * b;
+    if (!(face && face.single)) rw = Math.min(rw, Math.max(2.6, Math.abs(xc - (face ? face.x : xc)) - 0.8));
+    const leucht = auge === 'glow', nase = -side;                              // nase: Richtung zur Gesichtsmitte
+    const wild = st === 2 && !blick && (T('schatten') || T('glut') || T('moder') || auge === 'schlitz' || art === 3), ruhig = st === 2 && !wild && (blick || T('flut') || T('traum') || T('frost') || T('licht') || T('ranke')), dunkel = st === 2 && (T('schatten') || T('moder'));
+    const lid = (dx) => st === 2 ? (blick === 'freundlich' ? -0.86 : blick === 'stolz' ? -0.3 + dx * nase * 0.16 : ruhig ? -0.6 + dx * nase * 0.12 : -0.3 + dx * nase * 0.5) : st === 1 ? (art === 2 ? -0.3 : -0.8) : -2;
+    for (let j = -Math.ceil(rh) - 1; j <= Math.ceil(rh) + 1; j++) for (let i = -Math.ceil(rw) - 1; i <= Math.ceil(rw) + 1; i++) {
+      const dx = i / rw, dy = j / rh, d = Math.hypot(dx, dy); if (d > 1.02 || dy < lid(dx)) continue;
+      const x = xc + i, y = yc + j, nahLid = dy < lid(dx) + dick * 1.3 / rh;
+      if (st === 0) {
+        if (leucht) { set(x, y, X, d < 0.6 ? 1 : 0); continue; }
+        if (d > 0.86 || art === 1 || dy < 0.12) set(x, y, BK, 1); else if (rw > 5 && Math.hypot(dx, dy) < 0.45) set(x, y, BK, 1); else set(x, y, AU, dy > 0.5 ? 1 : 0);
+        continue;
+      }
+      if (nahLid) { set(x, y, BK, 1); continue; }
+      if (d > 0.88) { set(x, y, M, 3); continue; }
+      if (leucht) { set(x, y, X, d < 0.5 ? 4 : 1); continue; }
+      const ix = (dx - nase * 0.14) * rw / Math.min(rw, rh), iy = (dy - (st === 2 ? 0.08 : 0.05)) * rh / Math.min(rw, rh), di = Math.hypot(ix, iy);
+      if (di < 0.78) { if (wild ? Math.abs(ix) < 0.2 : di < 0.4) set(x, y, BK, 1); else set(x, y, AU, iy > 0.25 ? 1 : 0); }
+      else if (dunkel) set(x, y, BK, 0); else set(x, y, WH, dy < lid(dx) + 0.55 ? 2 : 0);
+    }
+    // Glanzpunkte
+    const gl = Math.max(1, Math.round(rw * (st === 0 ? 0.5 : 0.26)));
+    if (!leucht) { const gx = Math.round(xc - rw * (st === 0 ? 0.5 : 0.3)), gy0 = Math.round(yc - rh * (st === 0 ? 0.6 : 0.22)); for (let q = 0; q < gl; q++) for (let i = 0; i < gl; i++) set(gx + i, gy0 + q, WH, 0); if (st === 0 && rw > 3.5) set(xc + rw * 0.4, yc + rh * 0.35, WH, 0); }
+    // Brauen und Lidwinkel
+    if (st === 1 && art !== 2) { const hoch = side > 0 || art === 0 ? 1 : 0, y = yc - rh * (hoch ? 1.5 : 1.2); strich(xc - side * rw * 0.8, y + (hoch ? 0 : rh * 0.25), xc + side * rw * 0.9, y - (hoch ? rh * 0.1 : rh * 0.12), M, 3); }
+    if (st === 2 && blick === 'freundlich') { const y = yc - rh * 1.35; strich(xc + nase * rw * 0.7, y + rh * 0.05, xc - nase * rw * 0.6, y - rh * 0.12, M, 3); } else if (st === 2) { const y = yc + rh * lid(-nase); strich(xc - nase * rw * 0.8, y + rh * 0.1, xc - nase * rw * 1.3, y - rh * (ruhig ? -0.05 : 0.3), BK, 1); }
+  }
   function eyeAt(xc, yc, side, hr, big) {
+    if (P.fein) return augeFein(xc, yc, side, hr, big);
     let ew = Math.max(1, Math.round(hr * 0.25 * (big || 1))), eh = Math.max(opt.mini ? 1 : 2, Math.round(hr * 0.36 * (big || 1)));
     if (opt.mini) { ew = Math.max(1, Math.min(3, ew)); eh = Math.max(2, Math.min(4, eh)); }
     const x0 = Math.round(xc - ew / 2), y0 = Math.round(yc - eh / 2);
@@ -158,6 +303,8 @@ function zeichneWesen(c, opt) {
       case 'smile': if (wide) { p(-2, 0, BK, 1); p(-1, 1, BK, 1); p(0, 1, BK, 1); p(1, 1, BK, 1); p(2, 0, BK, 1); } else { p(-1, 0, BK, 1); p(0, 1, BK, 1); p(1, 0, BK, 1); } break;
       case 'w': p(-2, 0, BK, 1); p(-1, 1, BK, 1); p(0, 0, BK, 1); p(1, 1, BK, 1); p(2, 0, BK, 1); break;
       case 'line': for (let i = -1; i <= 1; i++) p(i, 0, BK, 1); break;
+      case 'lachen': { const e = Math.max(1, Math.round(Z * 0.6)), z = ['#######', '#ooooo#', '.#ooo#.', '..###..'], q = P.set1; z.forEach((r, j) => [...r].forEach((q0, i) => { if (q0 !== '.') for (let a = 0; a < e; a++) for (let b = 0; b < e; b++) q(x + (i - 3) * e + a, y + j * e + b, q0 === '#' ? BK : PK, q0 === '#' ? 1 : 0); })); break; }
+      case 'grins': p(-2, 0, BK, 1); p(-1, 1, BK, 1); p(0, 1, BK, 1); p(1, 0, BK, 1); p(2, -1, BK, 1); p(1, 1, WH, 0); break;
       case 'open': for (let i = -1; i <= 1; i++) { p(i, 0, BK, 1); p(i, 1, PK, 0); } if (wide) p(0, 2, PK, 2); break;
       case 'fang': for (let i = -2; i <= 2; i++) p(i, 0, BK, 1); p(-2, 1, WH, 0); p(2, 1, WH, 0); break;
       case 'zahn': for (let i = -1; i <= 1; i++) p(i, 0, BK, 1); p(0, 1, WH, 0); if (wide) p(1, 1, WH, 0); break;
@@ -165,12 +312,591 @@ function zeichneWesen(c, opt) {
     }
   }
   function drawFace() {
+    if (!face) return;
+    if (B && auge2) { const zu = face.zu; face.single = true; eyeAt(auge2.x, auge2.y, 1, auge2.hr, 0.95); face.zu = zu; return; }
     if (!face || B) return;
     const { x, y, hr } = face; const ex = Math.max(1.6, hr * (face.ex || 0.44));
-    if (face.single) { eyeAt(x, y, -1, hr, 1.25); return; }
+    if (face.single) { eyeAt(x, y, P.fein ? 1 : -1, hr, P.fein ? 1.05 : 1.25); return; }
     eyeAt(x - ex, y, -1, hr, face.big); eyeAt(x + ex, y, 1, hr, face.big);
     if (!face.noMouth) mouthAt(x, y + hr * 0.42, hr);
-    if (f.cheek && ev < 0.6 && hr > 7 * U && !opt.mini && !T('funke')) for (const d of [-1, 1]) P.stamp(ell(x + d * (ex + 2.5 * U), y + hr * 0.32, 1.6 * U, 1.1 * U), PK, { over: [M, L], sep: false, flat: 0 });
+    if ((f.cheek || reif === 0) && ev < 0.6 && hr > 7 * U && !opt.mini && !T('funke')) for (const d of [-1, 1]) P.stamp(ell(x + d * (ex + 2.5 * U), y + hr * 0.32, 1.6 * U, 1.1 * U), PK, { over: [M, L], sep: false, flat: 0 });
+  }
+  // Haltung: das fertige Bild wird gelehnt, gedreht, geduckt; das Gesicht wandert mit und wird erst danach gezeichnet
+  function haltung() {
+    if (opt.mini) return;
+    const q = reif < 0 ? 2 : reif === 0 ? 0 : reif < 0.99 ? 1 : 2; let p = HALTUNG_EIGEN[c.name] || (HALTUNG[c.arche] || [])[q]; if (!p) return;
+    const eigen = !!HALTUNG_EIGEN[c.name], st = eigen ? 1 : [1, 0.75, 1.2, 0.9][vi % 4], seit = !eigen && ['kugel', 'vogel', 'falter', 'kaefer', 'krebs', 'maske', 'glocke', 'stern', 'kristall', 'pilz', 'blume', 'golem', 'pinguin', 'zwei', 'vogelflug'].includes(c.arche) && vi % 2 ? -1 : 1;
+    const b = P.bounds(); if (b.x1 < 0) return; const mx = (b.x0 + b.x1) / 2, my = (b.y0 + b.y1) / 2, h = b.y1 - b.y0 + 1, base = b.y1;
+    const w = (p.dreh || 0) * st * seit * Math.PI / 180, ca = Math.cos(w), sa = Math.sin(w), ne = (p.neig || 0) * st * seit, la = (p.lauer || 0) * st, du = p.duck || 1, we = (p.welle || 0) * Z * st * (vi % 2 ? -1 : 1);
+    const inv = (x, y) => {
+      if (w) { const dx = x - mx, dy = y - my; x = mx + dx * ca - dy * sa; y = my + dx * sa + dy * ca; }
+      if (p.kopfueber) y = b.y0 + b.y1 - y;
+      if (we) { const t = (base - y) / h; x -= we * Math.sin(t * 5.2) * Math.max(0, t); }
+      if (ne) x += ne * (base - y);
+      if (la) { const a = la * (mx - x) / h; y = (y - a * base) / (1 - a); }
+      if (du !== 1) { y = base - (base - y) / du; x = mx + (x - mx) * Math.sqrt(du); }
+      return [x, y];
+    };
+    const R = Math.round(G * 0.3); let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9; const da = [];
+    for (let y = -R; y < G + R; y++) for (let x = -R; x < G + R; x++) { const [a, e] = inv(x, y), xx = Math.round(a), yy = Math.round(e); if (xx < 0 || yy < 0 || xx >= G || yy >= G) continue; const k = yy * G + xx; if (!P.mat[k]) continue; da.push(x, y, k); if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+    const platz = p.kopfueber ? 8 * Z : 1; if (!da.length || x1 - x0 > G - 3 || y1 - y0 > G - 3 - platz) return;
+    let sy = Math.round((p.kopfueber ? base - 3 * Z : base - (p.hoch || 0) * Z) - y1); if (y0 + sy < platz) sy = Math.min(Math.ceil(platz - y0), G - 2 - y1);
+    let sx = 0; if (x0 < 1) sx = 1 - x0; else if (x1 > G - 2) sx = G - 2 - x1;
+    const mat = new Uint8Array(G * G), sh = new Uint8Array(G * G);
+    for (let i = 0; i < da.length; i += 3) { const k = (da[i + 1] + sy) * G + da[i] + sx; mat[k] = P.mat[da[i + 2]]; sh[k] = P.sh[da[i + 2]]; }
+    P.mat = mat; P.sh = sh;
+    if (face) { let x = face.x, y = p.kopfueber ? b.y0 + b.y1 - face.y : face.y; for (let i = 0; i < 40; i++) { const [a, e] = inv(x, y); x += (face.x - a) * 0.7; y += (face.y - e) * 0.7 * (p.kopfueber ? -1 : 1); } face.x = x + sx; face.y = y + sy; if (p.kopfueber) face.noMouth = true; }
+    if (p.kopfueber) { const y = y0 + sy + 2 * Z; P.stamp(bez(cx - 27 * Z, y + 1.5 * Z, cx, y - 2 * Z, cx + 27 * Z, y + 0.5 * Z, 2.3 * Z, 1.5 * Z), HZ); for (const [dx, a] of [[-22, -2.2], [-15, 0.9], [17, -0.8], [24, 0.7]]) P.stamp(leaf(cx + dx * Z, y, a, 7 * Z, 2 * Z), BL); }
+  }
+  // ---------- Kopfwerkzeug: Koordinaten in Kopfgroessen, links ist vorn ----------
+  function kopfWerk(hx, hy, R, W, laune) {
+    const cw = Math.cos(W), sw = Math.sin(W), fein = !opt.mini, det = fein && !B, st = (a, m, o) => P.stamp(a, m, o);
+    const q = (a, b) => [hx + (a * cw - b * sw) * R, hy + (a * sw + b * cw) * R], pg = (...v) => { const o = []; for (let i = 0; i < v.length; i += 2) o.push(...q(v[i], v[i + 1])); return poly(o); };
+    const e = (a, b, ra, rb) => { const v = []; for (let i = 0; i < 24; i++) { const t = i / 24 * Math.PI * 2; v.push(a + Math.cos(t) * ra, b + Math.sin(t) * rb); } return pg(...v); };
+    const bz = (a0, b0, a1, b1, a2, b2, r0, r1) => bez(...q(a0, b0), ...q(a1, b1), ...q(a2, b2), r0 * R, r1 * R), innen = { over: [M], sep: false, flat: 0 };
+    const k = { q, pg, e, bz, st, det, innen, fein, hinten: [] };
+    k.rund = (a, b, r, m) => { if (B && !k.zu) k.hinten.push(() => k.rund(a * 0.92, b + 0.2, r, m)); st(e(a, b, r, r), m || M); if (det) st(e(a, b + r * 0.12, r * 0.52, r * 0.52), PK, { over: [m || M], sep: false, flat: 0 }); };
+    k.spitz = (a, b, len, br, neig, spitze) => { if (B && !k.zu) k.hinten.push(() => k.spitz(a * 0.9, b + 0.28, len, br, neig, spitze)); st(pg(a - br, b + 0.2, a + br, b + 0.22, a + neig, b - len), M, k.zu ? { sep: false } : undefined); if (det) st(pg(a - br * 0.5, b + 0.1, a + br * 0.5, b + 0.1, a + neig * 0.9, b - len * 0.7), PK, { over: [M], sep: false, flat: 0 }); if (spitze) st(pg(a + neig - br * 0.45, b - len * 0.55, a + neig + br * 0.45, b - len * 0.55, a + neig * 1.02, b - len * 1.04), A, { over: [M, PK], sep: false }); };
+    k.nase = (a, b, ra, rb, m) => { if (B) return; st(e(a, b, ra, rb), m || BK, { sep: false, flat: m === PK ? 2 : 1 }); if (fein) P.set1(...q(a - ra * 0.3, b - rb * 0.4), WH, 2); };
+    k.maul = (a, b, w) => { if (!det) return; const li = (x0, y0, x1, y1) => st(lineC(...q(x0, y0), ...q(x1, y1), 0), BK, { over: [M, L, A], sep: false, flat: 1 });
+      if (laune === 'froh') { st(pg(a - w, b, a + w, b, a + w * 0.7, b + w * 0.72, a - w * 0.7, b + w * 0.72), BK, { sep: false, flat: 1 }); st(e(a, b + w * 0.5, w * 0.5, w * 0.24), PK, { over: [BK], sep: false, flat: 0 }); }
+      else if (laune === 'frech') { li(a - w, b, a - w * 0.2, b + 0.1); li(a - w * 0.2, b + 0.1, a + w, b - 0.1); st(pg(a + w * 0.2, b + 0.04, a + w * 0.55, b + 0.02, a + w * 0.4, b + 0.2), WH, { sep: false, flat: 0 }); }
+      else { li(a - w, b + 0.05, a, b); li(a, b, a + w, b + 0.05); if (laune === 'wild') for (const z of [-0.6, 0.6]) st(pg(a + w * z - 0.08, b + 0.03, a + w * z + 0.08, b + 0.03, a + w * z, b + 0.26), WH, { sep: false, flat: 0 }); } };
+    k.zaehne = (a, b, w, h) => { if (det) { st(pg(a - w, b, a + w, b, a + w * 0.9, b + h, a - w * 0.9, b + h), WH, { flat: 0 }); st(lineC(...q(a, b), ...q(a, b + h), 0), WH, { over: [WH], sep: false, flat: 3 }); } };
+    k.haare = (a, b) => { if (det) for (const v of [0, 0.14]) for (const d of [-1, 1]) st(lineC(...q(a + d * 0.45, b + v), ...q(a + d * 1.2, b + v * 2.4 - 0.08), 0), WH, { flat: 2, sep: false }); };
+    k.gesicht = (a, b, ex, big) => { const p = q(a, b); face = { x: p[0], y: p[1], hr: R, ex, noMouth: true, big }; };
+    k.ende = () => { if (B) { k.zu = 1; k.hinten.forEach(h => h()); } };
+    return k;
+  }
+  // ---------- Zweibeiner ----------
+  function zweibeiner() {
+    const [art, platz, ding] = ZWEI_WER[c.name] || ['baer', 'steh'], a = ZWEI_ART[art], p = STELLUNG[platz], q3 = reif < 0 ? 2 : reif === 0 ? 0 : reif < 0.99 ? 1 : 2, u = S, gross = q3 / 2, fein = !opt.mini, blick = BLICK[c.name];
+    const st = (pts, m, o) => P.stamp(pts, m, o), jung = q3 === 0, R = a.R * u * f.hw, dick = [0.9, 0.96, 1.04][q3] * (0.6 + f.bw * 0.4), hr = a.hr * u * dick, cr = a.cr * u * dick, bl = a.b * u * [0.7, 0.95, 1.08][q3], al = a.a * u * [0.82, 0.95, 1.02][q3], aw = Math.max(1, a.aw * u), bw = Math.max(1.1, a.bw * u), T0 = a.t * u * [0.78, 0.95, 1.05][q3];
+    const laune = jung || blick === 'freundlich' ? 'froh' : q3 === 1 ? 'frech' : blick === 'stolz' ? 'ernst' : 'wild', faust = has('faust') && art !== 'yeti';
+    if (art === 'faultier') return faultier(a, R, hr, cr, al, aw, q3);
+    const hoch = (p.h || 0) * u, hx0 = cx + 1.5 * u - (p.k || 0) * 0.35 * u, hy0 = gy - hoch - (p.sitz ? hr * 0.92 : bl + hr * 0.78), bx = hx0 + (p.k || 0) * u, by = hy0 - T0 * (platz === 'sprung' ? 0.62 : 1), o = p.o || [0, 0, 0];
+    // ---- Schweif
+    const tx = hx0 + hr * 0.75, ty = hy0 + hr * 0.25;
+    if (art === 'biber') { const x = tx + 5 * u, y = Math.min(gy - 3 * u, ty + 3 * u); st(bez(hx0 + hr * 0.4, y, tx, y, x - 1 * u, y - 1 * u, 3 * u, 2.4 * u), A); st(ell(x + 3.5 * u, y - 4 * u, 5 * u, 6.8 * u), A); if (fein) for (let i = -2; i <= 2; i++) { st(lineC(x - 0.5 * u, y - 4 * u + i * 2.4 * u, x + 7.5 * u, y - 5.5 * u + i * 2.4 * u, 0), A, { over: [A], sep: false, flat: 5 }); st(lineC(x - 0.5 * u, y - 5.5 * u + i * 2.4 * u, x + 7.5 * u, y - 4 * u + i * 2.4 * u, 0), A, { over: [A], sep: false, flat: 5 }); } }
+    else if (art === 'eichhorn') { const n = [0.8, 0, 1.15][q3]; st(cat(bez(tx - 3 * u, gy - 5 * u, tx + 15 * u * n, gy - 4 * u, tx + 9 * u * n, gy - 22 * u * n, 3 * u, 6.4 * u * n), bez(tx + 9 * u * n, gy - 22 * u * n, tx + 5 * u * n, gy - 33 * u * n, tx + 13 * u * n, gy - 34 * u * n, 6 * u * n, 3.4 * u * n)), A); st(bez(tx + 1 * u, gy - 6 * u, tx + 13 * u * n, gy - 7 * u, tx + 9.5 * u * n, gy - 24 * u * n, 1 * u, 2.6 * u * n), L, { over: [A], sep: false }); }
+    else if (art === 'kaenguru') { st(bez(hx0 + hr * 0.3, hy0 + hr * 0.3, tx + 6 * u, gy - 1 * u, tx + 13 * u, gy - 3 * u, 4.2 * u, 1.6 * u), M); }
+    else if (art === 'otter') { st(bez(hx0 + hr * 0.4, hy0 + hr * 0.4, tx + 7 * u, gy + 0 * u, tx + 12 * u, gy - 9 * u, 3.8 * u, 1.8 * u), M); st(leaf(tx + 10 * u, gy - 6 * u, -1.2, 11 * u, 2.6 * u), X, {}); }
+    else if (art === 'echse') { const fl = T('flut'); st(bez(hx0 + hr * 0.4, hy0 + hr * 0.3, tx + 8 * u, gy + 0 * u, tx + 11 * u, gy - 9 * u, 3.8 * u, 1.3 * u), M); if (fl) for (const w of [-2.1, -1.2, -0.4]) st(leaf(tx + 10.5 * u, gy - 8 * u, w, 9 * u, 2.4 * u), A); else st(leaf(tx + 10.5 * u, gy - 8 * u, -1.2, 8.5 * u, 3 * u), E); }
+    else if (art === 'affe' || art === 'maki') { const n = art === 'maki' ? 1.15 : 0.95; st(cat(bez(tx - 3 * u, ty, tx + 11 * u * n, ty + 5 * u, tx + 9.5 * u * n, ty - 8 * u * n, 1.3 * u, 1.2 * u), bez(tx + 9.5 * u * n, ty - 8 * u * n, tx + 8.5 * u * n, ty - 16 * u * n, tx + 13 * u * n, ty - 14 * u * n, 1.2 * u, 1 * u)), M); if (art === 'maki' && fein) for (const [x, y] of [[7.5, 1], [10.4, -4], [9.6, -9], [10.4, -13.5]]) st(ell(tx + x * u * n, ty + y * u * n, 2 * u, 1.3 * u), A, { over: [M], keepSh: true }); }
+    else if (art === 'tanuki') { st(bez(tx - 3 * u, ty + 1 * u, tx + 8 * u, ty + 5 * u, tx + 10 * u, ty - 6 * u, 2.6 * u, 4.6 * u), M); if (fein) for (const [x, y] of [[4, 2.4], [8.4, -1]]) st(ell(tx + x * u, ty + y * u, 2 * u, 5.4 * u), A, { over: [M], keepSh: true }); st(ell(tx + 10.5 * u, ty - 8 * u, 3.6 * u, 3.4 * u), A); }
+    else if (art === 'stier') { st(bez(tx - 2 * u, ty, tx + 9 * u, ty + 4 * u, tx + 10 * u, ty - 5 * u, 1 * u, 0.8 * u), M); if (T('glut')) flame(tx + 10 * u, ty - 3 * u, 8 * u); else st(leaf(tx + 10 * u, ty - 4 * u, -1.1, 6 * u, 2.2 * u), X); }
+    else if (art === 'hase') st(ell(tx + 0.5 * u, ty + 0.5 * u, 3.4 * u, 3.2 * u), L); else if (art === 'baer') st(ell(tx, ty, 2.4 * u, 2.2 * u), M);
+    // ---- Beine
+    const lang = art === 'hase' || art === 'kaenguru', huf = art === 'stier', fuesse = p.f || [[-0.22, 0], [0.25, 0]];
+    const bein = (i) => { const d = i ? 1 : -1, x = hx0 + d * hr * 0.48, fx = x + fuesse[i][0] * Math.max(bl, 5 * u), fy = gy - hoch * 0.85 - fuesse[i][1] * (bl + 3 * u), fo = i ? { flat: 2 } : undefined, ox = i ? fo : undefined;
+      st(bez(x, hy0 + hr * 0.2, (x + fx) / 2 - (lang ? 3 : 1) * u, (hy0 + fy) / 2 + 1 * u, fx, fy - 2 * u, bw * (lang ? 1.7 : 1.25), bw * (lang ? 0.8 : 0.95)), M, ox);
+      if (huf) { st(poly([fx - bw, fy - 3.4 * u, fx + bw, fy - 3.4 * u, fx + bw * 1.2, fy, fx - bw * 1.5, fy]), BK, { flat: 1 }); return; }
+      const fr = lang ? 6 * u : art === 'baer' || art === 'yeti' || art === 'nilpferd' ? 4.4 * u : 3.6 * u, fm = ['affe', 'gorilla', 'maki', 'tanuki', 'zwerg', 'biber', 'maulwurf'].includes(art) ? A : M; st(ell(fx - fr * 0.42, fy - 1.7 * u, fr, 2 * u), fm, ox);
+      if (fein && ['baer', 'yeti', 'maulwurf', 'echse', 'nilpferd', 'otter', 'biber'].includes(art)) for (let z = 0; z < 3; z++) P.set(fx - fr * 1.25 + z * 2 * u, fy - 0.9 * u, WH, 0); };
+    if (p.sitz) { for (const d of [1, -1]) { st(bez(hx0 + d * hr * 0.5, gy - 3.2 * u, hx0 + d * (hr + 6 * u), gy - 4 * u, hx0 - d * 1 * u, gy - 1.8 * u, 3 * u, 2 * u), M); st(ell(hx0 - d * 2 * u, gy - 1.6 * u, 3.4 * u, 1.7 * u), A); } } else { bein(1); if (platz === 'sprung') bein(0); }
+    // ---- Arme
+    const hand = (x, y, fern, d) => { const fo = fern ? { flat: 2 } : undefined;
+      if (art === 'kaenguru') { st(ell(x, y, 4.6 * u * (0.85 + gross * 0.25), 4.2 * u * (0.85 + gross * 0.25)), X, fern ? { flat: 0 } : undefined); st(ell(x + 1.5 * u, y - 3 * u, 1.8 * u, 1.6 * u), X); return; }
+      if (art === 'maulwurf') { st(ell(x, y, 3.8 * u, 3.4 * u), A, fo); for (let i = -1; i <= 1; i++) st(poly([x + i * 2.2 * u - 1 * u, y + 1 * u, x + i * 2.2 * u + 1 * u, y + 1 * u, x + i * 2.9 * u - 1 * u, y + (5.5 + gross * 2.5) * u]), WH, { flat: i ? 2 : 0 }); return; }
+      const r = (art === 'gorilla' ? 4 : art === 'yeti' ? 4.4 : art === 'baer' || art === 'stier' ? 3.3 : 2.5) * u; st(ell(x, y, r, r * 0.95), ['affe', 'gorilla', 'maki', 'tanuki', 'biber', 'zwerg', 'yeti'].includes(art) || faust ? A : M, fo);
+      if (fein && (art === 'baer' && q3 === 2 || art === 'yeti')) for (let i = -1; i <= 1; i++) st(poly([x + i * r * 0.55 - 0.8 * u, y - r * 0.5 * (platz === 'drohen' || platz === 'jubel' ? 1 : -1), x + i * r * 0.55 + 0.8 * u, y - r * 0.5 * (platz === 'drohen' || platz === 'jubel' ? 1 : -1), x + i * r * 0.65, y - r * 1.4 * (platz === 'drohen' || platz === 'jubel' ? 1 : -1)]), WH, { flat: 0 }); };
+    const sl = [bx - cr * 0.78, by - cr * 0.12], sr = [bx + cr * 0.8, by - cr * 0.12], griff = (s0, v) => [s0[0] + v[2] * al, s0[1] + v[3] * al];
+    const arm = (s0, v, fern) => { const h = griff(s0, v), ex = s0[0] + v[0] * al, ey = s0[1] + v[1] * al, fo = fern ? { flat: 2 } : undefined; st(cat(bez(s0[0], s0[1], (s0[0] + ex) / 2, (s0[1] + ey) / 2, ex, ey, aw * 1.15, aw), bez(ex, ey, (ex + h[0]) / 2, (ey + h[1]) / 2, h[0], h[1], aw, aw * (art === 'gorilla' || art === 'yeti' ? 1.15 : 0.85))), M, fo); if (art === 'yeti' && fein) for (const t of [0.25, 0.55, 0.85]) st(leaf(ex + (h[0] - ex) * t, ey + (h[1] - ey) * t, 1.2, 5 * u, 1.5 * u), M); hand(h[0], h[1], fern); return h; };
+    const vorn = ['halten', 'box', 'deckung', 'graben', 'frieren'].includes(platz);      // greift der rechte Arm vor den Bauch?
+    if (!vorn && !(platz === 'hueft') && platz !== 'trommeln' && platz !== 'brust' && !(platz === 'schulter')) arm(sr, p.r, true);
+    if (platz === 'schwing') { const h = griff(sl, p.l); st(bez(h[0] + 3 * u, 1 * Z, h[0] - 3 * u, h[1] * 0.5, h[0], h[1], 1 * u, 1 * u), BL, { flat: 0 }); st(bez(h[0], h[1], h[0] + 2 * u, h[1] + 9 * u, h[0] - 4 * u, h[1] + 17 * u, 1 * u, 0.8 * u), BL, { flat: 0 }); for (const [y, w] of [[0.3, 0.4], [0.6, 2.6]]) st(leaf(h[0], h[1] * y + 2 * Z, w, 7 * u, 2 * u), BL); }
+    if (ding === 'stamm' || ding === 'hammer') { const h = griff(sr, p.r); if (ding === 'stamm') { st(bez(h[0] - 17 * u, h[1] + 1 * u, h[0], h[1] - 1.5 * u, h[0] + 12 * u, h[1] - 4 * u, 3.4 * u, 3.4 * u), HZ); st(ell(h[0] - 17.5 * u, h[1] + 1 * u, 2.2 * u, 3.4 * u), L, { flat: 0 }); st(ell(h[0] - 17.5 * u, h[1] + 1 * u, 0.9 * u, 1.5 * u), HZ, { flat: 0 }); st(leaf(h[0] + 8 * u, h[1] - 6 * u, -1.1, 8 * u, 2.4 * u), BL); } else { st(lineC(h[0] - 6 * u, h[1] + 8 * u, h[0] + 9 * u, h[1] - 14 * u, 1.5 * u), HZ); st(poly([h[0] + 0 * u, h[1] - 19 * u, h[0] + 13 * u, h[1] - 10 * u, h[0] + 19 * u, h[1] - 18 * u, h[0] + 6 * u, h[1] - 27 * u]), WH, { flat: 2 }); } }
+    // ---- Rumpf
+    st(cat(bez(hx0, hy0, hx0 + 0.6 * u, (hy0 + by) / 2, bx, by, hr, cr)), M); if (art === 'gorilla' || art === 'yeti' || art === 'stier') st(ell(bx, by - cr * 0.1, cr * 1.16, cr * 0.86), M, { sep: false });
+    body = { x0: Math.min(hx0 - hr, bx - cr), x1: Math.max(hx0 + hr, bx + cr), y0: by - cr, y1: gy - hoch };
+    if (!B) { const bauch = art === 'tanuki' || art === 'nilpferd' ? 0.76 : art === 'gorilla' ? 0.62 : 0.64; st(bez(hx0 - hr * 0.12, hy0 + hr * 0.12, (hx0 + bx) / 2 - 0.8 * u, (hy0 + by) / 2, bx - cr * 0.15, by + cr * 0.05, hr * bauch, cr * (art === 'gorilla' ? 0.78 : 0.56)), has('trommel') && art !== 'gorilla' ? WH : L, { over: [M], sep: has('trommel') }); if (art === 'gorilla' && fein) { st(lineC(bx - cr * 0.1, by - cr * 0.3, bx - cr * 0.1, hy0, 0), L, { over: [L], sep: false, flat: 5 }); st(bez(bx - cr * 0.75, by + cr * 0.25, bx - cr * 0.4, by + cr * 0.55, bx - cr * 0.1, by + cr * 0.3, 0, 0), L, { over: [L], sep: false, flat: 5 }); st(bez(bx + cr * 0.55, by + cr * 0.25, bx + cr * 0.2, by + cr * 0.55, bx - cr * 0.1, by + cr * 0.3, 0, 0), L, { over: [L], sep: false, flat: 5 }); }
+      if (art === 'echse' && fein) for (let i = 0; i < 4; i++) { const y = hy0 + hr * 0.6 - i * 3 * u; st(lineC(hx0 - hr * 0.7, y, hx0 + hr * 0.55, y, 0), L, { over: [L], sep: false, flat: 2 }); }
+      if (has('trommel') && fein) { const x = hx0 - hr * 0.12, y = hy0; for (let i = 0; i < 10; i++) { const w = i / 10 * Math.PI * 2; st(ell(x + Math.cos(w) * hr * 0.86, y + Math.sin(w) * hr * 0.84, 0.8 * u, 0.8 * u), X, { over: [M, WH], sep: false, flat: 1 }); } st(star(x, y, hr * 0.32, hr * 0.13, T('funke') ? 4 : 6, 0), X, { over: [WH], sep: false, flat: 0 }); } }
+    else if (art === 'gorilla') st(ell(bx, by + cr * 0.3, cr * 0.8, cr * 0.7), WH, { over: [M], sep: false, flat: 2 });
+    if (art === 'yeti' && fein) for (let i = 0; i < 9; i++) st(leaf(bx - cr + i * cr * 0.25, by + cr * (0.35 + (i % 3) * 0.3), 1.5, 5.5 * u, 1.7 * u), M);
+    if (platz !== 'sprung' && !p.sitz) bein(0);
+    // ---- Kopf
+    const hx = bx - 1.2 * u + o[0] * u, hy = by - cr * 0.55 - R * (art === 'gorilla' || art === 'yeti' ? 0.42 : art === 'kaenguru' || art === 'otter' ? 0.9 : 0.74) - o[1] * u, k = kopfWerk(hx, hy, R, o[2], laune), { q, pg, e, bz, det, innen } = k;
+    neck = { x: bx - 0.5 * u, y: by - cr * 0.5, w: cr * 0.72 }; head = { x: hx, y: hy, rx: R, ry: R * 0.9 };
+    if (art === 'kaenguru' || art === 'otter') st(bez(bx, by, bx, (by + hy) / 2, hx + R * 0.15, hy + R * 0.3, cr * 0.8, R * 0.6), M);
+    let ax = -0.08, ay = -0.05, exx = 0.42, big = 1;
+    if (art === 'affe' || art === 'gorilla') {
+      const g = art === 'gorilla'; if (!g) for (const d of [-1, 1]) k.rund(d * 0.98, 0.02, 0.3); else st(cat(e(0.05, -0.75, 0.62, 0.55), pg(-0.55, -0.7, 0.65, -0.7, 0.1, -1.55)), M);
+      st(cat(e(0, -0.1, 0.96, 0.86), e(-0.06, 0.38, 0.72, 0.5)), M); if (!B) { st(cat(e(-0.38, -0.08, 0.4, 0.38), e(0.26, -0.08, 0.4, 0.38), e(-0.08, 0.42, 0.64, 0.42)), L, innen); if (g) st(cat(bz(-0.85, -0.42, -0.4, -0.62, -0.08, -0.38, 0.12, 0.13), bz(0.72, -0.42, 0.3, -0.62, -0.08, -0.38, 0.12, 0.13)), M); if (det) for (const d of [-1, 1]) st(e(-0.08 + d * 0.12, 0.22, 0.07, 0.05), BK, { sep: false, flat: 1 }); }
+      if (!g) for (const t of [-0.35, 0, 0.35]) st(leaf(...q(0.02, -0.8), -Math.PI / 2 + t, R * 0.55, R * 0.13), M); if (g) st(leaf(...q(0.2, -1.3), -0.9, R * 0.9, R * 0.24), BL); k.maul(-0.08, 0.5, 0.32); ax = -0.06; ay = g ? -0.12 : -0.08; exx = 0.34; big = g ? 0.95 : 1.1;
+    } else if (art === 'baer') {
+      k.rund(-0.72, -0.72, 0.3); k.rund(0.74, -0.7, 0.32); st(cat(e(0, 0, 1.04, 0.92), e(0, 0.3, 1.0, 0.62)), M);
+      if (!B) { st(e(-0.12, 0.42, 0.52, 0.4), L, innen); k.nase(-0.14, 0.2, 0.18, 0.12); if (q3 === 2) for (const d of [-1, 1]) st(pg(d * 1.0, 0.2, d * 1.28, 0.42, d * 0.98, 0.55, d * 1.12, 0.8, d * 0.7, 0.78), M); }
+      if (platz === 'drohen' && det) { st(e(-0.12, 0.62, 0.34, 0.26), BK, { flat: 1 }); st(e(-0.12, 0.74, 0.22, 0.12), PK, { over: [BK], sep: false, flat: 0 }); for (const d of [-0.32, 0.08]) st(pg(d - 0.08, 0.42, d + 0.08, 0.42, d, 0.64), WH, { sep: false, flat: 0 }); } else k.maul(-0.12, 0.48, 0.22); ay = -0.1;
+      if (T('schwarm') && fein) { const rr = mulberry(c.fseed); for (let i = 0; i < q3 * 3 + 1; i++) { const x = hx + (rr() * 3.4 - 1.7) * R, y = hy - (0.7 + rr() * 0.9) * R; st(ell(x + 1 * u, y - 1.4 * u, 1.2 * u, 0.9 * u), WH, { flat: 0, under: true }); st(ell(x, y, 1.5 * u, 1.1 * u), GO, { flat: 0, under: true }); P.set(x, y, BK, 1); } }
+    } else if (art === 'hase') {
+      const li = T('licht'), len = [1.5, 1.75, 2.0][q3], vom = platz === 'sprung'; const ohrh = (x0, nei, fern) => { const w = -Math.PI / 2 + nei; st(leaf(...q(x0, -0.6), w + o[2], R * len, R * 0.3), M, fern ? { flat: 2 } : undefined); if (det) st(leaf(...q(x0 + Math.cos(w) * 0.25, -0.6 + Math.sin(w) * 0.25), w + o[2], R * len * 0.72, R * 0.15), li ? X : PK, { over: [M], sep: false, flat: 0 }); if (li && fein) { const z = q(x0 + Math.cos(w) * len, -0.6 + Math.sin(w) * len); st(ell(z[0], z[1], R * 0.17, R * 0.17), X, { flat: 1 }); } };
+      ohrh(-0.38, vom ? 1.0 : -0.18, true); ohrh(0.38, vom ? 1.25 : 0.24); st(cat(e(0, -0.04, 0.88, 0.86), e(-0.36, 0.34, 0.46, 0.4), e(0.32, 0.34, 0.5, 0.42)), M);
+      if (!B) { st(cat(e(-0.28, 0.44, 0.26, 0.22), e(0.06, 0.44, 0.28, 0.22)), L, innen); k.nase(-0.12, 0.27, 0.11, 0.08, PK); k.haare(-0.12, 0.4); k.zaehne(-0.12, 0.54, 0.12, 0.2); } if (li && det) st(star(...q(-0.06, -0.55), R * 0.22, R * 0.09, 4, 0), X, { sep: false, flat: 1 }); ay = -0.06; big = 1.1; exx = 0.44;
+    } else if (art === 'kaenguru') {
+      for (const [x0, w] of [[-0.42, -1.85], [0.45, -1.2]]) { st(leaf(...q(x0, -0.55), w + o[2], R * 1.25, R * 0.34), M); if (det) st(leaf(...q(x0, -0.7), w + o[2], R * 0.95, R * 0.17), PK, { over: [M], sep: false, flat: 0 }); }
+      st(cat(e(0.05, -0.08, 0.86, 0.8), pg(-0.3, -0.35, -1.05, 0.25, -1.05, 0.62, -0.2, 0.75, 0.4, 0.55), e(-0.95, 0.42, 0.24, 0.24)), M); if (!B) { st(pg(-1.15, 0.45, -0.4, 0.4, 0.3, 0.55, 0, 0.8, -0.95, 0.75), L, innen); k.nase(-1.06, 0.3, 0.17, 0.12); } k.maul(-0.68, 0.56, 0.22); if (fein) { st(pg(-0.8, -0.42, 0.95, -0.52, 0.93, -0.3, -0.84, -0.2), X, { over: [M], sep: false, flat: 0 }); if (!B) st(cat(leaf(...q(0.85, -0.4), 0.2, 6 * u, 1.5 * u), leaf(...q(0.85, -0.4), 0.7, 6 * u, 1.5 * u)), X); } ax = -0.16; ay = 0.02; exx = 0.38;
+    } else if (art === 'biber') {
+      k.rund(-0.76, -0.6, 0.22); k.rund(0.78, -0.58, 0.24); st(cat(e(0, -0.05, 0.98, 0.82), e(-0.42, 0.34, 0.56, 0.46), e(0.4, 0.34, 0.56, 0.46)), M); if (!B) { st(cat(e(-0.36, 0.38, 0.34, 0.28), e(0.14, 0.38, 0.36, 0.28)), L, innen); k.nase(-0.12, 0.14, 0.2, 0.14); k.haare(-0.12, 0.36); k.zaehne(-0.12, 0.56, 0.2, 0.38); } if (det) st(pg(-0.5, -0.86, 0.5, -0.86, 0.2, -0.55, -0.2, -0.55), A, { over: [M], keepSh: true }); ay = -0.12;
+    } else if (art === 'otter') {
+      k.rund(-0.88, -0.32, 0.18); k.rund(0.88, -0.3, 0.2); st(cat(e(0, -0.05, 0.98, 0.76), e(-0.05, 0.32, 0.82, 0.48)), M); if (!B) { st(cat(e(-0.34, 0.34, 0.34, 0.27), e(0.12, 0.34, 0.36, 0.27), e(-0.1, 0.58, 0.4, 0.22)), L, innen); k.nase(-0.12, 0.12, 0.19, 0.12); k.haare(-0.12, 0.34); } k.maul(-0.12, 0.46, 0.24); if (det) for (const w of [-0.5, 0, 0.5]) st(leaf(...q(0.1 + w * 0.4, -0.62), -1.3 + w, R * (0.75 - Math.abs(w) * 0.5), R * 0.15), X); ay = -0.16; exx = 0.46;
+    } else if (art === 'maulwurf') {
+      st(cat(e(0.05, 0, 0.98, 0.9), pg(-0.2, -0.15, -1.15, 0.3, -1.1, 0.55, -0.1, 0.75)), M); if (!B) { st(e(-1.18, 0.4, 0.24, 0.22), PK, { flat: 0 }); for (const w of q3 ? [2.4, 3.1, 3.8, 4.5] : []) st(leaf(...q(-1.22, 0.4), w, R * 0.34, R * 0.1), PK, { flat: 0 }); k.haare(-0.75, 0.35); } k.maul(-0.6, 0.6, 0.24);
+      if (q3 === 2) { const kp = []; const z = e(0.08, -0.36, 1.06, 0.78); const y0 = q(0, -0.32)[1]; for (let i = 0; i < z.length; i += 2) if (z[i + 1] <= y0) kp.push(z[i], z[i + 1]); st(kp, A); st(pg(-1.15, -0.36, 1.2, -0.36, 1.2, -0.2, -1.2, -0.2), A, { flat: 2 }); if (!B) { st(e(-0.4, -0.72, 0.26, 0.26), BK, { flat: 1 }); st(e(-0.4, -0.72, 0.17, 0.17), X, { sep: false, flat: 1 }); } } ax = -0.22; ay = 0.02; exx = 0.34; big = 0.8;
+    } else if (art === 'eichhorn') {
+      k.spitz(-0.5, -0.55, 0.75, 0.26, -0.18, true); k.spitz(0.54, -0.54, 0.75, 0.28, 0.2, true); st(cat(e(0, -0.05, 0.9, 0.82), e(-0.42, 0.32, 0.52, 0.42), e(0.36, 0.32, 0.54, 0.44)), M); if (!B) { st(cat(e(-0.42, 0.42, 0.4, 0.3), e(0.2, 0.42, 0.42, 0.3)), L, innen); k.nase(-0.14, 0.2, 0.12, 0.09); k.zaehne(-0.14, 0.48, 0.13, 0.24); } ay = -0.08; big = 1.1;
+    } else if (art === 'echse') {
+      const fl = T('flut'); if (fl) for (const d of [-1, 1]) for (const w of [-0.55, 0, 0.55]) st(leaf(...q(d * 0.75, 0), (d > 0 ? 0 : Math.PI) + w * d - 0.25 * d, R * 0.95, R * 0.22), A); else { for (const w of [-0.9, -0.3, 0.3, 0.9]) st(leaf(...q(0.05, -0.35), -Math.PI / 2 + w, R * 1.05, R * 0.3), E); }
+      st(cat(e(0, -0.08, 0.96, 0.84), e(-0.14, 0.34, 0.86, 0.46)), M); if (!B) { st(e(-0.14, 0.54, 0.66, 0.24), L, innen); if (det) for (const d of [-0.32, 0]) st(e(d, 0.2, 0.05, 0.05), BK, { sep: false, flat: 1 }); } k.maul(-0.14, 0.42, 0.36); if (fein) for (const [x, y] of [[0.55, -0.5], [0.72, -0.22], [0.38, -0.7]]) st(e(x, y, 0.1, 0.08), A, { over: [M], keepSh: true }); ay = -0.14; exx = 0.46; big = 1.05;
+    } else if (art === 'stier') {
+      const n = [0.6, 0, 1.15][q3]; for (const d of [-1, 1]) { st(leaf(...q(d * 0.72, -0.18), d > 0 ? 0.25 : Math.PI - 0.25, R * 0.7, R * 0.2), M); st(bz(d * 0.5, -0.62, d * (0.95 + n * 0.45), -0.75, d * (0.85 + n * 0.5), -0.75 - n * 0.75, 0.2, 0.05), WH); }
+      st(cat(e(0, -0.1, 0.86, 0.8), e(-0.08, 0.44, 0.62, 0.44)), M); if (!B) { st(e(-0.08, 0.5, 0.54, 0.34), L, innen); if (det) { for (const d of [-0.28, 0.12]) st(e(d, 0.4, 0.08, 0.07), BK, { sep: false, flat: 1 }); if (q3 === 2) { st(e(-0.08, 0.62, 0.16, 0.17), X, { flat: 1 }); st(e(-0.08, 0.6, 0.08, 0.09), L, { over: [X], sep: false, flat: 2 }); } } } k.maul(-0.08, jung ? 0.58 : 0.78, 0.22); if (!T('glut')) for (const w of [-0.4, 0, 0.4]) st(leaf(...q(0, -0.75), -Math.PI / 2 + w, R * 0.6, R * 0.16), X); ay = -0.14; exx = 0.42;
+    } else if (art === 'zwerg') {
+      const ritter = ding === 'schild'; st(e(0, 0, 0.98, 0.92), B ? A : L); if (!B && !ritter) { st(cat(pg(-0.85, 0.2, 0.75, 0.2, 0.5, 1.15, -0.1, 1.5, -0.65, 1.1), e(-0.3, 0.3, 0.4, 0.22), e(0.12, 0.3, 0.4, 0.22)), M); } if (!B) st(e(-0.12, 0.18, 0.2, 0.17), PK, { flat: 0 });
+      const kp = [], z = e(0, -0.2, 1.1, 0.95), y0 = q(0, -0.28)[1]; for (let i = 0; i < z.length; i += 2) if (B || z[i + 1] <= y0) kp.push(z[i], z[i + 1]); st(kp, ritter ? M : A); if (!B) st(pg(-1.18, -0.42, 1.16, -0.42, 1.16, -0.2, -1.2, -0.2), ritter ? A : M, { flat: 0 }); if (ritter) for (const w of [0, 0.4, 0.8]) st(leaf(...q(0.05, -1.05), -1.5 + w, R * 0.95, R * 0.2), X); else { st(e(0, -1.12, 0.2, 0.16), M); for (const d of [-0.7, 0.7]) st(e(d, -0.32, 0.08, 0.08), X, { sep: false, flat: 1 }); } if (ritter) k.maul(-0.1, 0.46, 0.24); ax = -0.1; ay = 0.02; exx = 0.42; big = 0.95;
+    } else if (art === 'nilpferd') {
+      k.rund(-0.6, -0.92, 0.18); k.rund(0.62, -0.9, 0.2); st(e(0.02, -0.4, 0.76, 0.66), M); if (!B) { st(e(-0.08, 0.72, 0.86, 0.42), BK, { flat: 1 }); st(e(-0.08, 0.86, 0.62, 0.22), PK, { over: [BK], sep: false, flat: 0 }); for (const d of [-0.62, 0.44]) st(pg(d - 0.11, 0.92, d + 0.11, 0.92, d + 0.08, 0.6, d - 0.08, 0.6), WH, { flat: 0 }); } st(e(-0.08, 0.26, 1.08, 0.5), M); if (!B) { st(e(-0.08, 0.36, 0.86, 0.32), L, innen); for (const d of [-0.42, 0.24]) st(e(d, 0.12, 0.13, 0.09), BK, { sep: true, flat: 1 }); } if (fein) for (const w of [-0.4, 0.2]) st(leaf(...q(0.05, -1.0), -Math.PI / 2 + w, R * 0.6, R * 0.14), BL); ay = -0.42; exx = 0.36; big = 0.9;
+    } else if (art === 'tanuki') {
+      k.rund(-0.68, -0.64, 0.28, A); k.rund(0.7, -0.62, 0.3, A); for (const d of [-1, 1]) st(pg(d * 0.55, -0.15, d * 1.35, 0.32, d * 1.0, 0.48, d * 1.12, 0.78, d * 0.45, 0.78), L); st(cat(e(0, -0.04, 0.98, 0.8), e(-0.05, 0.36, 0.66, 0.42)), M); if (!B) { st(cat(e(-0.5, 0.02, 0.36, 0.3), e(0.4, 0.02, 0.36, 0.3)), A, { over: [M], sep: false, flat: 0 }); st(cat(e(-0.08, 0.42, 0.46, 0.34), pg(-0.2, -0.6, 0.1, -0.6, 0.04, 0.2, -0.16, 0.2)), L, innen); k.nase(-0.1, 0.24, 0.14, 0.1); } k.maul(-0.1, 0.5, 0.22); st(leaf(...q(-0.35, -0.8), -0.35, R * 0.95, R * 0.3), T('ranke') ? E : BL); if (q3 === 2) for (const [w, l1] of [[-0.55, 0.75], [0, 1.0], [0.55, 0.75]]) st(pg(w - 0.17, -0.7, w + 0.17, -0.7, w, -0.7 - l1 * 0.6), X); ay = -0.02; big = 1.05;
+    } else if (art === 'maki') {
+      for (const d of [-1, 1]) { st(cat(e(d * 0.98, -0.3, 0.44, 0.42)), M); if (det) st(e(d * 1.0, -0.28, 0.26, 0.25), PK, { over: [M], sep: false, flat: 0 }); } st(cat(e(0, -0.04, 0.92, 0.84), e(-0.12, 0.42, 0.42, 0.36)), M); if (!B) { st(cat(e(-0.42, -0.04, 0.36, 0.38), e(0.32, -0.04, 0.36, 0.38)), A, { over: [M], sep: false, flat: 0 }); st(cat(e(-0.12, 0.46, 0.34, 0.28), pg(-0.16, -0.7, 0.06, -0.7, 0, 0.3, -0.2, 0.3)), L, innen); k.nase(-0.14, 0.3, 0.13, 0.1); } k.maul(-0.14, 0.54, 0.17); if (q3 === 2) { if (!B) { st(cat(bz(-0.32, 0.58, -0.75, 0.7, -0.8, 1.25, 0.1, 0.03), bz(0.06, 0.58, 0.48, 0.7, 0.52, 1.25, 0.1, 0.03), pg(-0.36, 0.72, 0.1, 0.72, -0.12, 1.45)), WH); for (const d of [-1, 1]) st(leaf(...q(d * 0.36 - 0.06, -0.34), d > 0 ? -0.2 : Math.PI + 0.2, R * 0.8, R * 0.13), WH); } } ay = -0.04; exx = 0.38; big = 1.1; if (q3 === 2 || platz === 'sitz') auge = 'sleepy';
+    } else if (art === 'yeti') {
+      for (let i = 0; i < 11; i++) { const w = -Math.PI * 1.25 + i * Math.PI * 1.5 / 10; st(leaf(...q(Math.cos(w) * 0.55, Math.sin(w) * 0.5), w, R * 0.75, R * 0.2), M); } st(e(0, 0, 0.98, 0.92), M); if (!B) { st(cat(e(-0.32, -0.08, 0.38, 0.36), e(0.24, -0.08, 0.38, 0.36), e(-0.06, 0.36, 0.56, 0.4)), A, { over: [M], flat: 0 }); st(e(-0.08, 0.2, 0.2, 0.12), BK, { sep: false, flat: 1 }); for (const w of [-0.5, 0, 0.5]) st(leaf(...q(0, -0.8), Math.PI / 2 + w, R * 0.5, R * 0.16), M); } k.maul(-0.08, 0.46, 0.26); if (det && q3) for (const d of [-0.3, 0.14]) st(pg(d - 0.07, 0.62, d + 0.07, 0.62, d, 0.38), WH, { sep: false, flat: 0 }); if (q3 === 2) for (const d of [-1, 1]) st(bz(d * 0.62, -0.62, d * 1.15, -0.85, d * 1.05, -1.45, 0.2, 0.05), WH); ay = -0.06; exx = 0.32;
+    }
+    k.ende(); if (T('glut')) { const z = q(0, -0.72); flame(z[0], z[1], R * (0.7 + gross * 0.25)); }
+    k.gesicht(ax, ay, exx, big);
+    // ---- vordere Arme und Gegenstaende
+    if (platz === 'hueft' || platz === 'trommeln' || platz === 'brust' || platz === 'schulter') arm(sr, p.r, false); if (vorn) arm(sr, p.r, true);
+    const hl = griff(sl, p.l), hrh = griff(sr, p.r), mh = [(hl[0] + hrh[0]) / 2, (hl[1] + hrh[1]) / 2];
+    if (!B || ding === 'laterne') {
+      if (ding === 'nuss') { const n = (4 + gross * 1.6) * u; st(ell(mh[0] - 1 * u, mh[1] + 1 * u, n * 0.85, n), HZ); st(cat(ell(mh[0] - 1 * u, mh[1] - n * 0.6, n * 1.05, n * 0.5), lineC(mh[0] - 1 * u, mh[1] - n, mh[0], mh[1] - n * 1.5, 0.8 * u)), HZ, { flat: 2 }); }
+      else if (ding === 'wabe') { const x = mh[0] - 1 * u, y = mh[1]; st(star(x, y, 7 * u, 6.2 * u, 6, 0), GO, { flat: 0 }); if (fein) for (const [a1, b1] of [[0, 0], [-3.4, -1.8], [3.4, -1.8], [-3.4, 1.9], [3.4, 1.9], [0, -3.8], [0, 3.8]]) st(ell(x + a1 * u, y + b1 * u, 1.2 * u, 1.2 * u), GO, { over: [GO], sep: false, flat: 5 }); st(bez(x - 3 * u, y + 5 * u, x - 3 * u, y + 8 * u, x - 3 * u, y + 9 * u, 1.3 * u, 1.6 * u), GO, { flat: 1 }); }
+      else if (ding === 'ast') { st(lineC(mh[0] - 13 * u, mh[1] + 3 * u, mh[0] + 11 * u, mh[1] - 3 * u, 1.7 * u), HZ); st(leaf(mh[0] + 9 * u, mh[1] - 4 * u, -1.0, 7 * u, 2.2 * u), BL); st(leaf(mh[0] - 10 * u, mh[1] + 1 * u, -2.0, 6 * u, 2 * u), BL); }
+      else if (ding === 'schild') { const x = mh[0] - 3 * u, y = mh[1] + 1 * u; st(poly([x - 9 * u, y - 9 * u, x, y - 11 * u, x + 9 * u, y - 9 * u, x + 8 * u, y + 4 * u, x, y + 11 * u, x - 8 * u, y + 4 * u]), A); st(poly([x - 6.6 * u, y - 6.8 * u, x, y - 8.4 * u, x + 6.6 * u, y - 6.8 * u, x + 5.8 * u, y + 3 * u, x, y + 8 * u, x - 5.8 * u, y + 3 * u]), M, { sep: false }); st(star(x, y - 1 * u, 5 * u, 2 * u, 4, 0), X, { sep: false, flat: 0 }); }
+    }
+    if (ding === 'laterne') { const x = hl[0] - 1 * u, y = hl[1]; st(lineC(x, y, x, y + 5 * u, 0.6 * u), HZ); st(ell(x, y + 9.5 * u, 4 * u, 4.6 * u), X, { flat: 0 }); st(ell(x - 0.5 * u, y + 9.5 * u, 2 * u, 2.6 * u), X, { over: [X], sep: false, flat: 4 }); st(rect(x - 3 * u, y + 4.5 * u, 6 * u, 1.6 * u), HZ); st(rect(x - 3 * u, y + 13.5 * u, 6 * u, 1.6 * u), HZ); }
+    if (ding === 'frucht') { const x = hrh[0], y = hrh[1] - 4 * u; st(ell(x, y, 3.6 * u, 3.6 * u), PK); st(leaf(x, y - 3 * u, -0.8, 5 * u, 1.5 * u), BL); }
+    if (platz === 'schulter' && ding) hand(hrh[0], hrh[1], false);
+    arm(sl, p.l, false); if (ding === 'nuss' || ding === 'wabe' || ding === 'ast') hand(hrh[0] + 1.5 * u, hrh[1], true);
+    if (platz === 'frieren' && det) for (const d of [-1, 1]) for (const v of [0, 1]) st(bez(cx + d * (17 + v * 2.5) * u, hy, cx + d * (19 + v * 2.5) * u, hy + 3 * u, cx + d * (17 + v * 2.5) * u, hy + 6 * u, 0, 0), X, { under: true, flat: 0 });
+  }
+  // Faultier: haengt am Ast, Bauch nach oben, der Kopf schaut richtig herum
+  function faultier(a, R, hr, cr, al, aw, q3) {
+    const u = S, st = (p, m, o) => P.stamp(p, m, o), ya = Math.max(9 * Z, gy - (q3 ? 43 : 36) * u), y = ya + (q3 ? 19 : 15) * u, x0 = cx - 7 * u, x1 = cx + 11 * u, det = !opt.mini && !B;
+    st(bez(cx - 29 * Z, ya + 1.5 * Z, cx, ya - 1.5 * Z, cx + 29 * Z, ya + 1 * Z, 2.6 * Z, 1.8 * Z), HZ);
+    const glied = (x, y0, xa, fern) => { const o = fern ? { flat: 2 } : undefined; st(bez(x, y0, (x + xa) / 2 + (xa - x) * 0.6, (y0 + ya) / 2 + 2 * u, xa, ya + 1 * u, aw * 1.35, aw), M, o); st(ell(xa, ya, aw * 1.15, aw), A, o); for (let i = -1; i <= 1; i++) st(bez(xa + i * 1.7 * u, ya, xa + i * 1.7 * u - 0.6 * u, ya - 3.5 * Z, xa + i * 1.7 * u - 2.4 * u, ya - 1.5 * Z, 0.7 * u, 0.5 * u), WH, { flat: 0 }); };
+    glied(x0 + 2 * u, y, x0 + 5 * u, true); glied(x1 - 2 * u, y, x1 - 4 * u, true);
+    st(bez(x1, y - 1 * u, (x0 + x1) / 2, y + 7 * u, x0, y, hr, cr), M); if (!opt.mini) st(bez(x1 - 2 * u, y - hr * 0.55, (x0 + x1) / 2, y - 1 * u, x0 + 2 * u, y - cr * 0.55, hr * 0.42, cr * 0.42), L, { over: [M], sep: false });
+    if (q3) for (let i = 0; i < 5; i++) st(leaf(x0 + i * 4.4 * u, y + (6 + Math.sin(i / 4 * Math.PI) * 4) * u, 1.6 + (i - 2) * 0.2, 8 * u, 2 * u), BL, { flat: i % 2 ? 0 : 2 });
+    glied(x1 + 1 * u, y, x1 + 3 * u); body = { x0: x0 - cr, x1: x1 + hr, y0: y - hr, y1: y + hr };
+    const hx = x0 - cr * 0.75, hy = y + 1 * u, k = kopfWerk(hx, hy, R, 0.12, 'froh'), { e, pg, st: z } = k; z(cat(e(0, 0, 1.0, 0.9), e(0.05, -0.3, 0.86, 0.72)), M);
+    if (!B) { z(cat(e(-0.05, 0.12, 0.8, 0.62)), L, k.innen); for (const d of [-1, 1]) z(k.bz(-0.05 + d * 0.3, 0.02, -0.05 + d * 0.6, 0.0, -0.05 + d * 0.78, 0.38, 0.19, 0.09), A, { over: [L, M], sep: false, flat: 0 }); k.nase(-0.08, 0.26, 0.2, 0.13); if (det) z(k.bz(-0.38, 0.46, -0.08, 0.66, 0.24, 0.46, 0, 0), BK, { sep: false, flat: 1 }); }
+    for (const w of [-0.5, 0, 0.5]) z(leaf(...k.q(0.05, -0.75), -Math.PI / 2 + w, R * 0.5, R * 0.14), M); if (q3) z(leaf(...k.q(0.3, -0.8), -0.6, R * 0.8, R * 0.22), BL);
+    glied(x0 - 1 * u, y - 1 * u, x0 - 3 * u); head = { x: hx, y: hy, rx: R, ry: R * 0.9 }; neck = { x: x0, y, w: 4 * u }; k.gesicht(-0.05, 0.02, 0.4, 1);
+  }
+  // ---------- Voegel, Fledermaeuse und Flugsaurier ----------
+  function vogelNeu() {
+    const [art, wie] = VOGEL_WER[c.name] || ['fink', 'auf'], a = VOGEL_ART[art], q3 = reif < 0 ? 2 : reif === 0 ? 0 : reif < 0.99 ? 1 : 2, u = S, st = (p, m, o) => P.stamp(p, m, o), fein = !opt.mini, blick = BLICK[c.name], haut = art === 'fledermaus' || art === 'flugsaurier';
+    const kr = a.k * u * [1.2, 1.05, 1][q3], l = a.l * u * [0.8, 0.95, 1.05][q3], d = a.d * u * [0.92, 0.98, 1.02][q3], w = a.w * u * [0.72, 0.92, 1.1][q3], flug = wie === 'segeln' || wie === 'sturz', sturz = wie === 'sturz', bl = a.b * u;
+    const by = flug ? gy - (sturz ? 23 : 21) * u : gy - bl - d * 1.25, bx = cx + 2 * u, brust = flug ? [bx - l * 0.6, by + (sturz ? 5 : 0.5) * u] : [bx - l * 0.28, by - l * 0.42], heck = flug ? [bx + l * 0.7, by - (sturz ? 5 : 0) * u] : [bx + l * 0.5, by + l * 0.28];
+    const ta = Math.atan2(heck[1] - brust[1], heck[0] - brust[0]), F1 = art === 'feuer' ? E : A, F2 = art === 'feuer' ? X : M;
+    // Schwanzfedern
+    const sx = heck[0] + Math.cos(ta) * d * 0.5, sy = heck[1] + Math.sin(ta) * d * 0.5, feder = (w0, len, br, m, o) => st(leaf(sx, sy, w0, len, br), m, o);
+    if (art === 'pfau' && wie === 'rad') { for (const [n, len, m] of [[13, 27, A], [11, 20, E]]) for (let i = 0; i < n; i++) { const x = -Math.PI / 2 + (i / (n - 1) - 0.5) * 3.0, L1 = len * u; st(leaf(bx + 2 * u, by, x, L1, 2.9 * u), m, { flat: i % 2 ? 0 : 1 }); if (m === A) { const px = bx + 2 * u + Math.cos(x) * L1 * 0.86, py = by + Math.sin(x) * L1 * 0.86; st(ell(px, py, 2.9 * u, 2.9 * u), X, { flat: 0 }); st(ell(px, py, 1.4 * u, 1.4 * u), M, { sep: false, flat: 2 }); } } }
+    else if (art === 'pfau') { for (let i = 0; i < 3; i++) { feder(ta + 0.25 - i * 0.22, (12 + q3 * 3) * u, 2 * u, i % 2 ? M : A); } st(ell(sx + 11 * u, sy + 4 * u, 1.8 * u, 1.8 * u), X, { flat: 0 }); }
+    else if (art === 'papagei') for (let i = 0; i < 3; i++) feder(ta + (i - 1) * 0.16 + (flug ? 0 : 0.35), [11, 15, 25][q3] * (1 - Math.abs(i - 1) * 0.2) * u, 1.8 * u, [A, X, M][i]);
+    else if (art === 'feuer') { for (let i = 0; i < 5; i++) { const x = ta + (i - 2) * 0.24 + (flug ? 0 : 0.2), len = [0, 17, 25][q3] * (1 - Math.abs(i - 2) * 0.12) * u; st(bez(sx, sy, sx + Math.cos(x) * len * 0.6, sy + Math.sin(x) * len * 0.6 - 2 * u, sx + Math.cos(x + 0.25) * len, sy + Math.sin(x + 0.25) * len, 1.9 * u, 0.7 * u), i % 2 ? X : E); if (q3 === 2) flame(sx + Math.cos(x + 0.25) * len, sy + Math.sin(x + 0.25) * len + 2 * u, 5 * u); } }
+    else if (art === 'floete' && q3) { const n = q3 === 2 ? 7 : 4; for (let i = 0; i < n; i++) { const x = ta - 0.75 + i * (1.25 / (n - 1)), len = (q3 === 2 ? 19 : 14) * (0.62 + 0.38 * Math.sin(i / (n - 1) * Math.PI)) * u, px = sx + Math.cos(x) * len, py = sy + Math.sin(x) * len; st(lineC(sx, sy, px, py, 1.4 * u), i % 2 ? X : WH); st(ell(px, py, 1.7 * u, 1.7 * u), BK, { flat: 1 }); } }   // Orgelpfeifen
+    else if (art === 'flugsaurier') { st(bez(sx - 2 * u, sy, sx + 6 * u, sy + 2 * u, sx + 12 * u, sy - 3 * u, 1.6 * u, 0.8 * u), M); st(poly([sx + 11 * u, sy - 3 * u, sx + 16 * u, sy - 7 * u, sx + 17.5 * u, sy - 2 * u, sx + 14 * u, sy]), A); }
+    else if (art === 'fledermaus') { /* keiner */ }
+    else if (art === 'saenger') for (let i = 0; i < 3; i++) feder(ta - 1.15 + i * 0.25, 13 * u, 2.1 * u, i % 2 ? M : A);
+    else { const n = art === 'kolibri' ? 3 : 5, len = (art === 'adler' || art === 'falke' ? 12 : 10) * u; for (let i = 0; i < n; i++) feder(ta + (i / (n - 1) - 0.5) * (sturz ? 0.45 : fe.st === 'gabel' ? 1.0 : 0.85), len * (fe.st === 'gabel' ? 0.75 + Math.abs(i / (n - 1) - 0.5) * 1.1 : 1), 2 * u, i % 2 ? M : A); }
+    // Schwingen: Knochen, lange Schwungfedern, Deckfedern
+    const schwinge = (x, y, w0, w1, len, fern) => { const o = (fl) => fern ? { flat: 2 } : fl === undefined ? undefined : { flat: fl }, ex = x + Math.cos(w0) * len * 0.42, ey = y + Math.sin(w0) * len * 0.42;
+      if (haut) { const pt = [x, y, ex, ey], sp = []; for (let i = 0; i < 4; i++) { const z = w0 + (w1 - w0) * i / 3, r = len * (0.72 - i * 0.07); sp.push([ex + Math.cos(z) * r, ey + Math.sin(z) * r]); } for (let i = 0; i < 4; i++) { pt.push(...sp[i]); const nx = i < 3 ? sp[i + 1] : [x + Math.cos(w1) * d * 0.7, y + d * 0.9]; pt.push(sp[i][0] * 0.38 + nx[0] * 0.38 + ex * 0.24, sp[i][1] * 0.38 + nx[1] * 0.38 + ey * 0.24); } pt.push(x + Math.cos(w1) * d * 0.4, y + d * 0.9); st(poly(pt), A, o()); for (const p of sp) st(lineC(ex, ey, p[0], p[1], 0.35 * u), M, { over: [A], sep: false, flat: fern ? 5 : 2 }); st(bez(x, y, (x + ex) / 2, (y + ey) / 2 - 1 * u, ex, ey, 1.8 * u, 1.2 * u), M, o()); st(poly([ex - 1 * u, ey, ex + 1.2 * u, ey, ex - 1 * u, ey - 3.5 * u]), WH, { flat: 0 }); return; }
+      const n = art === 'kolibri' ? 6 : 8; for (let i = n - 1; i >= 0; i--) { const t = i / (n - 1), z = w0 + (w1 - w0) * t, bx0 = ex + (x - ex) * t * 0.9, by0 = ey + (y - ey) * t * 0.9, r = len * (0.74 - t * 0.3) * (fe.fw === 'sichel' && i < 2 ? 1.12 : 1); if (art === 'feuer' && q3 === 2) { st(leaf(bx0, by0, z, r, 2.8 * u), i % 2 ? X : E, o()); flame(bx0 + Math.cos(z) * r * 0.92, by0 + Math.sin(z) * r * 0.92 + 1.5 * u, 4.5 * u); } else st(leaf(bx0, by0, z, r, (art === 'moewe' ? 2 : 2.5) * u), i < 2 && ['moewe', 'adler', 'papagei', 'falke'].includes(art) && !fern ? (art === 'papagei' ? X : A) : F1, fern ? { flat: 2 } : { flat: i % 2 ? 0 : undefined }); }
+      for (let i = 4; i >= 0; i--) { const t = i / 4, z = w0 + (w1 - w0) * (t * 0.85 + 0.1); st(leaf(ex + (x - ex) * t, ey + (y - ey) * t, z, len * 0.34, 2 * u), fern ? F1 : art === 'moewe' ? L : F2, fern ? { flat: 5 } : undefined); }
+      st(bez(x, y, (x + ex) / 2, (y + ey) / 2, ex, ey, 2.3 * u, 1.6 * u), F2 === X ? E : M, o()); };
+    const sch = [brust[0] + l * 0.25, brust[1] - d * 0.25];
+    if (wie === 'segeln') schwinge(sch[0] - 3 * u, sch[1] - 1 * u, -2.35, -2.9 + (haut ? -0.6 : -0.5), w * 0.86, true); else if (sturz) schwinge(sch[0] + 1 * u, sch[1] - 2 * u, -1.35, -0.45, w * 0.8, true); else if (wie === 'auf') schwinge(sch[0] - 2 * u, sch[1], -2.45, -3.5, w * 0.8, true);
+    // Beine
+    const BM = haut ? M : X; if (flug) { for (const o of [0, 3]) { const x = heck[0] - 4 * u - o * u, y = heck[1] + d * 0.75; if (art === 'adler' || art === 'falke') { st(ell(x, y, 1.9 * u, 2.3 * u), M); for (const z of [-1.6, 0, 1.6]) st(bez(x, y + 1.5 * u, x + z * u, y + 4 * u, x + (z - 1) * u, y + 4.5 * u, 0.7 * u, 0.4 * u), X, { flat: 0 }); } else st(lineC(x, y, x + 4 * u, y + 1.8 * u, 0.6 * u), BM, { flat: 2 }); } }
+    else for (const [o, fern] of [[4.5, 1], [0, 0]]) { const x = bx - 1 * u + o * u; st(lineC(x, by + d * 0.6, x - 1 * u, gy - 1 * u, 0.7 * u), BM, { flat: fern ? 2 : 0 }); for (const z of [-3.6, -1.2, 1.8]) st(lineC(x - 1 * u, gy - 1.6 * u, x - 1 * u + z * u, gy - 0.6 * u, 0.6 * u), BM, { flat: fern ? 2 : 0 }); }
+    // Rumpf
+    st(bez(heck[0], heck[1], (heck[0] + brust[0]) / 2, (heck[1] + brust[1]) / 2 + 1.2 * u, brust[0], brust[1], d * 0.62, d), M); body = { x0: brust[0] - d, x1: heck[0] + d, y0: Math.min(brust[1], heck[1]) - d, y1: Math.max(brust[1], heck[1]) + d };
+    if (!B) st(bez(heck[0] - 2 * u, heck[1] + d * 0.4, (heck[0] + brust[0]) / 2 - 1 * u, (heck[1] + brust[1]) / 2 + d * 0.62, brust[0] - d * 0.4, brust[1] + d * 0.15, d * 0.3, d * 0.62), L, { over: [M], sep: false });
+    // Kopf im Profil
+    const hx = brust[0] - (flug ? d * 0.85 + (sturz ? 0 : 1 * u) : d * 0.28 + (art === 'pfau' ? 2.5 * u : 0)), hy = brust[1] - (flug ? (sturz ? -2.5 * u : d * 0.35) : d * 0.75 + kr * (art === 'pfau' ? 1.35 : 0.5)), singt = wie === 'singt', k = kopfWerk(hx, hy, kr, singt ? 0.42 : sturz ? -0.35 : 0, blick === 'freundlich' || !q3 ? 'froh' : 'ernst'), { q, pg, e, bz } = k;
+    st(bez(brust[0], brust[1], (brust[0] + hx) / 2, (brust[1] + hy) / 2, hx, hy, d * 0.72, kr * 0.72), M);
+    const kamm = (n, w0, w1, len, br, m) => { for (let i = 0; i < n; i++) { const t = n === 1 ? 0.5 : i / (n - 1); st(leaf(...q(0.15 + t * 0.35, -0.55 + t * 0.35), w0 + (w1 - w0) * t + (singt ? 0.42 : 0), kr * len * (1 - Math.abs(t - 0.35) * 0.4), kr * br), m || X); } };
+    let ax = -0.22, ay = -0.12, big = 1.25, zwei = false;
+    if (art === 'fledermaus') { k.spitz(-0.5, -0.45, 1.05, 0.36, -0.3); k.spitz(0.5, -0.45, 1.05, 0.4, 0.34); st(cat(e(0, 0, 0.96, 0.88)), M); if (!B) { st(e(-0.1, 0.32, 0.5, 0.4), L, k.innen); st(pg(-0.24, 0.12, 0.04, 0.12, -0.1, 0.32), PK, { flat: 0 }); if (k.det) { st(pg(-0.42, 0.46, 0.22, 0.46, 0.1, 0.72, -0.3, 0.72), BK, { sep: false, flat: 1 }); for (const z of [-0.3, 0.1]) st(pg(z - 0.08, 0.46, z + 0.08, 0.46, z, 0.74), WH, { sep: false, flat: 0 }); } } k.ende(); zwei = true; ax = -0.08; ay = -0.08; big = 1.05; if (q3) for (let i = 0; i < 7; i++) { const z = Math.PI * (0.1 + i * 0.13); st(leaf(hx + Math.cos(z) * kr * 0.5, hy + kr * 0.55 + Math.sin(z) * 1 * u, z, 5.5 * u, 1.6 * u), L, { flat: i % 2 ? 0 : 2 }); } }
+    else if (art === 'flugsaurier') { st(pg(0.1, -0.6, 1.9 + q3 * 0.25, -1.35 - q3 * 0.15, 0.85, 0.1), A); st(cat(e(0, 0, 0.92, 0.8), pg(-0.2, -0.5, -2.35, 0.25, -0.2, 0.45)), M); if (!B || 1) st(pg(-0.15, 0.4, -2.1, 0.55, -0.2, 0.75), M, { flat: 2 }); if (k.det) for (const z of [-0.7, -1.1, -1.5]) st(pg(z - 0.09, 0.32, z + 0.09, 0.32, z, 0.52), WH, { sep: false, flat: 0 }); }
+    else {
+      if (art === 'papagei') kamm(3 + q3, -1.75, -0.35, 1.25, 0.2); else if (art === 'feuer') { kamm(4, -1.7, -0.3, 1.4, 0.2, E); } else if (art === 'saenger') kamm(3, -1.6, -0.6, 1.0, 0.22); else if (art === 'fink') kamm(3, -1.3, -0.3, 1.15, 0.2); else if (art === 'falke') kamm(q3 + 1, -1.0, -0.15, 1.3, 0.22, A); else if (art === 'adler') kamm(4, -0.9, 0.3, 1.15, 0.24, c.name === 'Sturmaar' ? X : M);
+      st(cat(e(0, 0, 0.98, 0.92)), M);
+      if (art === 'pfau') for (const z of [-2.0, -1.55, -1.1]) { const p0 = q(0.05, -0.75); st(lineC(p0[0], p0[1], p0[0] + Math.cos(z) * kr * 1.1, p0[1] + Math.sin(z) * kr * 1.1, 0.4 * u), M, { flat: 2 }); st(ell(p0[0] + Math.cos(z) * kr * 1.2, p0[1] + Math.sin(z) * kr * 1.2, 1.6 * u, 1.6 * u), X, { flat: 0 }); }
+      if (!B && ['papagei', 'tukan', 'moewe', 'pfau', 'saenger'].includes(art)) st(e(-0.32, 0.02, 0.56, 0.58), L, k.innen); if (!B && (art === 'falke' || art === 'fink')) st(pg(-0.35, 0, 0.0, 0.05, 0.05, 0.75, -0.3, 0.6), A, { over: [M], sep: false, flat: 0 }); if (!B && art === 'adler') st(e(0, 0.05, 0.9, 0.86), c.name === 'Messeraar' ? L : M, k.innen);
+      // Schnabel
+      const offen = singt || (blick === 'freundlich' && q3 === 2); const ss = (o, m) => st(o, m || X, { flat: 0 }), un = (o) => st(o, X, { flat: 2 });
+      if (art === 'tukan') { un(pg(-0.7, 0.3, -2.3, 0.75, -0.6, 0.62)); ss(cat(bz(-0.7, 0.02, -1.7, -0.45, -2.45, 0.42, 0.34, 0.1), pg(-0.65, -0.32, -1.6, -0.45, -2.4, 0.4, -0.65, 0.36))); if (fein) { st(pg(-1.95, -0.4, -2.7, -0.4, -2.7, 0.9, -2.1, 0.9), A, { over: [X], keepSh: true }); if (k.det) { const b0 = q(-1.5, -0.95); st(ell(b0[0], b0[1], 2.1 * u, 2.1 * u), PK, { flat: 0 }); } } }
+      else if (art === 'papagei') { un(pg(-0.72, 0.34, -1.05, 0.62, -0.62, 0.68)); ss(cat(bz(-0.7, 0.0, -1.35, -0.05, -1.22, 0.68, 0.32, 0.07))); }
+      else if (art === 'falke' || art === 'adler') { if (offen) un(pg(-0.7, 0.32, -1.25, 0.62, -0.65, 0.58)); ss(cat(pg(-0.72, -0.28, -1.2, -0.2, -1.5, 0.15, -1.42, 0.55, -1.22, 0.28, -0.72, 0.34))); if (k.det) st(pg(-0.78, -0.3, -1.02, -0.26, -1.0, 0.3, -0.78, 0.32), WH, { over: [X], sep: false, flat: 2 }); }
+      else if (art === 'floete') { ss(bz(-0.75, 0.12, -1.5, 0.05, -2.3, offen ? 0.1 : 0.2, 0.16, 0.17)); if (k.det) for (const z of [-1.3, -1.65, -2.0]) st(e(z, 0.08, 0.06, 0.06), BK, { sep: false, flat: 1 }); st(e(-2.36, 0.12, 0.1, 0.2), BK, { flat: 1 }); }
+      else if (art === 'kolibri') ss(bz(-0.75, 0.1, -1.8, 0.0, -2.9, 0.35, 0.09, 0.04)); else if (art === 'rabe') { if (offen) un(pg(-0.7, 0.3, -1.55, 0.55, -0.6, 0.55)); ss(pg(-0.7, -0.3, -1.35, -0.15, -1.75, 0.3, -0.7, 0.32)); }
+      else if (art === 'moewe') { un(pg(-0.7, 0.28, -1.5, 0.62, -0.62, 0.55)); ss(pg(-0.72, -0.16, -1.65, 0.0, -1.78, 0.38, -1.5, 0.22, -0.72, 0.26)); if (k.det) st(e(-1.35, 0.45, 0.1, 0.08), PK, { sep: false, flat: 2 }); }
+      else { if (offen) { un(pg(-0.7, 0.25, -1.2, 0.62, -0.62, 0.55)); ss(pg(-0.72, -0.25, -1.4, -0.05, -0.72, 0.18)); } else ss(pg(-0.72, -0.2, -1.4, 0.16, -0.72, 0.42)); }
+      if (singt && k.det) for (const [x, y] of [[-2.3, -1.5], [-1.2, -2.1]]) { const p0 = q(x, y); st(ell(p0[0], p0[1], 1.6 * u, 1.3 * u), BK, { flat: 1 }); st(lineC(p0[0] + 1.4 * u, p0[1], p0[0] + 1.4 * u, p0[1] - 5 * u, 0.4 * u), BK, { flat: 1 }); st(lineC(p0[0] + 1.4 * u, p0[1] - 5 * u, p0[0] + 3.4 * u, p0[1] - 3.6 * u, 0.4 * u), BK, { flat: 1 }); }
+    }
+    // nahe Schwinge
+    if (wie === 'segeln') schwinge(sch[0] + 2 * u, sch[1] - 1 * u, -0.95, 0.25, w, false); else if (sturz) schwinge(sch[0] + 2 * u, sch[1] + 1 * u, -0.7, 0.35, w * 1.05, false); else if (wie === 'auf') schwinge(sch[0] + 2.5 * u, sch[1], -0.95, 0.35, w * 0.95, false);
+    else { const x = brust[0] + d * 0.35, y = brust[1] - d * 0.05, n = 4; for (let i = n - 1; i >= 0; i--) st(leaf(x, y + i * 0.5 * u, ta + 0.32 - i * 0.2, l * (1.75 - i * 0.12), 2.5 * u), i % 2 ? A : F1, { flat: i % 2 ? 2 : 0 }); st(ell(x + 1.5 * u, y + 1 * u, d * 0.62, d * 0.55), M); }
+    if (c.name === 'Sturmaar') schwinge(sch[0] + 3 * u, sch[1] + 3 * u, -0.3, 0.6, w * 0.62, false);
+    if (has('halo')) { const p0 = [hx, hy - kr * 1.7]; st(ell(p0[0], p0[1], kr * 0.8, 1.9 * u), X, { flat: 1 }); const inn = ell(p0[0], p0[1], kr * 0.8 - 1.8, Math.max(0.3, 1.9 * u - 1.6)); for (let i = 0; i < inn.length; i += 2) if (P.get(inn[i], inn[i + 1]) === X) P.set1(inn[i], inn[i + 1], 0, 0); }
+    head = { x: hx, y: hy, rx: kr, ry: kr }; neck = { x: (hx + brust[0]) / 2, y: (hy + brust[1]) / 2, w: kr * 0.7 };
+    if (zwei) k.gesicht(ax, ay, 0.42, big); else { const p0 = q(ax, ay); face = { x: p0[0], y: p0[1], hr: kr * 1.15, single: true }; if (B) auge2 = { x: p0[0], y: p0[1], hr: kr * 1.15 }; }
+  }
+  // ---------- Steinwesen ----------
+  function golemNeu() {
+    const w = GOLEM_WER[c.name] || 'geroell', u = S, q3 = reif < 0 ? 2 : reif === 0 ? 0 : reif < 0.99 ? 1 : 2, st = (p, m, o) => P.stamp(p, m, o), fein = !opt.mini, det = fein && !B, rr = mulberry(c.fseed ^ 0x77), K1 = [0.86, 0.95, 1.02][q3];
+    const stein = (x, y, rx, ry, m, o, n) => { const v = [], k = n || 8, z0 = rr() * 6; for (let i = 0; i < k; i++) { const t = z0 + i / k * Math.PI * 2, r = 0.88 + rr() * 0.2; v.push(x + Math.cos(t) * rx * r, y + Math.sin(t) * ry * r); } st(poly(v), m || M, o); };
+    const riss = (x, y, len, m, f) => { if (!fein) return; let a = x, b = y, d = rr() < 0.5 ? 1 : -1; for (let i = 0; i < 4; i++) { const a1 = a + d * (1 + rr() * 2) * u, b1 = b + len / 4; st(lineC(a, b, a1, b1, m === M ? 0 : 0.5 * u), m, { over: [M, A, L], sep: false, flat: f }); a = a1; b = b1; d = -d; } };
+    const kopf = (x, y, r, ex, big, single) => { face = { x, y, hr: r, ex: ex || 0.42, noMouth: true, big, single }; };
+    const laune = BLICK[c.name] === 'freundlich' || q3 === 0 ? 'froh' : q3 === 1 ? 'frech' : BLICK[c.name] === 'stolz' ? 'ernst' : 'wild';
+    let bx = cx + 1 * u, bw = 13 * u * K1, bh = 12 * u * K1, by = gy - 7 * u - bh, hx = bx - 2 * u, hy = by - bh - 3 * u, hr = 8 * u;
+    const beine = (m, br) => { for (const d of [1, -1]) { stein(bx + d * bw * 0.5 + (d < 0 ? -1 * u : 0), gy - 4 * u, (br || 5.4) * u, 4.6 * u, m, d > 0 ? { flat: 2 } : undefined); } };
+    const arme = (m, faust, wie) => { for (const d of [1, -1]) { const o = d > 0 ? { flat: 2 } : undefined, sx = bx + d * (bw + 1 * u), sy = by - bh * 0.45, hoch = wie === 'hoch' && d < 0 || wie === 'beide'; const ex = sx + d * 3.5 * u, ey = hoch ? sy - 3 * u : sy + 6 * u, fx = hoch ? sx + d * 4 * u : sx + d * 1.5 * u - (d > 0 ? 0 : 1 * u), fy = hoch ? sy - 12 * u : sy + 15 * u; stein(sx, sy, 5.2 * u, 5 * u, m, o); stein((ex + fx) / 2, (ey + fy) / 2, 4 * u, 5.2 * u, m, o); faust(fx, fy, d, o); } };
+    const faust = (x, y, d, o) => { stein(x, y, 5.8 * u, 5.2 * u, A, o); if (det) for (let i = -1; i <= 1; i++) st(lineC(x + i * 2.4 * u, y + 1 * u, x + i * 2.4 * u, y + 4 * u, 0), A, { over: [A], sep: false, flat: 3 }); };
+    const maul = (x, y, w1) => { const k = kopfWerk(x, y, w1, 0, laune); k.maul(0, 0, 0.9); };
+    if (w === 'geroell') {
+      beine(A); arme(M, faust, q3 === 1 ? 'hoch' : ''); stein(bx, by + bh * 0.42, bw * 1.02, bh * 0.72); stein(bx - 1 * u, by - bh * 0.4, bw * 1.1, bh * 0.72); stein(hx, hy + 1 * u, hr * 1.1, hr * 0.92); riss(bx + 5 * u, by - bh * 0.7, 9 * u, M, 3); riss(bx - 6 * u, by + 2 * u, 7 * u, M, 3);
+      if (q3) { for (const [x, y, r] of [[-9, -0.95, 5], [8, -1.0, 6], [2, -1.05, 4]]) st(ell(bx + x * u, by + bh * y, r * u, 2.6 * u), BL, { over: [M, 0], sep: true }); }
+      if (q3 === 2 && fein) { const x = bx + 9 * u, y = by - bh * 1.12; st(ell(x, y, 5 * u, 2.2 * u), HZ); st(ell(x - 0.5 * u, y - 3 * u, 2.6 * u, 2.3 * u), GO); st(poly([x - 2.8 * u, y - 3.4 * u, x - 5 * u, y - 2.6 * u, x - 2.8 * u, y - 2 * u]), X); P.set(x - 1.8 * u, y - 3.8 * u, BK, 1); st(leaf(hx + 1 * u, hy - 5 * u, -1.2, 8 * u, 2.2 * u), BL); }
+      maul(hx - 1 * u, hy + 4.4 * u, 3 * u); kopf(hx - 1 * u, hy + 0.2 * u, hr, 0.4);
+    } else if (w === 'vulkan') {
+      beine(A); arme(M, (x, y, d, o) => { stein(x, y, 6 * u, 5.4 * u, A, o); if (fein) for (let i = 0; i < 2; i++) st(lineC(x - 3 * u + i * 4 * u, y - 2 * u, x - 1 * u + i * 3 * u, y + 2.5 * u, 0.6 * u), E, { over: [A], sep: false, flat: 1 }); }, q3 === 2 ? 'beide' : 'hoch');
+      const top = by - bh * 1.55; st(poly([bx - bw * 1.18, by + bh * 0.9, bx - bw * 0.95, by - bh * 0.3, bx - bw * 0.5, top, bx + bw * 0.5, top, bx + bw * 0.95, by - bh * 0.3, bx + bw * 1.18, by + bh * 0.9, bx, by + bh * 1.1]), M);
+      st(ell(bx, top, bw * 0.52, 2.8 * u), E, { flat: 1 }); for (const [x, l1, r] of [[-0.34, 11, 1.7], [0.12, 16, 2.1], [0.42, 8, 1.5]]) st(bez(bx + x * bw, top + 0.5 * u, bx + x * bw * 1.3, top + l1 * 0.5 * u, bx + x * bw * 1.5, top + l1 * u, r * u, r * 0.8 * u), E, { over: [M, E], sep: true, flat: 0 });
+      flame(bx - 2 * u, top + 1 * u, (q3 === 2 ? 11 : 7) * u); if (q3 === 2) { flame(bx + 4 * u, top + 1 * u, 7 * u); for (const [x, y] of [[-8, -9], [9, -11], [1, -17]]) st(ell(bx + x * u, top + y * u, 1.6 * u, 1.6 * u), E, { flat: 1 }); }
+      if (fein) for (const [x, y, l1] of [[-0.7, 0.1, 8], [0.75, 0.0, 9], [0.1, 0.5, 6]]) riss(bx + x * bw, by + y * bh, l1 * u, E, 1); if (det) { st(poly([bx - 6 * u, by - 0.5 * u, bx + 4 * u, by - 0.5 * u, bx + 2.5 * u, by + 4 * u, bx - 4.5 * u, by + 4 * u]), BK, { flat: 1 }); st(ell(bx - 1 * u, by + 3 * u, 3 * u, 1.2 * u), E, { over: [BK], sep: false, flat: 0 }); for (const d of [-4, 2]) st(poly([bx + d * u - 1 * u, by - 0.5 * u, bx + d * u + 1 * u, by - 0.5 * u, bx + d * u, by + 2 * u]), WH, { flat: 0, sep: false }); } kopf(bx - 1 * u, by - bh * 0.42, bw * 0.78, 0.42); hy = by - bh * 0.4;
+    } else if (w === 'schmied') {
+      beine(A); const am = q3 === 2; for (const d of [1, -1]) { const o = d > 0 ? { flat: 2 } : undefined, sx = bx + d * (bw + 1 * u), sy = by - bh * 0.5, hoch = d < 0; st(ell(sx, sy, 5.6 * u, 5.2 * u), A, o); const fx = sx + d * 3 * u, fy = hoch ? sy - 11 * u : sy + 13 * u; st(lineC(sx, sy, fx, fy, 2.6 * u), M, o); if (hoch || !am) { st(rect(fx - 8 * u, fy - 5 * u, 16 * u, 10 * u), WH, { flat: d > 0 ? 2 : undefined }); st(rect(fx - 8.6 * u, fy - 5.6 * u, 3.4 * u, 11.2 * u), WH, { flat: 2 }); st(rect(fx + 5.2 * u, fy - 5.6 * u, 3.4 * u, 11.2 * u), WH, { flat: 2 }); } else st(poly([fx - 9 * u, fy - 4 * u, fx + 6 * u, fy - 4 * u, fx + 12 * u, fy - 2.5 * u, fx + 5 * u, fy + 0.5 * u, fx + 3 * u, fy + 3 * u, fx + 6 * u, fy + 6 * u, fx - 7 * u, fy + 6 * u, fx - 4 * u, fy + 3 * u, fx - 5 * u, fy + 0.5 * u]), WH, { flat: 2 }); }
+      st(poly([bx - bw * 1.12, by - bh * 0.9, bx + bw * 1.12, by - bh * 0.9, bx + bw * 0.78, by + bh * 0.95, bx - bw * 0.78, by + bh * 0.95]), M); if (!B) { st(poly([bx - bw * 0.62, by - bh * 0.35, bx + bw * 0.55, by - bh * 0.35, bx + bw * 0.62, by + bh * 1.05, bx - bw * 0.68, by + bh * 1.05]), HZ); if (det) { st(rect(bx - 6 * u, by + 1 * u, 11 * u, 6 * u), BK, { flat: 1 }); flame(bx - 0.5 * u, by + 7 * u, 5 * u, { over: [BK], sep: false }); for (let i = -1; i <= 1; i++) st(lineC(bx - 0.5 * u + i * 3 * u, by + 1 * u, bx - 0.5 * u + i * 3 * u, by + 7 * u, 0), WH, { over: [BK, E, X], sep: false, flat: 3 }); } }
+      st(poly([hx - hr, hy + hr * 0.8, hx - hr, hy - hr * 0.5, hx - hr * 0.6, hy - hr, hx + hr * 0.7, hy - hr, hx + hr * 1.05, hy - hr * 0.5, hx + hr * 1.05, hy + hr * 0.8]), M); st(poly([hx - hr * 1.15, hy - hr * 0.2, hx + hr * 1.2, hy - hr * 0.2, hx + hr * 0.9, hy - hr * 0.75, hx + hr * 0.45, hy - hr * 1.25, hx - hr * 0.45, hy - hr * 1.25, hx - hr * 0.9, hy - hr * 0.75]), A); if (!B) { st(poly([hx - hr * 0.9, hy + hr * 0.42, hx + hr * 0.9, hy + hr * 0.42, hx + hr * 0.62, hy + hr * (1.5 + q3 * 0.25), hx, hy + hr * (1.15 + q3 * 0.2), hx - hr * 0.62, hy + hr * (1.5 + q3 * 0.25)]), WH, { flat: 2 }); if (det) for (const d of [-3, 0, 3]) st(lineC(hx + d * u, hy + hr * 0.6, hx + d * 0.8 * u, hy + hr * 1.3, 0), WH, { over: [WH], sep: false, flat: 5 }); } kopf(hx - 0.5 * u, hy + hr * 0.12, hr, 0.42);
+    } else if (w === 'sumpf') {
+      beine(M, 6); for (const [x, l1, n] of [[-6, 24, 1], [8, 27, 0], [13, 20, 1]]) { st(bez(bx + x * u, by - bh * 0.4, bx + x * 1.15 * u, by - bh - l1 * 0.4 * u, bx + x * 1.3 * u, by - bh * 0.4 - l1 * u, 0.7 * u, 0.6 * u), BL, { flat: 2 }); if (n) st(ell(bx + x * 1.3 * u, by - bh * 0.4 - l1 * u + 1 * u, 1.7 * u, 4 * u), HZ); else st(leaf(bx + x * 1.2 * u, by - bh * 0.4 - l1 * 0.6 * u, -0.7, 9 * u, 1.8 * u), BL); }
+      arme(M, (x, y, d, o) => { st(ell(x, y, 6 * u, 5.6 * u), M, o); for (const i of [-3, 0, 3]) st(bez(x + i * u, y + 3 * u, x + i * u, y + 6 * u, x + i * u, y + (7 + Math.abs(i)) * u, 1.3 * u, 0.7 * u), M, o); }, ''); st(cat(ell(bx, by + bh * 0.25, bw * 1.2, bh * 0.95), ell(bx - 1 * u, by - bh * 0.55, bw * 1.0, bh * 0.75)), M); st(ell(bx - 1 * u, by + bh * 0.45, bw * 0.75, bh * 0.6), L, { over: [M], sep: false }); for (const [x, y, r] of [[-0.8, -0.9, 6], [0.75, -0.85, 7], [0.1, -1.2, 7]]) { st(ell(bx + x * bw, by + y * bh, r * u, 3.4 * u), BL); st(bez(bx + x * bw, by + y * bh, bx + x * bw + 1 * u, by + y * bh + 5 * u, bx + x * bw - 1 * u, by + y * bh + 8 * u, 1.6 * u, 0.6 * u), BL); }
+      hy = by - bh * 0.55; if (!B) { st(ell(bx - 2 * u, hy + 3 * u, 3.4 * u, 2.4 * u), M); if (det) { for (const d of [-1, 1]) P.set(bx - 2 * u + d * 1.4 * u, hy + 3.4 * u, BK, 1); st(bez(bx - 8 * u, hy + 9 * u, bx - 2 * u, hy + 6.5 * u, bx + 4 * u, hy + 9 * u, 0.6 * u, 0.6 * u), BK, { sep: false, flat: 1 }); for (const d of [-6, 2]) st(poly([bx + d * u - 1.2 * u, hy + 9 * u, bx + d * u + 1.2 * u, hy + 9 * u, bx + d * u, hy + 5 * u]), WH, { flat: 0 }); } } kopf(bx - 2 * u, hy - 0.5 * u, hr * 1.2, 0.42);
+    } else if (w === 'ton') {
+      beine(M, 5.8); arme(M, (x, y, d, o) => st(ell(x, y, 6 * u, 5.6 * u), M, o), q3 ? '' : 'beide'); st(cat(ell(bx, by, bw * 1.12, bh * 1.05)), M); st(poly([bx - 6 * u, by - bh * 0.9, bx + 6 * u, by - bh * 0.9, bx + 8 * u, by - bh * 1.35, bx - 8 * u, by - bh * 1.35]), M); hy = by - bh * 1.35 - 5 * u; hx = bx - 1 * u; st(ell(hx, hy, 9.5 * u, 7.5 * u), M); st(rect(hx - 6 * u, hy - 10 * u, 12 * u, 4 * u), M); st(ell(hx, hy - 10 * u, 7.5 * u, 1.9 * u), A); st(ell(hx, hy - 10 * u, 5.4 * u, 1 * u), BK, { sep: false, flat: 1 });
+      if (fein) { for (const y of [-0.45, 0.62]) { const yy = by + bh * y; for (let i = -6; i <= 6; i++) st(lineC(bx + i * 2.2 * u, yy + (i % 2 ? 1 : -1) * 1 * u, bx + (i + 1) * 2.2 * u, yy + (i % 2 ? -1 : 1) * 1 * u, 0.6 * u), A, { over: [M], sep: false, flat: 0 }); } if (!B) for (let i = 0; i < 40; i++) { const t = i / 40 * 13, r = (0.5 + t * 0.36) * u; P.set(bx - 1 * u + Math.cos(t) * r, by + 1 * u + Math.sin(t) * r, A, 0); } } for (const d of [-1, 1]) st(bez(bx + d * bw * 0.9, by - bh * 0.55, bx + d * bw * 1.3, by - bh * 1.05, bx + d * 7 * u, by - bh * 1.1, 1.5 * u, 1.3 * u), A, { flat: 0 }); maul(hx - 1 * u, hy + 3 * u, 3 * u); kopf(hx - 1 * u, hy - 0.8 * u, hr * 1.05, 0.42);
+    } else if (w === 'hoehle') {
+      beine(A); arme(M, faust, q3 === 2 ? 'beide' : ''); st(poly([bx - bw * 1.05, by + bh, bx - bw * 1.15, by - bh * 0.3, bx - bw * 0.8, by - bh * 1.0, bx + bw * 0.1, by - bh * 1.12, bx + bw * 0.9, by - bh * 0.95, bx + bw * 1.15, by - bh * 0.2, bx + bw * 1.05, by + bh]), M);
+      if (!B) { st(cat(ell(bx - 1 * u, by + 1 * u, bw * 0.66, bh * 0.62), rect(bx - 1 * u - bw * 0.66, by + 1 * u, bw * 1.32, bh * 0.6)), BK, { flat: 1 }); if (fein) { for (const [x, l1] of [[-0.45, 5], [-0.12, 7.5], [0.25, 4.5]]) st(poly([bx + x * bw - 1.6 * u, by - bh * 0.62, bx + x * bw + 1.6 * u, by - bh * 0.62, bx + x * bw, by - bh * 0.5 + l1 * u]), M, { flat: 2 }); for (const [x, l1] of [[-0.3, 4], [0.18, 6]]) st(poly([bx + x * bw - 1.6 * u, by + bh * 0.72, bx + x * bw + 1.6 * u, by + bh * 0.72, bx + x * bw, by + bh * 0.72 - l1 * u]), M, { flat: 2 }); for (let i = 1; i <= 1 + q3; i++) st(bez(bx - (2 + i * 2.4) * u, by - (1 + i) * u, bx - (4 + i * 2.6) * u, by + 2 * u, bx - (2 + i * 2.4) * u, by + (5 + i) * u, 0.4 * u, 0.4 * u), X, { over: [BK], sep: false, flat: 1 }); } }
+      hy = by - bh * 1.0 - 5 * u; stein(hx, hy, hr * 1.12, hr * 0.98); for (const d of [-1, 1]) { st(poly([hx + d * hr * 0.7, hy - 2 * u, hx + d * hr * 0.7, hy + 2.5 * u, hx + d * (hr + (5 + q3 * 2) * u), hy + (4 + q3) * u, hx + d * (hr + (5 + q3 * 2) * u), hy - (4 + q3) * u]), A); st(ell(hx + d * (hr + (5 + q3 * 2) * u), hy, 1.6 * u, (4.4 + q3) * u), BK, { flat: 1 }); } if (det) { st(ell(hx - 1 * u, hy + 4.6 * u, 2.6 * u, 2.4 * u), BK, { flat: 1 }); st(ell(hx - 1 * u, hy + 5.4 * u, 1.6 * u, 1 * u), PK, { over: [BK], sep: false, flat: 0 }); } kopf(hx - 1 * u, hy - 0.8 * u, hr, 0.42);
+    } else if (w === 'eis') {
+      const block = (x, y, a, b, o) => { st(poly([x - a, y - b * 0.7, x - a * 0.7, y - b, x + a * 0.8, y - b * 0.9, x + a, y - b * 0.5, x + a * 0.9, y + b, x - a * 0.95, y + b * 0.95]), M, o); if (fein) st(poly([x - a * 0.8, y - b * 0.6, x - a * 0.2, y - b * 0.82, x - a * 0.55, y + b * 0.3]), WH, { over: [M], sep: false, flat: 0 }); };
+      for (const d of [1, -1]) block(bx + d * bw * 0.55, gy - 5 * u, 6 * u, 5 * u, d > 0 ? { flat: 2 } : undefined); for (const d of [1, -1]) { const o = d > 0 ? { flat: 2 } : undefined; block(bx + d * (bw + 5 * u), by - 2 * u, 5 * u, 7 * u, o); block(bx + d * (bw + 5.5 * u), by + 10 * u, 6.5 * u, 6 * u, o); for (const i of [-3.5, 0, 3.5]) st(poly([bx + d * (bw + 5.5 * u) + i * u - 1.4 * u, by + 15 * u, bx + d * (bw + 5.5 * u) + i * u + 1.4 * u, by + 15 * u, bx + d * (bw + 5.5 * u) + i * u, by + 20 * u]), X); }
+      block(bx, by, bw * 1.1, bh * 1.1); for (let i = 0; i < 7; i++) { const x = bx - bw * 0.95 + i * bw * 0.32; st(poly([x - 1.8 * u, by + bh * 0.95, x + 1.8 * u, by + bh * 0.95, x, by + bh * 0.95 + (3 + (i % 3) * 2) * u]), X, { under: false }); } for (const [x, a, l1] of [[-0.95, -2.1, 14], [-0.6, -1.8, 19], [0.6, -1.35, 21], [0.95, -1.0, 15]]) st(leaf(bx + x * bw, by - bh * 0.75, a, l1 * u, 3 * u), X); hy = by - bh * 1.05 - 3 * u; block(hx, hy, hr * 1.15, hr * 0.95); for (const x of [-0.6, 0, 0.6]) st(poly([hx + x * hr - 2 * u, hy - hr * 0.75, hx + x * hr + 2 * u, hy - hr * 0.75, hx + x * hr, hy - hr * (1.7 - Math.abs(x) * 0.6)]), X); if (!B) st(poly([hx - hr * 0.8, hy + hr * 0.5, hx + hr * 0.7, hy + hr * 0.5, hx + hr * 0.3, hy + hr * 1.5, hx, hy + hr * 1.1, hx - hr * 0.3, hy + hr * 1.7]), WH, { flat: 0 }); kopf(hx - 1 * u, hy + 0.5 * u, hr * 1.05, 0.42);
+    } else if (w === 'rune') {
+      const h1 = [22, 26, 31][q3] * u * K1, b1 = [11, 12.5, 14][q3] * u * K1, y0 = gy - 3 * u - h1; bx = cx; st(ell(bx, gy - 1 * u, b1 * 1.15, 2.2 * u), BL, { flat: 0 }); st(poly([bx - b1, gy - 1 * u, bx - b1 * 1.04, y0 + 6 * u, bx - b1 * 0.6, y0 - 1 * u, bx + b1 * 0.25, y0 - 4 * u, bx + b1 * 0.9, y0 + 3 * u, bx + b1 * 1.02, gy - 1 * u]), M);
+      const zeichen = (x, y, r, i) => { if (!fein) return; const l0 = (...v) => st(lineC(x + v[0] * r, y + v[1] * r, x + v[2] * r, y + v[3] * r, 0.55 * u), X, { over: [M, A, L], sep: false, flat: 1 }); if (i % 4 === 0) { l0(0, -1, 0, 1); l0(0, -0.8, 0.8, 0); l0(0.8, 0, 0, 0.4); } else if (i % 4 === 1) { l0(-0.6, -1, -0.6, 1); l0(0.6, -1, 0.6, 1); l0(-0.6, -0.4, 0.6, 0.3); } else if (i % 4 === 2) { l0(0, -1, 0.8, 0); l0(0.8, 0, 0, 1); l0(0, 1, -0.8, 0); l0(-0.8, 0, 0, -1); } else { l0(0, -1, 0, 1); l0(-0.7, -1, 0, -0.2); l0(0.7, -1, 0, -0.2); } };
+      hy = y0 + (q3 ? 8 : 7) * u; for (let i = 0; i < 2 + q3 * 2; i++) zeichen(bx + (i % 2 ? 0.45 : -0.45) * b1, hy + (9 + Math.floor(i / 2) * 7) * u, 2.4 * u, i + vi); if (det) st(poly([bx - b1 * 0.86, hy - 4.5 * u, bx + b1 * 0.8, hy - 4.5 * u, bx + b1 * 0.7, hy - 2.6 * u, bx - b1 * 0.8, hy - 2.6 * u]), M, { sep: true, flat: 1 });
+      for (const d of [1, -1]) { const x = bx + d * (b1 + 7 * u), y = gy - (d < 0 ? 17 + q3 * 4 : 10 + q3 * 2) * u; stein(x, y, (4 + q3) * u, (4 + q3 * 0.8) * u, A, d > 0 ? { flat: 2 } : undefined); zeichen(x, y, 1.9 * u, d < 0 ? 2 : 3); } if (q3 === 2) for (const [x, y, r] of [[-1.05, 0.12, 3], [1.0, 0.06, 3.4], [0.35, -0.16, 2.6]]) { st(ell(bx + x * b1, y0 + y * h1 + 4 * u, r * 1.5 * u, r * 0.8 * u), BL); } if (q3) for (let i = 0; i < 3 + q3; i++) { const a = -2.6 + i * 2.1 / (2 + q3); st(ell(bx + Math.cos(a) * (b1 + 6 * u), y0 + 5 * u + Math.sin(a) * 13 * u, 1 * u, 1 * u), X, { under: true, flat: 1 }); } maul(bx - 1 * u, hy + 4.5 * u, 2.6 * u); kopf(bx - 1 * u, hy, b1 * 0.85, 0.44); bw = b1; by = (y0 + gy) / 2; bh = h1 / 2;
+    } else if (w === 'moos') {
+      beine(A, 5.4); arme(A, (x, y, d, o) => { stein(x, y, 5.4 * u, 5 * u, A, o); st(ell(x, y - 3 * u, 5 * u, 2.4 * u), M, d > 0 ? { flat: 2 } : undefined); }, ''); stein(bx, by + bh * 0.3, bw * 1.05, bh * 0.85, A); st(cat(ell(bx, by - bh * 0.35, bw * 1.18, bh * 0.85), ell(bx - bw * 0.7, by + bh * 0.3, 4.4 * u, 5 * u), ell(bx + bw * 0.1, by + bh * 0.45, 4 * u, 5.4 * u), ell(bx + bw * 0.8, by + bh * 0.25, 4.6 * u, 4.6 * u)), M);
+      if (q3 === 2) for (const [x, h1, r] of [[-0.8, 15, 5.4], [0.75, 20, 6.4], [0.25, 13, 4.6]]) { const x0 = bx + x * bw, y0 = by - bh * 0.95; st(lineC(x0, y0 + 2 * u, x0 + 1 * u, y0 - h1 * u, 1.1 * u), WH); if (fein) for (let i = 1; i < 5; i++) st(lineC(x0 - 0.4 * u, y0 - h1 * i * 0.19 * u, x0 + 1 * u, y0 - h1 * i * 0.19 * u, 0), BK, { over: [WH], sep: false, flat: 1 }); st(cat(ell(x0 + 1 * u, y0 - h1 * u, r * u, r * 0.8 * u), ell(x0 - 2 * u, y0 - (h1 - 3) * u, r * 0.7 * u, r * 0.55 * u), ell(x0 + 4 * u, y0 - (h1 - 3.5) * u, r * 0.7 * u, r * 0.55 * u)), BL); } else for (const a of [-0.5, 0.5]) st(leaf(bx, by - bh * 1.1, -1.57 + a, 9 * u, 2.6 * u), BL);
+      if (fein) for (const [x, y] of [[-8, -8], [7, -5], [-3, 5]]) { st(ell(bx + x * u, by + y * u, 1.5 * u, 1.2 * u), X, { over: [M, A], sep: true, flat: 0 }); } hy = by - bh * 0.35; maul(bx - 2 * u, hy + 5.5 * u, 3 * u); kopf(bx - 2 * u, hy, hr * 1.15, 0.42);
+    } else if (w === 'truhe') {
+      const y0 = gy - 17 * u; for (const d of [1, -1]) st(ell(bx + d * 9 * u, gy - 1.6 * u, 4 * u, 2.2 * u), WH, { flat: 2 }); st(poly([bx - 17 * u, y0 - 1 * u, bx - 18 * u, y0 - 12 * u, bx - 13 * u, y0 - 19 * u, bx + 14 * u, y0 - 22 * u, bx + 19 * u, y0 - 15 * u, bx + 18 * u, y0 - 4 * u]), HZ); st(poly([bx - 16 * u, y0 - 2.5 * u, bx + 17 * u, y0 - 5.5 * u, bx + 16 * u, y0 + 2 * u, bx - 15 * u, y0 + 2 * u]), BK, { flat: 1 }); st(rect(bx - 16 * u, y0 + 1 * u, 32 * u, 15 * u), HZ);
+      for (const x of [-15, -1.6, 12]) { st(rect(bx + x * u, y0 + 1 * u, 3.4 * u, 15 * u), M, { over: [HZ], flat: 0 }); st(poly([bx + x * u, y0 - 2.8 * u - (x + 15) * 0.09 * u, bx + x * u + 3.4 * u, y0 - 3 * u - (x + 15) * 0.09 * u, bx + x * u + 3.8 * u, y0 - 24 * u, bx + x * u + 0.4 * u, y0 - 24 * u]), M, { over: [HZ], flat: 0 }); } for (let i = 0; i < 7; i++) { const x = bx - 13 * u + i * 4.3 * u; st(poly([x - 1.8 * u, y0 - 3 * u - i * 0.35 * u, x + 1.8 * u, y0 - 3.2 * u - i * 0.35 * u, x, y0 + 1.5 * u]), WH, { flat: 0 }); if (i < 6) st(poly([x + 0.6 * u, y0 + 1.6 * u, x + 3.8 * u, y0 + 1.6 * u, x + 2.1 * u, y0 - 2.4 * u]), WH, { flat: 0 }); }
+      if (!B) { st(bez(bx - 2 * u, y0, bx - 7 * u, y0 + 6 * u, bx - 5 * u, y0 + 14 * u, 3.6 * u, 3 * u), PK); st(lineC(bx - 3 * u, y0 + 2 * u, bx - 5.5 * u, y0 + 13 * u, 0), PK, { over: [PK], sep: false, flat: 2 }); st(ell(bx + 5 * u, y0 + 6 * u, 3 * u, 3.4 * u), GO); st(rect(bx + 4.4 * u, y0 + 5.4 * u, 1.4 * u, 3 * u), BK, { flat: 1 }); } for (const [x, y] of [[13, -24], [9, -23.4], [-14, 17]]) st(ell(bx + x * u, y0 + y * u, 2 * u, 1.6 * u), GO, { flat: 0 }); hy = y0 - 11 * u; kopf(bx - 1 * u, hy, 12 * u, 0.5, 0.95); bw = 17 * u; by = y0 - 3 * u; bh = 18 * u;
+    } else {                                                      // Berg
+      beine(M, 6.5); arme(M, faust, 'hoch'); const top = by - bh * 2.1; st(poly([bx - bw * 1.35, by + bh, bx - bw * 1.1, by - bh * 0.4, bx - bw * 0.62, by - bh * 0.9, bx - bw * 0.2, top, bx + bw * 0.22, by - bh * 1.35, bx + bw * 0.62, by - bh * 1.6, bx + bw * 1.15, by - bh * 0.35, bx + bw * 1.35, by + bh]), M); st(poly([bx - bw * 0.56, by - bh * 1.1, bx - bw * 0.2, top - 1, bx + bw * 0.22, by - bh * 1.35, bx + bw * 0.62, by - bh * 1.62, bx + bw * 0.86, by - bh * 1.05, bx + bw * 0.6, by - bh * 1.2, bx + bw * 0.4, by - bh * 0.95, bx + bw * 0.1, by - bh * 1.15, bx - bw * 0.15, by - bh * 0.95, bx - bw * 0.35, by - bh * 1.2]), WH, { over: [M], flat: 0 });
+      for (const [x, y] of [[-1.1, 0.72], [-0.7, 0.86], [0.85, 0.78], [1.15, 0.9]]) st(cat(poly([bx + x * bw - 2.6 * u, by + y * bh, bx + x * bw + 2.6 * u, by + y * bh, bx + x * bw, by + y * bh - 8 * u])), BL); for (const [x, y, r] of [[-1.35, -0.95, 1], [1.3, -1.15, 0.9]]) st(cat(ell(bx + x * bw, by + y * bh, 6 * r * u, 2.4 * r * u), ell(bx + x * bw - 2 * u, by + y * bh - 1.8 * u, 3 * r * u, 2.4 * r * u), ell(bx + x * bw + 2.5 * u, by + y * bh - 1.4 * u, 2.8 * r * u, 2.2 * r * u)), WH, { flat: 0 }); hy = by - bh * 0.42; riss(bx + 8 * u, by, 9 * u, M, 3); if (det) { st(cat(bez(bx - 10 * u, hy - 4.5 * u, bx - 6 * u, hy - 7 * u, bx - 2 * u, hy - 4.5 * u, 1.3 * u, 1.3 * u), bez(bx - 2 * u, hy - 4.5 * u, bx + 3 * u, hy - 7 * u, bx + 7 * u, hy - 4.5 * u, 1.3 * u, 1.3 * u)), M); st(ell(bx - 2 * u, hy + 3 * u, 3 * u, 3.4 * u), M); } maul(bx - 2 * u, hy + 8.5 * u, 4 * u); kopf(bx - 2 * u, hy - 0.5 * u, hr * 1.25, 0.42);
+    }
+    body = { x0: bx - bw, x1: bx + bw, y0: by - bh, y1: gy }; head = { x: face.x, y: face.y, rx: hr, ry: hr }; neck = null; if (!fe.a) auge = 'glow'; if (w === 'sumpf' || w === 'berg' || w === 'ton' || w === 'moos' || (w === 'schmied')) auge = fe.a || 'round'; if (B && face) face = null;
+  }
+  // ---------- Geister ----------
+  function geistNeu() {
+    const [kopfT, saum, armT, extra] = GEIST_WER[c.name] || ['laken', 'laken', 'aermel', ''], u = S, q3 = reif < 0 ? 2 : reif === 0 ? 0 : reif < 0.99 ? 1 : 2, st = (p, m, o) => P.stamp(p, m, o), fein = !opt.mini, det = fein && !B, gz = q3 / 2, blick = BLICK[c.name];
+    const R = [9.6, 9.4, 9][q3] * u * f.hw, len = [15, 21, 28][q3] * u, br = [8, 9.5, 11.5][q3] * u, hx = cx - 1 * u, hy = gy - 6 * u - len - R * 0.5, by = hy + R * 0.75, wild = q3 === 2 && !blick, froh = !q3 || blick === 'freundlich';
+    const k = kopfWerk(hx, hy, R, 0, froh ? 'froh' : wild ? 'wild' : 'ernst'), { q, pg, e, bz } = k, ende = [cx + (saum === 'rauch' || saum === 'wirbel' ? 9 : 0) * u, hy + R * 0.6 + len];
+    const puder = T('frost') ? X : T('traum') ? X : L;
+    // Fluegel und Haar hinter dem Koerper
+    if (extra === 'fee') for (const d of [-1, 1]) { st(leaf(cx + d * 2 * u, by + 2 * u, d > 0 ? -0.55 : Math.PI + 0.55, 24 * u, 6.5 * u), c.t1 === 'licht' ? X : A); st(leaf(cx + d * 2 * u, by + 4 * u, d > 0 ? 0.35 : Math.PI - 0.35, 17 * u, 5 * u), c.t1 === 'licht' ? A : X); if (fein) { st(ell(cx + d * 16 * u, by - 6 * u, 2 * u, 1.8 * u), WH, { over: [A, X], sep: false, flat: 0 }); } }
+    if (armT === 'wind') for (const d of [-1, 1]) for (let i = 0; i < 2 + q3; i++) { const a = -0.5 + i * 0.42; st(leaf(cx + d * 3 * u, by + 1 * u, d > 0 ? a : Math.PI - a, (13 + q3 * 4 - i * 2) * u, 2.8 * u), i % 2 ? L : c.t2 === 'licht' ? WH : A); }
+    const haarM = T('ranke') ? E : T('frost') && c.t1 === 'frost' ? WH : A;
+    if (kopfT === 'haar') { const weht = saum === 'wirbel' || extra === 'schleier'; st(cat(e(0.05, -0.12, 1.12, 1.0)), haarM); for (let i = 0; i < 6; i++) { const x = -0.9 + i * 0.36, l1 = (1.5 + gz * 1.1) * (i === 0 || i === 5 ? 0.85 : 1); st(bz(x, 0, x * 1.25 + (weht ? 0.9 : 0), l1 * 0.6, x * 1.35 + (weht ? 1.9 : 0.1), l1 * (weht ? 0.8 : 1.1), 0.3, 0.08), haarM); } }
+    if (kopfT === 'mahr') { for (let i = 0; i < 8; i++) { const a = -2.0 + i * 0.36; st(bez(...q(0.35, -0.3), hx + Math.cos(a) * 14 * u + 6 * u, hy + Math.sin(a) * 13 * u, hx + Math.cos(a) * 19 * u + 11 * u, hy + Math.sin(a) * 15 * u + 4 * u, 3 * u, 0.8 * u), i % 2 ? A : M); } }
+    // Koerper und Saum
+    const farbe = M; if (saum === 'laken') { const pts = [hx - R, hy, hx + R, hy, cx + br * 1.15, ende[1] - 3 * u]; for (let i = 0; i < 5; i++) { const x = cx + br * 1.15 - (i + 0.5) * br * 0.46; pts.push(x + br * 0.12, ende[1] + (i % 2 ? 1 : 3) * u, x - br * 0.12, ende[1] - 3 * u); } pts.push(cx - br * 1.15, ende[1] - 2 * u); st(poly(pts), farbe); }
+    else if (saum === 'kleid') { st(poly([hx - R * 0.6, by - 2 * u, hx + R * 0.7, by - 2 * u, cx + br * 0.7, by + len * 0.4, cx + br * 1.6, gy - 2 * u, cx - br * 1.6, gy - 2 * u, cx - br * 0.7, by + len * 0.4]), farbe); st(cat(ell(cx, gy - 2.5 * u, br * 1.58, 2.8 * u)), farbe, { sep: false }); if (fein) { for (const x of [-0.8, -0.25, 0.35, 0.9]) st(lineC(cx + x * br * 0.5, by + len * 0.45, cx + x * br * 1.3, gy - 3 * u, 0), M, { over: [M], sep: false, flat: 2 }); st(poly([cx - br * 1.6, gy - 5 * u, cx + br * 1.6, gy - 5 * u, cx + br * 1.6, gy - 3 * u, cx - br * 1.6, gy - 3 * u]), puder, { over: [M], sep: false, flat: 0 }); } }
+    else if (saum === 'bluete') { for (const m of [0, 1]) for (let i = 0; i < 6 - m; i++) { const a = 0.35 + (i + m * 0.5) * (Math.PI - 0.7) / 5; st(leaf(cx, by + 3 * u, a, (21 - m * 5) * u, 5.4 * u), m ? A : PK); } st(ell(cx, by + 4 * u, 5 * u, 5.6 * u), M); for (const d of [-1, 1]) st(lineC(cx + d * 2 * u, by + 18 * u, cx + d * 2.5 * u, gy - 2 * u, 1.1 * u), L, { under: true }); }
+    else if (saum === 'flosse') { st(cat(bez(hx, by, cx + 2 * u, by + len * 0.35, cx + 5 * u, by + len * 0.55, br * 0.7, br * 0.66), bez(cx + 5 * u, by + len * 0.55, cx + 8 * u, by + len * 0.95, cx - 4 * u, gy - 7 * u, br * 0.66, br * 0.26)), M); if (fein) for (let i = 0; i < 16; i++) { const t = i / 16; st(bez(cx + (1 + t * 4) * u - 3 * u + (i % 3) * 3 * u, by + len * (0.35 + t * 0.4), cx + (2 + t * 4) * u - 3 * u + (i % 3) * 3 * u, by + len * (0.35 + t * 0.4) + 2 * u, cx + (4 + t * 4) * u - 3 * u + (i % 3) * 3 * u, by + len * (0.35 + t * 0.4), 0, 0), X, { over: [M], sep: false, flat: 0 }); } for (const a of [2.5, 3.2, 1.7]) st(leaf(cx - 3 * u, gy - 7 * u, a, 13 * u, 3.6 * u), A); if (!B) st(bez(hx - 1 * u, by + 1 * u, cx, by + 5 * u, cx + 1 * u, by + 8 * u, br * 0.4, br * 0.34), L, { over: [M], sep: false }); }
+    else if (saum === 'zacken') { const pts = [hx - R * 0.85, by - 3 * u, hx + R * 0.95, by - 3 * u, cx + br * 1.2, by + len * 0.5]; for (let i = 0; i < 5; i++) { const x = cx + br * 1.1 - i * br * 0.5; pts.push(x, ende[1] - 6 * u, x - br * 0.22, ende[1] + (i % 2 ? -2 : 5) * u); } pts.push(cx - br * 1.2, by + len * 0.45); st(poly(pts), farbe); }
+    else { const w1 = saum === 'wirbel'; st(cat(bez(hx, hy + R * 0.2, cx - br * 0.2, by + len * 0.4, cx + 2 * u, by + len * 0.7, R * 0.86, br * 0.55), bez(cx + 2 * u, by + len * 0.7, cx + 6 * u, by + len * 1.05, ende[0] + 3 * u, ende[1] - 4 * u, br * 0.55, 1.2 * u)), farbe); if (w1 && fein) for (const [a, b, r] of [[-4, 0.25, 9], [-2, 0.5, 7.5], [2, 0.75, 5]]) st(bez(cx + (a - r * 0.6) * u, by + len * b, cx + a * u, by + len * b + 4 * u, cx + (a + r) * u, by + len * b - 1 * u, 0.8 * u, 0.5 * u), L, { over: [M], sep: false, flat: 0 }); if (extra === 'schleier' || kopfT === 'mahr' || c.name === 'Wabernis') for (const [x, y, r] of [[-9, 0.55, 4], [10, 0.5, 4.5], [-6, 0.85, 3.4], [15, 0.8, 3]]) st(ell(cx + x * u, by + len * y, r * u, r * 0.7 * u), kopfT === 'mahr' ? A : L, { under: true }); }
+    body = { x0: cx - br, x1: cx + br, y0: hy, y1: ende[1] };
+    // Kopf
+    let ay = 0, ex = 0.4, big = 1.05; const haelt = armT === 'still';
+    if (kopfT === 'laken') { st(cat(e(0, 0, 1.0, 0.98)), M, { sep: false }); if (c.name === 'Wabernis' || c.t1 === 'schall') st(bz(0.1, -0.8, 0.3, -1.4, 0.9, -1.35, 0.26, 0.07), M); }
+    else if (kopfT === 'kapuze') { st(cat(e(0.02, 0, 1.12, 1.05), pg(-0.7, -0.7, 0.75, -0.75, 0.75, -1.5 - gz * 0.35)), M); if (!B) { st(e(-0.1, 0.12, 0.82, 0.76), BK, { flat: 1 }); if (T('frost') || c.name === 'Mucks') st(e(-0.1, 0.16, 0.7, 0.64), L, { over: [BK], sep: false }); } if (T('frost') && !wild) for (let i = 0; i < 9; i++) { const a = i / 9 * 6.28; st(ell(...q(0.0 + Math.cos(a) * 0.92, 0.1 + Math.sin(a) * 0.86), 1.9 * u, 1.9 * u), WH, { flat: 0 }); } }
+    else if (kopfT === 'haar') { st(e(0, 0.06, 0.88, 0.84), T('schall') ? M : c.name === 'Angedenk' ? WH : L); st(cat(pg(-0.95, 0.05, -0.8, -0.7, 0, -1.02, 0.85, -0.65, 0.95, 0.15, 0.45, -0.32, 0.05, -0.55, -0.35, -0.3)), haarM); }
+    else if (kopfT === 'wolke') { for (const [x, y, r] of [[-0.8, 0.1, 0.55], [0.85, 0.05, 0.6], [-0.45, -0.55, 0.6], [0.4, -0.65, 0.68], [0, 0.1, 0.95], [1.3, 0.5, 0.4], [-1.25, 0.5, 0.36]]) st(e(x, y, r, r * 0.88), M); }
+    else if (kopfT === 'mahr') { st(cat(e(0.15, -0.1, 0.88, 0.8), pg(-0.1, -0.5, -1.35, 0.35, -1.4, 0.85, -0.9, 1.0, 0.4, 0.6)), M); for (const x of [-0.1, 0.55]) st(pg(x - 0.2, -0.65, x + 0.22, -0.65, x + 0.1, -1.45), M); if (!B) { st(e(-1.2, 0.62, 0.1, 0.13), E, { sep: false, flat: 1 }); if (det) { st(lineC(...q(-1.35, 0.82), ...q(-0.5, 0.72), 0.3 * u), BK, { sep: false, flat: 1 }); } } ay = -0.05; ex = 0.34; }
+    else if (kopfT === 'helm') { st(e(0, 0, 0.98, 0.98), A); if (!B) { st(e(-0.1, 0.12, 0.74, 0.5), BK, { flat: 1 }); for (const x of [-0.5, -0.1, 0.3]) st(pg(x - 0.05, 0.55, x + 0.05, 0.55, x + 0.05, 0.95, x - 0.05, 0.95), BK, { sep: false, flat: 1 }); } st(pg(-0.12, -1.15, 0.12, -1.15, 0.12, -0.1, -0.12, -0.1), X, { over: [A, 0], flat: 2 }); ay = 0.1; }
+    else if (kopfT === 'hut') { st(e(0, 0.1, 0.94, 0.88), M); if (!B) { st(pg(-0.75, 0.42, 0.7, 0.42, 0.45, 1.3, -0.1, 1.05, -0.5, 1.35), A); } st(pg(-1.55, -0.3, -0.9, -0.75, -0.8, -1.35, 0.1, -1.0, 0.95, -1.4, 0.95, -0.72, 1.6, -0.35, 0, -0.55), BK, { flat: 0 }); st(e(0.02, -0.92, 0.22, 0.2), X, { flat: 1 }); ay = 0.08; }
+    else { st(cat(e(0, 0, 1.0, 0.92)), M); for (const [x0, a] of [[-0.3, -2.3], [0.1, -1.5], [0.5, -0.7]]) { const p0 = q(x0, -0.7); st(bez(p0[0], p0[1], p0[0] + Math.cos(a) * 6 * u + 3 * u, p0[1] + Math.sin(a) * 7 * u, p0[0] + 9 * u, p0[1] + Math.sin(a) * 6 * u, 1.8 * u, 0.6 * u), a === -1.5 ? A : M); } }
+    // Arme
+    const hand = (d) => armT === 'kralle' ? [cx + d * (br + 7 * u), by + 1 * u - (d < 0 ? 5 : 2) * u] : haelt ? [hx - 0.5 * u, hy + R * 0.72] : [cx + d * (br + 4 * u), by + (extra === 'laterne' || extra === 'buch' ? 7 : d < 0 ? 3 : 9) * u];
+    if (armT !== 'keine' && armT !== 'wind') for (const d of haelt ? [-1] : [1, -1]) { const [x, y] = hand(d), o = d > 0 ? { flat: 2 } : undefined; st(bez(cx + d * br * 0.55, by + 3 * u, cx + d * (br + 1 * u), by + 5 * u, x, y, 2 * u, (armT === 'aermel' || haelt ? 3 : 2.2) * u), kopfT === 'haar' && saum !== 'zacken' && !T('frost') ? L : M, o); if (armT === 'kralle') for (const a of [-0.7, 0, 0.7]) st(leaf(x, y, (d > 0 ? -0.5 : Math.PI + 0.5) + a, 6.5 * u, 1.3 * u), T('frost') ? X : A, o); else st(ell(x + d * 1.2 * u, y - 1 * u, 1.8 * u, 1.7 * u), kopfT === 'haar' ? L : T('schatten') && !froh ? BK : L, o); }
+    // Gesicht
+    if (haelt && !B) { if (extra === 'tuch') st(cat(e(-0.1, 0.62, 0.9, 0.3), pg(0.5, 0.5, 1.5, 1.2, 1.0, 1.5)), X, { flat: 0 }); st(lineC(hx - 1 * u, hy + R * 0.75, hx - 1 * u, hy + R * 0.3, 0.9 * u), L, { flat: 0 }); auge = 'sleepy'; }
+    else if (extra === 'maul' && det) { const o1 = c.t1 === 'schall' ? 0.42 : 0.3; st(e(-0.08, 0.62, o1 * 0.75, o1), BK, { flat: 1 }); st(e(-0.08, 0.62 + o1 * 0.5, o1 * 0.42, o1 * 0.3), PK, { over: [BK], sep: false, flat: 0 }); if (c.t1 === 'schall') for (const d of [-1, 1]) for (let i = 1; i <= 1 + q3; i++) st(bez(hx + d * (R + i * 3.4 * u), hy - 3 * u, hx + d * (R + (i * 3.4 + 2) * u), hy + 1 * u, hx + d * (R + i * 3.4 * u), hy + 5 * u, 0.5 * u, 0.5 * u), X, { under: true, flat: 0 }); }
+    else if (kopfT !== 'mahr' && kopfT !== 'helm') { if (kopfT === 'kapuze' && !T('frost')) { /* nur Augen im Dunkeln */ } else k.maul(-0.08, kopfT === 'hut' ? 0.42 : 0.42, 0.22); }
+    if (kopfT === 'kapuze' && (!T('frost') || c.name === 'Eisschemen') && !haelt || kopfT === 'helm') auge = 'glow'; { const p0 = q(-0.08, ay + (kopfT === 'haar' ? 0.08 : 0)); face = { x: p0[0], y: p0[1], hr: R, ex, noMouth: true, big }; }
+    // Beiwerk
+    if (extra === 'laterne') { const [x, y0] = hand(-1), y = y0; st(lineC(x - 1 * u, y - 14 * u, x + 1 * u, gy - 4 * u, 0.9 * u), HZ); st(bez(x - 1 * u, y - 14 * u, x - 5 * u, y - 16 * u, x - 6 * u, y - 11 * u, 0.7 * u, 0.6 * u), HZ); st(ell(x - 6 * u, y - 6 * u, 4 * u, 4.4 * u), T('glut') ? E : X, { flat: 0 }); st(ell(x - 6 * u, y - 5.6 * u, 2 * u, 2.4 * u), T('glut') ? X : WH, { over: [E, X], sep: false, flat: 1 }); st(rect(x - 9 * u, y - 11.5 * u, 6 * u, 1.6 * u), HZ); st(rect(x - 9 * u, y - 2 * u, 6 * u, 1.6 * u), HZ); }
+    if (extra === 'laub' && fein) for (const [x, y, a] of [[-15, 0.1, 0.4], [14, -0.3, 2.2], [-12, 0.7, 1.4], [16, 0.5, 0.2]]) st(leaf(cx + x * u, by + len * y, a, 6 * u, 1.8 * u), BL, { under: true });
+    if (extra === 'blaetter' && fein) for (const [x, y, a] of [[-19, -0.35, 0.4], [18, -0.5, 2.2], [-13, 0.65, 1.4], [17, 0.6, 0.2], [2, -1.05, 0.9]]) st(leaf(cx + x * u, by + len * y, a, 5.4 * u, 1.7 * u), i2(x), { under: true });
+    if (extra === 'blitz') for (const [x, y, d] of [[-0.9, 0.75, -1], [0.9, 0.7, 1]].concat(q3 === 2 ? [[-1.2, -0.7, -1], [1.2, -0.8, 1]] : [])) { const [a, b] = q(x, y); st(poly([a, b, a + d * 4 * u, b + 4.5 * u, a + d * 2 * u, b + 4.8 * u, a + d * 6 * u, b + 11 * u, a + d * 0.6 * u, b + 6 * u, a + d * 2 * u, b + 5.4 * u, a - d * 1.6 * u, b + 1 * u]), T('funke') ? (c.t1 === 'funke' ? X : X) : X, { flat: 1 }); }
+    if (extra === 'kette') for (const d of [-1, 1]) { const [x, y] = hand(d); for (let i = 0; i < 5; i++) st(ell(x + d * 1 * u, y + (4 + i * 3.6) * u, i % 2 ? 1 * u : 2 * u, 2.2 * u), WH, { flat: i % 2 ? 2 : 0 }); st(ell(x + d * 1 * u, y + 22 * u, 3 * u, 3 * u), A); }
+    if (extra === 'flocke' || extra === 'winter') { const fl = (x, y, r) => { if (!fein) return; for (let i = 0; i < 3; i++) { const a = i * Math.PI / 3 + 0.52; st(lineC(x - Math.cos(a) * r, y - Math.sin(a) * r, x + Math.cos(a) * r, y + Math.sin(a) * r, 0.5 * u), WH, { flat: 0, under: false }); } st(ell(x, y, r * 0.3, r * 0.3), X, { sep: false, flat: 1 }); }; for (const [x, y, r] of [[-17, -4, 3.4], [17, -9, 4], [18, 11, 2.8]].slice(0, 1 + q3)) fl(cx + x * u, by + y * u, r * u); if (extra === 'winter') { for (const [x, l1] of [[-0.6, 0.6], [-0.3, 0.95], [0, 1.25], [0.3, 0.95], [0.6, 0.6]]) st(pg(x - 0.13, -0.8, x + 0.13, -0.8, x * 1.25, -0.8 - l1), X); st(ell(...q(0, -0.88), 1.6 * u, 1.6 * u), WH, { flat: 0 }); for (let i = 0; i < 9; i++) st(ell(cx + (i - 4) * br * 0.3, by - 1 * u + Math.abs(i - 4) * 0.5 * u, 2.3 * u, 2.2 * u), WH, { flat: i % 2 ? 0 : 2, over: [M, A, L, WH] }); } }
+    if (extra === 'eis') for (let i = 0; i < 4 + q3; i++) { const a = -2.5 + i * 1.9 / (3 + q3), p0 = q(Math.cos(a) * 0.8, Math.sin(a) * 0.75); st(leaf(p0[0], p0[1], a, (7 + gz * 6) * u, 1.9 * u), X, { under: true }); }
+    if (extra === 'muschel') { for (const a of [-2.0, -1.57, -1.14]) st(leaf(...q(0.55, -0.55), a + 0.3, 6 * u, 1.9 * u), PK); st(ell(...q(0.55, -0.55), 1.5 * u, 1.4 * u), X, { flat: 1 }); }
+    if (extra === 'buch' && !B) { const x = cx, y = by + 9 * u; st(poly([x - 10 * u, y - 3 * u, x, y, x + 10 * u, y - 3 * u, x + 10 * u, y + 6 * u, x, y + 9 * u, x - 10 * u, y + 6 * u]), HZ); st(poly([x - 9 * u, y - 4.5 * u, x, y - 1 * u, x, y + 7 * u, x - 9 * u, y + 4 * u]), WH, { flat: 0 }); st(poly([x + 9 * u, y - 4.5 * u, x, y - 1 * u, x, y + 7 * u, x + 9 * u, y + 4 * u]), WH, { flat: 2 }); for (const [a, b] of [[-15, -9], [14, -12], [17, 1]]) st(star(x + a * u, y + b * u + 2 * u, 2.2 * u, 0.9 * u, 4, 0), X, { flat: 1 }); }
+    if (extra === 'fee' && !B) { for (const d of [-1, 1]) st(ell(...q(d * 0.62, -0.72), 2.2 * u, 2.1 * u), c.t1 === 'licht' ? X : PK, { flat: 0 }); st(star(...q(0, -0.95), 3 * u, 1.3 * u, 5, 0.3), X, { flat: 1 }); }
+    if (has('halo')) { const y = hy - R * 1.6; st(ell(hx, y, R * 0.75, 1.9 * u), X, { flat: 1 }); const inn = ell(hx, y, R * 0.75 - 1.8, Math.max(0.3, 1.9 * u - 1.6)); for (let i = 0; i < inn.length; i += 2) if (P.get(inn[i], inn[i + 1]) === X) P.set1(inn[i], inn[i + 1], 0, 0); }
+    head = { x: hx, y: hy, rx: R, ry: R };
+    function i2(x) { return x % 2 ? BL : PK; }
+  }
+  // ---------- Drachen ----------
+  function drachenNeu() {
+    const u = S, q3 = reif < 0 ? 2 : reif < 0.99 ? 1 : 2, st = (p, m, o) => P.stamp(p, m, o), fein = !opt.mini, det = fein && !B, n = c.name, meer = T('flut'), haube = n === 'Haubenzahn', glut = T('glut'), erz = T('erz');
+    const g = q3 === 2 ? 1 : 0.84, hipx = cx + 5 * u, hipy = gy - 13 * u * g, cx0 = cx - 1 * u, cy0 = gy - 26 * u * g, hr = 9.4 * u * g, cr = 8.4 * u * g, hx = cx0 - 6 * u * g, hy = cy0 - 19 * u * g, R = 7.4 * u * g * (q3 === 2 ? 1.1 : 1.15), k = kopfWerk(hx, hy, R, 0.04, BLICK[n] === 'stolz' ? 'ernst' : q3 === 1 ? 'frech' : 'wild'), { q, pg, e, bz } = k;
+    // Fluegel oder Flossen
+    const fluegel = (x, y, a0, a1, len, fern) => { const o = fern ? { flat: 2 } : undefined, ex = x + Math.cos(a0) * len * 0.5, ey = y + Math.sin(a0) * len * 0.5, sp = []; for (let i = 0; i < 4; i++) { const a = a0 + (a1 - a0) * i / 3, r = len * (0.68 - i * 0.05); sp.push([ex + Math.cos(a) * r, ey + Math.sin(a) * r]); } const pt = [x, y, ex, ey]; for (let i = 0; i < 4; i++) { pt.push(...sp[i]); const nx = i < 3 ? sp[i + 1] : [x + 1 * u, y + 8 * u]; pt.push((sp[i][0] + nx[0]) * 0.36 + ex * 0.28, (sp[i][1] + nx[1]) * 0.36 + ey * 0.28); } pt.push(x + 1 * u, y + 8 * u); st(poly(pt), A, o); for (const p of sp) st(lineC(ex, ey, p[0], p[1], 0.6 * u), meer ? X : M, { over: [A], sep: false, flat: fern ? 2 : 0 }); st(bez(x, y, (x + ex) / 2, (y + ey) / 2 - 1 * u, ex, ey, 2 * u, 1.3 * u), M, o); st(leaf(ex, ey + 1 * u, a0 - 0.5, 5 * u, 1.2 * u), WH, { flat: 0 }); };
+    const wl = (q3 === 2 ? 34 : 24) * u; if (!haube) { fluegel(cx0 + 3 * u, cy0 - 5 * u, -1.42, -0.45, wl * 0.9, true); fluegel(cx0 + 5 * u, cy0 - 3 * u, -0.98, 0.15, wl, false); }
+    // Schweif
+    st(cat(bez(hipx + 2 * u, hipy + 3 * u, hipx + 15 * u, gy + 1 * u, hipx + 20 * u * g, gy - 8 * u, 5 * u * g, 2.2 * u), bez(hipx + 20 * u * g, gy - 8 * u, hipx + 23 * u * g, gy - 14 * u, hipx + 18 * u * g, gy - 17 * u, 2.2 * u, 1.2 * u)), M); const ex = hipx + 18 * u * g, ey = gy - 17 * u; if (glut) flame(ex, ey + 2 * u, 9 * u); else if (meer) for (const a of [-2.6, -1.8, -1.0]) st(leaf(ex, ey + 1 * u, a, 11 * u, 2.8 * u), A); else if (erz) st(star(ex, ey, 5 * u, 2.4 * u, 6, 0.2), WH, { flat: 2 }); else st(leaf(ex, ey + 2 * u, -1.8, 9 * u, 3 * u), X);
+    // fernes Bein und ferner Arm
+    const bein = (x, fern) => { const o = fern ? { flat: 2 } : undefined; st(bez(x, hipy + 1 * u, x + 1 * u, hipy + 7 * u, x - 1 * u, gy - 3 * u, 5.6 * u * g, 3 * u * g), M, o); st(ell(x - 3 * u, gy - 1.9 * u, 5.4 * u * g, 2.2 * u), M, o); for (let i = 0; i < 3; i++) st(poly([x + (-8 + i * 3) * u * g, gy - 2.4 * u, x + (-5.8 + i * 3) * u * g, gy - 2.4 * u, x + (-8 + i * 3) * u * g, gy]), WH, { flat: 0 }); };
+    const arm = (d, fern) => { const o = fern ? { flat: 2 } : undefined, x = cx0 + d * cr * 0.6, y = cy0 + 1 * u, fx = x - (d < 0 ? 8 : 5) * u * g, fy = y + (d < 0 ? 5 : 8) * u * g; st(cat(bez(x, y, x + 1 * u, y + 6 * u, x - 2 * u, y + 7 * u, 2.6 * u * g, 2 * u * g), bez(x - 2 * u, y + 7 * u, (x + fx) / 2, y + 7 * u, fx, fy, 2 * u * g, 1.9 * u * g)), M, o); for (let i = -1; i <= 1; i++) st(poly([fx + 1 * u, fy + (i * 1.7 - 0.9) * u, fx + 1 * u, fy + (i * 1.7 + 0.9) * u, fx - 4.4 * u, fy + i * 2.4 * u]), WH, { flat: 0 }); };
+    bein(hipx - 6 * u * g, true); arm(-0.6, true);
+    // Rueckenstacheln, Rumpf, Hals
+    const zack = (x, y, a, l1) => { if (glut) flame(x + 1 * u, y + 2 * u, l1 * 0.9 * u); else st(meer ? leaf(x, y, a, l1 * u, l1 * 0.26 * u) : poly([x - 2 * u, y + 1 * u, x + 2.4 * u, y + 2 * u, x + Math.cos(a) * l1 * u, y + Math.sin(a) * l1 * u]), meer ? A : erz ? WH : X, erz ? { flat: 2 } : undefined); };
+    for (const [x, y, a, l1] of [[hx + R * 0.9, hy + 1 * u, -0.5, 7], [hx + R * 1.0, hy + 8 * u * g, -0.3, 8], [cx0 + 6 * u * g, cy0 - 7 * u * g, -0.6, 8], [hipx + hr * 0.75, hipy - 5 * u * g, -0.5, 7]]) zack(x, y, a, l1);
+    if (haube) { st(poly([hx + 1 * u, hy - 7 * u, hx - 13 * u, hy + 2 * u, hx - 14 * u, hy + 12 * u, hx - 2 * u, hy + 23 * u, hx + 14 * u, hy + 22 * u, hx + 20 * u, hy + 10 * u, hx + 17 * u, hy - 1 * u]), M); st(poly([hx + 1 * u, hy - 4 * u, hx - 10 * u, hy + 3 * u, hx - 11 * u, hy + 11 * u, hx - 1 * u, hy + 20 * u, hx + 12 * u, hy + 19 * u, hx + 17 * u, hy + 10 * u, hx + 14 * u, hy + 1 * u]), A, { over: [M], sep: false }); if (fein) for (const d of [-1, 1]) { st(ell(hx + 3 * u + d * 10.5 * u, hy + 8 * u, 3 * u, 3.4 * u), X, { flat: 0 }); st(ell(hx + 3 * u + d * 10.5 * u, hy + 8 * u, 1.3 * u, 1.6 * u), BK, { sep: false, flat: 1 }); } }
+    st(bez(hipx, hipy, (hipx + cx0) / 2 + 1 * u, (hipy + cy0) / 2, cx0, cy0, hr, cr), M); st(bez(cx0, cy0 - 2 * u, cx0 + 5 * u * g, hy + 9 * u * g, hx + R * 0.3, hy + 1 * u, cr * 0.74, R * 0.6), M);
+    if (!B) { st(cat(bez(hipx - hr * 0.45, hipy + 3 * u, hipx - hr * 0.7, (hipy + cy0) / 2, cx0 - cr * 0.4, cy0, hr * 0.62, cr * 0.6), bez(cx0 - cr * 0.4, cy0 - 1 * u, cx0 + 0.5 * u, hy + 11 * u * g, hx + R * 0.05, hy + R * 0.8, cr * 0.46, R * 0.32)), L, { over: [M], sep: false }); if (fein) for (let i = 0; i < 11; i++) { const t = i / 10, x = hipx - hr * 0.5 + (hx - hipx + hr * 0.5) * t, y = hipy + 7 * u + (hy + R - hipy - 5 * u) * t; st(lineC(x - 9 * u, y - 0.6 * u, x + 8 * u, y + 0.8 * u, 0), L, { over: [L], sep: false, flat: 2 }); } }
+    body = { x0: cx0 - cr, x1: hipx + hr, y0: cy0 - cr, y1: gy }; bein(hipx + 1 * u, false); arm(0.15, false);
+    // Kopf mit Schnauze, Hoernern und Maul
+    const krone = n === 'Tiefenkron'; for (const [x0, fern] of [[-0.15, 1], [0.45, 0]]) st(bz(x0, -0.55, x0 + 0.75, -1.05, x0 + (q3 === 2 ? 1.35 : 0.95), -1.5 - (q3 === 2 ? 0.45 : 0), 0.24, 0.05), glut ? E : WH, fern ? { flat: 2 } : undefined); if (meer) for (const a of [-0.35, 0.05, 0.45]) st(leaf(...q(0.6, 0.05), a, R * 1.3, R * 0.3), A);
+    st(pg(-0.2, 0.35, -1.55, 0.72, -1.5, 0.95, -0.1, 0.98, 0.5, 0.6), M, { flat: 2 }); if (!B) st(pg(-0.3, 0.45, -1.5, 0.62, -1.4, 0.8, -0.2, 0.72), PK, { sep: false, flat: 0 }); st(cat(e(0.08, -0.05, 0.92, 0.78), pg(-0.2, -0.55, -1.35, 0.0, -1.62, 0.22, -1.55, 0.58, -0.2, 0.55)), M); if (!B) for (const x of [-1.35, -1.0, -0.65]) st(pg(x - 0.1, 0.5, x + 0.1, 0.5, x, 0.76), WH, { flat: 0 }); if (det) P.set(...q(-1.42, 0.2), BK, 1);
+    st(cat(bz(-0.75, -0.42, -0.35, -0.62, 0.35, -0.5, 0.1, 0.16)), M); if (n === 'Drakonos' || n === 'Tiefenahn') st(pg(0.0, 0.75, 0.6, 0.75, 0.1, 1.35), WH, { flat: 0 }); if (krone) { for (const [x, l1] of [[-0.42, 0.7], [-0.05, 1.0], [0.32, 0.75]]) st(pg(x - 0.17, -0.6, x + 0.17, -0.6, x, -0.6 - l1), GO); st(pg(-0.6, -0.72, 0.55, -0.72, 0.55, -0.48, -0.6, -0.48), GO, { flat: 0 }); st(e(-0.05, -0.62, 0.1, 0.1), PK, { sep: false, flat: 1 }); }
+    if (glut) flame(...q(0.15, -0.5), 6 * u);
+    head = { x: hx, y: hy, rx: R, ry: R }; const p0 = q(-0.3, -0.14); face = { x: p0[0], y: p0[1], hr: R * 1.15, single: true }; if (B) auge2 = { x: p0[0], y: p0[1], hr: R * 1.15 };
+  }
+  // ---------- Haifuerst ----------
+  function haiNeu() {
+    const u = S * 1.06, st = (p, m, o) => P.stamp(p, m, o), fein = !opt.mini, y = gy - 24 * u, x = cx, kn = (t) => [x - 22 * u + t * 42 * u, y + Math.sin(t * 2.6 + 0.4) * -5 * u + 3 * u];
+    st(poly([...kn(0.97), x + 31 * u, y - 19 * u, x + 26 * u, y - 5 * u, x + 30 * u, y + 7 * u]), A); st(poly([x - 1 * u, y - 7 * u, x + 8 * u, y - 24 * u, x + 13 * u, y - 23 * u, x + 13 * u, y - 5 * u]), A); if (fein) for (let i = 0; i < 3; i++) st(lineC(x + (4 + i * 3) * u, y - 8 * u, x + (8 + i * 1.4) * u, y - 20 * u, 0.4 * u), X, { over: [A], sep: false, flat: 0 }); st(poly([x + 2 * u, y + 5 * u, x + 13 * u, y + 17 * u, x + 10 * u, y + 4 * u]), A, { flat: 2 });
+    const o = [], n = [9, 11, 10.4, 7.6, 4.6, 2.4]; for (let i = 0; i <= 40; i++) { const t = i / 40, [a, b] = kn(t), f0 = t * 5, i0 = Math.min(4, Math.floor(f0)), r = n[i0] + (n[i0 + 1] - n[i0]) * (f0 - i0); o.push(...ell(a, b, r * u, r * u)); } st(cat(o, poly([x - 22 * u, y - 5 * u, x - 34 * u, y + 0 * u, x - 32 * u, y + 5 * u, x - 20 * u, y + 9 * u])), M);
+    if (!B) st(poly([x - 32 * u, y + 5 * u, x - 20 * u, y + 5 * u, x - 6 * u, y + 5 * u, x + 10 * u, y + 0 * u, x + 16 * u, y + 2 * u, x, y + 13 * u, x - 18 * u, y + 16 * u]), L, { over: [M], sep: false }); st(poly([x - 25 * u, y + 4 * u, x - 9 * u, y + 5 * u, x - 13 * u, y + 11 * u, x - 21 * u, y + 11 * u]), BK, { flat: 1 }); st(ell(x - 16 * u, y + 9.5 * u, 4 * u, 1.6 * u), PK, { over: [BK], sep: false, flat: 0 }); for (let i = 0; i < 5; i++) st(poly([x + (-24 + i * 3) * u, y + 4.2 * u, x + (-21.4 + i * 3) * u, y + 4.4 * u, x + (-22.7 + i * 3) * u, y + 7.4 * u]), WH, { flat: 0 }); for (let i = 0; i < 3; i++) st(poly([x + (-19.6 + i * 2.8) * u, y + 11 * u, x + (-17.2 + i * 2.8) * u, y + 11 * u, x + (-18.4 + i * 2.8) * u, y + 8.4 * u]), WH, { flat: 0 });
+    if (fein) for (let i = 0; i < 3; i++) st(bez(x + (-5 + i * 2.6) * u, y - 4 * u, x + (-7 + i * 2.6) * u, y, x + (-5 + i * 2.6) * u, y + 4 * u, 0.4 * u, 0.4 * u), M, { over: [M, L], sep: false, flat: 3 }); st(poly([x - 4 * u, y + 7 * u, x + 6 * u, y + 7 * u, x + 3 * u, y + 22 * u, x - 2 * u, y + 19 * u]), A); if (fein && !B) st(bez(x - 21 * u, y - 7 * u, x - 18 * u, y - 4 * u, x - 21 * u, y + 0 * u, 0.4 * u, 0.3 * u), L, { sep: false, flat: 1 });
+    for (const [a, b, r] of [[-30, -13, 2], [-26, -19, 1.4], [-34, -20, 1.6]]) st(ell(x + a * u * 0.95, y + b * u, r * u, r * u), WH, { flat: 0 }); body = { x0: x - 26 * u, x1: x + 20 * u, y0: y - 11 * u, y1: y + 13 * u }; head = { x: x - 20 * u, y, rx: 9 * u, ry: 9 * u }; face = { x: x - 19.5 * u, y: y - 2.5 * u, hr: 9.5 * u, single: true }; if (B) auge2 = { x: face.x, y: face.y, hr: face.hr };
+  }
+  // ---------- Vierbeiner ----------
+  function vierbeiner() {
+    const [tier, gangN] = VIER_ART[c.name] || ['wolf', 'steh'], a = TIERART[tier], q3 = reif < 0 ? 2 : reif === 0 ? 0 : reif < 0.99 ? 1 : 2, gross = q3 / 2, fein = !opt.mini;
+    const R = a.R * S * f.hw, d = a.d * S * f.bh, l = a.l * S * f.bw * (q3 === 0 ? 0.84 : 1), lw = Math.max(1.1, a.w * S), beinK = [0.74, 0.96, 1.06][q3], blick = BLICK[c.name], freund = q3 === 0 || (q3 === 2 && blick === 'freundlich'), wild = q3 === 2 && !blick;
+    const liegt = gangN === 'lieg', sitzt = gangN === 'sitz' || gangN === 'heul', g = GANG[gangN] || GANG.steh, u = S;
+    const st = (pts, m, o) => P.stamp(pts, m, o), mx = cx + 5 * S;
+    // Rumpfpunkte
+    const bh = a.b * S * beinK * g.k; let hin = [mx + l * 0.72, gy - bh - d * 0.72 - g.r * u], bru = [mx - l * 0.68, gy - bh - d * 0.8 - g.c * u], rh = d * (tier === 'wolf' || tier === 'katze' || tier === 'loewe' ? 0.84 : 0.96), rb = d * (tier === 'wolf' || tier === 'loewe' || tier === 'widder' ? 1.08 : 1);
+    if (sitzt) { hin = [mx + l * 0.42, gy - rh * 0.98]; bru = [mx - l * 0.3, gy - bh * 0.95 - d * 1.25]; }
+    if (liegt) { hin = [mx + l * 0.78, gy - rh * 0.92]; bru = [mx - l * 0.55, gy - rb * 1.12]; }
+    const pfote = (x, y, m, o) => { if (a.huf) { st(poly([x - lw * 0.85, y - 2.6 * Z, x + lw * 0.85, y - 2.6 * Z, x + lw * 1.05, y, x - lw * 1.45, y]), BK, { flat: 1 }); } else { st(ell(x - lw * 0.45, y - 1.5 * Z, lw * 1.35, 1.6 * Z), m, o); if (fein && !B && lw > 2.4) for (const e of [-0.95, -0.1]) P.set1(x + lw * e - lw * 0.4, y - 1 * Z, M, 3); } };
+    const socke = tier === 'fuchs' ? A : tier === 'marder' ? A : M;
+    // ein Bein mit Gelenk: vorn knickt es nach vorn, hinten nach hinten
+    const bein = (nah, vorn, x, y, fx, hoch) => {
+      const o = nah ? undefined : { flat: 2 }, fy = gy - hoch * u * (g === GANG.sprung ? 1.35 : 1), kx = vorn ? (x + fx) / 2 - (hoch ? 2.2 * u : 0.4 * u) : x + (fx - x) * 0.55 + (a.huf ? 2.2 : 2.6) * u, ky = y + (fy - y) * (vorn ? 0.5 : 0.56), r0 = lw * (vorn ? 1.25 : 1.7), r1 = lw * (a.huf ? 0.62 : 0.84);
+      st(cat(bez(x, y, (x + kx) / 2 + (vorn ? 0 : -1.4 * u), (y + ky) / 2, kx, ky, r0, r1 * 1.12), lineC(kx, ky, fx, fy - 1.8 * Z, r1)), M, o);
+      if (socke !== M) st(lineC(kx, ky + (fy - ky) * 0.35, fx, fy - 1.8 * Z, r1 + 0.6), socke, { over: [M], sep: false, flat: nah ? 0 : 2 });
+      pfote(fx, fy, socke, o);
+    };
+    // ---- Schweif
+    const sx = hin[0] + rh * 0.72, sy = hin[1] - rh * 0.25, sl = (tier === 'marder' ? 11 : 12) * S;
+    const buschig = (len, dick, spitze, steil) => { const ex = sx + len * (steil ? 0.45 : 0.95), ey = sy - len * (steil ? 1.15 : 0.55); st(bez(sx - 2 * u, sy + 1 * u, sx + len * 0.85, sy + len * (steil ? 0.25 : 0.32), ex, ey, dick * 0.45, dick), M); st(leaf(ex - 1 * u, ey + dick * 0.6, steil ? -2.0 : -1.0, dick * 2.1, dick * 0.85), spitze, { sep: false }); return [ex, ey]; };
+    if (tier === 'fuchs') { if (T('glut') && q3 === 2) { const [ex, ey] = buschig(15 * S, 5 * S, E); flame(ex + 2 * u, ey + 2 * u, 9 * S); } else buschig([11, 14, 16][q3] * S, [3.4, 4.4, 5.2][q3] * S, c.t1 === 'frost' ? X : L, gangN === 'stolz'); }
+    else if (tier === 'wolf') { const e = buschig([9, 12, 14][q3] * S, [2.4, 3.4, 4][q3] * S, c.t1 === 'glut' ? E : L, freund && q3 === 2); if (c.name === 'Jaulwolf' && fein && !B) for (const k of [1, 2]) st(bez(e[0] + (4 + k * 2.5) * u, e[1] - 4 * u, e[0] + (6 + k * 2.5) * u, e[1] - 1 * u, e[0] + (4 + k * 2.5) * u, e[1] + 2 * u, 0, 0), BK, { under: true, flat: 1 }); }
+    else if (tier === 'stinktier') { const n = [9, 0, 17][q3] * S; st(bez(sx - 1 * u, sy + 1 * u, sx + n * 0.75, sy - n * 0.1, sx + n * 0.25, sy - n * 1.15, 2.4 * S, [3.4, 0, 6][q3] * S), M); st(bez(sx, sy - 0.5 * u, sx + n * 0.7, sy - n * 0.15, sx + n * 0.25, sy - n * 1.2, 0.9 * S, [1.5, 0, 2.8][q3] * S), WH, { over: [M], sep: false }); if (q3 === 2) st(ell(sx - n * 0.08, sy - n * 1.3, 4 * S, 3.4 * S), M); }
+    else if (tier === 'loewe') { st(bez(sx - 1 * u, sy, sx + 9 * S, sy + 6 * S, sx + 10 * S, sy - 6 * S, 1.2 * S, 0.9 * S), M); st(leaf(sx + 10 * S, sy - 4 * S, -1.4, 8 * S, 3 * S), X); }
+    else if (tier === 'katze' || tier === 'tiger') { const n = sl * (tier === 'tiger' ? 0.95 : 1.1) * [0.8, 1, 1.15][q3], hoch = sitzt ? 0.2 : 1; st(cat(bez(sx - 1 * u, sy, sx + n * 0.75, sy + n * 0.45, sx + n * 0.8, sy - n * 0.35 * hoch, 1.5 * S, 1.3 * S), bez(sx + n * 0.8, sy - n * 0.35 * hoch, sx + n * 0.82, sy - n * (0.85 * hoch), sx + n * 0.45, sy - n * 0.85 * hoch, 1.3 * S, 1.1 * S)), M); st(ell(sx + n * 0.45, sy - n * 0.85 * hoch, 1.7 * S, 1.6 * S), A); if (c.name === 'Finsterfell' || c.name === 'Samtpfot') for (let i = 0; i < 3; i++) st(bez(sx + n * 0.55, sy - n * 0.7 * hoch, sx + n * (0.9 + i * 0.12), sy - n * (0.9 * hoch + i * 0.05), sx + n * (0.75 + i * 0.2), sy - n * (1.25 * hoch - i * 0.22), 1.4 * S, 0.5), A, { under: true }); }
+    else if (tier === 'widder') st(ell(sx + 1 * u, sy + 2 * u, 3.2 * S, 3 * S), L);
+    else if (tier === 'hirsch' || tier === 'ziege') st(leaf(sx - 2 * u, sy, gangN === 'stolz' ? -1.0 : -0.4, 6.5 * S, 2 * S), L);
+    else if (tier === 'schwein') tail('ringel', sx - 1 * u, sy, 6.5 * S, 1);
+    else if (tier === 'elefant' || tier === 'nashorn') { st(bez(sx - 1 * u, sy, sx + 4 * S, sy + 2 * S, sx + 3.5 * S, sy + 8 * S, 1 * S, 0.7 * S), M); st(ell(sx + 3.5 * S, sy + 8.5 * S, 1.4 * S, 2 * S), A); }
+    else tail(tier === 'luchs' || tier === 'baer' ? 'stummel' : schweif, sx - 1 * u, sy, sl * 0.95, 1);
+    // ---- ferne Beine, Rumpf, nahe Beine
+    const vf = bru[0] - rb * 0.05, hf = hin[0] + rh * 0.05;
+    if (sitzt) {
+      bein(false, true, bru[0] - 3 * u, bru[1] + rb * 0.3, bru[0] - 4.5 * u, 0);
+      st(bez(hin[0], hin[1], hin[0] - 1 * u, (hin[1] + bru[1]) / 2, bru[0], bru[1], rh * 1.02, rb * 0.86), M);
+      if (!B) st(bez(bru[0] - rb * 0.55, bru[1] - rb * 0.1, bru[0] - rb * 0.6, bru[1] + rb * 0.8, bru[0] + 0.5 * u, gy - rh * 0.7, rb * 0.42, rb * 0.36), L, { over: [M], sep: false });
+      st(ell(hin[0] + rh * 0.12, gy - rh * 0.72, rh * 0.86, rh * 0.72), M); st(ell(hin[0] - rh * 0.5, gy - 1.6 * Z, lw * 2, 1.7 * Z), socke);
+      bein(true, true, bru[0] + 1.5 * u, bru[1] + rb * 0.4, bru[0] + 0.5 * u, 0);
+    } else if (liegt) {
+      st(ell(bru[0] - rb * 1.0, gy - 1.9 * Z, 6 * S, 1.9 * Z), M, { flat: 2 });
+      st(bez(hin[0], hin[1], (hin[0] + bru[0]) / 2, hin[1] - 0.5 * u, bru[0], bru[1], rh * 0.95, rb), M);
+      if (!B) st(ell((hin[0] + bru[0]) / 2, gy - 1.2 * Z, l * 0.75, 1.9 * Z), L, { over: [M], sep: false, flat: 2 });
+      st(ell(hin[0] - 0.5 * u, gy - rh * 0.62, rh * 0.85, rh * 0.62), M); st(ell(hin[0] - rh * 0.9, gy - 1.6 * Z, lw * 1.9, 1.7 * Z), socke);
+      st(cat(ell(bru[0] - rb * 0.1, gy - rb * 0.5, lw * 1.5, rb * 0.5), ell(bru[0] - rb * 0.85, gy - 1.9 * Z, 6.5 * S, 2 * Z)), M); if (a.huf) st(ell(bru[0] - rb * 0.85 - 5.6 * S, gy - 1.6 * Z, 1.6 * S, 1.7 * Z), BK, { flat: 1 });
+    } else {
+      bein(false, true, vf - 1.5 * u, bru[1] + rb * 0.35, vf - 1.5 * u + g.f[1][0] * u, g.f[1][1]); bein(false, false, hf + 1.5 * u, hin[1] + rh * 0.25, hf + 1 * u + g.f[3][0] * u, g.f[3][1]);
+      st(bez(hin[0], hin[1], (hin[0] + bru[0]) / 2, (hin[1] + bru[1]) / 2 + (tier === 'wolf' || tier === 'fuchs' || tier === 'katze' ? -1.2 : 0.8) * u, bru[0], bru[1], rh, rb), M);
+      if (!B) st(bez(hin[0] - rh * 0.2, hin[1] + rh * 0.86, (hin[0] + bru[0]) / 2, (hin[1] + bru[1]) / 2 + d * 0.88, bru[0] - rb * 0.3, bru[1] + rb * 0.72, d * 0.2, d * 0.42), L, { over: [M], sep: false, flat: 0 });
+    }
+    // ---- Fellzeichnung auf dem Rumpf
+    const ruecken = (t) => [hin[0] + (bru[0] - hin[0]) * t, hin[1] + (bru[1] - hin[1]) * t, rh + (rb - rh) * t];
+    if (fein) {
+      if (tier === 'tiger') for (let i = 0; i < 5; i++) { const [x, y, r] = ruecken(-0.15 + i * 0.27); st(poly([x - 1.3 * u, y - r - 1, x + 1.5 * u, y - r - 1, x + 0.6 * u, y - r * 0.1 + (i % 2) * r * 0.35]), A, { over: [M], keepSh: true }); }
+      if (tier === 'stinktier') st(bez(hin[0] + rh, hin[1] - rh * 0.5, (hin[0] + bru[0]) / 2, hin[1] - rh * 1.15, bru[0] - rb * 0.6, bru[1] - rb * 0.6, 2 * S, 1.6 * S), WH, { over: [M], sep: false, flat: 0 });
+      if (tier === 'hirsch') { const rr = mulberry(c.fseed ^ 9), n = q3 ? 7 : 9; for (let i = 0; i < n; i++) { const [x, y, r] = ruecken(-0.1 + i / n * 0.95); st(ell(x, y - r * (0.15 + rr() * 0.5), 1.1 * S, 1.0 * S), T('traum') ? X : L, { over: [M], sep: false, flat: 1 }); } }
+      if (tier === 'hund') st(ell(...ruecken(0.35).slice(0, 1), hin[1] - rh * 0.35, l * 0.42, rh * 0.6), A, { over: [M], keepSh: true });
+      if (tier === 'nashorn' && !sitzt) for (const t of [0.18, 0.78]) { const [x, y, r] = ruecken(t); st(bez(x, y - r, x + 2.2 * u, y, x - 0.5 * u, y + r * 0.8, 0.4, 0.4), M, { over: [M], sep: false, flat: 5 }); }
+      if (tier === 'luchs') { const rr = mulberry(c.fseed ^ 3); for (let i = 0; i < 9; i++) { const [x, y, r] = ruecken(-0.1 + i / 9); st(ell(x, y - r * (0.1 + rr() * 0.6), 1.2 * S, 0.9 * S), A, { over: [M], keepSh: true }); } }
+      if (tier === 'marder') st(bez(bru[0] - rb * 0.7, bru[1], bru[0] - rb * 0.6, bru[1] + rb * 0.6, bru[0], bru[1] + rb * 0.8, 2 * S, 1.6 * S), L, { over: [M], sep: false });
+    }
+    if (tier === 'widder') { const rr = mulberry(c.fseed ^ 5); for (let i = 0; i < 13; i++) { const [x, y, r] = ruecken(-0.12 + (i % 7) * 0.19), v = (i < 7 ? -0.6 : 0.02) + rr() * 0.22; st(ell(x + (i < 7 ? 0 : 2 * u) + rr() * 2 * u, y + r * v, (3.4 + rr() * 2) * S, (3.1 + rr() * 1.2) * S), L); } }
+    if (!sitzt && !liegt) { bein(true, false, hf - 1.5 * u, hin[1] + rh * 0.35, hf - 1.5 * u + g.f[2][0] * u, g.f[2][1]); bein(true, true, vf + 2 * u, bru[1] + rb * 0.4, vf + 2 * u + g.f[0][0] * u, g.f[0][1]); }
+    body = { x0: bru[0] - rb, x1: hin[0] + rh, y0: Math.min(bru[1] - rb, hin[1] - rh), y1: gy };
+    // ---- Hals und Kopf
+    const ga = sitzt || liegt ? { o: gangN === 'heul' ? [3.5, 2, 0.72] : [0.5, liegt ? 2.5 : 1.5, 0] } : g, W = ga.o[2], hx = bru[0] - R * 0.62 - 1.5 * u + ga.o[0] * u, hy = bru[1] - R * 0.68 - (a.h * beinK + ga.o[1]) * u, cw = Math.cos(W), sw = Math.sin(W);
+    st(bez(bru[0] - 0.5 * u, bru[1], (bru[0] + hx) / 2 + 1.5 * u, (bru[1] + hy) / 2, hx + R * 0.25, hy + R * 0.25, rb * 0.78, tier === 'hirsch' || tier === 'ziege' ? R * 0.5 : R * 0.72), M);
+    if (!B && (tier === 'wolf' || tier === 'fuchs' || tier === 'hirsch')) st(bez(hx + R * 0.05, hy + R * 0.75, bru[0] - rb * 0.6, (bru[1] + hy) / 2 + 1 * u, bru[0] - rb * 0.6, bru[1] + rb * 0.4, R * 0.42, rb * 0.36), L, { over: [M], sep: false });
+    neck = { x: (hx + bru[0]) / 2, y: (hy + R * 0.7 + bru[1]) / 2, w: R * 0.6 };
+    const q = (a1, b1) => [hx + (a1 * cw - b1 * sw) * R, hy + (-a1 * sw * -1 + b1 * cw) * R];                  // Kopfkoordinaten: links ist vorn
+    const pg = (...v) => { const o = []; for (let i = 0; i < v.length; i += 2) o.push(...q(v[i], v[i + 1])); return poly(o); };
+    const e = (a1, b1, ra, rb1) => { const v = []; for (let i = 0; i < 24; i++) { const t = i / 24 * Math.PI * 2; v.push(a1 + Math.cos(t) * ra, b1 + Math.sin(t) * rb1); } return pg(...v); };
+    const bz = (a0, b0, a1, b1, a2, b2, r0, r1) => bez(...q(a0, b0), ...q(a1, b1), ...q(a2, b2), r0 * R, r1 * R);
+    const innen = { over: [M], sep: false, flat: 0 }, det = fein && !B;
+    const hinten = [];                                                                       // Rueckansicht: Ohren und Maehne liegen vor dem Kopf
+    const ohrSpitz = (a1, b1, len, br, neig, spitze) => { if (B && !hinten.zu) hinten.push(() => ohrSpitz(a1 * 0.9, b1 + 0.3, len, br * 1.1, neig, spitze)); st(pg(a1 - br, b1 + 0.2, a1 + br, b1 + 0.22, a1 + neig, b1 - len), M, hinten.zu ? { sep: false } : undefined); if (det) st(pg(a1 - br * 0.5, b1 + 0.1, a1 + br * 0.5, b1 + 0.1, a1 + neig * 0.9, b1 - len * 0.72), PK, { over: [M], sep: false, flat: 0 }); if (spitze) st(pg(a1 + neig - br * 0.45, b1 - len * 0.55, a1 + neig + br * 0.45, b1 - len * 0.55, a1 + neig * 1.02, b1 - len * 1.04), A, { over: [M, PK], sep: false }); };
+    const ohrRund = (a1, b1, r) => { if (B && !hinten.zu) hinten.push(() => ohrRund(a1 * 0.92, b1 + 0.22, r)); st(e(a1, b1, r, r), M); if (det) st(e(a1, b1 + r * 0.12, r * 0.52, r * 0.52), PK, { over: [M], sep: false, flat: 0 }); };
+    const nas = (a1, b1, ra, rb1, m) => { if (B) return; st(e(a1, b1, ra, rb1), m || BK, { sep: false, flat: 1 }); if (fein) P.set1(...q(a1 - ra * 0.3, b1 - rb1 * 0.4), WH, 2); };
+    // Maul unter der Nase: a1,b1 Mitte, w Breite. Freundlich lacht es, wild zeigt es Zaehne
+    const maul = (a1, b1, w) => {
+      if (!det) return; const li = (x0, y0, x1, y1) => st(lineC(...q(x0, y0), ...q(x1, y1), 0), BK, { over: [M, L, A], sep: false, flat: 1 });
+      if (freund) { st(pg(a1 - w, b1, a1 + w * 1.1, b1 - 0.04, a1 + w * 0.7, b1 + w * 0.72, a1 - w * 0.5, b1 + w * 0.76), BK, { sep: false, flat: 1 }); st(e(a1 + w * 0.05, b1 + w * 0.5, w * 0.45, w * 0.24), PK, { over: [BK], sep: false, flat: 0 }); }
+      else { li(a1 - w, b1 + 0.02, a1 - w * 0.3, b1 + 0.09); li(a1 - w * 0.3, b1 + 0.09, a1 + w, b1 - 0.05); if (wild || tier === 'tiger') for (const z of [-0.65, 0.45]) st(pg(a1 + w * z - 0.07, b1 + 0.05, a1 + w * z + 0.07, b1 + 0.05, a1 + w * z, b1 + 0.26), WH, { sep: false, flat: 0 }); }
+    };
+    // Maehnen hinter dem Kopf
+    const maehne = (kl) => { const m1 = c.t1 === 'glut' ? E : c.t1 === 'licht' ? X : A, m2 = c.t1 === 'glut' ? X : c.t1 === 'licht' ? E : A; for (const [n, len, m, br] of [[15, 1.05, m1, 0.3], [12, 0.72, m2, 0.24]]) for (let i = 0; i < n; i++) { const t = -2.75 + i * 4.5 / (n - 1), p0 = q(0.12 + Math.cos(t) * 0.55 * kl, 0.05 + Math.sin(t) * 0.55 * kl); st(leaf(p0[0], p0[1], t + W * 0.8, R * (0.45 + len) * (i % 2 ? 1 : 0.88) * (0.5 + kl * 0.5), R * br), m, { sep: true }); } };
+    if (has('maehne')) maehne(1);
+    let ex = 0.4, fxA = -0.12, fyA = -0.08, gAuge = 1;
+    if (tier === 'katze' || tier === 'luchs') {
+      const schlank = c.name === 'Wachkatz' || c.name === 'Sphinxa', lu = tier === 'luchs' || c.name === 'Schnurr' || c.name === 'Samtpfot', len = schlank ? 1.05 : 0.78;
+      ohrSpitz(-0.52, -0.6, len, 0.34, -0.22); ohrSpitz(0.55, -0.58, len, 0.38, 0.24);
+      if (lu) for (const d1 of [-1, 1]) st(bz(0.02 + d1 * 0.74, -0.55 - len * 0.85, 0.02 + d1 * 0.8, -1.65, 0.02 + d1 * 0.98, -1.8, 0.09, 0.02), A);
+      if (tier === 'luchs') st(pg(0.5, 0, 1.28, 0.42, 0.98, 0.62, 1.12, 0.95, 0.72, 0.9, 0.2, 0.7), L); if (tier === 'luchs') st(pg(-0.6, 0.1, -1.12, 0.55, -0.85, 0.66, -0.85, 0.98, -0.45, 0.8), L);
+      st(cat(e(0, -0.08, schlank ? 0.92 : 1.02, 0.84), e(-0.42, 0.32, 0.5, 0.42), e(0.42, 0.32, schlank ? 0.4 : 0.52, 0.42)), M);
+      if (!B) { st(cat(e(-0.44, 0.46, 0.28, 0.22), e(-0.06, 0.46, 0.3, 0.23), e(-0.25, 0.64, 0.2, 0.14)), L, innen); nas(-0.26, 0.28, 0.13, 0.09, det ? PK : BK); }
+      if (det) { for (const v of [0.42, 0.56]) { st(lineC(...q(0.34, v), ...q(1.12, v - 0.1 + (v - 0.42) * 1.6), 0), WH, { flat: 2, sep: false }); st(lineC(...q(-0.72, v), ...q(-1.3, v - 0.06 + (v - 0.42) * 1.6), 0), WH, { flat: 2, sep: false }); } for (const z of [-0.2, 0, 0.2]) st(pg(z - 0.05, -0.9, z + 0.07, -0.9, z * 0.7, -0.5), A, { over: [M], keepSh: true }); }
+      maul(-0.24, 0.52, 0.2);
+      if (ohr === 'horn') { const n = [0.45, 0.95, 1.35][q3]; for (const d1 of [-1, 1]) st(bz(d1 * 0.28, -0.7, d1 * 0.55, -0.9 - n * 0.7, d1 * (0.5 + n * 0.45) + 0.1, -0.85 - n, 0.15, 0.04), WH); }
+      if (schlank && q3 === 2 && det) { st(pg(-0.95, -0.55, 0.95, -0.55, 0.88, -0.72, -0.88, -0.72), X, { over: [M, A], sep: false, flat: 1 }); st(e(-0.12, -0.7, 0.16, 0.2), E, { sep: true, flat: 1 }); }
+      fyA = -0.06; gAuge = 1.08;
+    } else if (tier === 'tiger' || tier === 'loewe') {
+      ohrRund(-0.68, -0.72, 0.3); ohrRund(0.7, -0.7, 0.32);
+      if (tier === 'tiger' && q3) { st(pg(0.45, 0.05, 1.05 + gross * 0.28, 0.35, 0.95, 0.55, 1.05 + gross * 0.2, 0.92, 0.6, 1.0, 0.1, 0.8), L); st(pg(-0.6, 0.15, -1.0 - gross * 0.22, 0.5, -0.86, 0.66, -0.88 - gross * 0.15, 0.98, -0.4, 0.9), L); }
+      st(cat(e(0, 0, 1.06, 0.92), e(-0.2, 0.42, 0.78, 0.5)), M);
+      if (!B) { st(cat(e(-0.52, 0.5, 0.34, 0.28), e(-0.06, 0.5, 0.36, 0.29), e(-0.28, 0.76, 0.28, 0.18)), L, innen); st(pg(-0.42, -0.1, -0.14, -0.1, -0.08, 0.26, -0.48, 0.26), L, { over: [M], sep: false, flat: 2 }); nas(-0.28, 0.27, 0.2, 0.12, BK); }
+      if (det && tier === 'tiger') { for (const z of [-0.34, 0, 0.34]) st(pg(z - 0.08, -1, z + 0.09, -1, z * 0.75, -0.5), A, { over: [M], keepSh: true }); for (const v of [0.02, 0.3]) { st(pg(1.12, v - 0.08, 1.12, v + 0.1, 0.62, v + 0.08), A, { over: [M], keepSh: true }); st(pg(-1.12, v - 0.08, -1.12, v + 0.1, -0.8, v + 0.08), A, { over: [M], keepSh: true }); } }
+      maul(-0.28, 0.58, 0.26); ex = 0.45; fxA = -0.2; fyA = -0.14;
+    } else if (tier === 'wolf' || tier === 'fuchs' || tier === 'hund') {
+      const ml = [0.72, 0.92, 1.05][q3], heult = W > 0.5, fu = tier === 'fuchs', hu = tier === 'hund';
+      if (hu) st(bz(-0.55, -0.62, -0.98, -0.5, -0.86, 0.1, 0.16, 0.24), A, { flat: 2 });
+      else { const lo = fu ? (c.name === 'Fuchsfunk' || c.name === 'Glutrute' ? 1.25 : 0.95) : 0.82; ohrSpitz(-0.42, -0.58, lo, fu ? 0.34 : 0.28, -0.2, fu); ohrSpitz(0.52, -0.56, lo, fu ? 0.42 : 0.34, 0.28, fu); }
+      // Backenfell
+      if (!hu) { st(pg(0.35, -0.2, fu ? 1.35 : 1.2 + gross * 0.15, 0.4, 0.9, 0.5, fu ? 1.05 : 1.12 + gross * 0.1, 0.92, 0.45, 0.98, -0.1, 0.8), fu ? L : M); if (!fu && !B) st(pg(0.5, 0.5, 1.0, 0.56, 1.05, 0.88, 0.45, 0.94, 0, 0.8), L, { over: [M], sep: false, flat: 0 }); }
+      st(e(0.02, -0.06, fu ? 0.98 : 0.94, 0.84), M);
+      // Schnauze
+      const vorn = -0.42 - ml, sp = fu ? 0.13 : hu ? 0.33 : 0.22, my = fu ? 0.5 : 0.36;
+      st(cat(pg(-0.1, -0.12, vorn + 0.12, my - sp, vorn, my, vorn + 0.05, my + sp, -0.35, 0.78, 0.35, 0.74), e(vorn + sp * 0.9, my, sp, sp)), M, { cx: q(-0.5, 0.3)[0], cy: q(-0.5, 0.3)[1], rx: R * 0.95, ry: R * 0.62 });
+      if (!B) { st(pg(vorn - 0.1, my + 0.03, -0.45, my + 0.0, 0.25, 0.45, 0.5, 0.95, -0.4, 0.95, vorn, my + sp + 0.1), L, innen); nas(vorn + 0.02, my - sp * 0.55, hu ? 0.2 : 0.15, hu ? 0.15 : 0.11); }
+      if (heult) { if (!B) { st(e(vorn + 0.36, my + sp + 0.12, 0.3, 0.17), BK, { flat: 1 }); st(e(vorn + 0.4, my + sp + 0.17, 0.18, 0.08), PK, { over: [BK], sep: false, flat: 0 }); } }
+      else maul(vorn + 0.42, my + sp * 0.62, hu ? 0.28 : 0.24);
+      if (hu && det && freund) st(pg(vorn + 0.32, my + 0.4, vorn + 0.58, my + 0.4, vorn + 0.56, my + 0.8, vorn + 0.36, my + 0.8), PK, { flat: 0 });
+      if (hu) st(bz(0.5, -0.66, 1.12, -0.55, 0.92, 0.42, 0.18, 0.28), A);
+      if (det && !hu) for (const d1 of [-0.42, 0.3]) st(e(d1 - 0.02, -0.46, 0.13, 0.08), L, { over: [M], sep: false, flat: 1 });
+      if (det && tier === 'wolf') st(pg(-0.18, -0.95, 0.1, -0.95, -0.2, -0.2), A, { over: [M], keepSh: true });
+      ex = fu ? 0.38 : 0.36; fxA = -0.12; fyA = -0.12;
+      if (c.name === 'Spürtreu' && det) { const n = neck; st(rect(n.x - n.w, n.y + 1 * u, n.w * 2.2, Math.max(2, 1.8 * S)), X, { over: [M, L, A], sep: false }); }
+    } else if (tier === 'marder' || tier === 'stinktier') {
+      const ml = 0.85; ohrRund(-0.55, -0.58, 0.24); ohrRund(0.62, -0.56, 0.27);
+      st(e(0.02, -0.02, 1.0, 0.76), M); st(cat(pg(-0.2, -0.2, -0.45 - ml, 0.3, -0.42 - ml, 0.48, -0.2, 0.72), e(-0.38 - ml, 0.38, 0.13, 0.12)), M);
+      if (!B) { if (tier === 'marder') { st(pg(-1.0, 0.3, -0.4, 0.45, 0.9, 0.35, 0.6, 0.9, -0.5, 0.8), L, innen); if (det) st(pg(-0.95, -0.02, 0.6, -0.4, 0.75, 0.05, -0.75, 0.28), A, { over: [M], keepSh: true }); } else { st(pg(-0.22, -0.95, 0.12, -0.95, -0.5, 0.2, -1.0, 0.32, -0.72, 0.08), WH, { over: [M], sep: false, flat: 0 }); st(pg(-1.1, 0.45, -0.4, 0.5, 0.2, 0.75, -0.4, 0.8), L, innen); } nas(-0.48 - ml, 0.32, 0.13, 0.11); }
+      maul(-0.85, 0.5, 0.2); ex = 0.4; fyA = -0.06; gAuge = 1.05;
+      if (T('funke')) for (const b1 of [0.15, 0.42]) st(pg(0.8, b1, 1.5, b1 - 0.2, 1.05, b1 + 0.2), X, { flat: 1 });
+    } else if (tier === 'baer') {
+      ohrRund(-0.7, -0.74, 0.3); ohrRund(0.72, -0.72, 0.32); st(cat(e(0, 0, 1.06, 0.96), e(0.1, 0.35, 0.98, 0.62)), M); st(e(-0.42, 0.36, 0.56, 0.44), M);
+      if (!B) { st(e(-0.48, 0.4, 0.44, 0.36), L, innen); st(e(-0.42, 0.72, 0.36, 0.38), BK, { flat: 1 }); st(e(-0.4, 0.9, 0.24, 0.18), PK, { over: [BK], sep: false, flat: 0 }); if (det) for (const z of [-0.62, -0.24]) st(pg(z - 0.07, 0.42, z + 0.07, 0.42, z, 0.62), WH, { sep: false, flat: 0 }); nas(-0.56, 0.16, 0.2, 0.13); }
+      ex = 0.42; fxA = -0.16; fyA = -0.22;
+    } else if (tier === 'widder' || tier === 'ziege') {
+      const wi = tier === 'widder'; st(leaf(...q(-0.5, -0.1), Math.PI + 0.15 + W, R * 0.75, R * 0.2), M, { flat: 2 });
+      if (!wi) { const n = [0.5, 1.3, 2.15][q3]; for (const [x0, o] of [[-0.3, { flat: 2 }], [0.12, undefined]]) { st(bz(x0, -0.6, x0 + 0.1 + n * 0.1, -0.7 - n * 0.75, x0 + 0.25 + n * 0.62, -0.7 - n * 0.82, 0.17 + gross * 0.08, 0.05), WH, o); if (det && q3) for (let i = 1; i < 4 + q3; i++) { const t = i / (5 + q3), v = 1 - t, xx = v * v * x0 + 2 * v * t * (x0 + 0.1 + n * 0.1) + t * t * (x0 + 0.25 + n * 0.62), yy = v * v * -0.6 + 2 * v * t * (-0.7 - n * 0.75) + t * t * (-0.7 - n * 0.82); st(lineC(...q(xx - 0.14, yy - 0.02), ...q(xx + 0.12, yy + 0.08), 0), WH, { over: [WH], sep: false, flat: 5 }); } } }
+      st(cat(e(0.06, -0.12, wi ? 0.86 : 0.8, 0.82), pg(-0.6, -0.3, 0.62, -0.1, 0.15, 0.9, -0.78, 0.86, -0.92, 0.5), e(-0.42, 0.6, 0.46, 0.36)), M);
+      if (!B) { st(e(-0.48, 0.68, 0.38, 0.26), L, innen); if (det) { P.set(...q(-0.68, 0.56), BK, 1); P.set(...q(-0.4, 0.58), BK, 1); } }
+      maul(-0.5, 0.76, 0.18);
+      st(leaf(...q(0.62, -0.05), 0.35 + W, R * 0.85, R * 0.22), wi ? M : A);
+      if (has('bart') && !B) st(pg(-0.62, 0.9, -0.12, 0.9, -0.3, 1.3 + gross * 0.4), L);
+      if (wi) { for (const [x1, y1, r1] of [[-0.42, -0.72, 0.3], [-0.05, -0.88, 0.36], [0.36, -0.74, 0.34], [0.0, -0.6, 0.3]]) st(e(x1, y1, r1, r1), L);
+        const sp = (x0, y0, r0, um, d0, o) => { const pts = []; const n = Math.ceil(um * 34); for (let i = 0; i <= n; i++) { const t = i / n, w = -2.2 + t * um * Math.PI * 2, r = r0 * (1 - t * 0.55), rr = Math.max(0.8, d0 * (1 - t * 0.7) * R); const m0 = q(x0 + Math.cos(w) * r, y0 + Math.sin(w) * r); pts.push(...ell(m0[0], m0[1], rr, rr)); } st(pts, WH, o); if (det && q3) for (let i = 0; i < 7; i++) { const t = i / 8, w = -2.2 + t * um * Math.PI * 2, r = r0 * (1 - t * 0.55), k = d0 * (1 - t * 0.7); st(lineC(...q(x0 + Math.cos(w) * (r - k), y0 + Math.sin(w) * (r - k)), ...q(x0 + Math.cos(w) * (r + k), y0 + Math.sin(w) * (r + k)), 0), WH, { over: [WH], sep: false, flat: 5 }); } };
+        if (q3 === 0) for (const x1 of [-0.5, 0.55]) st(e(x1, -0.62, 0.16, 0.2), WH); else { sp(-0.82, -0.2, 0.36, 0.7, 0.2, { flat: 2, under: true }); sp(0.72, -0.12, 0.55, 1.15, 0.27); } }
+      ex = 0.38; fxA = -0.16; fyA = wi && q3 ? 0.04 : -0.06; gAuge = wi && q3 ? 1.25 : 1.05;
+    } else if (tier === 'schwein') {
+      st(pg(-0.75, -0.55, -0.25, -0.75, -0.85, -1.2), M, { flat: 2 }); st(cat(e(0.05, 0, 0.98, 0.9), e(-0.45, 0.28, 0.72, 0.52)), M);
+      if (!B) { st(e(-1.08, 0.24, 0.24, 0.36), PK, { flat: 0 }); if (fein) for (const b1 of [0.12, 0.36]) st(e(-1.12, b1, 0.06, 0.09), PK, { over: [PK], sep: false, flat: 3 }); }
+      maul(-0.72, 0.6, 0.24); st(pg(0.05, -0.72, 0.72, -0.6, 0.98, -1.05, 0.55, -1.2), M); st(pg(0.55, -1.22, 1.0, -1.08, 0.98, -0.55, 0.66, -0.72), A);
+      if (has('hauer')) { st(bz(-0.68, 0.62, -1.15, 0.7, -1.02, 0.12, 0.13, 0.03), WH); st(bz(-0.3, 0.68, -0.62, 0.95, -0.7, 0.35, 0.13, 0.03), WH); if (det) st(pg(-0.6, -0.95, 0.4, -1.05, 0.3, -0.68, -0.4, -0.62), A, { over: [M], sep: false }); }
+      ex = 0.38; fxA = -0.22; fyA = -0.18;
+    } else if (tier === 'hirsch') {
+      const n = c.name === 'Moorgeweih' ? 2.6 : [0.35, 1.4, 2.2][q3], zack = (x0, dr, o) => { const p = [[x0, -0.6], [x0 + dr * n * 0.35, -0.7 - n * 0.35], [x0 + dr * n * 0.55, -0.7 - n]]; st(bz(p[0][0], p[0][1], p[1][0], p[1][1], p[2][0], p[2][1], 0.13, 0.07), WH, o); if (n > 1) { for (const [t, l1, w1] of [[0.3, 0.42, -0.9], [0.55, 0.45, 0.8], [0.72, 0.4, -0.7]]) { const v = 1 - t, xx = v * v * p[0][0] + 2 * v * t * p[1][0] + t * t * p[2][0], yy = v * v * p[0][1] + 2 * v * t * p[1][1] + t * t * p[2][1]; st(bz(xx, yy, xx + dr * w1 * -l1 * n * 0.2, yy - 0.1, xx + dr * w1 * -l1 * n * 0.45, yy - l1 * n * 0.5, 0.08, 0.04), WH, o); if (!opt.mini && T('ranke')) { const z = q(xx + dr * w1 * -l1 * n * 0.45, yy - l1 * n * 0.5); if (c.name === 'Moorgeweih') st(ell(z[0], z[1], 1.3 * S, 1.3 * S), X, { flat: 1 }); else st(leaf(z[0], z[1], -Math.PI / 2 + dr * w1 * 0.6, 4 * S, 1.3 * S), M, { under: true }); } } } };
+      zack(-0.28, -1, { flat: 2 }); zack(0.26, 1);
+      st(leaf(...q(-0.45, -0.42), Math.PI + 0.45 + W, R * 1.0, R * 0.27), M, { flat: 2 });
+      st(cat(e(0.05, -0.12, 0.8, 0.78), pg(-0.35, -0.55, -1.32, 0.3, -1.28, 0.68, 0.1, 0.72), e(-1.16, 0.48, 0.23, 0.22)), M);
+      if (!B) { st(pg(-1.4, 0.48, -0.5, 0.48, 0.2, 0.62, 0, 0.85, -1.3, 0.8), L, innen); nas(-1.3, 0.36, 0.17, 0.13); }
+      maul(-0.95, 0.6, 0.18); const o0 = q(0.55, -0.42); st(leaf(o0[0], o0[1], -0.4 + W, R * 1.15, R * 0.3), M); if (det) st(leaf(o0[0] + 1.5 * u, o0[1], -0.4 + W, R * 0.8, R * 0.15), PK, { over: [M], sep: false, flat: 0 });
+      if (c.name === 'Moorgeweih' && fein) for (const [a0, b0, a2, b2] of [[-0.9, -2.2, 0.6, -2.0], [0.3, -1.5, 1.4, -2.6]]) st(bz(a0, b0, (a0 + a2) / 2, b0 + 0.8, a2, b2, 0.04, 0.04), BL, { flat: 0 });
+      ex = 0.42; fxA = -0.08; fyA = -0.12; gAuge = 1.15;
+    } else if (tier === 'elefant') {
+      const og = [0.95, 1.1, 1.25][q3], heb = q3 !== 1;
+      st(pg(-0.45, -0.6, -0.7 - og * 0.62, -0.85, -0.85 - og * 0.62, 0.05, -0.62, 0.62), M, { flat: 2 });
+      st(e(-0.05, -0.05, 0.94, 0.98), M); if (q3 === 2) for (const [x1, r1] of [[-0.3, 0.3], [0.02, 0.38], [0.36, 0.3]]) st(e(x1, -0.95, r1, 0.32), A);
+      st(pg(0.35, -0.72, 0.6 + og * 0.75, -1.0, 0.72 + og * 0.95, -0.35, 0.62 + og * 0.72, 0.5, 0.78, 1.02, 0.38, 0.55), M); if (det) st(pg(0.55, -0.5, 0.6 + og * 0.62, -0.72, 0.66 + og * 0.72, -0.28, 0.58 + og * 0.52, 0.32, 0.74, 0.7, 0.52, 0.4), PK, { over: [M], sep: false, flat: 0 });
+      if (has('hauer')) st(bz(-0.62, 0.55, -1.1, 1.25, -1.75, 0.75, 0.15, 0.04), WH, { flat: 2 });
+      const r2 = heb ? [-0.42, 0.3, -1.25, 1.25, -1.72, 0.1] : [-0.42, 0.3, -0.8, 1.4, -1.35, 1.35]; st(bz(...r2, 0.36, 0.19), M); if (heb) { st(bz(-1.72, 0.12, -1.8, -0.35, -1.5, -0.52, 0.19, 0.15), M); if (det && !q3) for (const [x1, y1] of [[-1.35, -0.95], [-1.7, -1.05], [-1.02, -0.75]]) st(e(x1, y1, 0.12, 0.15), X, { flat: 1 }); }
+      if (det) for (let i = 1; i < 6; i++) { const t = i / 6.5, v = 1 - t, xx = v * v * r2[0] + 2 * v * t * r2[2] + t * t * r2[4], yy = v * v * r2[1] + 2 * v * t * r2[3] + t * t * r2[5], rr = 0.36 - 0.17 * t; st(lineC(...q(xx - rr * 0.8, yy + 0.02), ...q(xx + rr * 0.5, yy + 0.16), 0), M, { over: [M], sep: false, flat: 2 }); }
+      if (has('hauer')) st(bz(-0.25, 0.62, -0.7, 1.55, -1.45, 1.15, 0.17, 0.04), WH);
+      ex = 0.42; fxA = -0.1; fyA = -0.3; gAuge = q3 === 1 ? 1.25 : 1.1;
+    } else {                                            // Nashorn
+      for (const x1 of [-0.2, 0.5]) { st(e(x1, -0.82, 0.2, 0.3), M); if (det) st(e(x1, -0.84, 0.09, 0.18), PK, { over: [M], sep: false, flat: 0 }); }
+      st(cat(e(0.12, 0, 0.92, 0.82), pg(-0.2, -0.62, -1.15, 0.0, -1.28, 0.62, -0.95, 0.88, 0.2, 0.82), e(-0.95, 0.5, 0.4, 0.4)), M);
+      if (!B) { st(pg(-1.4, 0.55, -0.5, 0.6, 0.3, 0.7, 0, 0.98, -1.2, 0.98), L, innen); if (det) P.set(...q(-1.08, 0.38), BK, 1); }
+      const n = [0.45, 0, 1.35][q3]; st(bz(-0.98, 0.18, -1.35, -0.2 - n * 0.3, -1.2 - n * 0.12, -0.2 - n, 0.28, 0.04), WH); st(bz(-0.55, -0.3, -0.72, -0.5, -0.66, -0.48 - n * 0.5, 0.18, 0.04), WH);
+      maul(-0.82, 0.72, 0.24); ex = 0.36; fxA = -0.1; fyA = -0.16; gAuge = 0.92;
+    }
+    if (T('glut') && !has('keinFeuer')) { const p0 = q(0.05, -0.72); flame(p0[0], p0[1], R * (0.55 + gross * 0.25)); }
+    if (T('licht') && det && tier !== 'fuchs') st(e(-0.1, -0.62, 0.13, 0.13), X, { sep: false, flat: 1 });
+    if (B) {
+      hinten.zu = 1; const rund = ['katze', 'luchs', 'tiger', 'loewe', 'baer'].includes(tier);
+      if (rund) { hinten.forEach(h => h()); if (tier === 'tiger') for (const b1 of [-0.45, -0.1, 0.25]) st(cat(pg(-0.75, b1, -0.15, b1 + 0.06, -0.15, b1 + 0.2), pg(0.75, b1, 0.15, b1 + 0.06, 0.15, b1 + 0.2)), A, { over: [M], keepSh: true }); if (tier === 'katze' || tier === 'luchs') for (const z of [-0.22, 0, 0.22]) st(pg(z - 0.07, -0.7, z + 0.07, -0.7, z * 1.2, 0.25), A, { over: [M], keepSh: true }); }
+      if (has('maehne') && rund) { maehne(0.45); if (tier === 'loewe') st(e(0.1, 0, 0.42, 0.4), X); hinten.forEach(h => h()); }
+      if (!rund && fein) { const p0 = q(-0.42, -0.1); auge2 = { x: p0[0], y: p0[1], hr: R }; }           // im Profil sieht man ein Auge
+    }
+    { const p0 = q(fxA, fyA); face = { x: p0[0], y: p0[1], hr: R, ex, noMouth: true, big: gAuge }; } head = { x: hx, y: hy, rx: R, ry: R * 0.9 };
+    if (gangN === 'heul' || gangN === 'heulsteh') face.zu = true;                                            // wer heult, schliesst die Augen
   }
   function flame(x, y, s, o) {
     P.stamp(poly([x - s * 0.45, y, x - s * 0.55, y - s * 0.5, x - s * 0.2, y - s * 0.7, x - s * 0.05, y - s * 1.3, x + s * 0.3, y - s * 0.85, x + s * 0.55, y - s * 0.45, x + s * 0.4, y]), E, o);
@@ -275,14 +1001,69 @@ function zeichneWesen(c, opt) {
       if (zeich === 'wange' && face && !face.single) for (const d of [-1, 1]) P.stamp(ell(face.x + d * face.hr * 0.8, face.y + face.hr * 0.4, Math.max(1, face.hr * 0.17), Math.max(1, face.hr * 0.13)), X, { over: [M], keepSh: true });
     }
     if (zeich === 'sattel' && body) P.stamp(ell((body.x0 + body.x1) / 2, body.y0 + (body.y1 - body.y0) * 0.22, (body.x1 - body.x0) * 0.32, (body.y1 - body.y0) * 0.3), A, { over: [M], keepSh: true });
-    if (!has('glatt') && (has('streifen') || zeich === 'streifen' || (T('funke') && vi % 3 === 2))) { const b = body || P.bounds(); streifen(b.x0, b.x1, b.y0 + (b.y1 - b.y0) * 0.15, b.y1 - (b.y1 - b.y0) * 0.2, 3, A); }
+    if (['vier', 'zwei', 'vogel', 'vogelflug', 'golem', 'geist', 'drache'].includes(c.arche) || c.name === 'Haifürst') { /* eigene Zeichnung */ } else if (!has('glatt') && (has('streifen') || zeich === 'streifen' || (T('funke') && vi % 3 === 2))) { const b = body || P.bounds(); streifen(b.x0, b.x1, b.y0 + (b.y1 - b.y0) * 0.15, b.y1 - (b.y1 - b.y0) * 0.2, 3, A); }
     else if (!has('glatt') && (has('flecken') || zeich === 'flecken' || (T('moder') && vi % 2 === 0))) flecken([M, T('moder') ? X : A], 5 + Math.round(ev * 3), 1.6 * S + 0.6);
-    if (T('frost') && ev >= 0.4 && body) { for (const d of [-1, 1]) P.stamp(poly([cx + d * (body.x1 - body.x0) * 0.32, body.y0 + 2, cx + d * (body.x1 - body.x0) * 0.5 + d * 3 * S, body.y0 - 4 * S, cx + d * (body.x1 - body.x0) * 0.48, body.y0 + 5 * S]), X, { under: true }); }
+    if (T('frost') && ev >= 0.4 && body && !['vier', 'zwei', 'vogel', 'vogelflug', 'golem', 'geist', 'drache'].includes(c.arche)) { for (const d of [-1, 1]) P.stamp(poly([cx + d * (body.x1 - body.x0) * 0.32, body.y0 + 2, cx + d * (body.x1 - body.x0) * 0.5 + d * 3 * S, body.y0 - 4 * S, cx + d * (body.x1 - body.x0) * 0.48, body.y0 + 5 * S]), X, { under: true }); }
   }
 
+  // ---------- Reifezeichen: was eine Entwicklung sichtbar dazubringt, je Typ geformt ----------
+  function zier(x, y, a, l, i) {
+    const w = l * 0.24, co = Math.cos(a), si = Math.sin(a), pt = (u, v) => [x + co * u - si * v, y + si * u + co * v], p = (...q) => { const o = []; for (let k = 0; k < q.length; k += 2) o.push(...pt(q[k] * l, q[k + 1] * l)); return poly(o); }, u = { under: true };
+    switch (c.t1) {
+      case 'glut': P.stamp(p(0, -0.26, 0.45, -0.3, 0.62, -0.1, 1.05, -0.16, 0.8, 0.12, 0.5, 0.3, 0, 0.26), E, u); P.stamp(p(0, -0.12, 0.4, -0.12, 0.66, 0, 0.35, 0.14, 0, 0.12), X, { over: [E], sep: false, flat: 1 }); break;
+      case 'flut': P.stamp(p(0, -0.3, 0.75, -0.38, 1, -0.1, 0.72, 0.02, 0.9, 0.26, 0.45, 0.3, 0, 0.3), A, u); P.stamp(lineC(...pt(l * 0.1, 0), ...pt(l * 0.85, -l * 0.12), Math.max(0, 0.4 * S)), X, { over: [A], sep: false, flat: 1 }); break;
+      case 'ranke': P.stamp(leaf(x, y, a, l * 1.05, w * 1.2), E, u); if (reif >= 0.99 && vi % 3 !== 1 && i % (vi % 3 ? 2 : 3) === 1 && !opt.mini) { const q = pt(l * 0.95, 0); for (let k = 0; k < 5; k++) P.stamp(ell(q[0] + Math.cos(k * 1.257) * 2 * S, q[1] + Math.sin(k * 1.257) * 2 * S, 1.6 * S, 1.6 * S), PK, {}); P.stamp(ell(q[0], q[1], 1.2 * S, 1.2 * S), X, { flat: 1 }); } break;
+      case 'fels': P.stamp(p(0, -0.34, 0.6, -0.3, 0.86, -0.08, 0.78, 0.22, 0, 0.34), A, u); break;
+      case 'sturm': P.stamp(leaf(x, y, a, l * 1.15, w), i % 2 ? M : A, u); break;
+      case 'funke': P.stamp(p(0, -0.2, 0.42, -0.24, 0.36, -0.02, 0.72, -0.1, 0.62, 0.1, 1.15, 0.04, 0.5, 0.3, 0.52, 0.12, 0, 0.22), X, Object.assign({ flat: 1 }, u)); break;
+      case 'frost': P.stamp(p(0, -0.18, 0.7, -0.2, 1.1, 0, 0.7, 0.2, 0, 0.18), X, u); P.stamp(p(0.05, -0.02, 0.7, -0.12, 1, 0, 0.3, 0.05), WH, { over: [X], sep: false, flat: 0 }); break;
+      case 'moder': P.stamp(bez(x, y, ...pt(l * 0.6, -l * 0.35), ...pt(l * 0.95, l * 0.1), w * 0.8, w * 0.25), A, u); { const q = pt(l * 0.98, l * 0.12); P.stamp(ell(q[0], q[1], w * 0.55, w * 0.55), X, u); } break;
+      case 'kraft': P.stamp(p(0, -0.26, 0.5, -0.24, 1, 0.02, 0.5, 0.2, 0, 0.26), i % 2 ? A : WH, u); break;
+      case 'schall': P.stamp(p(0, -0.1, 0.55, -0.16, 1, -0.42, 1, 0.42, 0.55, 0.16, 0, 0.1), A, u); { const q = pt(l, 0); P.stamp(ell(q[0], q[1], l * 0.14, l * 0.3), X, { over: [A], sep: false, flat: 2 }); } break;
+      case 'licht': P.stamp(p(0, -0.13, 1.15, 0, 0, 0.13), X, Object.assign({ flat: i % 2 ? 0 : 1 }, u)); break;
+      case 'schatten': P.stamp(bez(x, y, ...pt(l * 0.7, -l * 0.4), ...pt(l * 1.1, l * 0.25), w * 0.95, 0.5), i % 2 ? A : BK, u); break;
+      case 'traum': P.stamp(bez(x, y, ...pt(l * 0.5, -l * 0.4), ...pt(l * 0.9, 0), w * 0.6, w * 0.3), PK, u); { const q = pt(l * 1.0, 0); P.stamp(star(q[0], q[1], w * 1.15, w * 0.45, 5, a), X, Object.assign({ flat: 1 }, u)); } break;
+      case 'erz': P.stamp(p(0, -0.2, 0.8, -0.16, 1.1, 0.06, 0.7, 0.18, 0, 0.2), WH, Object.assign({ flat: 2 }, u)); break;
+      case 'schwarm': { const q = pt(l * 0.58, 0), o = []; for (let v = -1; v <= 1; v += 0.06) for (let t = -1; t <= 1; t += 0.04) if (v * v + t * t <= 1) o.push(...pt(l * 0.58 + t * l * 0.56, v * l * 0.23)); P.stamp(o, WH, Object.assign({ flat: i % 2 ? 0 : 2 }, u)); P.stamp(lineC(x, y, ...pt(l, 0), 0), A, { over: [WH], sep: false, flat: 1 }); break; }
+    }
+  }
+  // Jede Familie hat EIN Leitmerkmal an EINEM Ort. Im Baby steckt es schon klein, es waechst mit, und die letzte Stufe bringt etwas Unerwartetes dazu.
+  function reifezeichen() {
+    if (c.arche === 'kokon' || !(body || head)) return;
+    if (c.arche === 'zwei' && !['Rankiro', 'Welluk'].includes(c.name)) return;
+    if (['vogel', 'vogelflug', 'golem', 'geist', 'drache'].includes(c.arche) || c.name === 'Haifürst') return;
+    if (['Zündel', 'Lohfang', 'Kläff', 'Spürtreu', 'Tröt', 'Rüsselhorn', 'Mammutan', 'Wuschel', 'Wollwidder', 'Tupfkitz', 'Zwölfender', 'Pirsch', 'Mondluchs', 'Müffel', 'Stinkfell', 'Meck', 'Bockhorn', 'Gipfelram', 'Stößel', 'Rammhorn', 'Munkel', 'Zwielicht', 'Finsterfell', 'Wachkatz', 'Sphinxa', 'Sonnenmähn', 'Winsel', 'Jaulwolf', 'Schnurr', 'Samtpfot', 'Fauch', 'Schneenas'].includes(c.name)) return;   // hier waechst das Tier selbst: Hoerner, Ruessel, Schweif, Maehne
+    const b = P.bounds(), h = head || { x: (b.x0 + b.x1) / 2, y: b.y0 + (b.y1 - b.y0) * 0.3, rx: (b.x1 - b.x0) * 0.25, ry: (b.y1 - b.y0) * 0.2 }, k = body || { x0: b.x0, x1: b.x1, y0: b.y0, y1: b.y1 }, km = (k.x0 + k.x1) / 2, kb = k.x1 - k.x0, kh = k.y1 - k.y0;
+    const st = reif === 0 ? 0 : reif < 0.99 ? 1 : 2, seite = Math.abs(h.x - km) > kb * 0.22, weg = h.x < km ? 1 : -1, fliegt = ['vogelflug', 'falter', 'rochen'].includes(c.arche);
+    const obenAn = (x) => { const xi = Math.max(0, Math.min(G - 1, Math.round(x))); let y = 0; while (y < G && !P.mat[y * G + xi]) y++; return Math.min(y, G - 1); };
+    const O = {
+      // Kamm: Reihe auf dem Ruecken
+      kamm(q) { const n = [2, 4, 6][q], l = [4.5, 7.5, 10.5][q] * S, xa = seite ? h.x + weg * h.rx * 0.9 : k.x0 + kb * 0.12, xe = seite ? (weg > 0 ? k.x1 : k.x0) : k.x1 - kb * 0.12; const orte = []; for (let i = 0; i < n; i++) { const t = (i + 0.5) / n, x = lerp(xa, xe, q ? t : 0.3 + t * 0.4); orte.push([x, obenAn(x) + 3 * S, -Math.PI / 2 + (t - 0.5) * (seite ? 0.7 * weg : 1.4), l * (0.7 + 0.5 * Math.sin(t * Math.PI)), i]); } orte.forEach(o => zier(...o)); },
+      // Keim: ein Gewaechs mitten auf dem Ruecken, erst Knospe, dann Krone
+      keim(q) { const x = seite ? lerp(h.x, weg > 0 ? k.x1 : k.x0, 0.72) : km, y = (seite ? obenAn(x) : Math.min(k.y0, h.y - h.ry * 0.95)) + 2.5 * S, n = [1, 3, 7][q], l = [6.5, 10.5, 15.5][q] * S; for (let i = 0; i < n; i++) { const t = n === 1 ? 0 : i / (n - 1) - 0.5; zier(x, y, -Math.PI / 2 + t * [0, 1.3, 2.5][q], l * (1.05 - Math.abs(t) * 0.5), n - 1 - i); } },
+      // Horn: Stirnschmuck
+      horn(q) { const n = [1, 1, 3][q], l = [4.5, 9.5, 12.5][q] * S; for (let i = 0; i < n; i++) { const t = n === 1 ? 0 : i - 1; zier(h.x + t * h.rx * 0.5, h.y - h.ry * 0.55, -Math.PI / 2 + t * 0.5 - (seite ? weg * 0.35 * -1 : 0), l * (t ? 0.72 : 1.1) + h.ry * 0.3, i); } },
+      // Schweif: am hinteren Ende
+      schweif(q) { let x, y; if (seite) { x = weg > 0 ? b.x1 - 3 * S : b.x0 + 3 * S; const xi = Math.max(0, Math.min(G - 1, Math.round(x))); y = 0; while (y < G && !P.mat[y * G + xi]) y++; y = Math.min(y + 2 * S, k.y1); } else { x = km + kb * 0.36 * f.tailDir; y = k.y1 - kh * 0.22; } const d = seite ? weg : f.tailDir, n = [1, 3, 5][q], l = [5.5, 9.5, 14][q] * S; for (let i = 0; i < n; i++) { const t = n === 1 ? 0 : i / (n - 1) - 0.5, a = -0.55 + t * [0, 1.2, 1.9][q]; zier(x, y, d > 0 ? a : Math.PI - a, l * (1.05 - Math.abs(t) * 0.4), i); } },
+      // Schultern: wie eine Ruestung
+      schultern(q) { const n = [1, 2, 3][q], l = [4, 8, 11.5][q] * S; for (const d of seite ? [weg] : [-1, 1]) for (let i = 0; i < n; i++) { const a = -0.95 + i * 0.42, x = seite ? h.x + weg * h.rx * (0.95 + i * 0.3) : km + d * kb * 0.36, y = seite ? obenAn(x) + 3 * S : k.y0 + kh * 0.2; zier(x, y, d > 0 ? a : Math.PI - a, l * (1.1 - i * 0.2) + (seite ? 0 : kb * 0.12), i); } },
+      // Schwingen: Stummel, dann Fluegel
+      schwingen(q) { const n = [1, 3, 5][q], l = [6, 12, 19][q] * S; for (const d of [-1, 1]) for (let i = 0; i < n; i++) { const a = [-0.5, -0.85, -1.05][q] + i * [0, 0.42, 0.36][q]; zier(km + d * kb * 0.3, k.y0 + kh * 0.32, d > 0 ? a : Math.PI - a, l * (1.12 - i * 0.12) + kb * 0.1, i); } },
+      // Kragen: Maehne um den Kopf, nur noch bei wenigen Familien
+      kragen(q) { if (!q) return O.horn(0); const n = [0, 6, 10][q], l = [0, 6.5, 9.5][q] * S, von = q === 1 ? -0.9 : -1.12, breit = q === 1 ? 0.8 : 1.24; for (let i = 0; i < n; i++) { const a = Math.PI * von + i * Math.PI * breit / (n - 1); zier(h.x + Math.cos(a) * h.rx * 0.62, h.y + h.ry * 0.15 + Math.sin(a) * h.ry * 0.62, a, l + h.rx * 0.45, i); } },
+    };
+    const vorgabe = { maehne: 'kragen', stern: 'kragen', baum: 'keim', pilz: 'keim', blume: 'kragen', glocke: 'schwingen', totem: 'schwingen', fisch: 'kamm', schlange: ['kamm', 'horn', 'kragen'][c.fam % 3], kristall: 'keim', wolke: 'horn', maske: 'horn', kaefer: 'horn', krebs: 'keim', panzer: 'keim', schnecke: 'keim' }[c.arche];
+    const wahl = seite ? ['kamm', 'keim', 'schweif', 'horn', 'schultern', 'keim', 'schweif', 'kragen'] : fliegt ? ['horn', 'keim', 'schweif', 'horn', 'kragen'] : ['schwingen', 'horn', 'schultern', 'keim', 'schweif', 'schwingen', 'kragen'];
+    let ort = c.leit || vorgabe || wahl[(c.fam * 5 + 2) % wahl.length]; if (c.arche === 'falter' && ort === 'schweif') ort = 'horn';
+    O[ort === 'schwingen' && fliegt ? 'horn' : ort](st);
+    // die Ueberraschung der letzten Stufe: ein zweites, anderes Merkmal
+    if (st === 2 && c.n > 1 && c.gleich) { const zwei = { kamm: 'horn', keim: seite ? 'schultern' : 'schwingen', horn: seite ? 'schweif' : 'schwingen', schweif: seite ? 'kamm' : 'horn', schultern: 'horn', schwingen: 'horn', kragen: seite ? 'kamm' : 'schultern' }[ort]; if (c.arche !== 'falter') O[fliegt && zwei === 'schwingen' ? 'schweif' : zwei](1); }
+  }
   // ---------- Bauplaene ----------
   const arche = c.arche;
-  if (arche === 'kugel') {
+  if (c.name === 'Haifürst') {
+    haiNeu();
+  } else if (arche === 'kugel') {
     const Rr = 15 * S * vp([1, 0.92, 1.06], 1, 0), ft = Math.max(1.2, 2.2 * S), rx = Rr * f.bw, ry = Rr * f.bh, by = gy - ft - ry * 0.97;
     if (!B) tail(schweif, cx + f.tailDir * rx * 0.8, by + ry * 0.5, Rr * 0.95, f.tailDir);
     const fl = xs.find(v => v.startsWith('fl:')); if (fl) wings(fl.slice(3), cx, by - ry * 0.2, Rr * 1.3);
@@ -295,134 +1076,14 @@ function zeichneWesen(c, opt) {
     postHead(cx, by, rx, ry);
     face = { x: cx, y: by - ry * 0.1, hr: rx, ex: 0.4 }; head = { x: cx, y: by, rx, ry }; neck = { x: cx, y: by + ry * 0.55, w: rx * 0.7 };
     if (B) tail(schweif, cx, by + ry * 0.5, Rr * 0.8, f.tailDir);
-  } else if (arche === 'zwei' || arche === 'drache') {
-    const dr = arche === 'drache', kg = dr ? 1 : vp([1, 1.14, 0.88, 1.06, 0.94], 1, 0);
-    const rumpf = dr ? 'rund' : vp(['rund', 'birne', 'schlank', 'tonne', 'breit'], 2, 1);
-    const hrx = (dr ? 11.5 : 13) * S * f.hw * kg, hry = (dr ? 10 : 11.5) * S * f.hh * kg, brx = (dr ? 11 : 10) * S * f.bw * (rumpf === 'schlank' ? 0.8 : 1), bry = (dr ? 12.5 : 11.5) * S * f.bh, ft = Math.max(1.3, 2.4 * S);
-    const beinL = dr ? 0 : vp([0, 0.4, 0, 0.7, 0.2], 3, 2) * 8 * S;
-    const byc = gy - ft - bry + 1 - beinL; let hyc = byc - bry - hry * 0.42; if (dr && ev >= 0.99) hyc -= 3 * S;
-    const d0 = f.tailDir;
-    if (dr) { schweif = fe.s || (T('flut') ? 'flosse' : 'stachel'); if (!fe.o) ohr = 'horn'; }
-    if (!B) { if (dr) { P.stamp(bez(cx + d0 * brx * 0.5, byc + bry * 0.55, cx + d0 * (brx + 12 * S), byc + bry * 1.0, cx + d0 * (brx + 12 * S), byc - bry * 0.3, 4.2 * S, 1.7 * S), M); if (schweif === 'flosse') P.stamp(poly([cx + d0 * (brx + 10 * S), byc - bry * 0.2, cx + d0 * (brx + 17 * S), byc - bry * 0.9, cx + d0 * (brx + 13 * S), byc - bry * 0.2, cx + d0 * (brx + 17 * S), byc + bry * 0.3]), A); else P.stamp(poly([cx + d0 * (brx + 10 * S), byc - bry * 0.2, cx + d0 * (brx + 12 * S), byc - bry * 0.85, cx + d0 * (brx + 14 * S), byc - bry * 0.2]), A); } else tail(schweif, cx + d0 * brx * 0.7, byc + bry * 0.55, 12 * S, d0); }
-    const fl = xs.find(v => v.startsWith('fl:'));
-    if (fl) wings(fl.slice(3), cx, byc - bry * 0.45, 20 * S); else if (dr && ev >= 0.5) wings('fleder', cx, byc - bry * 0.5, (14 + ev * 8) * S);
-    if (beinL > 0) for (const d of [-1, 1]) P.stamp(rect(cx + d * brx * 0.5 - 2.2 * S, byc + bry * 0.6, 4.4 * S + 1, gy - byc - bry * 0.6 - 1), M);
-    for (const d of [-1, 1]) { P.stamp(ell(cx + d * brx * 0.55, gy - ft * 0.55, brx * 0.42, ft), dr ? M : A); if (dr && !opt.mini) for (let i = -1; i <= 1; i++) P.set(cx + d * brx * 0.55 + i * 2 * S, gy, WH, 0); }
-    let rumpfZ;
-    if (rumpf === 'birne') rumpfZ = cat(ell(cx, byc - bry * 0.3, brx * 0.78, bry * 0.7), ell(cx, byc + bry * 0.3, brx * 1.12, bry * 0.7));
-    else if (rumpf === 'tonne') rumpfZ = poly([cx - brx * 0.8, byc - bry, cx + brx * 0.8, byc - bry, cx + brx * 1.05, byc - bry * 0.3, cx + brx * 1.05, byc + bry * 0.5, cx + brx * 0.8, byc + bry, cx - brx * 0.8, byc + bry, cx - brx * 1.05, byc + bry * 0.5, cx - brx * 1.05, byc - bry * 0.3]);
-    else if (rumpf === 'breit') rumpfZ = poly([cx - brx * 1.2, byc - bry * 0.85, cx + brx * 1.2, byc - bry * 0.85, cx + brx * 1.1, byc - bry * 0.2, cx + brx * 0.7, byc + bry, cx - brx * 0.7, byc + bry, cx - brx * 1.1, byc - bry * 0.2]);
-    else rumpfZ = ell(cx, byc, brx, bry);
-    P.stamp(rumpfZ, M, { cx: cx, cy: byc, rx: brx, ry: bry }); body = { x0: cx - brx, x1: cx + brx, y0: byc - bry, y1: byc + bry };
-    if (!B) { P.stamp(ell(cx, byc + bry * 0.18, brx * 0.62, bry * 0.72), L, { over: [M], sep: false, cx: cx, cy: byc, rx: brx, ry: bry }); if (dr && !opt.mini) for (let y = Math.round(byc - bry * 0.3); y < byc + bry * 0.8; y += Math.max(2, Math.round(3 * S))) for (let x = Math.round(cx - brx); x <= cx + brx; x++) if (P.get(x, y) === L) P.sh[y * G + x] = 2; }
-    if (has('trommel') && !B) { P.stamp(ell(cx, byc + bry * 0.15, brx * 0.7, bry * 0.6), WH, { sep: true }); }
-    if (dr && hyc < byc - bry - hry * 0.5) P.stamp(ell(cx, (byc - bry + hyc) / 2 + 2 * S, brx * 0.55, 5 * S), M, { sep: false });
-    const armT = has('armlang') ? 'lang' : dr ? 'kurz' : (fe.arm || vp(['kurz', 'hoch', 'kurz', 'fluegel', 'kurz', 'lang'], 5, 1));
-    for (const d of [-1, 1]) {
-      if (armT === 'lang') { P.stamp(bez(cx + d * brx * 0.85, byc - bry * 0.5, cx + d * (brx + 6 * S), byc, cx + d * (brx + 3.5 * S), gy - 5 * S, 2.6 * S, 2.2 * S), M); P.stamp(ell(cx + d * (brx + 3.5 * S), gy - 4 * S, 3 * S, 2.8 * S), A); }
-      else if (armT === 'hoch') P.stamp(bez(cx + d * brx * 0.8, byc - bry * 0.45, cx + d * (brx + 5 * S), byc - bry * 0.6, cx + d * (brx + 4 * S), byc - bry * 1.25, 2.5 * S, 2.3 * S), M);
-      else if (armT === 'fluegel') P.stamp(leaf(cx + d * brx * 0.7, byc - bry * 0.45, d > 0 ? 0.7 : Math.PI - 0.7, brx * 1.5, brx * 0.42), A);
-      else P.stamp(ell(cx + d * brx * 0.98, byc - bry * 0.12, brx * 0.28, bry * 0.42), M);
-      if (has('faust')) P.stamp(ell(cx + d * (brx * 1.05), byc + bry * 0.28, brx * 0.36, brx * 0.34), A);
-    }
-    preHead(cx, hyc, hrx, hry);
-    P.stamp(dr ? ell(cx, hyc, hrx, hry) : kopfForm(cx, hyc, hrx, hry, kopf), M, { cx: cx, cy: hyc, rx: hrx, ry: hry });
-    if (dr && !B) { P.stamp(ell(cx, hyc + hry * 0.48, hrx * 0.6, hry * 0.42), M); if (!opt.mini) { P.set(cx - hrx * 0.22, hyc + hry * 0.4, BK, 1); P.set(cx + hrx * 0.22, hyc + hry * 0.4, BK, 1); } }
-    if (!dr && !B && (has('schnauze') || (!has('flach') && vi % 3 === 1))) { P.stamp(ell(cx, hyc + hry * 0.42, hrx * 0.5, hry * 0.38), L, { over: [M], sep: false, flat: 0 }); if (!opt.mini) P.stamp(ell(cx, hyc + hry * 0.22, Math.max(0.8, 1.4 * S), Math.max(0.6, 1 * S)), BK, { sep: false, flat: 1 }); }
-    if (has('bart') && !B) P.stamp(ell(cx, hyc + hry * 0.85, hrx * 0.5, hry * 0.45), WH);
-    postHead(cx, hyc, hrx, hry);
-    face = { x: cx, y: hyc + (dr ? -hry * 0.12 : hry * 0.08), hr: hrx, ex: dr ? 0.5 : 0.44, noMouth: dr }; head = { x: cx, y: hyc, rx: hrx, ry: hry }; neck = { x: cx, y: byc - bry * 0.82, w: brx * 0.75 };
-    if (B) tail(dr ? 'keule' : schweif, cx, byc + bry * 0.5, 10 * S, d0);
+  } else if (arche === 'zwei') {
+    zweibeiner();
+  } else if (arche === 'drache') {
+    drachenNeu();
   } else if (arche === 'vier') {
-    const fest = has('beinlang') || has('beinkurz') || has('wolle') || has('ruessel') || has('panzer') || has('stacheln') || has('lang');
-    const pose = fe.p || (fest ? 'steh' : (T('schatten') && vi % 2 === 0) ? 'schweb' : vp(['steh', 'sitz', 'steh', 'lieg', 'steh', 'sitz', 'steh'], 3, 1));
-    const legF = has('beinlang') ? 1.5 : has('beinkurz') ? 0.5 : vp([0.8, 1.15, 0.65, 1.0, 1.3], 1, 0), schn = has('schnauze') || (!has('flach') && vi % 3 === 0);
-    const kg = vp([1, 1.12, 0.9, 1.05, 0.95], 2, 0) * (has('beinlang') ? 0.85 : 1);
-    const brx = 15 * S * f.bw * (has('lang') ? 1.15 : 1), bry = 9 * S * f.bh * (has('beinlang') ? 0.85 : 1);
-    const hrx = 10.5 * S * f.hw * kg, hry = 9.5 * S * f.hh * kg, lw = Math.max(1.2, 2.5 * S) * (has('dick') ? 1.6 : 1), lh = Math.max(2.5, 8 * S * legF);
-    let bxc = cx + 5 * S, byc = gy - lh - bry + 2 * S, hxc = cx - 10.5 * S, hyc = byc - 5.5 * S;
-    const leg = (x, far, top) => { const t = top === undefined ? byc : top; P.stamp(cat(rect(x - lw, t, lw * 2, gy - t - 1), ell(x - 0.7 * S, gy - 1.5 * Z, lw + 0.9 * S, 1.5 * Z)), M, far ? { flat: 2 } : undefined); };
-    if (pose === 'sitz') {
-      const tx = cx + 2 * S, ty = gy - 14 * S;
-      tail(schweif, cx + 15 * S, gy - 6 * S, 11 * S, 1);
-      P.stamp(ell(cx + 7 * S, gy - 8.5 * S, 10.5 * S * f.bw, 8.5 * S), M);
-      P.stamp(ell(cx + 9 * S, gy - 1.6 * Z, 6.5 * S, 1.8 * Z), M);
-      leg(tx - 5 * S, true, ty);
-      P.stamp(ell(tx, ty, 8 * S * f.bw, 11.5 * S), M);
-      if (!B) P.stamp(ell(tx - 1.5 * S, ty + 2 * S, 4.6 * S, 8 * S), L, { over: [M], sep: false, flat: 0 });
-      leg(tx - 1 * S, false, ty + 3 * S);
-      body = { x0: cx - 6 * S, x1: cx + 17 * S, y0: gy - 24 * S, y1: gy }; hxc = cx - 4 * S; hyc = gy - 27 * S - hry * 0.2; neck = { x: tx - 1 * S, y: gy - 21 * S, w: 6 * S };
-    } else if (pose === 'lieg') {
-      const by2 = gy - 7.5 * S;
-      tail(schweif, cx + 18 * S, by2 - 1 * S, 10 * S, 1);
-      P.stamp(ell(cx + 5 * S, by2, 16 * S * f.bw, 7.2 * S), M);
-      if (!B) P.stamp(ell(cx + 5 * S, by2 + 4.5 * S, 13 * S, 2.6 * S), L, { over: [M], sep: false, flat: 0 });
-      for (const o of [0, 3.2]) P.stamp(ell(cx - 12 * S + o * S, gy - 1.8 * Z - o * 0.5, 5.5 * S, 2 * Z), M);
-      P.stamp(ell(cx + 14 * S, gy - 3 * S, 5.5 * S, 3.2 * S), M);
-      body = { x0: cx - 10 * S, x1: cx + 20 * S, y0: by2 - 7 * S, y1: gy }; hxc = cx - 9 * S; hyc = by2 - 8.5 * S - hry * 0.2; neck = { x: cx - 6 * S, y: by2 - 5 * S, w: 5 * S };
-    } else {
-      if (pose === 'schweb') { byc -= 3 * Z; hyc -= 3 * Z; }
-      tail(schweif, bxc + brx * 0.85, byc - bry * 0.25, 12 * S, 1);
-      if (pose === 'schweb') { for (let i = 0; i < 3; i++) P.stamp(bez(bxc - brx * 0.5 + i * brx * 0.55, byc + bry * 0.5, bxc - brx * 0.4 + i * brx * 0.55, byc + bry * 1.4, bxc - brx * 0.7 + i * brx * 0.55, byc + bry * (1.9 - (i % 2) * 0.4), 3 * S, 0.8 * S), M); }
-      else { leg(bxc - brx * 0.28, true); leg(bxc + brx * 0.78, true); }
-      P.stamp(ell(bxc, byc, brx, bry), M); body = { x0: bxc - brx, x1: bxc + brx, y0: byc - bry, y1: byc + bry };
-      if (has('panzer')) { P.stamp(ell(bxc, byc - bry * 0.3, brx * 0.98, bry * 0.95), A); if (!opt.mini) { P.stamp(ell(bxc, byc - bry * 0.45, brx * 0.45, bry * 0.5), A); P.stamp(ell(bxc - brx * 0.55, byc - bry * 0.2, brx * 0.25, bry * 0.4), A); P.stamp(ell(bxc + brx * 0.55, byc - bry * 0.2, brx * 0.25, bry * 0.4), A); } }
-      else if (!B) P.stamp(ell(bxc, byc + bry * 0.7, brx * 0.8, bry * 0.4), L, { over: [M], sep: false, cx: bxc, cy: byc, rx: brx, ry: bry });
-      if (has('wolle')) { const rr = mulberry(c.fseed ^ 5); for (let i = 0; i < 9; i++) { const a = Math.PI + i * Math.PI / 8; P.stamp(ell(bxc + Math.cos(a) * brx * 0.85, byc + Math.sin(a) * bry * 0.75 - bry * 0.1, 4.2 * S + rr() * S, 3.8 * S), L); } P.stamp(ell(bxc, byc - bry * 0.2, brx * 0.7, bry * 0.6), L, { sep: false }); }
-      if (has('stacheln')) for (let i = 0; i < 5; i++) { const x = bxc - brx * 0.6 + i * brx * 0.33; P.stamp(poly([x - 2.4 * S, byc - bry * 0.75, x + 2.4 * S, byc - bry * 0.75, x + S, byc - bry - 6.5 * S]), A); }
-      if (has('hoecker')) P.stamp(ell(bxc + brx * 0.1, byc - bry * 0.85, brx * 0.4, bry * 0.55), M);
-      if (pose !== 'schweb') { leg(bxc - brx * 0.62, false); leg(bxc + brx * 0.44, false); }
-      neck = { x: hxc + hrx * 0.55, y: hyc + hry * 0.85, w: hrx * 0.55 };
-    }
-    preHead(hxc, hyc, hrx, hry);
-    P.stamp(kopfForm(hxc, hyc, hrx, hry, kopf), M, { cx: hxc, cy: hyc, rx: hrx, ry: hry });
-    if (schn) { P.stamp(ell(hxc - hrx * 0.85, hyc + hry * 0.32, hrx * 0.62, hry * 0.45), M); if (!B) { P.stamp(ell(hxc - hrx * 0.9, hyc + hry * 0.5, hrx * 0.5, hry * 0.25), L, { over: [M], sep: false, flat: 0 }); if (!opt.mini) P.stamp(ell(hxc - hrx * 1.38, hyc + hry * 0.2, Math.max(0.8, 1.3 * S), Math.max(0.6, 1 * S)), BK, { sep: false, flat: 1 }); } }
-    else if (!B) { P.stamp(ell(hxc - hrx * 0.22, hyc + hry * 0.5, hrx * 0.52, hry * 0.4), L, { over: [M], sep: false, cx: hxc, cy: hyc, rx: hrx, ry: hry }); if (!opt.mini) P.stamp(ell(hxc - hrx * 0.3, hyc + hry * 0.28, Math.max(0.8, 1.3 * S), Math.max(0.6, 1 * S)), BK, { sep: false, flat: 1 }); }
-    if (has('ruessel') && !B) P.stamp(bez(hxc - hrx * 0.3, hyc + hry * 0.3, hxc - hrx * 0.6, hyc + hry * 1.6, hxc - hrx * 1.1, hyc + hry * 1.3, 2.6 * S, 1.8 * S), M);
-    if (has('hauer') && !B) for (const d of [-1, 1]) P.stamp(bez(hxc - hrx * 0.3 + d * hrx * 0.45, hyc + hry * 0.55, hxc - hrx * 0.3 + d * hrx * 0.7, hyc + hry * 1.1, hxc - hrx * 0.3 + d * hrx * 0.95, hyc + hry * 0.5, 1.1 * S, 0.5), WH);
-    postHead(hxc, hyc, hrx, hry);
-    face = { x: hxc - hrx * 0.1, y: hyc - hry * 0.08, hr: hrx, ex: 0.42, noMouth: true }; head = { x: hxc, y: hyc, rx: hrx, ry: hry };
-  } else if (arche === 'vogel') {
-    const fled = has('fl:fleder');
-    const brx = 10 * S * f.bw * vp([1, 0.85, 1.15, 0.95, 1.08], 2, 0), bry = 12 * S * f.bh * vp([1, 1.12, 0.9, 1.05], 3, 1), hr = 8.6 * S * f.hw * vp([1, 1.12, 0.9], 1, 0), lh = Math.max(2, vp([4, 3, 6.5, 4, 5], 3, 2) * S);
-    const byc = gy - lh - bry, hyc = byc - bry - hr * 0.3;
-    const schwanzT = fe.st || vp(['faecher', 'lang', 'kurz', 'gabel', 'hoch', 'faecher', 'lang'], 5, 1);
-    const kammT = has('kamm') ? vp(['drei', 'irokese', 'krone', 'locke'], 3, 0) : vp(['none', 'drei', 'none', 'locke', 'irokese', 'none', 'none'], 3, 2);
-    const schnT = has('langschnabel') ? vp(['lang', 'gross', 'nadel'], 1, 0) : vp(['kurz', 'haken', 'kurz', 'breit', 'kurz', 'haken'], 5, 0);
-    const tyy = byc + bry * 0.6;
-    switch (schwanzT) {
-      case 'lang': for (const d of [-1, 1]) P.stamp(bez(cx + d * 2 * S, tyy, cx + d * 6 * S, tyy + 8 * S, cx + d * 11 * S, gy + 1 * S, 1.8 * S, 0.8 * S), A); break;
-      case 'kurz': P.stamp(ell(cx, tyy + 3 * S, 4 * S, 3 * S), A); break;
-      case 'gabel': for (const d of [-1, 1]) P.stamp(leaf(cx + d * 1 * S, tyy, Math.PI / 2 + d * 0.5, 12 * S, 2 * S), A); break;
-      case 'hoch': for (let i = -1; i <= 1; i++) P.stamp(leaf(cx + f.tailDir * brx * 0.7, byc + bry * 0.2, (f.tailDir > 0 ? -0.9 : Math.PI + 0.9) + i * 0.3 * f.tailDir, 11 * S, 2 * S), i ? A : M); break;
-      case 'rad': for (let i = -3; i <= 3; i++) { const a = -Math.PI / 2 + i * 0.36; P.stamp(leaf(cx, byc, a, (17 + ev * 5) * S, 2.6 * S), i % 2 ? A : E); if (!opt.mini) P.stamp(ell(cx + Math.cos(a) * (14.5 + ev * 5) * S, byc + Math.sin(a) * (14.5 + ev * 5) * S, 1.8 * S, 1.8 * S), X, { sep: false, flat: 1 }); } break;
-      default: for (let i = -1; i <= 1; i++) P.stamp(leaf(cx + i * 2 * S, tyy, Math.PI / 2 + i * 0.4, 10 * S, 2.3 * S), i ? A : M);
-    }
-    if ((ev >= 0.45 || fled) && schwanzT !== 'rad') wings(fled ? 'fleder' : 'vogel', cx, byc - bry * 0.35, (13 + ev * 9) * S);
-    for (const d of [-1, 1]) { P.stamp(lineC(cx + d * brx * 0.42, byc + bry * 0.7, cx + d * brx * 0.42, gy - 1, Math.max(0, 0.6 * S)), X, { flat: 2 }); P.stamp(rect(cx + d * brx * 0.42 - 1.5 * S, gy - 1, 3 * S + 1, 1), X, { flat: 2 }); }
-    P.stamp(ell(cx, byc, brx, bry), M); body = { x0: cx - brx, x1: cx + brx, y0: byc - bry, y1: byc + bry };
-    if (!B) P.stamp(ell(cx, byc + bry * 0.25, brx * 0.64, bry * 0.66), L, { over: [M], sep: false, cx: cx, cy: byc, rx: brx, ry: bry });
-    if ((ev < 0.45 && !fled) || schwanzT === 'rad') for (const d of [-1, 1]) P.stamp(ell(cx + d * brx * 0.98, byc + bry * 0.05, 3.4 * S, 8 * S), A);
-    if (!fe.o) ohr = fled ? vp(['spitz', 'gross', 'knick'], 1, 0) : 'none';
-    preHead(cx, hyc, hr, hr * 0.95);
-    if (kammT === 'drei') for (let i = -1; i <= 1; i++) P.stamp(leaf(cx + i * hr * 0.2, hyc - hr * 0.7, -Math.PI / 2 + i * 0.45, hr * 0.9, hr * 0.2), X);
-    else if (kammT === 'irokese') for (let i = -2; i <= 2; i++) P.stamp(poly([cx + i * hr * 0.24 - 1.5 * S, hyc - hr * 0.72 + Math.abs(i) * hr * 0.1, cx + i * hr * 0.24 + 1.5 * S, hyc - hr * 0.72 + Math.abs(i) * hr * 0.1, cx + i * hr * 0.24, hyc - hr * 1.5 + Math.abs(i) * hr * 0.22]), X);
-    else if (kammT === 'krone') P.stamp(poly([cx - 4.5 * S, hyc - hr * 0.8, cx - 4.5 * S, hyc - hr * 0.8 - 4.5 * S, cx - 2.2 * S, hyc - hr * 0.8 - 2.2 * S, cx, hyc - hr * 0.8 - 5.5 * S, cx + 2.2 * S, hyc - hr * 0.8 - 2.2 * S, cx + 4.5 * S, hyc - hr * 0.8 - 4.5 * S, cx + 4.5 * S, hyc - hr * 0.8]), X, { flat: 1 });
-    else if (kammT === 'locke') P.stamp(bez(cx, hyc - hr * 0.8, cx + 1 * S, hyc - hr * 1.9, cx + 6.5 * S, hyc - hr * 1.3, 1.4 * S, 0.8 * S), X);
-    P.stamp(ell(cx, hyc, hr, hr * 0.95), M);
-    if (has('schleier') && !B) P.stamp(ell(cx, hyc + hr * 0.05, hr * 0.8, hr * 0.7), L, { over: [M], sep: false });
-    postHead(cx, hyc, hr, hr * 0.95);
-    face = { x: cx, y: hyc - hr * 0.08, hr: hr, ex: 0.46, noMouth: true }; head = { x: cx, y: hyc, rx: hr, ry: hr }; neck = { x: cx, y: byc - bry * 0.8, w: brx * 0.7 };
-    if (!B && !fled) {
-      const y0 = hyc + hr * 0.18;
-      if (schnT === 'lang') P.stamp(poly([cx - hr * 0.3, y0, cx + hr * 0.3, y0, cx, hyc + hr * 1.5]), X, { flat: 0 });
-      else if (schnT === 'haken') P.stamp(poly([cx - hr * 0.32, y0, cx + hr * 0.32, y0, cx + hr * 0.18, hyc + hr * 0.62, cx - hr * 0.12, hyc + hr * 1.0, cx - hr * 0.05, hyc + hr * 0.6]), X, { flat: 0 });
-      else if (schnT === 'breit') P.stamp(ell(cx, hyc + hr * 0.45, hr * 0.55, hr * 0.24), X, { flat: 0 });
-      else if (schnT === 'gross') { P.stamp(poly([cx - hr * 0.38, y0 - hr * 0.1, cx + hr * 0.38, y0 - hr * 0.1, cx + hr * 0.5, hyc + hr * 0.9, cx, hyc + hr * 1.5, cx - hr * 0.48, hyc + hr * 0.8]), X); if (!opt.mini) P.stamp(rect(cx - hr * 0.5, hyc + hr * 0.75, hr + 1, Math.max(1, 1.5 * S)), A, { over: [X], keepSh: true }); }
-      else if (schnT === 'nadel') P.stamp(lineC(cx, y0, cx, hyc + hr * 1.8, Math.max(0, 0.6 * S)), X, { flat: 2 });
-      else P.stamp(poly([cx - hr * 0.3, y0, cx + hr * 0.3, y0, cx, hyc + hr * 0.8]), X, { flat: 0 });
-    }
-    if (!B && fled) { mund = 'fang'; face.noMouth = false; }
+    vierbeiner();
+  } else if (arche === 'vogel' || arche === 'vogelflug') {
+    vogelNeu();
   } else if (arche === 'schlange') {
     const s = S, d = f.tailDir, aufr = vi % 3 === 2 && !has('haube');
     let hx, hy;
@@ -546,7 +1207,9 @@ function zeichneWesen(c, opt) {
     P.stamp(ell(cx - 9.5 * S, gy - 34 * S, 9.5 * S, 8 * S), E); P.stamp(ell(cx + 9.5 * S, gy - 34 * S, 9.5 * S, 8 * S), E); P.stamp(ell(cx, gy - 40 * S, 12 * S, 9.5 * S), M); P.stamp(ell(cx, gy - 31 * S, 8 * S, 5 * S), M, { sep: false });
     if (!opt.mini) { const rr = mulberry(c.fseed ^ 3); for (let i = 0; i < 5; i++) P.stamp(ell(cx + (rr() - 0.5) * 30 * S, gy - 36 * S - rr() * 9 * S, 1.6 * S, 1.6 * S), X, { over: [M, E], sep: false, flat: 1 }); }
     face = { x: cx, y: gy - 17 * S, hr: tw * 1.2, ex: 0.5 }; head = { x: cx, y: gy - 40 * S, rx: 12 * S, ry: 9 * S }; body = { x0: cx - tw, x1: cx + tw, y0: gy - 27 * S, y1: gy };
-  } else if (arche === 'geist' || arche === 'glocke') {
+  } else if (arche === 'geist') {
+    geistNeu();
+  } else if (arche === 'glocke') {
     const gl = arche === 'glocke';
     const saum = gl ? 'glocke' : (fe.sm || vp(['wellen', 'fransen', 'spitze', 'mantel', 'tropf', 'zipfel', 'wellen'], 3, 0));
     const haube = fe.hb || (has('hut') ? 'spitzhut' : vp(['rund', 'kapuze', 'zipfel2', 'rund', 'antenne', 'rund', 'rund'], 5, 2));
@@ -594,37 +1257,7 @@ function zeichneWesen(c, opt) {
     body = { x0: cx - 17 * k, x1: cx + 17 * k, y0: cyW - 12 * k, y1: cyW + 11 * k };
     face = { x: cx, y: cyW + 0.5 * k, hr: 11 * k, ex: 0.4 }; head = { x: cx, y: cyW - 2 * k, rx: 12 * k, ry: 10 * k }; postHead(cx, cyW - 3 * k, 10 * k, 9 * k);
   } else if (arche === 'golem') {
-    const rumpf = fe.r || (has('truhe') ? 'block' : vp(['oktagon', 'kugel', 'block', 'trapez', 'stapel', 'oktagon', 'kugel'], 5, 1));
-    const armT = vp(['faust', 'saeule', 'duenn', 'schweb', 'faust'], 3, 0), schulter = vp(['zacken', 'kristall', 'none', 'moos', 'rohr'], 2, 1);
-    const brx = 13 * S * f.bw * vp([1, 0.9, 1.08], 1, 0), bry = 12 * S * f.bh * vp([1, 1.1, 0.9, 1], 3, 0), lg = 6 * S, byc = gy - lg - bry + 2 * S;
-    for (const d of [-1, 1]) P.stamp(rect(cx + (d < 0 ? -brx * 0.8 : brx * 0.22), gy - lg - 1, brx * 0.6, lg + 1), A);
-    for (const d of [-1, 1]) {
-      if (armT === 'saeule') { P.stamp(rect(cx + (d < 0 ? -(brx + 7 * S) : brx + 1 * S), byc - bry * 0.4, 6 * S + 1, bry * 1.4), M); P.stamp(rect(cx + (d < 0 ? -(brx + 7.5 * S) : brx + 0.5 * S), byc + bry * 0.8, 7 * S + 1, 3 * S), A); }
-      else if (armT === 'duenn') { P.stamp(bez(cx + d * brx * 0.9, byc - bry * 0.4, cx + d * (brx + 9 * S), byc, cx + d * (brx + 6 * S), byc + bry * 0.9, 1.8 * S, 1.4 * S), M); if (!opt.mini) for (let i = -1; i <= 1; i++) P.set(cx + d * (brx + 6 * S) + i * 1.5 * S, byc + bry * 0.9 + 2 * S, WH, 0); }
-      else if (armT === 'schweb') P.stamp(ell(cx + d * (brx + 6.5 * S), byc + bry * 0.25, 4.6 * S, 4.6 * S), A);
-      else { P.stamp(ell(cx + d * (brx + 4 * S), byc + 1 * S, 4.8 * S, 9.5 * S), M); P.stamp(ell(cx + d * (brx + 4.6 * S), byc + 10 * S, 5.6 * S, 4.6 * S), A); }
-    }
-    const sepHead = vi % 5 > 1 && !has('kopflos');
-    if (sepHead) { const hy = byc - bry - 3 * S, hrx = 7.5 * S * f.hw, hry = 6.2 * S; if (!fe.o) ohr = vp(['none', 'horn', 'none', 'spitz'], 1, 0); preHead(cx, hy, hrx, hry); P.stamp(vi % 2 ? ell(cx, hy, hrx, hry) : poly([cx - hrx, hy - hry * 0.5, cx - hrx * 0.6, hy - hry, cx + hrx * 0.6, hy - hry, cx + hrx, hy - hry * 0.5, cx + hrx, hy + hry, cx - hrx, hy + hry]), M); head = { x: cx, y: hy, rx: hrx, ry: hry }; face = { x: cx, y: hy + hry * 0.05, hr: hrx, ex: 0.45, noMouth: true }; }
-    if (rumpf === 'kugel') P.stamp(ell(cx, byc, brx * 1.02, bry), M);
-    else if (rumpf === 'block') P.stamp(rect(cx - brx * 0.92, byc - bry * 0.95, brx * 1.84 + 1, bry * 1.9), M, { cx: cx, rx: brx * 1.2 });
-    else if (rumpf === 'trapez') P.stamp(poly([cx - brx * 1.1, byc - bry, cx + brx * 1.1, byc - bry, cx + brx * 0.6, byc + bry, cx - brx * 0.6, byc + bry]), M);
-    else if (rumpf === 'stapel') { P.stamp(ell(cx, byc + bry * 0.45, brx, bry * 0.6), M); P.stamp(ell(cx + 1 * S, byc - bry * 0.42, brx * 0.82, bry * 0.58), M); }
-    else P.stamp(poly([cx - brx * 0.62, byc - bry, cx + brx * 0.62, byc - bry, cx + brx, byc - bry * 0.42, cx + brx, byc + bry * 0.5, cx + brx * 0.62, byc + bry, cx - brx * 0.62, byc + bry, cx - brx, byc + bry * 0.5, cx - brx, byc - bry * 0.42]), M);
-    body = { x0: cx - brx, x1: cx + brx, y0: byc - bry, y1: byc + bry };
-    if (!sepHead) { head = { x: cx, y: byc - bry * 0.3, rx: brx, ry: bry * 0.7 }; face = { x: cx, y: byc - bry * 0.25, hr: brx * 0.9, ex: 0.42, noMouth: false }; }
-    const kr = T('licht') || T('frost') || has('kristall');
-    for (const d of [-1, 1]) {
-      if (schulter === 'moos' && !kr) P.stamp(ell(cx + d * brx * 0.72, byc - bry * 0.92, 4.6 * S, 3 * S), E);
-      else if (schulter === 'rohr' && !kr) { P.stamp(rect(cx + d * brx * 0.62 - 1.5 * S, byc - bry - 5 * S, 3 * S + 1, 6 * S), A); P.stamp(ell(cx + d * brx * 0.62, byc - bry - 5.5 * S, 1.6 * S, 1.2 * S), X, { flat: 1 }); }
-      else if (schulter !== 'none' || kr) P.stamp(poly([cx + d * brx * 0.45, byc - bry * 0.9, cx + d * brx * 1.05, byc - bry * 0.45, cx + d * (brx + 2 * S), byc - bry - (3 + ev * 4) * S]), kr || schulter === 'kristall' ? X : A);
-    }
-    if (!opt.mini) { const y0 = Math.round(byc + bry * 0.1); for (let i = 0; i < 6 * S; i++) { const x = Math.round(cx + brx * 0.3 + (i % 2)), y = y0 + i; if (P.get(x, y) === M) P.sh[y * G + x] = 3; } }
-    if ((ev >= 0.99 || has('rune')) && !B) P.stamp(star(cx, byc + bry * 0.35, 3.6 * S, 1.6 * S, 4, Math.PI / 4), X, { sep: false, flat: 1 });
-    if (has('truhe') && !B) { P.stamp(rect(cx - brx, byc - 1, brx * 2 + 1, Math.max(1, 2 * S)), BK, { over: [M], sep: false, flat: 1 }); for (let i = -2; i <= 2; i++) P.stamp(poly([cx + i * brx * 0.38 - 1.5 * S, byc + 1, cx + i * brx * 0.38 + 1.5 * S, byc + 1, cx + i * brx * 0.38, byc + 4.5 * S]), WH, { flat: 0, sep: false }); }
-    if (!fe.a && !has('truhe')) auge = vp(['glow', 'round', 'glow', 'zyklop', 'dot'], 2, 0) === 'zyklop' ? 'glow' : vp(['glow', 'round', 'glow', 'glow', 'dot'], 2, 0);
-    if (!fe.a && !has('truhe') && vi % 5 === 3 && face) face.single = true;
-    if (sepHead) postHead(cx, head.y, head.rx, head.ry);
+    golemNeu();
   } else if (arche === 'pilz' || arche === 'qualle') {
     const q = arche === 'qualle';
     const crx = 15 * S * f.bw, cry = (q ? 13 : 11) * S * f.hh, srx = 8 * S, sry = 8.5 * S;
@@ -1085,37 +1718,6 @@ function zeichneWesen(c, opt) {
       else P.stamp(poly([hx - hr * 0.75, y0 - 1.5 * S, hx - hr - 4 * S, y0 + 0.3 * S, hx - hr * 0.75, y0 + 1.8 * S]), X, { flat: 0 });
     }
     face = { x: hx - hr * 0.1, y: hy - hr * 0.15, hr: hr * 1.4, single: true }; head = { x: hx, y: hy, rx: hr, ry: hr }; neck = { x: hx + hr * 0.6, y: hy + hr * 0.95, w: hr * 0.6 };
-  } else if (arche === 'vogelflug') {
-    const brx = 7.5 * S * f.bw, bry = 10 * S * f.bh, cyF = gy - 21 * S - 3 * Z, hr = 7 * S * f.hw, span = (20 + ev * 6) * S, fled = has('fl:fleder');
-    const fT = fled ? 'haut' : (fe.fw || vp(['breit', 'sichel', 'gefingert', 'breit'], 1, 0));
-    for (const d of [-1, 1]) {
-      if (fT === 'lohe') { for (let i = 0; i < 3; i++) { const x = cx + d * (brx + (4 + i * 7) * S), y = cyF - bry * 0.1 - i * 2 * S; P.stamp(poly([x - d * 3 * S, y + 4 * S, x + d * 2 * S, y - (9 - i) * S, x + d * 6 * S, y - 2 * S, x + d * 9 * S, y - (7 - i) * S, x + d * 7 * S, y + 4 * S]), i % 2 ? X : E); } }
-      else if (fT === 'doppel') { P.stamp(poly([cx + d * brx * 0.6, cyF - bry * 0.5, cx + d * span * 0.75, cyF - bry * 1.3, cx + d * span, cyF - bry * 0.6, cx + d * span * 0.55, cyF - bry * 0.1, cx + d * brx * 0.6, cyF + bry * 0.1]), A); P.stamp(poly([cx + d * brx * 0.6, cyF + bry * 0.0, cx + d * span * 0.7, cyF + bry * 0.1, cx + d * span * 0.85, cyF + bry * 0.8, cx + d * span * 0.4, cyF + bry * 0.6, cx + d * brx * 0.6, cyF + bry * 0.5]), E); }
-      else if (fT === 'sichel') P.stamp(poly([cx + d * brx * 0.6, cyF - bry * 0.4, cx + d * span * 0.6, cyF - bry * 1.15, cx + d * span, cyF + bry * 0.1, cx + d * span * 0.55, cyF - bry * 0.3, cx + d * brx * 0.6, cyF + bry * 0.3]), A);
-      else if (fT === 'haut') { P.stamp(poly([cx + d * brx * 0.6, cyF - bry * 0.5, cx + d * span * 0.75, cyF - bry * 1.2, cx + d * span, cyF - bry * 0.2, cx + d * span * 0.8, cyF + bry * 0.1, cx + d * span * 0.72, cyF + bry * 0.6, cx + d * span * 0.5, cyF + bry * 0.25, cx + d * span * 0.38, cyF + bry * 0.75, cx + d * brx * 0.6, cyF + bry * 0.4]), A); if (!opt.mini) P.stamp(lineC(cx + d * brx, cyF - bry * 0.3, cx + d * span * 0.74, cyF - bry * 1.1, 0), M, { over: [A], sep: false, flat: 2 }); }
-      else {
-        P.stamp(poly([cx + d * brx * 0.6, cyF - bry * 0.5, cx + d * span * 0.7, cyF - bry * 0.9, cx + d * span, cyF - bry * 0.3, cx + d * span * 0.9, cyF + bry * 0.35, cx + d * span * 0.5, cyF + bry * 0.5, cx + d * brx * 0.6, cyF + bry * 0.4]), A);
-        if (fT === 'gefingert' && !opt.mini) for (let i = 0; i < 3; i++) P.stamp(leaf(cx + d * span * 0.9, cyF - bry * 0.1 + i * 2.4 * S, d > 0 ? 0.3 + i * 0.25 : Math.PI - 0.3 - i * 0.25, 5.5 * S, 1.3 * S), M);
-        P.stamp(poly([cx + d * span * 0.45, cyF + bry * 0.1, cx + d * span * 0.95, cyF - bry * 0.1, cx + d * span * 0.9, cyF + bry * 0.35, cx + d * span * 0.5, cyF + bry * 0.5]), L, { over: [A], sep: false });
-      }
-    }
-    const stf = fe.st || vp(['faecher', 'gabel', 'keil'], 2, 1);
-    if (stf === 'schleppe') for (let i = -1; i <= 1; i++) P.stamp(bez(cx + i * 2 * S, cyF + bry * 0.6, cx + i * 6 * S, cyF + bry * 1.5, cx + i * 9 * S, gy + 2 * S, 2 * S, 0.7 * S), i ? X : E);
-    else if (stf === 'gabel') for (const d of [-1, 1]) P.stamp(leaf(cx + d * 1 * S, cyF + bry * 0.6, Math.PI / 2 + d * 0.45, 11 * S, 2 * S), A);
-    else if (stf === 'keil') P.stamp(poly([cx - 3 * S, cyF + bry * 0.6, cx + 3 * S, cyF + bry * 0.6, cx + 5 * S, cyF + bry * 1.6, cx - 5 * S, cyF + bry * 1.6]), A);
-    else for (let i = -1; i <= 1; i++) P.stamp(leaf(cx + i * 2 * S, cyF + bry * 0.6, Math.PI / 2 + i * 0.38, 9.5 * S, 2.2 * S), i ? A : M);
-    for (const d of [-1, 1]) P.stamp(rect(cx + d * brx * 0.45 - 1 * S, cyF + bry * 0.9, 2 * S + 1, 2.5 * S), X, { flat: 2 });
-    P.stamp(ell(cx, cyF, brx, bry), M); body = { x0: cx - brx, x1: cx + brx, y0: cyF - bry, y1: cyF + bry };
-    if (!B) P.stamp(ell(cx, cyF + bry * 0.25, brx * 0.62, bry * 0.65), L, { over: [M], sep: false, cx: cx, cy: cyF, rx: brx, ry: bry });
-    const hy = cyF - bry - hr * 0.2;
-    if (!fe.o) ohr = fled ? 'horn' : 'none';
-    preHead(cx, hy, hr, hr * 0.95);
-    if (has('kamm')) { if (vi % 2) for (let i = -1; i <= 1; i++) P.stamp(leaf(cx + i * hr * 0.2, hy - hr * 0.7, -Math.PI / 2 + i * 0.45, hr * 1.0, hr * 0.22), X); else P.stamp(poly([cx - hr * 0.2, hy - hr * 0.7, cx + hr * 0.5, hy - hr * 1.7, cx + hr * 0.3, hy - hr * 0.7]), X); }
-    P.stamp(ell(cx, hy, hr, hr * 0.95), M);
-    postHead(cx, hy, hr, hr * 0.95);
-    if (!B) P.stamp(fled ? poly([cx - hr * 0.3, hy + hr * 0.2, cx + hr * 0.3, hy + hr * 0.2, cx, hy + hr * 1.3]) : poly([cx - hr * 0.32, hy + hr * 0.18, cx + hr * 0.32, hy + hr * 0.18, cx + hr * 0.18, hy + hr * 0.62, cx - hr * 0.12, hy + hr * 1.0, cx - hr * 0.05, hy + hr * 0.6]), X, { flat: 0 });
-    if (!fe.a && ev >= 0.5) auge = 'fierce';
-    face = { x: cx, y: hy - hr * 0.1, hr: hr, ex: 0.46, noMouth: true }; head = { x: cx, y: hy, rx: hr, ry: hr }; neck = { x: cx, y: cyF - bry * 0.8, w: brx * 0.75 };
   } else if (arche === 'gong') {
     const r0 = 12 * S * f.bw, cy0 = gy - 8 * S - r0;
     for (const d of [-1, 1]) { P.stamp(rect(cx + d * (r0 + 4 * S) - 1.2 * S, cy0 - r0 - 4 * S, 2.4 * S + 1, r0 * 2 + 12 * S), A); P.stamp(ell(cx + d * (r0 + 4 * S), gy - 1.5 * Z, 4 * S, 1.8 * Z), A); }
@@ -1137,9 +1739,12 @@ function zeichneWesen(c, opt) {
   }
   muster();
   zubehoer();
+  if (reif >= 0 && !(reif === 0 && opt.mini)) reifezeichen();
+  if ((opt._k || 1) > 0.7) { const b = P.bounds(); if (b.y0 <= 0 || b.x0 <= 0 || b.x1 >= G - 1) return zeichneWesen(c, Object.assign({}, opt, { _k: (opt._k || 1) * 0.92 })); }
+  haltung();
   drawFace();
   // schwebende Notenzeichen fuer Schall, Runen fuer Traum (nur gross)
-  if (!opt.mini && T('erz') && body && !B && c.arche !== 'golem') { const y = Math.round(body.y0 + (body.y1 - body.y0) * 0.62); for (let i = -1; i <= 1; i += 2) { const x = Math.round((body.x0 + body.x1) / 2 + i * (body.x1 - body.x0) * 0.28); if (P.get(x, y) === M && P.get(x, y + 2) === M) { P.set(x, y, X, 1); P.set(x, y + 1, X, 1); P.set(x + i, y + 2, X, 1); } } }
+  if (!opt.mini && T('erz') && body && !B && !['golem', 'geist', 'drache', 'vier', 'zwei', 'vogel', 'vogelflug'].includes(c.arche)) { const y = Math.round(body.y0 + (body.y1 - body.y0) * 0.62); for (let i = -1; i <= 1; i += 2) { const x = Math.round((body.x0 + body.x1) / 2 + i * (body.x1 - body.x0) * 0.28); if (P.get(x, y) === M && P.get(x, y + 2) === M) { P.set(x, y, X, 1); P.set(x, y + 1, X, 1); P.set(x + i, y + 2, X, 1); } } }
   return P;
 }
 

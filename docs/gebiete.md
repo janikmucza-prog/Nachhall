@@ -14,3 +14,19 @@ Vor jedem Hochladen `node tools/version.js` aufrufen. Das erhöht die Nummer in 
 ## Wegkunst Schneise
 
 Im Konzept kommt sie mit dem zweiten Zeichen. Solange es nur eine Halle gibt, schaltet Immes Zeichen sie frei (`WEGKUENSTE` in `js/06b_menue.js`).
+
+## Entwicklungsstufen
+
+Jede Familie hat ein Leitmerkmal an einem Ort (`LEIT` in `js/03_daten_wesen.js`, sonst nach Familie gewählt): Kamm, Keim, Horn, Schweif, Schultern, Schwingen oder Kragen. Es steckt schon klein in der ersten Stufe, wächst mit, und die letzte Stufe bekommt ein zweites Merkmal dazu. Geformt wird es nach dem Typ (`zier` in `js/02_wesen_gfx.js`). Dazu ändern sich Proportionen und Farben, und `GESTALT` gibt einzelnen Stufen einen ganz neuen Körper.
+
+## Ausdruck der Wesen
+
+In `js/02_wesen_gfx.js`: `HALTUNG` (je Bauplan und Stufe) und `HALTUNG_EIGEN` (von Hand je Name) lehnen, drehen, ducken oder hängen das fertige Bild. `augeFein` zeichnet die Augen je Stufe, `hautVon` wählt die Oberfläche (Fell, Federn, Schuppen, Stein, Blatt, Metall, glatt), `wesenPalette` hält zwei Hauptfarben und einen Akzent. Im Kampf atmen und blinzeln die Wesen (`maleWesen` in `js/07_kampf.js`), die Entwicklung läuft über `entwicklungsSzene`.
+
+### Vierbeiner
+
+`vierbeiner()` in `js/02_wesen_gfx.js` zeichnet alle 49 Vierbeiner. `VIER_ART` ordnet jeder Kreatur Tierart und Haltung zu, `TIERART` enthält die Maße, `GANG` die Stellung der vier Beine mit Gelenken. `BLICK` legt fest, welche Endformen freundlich oder stolz schauen, abgeleitet aus den Texten der Chronik.
+
+### Alle übrigen Gruppen
+
+`zweibeiner()` mit `ZWEI_ART`, `ZWEI_WER`, `STELLUNG` (Tierart, Maße, Haltung, Gegenstand), `vogelNeu()` mit `VOGEL_WER`, `VOGEL_ART`, dazu `golemNeu()`, `geistNeu()`, `drachenNeu()`, `faultier()` und `haiNeu()`. Alle nutzen `kopfWerk`: Kopfkoordinaten in Kopfgrößen, links ist vorn. In `GESTALT` (`js/03_daten_wesen.js`) sind mehrere runde Babys jetzt Jungtiere ihrer Familie.

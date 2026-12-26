@@ -251,5 +251,17 @@ const WESEN_NAME = {};          // Name -> nr
     }
   }
 })();
+// Entwicklungen, die bisher denselben Koerper behielten, bekommen hier eine neue Gestalt. Alles andere der Familie bleibt.
+const GESTALT = {
+  Federik: 'vogel', Dornwacht: 'kaefer', Weitsatz: 'mantis', Prachtara: 'vogelflug', Stromotter: 'zwei', Konzertan: 'mantis', Bunthorn: 'vogel', Liedrik: 'vogel', Nektaria: 'vogelflug', Brandemse: 'kaefer', Teichlord: 'stelz', Nachtsegler: 'vogelflug', Rabenschalk: 'vogel',
+  Reißkiefer: 'trex', Glutmolch: 'drache', Sumpfgroll: 'golem', Donnerfink: 'vogelflug', Voltgrille: 'mantis', Orgelwind: 'vogelflug', Haubenzahn: 'drache', Tiefenahn: 'drache', Bleicholm: 'schlange', Kreischer: 'vogelflug', Schwadem: 'geist', Grauschwad: 'geist',
+  // Babys sind Jungtiere ihrer eigenen Familie
+  Zündel: 'vier', Nagwitz: 'zwei', Mümmel: 'zwei', Glimm: 'zwei', Wumms: 'zwei', Wühlmade: 'raupe', Kullerkies: 'golem', Rufel: 'golem', Flechtling: 'golem', Mucks: 'geist',
+};
+for (const n in GESTALT) if (WESEN_NAME[n]) WESEN[WESEN_NAME[n]].arche = GESTALT[n];
+// Leitmerkmal von Hand gewaehlt, wo der Name oder die Rolle es nahelegt. Der Rest folgt der Familie.
+const LEIT = { Knospel: 'keim', Zündel: 'kamm', Plitsch: 'schwingen', Tschilp: 'horn', Nagwitz: 'horn', Kläff: 'schultern', Mümmel: 'schweif', Hangel: 'schultern', Kerno: 'horn', Plansch: 'kamm', Zirp: 'keim', Schnurr: 'schweif', Fauch: 'kragen', Taps: 'schultern', Glubsch: 'keim', Schuhu: 'schwingen', Plappel: 'horn', Husch: 'horn', Dösel: 'keim', Tupfkitz: 'schweif', Flacker: 'kragen', Zappel: 'kamm', Wuschel: 'keim', Grunzel: 'kamm', Pirsch: 'schweif', Grauwelp: 'kragen', Knuff: 'schultern', Bibber: 'schultern', Watschel: 'horn', Schneenas: 'schweif', Winsel: 'horn', Müffel: 'schweif', Tröt: 'schultern', Fuchsfunk: 'schweif', Holzzahn: 'kamm' };
+for (const n in LEIT) if (WESEN_NAME[n]) { const w0 = WESEN[WESEN_NAME[n]]; for (let q = 0; q < w0.n; q++) WESEN[w0.nr + q].leit = LEIT[n]; }
+for (const w of WESEN) if (w) w.gleich = w.k > 0 && WESEN[w.nr - 1].arche === w.arche;
 const WESEN_ANZAHL = WESEN.length - 1;
 function wesenNr(name) { const nr = WESEN_NAME[name]; if (!nr) throw new Error('Unbekannte Kreatur: ' + name); return nr; }

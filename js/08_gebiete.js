@@ -41,7 +41,7 @@ function toterBaum(nr) {
   const altTeile = kartenTeile; kartenTeile = function (k) {
     if (k.teile && !k.neu) return k.teile; const vor = MOOR; MOOR = k.region === 'moor'; const erst = !k.teile, t = altTeile(k); MOOR = vor;
     if (k.region === 'moor') {
-      if (erst) t.boden = t.boden.map(c => umfaerben(c, (r, g, b, x, y) => { const f = k.z[(y / K2) | 0][(x / K2) | 0]; return f === 'B' ? MOOR_TON.holz : g >= r && g >= b ? (f === ',' ? MOOR_TON.schilf : MOOR_TON.gras) : b > r ? MOOR_TON.wasser : MOOR_TON.erde; }));
+      if (erst) t.boden = t.boden.map(c => umfaerben(c, (r, g, b, x, y) => { const f = k.z[(y / K2) | 0][(x / K2) | 0]; const steg = f === 'B' || (k.titel === 'Stelzenried' && (f === 'l' || f === 'M')); return steg ? MOOR_TON.holz : g >= r && g >= b ? (f === ',' ? MOOR_TON.schilf : MOOR_TON.gras) : b > r ? MOOR_TON.wasser : MOOR_TON.erde; }));
       for (const o of t.dinge) if (o.b && !o.baum && !o.fenster && o.b.width < 60) { let gruen = 0; o.b = moorBild(o.b, 'gras'); }
     }
     for (const e of k.extras || []) { const b = EXTRA_BILD[e.bild](), g = e.bild === 'tempel' ? [e.x * K2 + 112, 24] : e.bild === 'tafel' ? [e.x * K2 + 144, 0] : [e.x * K2 + 16, 0]; t.dinge.push({ x: g[0] - (b.width >> 1), y: e.y * K2 + (e.bild === 'tempel' ? 2 : 30), t: (e.y + 1) * K2 - b.height, b }); }
@@ -200,6 +200,13 @@ Object.assign(EREIGNIS, {
     ton(45, 0.5, 'sawtooth', 0.06); await sag('Der Busch hebt den Kopf. Weit oben. Sehr weit oben.'); const sieg = await kampf([neueKreatur(nr, 13)], { wild: true }); if (SP.gebunden[nr]) await sag('Ilva hatte recht: ein Farnwedel. Sie wird begeistert sein.'); else if (sieg) { SP.flags.farnwedel = 1; await sag('Farnwedel stapft beleidigt davon.'); }
   },
   // Tempel
+  async tempelwurzeln() {
+    if (SP.flags.krypta) return sag('Die Wurzeln haben sich zurückgezogen.');
+    const wer = SP.zeichen.length ? SP.team.find(q => q.kp > 0 && WEGKUENSTE[0].kann(WESEN[q.nr])) : null;
+    if (wer && (await frage('Dicke Wurzeln versperren den Durchgang. Soll ' + wesenName(wer) + ' Schneise versuchen?'))) { for (let i = 0; i < 3; i++) { ton(76 - i * 5, 0.09, 'sawtooth', 0.05); await pause(9); } await sag('Ratsch! Aber die Wurzeln wachsen sofort wieder zusammen. Das sind keine gewöhnlichen Ranken. Hier hilft keine Klinge.'); }
+    else await sag('Wurzeln, dick wie Arme, halten den Durchgang geschlossen. Sie bewegen sich ganz leicht, als würden sie atmen.');
+    await sag('In den Stein daneben ist etwas geritzt: „Links gähnt, rechts lacht, die Mitte wacht.“'); await sag('In der Halle stehen drei steinerne Gesichter. Vielleicht wollen sie in dieser Reihenfolge berührt werden.');
+  },
   async gesicht(x, y) {
     const k = W.karte, g = k.gesichter.find(q => q[0] === x && q[1] === y)[2], text = { L: 'Ein steinernes Gesicht. Sein Mund steht weit offen, es gähnt.', R: 'Ein steinernes Gesicht. Es lacht über etwas, das sehr lange her ist.', M: 'Ein steinernes Gesicht. Es tut nichts. Es schaut dich an.' }[g];
     if (SP.flags.krypta) return sag(text + ' Seine Augen glühen.'); if (W.reim.includes(g)) return sag('Die Augen dieses Gesichts glühen schon.'); if (!(await frage(text + ' Berühren?'))) return;
