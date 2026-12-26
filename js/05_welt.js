@@ -260,7 +260,7 @@ const ORTSFIGUREN = {
   rasthaus_l: [['Wirtin vom Rasthaus', 6, 3, 'haendlerin', 2]],
   dickichtweg: [['Genervte Botin', 7, 1, 'bote', 0], ['Ungeduldiger Wanderer', 8, 7, 'wanderer', 3], ['Verschlafener Pilzsammler', 5, 11, 'opa', 0], ['Kind auf dem Baumstumpf', 11, 9, 'kind', 0], ['Ehrgeiziger Chronist', 4, 13, 'sammler', 0], ['Frau vor dem Nebenpfad', 2, 10, 'dame', 2],
     ['Junge mit Lupe', 17, 14, 'junge', 0], ['Wanderin mit Laterne', 3, 17, 'baeuerin', 0], ['Koch am Lagerfeuer', 15, 20, 'koch', 0], ['Alter Sammler', 3, 22, 'opa', 3], ['Mädchen mit Fernglas', 16, 22, 'maedchen', 1], ['Leiser auf Zehenspitzen', 8, 13, 'leise', 0]],
-  blaetterdach: [['Wächterin am Aufstieg', 12, 1, 'dame', 2], ['Mann ohne Hut', 7, 6, 'mann', 0], ['Zufriedene Hutmacherin', 21, 7, 'haendlerin', 2], ['Junge mit langer Leiter', 4, 5, 'junge', 0], ['Frau auf der Hängebrücke', 12, 11, 'frau', 0], ['Gärtner auf der Plattform', 6, 16, 'handwerker', 2],
+  blaetterdach: [['Wächterin am Aufstieg', 12, 1, 'dame', 2], ['Mann ohne Hut', 7, 6, 'mann', 0], ['Zufriedene Hutmacherin', 19, 7, 'haendlerin', 2], ['Junge mit langer Leiter', 4, 5, 'junge', 0], ['Frau auf der Hängebrücke', 12, 11, 'frau', 0], ['Gärtner auf der Plattform', 6, 16, 'handwerker', 2],
     ['Kind vor der Halle', 17, 7, 'kind', 1], ['Besucherin der Halle', 20, 6, 'dame', 2], ['Koch an der Tonschale', 20, 8, 'koch', 0], ['Alte Geschichtenerzählerin', 3, 15, 'oma', 0], ['Seilknüpferin', 22, 13, 'baeuerin', 0], ['Bote mit Posttasche', 3, 14, 'bote', 0]],
 };
 // Das Doesel, ueber das der halbe Dickichtweg redet, haengt wirklich quer ueber dem Pfad. Man geht aussen herum.

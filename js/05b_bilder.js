@@ -438,32 +438,42 @@ function maleLilie(m, x, y) {
   m.el(x, y, 5, 2.4, '#2e7a48'); m.el(x - 1, y - 1, 3.2, 1.6, '#4ea056'); m.px(x + 1, y - 1, '#8ed878');
   m.px(x + 3, y, '#1f5c34'); m.px(x - 3, y + 1, '#246040');
 }
-const KRONE_TAL = [[8, 28, 24], [12, 40, 32], [16, 52, 38]];
-const KRONE_LAUB = LAUB[1];
-function kronenBodenFarbe(x, y) {
-  const gx = 18, gy = 15, ix = Math.floor(x / gx), iy = Math.floor(y / gy);
-  let deck = 0, licht = -1, nah = 9;
+const KRONE_ABGRUND = [[13, 38, 34], [19, 52, 44], [10, 30, 28]];
+const KRONE_FERN = [[18, 48, 42], [24, 62, 50], [32, 78, 58], [40, 92, 66]];
+const KRONE_MITTE = [[16, 58, 46], [22, 78, 54], [30, 98, 62], [42, 118, 72]];
+function kronenHaufen(x, y, gx, gy, saat, rx0, ry0) {
+  const ix = Math.floor(x / gx), iy = Math.floor(y / gy);
+  let deck = 0, licht = -1;
   for (let j = iy - 1; j <= iy + 1; j++) for (let i = ix - 1; i <= ix + 1; i++) {
-    const cx = i * gx + 3 + hashI(i, j, 41) * 12, cy = j * gy + 2 + hashI(i, j, 42) * 10;
-    const rx = 10 + hashI(i, j, 43) * 6, ry = 7 + hashI(i, j, 44) * 5;
+    const cx = i * gx + 2 + hashI(i, j, saat) * (gx - 4), cy = j * gy + 2 + hashI(i, j, saat + 1) * (gy - 3);
+    const rx = rx0 + hashI(i, j, saat + 2) * 4, ry = ry0 + hashI(i, j, saat + 3) * 3;
     const dx = (x + 0.5 - cx) / rx, dy = (y + 0.5 - cy) / ry, d = dx * dx + dy * dy;
-    if (d < nah) nah = d;
-    if (d < 1.08) {
-      const h = 1.08 - d; if (h > deck) { deck = h; licht = -(dx * 0.52 + dy * 0.86); }
-    }
+    if (d < 1.05) { const h = 1.05 - d; if (h > deck) { deck = h; licht = -(dx * 0.45 + dy * 0.9); } }
   }
-  if (deck < 0.06) {
-    const t = KRONE_TAL[nah < 1.4 ? 1 : 0];
-    if (((x * 3 + y * 5) & 7) === 0) return [t[0] + 6, t[1] + 10, t[2] + 6];
-    return t;
+  return [deck, licht];
+}
+function kronenBodenFarbe(x, y) {
+  const fern = kronenHaufen(x, y, 11, 9, 51, 5, 4);
+  const mitte = kronenHaufen(x + 7, y + 5, 17, 14, 61, 9, 7);
+  let c;
+  if (mitte[0] > 0.12) {
+    let t = mitte[1] < -0.28 ? 0 : mitte[1] < 0.02 ? 1 : mitte[1] < 0.34 ? 2 : 3;
+    const bl = blattTon(x, y); if (bl < 0) t = Math.max(0, t - 1); else if (bl > 0) t = Math.min(3, t + 1);
+    c = KRONE_MITTE[t];
+  } else if (fern[0] > 0.1) {
+    let t = fern[1] < -0.2 ? 0 : fern[1] < 0.1 ? 1 : fern[1] < 0.4 ? 2 : 3;
+    c = KRONE_FERN[t];
+  } else {
+    c = KRONE_ABGRUND[((x * 3 + y * 5) & 7) === 0 ? 1 : ((x + y) & 3) === 0 ? 2 : 0];
   }
-  let t = licht < -0.34 ? 0 : licht < -0.04 ? 1 : licht < 0.32 ? 2 : 3;
-  const bl = blattTon(x, y);
-  if (bl < 0) t = Math.max(0, t - 1); else if (bl > 0) t = Math.min(4, t + 1);
-  if (deck < 0.18) t = Math.max(0, t - 1);
-  const c = KRONE_LAUB[t];
-  if (((x + y * 3) & 11) === 0 && t >= 2) return [Math.min(255, c[0] + 18), Math.min(255, c[1] + 22), Math.min(255, c[2] + 10)];
-  return c;
+  const nebel = y > 420 ? 0.28 : y > 280 ? 0.18 : y > 160 ? 0.1 : 0.04;
+  const stufe = nebel + (((x + y) & 1) ? 0.02 : 0);
+  const grau = (c[0] * 0.25 + c[1] * 0.45 + c[2] * 0.3) | 0;
+  return [
+    Math.max(8, Math.round(c[0] * (1 - stufe) + grau * stufe * 0.7)),
+    Math.max(16, Math.round(c[1] * (1 - stufe * 0.85) + (grau + 8) * stufe * 0.55)),
+    Math.max(18, Math.round(c[2] * (1 - stufe * 0.55) + (grau + 14) * stufe * 0.7))
+  ];
 }
 function maleLaufsteg(m, x, y, at, bruecke) {
   const ox = x * K2, oy = y * K2, hz = (s) => hashI(x, y, s);
@@ -489,6 +499,7 @@ function maleLaufsteg(m, x, y, at, bruecke) {
       }
       if (at(x, y - 1) !== 'B') { m.re(ox + 3, oy, 6, 7, pfahl); m.re(ox + 3, oy, 6, 2, pfahlH); m.re(ox + 23, oy, 6, 7, pfahl); m.re(ox + 23, oy, 6, 2, pfahlH); }
       if (at(x, y + 1) !== 'B') { m.re(ox + 3, oy + 25, 6, 7, pfahl); m.re(ox + 23, oy + 25, 6, 7, dunkel); }
+      if (at(x, y + 1) === 'C' || at(x, y + 1) === '#') maleAbsturz(m, ox, oy);
     } else {
       m.re(ox, oy + 7, 32, 18, holz);
       for (let q = 0; q < 32; q += 4) {
@@ -504,6 +515,7 @@ function maleLaufsteg(m, x, y, at, bruecke) {
       }
       if (at(x - 1, y) !== 'B') { m.re(ox, oy + 3, 7, 6, pfahl); m.re(ox, oy + 3, 7, 2, pfahlH); m.re(ox, oy + 23, 7, 6, pfahl); }
       if (at(x + 1, y) !== 'B') { m.re(ox + 25, oy + 3, 7, 6, pfahl); m.re(ox + 25, oy + 3, 7, 2, pfahlH); m.re(ox + 25, oy + 23, 7, 6, dunkel); }
+      if (at(x, y + 1) === 'C' || at(x, y + 1) === '#') maleAbsturz(m, ox, oy);
     }
     return;
   }
@@ -531,7 +543,7 @@ function maleLaufsteg(m, x, y, at, bruecke) {
     m.re(ox, oy + 29, 32, 3, dunkel);
     for (let i = 4; i < 30; i += 8) { m.re(ox + i, oy + 25, 3, 8, pfahl); m.re(ox + i, oy + 25, 1, 8, pfahlH); }
     for (let i = 0; i < 32; i++) { const sag = Math.round(Math.sin(i / 31 * Math.PI) * 2); m.px(ox + i, oy + 29, seil); m.px(ox + i, oy + 27 - sag, seilD); }
-    m.re(ox + 2, oy + 32, 28, 3, '#1a3424'); m.re(ox + 4, oy + 35, 24, 2, '#12281c');
+    maleAbsturz(m, ox, oy);
   }
   if (wC) { m.re(ox, oy, 3, 32, dunkel); for (let i = 3; i < 30; i += 8) { m.re(ox - 1, oy + i, 4, 7, pfahl); m.re(ox - 1, oy + i, 1, 7, pfahlH); } for (let i = 0; i < 32; i++) { m.px(ox + 1, oy + i, seil); m.px(ox + 3, oy + i, seilD); } }
   if (eC) { m.re(ox + 29, oy, 3, 32, dunkel); for (let i = 5; i < 30; i += 8) { m.re(ox + 29, oy + i, 4, 7, pfahl); m.re(ox + 32, oy + i, 1, 7, '#3e2814'); } for (let i = 0; i < 32; i++) { m.px(ox + 30, oy + i, seil); m.px(ox + 28, oy + i, seilD); } }
@@ -549,12 +561,15 @@ function maleBaumdeck(m, x, y, at, halle) {
       m.re(ox + i, oy + 4, 5, 4, '#e0bc50'); m.px(ox + i + 1, oy + 5, '#f4dc88'); m.px(ox + i + 3, oy + 5, '#fff4c0'); m.re(ox + i, oy + 8, 5, 1, '#8a6820');
     }
   }
-  if (at(x, y + 1) === 'C' || at(x, y + 1) === '=' || at(x, y + 1) === 'B') {
-    m.re(ox + 2, oy + 26, 8, 16, '#4a3420'); m.re(ox + 2, oy + 26, 2, 16, '#8a6840'); m.re(ox + 8, oy + 26, 2, 16, '#2a1c12');
-    m.re(ox + 22, oy + 26, 8, 18, '#3e2a18'); m.re(ox + 22, oy + 26, 2, 18, '#6a4a2c'); m.re(ox + 28, oy + 26, 2, 18, '#2a1c12');
-    m.re(ox + 1, oy + 40, 10, 2, '#1a3a28'); m.re(ox + 21, oy + 42, 10, 2, '#1a3a28');
-    m.re(ox + 10, oy + 30, 12, 3, '#5a3a22'); m.re(ox + 10, oy + 30, 12, 1, '#8a6238');
+  if (at(x, y + 1) === 'C' || at(x, y + 1) === '=' || at(x, y + 1) === 'B') maleAbsturz(m, ox, oy);
+}
+function maleAbsturz(m, ox, oy) {
+  m.re(ox + 1, oy + 32, 30, 5, '#0d2622'); m.re(ox + 3, oy + 37, 26, 4, '#0a1e1c'); m.re(ox + 6, oy + 41, 20, 3, '#081816');
+  for (const sx of [4, 14, 24]) {
+    m.re(ox + sx, oy + 30, 4, 18, '#3a2818'); m.re(ox + sx, oy + 30, 1, 18, '#6a4a2c'); m.re(ox + sx + 3, oy + 30, 1, 18, '#24180e');
+    m.re(ox + sx, oy + 40, 4, 8, '#241c14'); m.re(ox + sx + 1, oy + 46, 2, 4, '#14241c');
   }
+  m.re(ox + 8, oy + 34, 16, 2, '#2a1c12');
 }
 function maleKronenDeko(m, x, y, at) {
   const ox = x * K2, oy = y * K2, hz = hashI(x, y, 61);
@@ -626,8 +641,9 @@ function bodenSchmuck(k, X, at) {
   for (let y = 0; y < k.h; y++) for (let x = 0; x < k.w; x++) {
     const ch = k.z[y][x], ox = x * K2, oy = y * K2;
     if (ch === ',') { m.x.fillStyle = 'rgba(16,62,32,0.12)'; m.x.fillRect(ox + 1, oy + 2, 30, 28); hochFeld(m, ox, oy, (x * 131 + y * 17) % 16, false); }
-    else if (ch === 'B') {
-      maleSteg(m, x, y, at);
+    else if (ch === 'B' || (k.titel === 'Stelzenried' && (ch === 'l' || ch === 'M'))) {
+      const atSteg = k.titel === 'Stelzenried' ? (ax, ay) => { const c = at(ax, ay); return c === 'l' || c === 'M' ? 'B' : c; } : at;
+      maleSteg(m, x, y, atSteg);
     } else if (ch === 'L') {
       m.re(ox, oy + 8, 32, 18, '#6e5234'); for (let q = 11; q < 26; q += 4) { m.re(ox, oy + q, 32, 1, '#4e3a22'); m.re(ox, oy + q + 1, 32, 1, '#8e6c42'); m.px(ox + ((q * 3) % 28), oy + q + 2, '#a88858'); }
       for (let i = 0; i < 32; i++) m.re(ox + i, oy + 6 + ((i * 5 + x) % 3), 1, 4, i % 4 ? '#4ea056' : '#86cc6c');
