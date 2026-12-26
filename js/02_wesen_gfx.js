@@ -465,6 +465,7 @@ function zeichneWesen(c, opt) {
     }
     k.ende(); if (T('glut')) { const z = q(0, -0.72); flame(z[0], z[1], R * (0.7 + gross * 0.25)); }
     k.gesicht(ax, ay, exx, big);
+    if (B && face && !opt.mini) auge2 = { x: face.x - face.hr * 0.08, y: face.y, hr: face.hr };
     // ---- vordere Arme und Gegenstaende
     if (platz === 'hueft' || platz === 'trommeln' || platz === 'brust' || platz === 'schulter') arm(sr, p.r, false); if (vorn) arm(sr, p.r, true);
     const hl = griff(sl, p.l), hrh = griff(sr, p.r), mh = [(hl[0] + hrh[0]) / 2, (hl[1] + hrh[1]) / 2];
@@ -615,7 +616,7 @@ function zeichneWesen(c, opt) {
       beine(M, 6.5); arme(M, faust, 'hoch'); const top = by - bh * 2.1; st(poly([bx - bw * 1.35, by + bh, bx - bw * 1.1, by - bh * 0.4, bx - bw * 0.62, by - bh * 0.9, bx - bw * 0.2, top, bx + bw * 0.22, by - bh * 1.35, bx + bw * 0.62, by - bh * 1.6, bx + bw * 1.15, by - bh * 0.35, bx + bw * 1.35, by + bh]), M); st(poly([bx - bw * 0.56, by - bh * 1.1, bx - bw * 0.2, top - 1, bx + bw * 0.22, by - bh * 1.35, bx + bw * 0.62, by - bh * 1.62, bx + bw * 0.86, by - bh * 1.05, bx + bw * 0.6, by - bh * 1.2, bx + bw * 0.4, by - bh * 0.95, bx + bw * 0.1, by - bh * 1.15, bx - bw * 0.15, by - bh * 0.95, bx - bw * 0.35, by - bh * 1.2]), WH, { over: [M], flat: 0 });
       for (const [x, y] of [[-1.1, 0.72], [-0.7, 0.86], [0.85, 0.78], [1.15, 0.9]]) st(cat(poly([bx + x * bw - 2.6 * u, by + y * bh, bx + x * bw + 2.6 * u, by + y * bh, bx + x * bw, by + y * bh - 8 * u])), BL); for (const [x, y, r] of [[-1.35, -0.95, 1], [1.3, -1.15, 0.9]]) st(cat(ell(bx + x * bw, by + y * bh, 6 * r * u, 2.4 * r * u), ell(bx + x * bw - 2 * u, by + y * bh - 1.8 * u, 3 * r * u, 2.4 * r * u), ell(bx + x * bw + 2.5 * u, by + y * bh - 1.4 * u, 2.8 * r * u, 2.2 * r * u)), WH, { flat: 0 }); hy = by - bh * 0.42; riss(bx + 8 * u, by, 9 * u, M, 3); if (det) { st(cat(bez(bx - 10 * u, hy - 4.5 * u, bx - 6 * u, hy - 7 * u, bx - 2 * u, hy - 4.5 * u, 1.3 * u, 1.3 * u), bez(bx - 2 * u, hy - 4.5 * u, bx + 3 * u, hy - 7 * u, bx + 7 * u, hy - 4.5 * u, 1.3 * u, 1.3 * u)), M); st(ell(bx - 2 * u, hy + 3 * u, 3 * u, 3.4 * u), M); } maul(bx - 2 * u, hy + 8.5 * u, 4 * u); kopf(bx - 2 * u, hy - 0.5 * u, hr * 1.25, 0.42);
     }
-    body = { x0: bx - bw, x1: bx + bw, y0: by - bh, y1: gy }; head = { x: face.x, y: face.y, rx: hr, ry: hr }; neck = null; if (!fe.a) auge = 'glow'; if (w === 'sumpf' || w === 'berg' || w === 'ton' || w === 'moos' || (w === 'schmied')) auge = fe.a || 'round'; if (B && face) face = null;
+    body = { x0: bx - bw, x1: bx + bw, y0: by - bh, y1: gy }; head = { x: face.x, y: face.y, rx: hr, ry: hr }; neck = null; if (!fe.a) auge = 'glow'; if (w === 'sumpf' || w === 'berg' || w === 'ton' || w === 'moos' || (w === 'schmied')) auge = fe.a || 'round'; if (B && face && !opt.mini) auge2 = { x: face.x, y: face.y, hr: face.hr };
   }
   // ---------- Geister ----------
   function geistNeu() {
@@ -654,7 +655,7 @@ function zeichneWesen(c, opt) {
     if (haelt && !B) { if (extra === 'tuch') st(cat(e(-0.1, 0.62, 0.9, 0.3), pg(0.5, 0.5, 1.5, 1.2, 1.0, 1.5)), X, { flat: 0 }); st(lineC(hx - 1 * u, hy + R * 0.75, hx - 1 * u, hy + R * 0.3, 0.9 * u), L, { flat: 0 }); auge = 'sleepy'; }
     else if (extra === 'maul' && det) { const o1 = c.t1 === 'schall' ? 0.42 : 0.3; st(e(-0.08, 0.62, o1 * 0.75, o1), BK, { flat: 1 }); st(e(-0.08, 0.62 + o1 * 0.5, o1 * 0.42, o1 * 0.3), PK, { over: [BK], sep: false, flat: 0 }); if (c.t1 === 'schall') for (const d of [-1, 1]) for (let i = 1; i <= 1 + q3; i++) st(bez(hx + d * (R + i * 3.4 * u), hy - 3 * u, hx + d * (R + (i * 3.4 + 2) * u), hy + 1 * u, hx + d * (R + i * 3.4 * u), hy + 5 * u, 0.5 * u, 0.5 * u), X, { under: true, flat: 0 }); }
     else if (kopfT !== 'mahr' && kopfT !== 'helm') { if (kopfT === 'kapuze' && !T('frost')) { /* nur Augen im Dunkeln */ } else k.maul(-0.08, kopfT === 'hut' ? 0.42 : 0.42, 0.22); }
-    if (kopfT === 'kapuze' && (!T('frost') || c.name === 'Eisschemen') && !haelt || kopfT === 'helm') auge = 'glow'; { const p0 = q(-0.08, ay + (kopfT === 'haar' ? 0.08 : 0)); face = { x: p0[0], y: p0[1], hr: R, ex, noMouth: true, big }; }
+    if (kopfT === 'kapuze' && (!T('frost') || c.name === 'Eisschemen') && !haelt || kopfT === 'helm') auge = 'glow'; { const p0 = q(-0.08, ay + (kopfT === 'haar' ? 0.08 : 0)); face = { x: p0[0], y: p0[1], hr: R, ex, noMouth: true, big }; if (B && !opt.mini) auge2 = { x: p0[0], y: p0[1], hr: R }; }
     // Beiwerk
     if (extra === 'laterne') { const [x, y0] = hand(-1), y = y0; st(lineC(x - 1 * u, y - 14 * u, x + 1 * u, gy - 4 * u, 0.9 * u), HZ); st(bez(x - 1 * u, y - 14 * u, x - 5 * u, y - 16 * u, x - 6 * u, y - 11 * u, 0.7 * u, 0.6 * u), HZ); st(ell(x - 6 * u, y - 6 * u, 4 * u, 4.4 * u), T('glut') ? E : X, { flat: 0 }); st(ell(x - 6 * u, y - 5.6 * u, 2 * u, 2.4 * u), T('glut') ? X : WH, { over: [E, X], sep: false, flat: 1 }); st(rect(x - 9 * u, y - 11.5 * u, 6 * u, 1.6 * u), HZ); st(rect(x - 9 * u, y - 2 * u, 6 * u, 1.6 * u), HZ); }
     if (extra === 'laub' && fein) for (const [x, y, a] of [[-15, 0.1, 0.4], [14, -0.3, 2.2], [-12, 0.7, 1.4], [16, 0.5, 0.2]]) st(leaf(cx + x * u, by + len * y, a, 6 * u, 1.8 * u), BL, { under: true });
@@ -893,7 +894,7 @@ function zeichneWesen(c, opt) {
       hinten.zu = 1; const rund = ['katze', 'luchs', 'tiger', 'loewe', 'baer'].includes(tier);
       if (rund) { hinten.forEach(h => h()); if (tier === 'tiger') for (const b1 of [-0.45, -0.1, 0.25]) st(cat(pg(-0.75, b1, -0.15, b1 + 0.06, -0.15, b1 + 0.2), pg(0.75, b1, 0.15, b1 + 0.06, 0.15, b1 + 0.2)), A, { over: [M], keepSh: true }); if (tier === 'katze' || tier === 'luchs') for (const z of [-0.22, 0, 0.22]) st(pg(z - 0.07, -0.7, z + 0.07, -0.7, z * 1.2, 0.25), A, { over: [M], keepSh: true }); }
       if (has('maehne') && rund) { maehne(0.45); if (tier === 'loewe') st(e(0.1, 0, 0.42, 0.4), X); hinten.forEach(h => h()); }
-      if (!rund && fein) { const p0 = q(-0.42, -0.1); auge2 = { x: p0[0], y: p0[1], hr: R }; }           // im Profil sieht man ein Auge
+      if (fein) { const p0 = q(-0.42, -0.1); auge2 = { x: p0[0], y: p0[1], hr: R }; }           // im Profil sieht man ein Auge
     }
     { const p0 = q(fxA, fyA); face = { x: p0[0], y: p0[1], hr: R, ex, noMouth: true, big: gAuge }; } head = { x: hx, y: hy, rx: R, ry: R * 0.9 };
     if (gangN === 'heul' || gangN === 'heulsteh') face.zu = true;                                            // wer heult, schliesst die Augen
@@ -992,7 +993,7 @@ function zeichneWesen(c, opt) {
     if (zeich === 'halb' && body) { const ym = Math.round((body.y0 + body.y1) / 2 + (body.y1 - body.y0) * 0.12); for (let y = Math.max(0, ym); y < G; y++) for (let x = 0; x < G; x++) if (P.mat[y * G + x] === M) P.mat[y * G + x] = A; }
     if (zeich === 'ohrspitz' && head) { for (let y = 0; y < Math.round(head.y - head.ry * 1.08); y++) for (let x = 0; x < G; x++) if (P.mat[y * G + x] === M) P.mat[y * G + x] = A; }
     if (opt.mini) return;
-    if (head) {
+    if (head && !B) {
       const hx = head.x, hy = head.y;
       if (zeich === 'maske' && face) P.stamp(ell(face.x, face.y, face.hr * (face.single ? 0.5 : 0.95), face.hr * 0.32), A, { over: [M], keepSh: true });
       if (zeich === 'blesse') P.stamp(ell(hx, hy - head.ry * 0.45, head.rx * 0.2, head.ry * 0.55), L, { over: [M], keepSh: true });
@@ -1059,9 +1060,379 @@ function zeichneWesen(c, opt) {
     // die Ueberraschung der letzten Stufe: ein zweites, anderes Merkmal
     if (st === 2 && c.n > 1 && c.gleich) { const zwei = { kamm: 'horn', keim: seite ? 'schultern' : 'schwingen', horn: seite ? 'schweif' : 'schwingen', schweif: seite ? 'kamm' : 'horn', schultern: 'horn', schwingen: 'horn', kragen: seite ? 'kamm' : 'schultern' }[ort]; if (c.arche !== 'falter') O[fliegt && zwei === 'schwingen' ? 'schweif' : zwei](1); }
   }
+  // ---------- Rueckansicht: 3/4 von hinten, Kopf zur Gegnerseite gedreht (vor dem Spiegeln nach links) ----------
+  function rueckBlick(hx, hy, hr, schnauze) {
+    const gx = hx - hr * 0.38, gy2 = hy + hr * 0.06;
+    if (!opt.mini) {
+      P.stamp(ell(hx - hr * 0.62, hy + hr * 0.22, hr * 0.34, hr * 0.26), L, { over: [M, L], sep: false, flat: 0 });
+      if (schnauze) P.stamp(ell(hx - hr * 0.78, hy + hr * 0.28, hr * 0.28, hr * 0.2), L, { over: [M, L], sep: false, flat: 0 });
+      if (schnauze && hr > 6 * Z) P.stamp(ell(hx - hr * 0.92, hy + hr * 0.22, Math.max(0.8, hr * 0.1), Math.max(0.6, hr * 0.08)), BK, { sep: false, flat: 1 });
+    }
+    face = { x: gx, y: gy2, hr: hr * 1.05, single: true, noMouth: true };
+    auge2 = { x: gx, y: gy2, hr: hr * 1.05 };
+  }
+  function rueckNacken(hx, hy, hrx, hry) {
+    if (opt.mini) return;
+    P.stamp(ell(hx + hrx * 0.08, hy + hry * 0.55, hrx * 0.42, hry * 0.28), M, { over: [M], sep: false, cy: hy, ry: hry, cx: hx, rx: hrx });
+    for (let y = Math.round(hy - hry * 0.15); y < hy + hry * 0.7; y += Math.max(2, Math.round(2.2 * Z))) {
+      const x = Math.round(hx + hrx * 0.06); if (P.get(x, y) === M) P.sh[y * G + x] = 2;
+    }
+  }
+  function rueckWirbel(bx, y0, y1) {
+    if (opt.mini) return;
+    const x = Math.round(bx);
+    for (let y = Math.round(y0); y <= Math.round(y1); y += Math.max(2, Math.round(2.4 * Z))) if (P.get(x, y) === M || P.get(x, y) === A) P.sh[y * G + x] = 2;
+  }
+  function rueckOhren(hx, hy, hrx, hry) {
+    ears(ohr, hx, hy, hrx, hry, Math.max(3 * Z, hrx * (0.68 + ev * 0.28)));
+    if (T('ranke') && ohr !== 'blatt' && !has('keinSpross') && !['pflanze', 'baum', 'pilz'].includes(c.arche)) {
+      P.stamp(leaf(hx, hy - hry * 0.9, -Math.PI / 2 - 0.55, hrx * 0.82, hrx * 0.24), E);
+      P.stamp(leaf(hx, hy - hry * 0.9, -Math.PI / 2 + 0.55, hrx * 0.82, hrx * 0.24), E);
+    }
+    if (has('kamm') || (T('flut') && ev >= 0.5 && ohr !== 'flosse')) P.stamp(poly([hx - hrx * 0.28, hy - hry * 0.78, hx + hrx * 0.08, hy - hry * 1.62, hx + hrx * 0.42, hy - hry * 0.78]), A);
+    if (T('glut') && ohr !== 'flamme' && schweif !== 'flamme' && !has('keinFeuer')) flame(hx + hrx * 0.05, hy - hry * 0.78, hrx * 0.78);
+    if (has('maehne')) { for (let i = 0; i < 11; i++) { const a = -Math.PI * 1.2 + i * Math.PI * 1.4 / 10; P.stamp(ell(hx + Math.cos(a) * hrx * 1.05, hy + Math.sin(a) * hry * 0.95, hrx * 0.34, hry * 0.34), A); } }
+  }
+  function rueckSchweifHoch(kind, x, y, s) {
+    if (!kind || kind === 'none') return;
+    const d = f.tailDir, tx = x + d * s * 0.55, ty = y - s * 1.15;
+    if (kind === 'busch' || kind === 'puschel') {
+      P.stamp(bez(x, y, x + d * s * 0.35, y - s * 0.35, tx, ty, s * 0.22, s * 0.38), M);
+      P.stamp(ell(tx, ty - s * 0.08, s * 0.32, s * 0.34), L, { sep: false });
+    } else if (kind === 'flamme') {
+      P.stamp(bez(x, y, x + d * s * 0.4, y - s * 0.2, tx, ty + s * 0.2, s * 0.16, s * 0.1), M); flame(tx, ty + s * 0.25, s * 0.85);
+    } else if (kind === 'blatt') {
+      P.stamp(bez(x, y, x + d * s * 0.3, y - s * 0.2, tx, ty, s * 0.14, s * 0.1), M); P.stamp(leaf(tx, ty, -Math.PI / 2 + d * 0.25, s * 0.9, s * 0.32), E);
+    } else if (kind === 'flosse') {
+      P.stamp(bez(x, y, x + d * s * 0.4, y - s * 0.15, tx, ty + s * 0.15, s * 0.2, s * 0.12), M);
+      P.stamp(poly([tx - d * s * 0.15, ty + s * 0.2, tx + d * s * 0.55, ty - s * 0.55, tx + d * s * 0.2, ty + s * 0.15, tx + d * s * 0.6, ty + s * 0.55]), A);
+    } else tail(kind, x, y, s * 1.05, d);
+  }
+  function rueckenPlan() {
+    const fein = !opt.mini, d0 = f.tailDir;
+    if (c.name === 'Haifürst' || arche === 'fisch' || arche === 'wal' || arche === 'rochen') {
+      const brx = (arche === 'wal' ? 18 : arche === 'rochen' ? 20 : 15) * S * f.bw, bry = (arche === 'rochen' ? 9 : 10) * S * f.bh, byc = gy - bry - 6 * S, hx = cx - brx * 0.42, hy = byc - bry * 0.15;
+      P.stamp(poly([cx + brx * 0.55, byc, cx + brx + 10 * S, byc - (8 + ev * 3) * S, cx + brx + 5 * S, byc, cx + brx + 10 * S, byc + (8 + ev * 3) * S]), A);
+      if (arche === 'rochen') { for (const d of [-1, 1]) P.stamp(poly([cx + d * 4 * S, byc - bry * 0.4, cx + d * brx, byc + bry * 0.1, cx + d * brx * 0.4, byc + bry * 0.7]), M); }
+      else P.stamp(poly([cx - brx * 0.1, byc - bry * 0.7, cx + brx * 0.15, byc - bry - (6 + ev * 4) * S, cx + brx * 0.45, byc - bry * 0.45]), A);
+      P.stamp(ell(cx + brx * 0.08, byc, brx, bry), M, { cx: cx, cy: byc, rx: brx, ry: bry });
+      body = { x0: cx - brx, x1: cx + brx, y0: byc - bry, y1: byc + bry };
+      rueckWirbel(cx + brx * 0.05, byc - bry * 0.5, byc + bry * 0.35);
+      P.stamp(ell(hx, hy, 8.2 * S * f.hw, 7.2 * S * f.hh), M);
+      if (c.name === 'Haifürst' || has('hai')) P.stamp(poly([hx - 2 * S, hy - 7 * S, hx + 3 * S, hy - 14 * S, hx + 6 * S, hy - 6 * S]), M);
+      head = { x: hx, y: hy, rx: 8 * S, ry: 7 * S }; rueckBlick(hx, hy, 8 * S, true);
+      return;
+    }
+    if (arche === 'kugel') {
+      const Rr = 15.4 * S * vp([1, 0.92, 1.06], 1, 0), ft = Math.max(1.3, 2.3 * S), rx = Rr * f.bw, ry = Rr * f.bh, by = gy - ft - ry * 0.92;
+      const hx = cx - rx * 0.12, hy = by - ry * 0.18, hrx = rx * 0.92, hry = ry * 0.88;
+      rueckSchweifHoch(schweif, cx + rx * 0.35, by + ry * 0.42, Rr * 1.05);
+      const fl = xs.find(v => v.startsWith('fl:')); if (fl) wings(fl.slice(3), cx, by - ry * 0.15, Rr * 1.35);
+      for (const d of [-1, 1]) P.stamp(ell(cx + d * rx * 0.48, gy - ft * 0.55, rx * 0.32, ft), A);
+      P.stamp(ell(cx + rx * 0.06, by + ry * 0.08, rx * 1.02, ry * 0.98), M, { cx: cx, cy: by, rx: rx, ry: ry });
+      body = { x0: cx - rx, x1: cx + rx, y0: by - ry, y1: by + ry };
+      rueckWirbel(cx + rx * 0.08, by - ry * 0.35, by + ry * 0.45);
+      for (const d of [-1, 1]) P.stamp(ell(cx + d * rx * 0.95, by + ry * 0.22, rx * 0.2, ry * 0.24), M);
+      rueckOhren(hx, hy, hrx, hry);
+      P.stamp(kopfForm(hx, hy, hrx, hry, kopf), M, { cx: hx, cy: hy, rx: hrx, ry: hry });
+      rueckNacken(hx, hy, hrx, hry);
+      postHead(hx, hy, hrx, hry);
+      head = { x: hx, y: hy, rx: hrx, ry: hry }; neck = { x: cx, y: by + ry * 0.35, w: rx * 0.7 };
+      rueckBlick(hx, hy, hrx, true);
+      return;
+    }
+    if (arche === 'tropfen') {
+      const r0 = 12.4 * S * f.bw, by = gy - r0 - 2.2 * S, tip = (f.v1 - 0.5) * 5 * S, hx = cx - r0 * 0.1, hy = by - r0 * 0.15;
+      rueckSchweifHoch(schweif === 'none' ? 'flosse' : schweif, cx + r0 * 0.35, by + r0 * 0.45, r0 * 0.95);
+      for (const d of [-1, 1]) { P.stamp(ell(cx + d * r0 * 0.48, gy - 1.3 * Z, r0 * 0.3, 1.6 * Z), A); P.stamp(ell(cx + d * r0 * 1.05, by + r0 * 0.18, r0 * 0.22, r0 * 0.28), M); }
+      if (ev >= 0.5) for (const d of [-1, 1]) P.stamp(cat(ell(cx + d * r0 * 1.32, by - r0 * 0.95, 2.2 * S, 2.4 * S), poly([cx + d * r0 * 1.32 - 2 * S, by - r0 * 0.95, cx + d * r0 * 1.32 + 2 * S, by - r0 * 0.95, cx + d * r0 * 1.32, by - r0 * 0.95 - 5 * S])), E);
+      P.stamp(cat(ell(cx + r0 * 0.04, by, r0, r0 * 0.95), poly([cx - r0 * 0.7, by - r0 * 0.48, cx + r0 * 0.78, by - r0 * 0.48, cx + tip, by - r0 * 1.95])), M, { cy: by, ry: r0 });
+      if (fein) P.stamp(ell(cx - r0 * 0.15, by - r0 * 0.55, r0 * 0.18, r0 * 0.26), WH, { over: [M], sep: false, flat: 0 });
+      body = { x0: cx - r0, x1: cx + r0, y0: by - r0 * 1.6, y1: by + r0 }; head = { x: hx, y: hy, rx: r0 * 0.7, ry: r0 * 0.75 };
+      rueckWirbel(cx + r0 * 0.08, by - r0 * 0.4, by + r0 * 0.4);
+      if (!fe.o) ohr = 'flosse'; rueckOhren(hx, hy - r0 * 0.15, r0 * 0.7, r0 * 0.7);
+      rueckBlick(hx, hy, r0 * 0.85, false);
+      return;
+    }
+    if (arche === 'pflanze') {
+      const brx = 12.4 * S * f.bw, bry = 10.8 * S * f.bh, byc = gy - bry - 1.5 * S, top = byc - bry * 0.7, hx = cx - brx * 0.1, hy = byc - bry * 0.08;
+      const nL = 3 + Math.round(ev * 3) + (c.n === 1 ? 1 : 0);
+      for (let i = 0; i < nL; i++) { const a = -Math.PI * 0.92 + (nL === 1 ? 0.5 : i / (nL - 1)) * Math.PI * 0.84; P.stamp(leaf(cx + brx * 0.04, top, a, (12 + ev * 6.5) * S, (3.4 + ev * 1.3) * S), i % 2 ? E : (T('ranke') ? PK : E)); if (fein && i % 2 === 0) P.stamp(leaf(cx + brx * 0.04, top, a, (7 + ev * 4) * S, (1.4 + ev * 0.6) * S), M, { over: [E, PK], sep: false, flat: 2 }); }
+      for (const d of [-1, 1]) P.stamp(ell(cx + d * brx * 0.48, gy - 1.2 * Z, brx * 0.3, 1.6 * Z), A);
+      const bodyMat = T('glut') || has('rumpfhell') ? L : M;
+      P.stamp(ell(cx + brx * 0.04, byc, brx, bry), bodyMat === M ? M : L, { cx: cx, cy: byc, rx: brx, ry: bry });
+      if (fein) P.stamp(ell(cx - brx * 0.18, byc - bry * 0.15, brx * 0.42, bry * 0.38), L, { over: [M, L], sep: false, flat: 0 });
+      body = { x0: cx - brx, x1: cx + brx, y0: byc - bry, y1: byc + bry };
+      rueckWirbel(cx + brx * 0.06, byc - bry * 0.2, byc + bry * 0.45);
+      if (has('stachelkleid') && fein) { const rr = mulberry(c.fseed ^ 9); for (let i = 0; i < 12; i++) { const a = rr() * 6.28, q = 0.4 + rr() * 0.5; P.set(cx + Math.cos(a) * brx * q, byc + Math.sin(a) * bry * q, WH, 0); } }
+      if (ev >= 0.5 || has('bluete')) { const fy = top - (5 + ev * 5) * S; P.stamp(lineC(cx, top, cx, fy, 0.6 * S), E, { flat: 2 }); if (ev >= 0.99 || has('bluete')) { for (let i = 0; i < 5; i++) { const a = -Math.PI / 2 + i * Math.PI * 2 / 5; P.stamp(ell(cx + Math.cos(a) * 5.2 * S, fy + Math.sin(a) * 5.2 * S, 3.5 * S, 3.5 * S), X); } P.stamp(ell(cx, fy, 3 * S, 3 * S), A, { flat: 1 }); } else P.stamp(ell(cx, fy, 3.6 * S, 4.2 * S), X); }
+      head = { x: hx, y: hy, rx: brx, ry: bry }; rueckBlick(hx, hy, brx * 0.92, false);
+      return;
+    }
+    if (arche === 'zwei' || arche === 'gnom' || arche === 'ritter') {
+      const hr = (arche === 'gnom' ? 9.2 : arche === 'ritter' ? 8.4 : 11.2) * S * f.hw, brx = (arche === 'zwei' ? 10.5 : 8.5) * S * f.bw, bry = (arche === 'zwei' ? 11 : 8.5) * S * f.bh;
+      const byc = gy - 3.2 * S - bry, hyc = byc - bry - hr * 0.42, hx = cx - brx * 0.18;
+      rueckSchweifHoch(arche === 'zwei' ? schweif : 'none', cx + brx * 0.55, byc + bry * 0.35, 11 * S);
+      for (const d of [-1, 1]) { P.stamp(rect(cx + d * brx * 0.42 - 2.1 * S, byc + bry * 0.55, 4.2 * S + 1, gy - byc - bry * 0.55 - 1), M); P.stamp(ell(cx + d * brx * 0.42, gy - 1.4 * Z, 3.2 * S, 1.6 * Z), A); }
+      P.stamp(ell(cx + brx * 0.06, byc, brx, bry), M, { cx: cx, cy: byc, rx: brx, ry: bry });
+      body = { x0: cx - brx, x1: cx + brx, y0: byc - bry, y1: byc + bry };
+      rueckWirbel(cx + brx * 0.08, byc - bry * 0.55, byc + bry * 0.4);
+      for (const d of [-1, 1]) P.stamp(ell(cx + d * brx * 1.02, byc - bry * 0.05, brx * 0.28, bry * 0.42), M);
+      if (arche === 'ritter') { P.stamp(poly([cx - brx, byc - bry * 0.7, cx + brx, byc - bry * 0.7, cx + brx * 0.85, byc + bry, cx - brx * 0.85, byc + bry]), M); P.stamp(rect(cx - brx, byc + bry * 0.25, brx * 2 + 1, Math.max(1, 2 * S)), A, { over: [M], sep: false }); P.stamp(leaf(hx, hyc - hr * 0.7, -Math.PI / 2 - 0.4, hr * 1.15, hr * 0.26), X); }
+      if (arche === 'gnom') { P.stamp(poly([hx - hr * 1.15, hyc - hr * 0.15, hx + hr * 1.15, hyc - hr * 0.15, hx + hr * 0.25, hyc - hr * 1.95]), A); P.stamp(rect(hx - hr * 1.15, hyc - hr * 0.28, hr * 2.3 + 1, Math.max(1, 2 * S)), X, { sep: false }); }
+      rueckOhren(hx, hyc, hr, hr * 0.95);
+      P.stamp(kopfForm(hx, hyc, hr, hr * 0.95, kopf), arche === 'gnom' ? L : M, { cx: hx, cy: hyc, rx: hr, ry: hr });
+      rueckNacken(hx, hyc, hr, hr);
+      postHead(hx, hyc, hr, hr);
+      head = { x: hx, y: hyc, rx: hr, ry: hr }; neck = { x: cx, y: byc - bry * 0.75, w: brx * 0.7 };
+      rueckBlick(hx, hyc, hr, arche !== 'ritter');
+      return;
+    }
+    if (arche === 'vier' || arche === 'langhals' || arche === 'igel' || arche === 'trex') {
+      const lang = arche === 'langhals', ig = arche === 'igel', txr = arche === 'trex';
+      const brx = (ig ? 13.5 : txr ? 11 : lang ? 13 : 14.5) * S * f.bw, bry = (ig ? 10 : txr ? 10 : lang ? 8.5 : 9.2) * S * f.bh;
+      const lh = (lang ? 9 : txr ? 9 : ig ? 2.2 : 8) * S, bx = cx + (ig ? 2 : 4) * S, byc = gy - lh - bry + 1.5 * S;
+      const hrx = (lang ? 6.6 : ig ? 6.4 : txr ? 9.5 : 10.2) * S * f.hw, hry = (lang ? 5.4 : ig ? 5.6 : txr ? 7.2 : 9.2) * S * f.hh;
+      const hx = bx - brx * (lang ? 1.05 : ig ? 0.7 : 0.82), hy = ig ? byc + bry * 0.25 : byc - bry * (lang ? 0.2 : 0.55) - hry * (lang ? 0.2 : 0.35) - (lang ? (12 + ev * 4) * S : 0);
+      rueckSchweifHoch(ig ? 'none' : (txr ? 'keule' : schweif), bx + brx * 0.85, byc - bry * 0.05, 12.5 * S);
+      if (ig) { const rr = mulberry(c.fseed ^ 13); for (let i = 0; i < 11; i++) { const a = -Math.PI * 1.05 + i * Math.PI * 1.15 / 10, x = bx + Math.cos(a) * brx * 0.92, y = byc + Math.sin(a) * bry * 0.88; P.stamp(poly([x - Math.sin(a) * 2.6 * S, y + Math.cos(a) * 2.6 * S, x + Math.sin(a) * 2.6 * S, y - Math.cos(a) * 2.6 * S, x + Math.cos(a) * (5.2 + ev * 3) * S, y + Math.sin(a) * (5.2 + ev * 3) * S]), A); } }
+      const bein = (x, far) => { P.stamp(cat(rect(x - 2.3 * S, byc + bry * 0.35, 4.6 * S, gy - byc - bry * 0.35 - 1), ell(x, gy - 1.4 * Z, 3.2 * S, 1.6 * Z)), ig ? M : M, far ? { flat: 2 } : undefined); };
+      if (!ig) { bein(bx - brx * 0.15, true); bein(bx + brx * 0.7, true); }
+      P.stamp(ell(bx, byc, brx, bry), ig ? A : M, { cx: bx, cy: byc, rx: brx, ry: bry });
+      body = { x0: bx - brx, x1: bx + brx, y0: byc - bry, y1: gy };
+      rueckWirbel(bx + brx * 0.05, byc - bry * 0.55, byc + bry * 0.2);
+      if (has('panzer')) { P.stamp(ell(bx, byc - bry * 0.25, brx * 0.98, bry * 0.95), A); if (fein) { P.stamp(ell(bx, byc - bry * 0.4, brx * 0.42, bry * 0.48), A); P.stamp(ell(bx - brx * 0.5, byc - bry * 0.15, brx * 0.24, bry * 0.38), A); P.stamp(ell(bx + brx * 0.5, byc - bry * 0.15, brx * 0.24, bry * 0.38), A); } }
+      if (has('wolle')) { const rr = mulberry(c.fseed ^ 5); for (let i = 0; i < 10; i++) { const a = Math.PI + i * Math.PI / 9; P.stamp(ell(bx + Math.cos(a) * brx * 0.88, byc + Math.sin(a) * bry * 0.78, 4.2 * S + rr() * S, 3.8 * S), L); } }
+      if (has('stacheln') || (txr && ev >= 0.5) || lang && has('stacheln')) for (let i = 0; i < 5; i++) { const x = bx - brx * 0.45 + i * brx * 0.28; P.stamp(poly([x - 2.3 * S, byc - bry * 0.72, x + 2.3 * S, byc - bry * 0.72, x + S, byc - bry - 6.2 * S]), A); }
+      if (!ig) { bein(bx - brx * 0.55, false); bein(bx + brx * 0.38, false); }
+      if (lang) P.stamp(bez(bx - brx * 0.45, byc - bry * 0.15, hx + hrx * 0.4, (byc + hy) / 2, hx + hrx * 0.2, hy + hry * 0.4, 4.2 * S, 3.1 * S), M);
+      else P.stamp(ell((bx + hx) / 2, (byc + hy) / 2 + 1 * S, brx * 0.42, bry * 0.55), M, { sep: false });
+      rueckOhren(hx, hy, hrx, hry);
+      P.stamp(kopfForm(hx, hy, hrx, hry, kopf), M, { cx: hx, cy: hy, rx: hrx, ry: hry });
+      rueckNacken(hx, hy, hrx, hry);
+      postHead(hx, hy, hrx, hry);
+      if (T('glut') && !has('keinFeuer')) flame(hx, hy - hry * 0.85, hrx * 0.7);
+      head = { x: hx, y: hy, rx: hrx, ry: hry }; neck = { x: (hx + bx) / 2, y: (hy + byc) / 2, w: hrx * 0.55 };
+      rueckBlick(hx, hy, hrx, true);
+      return;
+    }
+    if (arche === 'vogel' || arche === 'vogelflug' || arche === 'vogelseite' || arche === 'eule' || arche === 'pinguin' || arche === 'stelz') {
+      const flug = arche === 'vogelflug', seite = arche === 'vogelseite' || arche === 'stelz', eule = arche === 'eule', ping = arche === 'pinguin';
+      const brx = (eule ? 12 : ping ? 10 : seite ? 12 : 10.5) * S * f.bw, bry = (eule ? 14 : ping ? 14.5 : seite ? 8.8 : flug ? 10 : 12) * S * f.bh;
+      const lh = ping || eule ? 2.4 * S : seite ? 5 * S : flug ? 0 : 4.2 * S;
+      const bx = cx + (seite ? 2.5 : 0) * S, byc = flug ? gy - 22 * S : gy - lh - bry, hr = (seite || arche === 'stelz' ? 6.8 : eule ? 9 : 8.4) * S * f.hw;
+      const hx = seite ? bx - brx * 0.82 : cx - brx * 0.08, hy = seite ? byc - bry * 0.7 - hr * 0.25 : byc - bry - hr * 0.28;
+      if (flug) {
+        const span = (20 + ev * 6) * S;
+        for (const d of [-1, 1]) P.stamp(poly([cx + d * brx * 0.5, byc - bry * 0.4, cx + d * span * 0.72, byc - bry * 1.05, cx + d * span, byc - bry * 0.15, cx + d * span * 0.55, byc + bry * 0.15, cx + d * brx * 0.5, byc + bry * 0.25]), A);
+      } else if (eule && ev >= 0.5) wings('vogel', cx, byc - bry * 0.1, (12 + ev * 8) * S);
+      else if (!ping) { for (const d of [-1, 1]) P.stamp(ell(bx + d * brx * 0.95, byc + bry * 0.05, 3.6 * S, 8.2 * S), A); if (ev >= 0.45) wings('vogel', bx, byc - bry * 0.3, (12 + ev * 8) * S); }
+      const schwanzT = fe.st || 'faecher';
+      if (seite) { const tx = bx + brx * 0.85, ty = byc; for (let i = -2; i <= 2; i++) P.stamp(leaf(tx, ty, 0.15 + i * 0.22, 12 * S, 2.2 * S), i % 2 ? A : M); }
+      else for (let i = -1; i <= 1; i++) P.stamp(leaf(cx + i * 2 * S, byc + bry * 0.55, Math.PI / 2 + i * 0.38, 11 * S, 2.3 * S), i ? A : M);
+      if (!flug) for (const d of [-1, 1]) { const x = bx + d * brx * 0.38; P.stamp(lineC(x, byc + bry * 0.65, x - 0.6 * S, gy - 1, Math.max(0, 0.55 * S)), X, { flat: 2 }); P.stamp(rect(x - 2.4 * S, gy - 1, 4.2 * S, 1), X, { flat: 2 }); }
+      P.stamp(ell(bx, byc, brx, bry), M, { cx: bx, cy: byc, rx: brx, ry: bry });
+      body = { x0: bx - brx, x1: bx + brx, y0: byc - bry, y1: byc + bry };
+      rueckWirbel(bx + brx * 0.04, byc - bry * 0.45, byc + bry * 0.25);
+      if (eule) for (const d of [-1, 1]) P.stamp(poly([cx + d * brx * 0.32, byc - bry * 0.75, cx + d * brx * 0.92, byc - bry * 0.55, cx + d * brx * 0.82, byc - bry * 1.28]), M);
+      if (has('kamm') || fe.st === 'hoch') for (let i = -1; i <= 1; i++) P.stamp(leaf(hx + i * hr * 0.18, hy - hr * 0.7, -Math.PI / 2 + i * 0.42, hr * 0.95, hr * 0.2), X);
+      if (!fe.o) ohr = 'none';
+      rueckOhren(hx, hy, hr, hr * 0.95);
+      P.stamp(ell(hx, hy, hr, hr * 0.95), M);
+      rueckNacken(hx, hy, hr, hr);
+      postHead(hx, hy, hr, hr);
+      if (fein) P.stamp(poly([hx - hr * 0.85, hy + hr * 0.05, hx - hr * 0.55, hy + hr * 0.22, hx - hr * 1.15, hy + hr * 0.18]), X, { flat: 0 });
+      head = { x: hx, y: hy, rx: hr, ry: hr }; neck = { x: (hx + bx) / 2, y: (hy + byc) / 2, w: brx * 0.65 };
+      rueckBlick(hx, hy, hr, false);
+      return;
+    }
+    if (arche === 'drache') {
+      const brx = 11.5 * S * f.bw, bry = 12.2 * S * f.bh, byc = gy - 3 * S - bry, hrx = 11 * S * f.hw, hry = 9.6 * S * f.hh, hx = cx - brx * 0.2, hyc = byc - bry - hry * 0.35;
+      P.stamp(bez(cx + brx * 0.4, byc + bry * 0.45, cx + brx + 11 * S, byc + bry * 0.7, cx + brx + 10 * S, byc - bry * 0.15, 4.2 * S, 1.6 * S), M);
+      P.stamp(poly([cx + brx + 8 * S, byc - bry * 0.1, cx + brx + 14 * S, byc - bry * 0.85, cx + brx + 11 * S, byc - bry * 0.05]), A);
+      wings(has('fl:fleder') || ev >= 0.5 ? 'fleder' : 'vogel', cx, byc - bry * 0.4, (16 + ev * 8) * S);
+      for (const d of [-1, 1]) P.stamp(ell(cx + d * brx * 0.5, gy - 1.5 * Z, brx * 0.4, 2.2 * S), M);
+      P.stamp(ell(cx, byc, brx, bry), M, { cx: cx, cy: byc, rx: brx, ry: bry });
+      body = { x0: cx - brx, x1: cx + brx, y0: byc - bry, y1: byc + bry }; rueckWirbel(cx, byc - bry * 0.5, byc + bry * 0.4);
+      for (let i = 0; i < 4; i++) { const x = cx - brx * 0.2 + i * brx * 0.22; P.stamp(poly([x - 2 * S, byc - bry * 0.7, x + 2 * S, byc - bry * 0.7, x, byc - bry - 5.5 * S]), A); }
+      if (!fe.o) ohr = 'horn'; rueckOhren(hx, hyc, hrx, hry);
+      P.stamp(ell(hx, hyc, hrx, hry), M); rueckNacken(hx, hyc, hrx, hry); postHead(hx, hyc, hrx, hry);
+      head = { x: hx, y: hyc, rx: hrx, ry: hry }; rueckBlick(hx, hyc, hrx, true);
+      return;
+    }
+    if (arche === 'schlange') {
+      const s = S, hx = cx - 3 * s, hy = gy - 38 * s;
+      P.stamp(bez(cx + d0 * 14 * s, gy - 6 * s, cx + d0 * 22 * s, gy - 5 * s, cx + d0 * 20 * s, gy - 16 * s, 2.6 * s, 1.1 * s), M);
+      P.stamp(ell(cx + 1 * s, gy - 7 * s, 16 * s * f.bw, 6.4 * s), M);
+      P.stamp(ell(cx - 1 * s, gy - 14 * s, 12 * s * f.bw, 5.6 * s), M);
+      P.stamp(bez(cx + 2 * s, gy - 16 * s, cx + 10 * s, gy - 26 * s, hx + 2 * s, hy + 6 * s, 5.2 * s, 4.4 * s), M);
+      body = { x0: cx - 15 * s, x1: cx + 16 * s, y0: gy - 22 * s, y1: gy };
+      if (!fe.o) ohr = T('erz') ? 'horn' : T('flut') ? 'flosse' : ohr;
+      rueckOhren(hx, hy, 8.4 * s * f.hw, 6.8 * s * f.hh);
+      P.stamp(kopfForm(hx, hy, 8.4 * s * f.hw, 6.8 * s * f.hh, 'breit'), M);
+      head = { x: hx, y: hy, rx: 8.4 * s, ry: 6.8 * s }; rueckBlick(hx, hy, 8.2 * s, true);
+      return;
+    }
+    if (arche === 'raupe' || arche === 'ameise' || arche === 'echse' || arche === 'robbe') {
+      const hr = 7.6 * S * f.hw, hx = cx - 11 * S, hy = gy - hr - 3 * S;
+      if (arche === 'raupe') { for (let i = 4; i >= 1; i--) { const rr = (7.0 - i * 0.7) * S, x = hx + i * 7.1 * S, y = gy - rr - 1 * Z; P.stamp(ell(x, y, rr, rr), i % 2 ? M : (T('moder') || has('wespe') ? A : M)); } }
+      else if (arche === 'ameise') { P.stamp(ell(cx + 10 * S, gy - 10 * S, 8.4 * S * f.bw, 6.6 * S), M); P.stamp(ell(cx + 1 * S, gy - 10 * S, 5 * S, 4.2 * S), A); for (let i = -1; i <= 1; i++) P.stamp(bez(cx + i * 3 * S, gy - 8 * S, cx + i * 6 * S, gy - 4 * S, cx + i * 7 * S, gy, 0.8 * S, 0.5), A, { flat: 2 }); }
+      else if (arche === 'robbe') { P.stamp(ell(cx + 3 * S, gy - 10 * S, 16 * S * f.bw, 9 * S), M); P.stamp(poly([cx + 14 * S, gy - 12 * S, cx + 22 * S, gy - 18 * S, cx + 18 * S, gy - 8 * S, cx + 22 * S, gy - 4 * S]), A); }
+      else { P.stamp(ell(cx + 2 * S, gy - 9 * S, 16 * S * f.bw, 6.4 * S), M); P.stamp(bez(cx + 12 * S, gy - 9 * S, cx + 20 * S, gy - 7 * S, cx + 24 * S, gy - 13 * S, 4 * S, 1 * S), M); for (const x of [cx - 6 * S, cx + 8 * S]) P.stamp(ell(x, gy - 1.5 * Z, 3.4 * S, 1.6 * Z), M); if (has('stacheln') || ev >= 0.5) for (let i = 0; i < 5; i++) P.stamp(poly([cx - 6 * S + i * 5 * S, gy - 14 * S, cx - 3 * S + i * 5 * S, gy - 14 * S, cx - 4.5 * S + i * 5 * S, gy - 19 * S]), A); }
+      body = { x0: hx, x1: cx + 20 * S, y0: gy - 16 * S, y1: gy };
+      if (!fe.o) ohr = arche === 'raupe' || arche === 'ameise' ? 'fuehler' : ohr;
+      rueckOhren(hx, hy, hr, hr); P.stamp(ell(hx, hy, hr, hr * 0.95), M); postHead(hx, hy, hr, hr);
+      head = { x: hx, y: hy, rx: hr, ry: hr }; rueckBlick(hx, hy, hr, true);
+      return;
+    }
+    if (arche === 'kokon') {
+      const rx = 10 * S * f.bw, yc = gy - 17 * S;
+      P.stamp(cat(ell(cx, yc, rx, 13 * S), poly([cx - rx * 0.6, yc - 10 * S, cx + rx * 0.6, yc - 10 * S, cx, yc - 18 * S]), poly([cx - rx * 0.7, yc + 9 * S, cx + rx * 0.7, yc + 9 * S, cx, yc + 16 * S])), M);
+      P.stamp(ell(cx, yc + 8 * S, rx * 0.85, 5.5 * S), M); P.stamp(ell(cx, yc + 1 * S, rx * 0.98, 5.5 * S), has('wespe') ? A : M);
+      rueckWirbel(cx, yc - 10 * S, yc + 10 * S);
+      body = { x0: cx - rx, x1: cx + rx, y0: yc - 13 * S, y1: yc + 13 * S }; head = { x: cx - rx * 0.15, y: yc - 6 * S, rx: rx, ry: 6 * S };
+      rueckBlick(cx - rx * 0.2, yc - 5 * S, rx * 0.8, false);
+      return;
+    }
+    if (arche === 'falter') {
+      const yb = gy - 5 * Z, hy = yb - 32 * S, hr = 6.6 * S;
+      for (const d of [-1, 1]) { P.stamp(ell(cx + d * 13 * S, yb - 30 * S, 11.5 * S, 10.2 * S), A); P.stamp(ell(cx + d * 10 * S, yb - 14 * S, 8.4 * S, 7.8 * S), E); if (fein) { P.stamp(ell(cx + d * 15 * S, yb - 31 * S, 4 * S, 4 * S), X, { over: [A], sep: false, flat: 1 }); } }
+      P.stamp(ell(cx, yb - 12 * S, 5.2 * S, 10 * S), M); P.stamp(ell(cx, yb - 24 * S, 5 * S, 5 * S), M);
+      if (!fe.o) ohr = 'fuehler'; rueckOhren(cx, hy, hr, hr); P.stamp(ell(cx - hr * 0.08, hy, hr, hr * 0.92), M);
+      body = { x0: cx - 5 * S, x1: cx + 5 * S, y0: yb - 22 * S, y1: yb }; head = { x: cx, y: hy, rx: hr, ry: hr };
+      rueckBlick(cx - hr * 0.2, hy, hr, false);
+      return;
+    }
+    if (arche === 'kaefer' || arche === 'mantis' || arche === 'krebs') {
+      const brx = 13 * S * f.bw, bry = 11.5 * S * f.bh, byc = gy - bry - 2.5 * S, hy = byc - bry * 0.72;
+      const nl = has('spinne') ? 4 : 3;
+      for (const d of [-1, 1]) for (let i = 0; i < nl; i++) { const y0 = byc - bry * 0.25 + i * bry * 0.36; P.stamp(bez(cx + d * brx * 0.55, y0, cx + d * (brx + 6 * S), y0 - 3 * S, cx + d * (brx + 6.5 * S), Math.min(gy, y0 + 6 * S), 0.9 * S, 0.5), A, { flat: 2 }); }
+      if (arche === 'krebs') for (const d of [-1, 1]) { P.stamp(bez(cx + d * brx * 0.7, byc, cx + d * (brx + 8 * S), byc, cx + d * (brx + 6 * S), byc - 9 * S, 2 * S, 2 * S), M); P.stamp(ell(cx + d * (brx + 6 * S), byc - 11 * S, 5 * S, 4.4 * S), A); }
+      if (arche === 'mantis') { P.stamp(ell(cx, gy - 24 * S, 4 * S, 9 * S), M); for (const d of [-1, 1]) { P.stamp(lineC(cx + d * 3 * S, gy - 28 * S, cx + d * 11 * S, gy - 33 * S, 1.3 * S), M); P.stamp(bez(cx + d * 11 * S, gy - 33 * S, cx + d * 16 * S, gy - 30 * S, cx + d * 12 * S, gy - 20 * S, 2.2 * S, 0.5), has('sense') ? E : X); } }
+      P.stamp(ell(cx, byc, brx, bry), M, { cx: cx, cy: byc, rx: brx, ry: bry });
+      if (arche === 'kaefer' && fein) for (let y = Math.round(byc - bry * 0.3); y <= byc + bry; y++) if (P.get(cx, y) === M) P.sh[y * G + Math.round(cx)] = 3;
+      body = { x0: cx - brx, x1: cx + brx, y0: byc - bry, y1: byc + bry };
+      if (!fe.o) ohr = arche === 'krebs' ? ohr : 'fuehler';
+      rueckOhren(cx - brx * 0.08, hy, brx * 0.58, bry * 0.48);
+      P.stamp(ell(cx - brx * 0.08, hy, brx * 0.58, bry * 0.48), arche === 'kaefer' && !has('spinne') ? A : M);
+      head = { x: cx, y: hy, rx: brx * 0.58, ry: bry * 0.48 }; rueckBlick(cx - brx * 0.18, hy, brx * 0.62, false);
+      return;
+    }
+    if (arche === 'baum') {
+      const tw = 6.5 * S * f.bw;
+      for (const d of [-1, 1]) { P.stamp(bez(cx + d * tw * 0.8, gy - 16 * S, cx + d * 14 * S, gy - 17 * S, cx + d * 17 * S, gy - 26 * S, 2 * S, 1.3 * S), A); P.stamp(ell(cx + d * 17 * S, gy - 27 * S, 4.5 * S, 4 * S), E); }
+      P.stamp(cat(rect(cx - tw, gy - 27 * S, tw * 2 + 1, 26 * S), ell(cx - tw - 1 * S, gy - 1.5 * Z, 4 * S, 2 * Z), ell(cx + tw + 1 * S, gy - 1.5 * Z, 4 * S, 2 * Z)), A);
+      P.stamp(ell(cx - 9.5 * S, gy - 34 * S, 9.5 * S, 8 * S), E); P.stamp(ell(cx + 9.5 * S, gy - 34 * S, 9.5 * S, 8 * S), E); P.stamp(ell(cx, gy - 40 * S, 12 * S, 9.5 * S), M);
+      rueckWirbel(cx, gy - 26 * S, gy - 6 * S);
+      head = { x: cx - 2 * S, y: gy - 18 * S, rx: tw * 1.3, ry: 8 * S }; body = { x0: cx - tw, x1: cx + tw, y0: gy - 27 * S, y1: gy };
+      rueckBlick(cx - 3 * S, gy - 17 * S, tw * 1.4, false);
+      return;
+    }
+    if (arche === 'geist' || arche === 'glocke' || arche === 'wolke' || arche === 'flamme' || arche === 'wirbel') {
+      const rx = 13 * S * f.bw, ry = 13 * S * f.bh, cyG = arche === 'wolke' ? gy - 22 * S : arche === 'flamme' ? gy - 18 * S : gy - 8 * Z - ry * 1.1;
+      if (arche === 'wolke') P.stamp(cat(ell(cx - 10 * S, cyG + 2 * S, 8 * S, 7.5 * S), ell(cx + 10 * S, cyG + 2 * S, 8 * S, 7.5 * S), ell(cx, cyG - 4 * S, 10 * S, 8.5 * S), ell(cx, cyG + 4 * S, 11 * S, 7.5 * S)), M);
+      else if (arche === 'flamme') { const h = 30 * S * f.bh, w = 11.5 * S * f.bw; for (const d of [-1, 1]) flame(cx + d * w * 1.2, gy - 4 * Z - h * 0.22, 6 * S); P.stamp(poly([cx - w, gy - 4 * Z - h * 0.25, cx - w * 0.9, gy - 4 * Z - h * 0.7, cx, gy - 4 * Z - h, cx + w, gy - 4 * Z - h * 0.55, cx + w * 0.6, gy - 4 * Z, cx - w * 0.6, gy - 4 * Z]), M); }
+      else if (arche === 'wirbel') { for (let i = 0; i < 5; i++) { const y = gy - 3 * S - i * 6.2 * S, r = (4.5 + i * 2.8) * S * f.bw; P.stamp(ell(cx + (i % 2 ? 1.6 : -1.6) * S, y, r, 3.9 * S), i % 2 ? L : M); } }
+      else { P.stamp(ell(cx, cyG, rx, ry), M); P.stamp(poly([cx - rx, cyG, cx + rx, cyG, cx + rx * 0.9, cyG + ry * 1.15, cx - rx * 0.9, cyG + ry * 1.15]), M); if (arche === 'glocke') { P.stamp(ell(cx, cyG + ry * 1.2, 3 * S, 3 * S), X); P.stamp(rect(cx - rx * 1.2, cyG + ry * 0.75, rx * 2.4, Math.max(1, 2 * S)), A, { over: [M], sep: false }); } }
+      body = { x0: cx - rx, x1: cx + rx, y0: cyG - ry, y1: cyG + ry }; head = { x: cx - rx * 0.1, y: cyG - ry * 0.15, rx: rx * 0.8, ry: ry * 0.7 };
+      rueckWirbel(cx, cyG - ry * 0.4, cyG + ry * 0.5); rueckBlick(cx - rx * 0.18, cyG - ry * 0.05, rx * 0.85, false);
+      return;
+    }
+    if (arche === 'golem' || arche === 'totem' || arche === 'tafel' || arche === 'kristall' || arche === 'gong' || arche === 'gabel' || arche === 'urne' || arche === 'maske' || arche === 'orb') {
+      const rx = 12.5 * S * f.bw, ry = 12 * S * f.bh, byc = gy - 8 * S - ry * 0.4, hx = cx - rx * 0.12, hy = byc - ry * 0.85;
+      if (arche === 'gong') { for (const d of [-1, 1]) P.stamp(rect(cx + d * (rx + 4 * S) - 1.2 * S, byc - rx - 2 * S, 2.4 * S, rx * 2 + 10 * S), A); P.stamp(ell(cx, byc, rx, rx), M); }
+      else if (arche === 'kristall') { P.stamp(ell(cx, gy - 4 * S, 13 * S, 4 * S), A); P.stamp(poly([cx - 7 * S, gy - 6 * S, cx - 6 * S, gy - 28 * S, cx, gy - 36 * S, cx + 6 * S, gy - 28 * S, cx + 7 * S, gy - 6 * S]), M); }
+      else if (arche === 'totem') { P.stamp(rect(cx - 10 * S, gy - 28 * S, 20 * S, 26 * S), M); P.stamp(rect(cx - 9 * S, gy - 40 * S, 18 * S, 13 * S), A); }
+      else if (arche === 'gabel') { for (const d of [-1, 1]) P.stamp(rect(cx + d * 7 * S - 1.8 * S, gy - 40 * S, 3.6 * S, 20 * S), M); P.stamp(ell(cx, gy - 10 * S, 7.5 * S, 8.5 * S), M); }
+      else if (arche === 'urne') { P.stamp(ell(cx, gy - 14 * S, 11 * S, 11 * S), M); P.stamp(rect(cx - 5 * S, gy - 28 * S, 10 * S, 6 * S), M); }
+      else if (arche === 'orb') { P.stamp(ell(cx, gy - 22 * S, 12 * S, 12 * S), M); P.stamp(ell(cx, gy - 21 * S, 18 * S, 4.5 * S), A); }
+      else if (arche === 'maske') { for (let i = -2; i <= 2; i++) P.stamp(leaf(cx + i * 3.4 * S, gy - 28 * S, -Math.PI / 2 + i * 0.28, 12 * S, 2.2 * S), i % 2 ? A : E); P.stamp(ell(cx, gy - 20 * S, 12 * S, 14 * S), M); }
+      else { for (const d of [-1, 1]) P.stamp(rect(cx + d * rx * 0.5 - 3 * S, gy - 7 * S, 6 * S, 7 * S), A); for (const d of [-1, 1]) P.stamp(ell(cx + d * (rx + 4 * S), byc + 2 * S, 5 * S, 9 * S), M); P.stamp(ell(cx, byc, rx, ry), M, { cx: cx, cy: byc, rx: rx, ry: ry }); if (arche === 'golem') P.stamp(ell(hx, hy, 7.4 * S, 6.2 * S), M); }
+      body = { x0: cx - rx, x1: cx + rx, y0: byc - ry, y1: gy }; head = { x: hx, y: hy, rx: 8 * S, ry: 7 * S };
+      rueckWirbel(cx, byc - ry * 0.4, byc + ry * 0.3); rueckBlick(hx, hy, 8 * S, false);
+      return;
+    }
+    if (arche === 'pilz' || arche === 'qualle' || arche === 'kaktus' || arche === 'blume' || arche === 'fangmaul') {
+      if (arche === 'pilz' || arche === 'qualle') {
+        const q = arche === 'qualle', crx = 15 * S * f.bw, cry = (q ? 13 : 11) * S, syc = gy - 10 * S, cyc = q ? gy - 24 * S : syc - 5 * S;
+        if (q) { for (let i = 0; i < 5; i++) { const x = cx - crx * 0.7 + i * crx * 0.35; P.stamp(bez(x, cyc, x + (i % 2 ? 3 : -3) * S, cyc + 10 * S, x, cyc + 18 * S, 1.6 * S, 0.8 * S), i % 2 ? L : A); } }
+        else { P.stamp(ell(cx, syc, 8 * S, 8.5 * S), L); for (const d of [-1, 1]) P.stamp(ell(cx + d * 4.4 * S, gy - 1.2 * Z, 3 * S, 1.6 * Z), A); }
+        const e = ell(cx, cyc, crx, cry), o = []; for (let i = 0; i < e.length; i += 2) if (e[i + 1] <= cyc + 1.5) o.push(e[i], e[i + 1]); P.stamp(o, M);
+        if (!q && fein) { const rr = mulberry(c.fseed ^ 21); for (let i = 0; i < 6; i++) P.stamp(ell(cx + (rr() - 0.5) * crx * 1.5, cyc - cry * (0.3 + rr() * 0.5), 2.2 * S, 1.8 * S), WH, { over: [M], sep: false, flat: 0 }); }
+        body = { x0: cx - crx, x1: cx + crx, y0: cyc - cry, y1: gy }; head = { x: cx - 2 * S, y: q ? cyc : syc, rx: 8 * S, ry: 7 * S };
+        rueckBlick(cx - 3 * S, q ? cyc - cry * 0.2 : syc, 8 * S, false);
+      } else if (arche === 'kaktus') {
+        const w = 6.5 * S * f.bw, h = (22 + ev * 6) * S, y0 = gy - 2 * S - h;
+        P.stamp(ell(cx, gy - 2.5 * S, 9 * S, 3 * S), A);
+        for (const d of [-1, 1]) { const ay = gy - (10 + (d > 0 ? 4 : 0)) * S; P.stamp(cat(lineC(cx + d * w, ay, cx + d * (w + 6 * S), ay, 2.6 * S), lineC(cx + d * (w + 6 * S), ay, cx + d * (w + 6 * S), ay - (7 + ev * 3) * S, 2.6 * S)), M); }
+        P.stamp(cat(rect(cx - w, y0 + w, w * 2 + 1, h - w), ell(cx, y0 + w, w, w)), M);
+        body = { x0: cx - w, x1: cx + w, y0: y0, y1: gy }; head = { x: cx - 1 * S, y: y0 + h * 0.4, rx: w * 1.3, ry: w };
+        rueckBlick(cx - 2 * S, y0 + h * 0.42, w * 1.3, false);
+      } else if (arche === 'blume') {
+        const hr = 7.5 * S * f.hw, hy = gy - (22 + ev * 5) * S, np = 6 + Math.round(f.v1 * 3);
+        P.stamp(ell(cx, gy - 2.5 * S, 7 * S, 2.8 * S), A); P.stamp(lineC(cx, gy - 3 * S, cx, hy, 1.1 * S), E, { flat: 2 });
+        for (const d of [-1, 1]) P.stamp(leaf(cx, gy - (8 + ev * 3) * S, d > 0 ? -0.5 : Math.PI + 0.5, (9 + ev * 3) * S, 2.8 * S), E);
+        for (let i = 0; i < np; i++) { const a = -Math.PI / 2 + i * Math.PI * 2 / np; P.stamp(ell(cx + Math.cos(a) * hr * 1.15, hy + Math.sin(a) * hr * 1.15, hr * 0.55, hr * 0.55), i % 2 ? X : A); }
+        P.stamp(ell(cx, hy, hr, hr), M); head = { x: cx - 1 * S, y: hy, rx: hr, ry: hr }; body = { x0: cx - hr, x1: cx + hr, y0: hy - hr, y1: hy + hr };
+        rueckBlick(cx - hr * 0.25, hy, hr, false);
+      } else {
+        const jr = 12.5 * S, hy = gy - (20 + ev * 4) * S;
+        P.stamp(ell(cx, gy - 2.5 * S, 8 * S, 2.8 * S), A);
+        for (const d of [-1, 1]) P.stamp(leaf(cx, gy - 4 * S, d > 0 ? -0.35 : Math.PI + 0.35, (11 + ev * 4) * S, 3.2 * S), E);
+        P.stamp(bez(cx, gy - 3 * S, cx + 5 * S, gy - 10 * S, cx, hy + jr * 0.5, 1.6 * S, 1.6 * S), E);
+        P.stamp(ell(cx, hy, jr, jr * 0.85), M); head = { x: cx - 2 * S, y: hy, rx: jr, ry: jr }; body = { x0: cx - jr, x1: cx + jr, y0: hy - jr, y1: hy };
+        rueckBlick(cx - jr * 0.25, hy - jr * 0.2, jr * 0.85, false);
+      }
+      return;
+    }
+    if (arche === 'frosch' || arche === 'krake' || arche === 'schnecke' || arche === 'panzer') {
+      if (arche === 'frosch') {
+        const brx = 13.5 * S * f.bw, bry = 10 * S * f.bh, by = gy - bry - 1.5 * S;
+        for (const d of [-1, 1]) { P.stamp(ell(cx + d * brx * 0.95, by + bry * 0.35, brx * 0.36, bry * 0.55), M); P.stamp(ell(cx + d * brx * 1.05, gy - 1.3 * Z, brx * 0.42, 1.6 * Z), A); }
+        for (const d of [-1, 1]) P.stamp(ell(cx + d * brx * 0.48, by - bry * 0.82, brx * 0.32, brx * 0.32), M);
+        P.stamp(ell(cx, by, brx, bry), M); rueckWirbel(cx, by - bry * 0.4, by + bry * 0.3);
+        body = { x0: cx - brx, x1: cx + brx, y0: by - bry, y1: gy }; head = { x: cx - brx * 0.15, y: by - bry * 0.35, rx: brx, ry: bry };
+        rueckBlick(cx - brx * 0.28, by - bry * 0.55, brx * 0.7, false);
+      } else if (arche === 'krake') {
+        const hy = gy - 24 * S;
+        for (let i = 2; i >= 0; i--) for (const d of [-1, 1]) { const x0 = cx + d * (2 + i * 3.5) * S; P.stamp(bez(x0, hy + 8 * S, x0 + d * (4 + i * 5) * S, gy + 1 * S, x0 + d * (9 + i * 5.5) * S, gy - (4 + i * 4) * S, 2.5 * S, 1 * S), i % 2 ? A : M); }
+        P.stamp(ell(cx, hy, 12 * S, 12.5 * S), M); body = { x0: cx - 12 * S, x1: cx + 12 * S, y0: hy - 12 * S, y1: hy + 12 * S }; head = { x: cx - 2 * S, y: hy, rx: 12 * S, ry: 12 * S };
+        rueckBlick(cx - 4 * S, hy, 11 * S, false);
+      } else if (arche === 'schnecke') {
+        P.stamp(ell(cx + 5 * S, gy - 15 * S, 12.5 * S * f.bw, 12 * S), A); if (fein) { P.stamp(ell(cx + 6 * S, gy - 14 * S, 7.5 * S, 7 * S), A); P.stamp(ell(cx + 6.5 * S, gy - 13.5 * S, 3.2 * S, 3 * S), A); }
+        P.stamp(ell(cx - 2 * S, gy - 4.5 * S, 16 * S, 4.5 * S), M);
+        const hx = cx - 11 * S, hy = gy - 12 * S; P.stamp(ell(hx, hy, 6.3 * S, 7.2 * S), M);
+        for (const dd of [-1, 1]) P.stamp(lineC(hx + dd * 2.5 * S, hy - 4 * S, hx + dd * 3.5 * S, hy - 10 * S, 0.5 * S), M);
+        body = { x0: cx - 8 * S, x1: cx + 18 * S, y0: gy - 27 * S, y1: gy }; head = { x: hx, y: hy, rx: 6 * S, ry: 7 * S };
+        rueckBlick(hx, hy, 6.5 * S, false);
+      } else {
+        const sw = 15 * S * f.bw, sh = 12.5 * S * f.bh, bx = cx + 3 * S, g0 = gy - 4.5 * S, hx = bx - sw - 3 * S, hy = g0 - 5 * S;
+        for (const x of [bx - sw * 0.55, bx + sw * 0.5]) P.stamp(ell(x, gy - 2.4 * S, 3.4 * S, 3 * S), M);
+        P.stamp(bez(bx - sw * 0.7, g0 - 1 * S, hx + 4 * S, g0 - 1 * S, hx, hy, 3 * S, 3 * S), M);
+        P.stamp(ell(hx, hy, 5.6 * S, 4.8 * S), M);
+        const dome = ell(bx, g0, sw, sh), o = []; for (let i = 0; i < dome.length; i += 2) if (dome[i + 1] <= g0 + 0.5) o.push(dome[i], dome[i + 1]);
+        P.stamp(o, A); P.stamp(rect(bx - sw - 1, g0, sw * 2 + 3, Math.max(1, 2.2 * S)), L);
+        if (fein) { P.stamp(ell(bx, g0 - sh * 0.35, sw * 0.42, sh * 0.42), A); }
+        body = { x0: bx - sw, x1: bx + sw, y0: g0 - sh, y1: gy }; head = { x: hx, y: hy, rx: 5.6 * S, ry: 4.8 * S };
+        rueckBlick(hx, hy, 5.8 * S, true);
+      }
+      return;
+    }
+    // Fallback: runder Ruecken mit Ohren, Schweif und Blick
+    const rx = 13 * S * f.bw, ry = 12 * S * f.bh, by = gy - ry - 3 * S, hx = cx - rx * 0.12, hy = by - ry * 0.15;
+    rueckSchweifHoch(schweif, cx + rx * 0.4, by + ry * 0.4, 11 * S);
+    for (const d of [-1, 1]) P.stamp(ell(cx + d * rx * 0.45, gy - 1.5 * Z, rx * 0.3, 1.6 * Z), A);
+    P.stamp(ell(cx, by, rx, ry), M, { cx: cx, cy: by, rx: rx, ry: ry });
+    body = { x0: cx - rx, x1: cx + rx, y0: by - ry, y1: by + ry }; rueckWirbel(cx, by - ry * 0.4, by + ry * 0.4);
+    rueckOhren(hx, hy, rx * 0.85, ry * 0.85); P.stamp(ell(hx, hy, rx * 0.9, ry * 0.88), M); postHead(hx, hy, rx * 0.85, ry * 0.85);
+    head = { x: hx, y: hy, rx: rx * 0.9, ry: ry * 0.88 }; rueckBlick(hx, hy, rx * 0.9, true);
+  }
+
   // ---------- Bauplaene ----------
   const arche = c.arche;
-  if (c.name === 'Haifürst') {
+  if (B && !['zwei', 'vier', 'vogel', 'vogelflug', 'golem', 'geist', 'drache'].includes(arche) && c.name !== 'Haifürst') {
+    rueckenPlan();
+  } else if (c.name === 'Haifürst') {
     haiNeu();
   } else if (arche === 'kugel') {
     const Rr = 15 * S * vp([1, 0.92, 1.06], 1, 0), ft = Math.max(1.2, 2.2 * S), rx = Rr * f.bw, ry = Rr * f.bh, by = gy - ft - ry * 0.97;
