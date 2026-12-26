@@ -14,3 +14,7 @@ Vor jedem Hochladen `node tools/version.js` aufrufen. Das erhöht die Nummer in 
 ## Wegkunst Schneise
 
 Im Konzept kommt sie mit dem zweiten Zeichen. Solange es nur eine Halle gibt, schaltet Immes Zeichen sie frei (`WEGKUENSTE` in `js/06b_menue.js`).
+
+## Entwicklungsstufen
+
+Jede Familie hat ein Leitmerkmal an einem Ort (`LEIT` in `js/03_daten_wesen.js`, sonst nach Familie gewählt): Kamm, Keim, Horn, Schweif, Schultern, Schwingen oder Kragen. Es steckt schon klein in der ersten Stufe, wächst mit, und die letzte Stufe bekommt ein zweites Merkmal dazu. Geformt wird es nach dem Typ (`zier` in `js/02_wesen_gfx.js`). Dazu ändern sich Proportionen und Farben, und `GESTALT` gibt einzelnen Stufen einen ganz neuen Körper.

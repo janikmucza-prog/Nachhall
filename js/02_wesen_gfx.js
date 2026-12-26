@@ -29,7 +29,7 @@ function wesenPalette(c, shiny) {
   r(); const fc = c.feats && c.feats.c !== undefined ? +c.feats.c : (c.ti || 0); const th = A.th[fc % A.th.length];
   let h = th[0] + (r() - 0.5) * 12, s = th[1] * (0.9 + r() * 0.2), l = th[2] + (r() - 0.5) * 0.06;
   // Babys blasser und heller, die letzte Stufe satt und dunkler, der Farbton wandert mit
-  { const q = c.n > 1 ? c.k / (c.n - 1) : 0.6; if (c.n > 1) { l = Math.min(0.9, Math.max(0.22, l + 0.07 - q * 0.15)); s = Math.max(0, Math.min(1, s * (0.86 + q * 0.26))); h += (r2 => (r2 < 0.5 ? -1 : 1) * q * 16)((c.fseed >>> 7) % 10 / 10); } }
+  { const q = c.n > 1 ? c.k / (c.n - 1) : 0.6; if (c.n > 1) { l = Math.min(0.9, Math.max(0.22, l + 0.07 - q * 0.15)); s = Math.max(0, Math.min(1, s * (0.86 + q * 0.26))); h += (r2 => (r2 < 0.5 ? -1 : 1) * q * (q === 1 && (c.fseed >>> 11) % 4 === 0 ? 44 : 14))((c.fseed >>> 7) % 10 / 10); } }
   let ah, as, al; const av = r();
   if (c.t2) { r(); const t2 = Bt.th[((c.ti || 0) * 2 + 1) % Bt.th.length]; ah = t2[0]; as = t2[1]; al = t2[2]; }
   else { r(); if (av < 0.45) { ah = A.a[0]; as = A.a[1]; al = A.a[2]; } else if (av < 0.7) { ah = h + 150 + av * 60; as = Math.max(.35, s * 0.8); al = l > 0.55 ? 0.4 : 0.66; } else { ah = h + 25; as = s; al = l > 0.5 ? l - 0.24 : l + 0.24; } }
@@ -305,18 +305,34 @@ function zeichneWesen(c, opt) {
       case 'schwarm': { const q = pt(l * 0.58, 0), o = []; for (let v = -1; v <= 1; v += 0.06) for (let t = -1; t <= 1; t += 0.04) if (v * v + t * t <= 1) o.push(...pt(l * 0.58 + t * l * 0.56, v * l * 0.23)); P.stamp(o, WH, Object.assign({ flat: i % 2 ? 0 : 2 }, u)); P.stamp(lineC(x, y, ...pt(l, 0), 0), A, { over: [WH], sep: false, flat: 1 }); break; }
     }
   }
+  // Jede Familie hat EIN Leitmerkmal an EINEM Ort. Im Baby steckt es schon klein, es waechst mit, und die letzte Stufe bringt etwas Unerwartetes dazu.
   function reifezeichen() {
     if (c.arche === 'kokon' || !(body || head)) return;
-    const b = P.bounds(), h = head || { x: (b.x0 + b.x1) / 2, y: b.y0 + (b.y1 - b.y0) * 0.3, rx: (b.x1 - b.x0) * 0.25, ry: (b.y1 - b.y0) * 0.2 }, k = body || { x0: b.x0, x1: b.x1, y0: b.y0, y1: b.y1 }, voll = reif >= 0.99, seite = Math.abs(h.x - (k.x0 + k.x1) / 2) > (k.x1 - k.x0) * 0.22;
-    // Orte: Kamm auf dem Ruecken, Kragen um den Hals, Schwingen an den Flanken. Der Ort wechselt mit der Familie, die letzte Stufe hat zwei davon
-    const kamm = (l, n) => { const xa = seite ? (h.x < (k.x0 + k.x1) / 2 ? h.x + h.rx * 0.9 : k.x0) : k.x0 + (k.x1 - k.x0) * 0.12, xe = seite ? (h.x < (k.x0 + k.x1) / 2 ? k.x1 : h.x - h.rx * 0.9) : k.x1 - (k.x1 - k.x0) * 0.12; const orte = [];
-      for (let i = 0; i < n; i++) { const x = lerp(xa, xe, (i + 0.5) / n), xi = Math.round(x); if (xi < 0 || xi >= G) continue; let y = Math.max(0, Math.round(k.y0 - 2 * S)); while (y < G && !P.mat[y * G + xi]) y++; if (y < G) orte.push([x, y + 3 * S, -Math.PI / 2 + ((i + 0.5) / n - 0.5) * (seite ? 0.7 : 1.5), l * (0.72 + 0.5 * Math.sin((i + 0.5) / n * Math.PI)), i]); } orte.forEach(o => zier(...o)); };
-    const kragen = (l, n) => { for (let i = 0; i < n; i++) { const a = Math.PI * (seite ? -0.95 : -1.12) + i * Math.PI * (seite ? 1.5 : 1.24) / (n - 1); zier(h.x + Math.cos(a) * h.rx * 0.62, h.y + h.ry * 0.15 + Math.sin(a) * h.ry * 0.62, a, l + h.rx * 0.45, i); } };
-    const schwingen = (l, n) => { const x0 = (k.x0 + k.x1) / 2, y0 = k.y0 + (k.y1 - k.y0) * 0.32, br = (k.x1 - k.x0) * 0.3; for (const d of [-1, 1]) for (let i = 0; i < n; i++) { const a = -0.75 + i * 0.5; zier(x0 + d * br, y0, d > 0 ? a : Math.PI - a, l * (1.15 - i * 0.16) + br * 0.4, i); } };
-    const fliegt = ['vogelflug', 'falter', 'vogel', 'rochen', 'drache'].includes(c.arche), T3 = c.t1 === 'schwarm' ? 2 : vi % 3, ort = seite ? [kamm, kragen, kamm][T3] : [kragen, schwingen, kragen][T3];
-    if (!voll) { ort(7.5 * S, ort === kragen ? 7 : ort === kamm ? 4 : 2); return; }
-    if (gleich || c.n === 2) { (fliegt ? kragen : ort)(9.5 * S, ort === kragen || fliegt ? 11 : ort === kamm ? 6 : 3); const zweit = seite ? (ort === kamm ? kragen : kamm) : ort === kragen ? schwingen : kragen; if (!fliegt) zweit(8.5 * S, zweit === kragen ? 9 : zweit === kamm ? 5 : 3); }
-    else ort(8 * S, ort === kragen ? 9 : ort === kamm ? 5 : 3);
+    const b = P.bounds(), h = head || { x: (b.x0 + b.x1) / 2, y: b.y0 + (b.y1 - b.y0) * 0.3, rx: (b.x1 - b.x0) * 0.25, ry: (b.y1 - b.y0) * 0.2 }, k = body || { x0: b.x0, x1: b.x1, y0: b.y0, y1: b.y1 }, km = (k.x0 + k.x1) / 2, kb = k.x1 - k.x0, kh = k.y1 - k.y0;
+    const st = reif === 0 ? 0 : reif < 0.99 ? 1 : 2, seite = Math.abs(h.x - km) > kb * 0.22, weg = h.x < km ? 1 : -1, fliegt = ['vogelflug', 'falter', 'rochen'].includes(c.arche);
+    const obenAn = (x) => { const xi = Math.max(0, Math.min(G - 1, Math.round(x))); let y = 0; while (y < G && !P.mat[y * G + xi]) y++; return Math.min(y, G - 1); };
+    const O = {
+      // Kamm: Reihe auf dem Ruecken
+      kamm(q) { const n = [2, 4, 6][q], l = [4.5, 7.5, 10.5][q] * S, xa = seite ? h.x + weg * h.rx * 0.9 : k.x0 + kb * 0.12, xe = seite ? (weg > 0 ? k.x1 : k.x0) : k.x1 - kb * 0.12; const orte = []; for (let i = 0; i < n; i++) { const t = (i + 0.5) / n, x = lerp(xa, xe, q ? t : 0.3 + t * 0.4); orte.push([x, obenAn(x) + 3 * S, -Math.PI / 2 + (t - 0.5) * (seite ? 0.7 * weg : 1.4), l * (0.7 + 0.5 * Math.sin(t * Math.PI)), i]); } orte.forEach(o => zier(...o)); },
+      // Keim: ein Gewaechs mitten auf dem Ruecken, erst Knospe, dann Krone
+      keim(q) { const x = seite ? lerp(h.x, weg > 0 ? k.x1 : k.x0, 0.72) : km, y = (seite ? obenAn(x) : Math.min(k.y0, h.y - h.ry * 0.95)) + 2.5 * S, n = [1, 3, 7][q], l = [6.5, 10.5, 15.5][q] * S; for (let i = 0; i < n; i++) { const t = n === 1 ? 0 : i / (n - 1) - 0.5; zier(x, y, -Math.PI / 2 + t * [0, 1.3, 2.5][q], l * (1.05 - Math.abs(t) * 0.5), n - 1 - i); } },
+      // Horn: Stirnschmuck
+      horn(q) { const n = [1, 1, 3][q], l = [4.5, 9.5, 12.5][q] * S; for (let i = 0; i < n; i++) { const t = n === 1 ? 0 : i - 1; zier(h.x + t * h.rx * 0.5, h.y - h.ry * 0.55, -Math.PI / 2 + t * 0.5 - (seite ? weg * 0.35 * -1 : 0), l * (t ? 0.72 : 1.1) + h.ry * 0.3, i); } },
+      // Schweif: am hinteren Ende
+      schweif(q) { let x, y; if (seite) { x = weg > 0 ? b.x1 - 3 * S : b.x0 + 3 * S; const xi = Math.max(0, Math.min(G - 1, Math.round(x))); y = 0; while (y < G && !P.mat[y * G + xi]) y++; y = Math.min(y + 2 * S, k.y1); } else { x = km + kb * 0.36 * f.tailDir; y = k.y1 - kh * 0.22; } const d = seite ? weg : f.tailDir, n = [1, 3, 5][q], l = [5.5, 9.5, 14][q] * S; for (let i = 0; i < n; i++) { const t = n === 1 ? 0 : i / (n - 1) - 0.5, a = -0.55 + t * [0, 1.2, 1.9][q]; zier(x, y, d > 0 ? a : Math.PI - a, l * (1.05 - Math.abs(t) * 0.4), i); } },
+      // Schultern: wie eine Ruestung
+      schultern(q) { const n = [1, 2, 3][q], l = [4, 8, 11.5][q] * S; for (const d of seite ? [weg] : [-1, 1]) for (let i = 0; i < n; i++) { const a = -0.95 + i * 0.42, x = seite ? h.x + weg * h.rx * (0.95 + i * 0.3) : km + d * kb * 0.36, y = seite ? obenAn(x) + 3 * S : k.y0 + kh * 0.2; zier(x, y, d > 0 ? a : Math.PI - a, l * (1.1 - i * 0.2) + (seite ? 0 : kb * 0.12), i); } },
+      // Schwingen: Stummel, dann Fluegel
+      schwingen(q) { const n = [1, 3, 5][q], l = [6, 12, 19][q] * S; for (const d of [-1, 1]) for (let i = 0; i < n; i++) { const a = [-0.5, -0.85, -1.05][q] + i * [0, 0.42, 0.36][q]; zier(km + d * kb * 0.3, k.y0 + kh * 0.32, d > 0 ? a : Math.PI - a, l * (1.12 - i * 0.12) + kb * 0.1, i); } },
+      // Kragen: Maehne um den Kopf, nur noch bei wenigen Familien
+      kragen(q) { if (!q) return O.horn(0); const n = [0, 6, 10][q], l = [0, 6.5, 9.5][q] * S, von = q === 1 ? -0.9 : -1.12, breit = q === 1 ? 0.8 : 1.24; for (let i = 0; i < n; i++) { const a = Math.PI * von + i * Math.PI * breit / (n - 1); zier(h.x + Math.cos(a) * h.rx * 0.62, h.y + h.ry * 0.15 + Math.sin(a) * h.ry * 0.62, a, l + h.rx * 0.45, i); } },
+    };
+    const vorgabe = { maehne: 'kragen', stern: 'kragen', baum: 'keim', pilz: 'keim', blume: 'kragen', glocke: 'schwingen', totem: 'schwingen', fisch: 'kamm', schlange: ['kamm', 'horn', 'kragen'][c.fam % 3], kristall: 'keim', wolke: 'horn', maske: 'horn', kaefer: 'horn', krebs: 'keim', panzer: 'keim', schnecke: 'keim' }[c.arche];
+    const wahl = seite ? ['kamm', 'keim', 'schweif', 'horn', 'schultern', 'keim', 'schweif', 'kragen'] : fliegt ? ['horn', 'keim', 'schweif', 'horn', 'kragen'] : ['schwingen', 'horn', 'schultern', 'keim', 'schweif', 'schwingen', 'kragen'];
+    const ort = c.leit || vorgabe || wahl[(c.fam * 5 + 2) % wahl.length];
+    O[ort === 'schwingen' && fliegt ? 'horn' : ort](st);
+    // die Ueberraschung der letzten Stufe: ein zweites, anderes Merkmal
+    if (st === 2 && c.n > 1 && c.gleich) { const zwei = { kamm: 'horn', keim: seite ? 'schultern' : 'schwingen', horn: seite ? 'schweif' : 'schwingen', schweif: seite ? 'kamm' : 'horn', schultern: 'horn', schwingen: 'horn', kragen: seite ? 'kamm' : 'schultern' }[ort]; O[fliegt && zwei === 'schwingen' ? 'schweif' : zwei](1); }
   }
   // ---------- Bauplaene ----------
   const arche = c.arche;
@@ -1175,7 +1191,7 @@ function zeichneWesen(c, opt) {
   }
   muster();
   zubehoer();
-  if (reif > 0) reifezeichen();
+  if (reif >= 0 && !(reif === 0 && opt.mini)) reifezeichen();
   drawFace();
   // schwebende Notenzeichen fuer Schall, Runen fuer Traum (nur gross)
   if (!opt.mini && T('erz') && body && !B && c.arche !== 'golem') { const y = Math.round(body.y0 + (body.y1 - body.y0) * 0.62); for (let i = -1; i <= 1; i += 2) { const x = Math.round((body.x0 + body.x1) / 2 + i * (body.x1 - body.x0) * 0.28); if (P.get(x, y) === M && P.get(x, y + 2) === M) { P.set(x, y, X, 1); P.set(x, y + 1, X, 1); P.set(x + i, y + 2, X, 1); } } }
