@@ -336,7 +336,7 @@ function zeichneWelt() {
   const ky = bh <= 320 ? -Math.floor((320 - bh) / 2) : Math.round(Math.max(0, Math.min(bh - 320, s.py * 2 + 16 - 160)));
   ctx.setTransform(SC / 2, 0, 0, SC / 2, 0, 0);                    // feine Ebene: 480 x 320
   if (k.innen) { ctx.fillStyle = '#14101c'; ctx.fillRect(0, 0, 480, 320); }
-  const bew = [], schatten = (x, y) => { ctx.fillStyle = 'rgba(12,44,34,0.3)'; ctx.fillRect(x + 7, y + 27, 18, 4); ctx.fillRect(x + 10, y + 26, 12, 6); };
+  const bew = [], schatten = (x, y) => { ctx.fillStyle = 'rgba(16,24,20,0.28)'; ctx.beginPath(); ctx.ellipse(x + 16, y + 30, 11, 4.2, 0, 0, Math.PI * 2); ctx.fill(); };
   const grasVorn = (tx, ty) => { if (kachel(tx, ty) === ',') ctx.drawImage(hochBild(hochSaat(tx, ty), true), tx * K2 - 3 - kx, ty * K2 - 3 - ky); };
   // Wesen im hohen Gras bleiben verborgen: man sieht nur das Rascheln. Seltene rascheln kuerzer und seltener.
   for (const e of W.wesen) bew.push({ y: e.y * K2 + 2, z() {
@@ -345,11 +345,11 @@ function zeichneWelt() {
     ctx.drawImage(hochBild(hochSaat(e.x, e.y), false), x - 3 + dx, y - 4);
     for (let i = 0; i < 3; i++) { const p = ((bildNr + i * 9 + e.x * 5) % 26) / 26; ctx.fillStyle = i % 2 ? '#a2e684' : '#66c05e'; ctx.fillRect(Math.round(x + 7 + i * 8 + Math.sin(p * 6 + i) * 3), Math.round(y + 12 - p * 16), 2, 2); }
   } });
-  for (const f of W.fig) bew.push({ y: f.y * K2, z() { const x = f.x * K2 - kx, y = f.y * K2 - ky; schatten(x, y); if (f.wesen) ctx.drawImage(wesenBild(wesenNr(f.wesen), 'f', false, true), x - 8, y - 20 + Math.round(Math.sin(bildNr / 40) * 1)); else ctx.drawImage(figurBild(LOOK[f.look]), f.dir * 2 * 34, 0, 34, 44, x - 1, y - 14, 34, 44); grasVorn(f.x, f.y); if (f.ruf > 0) { f.ruf--; kasten(x + 8, y - 40, 16, 24, { c: '#fff' }); tx('!', x + 16, y - 37, { a: 'center', fett: true, c: '#c85040', g: 16 }); } } });
+  for (const f of W.fig) bew.push({ y: f.y * K2, z() { const x = f.x * K2 - kx, y = f.y * K2 - ky; schatten(x, y); if (f.wesen) ctx.drawImage(wesenBild(wesenNr(f.wesen), 'f', false, true), x - 8, y - 20 + Math.round(Math.sin(bildNr / 40) * 1)); else ctx.drawImage(figurBild(LOOK[f.look]), f.dir * FIG_FRAMES * FIG_W, 0, FIG_W, FIG_H, x, y - 16, FIG_W, FIG_H); grasVorn(f.x, f.y); if (f.ruf > 0) { f.ruf--; kasten(x + 8, y - 40, 16, 24, { c: '#fff' }); tx('!', x + 16, y - 37, { a: 'center', fett: true, c: '#c85040', g: 16 }); } } });
   const spieler = (geist) => {
-    const fr = s.geht > 0 ? (s.schritt >> 3) % 2 : 0, hop = s.geht > 16 ? -Math.round(Math.sin((32 - s.geht) / 32 * Math.PI) * 12) : 0, x = Math.round(s.px * 2) - kx, y = Math.round(s.py * 2) - ky;
+    const fr = s.geht > 0 ? [1, 0, 2, 0][(s.schritt >> 3) & 3] : 0, hop = s.geht > 16 ? -Math.round(Math.sin((32 - s.geht) / 32 * Math.PI) * 12) : 0, x = Math.round(s.px * 2) - kx, y = Math.round(s.py * 2) - ky;
     if (geist) ctx.globalAlpha = 0.3; else schatten(x, y);
-    ctx.drawImage(figurBild(LOOK.spieler), (s.dir * 2 + fr) * 34, 0, 34, 44, x - 1, y - 14 + hop, 34, 44); ctx.globalAlpha = 1;
+    ctx.drawImage(figurBild(LOOK.spieler), (s.dir * FIG_FRAMES + fr) * FIG_W, 0, FIG_W, FIG_H, x, y - 16 + hop, FIG_W, FIG_H); ctx.globalAlpha = 1;
     if (!geist && !hop) { grasVorn(s.x, s.y); if (s.geht > 0) grasVorn(s.x - DX[s.dir], s.y - DY[s.dir]); }
   };
   bew.push({ y: s.py * 2 + 1, z() { spieler(false); } });
