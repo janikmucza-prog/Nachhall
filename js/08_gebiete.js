@@ -41,7 +41,7 @@ function toterBaum(nr) {
   const altTeile = kartenTeile; kartenTeile = function (k) {
     if (k.teile && !k.neu) return k.teile; const vor = MOOR; MOOR = k.region === 'moor'; const erst = !k.teile, t = altTeile(k); MOOR = vor;
     if (k.region === 'moor') {
-      if (erst) t.boden = t.boden.map(c => umfaerben(c, (r, g, b, x, y) => { const f = k.z[(y / K2) | 0][(x / K2) | 0]; return f === 'B' ? MOOR_TON.holz : g >= r && g >= b ? (f === ',' ? MOOR_TON.schilf : MOOR_TON.gras) : b > r ? MOOR_TON.wasser : MOOR_TON.erde; }));
+      if (erst) t.boden = t.boden.map(c => umfaerben(c, (r, g, b, x, y) => { const f = k.z[(y / K2) | 0][(x / K2) | 0]; const steg = f === 'B' || (k.titel === 'Stelzenried' && (f === 'l' || f === 'M')); return steg ? MOOR_TON.holz : g >= r && g >= b ? (f === ',' ? MOOR_TON.schilf : MOOR_TON.gras) : b > r ? MOOR_TON.wasser : MOOR_TON.erde; }));
       for (const o of t.dinge) if (o.b && !o.baum && !o.fenster && o.b.width < 60) { let gruen = 0; o.b = moorBild(o.b, 'gras'); }
     }
     for (const e of k.extras || []) { const b = EXTRA_BILD[e.bild](), g = e.bild === 'tempel' ? [e.x * K2 + 112, 24] : e.bild === 'tafel' ? [e.x * K2 + 144, 0] : [e.x * K2 + 16, 0]; t.dinge.push({ x: g[0] - (b.width >> 1), y: e.y * K2 + (e.bild === 'tempel' ? 2 : 30), t: (e.y + 1) * K2 - b.height, b }); }
