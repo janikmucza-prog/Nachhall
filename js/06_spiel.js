@@ -283,6 +283,7 @@ function weltSchritt() {
 function angekommen() {
   const s = W.s, k = W.karte;
   const tor = (k.tore || []).find(t => t[0] === s.x && t[1] === s.y);
+  if (tor && tor[5] && !SP.flags[tor[5]]) { ereignis(async () => { await EREIGNIS.waldhueter(); s.y--; s.py = s.y * TS; s.dir = 1; }); return; }
   if (tor && k.nebel && tor[2] === k.nebel.ziel && !SP.flags[k.nebel.flag]) { ereignis(() => EREIGNIS.nebelKreis()); return; }
   if (tor) { ton(60, 0.08, 'triangle', 0.06); starteWechsel(tor[2], tor[3], tor[4]); return; }
   const e = W.wesen.find(o => o.x === s.x && o.y === s.y); if (e) { wildKampf(e); return; }

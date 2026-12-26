@@ -200,6 +200,13 @@ Object.assign(EREIGNIS, {
     ton(45, 0.5, 'sawtooth', 0.06); await sag('Der Busch hebt den Kopf. Weit oben. Sehr weit oben.'); const sieg = await kampf([neueKreatur(nr, 13)], { wild: true }); if (SP.gebunden[nr]) await sag('Ilva hatte recht: ein Farnwedel. Sie wird begeistert sein.'); else if (sieg) { SP.flags.farnwedel = 1; await sag('Farnwedel stapft beleidigt davon.'); }
   },
   // Tempel
+  async tempelwurzeln() {
+    if (SP.flags.krypta) return sag('Die Wurzeln haben sich zurückgezogen.');
+    const wer = SP.zeichen.length ? SP.team.find(q => q.kp > 0 && WEGKUENSTE[0].kann(WESEN[q.nr])) : null;
+    if (wer && (await frage('Dicke Wurzeln versperren den Durchgang. Soll ' + wesenName(wer) + ' Schneise versuchen?'))) { for (let i = 0; i < 3; i++) { ton(76 - i * 5, 0.09, 'sawtooth', 0.05); await pause(9); } await sag('Ratsch! Aber die Wurzeln wachsen sofort wieder zusammen. Das sind keine gewöhnlichen Ranken. Hier hilft keine Klinge.'); }
+    else await sag('Wurzeln, dick wie Arme, halten den Durchgang geschlossen. Sie bewegen sich ganz leicht, als würden sie atmen.');
+    await sag('In den Stein daneben ist etwas geritzt: „Links gähnt, rechts lacht, die Mitte wacht.“'); await sag('In der Halle stehen drei steinerne Gesichter. Vielleicht wollen sie in dieser Reihenfolge berührt werden.');
+  },
   async gesicht(x, y) {
     const k = W.karte, g = k.gesichter.find(q => q[0] === x && q[1] === y)[2], text = { L: 'Ein steinernes Gesicht. Sein Mund steht weit offen, es gähnt.', R: 'Ein steinernes Gesicht. Es lacht über etwas, das sehr lange her ist.', M: 'Ein steinernes Gesicht. Es tut nichts. Es schaut dich an.' }[g];
     if (SP.flags.krypta) return sag(text + ' Seine Augen glühen.'); if (W.reim.includes(g)) return sag('Die Augen dieses Gesichts glühen schon.'); if (!(await frage(text + ' Berühren?'))) return;

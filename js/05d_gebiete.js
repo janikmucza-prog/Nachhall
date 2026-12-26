@@ -16,7 +16,7 @@ const GEBIETE = {
     wesen: { zahl: 9, arten: [['Glitsch', 5, 7, 22], ['Zwack', 5, 7, 20], ['Gründel', 6, 7, 18], ['Holzzahn', 5, 7, 18], ['Wabbel', 6, 8, 12], ['Schuppmaul', 6, 8, 10], ['Piep', 5, 7, 12], ['Klappschal', 7, 8, 5, 'selten'], ['Teichkeim', 6, 8, 18, 'nacht'], ['Fahl', 7, 8, 10, 'nacht']] } },
   tempelhain: { titel: 'Tempelhain', musik: 'halle', z: [
     '##########################', '######...............#####', '####..u..kkkkkkk...u..####', '###......kkkkkkk.......###', '###.^....kkkkkkk.....^.###', '##..,,...kkkkkkk....,,..##', '##.,,,,..kkkkkkk...,,,,.##', '##.,,,,..kkk1kkk...,,,,.##', '##..,,..A...=....A..,,..##', '###........:::........####', '####.^.,,..:::..,,.^..####', '##...,,,,..:::..,,,,...###', '##.2..,,..A:::A..,,..3.###', '##.........:::.........###', '###..u..^...=...^..u..####', '##..,,,.....=....,,,...###', '##.,,,,,..5.=...,,,,,..###', '##..,,,.....=....,,,..####', '####.......===.......#####', '#######.....=....#########', '############4#############'],
-    marken: { 1: { innen: 'tempel1' }, 2: { item: 'goldsiegel', n: 1, text: 'Ein Goldsiegel, halb im Boden versunken.' }, 3: { figur: 'Leiser auf Wache', look: 'leise', dir: 2, sicht: 6, kampf: { name: 'Ein Leiser', team: [['Mucks', 9], ['Husch', 9]], geld: 220, vor: 'Hier steht nichts. Nur ein Hügel. Mit Treppe. Und Tür. GEH NACH HAUSE.', nach: 'Drinnen ist es auch nicht schöner. Sagen wir jedenfalls allen.' } }, 4: { an: 'dickichtweg', oben: true, x: 14 }, 5: { figur: 'Ruinenforscherin Oda', look: 'wanderer', text: ['Dieser Tempel steht auf keiner Karte. Jemand hat ihn aus allen herausradiert.', 'An den Wänden sind drei Gesichter. Eins gähnt, eins lacht, eins schaut einfach zurück.', 'Es gibt doch diesen Kinderreim in Blätterdach. Wie ging der gleich?'] } },
+    marken: { 1: { innen: 'tempel1' }, 2: { item: 'goldsiegel', n: 1, text: 'Ein Goldsiegel, halb im Boden versunken.' }, 3: { figur: 'Leiser auf Wache', look: 'leise', dir: 2, sicht: 6, kampf: { name: 'Ein Leiser', team: [['Mucks', 9], ['Husch', 9]], geld: 220, vor: 'Hier steht nichts. Nur ein Hügel. Mit Treppe. Und Tür. GEH NACH HAUSE.', nach: 'Drinnen ist es auch nicht schöner. Sagen wir jedenfalls allen.' } }, 4: { an: 'dickichtweg', oben: true, x: 11 }, 5: { figur: 'Ruinenforscherin Oda', look: 'wanderer', text: ['Dieser Tempel steht auf keiner Karte. Jemand hat ihn aus allen herausradiert.', 'An den Wänden sind drei Gesichter. Eins gähnt, eins lacht, eins schaut einfach zurück.', 'Es gibt doch diesen Kinderreim in Blätterdach. Wie ging der gleich?'] } },
     extras: [{ bild: 'tempel', x: 9, y: 7 }],
     wesen: { zahl: 9, arten: [['Happs', 7, 9, 18], ['Zissel', 7, 9, 18], ['Tröt', 7, 9, 14], ['Knollrich', 7, 9, 18], ['Flechtling', 7, 9, 14], ['Pirsch', 8, 9, 8], ['Rassel', 8, 9, 7, 'selten'], ['Munkel', 8, 9, 20, 'nacht'], ['Glimm', 7, 9, 20, 'nacht']] } },
   verwachsen: { titel: 'Verwachsener Pfad', musik: 'weg', z: [
@@ -27,7 +27,6 @@ const GEBIETE = {
   tempel1: { titel: 'Tempel, Halle der Gesichter', innen: true, tempel: 1, musik: 'halle', z: [
     '|||||||||||||||||||', '|c___c||_3_||c___c|', '|_1___||___||___2_|', '|_____||KKK||_____|', '|c___c||___||c___c|', '|||_|||___|||||_|||', '|_________________|', '|_c__,,__4__,,__c_|', '|___,,,_____,,,___|', '|____,_______,____|', '|_c_____c_c_____c_|', '|_________________|', '||||||||_m_||||||||', '||||||||||||||||||||'],
     marken: { 1: { innen: 'tempel2' }, 2: { item: 'weckwurz', n: 1, text: 'In einer Opferschale liegt eine frische Weckwurz. Frisch?' }, 3: { innen: 'tempel3' }, 4: { figur: 'Leiser mit Radiergummi', look: 'leise', dir: 0, sicht: 4, kampf: { name: 'Ein Leiser mit Radiergummi', team: [['Buh', 10], ['Fratz', 10]], geld: 260, vor: 'Ich radiere hier seit neun Jahren. Diese Wand ist einfach zu GROSS.', nach: 'Na schön. Dann liest du es eben. Aber lies es leise.' } } },
-    ranken: 'Wurzeln, dick wie Arme, halten den Durchgang geschlossen. Sie bewegen sich ganz leicht, als würden sie atmen.',
     gesichter: [[4, 6, 'L'], [14, 6, 'R'], [9, 9, 'M']],
     wesen: { zahl: 3, arten: [['Glitz', 8, 10, 20], ['Buh', 8, 10, 25], ['Kerb', 10, 11, 5, 'selten'], ['Bimmel', 8, 10, 20]] } },
   tempel2: { titel: 'Tempel, Dach der Winde', innen: true, tempel: 2, musik: 'halle', z: [
@@ -87,13 +86,14 @@ KARTEN.haus_b2.figuren[0].text = ['Ein Zeichen der Hüterin öffnet neue Wege.',
   // unsichtbar feste Felder unter den drei Gesichtern im Tempel
   for (const [x, y] of GEBIETE.tempel1.gesichter) { GEBIETE.tempel1.z[y][x] = 'P'; GEBIETE.tempel1.taten[x + ',' + y] = 'gesicht'; }
   for (const l of GEBIETE.irrweg.nebel.laternen) GEBIETE.irrweg.taten[l] = 'moorlaterne';
+  for (let x = 0; x < GEBIETE.tempel1.w; x++) if (GEBIETE.tempel1.z[3][x] === 'K') GEBIETE.tempel1.taten[x + ',3'] = 'tempelwurzeln';
   for (const id in GEBIETE_INNEN) { const k = GEBIETE_INNEN[id]; k.id = id; k.h = k.z.length; k.w = 9; k.z = k.z.map(r => r.split('')); KARTEN[id] = k; }
   // Ein Tor in den Rand einer vorhandenen Karte schneiden: an der Stelle, die dem Wunsch am naechsten liegt und frei anschliesst
   const oeffne = (id, oben, wunsch) => {
-    const k = KARTEN[id], ry = oben ? 0 : k.h - 1, s = oben ? 1 : -1, gut = (x, y) => '.=:*'.includes(k.z[y][x]) && !(k.figuren || []).some(f => f.x === x && f.y === y) && !(k.briefe || []).some(b => b.x === x && b.y === y);
+    const k = KARTEN[id], ry = oben ? 0 : k.h - 1, s = oben ? 1 : -1, gut = (x, y) => '.=:*,'.includes(k.z[y][x]) && !(k.figuren || []).some(f => f.x === x && f.y === y) && !(k.briefe || []).some(b => b.x === x && b.y === y);
     if ((k.tore || []).some(t => t[0] === wunsch && t[1] === ry)) throw new Error('Tor belegt: ' + id);
     const erreicht = new Set(), offen = [k.tore[0].slice(0, 2)]; while (offen.length) { const [x, y] = offen.pop(), key = x + ',' + y; if (erreicht.has(key) || y < 0 || x < 0 || y >= k.h || x >= k.w || (FEST.includes(k.z[y][x]) && !k.tore.some(t => t[0] === x && t[1] === y)) || k.z[y][x] === 'L') continue; erreicht.add(key); offen.push([x + 1, y], [x - 1, y], [x, y + 1], [x, y - 1]); }
-    let best = null; for (let x = 2; x < k.w - 2; x++) { if (k.tore.some(t => Math.abs(t[0] - x) < 3 && t[1] === ry)) continue; let t = 1; while (t < 8 && k.z[ry + s * t][x] === '#') t++; if (t > 6 || !gut(x, ry + s * t) || !erreicht.has(x + ',' + (ry + s * t))) continue; const wert = Math.abs(x - wunsch) + t * 1.5; if (!best || wert < best[0]) best = [wert, x, t]; }
+    let best = null; for (let x = 2; x < k.w - 2; x++) { if (k.tore.some(t => Math.abs(t[0] - x) < 6 && t[1] === ry)) continue; let t = 1; while (t < 8 && k.z[ry + s * t][x] === '#') t++; if (t > 6 || !gut(x, ry + s * t) || !erreicht.has(x + ',' + (ry + s * t))) continue; const wert = Math.abs(x - wunsch) + t * 1.5; if (!best || wert < best[0]) best = [wert, x, t]; }
     if (!best) throw new Error('Kein Platz fuer ein Tor: ' + id); for (let t = 0; t <= best[2]; t++) k.z[ry + s * t][best[1]] = '='; return [best[1], ry];
   };
   for (const [id, x, y, m] of rand) {
@@ -102,7 +102,7 @@ KARTEN.haus_b2.figuren[0].text = ['Ein Zeichen der Hüterin öffnet neue Wege.',
     if (m.marke !== undefined) { const z = KARTEN[m.an], [a, b] = z.marke[m.marke], p = innenFeld(z, a, b); k.tore.push([x, y, m.an, p[0], p[1]]); continue; }
     if (m.feld) { const D = KARTEN[m.an], [a, b] = m.feld; D.schneise = []; D.taten = D.taten || {}; for (let q = 0; q < D.w && D.z[b][a + q] === 'K'; q++) { D.schneise.push([a + q, b]); D.taten[(a + q) + ',' + b] = 'schneise'; } if (!D.schneise.length) throw new Error('Keine Ranken fuer die Schneise: ' + m.an); for (const f of D.figuren) if (f.y === b && f.x <= a + D.schneise.length) f.y++;       // niemand steht direkt vor den Ranken
       D.tore.push([a, b, id, x, y - 1]); k.tore.push([x, y, m.an, a + 1, b]); continue; }
-    if (m.an === 'blaetterdach') { const B = KARTEN.blaetterdach; for (let q = 0; q < B.w; q++) if (B.z[B.h - 1][q] === 'K') B.z[B.h - 1][q] = q === 11 ? '=' : '#'; B.tore.push([11, B.h - 1, id, x, y + 1]); k.tore.push([x, y, 'blaetterdach', 11, B.h - 2]); B.figuren.push({ id: 'waldhueter', x: 11, y: B.h - 2, look: 'wanderer', dir: 1, fn: 'waldhueter', nurBis: 'zeichen1' }); continue; }
+    if (m.an === 'blaetterdach') { const B = KARTEN.blaetterdach; for (let q = 0; q < B.w; q++) if (B.z[B.h - 1][q] === 'K') B.z[B.h - 1][q] = q === 11 ? '=' : '#'; B.tore.push([11, B.h - 1, id, x, y + 1, 'zeichen1']); k.tore.push([x, y, 'blaetterdach', 11, B.h - 2]); B.figuren.push({ id: 'waldhueter', x: 11, y: B.h - 2, look: 'wanderer', dir: 1, fn: 'waldhueter', nurBis: 'zeichen1' }); continue; }
     const [a, b] = oeffne(m.an, m.oben, m.x); KARTEN[m.an].tore.push([a, b, id, x, y - 1]); k.tore.push([x, y, m.an, a, b === 0 ? 1 : b - 1]);
   }
   // Randtore drei Felder breit machen, damit die Baumkronen sie nicht verdecken
@@ -110,7 +110,9 @@ KARTEN.haus_b2.figuren[0].text = ['Ein Zeichen der Hüterin öffnet neue Wege.',
     const k = KARTEN[id]; if (k.innen) continue;
     for (const t of k.tore.slice()) {
       const [x, y] = t; if (y !== 0 && y !== k.h - 1) continue; if (!GEBIETE[id] && !GEBIETE[t[2]]) continue; const s = y ? -1 : 1;
-      for (const a of [x - 1, x + 1]) { for (let q = 0; q < 4; q++) { const f = k.z[y + s * q][a]; if (f === '#') k.z[y + s * q][a] = k.region === 'moor' && k.titel === 'Stelzenried' && q ? '~' : '='; else if (q) break; } if (!FEST.includes(k.z[y][a]) && !k.tore.some(o => o[0] === a && o[1] === y)) k.tore.push([a, y, t[2], t[3], t[4]]); }
+      for (const a of [x - 1, x + 1]) { for (let q = 0; q < 4; q++) { const f = k.z[y + s * q][a]; if (f === '#') k.z[y + s * q][a] = k.region === 'moor' && k.titel === 'Stelzenried' && q ? '~' : '='; else if (q) break; } if (!FEST.includes(k.z[y][a]) && !k.tore.some(o => o[0] === a && o[1] === y)) k.tore.push([a, y, ...t.slice(2)]); }
     }
   }
+  // Jedes Wegfeld am Kartenrand ist ein Ausgang, nicht nur das mittlere: es gehoert zum naechsten Tor derselben Oeffnung
+  for (const id in KARTEN) { const k = KARTEN[id]; if (k.innen) continue; for (const y of [0, k.h - 1]) for (let r = 0; r < 4; r++) for (let x = 0; x < k.w; x++) { if (FEST.includes(k.z[y][x]) || k.tore.some(t => t[0] === x && t[1] === y)) continue; const n = k.tore.find(t => t[1] === y && Math.abs(t[0] - x) === 1); if (n) k.tore.push([x, y, ...n.slice(2)]); } }
 })();
