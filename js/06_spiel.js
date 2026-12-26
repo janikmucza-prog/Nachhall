@@ -404,7 +404,8 @@ async function titel() {
 
 // ---------- Anzeige ----------
 function zeichneAtmo(dunkel) {
-  const nachtJetzt = dunkel > 0.35, n = nachtJetzt ? 14 : 20;
+  if (dunkel <= 0.35) return;
+  const nachtJetzt = true, n = 14;
   for (let i = 0; i < n; i++) {
     const drift = nachtJetzt ? 0.08 : 0.14;
     const x = ((hashI(i, 3, 21) * 480 + bildNr * drift + Math.sin(bildNr / 46 + i * 0.9) * 10) % 480 + 480) % 480;
@@ -417,11 +418,6 @@ function zeichneAtmo(dunkel) {
       ctx.fillStyle = 'rgba(220,255,140,' + (puls * Math.min(1, dunkel + 0.25)).toFixed(3) + ')';
       ctx.fillRect(px, py, 2, 2);
       ctx.fillStyle = 'rgba(255,255,210,' + (puls * 0.7).toFixed(3) + ')';
-      ctx.fillRect(px, py, 1, 1);
-    } else {
-      ctx.fillStyle = 'rgba(255,246,185,' + (0.28 + hashI(i, 9, 4) * 0.16).toFixed(3) + ')';
-      ctx.fillRect(px, py, 2, 2);
-      ctx.fillStyle = 'rgba(255,252,220,0.22)';
       ctx.fillRect(px, py, 1, 1);
     }
   }
@@ -463,7 +459,7 @@ function zeichneWelt() {
       if (y < 0 || x < 0 || y >= k.h || x >= k.w) continue;
       const ch = k.z[y][x], ox = x * K2 - kx, oy = y * K2 - ky, sway = Math.round(Math.sin(bildNr / 14 + x * 0.7 + y) * 1.5);
       if (ch === '*' || (ch === '.' && hashI(x, y, 90) < 0.34)) { ctx.fillStyle = '#f27aa2'; ctx.fillRect(ox + 10 + sway, oy + 12, 2, 2); ctx.fillStyle = '#f8d64e'; ctx.fillRect(ox + 18 - sway, oy + 18, 2, 2); }
-      if (k.titel === 'Lianenfurt' && ch === '~') { ctx.fillStyle = 'rgba(200,244,250,' + (0.18 + 0.1 * Math.sin(bildNr / 8 + x)).toFixed(3) + ')'; ctx.fillRect(ox + ((bildNr + x * 3) % 20), oy + 10 + ((y + (bildNr >> 3)) % 8), 8, 1); }
+      if (ch === '~' && hashI(x, y, 19) > 0.84) { const gx = ox + 5 + (((bildNr >> 5) + x * 2) % 16), gy = oy + 10 + ((y + (bildNr >> 6)) % 10); ctx.fillStyle = '#d4f4f2'; ctx.fillRect(gx, gy, 3, 1); }
     }
     for (const b of W.blaetter || []) { ctx.fillStyle = b.c; ctx.fillRect(Math.round(b.x - kx), Math.round(b.y - ky), 2, 2); }
   }
