@@ -176,14 +176,20 @@ function baumTrifftHaus(x, y, tiefe, kaesten) {
   const o = baumDing(x, y, tiefe), l = o.x - 2, r = o.x + o.b.width + 2, t = o.t - 2, b = o.t + o.b.height + 2;
   return kaesten.some(k => l < k.r && r > k.l && t < k.b && b > k.t);
 }
+function wegZeichen(ch) { return ch === '=' || ch === ':' || ch === 'B' || ch === 'D'; }
+function kachelAussen(k, x, y) {
+  if (y >= 0 && x >= 0 && y < k.h && x < k.w) return k.z[y][x];
+  const ix = x < 0 ? 0 : x >= k.w ? k.w - 1 : x, iy = y < 0 ? 0 : y >= k.h ? k.h - 1 : y;
+  const innen = k.z[iy][ix];
+  if (wegZeichen(innen)) return innen === ':' ? ':' : '=';
+  return '#';
+}
 function amAusgang(k, x, y) {
-  const nah = (yy) => yy >= 0 && yy < k.h && (yy <= 2 || yy >= k.h - 3);
-  for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) {
-    const a = x + dx, b = y + dy;
-    if (a >= 0 && a < k.w && nah(b) && k.z[b][a] === '=') return true;
-  }
-  if (y < 0) for (let dx = -1; dx <= 1; dx++) { const a = Math.max(0, Math.min(k.w - 1, x + dx)); if (k.z[0][a] === '=' || k.z[1][a] === '=') return true; }
-  if (y >= k.h) for (let dx = -1; dx <= 1; dx++) { const a = Math.max(0, Math.min(k.w - 1, x + dx)); if (k.z[k.h - 1][a] === '=' || k.z[k.h - 2][a] === '=') return true; }
+  const ix = x < 0 ? 0 : x >= k.w ? k.w - 1 : x;
+  if (y < 0) return wegZeichen(k.z[0][ix]);
+  if (y >= k.h) return wegZeichen(k.z[k.h - 1][ix]);
+  if (x < 0) return wegZeichen(k.z[Math.max(0, Math.min(k.h - 1, y))][0]);
+  if (x >= k.w) return wegZeichen(k.z[Math.max(0, Math.min(k.h - 1, y))][k.w - 1]);
   return false;
 }
 function hausKaesten(k) {
@@ -270,7 +276,7 @@ function wasserFarbe(x, y, ph, art) {
   return c;
 }
 function bodenBild(k) {
-  const W = k.w * K2, H = k.h * K2, w2 = k.w + 2, at = (x, y) => (y < 0 || x < 0 || y >= k.h || x >= k.w) ? '#' : k.z[y][x];
+  const W = k.w * K2, H = k.h * K2, w2 = k.w + 2, at = (x, y) => kachelAussen(k, x, y);
   const klasse = (set) => { const f = new Float32Array(w2 * (k.h + 2)); for (let j = -1; j <= k.h; j++) for (let i = -1; i <= k.w; i++) f[(j + 1) * w2 + i + 1] = set.includes(at(i, j)) ? 1 : 0; return f; };
   const F = [klasse(AUSSEN_WEG), klasse(':w'), klasse('~B'), klasse(','), klasse('#'), klasse(AUSSEN_BAU)];
   const basis = new Uint8ClampedArray(W * H * 4), nass = [], v = new Float32Array(6);
@@ -373,8 +379,8 @@ function bodenSchmuck(k, X, at) {
     const ch = k.z[y][x], ox = x * K2, oy = y * K2;
     if (ch === ',') { m.x.fillStyle = 'rgba(16,62,32,0.12)'; m.x.fillRect(ox + 1, oy + 2, 30, 28); hochFeld(m, ox, oy, (x * 131 + y * 17) % 16, false); }
     else if (ch === 'B') {
-      m.re(ox + 4, oy, 24, 32, '#6a4428');
-      for (let q = 1; q < 32; q += 6) { m.re(ox + 6, oy + q, 20, 4, (q / 6) % 2 ? '#c49658' : '#b48448'); m.re(ox + 6, oy + q, 20, 1, '#e0b878'); m.re(ox + 6, oy + q + 4, 20, 1, '#5a3a1e'); }
+      m.re(ox + 3, oy, 26, 32, '#6a4428');
+      for (let q = 0; q < 32; q += 6) { m.re(ox + 5, oy + q, 22, 5, ((q / 6) | 0) % 2 ? '#c49658' : '#b48448'); m.re(ox + 5, oy + q, 22, 1, '#e0b878'); m.re(ox + 5, oy + q + 5, 22, 1, '#5a3a1e'); }
       for (const a of [2, 27]) {
         m.re(ox + a, oy, 3, 32, '#5a3a22'); m.re(ox + a, oy, 1, 32, '#8a6238');
         m.re(ox + a - 1, oy + 2, 5, 3, '#3e2814'); m.re(ox + a, oy + 2, 3, 1, '#c4a46a');
@@ -396,14 +402,23 @@ function bodenSchmuck(k, X, at) {
     }
     if (ort === 'Farnpfad' && ch === '=') { m.el(ox + 10, oy + 18, 4, 2.4, '#c8c0ae'); m.el(ox + 22, oy + 12, 3.4, 2, '#b8b0a0'); m.px(ox + 9, oy + 17, '#efe8dc'); }
     if (ort === 'Blätterdach' && (ch === '=' || ch === ':')) {
-      m.re(ox, oy + 2, 32, 28, '#8a6238');
-      for (let q = 3; q < 30; q += 6) { m.re(ox + 1, oy + q, 30, 4, (q / 6) % 2 ? '#c49658' : '#b48448'); m.re(ox + 1, oy + q, 30, 1, '#e0b878'); }
-      m.re(ox, oy + 2, 32, 1, '#5a3a22'); m.re(ox, oy + 29, 32, 1, '#5a3a22');
+      m.re(ox, oy, 32, 32, '#8a6238');
+      for (let q = 1; q < 32; q += 6) { m.re(ox, oy + q, 32, 4, ((q / 6) | 0) % 2 ? '#c49658' : '#b48448'); m.re(ox, oy + q, 32, 1, '#e0b878'); }
       const rand = (dx, dy) => { const c = at(x + dx, y + dy); return c !== '=' && c !== ':'; };
-      if (rand(0, -1)) { m.re(ox, oy, 32, 2, '#6a4528'); for (let i = 2; i < 32; i += 10) { m.re(ox + i, oy - 6, 3, 8, '#8a6238'); m.re(ox + i, oy - 6, 3, 1, '#c4a46a'); } }
-      if (rand(0, 1)) { m.re(ox, oy + 30, 32, 2, '#5a3a22'); for (let i = 4; i < 32; i += 10) m.re(ox + i, oy + 26, 3, 6, '#6a4528'); }
+      if (rand(0, -1) && y > 0) { m.re(ox, oy, 32, 2, '#6a4528'); for (let i = 2; i < 32; i += 10) { m.re(ox + i, oy - 6, 3, 8, '#8a6238'); m.re(ox + i, oy - 6, 3, 1, '#c4a46a'); } }
+      if (rand(0, 1) && y < k.h - 1) { m.re(ox, oy + 30, 32, 2, '#5a3a22'); for (let i = 4; i < 32; i += 10) m.re(ox + i, oy + 26, 3, 6, '#6a4528'); }
       if (rand(-1, 0)) { m.re(ox, oy, 2, 32, '#6a4528'); m.re(ox, oy + 4, 3, 8, '#8a6238'); }
       if (rand(1, 0)) { m.re(ox + 30, oy, 2, 32, '#5a3a22'); m.re(ox + 29, oy + 6, 3, 8, '#8a6238'); }
+    }
+    if ((ch === '=' || ch === ':') && (at(x, y - 1) === ':' || at(x, y + 1) === ':' || at(x - 1, y) === ':' || at(x + 1, y) === ':') && ch === '=') {
+      if (at(x, y - 1) === ':') m.re(ox, oy, 32, 3, '#c9c2b2');
+      if (at(x, y + 1) === ':') m.re(ox, oy + 29, 32, 3, '#c9c2b2');
+      if (at(x - 1, y) === ':') m.re(ox, oy, 3, 32, '#c9c2b2');
+      if (at(x + 1, y) === ':') m.re(ox + 29, oy, 3, 32, '#c9c2b2');
+    }
+    if (ch === 'B') {
+      if (at(x, y - 1) !== 'B') { m.re(ox + 4, oy, 24, 3, '#c49658'); m.re(ox + 4, oy, 24, 1, '#e0b878'); }
+      if (at(x, y + 1) !== 'B') { m.re(ox + 4, oy + 29, 24, 3, '#b48448'); }
     }
     if (ort === 'Dickichtweg' && (ch === '.' || ch === ',')) { m.px(ox + 6, oy + 8, '#1a4a30'); m.px(ox + 20, oy + 18, '#143828'); if (hashI(x, y, 12) < 0.35) { m.re(ox + 14, oy + 4, 1, 10, '#2a6a3c'); m.px(ox + 15, oy + 8, '#4e9a52'); } }
     if (ort === 'Lianenfurt' && (ch === ':' || ch === '.') && (at(x, y + 1) === '~' || at(x, y - 1) === '~')) { m.px(ox + 4, oy + 28, '#3e8a52'); m.px(ox + 18, oy + 4, '#2e7040'); m.re(ox + 8, oy + 26, 6, 2, '#6a8a58'); }
@@ -627,7 +642,7 @@ function kartenTeile(k) {
   for (const c of boden) {
     const X = c.getContext('2d');
     X.fillStyle = '#5fa84f';
-    for (let y = 0; y < k.h; y++) for (let x = 0; x < k.w; x++) if (k.z[y][x] === '#' && (baumTrifftHaus(x, y, 1, kaesten) || amAusgang(k, x, y))) X.fillRect(x * K2, y * K2, K2, K2);
+    for (let y = 0; y < k.h; y++) for (let x = 0; x < k.w; x++) if (k.z[y][x] === '#' && baumTrifftHaus(x, y, 1, kaesten)) X.fillRect(x * K2, y * K2, K2, K2);
     X.fillStyle = 'rgba(20,38,46,0.24)';
     for (const o of d) if (o.s) { const rx = o.s[2], ry = o.s[3] || Math.max(3, Math.round(rx * 0.36)); for (let j = -ry; j < ry; j++) { const q = (j + 0.5) / ry, hw = Math.round(Math.sqrt(1 - q * q) * rx); X.fillRect(o.s[0] - hw + 4, o.s[1] + j + 3, hw * 2, 1); } }
   }
@@ -638,12 +653,32 @@ function zeichneKarte(X, k, kx, ky, vw, vh, nr, bew, dunkel, danach) {
   if (!k.innen) { X.fillStyle = '#1a4a32'; X.fillRect(0, 0, vw, vh); }
   X.drawImage(kt.boden[kt.boden.length > 1 ? (nr >> 4) % kt.boden.length : 0], -kx, -ky);
   if (!k.innen) {
-    X.fillStyle = '#d8be86';
+    const holz = k.titel === 'Blätterdach';
     for (let x = 0; x < k.w; x++) {
-      if (k.z[0][x] === '=') X.fillRect(x * K2 - kx, -ky - K2 * 2, K2, K2 * 2);
-      if (k.z[k.h - 1][x] === '=') X.fillRect(x * K2 - kx, k.h * K2 - ky, K2, K2 * 2);
+      for (const [yy, y0] of [[0, -K2 * 2], [k.h - 1, k.h * K2]]) {
+        if (!wegZeichen(k.z[yy][x])) continue;
+        X.fillStyle = holz ? '#b48448' : '#e8d4a2';
+        X.fillRect(x * K2 - kx, y0 - ky, K2, K2 * 2);
+        X.fillStyle = holz ? '#8a6238' : '#d8be86';
+        X.fillRect(x * K2 - kx, y0 - ky + 6, K2, 2);
+      }
     }
-    for (let y = Math.floor(ky / K2) - 1; y <= Math.floor((ky + vh) / K2) + 3; y++) for (let x = Math.floor(kx / K2) - 1; x <= Math.floor((kx + vw) / K2) + 1; x++) if (y < 0 || x < 0 || y >= k.h || x >= k.w) { if (amAusgang(k, x, y)) continue; const at = (a, b) => (b < 0 || a < 0 || b >= k.h || a >= k.w) ? '#' : k.z[b][a]; let tiefe = 0; while (tiefe < 2 && at(x, y - 1 - tiefe) === '#') tiefe++; if (!baumTrifftHaus(x, y, tiefe, kt.kaesten || [])) sicht.push(baumDing(x, y, tiefe)); }
+    const tor = (x0, x1, oben) => {
+      const y = oben ? 10 : k.h * K2 - 18, links = x0 * K2 - 6, rechts = (x1 + 1) * K2 + 2;
+      X.fillStyle = '#5a3a22'; X.fillRect(links - kx, y - ky, 5, 22); X.fillRect(rechts - kx, y - ky, 5, 22);
+      X.fillStyle = '#c4a46a'; X.fillRect(links - kx, y - ky, 2, 22); X.fillRect(rechts - kx, y - ky, 2, 22);
+      X.fillStyle = '#6a4528'; X.fillRect(links - kx, y - 4 - ky, rechts - links + 5, 4);
+      X.fillStyle = '#e0b878'; X.fillRect(links - kx, y - 4 - ky, rechts - links + 5, 1);
+    };
+    for (const oben of [true, false]) {
+      const yy = oben ? 0 : k.h - 1; let x = 0;
+      while (x < k.w) {
+        if (!wegZeichen(k.z[yy][x])) { x++; continue; }
+        let x1 = x; while (x1 + 1 < k.w && wegZeichen(k.z[yy][x1 + 1])) x1++;
+        tor(x, x1, oben); x = x1 + 1;
+      }
+    }
+    for (let y = Math.floor(ky / K2) - 1; y <= Math.floor((ky + vh) / K2) + 3; y++) for (let x = Math.floor(kx / K2) - 1; x <= Math.floor((kx + vw) / K2) + 1; x++) if (y < 0 || x < 0 || y >= k.h || x >= k.w) { if (amAusgang(k, x, y)) continue; const at = (a, b) => kachelAussen(k, a, b); let tiefe = 0; while (tiefe < 2 && at(x, y - 1 - tiefe) === '#') tiefe++; if (!baumTrifftHaus(x, y, tiefe, kt.kaesten || [])) sicht.push(baumDing(x, y, tiefe)); }
   }
   for (const o of kt.dinge) if (o.x < kx + vw && o.x + o.b.width > kx && o.t < ky + vh && o.t + o.b.height > ky) sicht.push(o);
   for (const o of bew) sicht.push(o);
