@@ -94,8 +94,40 @@ async function frage(text, wer) { const p = sag(text, { wer }); await pause(1); 
 
 // ---------- Spielstand ----------
 function neuerStand(name) { return { v: 1, name, karte: 'haus_spieler', x: 4, y: 4, dir: 0, team: [], gehege: [], beutel: {}, geld: 500, zeichen: [], gesehen: {}, gebunden: {}, flags: {}, zeit: 0, rast: { karte: 'haus_spieler', x: 4, y: 4 }, briefe: 0 }; }
-function speichern() { try { SP.karte = W.karte.id; SP.x = W.s.x; SP.y = W.s.y; SP.dir = W.s.dir; localStorage.setItem(SPEICHER, JSON.stringify(SP)); return true; } catch (e) { return false; } }
-function laden() { try { const s = JSON.parse(localStorage.getItem(SPEICHER) || 'null'); return s && s.v === 1 && s.name ? s : null; } catch (e) { return null; } }
+// Der Stand liegt immer im Browser. Laeuft das Spiel als Claude Artefakt, liegt er zusaetzlich im Konto und wandert so mit auf andere Geraete.
+const WOLKE = { doc: null, bereit: false, stand: null, t: 0, laeuft: false, nochmal: false, zuletzt: 0, geladenT: 0, frage: false, fertig: null };
+WOLKE.fertig = (async () => {
+  try {
+    if (!window.claude || typeof window.claude.use !== 'function') return;
+    const [db, user] = await Promise.all([window.claude.use('db'), window.claude.use('user')]); if (!db || !user) return;
+    const id = await user.id(); if (!id) return;
+    WOLKE.doc = db.doc('data/users/' + id + '/spielstand');
+    const snap = await WOLKE.doc.get();
+    if (snap && snap.exists) { const d = snap.data() || {}, st = JSON.parse(d.stand || 'null'); if (st && st.v === 1 && st.name) { WOLKE.stand = st; WOLKE.t = d.t || st.gespeichert || 1; } }
+    else if (!snap || (snap.metadata && snap.metadata.fromCache)) return;      // nichts im Zwischenspeicher heisst nicht, dass nichts gespeichert ist: dann nie schreiben
+    WOLKE.bereit = true;
+    if (modus === 'welt' && SP && WOLKE.stand && WOLKE.t > WOLKE.geladenT + 1000) WOLKE.frage = true;   // Antwort kam erst nach dem Start
+  } catch (e) { }
+})();
+async function wolkeSchreib() {
+  if (!WOLKE.bereit || WOLKE.frage || !SP) return;
+  if (WOLKE.laeuft) { WOLKE.nochmal = true; return; }
+  WOLKE.laeuft = true; WOLKE.zuletzt = Date.now();
+  try { await WOLKE.doc.set({ v: 1, t: SP.gespeichert || Date.now(), stand: JSON.stringify(SP) }); WOLKE.stand = null; } catch (e) { }
+  WOLKE.laeuft = false; if (WOLKE.nochmal) { WOLKE.nochmal = false; wolkeSchreib(); }
+}
+function speichern(leise) {
+  if (!SP || !W) return false; let ok = false;
+  SP.karte = W.karte.id; SP.x = W.s.x; SP.y = W.s.y; SP.dir = W.s.dir; SP.gespeichert = Date.now();
+  try { localStorage.setItem(SPEICHER, JSON.stringify(SP)); ok = true; } catch (e) { }
+  if (WOLKE.bereit && !WOLKE.frage) { ok = true; if (!leise || Date.now() - WOLKE.zuletzt > 45000) wolkeSchreib(); }
+  return ok;
+}
+function laden() {
+  let lokal = null; try { const st = JSON.parse(localStorage.getItem(SPEICHER) || 'null'); if (st && st.v === 1 && st.name) lokal = st; } catch (e) { }
+  if (WOLKE.stand && (!lokal || WOLKE.t > (lokal.gespeichert || 0))) return WOLKE.stand;
+  return lokal;
+}
 function gib(item, n) { SP.beutel[item] = (SP.beutel[item] || 0) + (n || 1); if (SP.beutel[item] <= 0) delete SP.beutel[item]; }
 function heileTeam() { for (const k of SP.team) { k.kp = maxKP(k); k.zustand = null; for (const a of k.att) a.e = ATTACKEN[a.id] ? ATTACKEN[a.id].einsaetze : 10; } }
 function nacht() { const f = (SP.zeit % 2400) / 2400; return f >= 0.65 && f < 0.95; }
@@ -160,7 +192,7 @@ function angekommen() {
     for (let i = 1; i <= f.sicht; i++) { const x = f.x + DX[f.dir] * i, y = f.y + DY[f.dir] * i; if (x === s.x && y === s.y) { trainerKampf(f, true); return; } if (!frei(x, y)) break; }
   }
 }
-async function ereignis(fn) { sperre++; try { await fn(); } catch (err) { console.error(err); UI.length = 0; K = null; } sperre--; }
+async function ereignis(fn) { sperre++; try { await fn(); } catch (err) { console.error(err); UI.length = 0; K = null; } sperre--; if (sperre === 0 && modus === 'welt' && W && !K) speichern(true); }
 function ansprechen() {
   const s = W.s; let x = s.x + DX[s.dir], y = s.y + DY[s.dir]; if (kachel(x, y) === 'c') { x += DX[s.dir]; y += DY[s.dir]; }
   const f = figurBei(x, y), c = kachel(x, y), k = W.karte, pos = x + ',' + y;
@@ -534,7 +566,7 @@ function hauptMenue() {
       if (i < 0 || i === 6) return;
       if (i === 0) await chronikMenue(); else if (i === 1) { if (SP.team.length) await teamMenue(); } else if (i === 2) await beutelMenue();
       else if (i === 3) await sag(SP.zeichen.length ? 'Deine Zeichen: ' + SP.zeichen.join(', ') + '.' : 'Du hast noch kein Zeichen einer Hüterin oder eines Hüters.');
-      else if (i === 4) await sag(speichern() ? 'Gespeichert. Der Stand liegt in diesem Browser auf diesem Gerät.' : 'Speichern ist hier gerade nicht möglich.');
+      else if (i === 4) await sag(speichern() ? (WOLKE.bereit ? 'Gespeichert. Der Stand liegt in deinem Claude Konto und wandert mit auf andere Geräte.' : 'Gespeichert. Der Stand liegt in diesem Browser auf diesem Gerät.') + ' Das Spiel speichert auch von selbst.' : 'Speichern ist hier gerade nicht möglich.');
       else if (i === 5) { tonAn = !tonAn; if (tonAn) { tonStart(); liedId = null; lied(W.karte.musik); } else if (liedZeit) clearTimeout(liedZeit); }
     }
   });
@@ -543,11 +575,15 @@ function hauptMenue() {
 // ---------- Titel ----------
 async function titel() {
   modus = 'titel'; lied('titel');
+  if (window.claude && typeof window.claude.use === 'function' && !WOLKE.gewartet) {       // kurz auf den Stand aus dem Konto warten, damit kein aelterer Stand weitergespielt wird
+    WOLKE.gewartet = true; const p = fenster({ merk: 'wolke', zeichne() { tx('Spielstand wird gesucht' + '.'.repeat(1 + (bildNr >> 4) % 3), 192, 126, { a: 'center', g: 7, c: '#d8e6ff', schatten: '#0c1030' }); }, taste() { } }), f = UI[UI.length - 1];
+    await Promise.race([WOLKE.fertig, new Promise(r => setTimeout(r, 4000))]); f.fertig(); await p;
+  }
   for (; ;) {
     const stand = laden(), opts = stand ? ['Weiterspielen', 'Neues Spiel'] : ['Neues Spiel'];
     const i = await wahl(opts, { x: 148, y: stand ? 110 : 122, w: 86, ab: false, c: '#fff7e6' });
-    if (stand && i === 0) { SP = stand; break; }
-    if (stand && !(await frage('Der alte Spielstand wird beim nächsten Speichern überschrieben. Neu anfangen?'))) continue;
+    if (stand && i === 0) { SP = stand; WOLKE.geladenT = stand.gespeichert || 0; break; }
+    if (stand && !(await frage('Der alte Spielstand wird dabei überschrieben. Neu anfangen?'))) continue;
     await rede(['Vor langer Zeit hat die Welt etwas vergessen. Mit Absicht.', 'Jede Kreatur trägt einen Rest davon in sich. Wer sie bindet und in die Chronik schreibt, holt ein Stück zurück.', 'Die einen nennen das Forschung. Die anderen eine Riesendummheit.']);
     await sag('Wie heißt du?');
     const namen = ['Mika', 'Runa', 'Tavi', 'Enna', 'Koro', 'Lio', 'Suri', 'Jaro'], n = await wahl(namen, { x: 60, y: 30, w: 120, spalten: 2, ab: false });
@@ -611,6 +647,7 @@ function bild() {
   const oben = UI[UI.length - 1];
   if (oben) { for (const k in gedr) if (gedr[k] && oben.taste) { oben.taste(k); if (UI[UI.length - 1] !== oben) break; } }
   if (modus === 'welt' && W && !K) weltSchritt();
+  if (WOLKE.frage && WOLKE.stand && modus === 'welt' && W && !K && !UI.length && sperre === 0) ereignis(async () => { const neu = WOLKE.stand; if (await frage('Auf einem anderen Gerät liegt ein neuerer Spielstand. Den laden?')) { SP = neu; WOLKE.geladenT = WOLKE.t; ladeKarte(SP.karte, SP.x, SP.y, SP.dir); } WOLKE.frage = false; });
   for (const k in gedr) gedr[k] = false;
   ctx.setTransform(SC, 0, 0, SC, 0, 0); ctx.imageSmoothingEnabled = false;
   if (modus === 'titel') zeichneTitel(); else if (K) zeichneKampf(); else if (W) zeichneWelt();
@@ -640,8 +677,9 @@ function start(heiss) {
   let letzte = 0, rest = 0;
   const lauf = (t) => { rest += Math.min(100, t - (letzte || t)); letzte = t; let n = 0; while (rest >= 15 && n < 4) { rest -= 1000 / 60; n++; try { bild(); } catch (err) { console.error(err); } } if (n === 4 || rest < -5) rest = 0; requestAnimationFrame(lauf); };
   if (!window.__ohneSchleife) requestAnimationFrame(lauf);
-  if (window.claude && window.claude.hot && window.claude.hot.snapshot) try { window.claude.hot.snapshot(() => (SP && W ? (speichern(), SP) : {})); } catch (e) { }
-  if (heiss && heiss.v === 1 && heiss.name) { SP = heiss; modus = 'welt'; ladeKarte(SP.karte, SP.x, SP.y, SP.dir); } else titel();
+  if (window.claude && window.claude.hot && window.claude.hot.snapshot) try { window.claude.hot.snapshot(() => (SP && W ? (speichern(true), SP) : {})); } catch (e) { }
+  if (heiss && heiss.v === 1 && heiss.name) { SP = heiss; WOLKE.geladenT = SP.gespeichert || 0; modus = 'welt'; ladeKarte(SP.karte, SP.x, SP.y, SP.dir); } else titel();
+  const sichern = () => { if (modus === 'welt' && W && SP && !K && sperre === 0) { speichern(true); wolkeSchreib(); } }; document.addEventListener('visibilitychange', () => { if (document.hidden) sichern(); }); addEventListener('pagehide', sichern);
   // Texte nachladen, wenn vorhanden
   try { fetch('inhalte/chronik_texte.json').then(r => r.ok ? r.json() : null).then(j => { if (j) CHRONIK_TEXT = j; }).catch(() => { }); fetch('inhalte/attacken.json').then(r => r.ok ? r.json() : null).then(j => { if (j) ladeAttacken(j); }).catch(() => { }); } catch (e) { }
 }
