@@ -144,7 +144,7 @@ const KARTEN = {
     schilder: { '2,13': 'LIANENFURT. Die Brücke wackelt. Das gehört so.' },
     figuren: [
       { id: 'schuh', x: 16, y: 13, look: 'mann', dir: 0, text: ['Mir fehlt schon wieder ein Schuh. Der linke!', 'Immer der linke. Wer stiehlt nur linke Schuhe?'] },
-      { id: 'fluest', x: 18, y: 17, look: 'frau', dir: 2, text: ['Neulich hing hier ein Schild: „Bitte Ruhe“.', 'Darunter stand ganz klein: „Danke. Die Leisen.“'] },
+      { id: 'fluest', x: 20, y: 13, look: 'frau', dir: 0, text: ['Neulich hing hier ein Schild: „Bitte Ruhe“.', 'Darunter stand ganz klein: „Danke. Die Leisen.“'] },
     ],
   },
   rasthaus_l: { titel: 'Rasthaus', innen: true, stil: 'rast', musik: 'dorf', z: RAST_INNEN, tore: [[4, 6, 'lianenfurt', 12, 5]], figuren: [{ id: 'heil_l', x: 4, y: 1, look: 'heilerin', dir: 0, fn: 'rasthaus' }] },
