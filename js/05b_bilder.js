@@ -682,97 +682,96 @@ function zubehoer(name, v) {
 const BUSCH = []; function busch(x, y) { if (!BUSCH.length) for (let i = 0; i < 4; i++) BUSCH.push(buschBild(21 + i * 3, i % 2, i === 1 ? 1 : i === 3 ? 2 : 0)); return BUSCH[Math.floor(hashI(x, y, 6) * 4)]; }
 
 const WURZEL_BILD = { c: null };
-function rindeBand(rel) {
-  if (rel < 0.12) return '#8f5e39';
-  if (rel < 0.28) return '#7a5230';
-  if (rel > 0.86) return '#3b2516';
-  if (rel > 0.70) return '#4d311d';
-  return '#6b4428';
-}
-function wurzelFin(m, pts) {
-  const spur = [];
-  for (let i = 0; i < pts.length - 1; i++) {
-    const [x0, y0, w0] = pts[i], [x1, y1, w1] = pts[i + 1];
-    const n = Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0), 1);
-    for (let s = 0; s <= n; s++) {
-      const t = s / n;
-      spur.push([x0 + (x1 - x0) * t, y0 + (y1 - y0) * t, w0 + (w1 - w0) * t]);
-    }
-  }
-  const zellen = new Map();
-  for (const [x, y, ww] of spur) {
-    const r = Math.max(3, ww / 2);
-    for (let dy = -Math.ceil(r); dy <= Math.ceil(r * 0.72); dy++) for (let dx = -Math.ceil(r); dx <= Math.ceil(r); dx++) {
-      const nx = dx / r, ny = dy / (r * 0.78);
-      if (nx * nx + ny * ny > 1) continue;
-      const px = Math.round(x + dx), py = Math.round(y + dy), key = px + ',' + py;
-      const alt = zellen.get(key);
-      if (!alt || y < alt[1]) zellen.set(key, [px, py, x, y, r, dy]);
-    }
-  }
-  for (const [px, py, x, y, r, dy] of zellen.values()) {
-    const rel = (px - (x - r)) / Math.max(1, r * 2);
-    let col = rindeBand(Math.max(0, Math.min(1, rel)));
-    if (dy < -r * 0.28) col = rel < 0.5 ? '#8f5e39' : '#7a5230';
-    else if (dy > r * 0.28) col = '#4d311d';
-    m.px(px, py, col);
-  }
-  for (const [px, py] of zellen.values()) {
-    if (!zellen.has((px - 1) + ',' + py) || !zellen.has((px + 1) + ',' + py) || !zellen.has(px + ',' + (py - 1)) || !zellen.has(px + ',' + (py + 1))) m.px(px, py, '#3b2516');
-  }
-}
 function riesenwurzelBild() {
   if (WURZEL_BILD.c) return WURZEL_BILD.c;
-  const w = 236, h = 248, m = mal(w, h, 41), cx = 118;
-  wurzelFin(m, [[cx - 16, 168, 26], [cx - 42, 176, 22], [cx - 70, 190, 16], [cx - 92, 206, 12], [cx - 104, 216, 9]]);
-  wurzelFin(m, [[cx + 16, 168, 26], [cx + 42, 176, 22], [cx + 70, 190, 16], [cx + 92, 206, 12], [cx + 104, 216, 9]]);
-  wurzelFin(m, [[cx - 12, 174, 20], [cx - 30, 190, 16], [cx - 46, 206, 13], [cx - 54, 218, 10]]);
-  wurzelFin(m, [[cx + 12, 174, 20], [cx + 30, 190, 16], [cx + 46, 206, 13], [cx + 54, 218, 10]]);
-  wurzelFin(m, [[cx, 176, 18], [cx - 1, 194, 15], [cx, 210, 12], [cx, 220, 10]]);
-  for (let y = 70; y < 186; y++) {
-    const t = (y - 70) / 116;
-    const halb = Math.round(18 + t * 18 + (y > 148 ? (y - 148) * 0.42 : 0));
-    const knorr = Math.round(Math.sin(y * 0.17) * 1.2 + ((y >> 3) & 1));
-    const links = cx - halb + knorr, rechts = cx + halb + knorr;
-    m.px(links - 1, y, '#3b2516'); m.px(rechts + 1, y, '#3b2516');
-    for (let x = links; x <= rechts; x++) {
-      const rel = (x - links) / Math.max(1, rechts - links);
-      let col = rindeBand(rel);
-      if ((x === links + 7 || x === links + 16 || x === rechts - 9) && (y % 11) < 8) col = '#4d311d';
-      if (x === links + 3 && (y % 6) < 4) col = '#8f5e39';
-      m.px(x, y, col);
-    }
-    if (y === 112 || y === 138) {
-      m.re(cx - 5, y, 11, 7, '#3b2516'); m.re(cx - 3, y + 1, 7, 5, '#2a1a10'); m.px(cx - 2, y + 2, '#8f5e39'); m.re(cx - 4, y, 9, 1, '#6b4428');
-    }
-  }
+  const w = 232, h = 256, cx = 116, P = LAUB[0];
   const haufen = [
-    [cx, 36, 50, 24], [cx - 44, 42, 32, 18], [cx + 46, 40, 34, 18],
-    [cx - 20, 22, 30, 16], [cx + 22, 20, 32, 16], [cx, 12, 28, 14],
-    [cx - 66, 34, 22, 14], [cx + 68, 32, 24, 14], [cx, 52, 42, 14],
-    [cx - 32, 32, 20, 12], [cx + 34, 30, 20, 12], [cx - 50, 48, 20, 12], [cx + 52, 46, 20, 12]
+    [cx, 46, 58, 30], [cx - 52, 54, 36, 22], [cx + 54, 52, 38, 22],
+    [cx - 24, 28, 34, 20], [cx + 26, 26, 36, 20], [cx, 16, 32, 18],
+    [cx - 78, 44, 26, 16], [cx + 80, 42, 28, 16], [cx, 68, 50, 20],
+    [cx - 40, 40, 24, 15], [cx + 42, 38, 24, 15], [cx - 62, 66, 24, 15], [cx + 64, 64, 24, 15],
+    [cx - 18, 86, 34, 16], [cx + 20, 84, 32, 16], [cx, 98, 40, 14],
+    [cx - 48, 82, 22, 13], [cx + 50, 80, 22, 13]
   ];
-  const P = ['#143c28', '#1e5c34', '#2a7a40', '#3a9a4c', '#62c468'];
-  for (let y = 1; y < 78; y++) for (let x = 6; x < w - 6; x++) {
-    const t = kronenTon(haufen, x, y); if (t >= 0) m.px(x, y, P[t]);
-  }
-  for (const [fx, fy, c] of [[cx - 36, 30, '#f0d060'], [cx + 18, 18, '#f4f0e8'], [cx + 52, 42, '#e87898'], [cx - 8, 48, '#f0d060'], [cx - 62, 44, '#f4f0e8'], [cx + 68, 28, '#f0d060'], [cx + 4, 10, '#e87898']]) {
-    m.re(fx, fy, 2, 2, c); m.px(fx + 1, fy + 2, '#fff4c8');
-  }
-  const farn = (x, y) => {
-    m.re(x, y + 2, 2, 10, '#1e5c34');
-    m.re(x - 6, y + 3, 6, 2, '#2a7a40'); m.re(x + 2, y + 2, 6, 2, '#3a9a4c');
-    m.re(x - 7, y + 6, 6, 2, '#246838'); m.re(x + 3, y + 5, 6, 2, '#2a7a40');
-    m.re(x - 5, y + 9, 5, 2, '#1e5c34'); m.re(x + 2, y + 8, 5, 2, '#2a7a40');
-    m.px(x - 5, y + 2, '#5cb85c'); m.px(x + 6, y + 1, '#62c468'); m.px(x + 1, y + 1, '#62c468');
-  };
-  farn(16, 208); farn(40, 216); farn(188, 214); farn(214, 206); farn(78, 222); farn(156, 222);
-  const bluete = (x, y, c) => { m.re(x, y + 3, 1, 4, '#2a7f3c'); m.re(x - 1, y, 3, 2, c); m.px(x, y + 1, '#fff4c8'); };
-  bluete(28, 218, '#f27aa2'); bluete(58, 224, '#f8d64e'); bluete(176, 222, '#f4f0e8'); bluete(206, 216, '#7aa8f2');
-  bluete(98, 228, '#f29a4e'); bluete(136, 228, '#f27aa2'); bluete(70, 226, '#f8d64e');
-  const grasbuschel = (x, y) => { m.px(x, y + 1, '#3a9a4c'); m.px(x + 1, y, '#62c468'); m.px(x + 2, y + 1, '#2a7a40'); m.px(x + 1, y + 2, '#1e5c34'); };
-  grasbuschel(24, 220); grasbuschel(52, 224); grasbuschel(90, 226); grasbuschel(144, 226); grasbuschel(180, 222); grasbuschel(208, 218);
-  WURZEL_BILD.c = umriss(m.c, '#1a120c');
+  const blueten = [[cx - 40, 32, BLUETE[1]], [cx + 18, 20, BLUETE[0]], [cx + 58, 44, BLUETE[2]], [cx - 8, 52, BLUETE[1]], [cx - 70, 46, BLUETE[3]], [cx + 74, 30, BLUETE[1]], [cx + 4, 12, BLUETE[2]], [cx - 28, 70, BLUETE[0]]];
+  const lianen = [[cx - 46, 78, 28], [cx - 18, 92, 22], [cx + 22, 90, 26], [cx + 50, 76, 24], [cx + 8, 100, 18]];
+  const wurzeln = [
+    { tip: 12, fuss: cx - 22, obenTip: 196, obenFuss: 180, boden: 210 },
+    { tip: w - 12, fuss: cx + 22, obenTip: 196, obenFuss: 180, boden: 210 },
+    { tip: 26, fuss: cx - 14, obenTip: 214, obenFuss: 190, boden: 228 },
+    { tip: w - 26, fuss: cx + 14, obenTip: 214, obenFuss: 190, boden: 228 },
+    { tip: cx - 40, fuss: cx - 8, obenTip: 226, obenFuss: 198, boden: 240 },
+    { tip: cx + 42, fuss: cx + 8, obenTip: 226, obenFuss: 198, boden: 240 }
+  ];
+  const c = formBild(w, h, (x, y) => {
+    const laub = kronenTon(haufen, x, y);
+    if (laub >= 0) {
+      for (const f of blueten) { const dx = x - f[0], dy = y - f[1]; if (dx * dx + dy * dy < 4) return dx + dy < 0 ? [Math.min(255, f[2][0] + 28), Math.min(255, f[2][1] + 28), Math.min(255, f[2][2] + 20)] : f[2]; }
+      return P[laub];
+    }
+    for (const L of lianen) {
+      const sway = Math.round(Math.sin((y - L[1]) * 0.22) * 1.4);
+      if (y > L[1] && y < L[1] + L[2] && Math.abs(x - L[0] - sway) <= 1) return (y & 3) < 2 ? [58, 132, 64] : [28, 86, 48];
+    }
+    if (y >= 92 && y <= 200) {
+      const t = (y - 92) / 116;
+      let halb = Math.round(27 + t * 6 + (y > 188 ? (y - 188) * 0.25 : 0));
+      halb += ((y >> 3) & 1);
+      const knorr = ((y * 3) >> 4) % 3 - 1;
+      const links = cx - halb + knorr, rechts = cx + halb + knorr;
+      if (x >= links && x <= rechts) {
+        const hx = cx - 1, hy = 184, hd = ((x - hx) * (x - hx)) / 64 + ((y - hy) * (y - hy)) / 81;
+        if (hd < 1.35) {
+          if (hd < 0.42) return (Math.abs(x - hx) <= 1 && Math.abs(y - hy) <= 2) ? [255, 236, 150] : [232, 168, 64];
+          if (hd < 0.78) return [42, 28, 16];
+          return (x + y) % 3 ? [46, 122, 62] : [28, 86, 48];
+        }
+        if (x < links + 7 && y > 128 && y < 176 && hashI(x, y, 4) > 0.62) return hashI(x, y, 5) > 0.5 ? [46, 122, 62] : [36, 96, 52];
+        if ((x === links + 9 || x === links + 18 || x === rechts - 11) && (y % 9) < 6) return RINDE[0];
+        if (x <= links + 3) return RINDE[3];
+        return stammFarbe(x, y, cx, halb);
+      }
+    }
+    let treffer = null;
+    for (const r of wurzeln) {
+      const links = Math.min(r.tip, r.fuss), rechts = Math.max(r.tip, r.fuss);
+      if (x < links || x > rechts) continue;
+      const t = Math.max(0, Math.min(1, (x - r.fuss) / (r.tip - r.fuss)));
+      const ruecken = Math.round(r.obenFuss + (r.obenTip - r.obenFuss) * t + Math.sin(t * 5.2) * 1.5);
+      let sohle = r.boden - Math.round(t * 2), kopf = ruecken;
+      if (t > 0.7) { const mitte = (ruecken + sohle) / 2, halb = Math.max(2, (sohle - ruecken) * (1 - (t - 0.7) / 0.38) * 0.5); kopf = Math.round(mitte - halb); sohle = Math.round(mitte + halb); }
+      if (y >= kopf && y <= sohle) treffer = { r, t, ruecken: kopf, sohle };
+    }
+    if (treffer) {
+      const { t, ruecken, sohle } = treffer;
+      if (y <= ruecken + 2) return ((x + y) & 3) === 0 ? [92, 158, 70] : [54, 124, 60];
+      if (y >= sohle - 1 || y === ruecken + 3) return [42, 28, 18];
+      if (x < cx && y < ruecken + 7) return RINDE[3];
+      if (x > cx + 8) return RINDE[1];
+      return t > 0.7 ? RINDE[1] : RINDE[2];
+    }
+    const pilz = (px, py, rot) => {
+      if (y === py + 3 && x >= px && x <= px + 1) return [232, 220, 190];
+      if (y >= py && y <= py + 2 && x >= px - 2 && x <= px + 3) return y === py ? (rot ? [232, 92, 72] : [236, 228, 210]) : (rot ? [196, 64, 52] : [210, 200, 180]);
+      return null;
+    };
+    for (const [px, py, rot] of [[28, 220, 1], [52, 232, 0], [176, 230, 1], [198, 218, 0], [88, 238, 1], [142, 238, 0]]) { const f = pilz(px, py, rot); if (f) return f; }
+    const farn = (fx, fy) => {
+      if (x === fx && y >= fy && y <= fy + 8) return [30, 92, 52];
+      if (y >= fy + 1 && y <= fy + 2 && x >= fx - 5 && x <= fx - 1) return [42, 122, 64];
+      if (y >= fy && y <= fy + 1 && x >= fx + 1 && x <= fx + 5) return [58, 154, 76];
+      if (y >= fy + 4 && y <= fy + 5 && x >= fx - 6 && x <= fx - 1) return [36, 104, 56];
+      if (y >= fy + 3 && y <= fy + 4 && x >= fx + 1 && x <= fx + 6) return [42, 122, 64];
+      return null;
+    };
+    for (const [fx, fy] of [[22, 214], [46, 224], [186, 222], [208, 212], [78, 234], [150, 234]]) { const f = farn(fx, fy); if (f) return f; }
+    for (const [bx, by, col] of [[34, 228, [242, 122, 162]], [64, 236, [248, 214, 78]], [168, 234, [244, 240, 232]], [192, 226, [122, 168, 242]], [104, 242, [242, 154, 78]], [128, 242, [242, 122, 162]]]) {
+      if (x === bx && y >= by && y <= by + 3) return [42, 127, 60];
+      if (y >= by - 1 && y <= by + 1 && x >= bx - 1 && x <= bx + 1) return x === bx && y === by ? [255, 244, 200] : col;
+    }
+    return null;
+  });
+  WURZEL_BILD.c = umriss(c, '#0c2820');
   return WURZEL_BILD.c;
 }
 const HOCH_BILD = {};
