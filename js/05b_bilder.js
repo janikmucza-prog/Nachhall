@@ -113,58 +113,80 @@ function baumDing(x, y, tiefe) {
 // ---------- Boden: weiche Auto-Kanten, runde Pflastersteine, Ufer mit Schaum ----------
 const AUSSEN_WEG = '=D', AUSSEN_BAU = 'RWZH';
 const TON = {
-  gras: ['#3a8646', '#469650', '#54a656', '#68b860'].map(farbe3),
-  grasKante: farbe3('#2c743c'), grasLicht: farbe3('#7ccc6c'),
-  wald: ['#245c34', '#2c6a3a', '#347844'].map(farbe3),
-  hoch: ['#2a743c', '#338448'].map(farbe3),
-  sand: ['#e0c48c', '#d4b67c', '#ead2a0'].map(farbe3),
-  sandRand: farbe3('#b8945c'), sandInnen: farbe3('#c8a66c'),
-  stein: ['#d8d2c4', '#ccc6b8', '#c0baac', '#e4ded0'].map(farbe3),
-  steinH: farbe3('#f0ebe0'), steinD: farbe3('#9a9488'), fuge: farbe3('#6e6a60'), fugeD: farbe3('#5a564e'),
-  wasser: ['#3a7ec4', '#3272b6', '#2a64a6', '#468cd0'].map(farbe3),
-  welle: farbe3('#9ad0f4'), schaum: farbe3('#eef8ff'),
-  ufer: ['#8a7048', '#a88858', '#c4a46a'].map(farbe3),
+  gras: ['#2f7a3e', '#3d8c48', '#4ea056', '#68b860', '#86cc6c'].map(farbe3),
+  grasKante: farbe3('#246834'), grasLicht: farbe3('#8ad46e'), grasDunkel: farbe3('#1f5c34'),
+  wald: ['#1c4e2c', '#245c34', '#2e6c3a', '#3a7c44'].map(farbe3),
+  hoch: ['#246838', '#2e7a40', '#3a8c48'].map(farbe3),
+  sand: ['#d8b878', '#c8a468', '#e6cc94', '#b89058'].map(farbe3),
+  sandRand: farbe3('#9a7444'), sandInnen: farbe3('#c4a060'), sandKorn: farbe3('#f0dcb0'),
+  stein: ['#d2c8b4', '#c4baa6', '#b6ac98', '#e0d6c4', '#cfc4ae'].map(farbe3),
+  steinH: farbe3('#f2ead8'), steinD: farbe3('#8a8070'), fuge: farbe3('#6a6254'), fugeD: farbe3('#524c42'),
+  wasser: ['#3e86c8', '#3274b4', '#28649e', '#4e96d4', '#1e548c'].map(farbe3),
+  welle: farbe3('#9ad4f4'), schaum: farbe3('#f2faff'), wasserTief: farbe3('#245890'),
+  ufer: ['#7a623c', '#9a7c4c', '#c4a46a', '#6a8a48'].map(farbe3),
 };
 function grasFarbe(x, y, art) {
-  const t = hashI(x >> 2, y >> 2, art === 1 ? 17 : 4);
-  if (art === 1) return t < 0.18 ? TON.wald[0] : t > 0.86 ? TON.wald[2] : TON.wald[1];
-  if (art === 2) return t < 0.28 ? TON.hoch[0] : TON.hoch[1];
-  if (t < 0.12) return TON.gras[0];
-  if (t > 0.9) return TON.gras[2];
-  return TON.gras[1];
+  const n = rausch2(x, y, art === 1 ? 14 : 20, art === 1 ? 17 : 4);
+  const n2 = rausch2(x + 28, y - 12, 9, 8);
+  const fleck = hashI(x >> 3, y >> 3, 41);
+  if (art === 1) {
+    if (n < 0.32) return TON.wald[0];
+    if (n > 0.74) return TON.wald[3];
+    return n2 > 0.55 ? TON.wald[2] : TON.wald[1];
+  }
+  if (art === 2) return n < 0.4 ? TON.hoch[0] : n > 0.72 ? TON.hoch[2] : TON.hoch[1];
+  if (n < 0.26) return TON.gras[0];
+  if (n > 0.8 && n2 > 0.5) return TON.gras[4];
+  if (n > 0.62) return TON.gras[3];
+  if (fleck < 0.18) return TON.gras[1];
+  return TON.gras[2];
 }
 function wegFarbe(x, y) {
-  const t = hashI(x >> 2, y >> 2, 5);
-  if (t < 0.14) return TON.sand[1];
-  if (t > 0.9) return TON.sand[2];
+  const n = rausch2(x, y, 16, 5), n2 = rausch2(x, y, 7, 15);
+  const spur = Math.abs(((x * 0.11 + y * 0.19) % 9) - 4.5);
+  if (spur < 0.7 && n2 > 0.42) return TON.sand[3];
+  if (n < 0.28) return TON.sand[1];
+  if (n > 0.78) return TON.sand[2];
+  if (n2 < 0.16) return TON.sandInnen;
   return TON.sand[0];
 }
 function pflasterFarbe(x, y) {
-  const rowH = 7, colW = 9, row = Math.floor(y / rowH);
+  const rowH = 9, colW = 12, row = Math.floor(y / rowH);
   let best = 9, hit = null;
   for (let r = row - 1; r <= row + 1; r++) {
-    const shift = (r & 1) * 4, base = Math.floor((x + shift) / colW);
+    const shift = (r & 1) * 6, base = Math.floor((x + shift) / colW);
     for (let c = base - 1; c <= base + 1; c++) {
-      const hz = hashI(c, r, 7), cx = c * colW - shift + 4.2 + (hz - 0.5) * 1.1, cy = r * rowH + 3.3 + (hashI(c, r, 9) - 0.5) * 0.6;
-      const rx = 3.7 + hz * 0.55, ry = 2.75 + hashI(c, r, 11) * 0.35;
+      const hz = hashI(c, r, 7), cx = c * colW - shift + 5.6 + (hz - 0.5) * 1.6, cy = r * rowH + 4.2 + (hashI(c, r, 9) - 0.5) * 0.9;
+      const rx = 5.1 + hz * 0.9, ry = 3.5 + hashI(c, r, 11) * 0.55;
       const dx = (x + 0.5 - cx) / rx, dy = (y + 0.5 - cy) / ry, d = dx * dx + dy * dy;
       if (d < best) { best = d; hit = { d, dx, dy, hz, cx, cy }; }
     }
   }
-  if (!hit || hit.d > 1) return hit && hit.d < 1.18 ? TON.fugeD : TON.fuge;
-  if (hit.d > 0.78) return hit.dy > 0.15 || hit.dx > 0.2 ? TON.steinD : TON.fuge;
-  if (hit.dy < -0.35 && hit.dx < 0.15) return TON.steinH;
-  if (hit.dy > 0.42) return TON.steinD;
-  return TON.stein[hit.hz < 0.28 ? 0 : hit.hz < 0.55 ? 1 : hit.hz < 0.82 ? 2 : 3];
+  if (!hit || hit.d > 1) return hit && hit.d < 1.22 ? TON.fugeD : TON.fuge;
+  if (hit.d > 0.8) return hit.dy > 0.12 || hit.dx > 0.18 ? TON.steinD : TON.fuge;
+  if (hit.dy < -0.32 && hit.dx < 0.2) return TON.steinH;
+  if (hit.dy > 0.38) return TON.steinD;
+  if (hit.dx < -0.45) return TON.stein[3];
+  return TON.stein[hit.hz < 0.22 ? 0 : hit.hz < 0.46 ? 1 : hit.hz < 0.7 ? 2 : hit.hz < 0.88 ? 3 : 4];
 }
 function wasserFarbe(x, y, ph, art) {
-  let c = art === 2 ? TON.wasser[2] : art === 1 ? TON.wasser[0] : TON.wasser[1];
-  const band = (y + ((x >> 4) & 1) + ph * 2) % 12;
-  const lauf = (x + ph * 4 + (y >> 3) * 6) % 24;
-  if (art !== 1 && band === 4 && lauf < 9) c = art === 2 ? TON.wasser[3] : TON.welle;
-  else if (art !== 1 && band === 5 && lauf > 1 && lauf < 7) c = art === 2 ? TON.wasser[1] : TON.wasser[0];
-  if (art === 0 && band === 4 && lauf === 1) c = TON.schaum;
-  if (art === 1) c = ((x + ph * 2 + (y & 1)) % 6 < 4) ? TON.schaum : TON.welle;
+  if (art === 1) {
+    const f = (x + ph * 3 + ((y * 3) >> 2)) % 9;
+    if (f < 3) return TON.schaum;
+    if (f < 5) return TON.welle;
+    return TON.wasser[0];
+  }
+  const tief = art === 2;
+  let c = tief ? TON.wasser[2] : TON.wasser[1];
+  const w1 = Math.sin(x * 0.16 + y * 0.05 + ph * 0.85);
+  const w2 = Math.sin(x * 0.06 - y * 0.14 + ph * 0.55);
+  const w3 = rausch2(x + ph * 6, y, 11, 23);
+  if (w3 < 0.28) c = tief ? TON.wasserTief : TON.wasser[2];
+  else if (w3 > 0.74) c = tief ? TON.wasser[1] : TON.wasser[0];
+  if (w1 > 0.78) c = tief ? TON.wasser[3] : TON.welle;
+  else if (w1 < -0.82) c = tief ? TON.wasser[4] : TON.wasser[2];
+  if (w2 > 0.88 && w1 > 0.15) c = TON.welle;
+  if (!tief && w1 > 0.93 && ((x + y * 2 + ph) & 7) === 0) c = TON.schaum;
   return c;
 }
 function bodenBild(k) {
@@ -188,8 +210,8 @@ function bodenBild(k) {
       if (fc > 0.5) c = fc < 0.545 ? TON.fuge : pflasterFarbe(x, y);
       else if (fc > 0.45 && fp <= 0.5) c = TON.grasKante;
       const fa = v[2] + wob * 0.9;
-      if (fa > 0.48) { c = null; nass.push(y * W + x, fa < 0.6 ? 1 : fa > 0.9 ? 2 : 0); }
-      else if (fa > 0.28) c = TON.ufer[fa > 0.42 ? 0 : fa > 0.35 ? 1 : 2];
+      if (fa > 0.48) { c = null; nass.push(y * W + x, fa < 0.58 ? 1 : fa > 0.88 ? 2 : 0); }
+      else if (fa > 0.22) c = fa > 0.4 ? TON.ufer[0] : fa > 0.32 ? TON.ufer[1] : fa > 0.26 ? TON.ufer[2] : TON.ufer[3];
       if (c) { const p = (y * W + x) * 4; basis[p] = c[0]; basis[p + 1] = c[1]; basis[p + 2] = c[2]; basis[p + 3] = 255; }
     }
   }
@@ -207,7 +229,14 @@ function bodenBild(k) {
 }
 function halmBueschel(m, x, y, gross) {
   m.px(x, y + 1, '#7ed070'); m.px(x, y + 2, '#5aaa52'); m.px(x + 2, y, '#8adc78'); m.px(x + 2, y + 1, '#6cbc62'); m.px(x + 2, y + 2, '#4a9a50'); m.px(x + 4, y + 1, '#7ed070'); m.px(x + 4, y + 2, '#5aaa52'); m.px(x + 1, y + 3, '#2f743c'); m.px(x + 3, y + 3, '#2f743c');
-  if (gross) { m.px(x + 2, y - 1, '#a4e888'); m.px(x - 1, y + 3, '#2f743c'); m.px(x + 5, y + 3, '#2f743c'); }
+  if (gross) { m.px(x + 2, y - 1, '#a4e888'); m.px(x - 1, y + 3, '#2f743c'); m.px(x + 5, y + 3, '#2f743c'); m.px(x + 1, y, '#9ae07c'); m.px(x + 3, y - 1, '#b4ec90'); }
+}
+function klee(m, x, y) {
+  m.el(x, y, 2.4, 1.6, '#2f7a3c'); m.el(x + 3, y + 1, 2.1, 1.4, '#3d8c46'); m.el(x - 2, y + 1, 1.8, 1.2, '#348444');
+  m.px(x, y - 1, '#7ccc6c'); m.px(x + 3, y, '#86d474'); m.px(x - 2, y, '#6cbc62'); m.px(x + 1, y + 2, '#1f5c34');
+}
+function kiesel(m, x, y) {
+  m.el(x, y + 1, 2.4, 1.5, '#6a6248'); m.el(x, y, 2.1, 1.3, '#c8c0ae'); m.px(x - 1, y - 1, '#ece6d6'); m.px(x + 1, y + 1, '#8a8274');
 }
 function blume(m, x, y, art) { const f = [['#f27aa2', '#fbc0d2'], ['#f8d64e', '#fff4a8'], ['#ffffff', '#dfe8ff'], ['#7aa8f2', '#bcd2fa'], ['#f29a4e', '#fbd0a0']][art % 5]; m.re(x, y + 2, 1, 3, '#2a7f3c'); m.px(x + 1, y + 3, '#58b45c'); m.px(x - 1, y, f[0]); m.px(x + 1, y, f[0]); m.px(x, y - 1, f[1]); m.px(x, y + 1, f[0]); m.px(x, y, '#f0a030'); }
 const HOCH_T = ['#164e2c', '#24743a', '#369448', '#62bc5c', '#a0e484'];
@@ -228,16 +257,27 @@ function bodenSchmuck(k, X, at) {
   for (let y = 0; y < k.h; y++) for (let x = 0; x < k.w; x++) {
     const ch = k.z[y][x], ox = x * K2, oy = y * K2, hz = (s) => hashI(x, y, s);
     if ('.*SlnuqxjFTE^YMA'.includes(ch) || ch === '.') {
-      const n = ch === '.' ? 6 : 4;
-      for (let i = 0; i < n; i++) { const a = hz(40 + i), b = hz(50 + i); if (a < 0.86) halmBueschel(m, ox + 2 + Math.floor(a * 28), oy + 2 + Math.floor(b * 26), b > 0.72); }
-      if (ch === '.' && hz(88) < 0.28) { const a = ox + 6 + hz(89) * 18, b = oy + 8 + hz(87) * 16; m.el(a, b, 2.2, 1.4, '#3d8c46'); m.el(a + 3, b + 1, 1.8, 1.2, '#4ea056'); m.px(a, b - 1, '#86cc6c'); m.px(a + 3, b, '#7ccc6c'); }
-      if (ch === '*') for (let i = 0; i < 10; i++) blume(m, ox + 3 + Math.floor(hz(60 + i) * 26), oy + 3 + Math.floor(hz(70 + i) * 24), Math.floor(hz(80) * 3) + i);
-      else if (ch === '.' && hz(90) < 0.22) blume(m, ox + 6 + Math.floor(hz(91) * 20), oy + 6 + Math.floor(hz(92) * 18), Math.floor(hz(93) * 5));
-      else if (hz(90) < 0.16) { const a = ox + 8 + hz(94) * 14, b = oy + 10 + hz(95) * 12; m.el(a, b + 1, 3, 2, '#33803f'); m.el(a, b, 2.6, 1.8, '#9a988e'); m.px(a - 1, b - 1, '#cfcdc4'); m.px(a + 1, b + 1, '#6a6860'); }
-      else if (ch === '.' && hz(90) < 0.3) { const a = ox + 8 + hz(96) * 12, b = oy + 12 + hz(97) * 10; for (const [dx, dy, g] of [[0, 0, 3], [6, 2, 2]]) { m.re(a + dx - 1, b + dy, 2, 2 + g, '#f2e6cc'); m.px(a + dx, b + dy + 1, '#c8b890'); m.el(a + dx, b + dy, g + 1, g * 0.7 + 0.6, '#cc523e'); m.px(a + dx - 1, b + dy - 1, '#fff0e0'); m.px(a + dx + 1, b + dy, '#fff0e0'); } }
+      const n = ch === '.' ? 11 : 6;
+      for (let i = 0; i < n; i++) { const a = hz(40 + i), b = hz(50 + i); if (a < 0.92) halmBueschel(m, ox + 1 + Math.floor(a * 29), oy + 1 + Math.floor(b * 28), b > 0.62); }
+      if (ch === '.' && hz(88) < 0.55) klee(m, ox + 6 + hz(89) * 18, oy + 8 + hz(87) * 16);
+      if (ch === '.' && hz(86) < 0.34) klee(m, ox + 4 + hz(85) * 22, oy + 5 + hz(84) * 20);
+      if (ch === '*') for (let i = 0; i < 14; i++) blume(m, ox + 2 + Math.floor(hz(60 + i) * 28), oy + 2 + Math.floor(hz(70 + i) * 26), Math.floor(hz(80) * 3) + i);
+      else if (ch === '.' && hz(90) < 0.34) blume(m, ox + 6 + Math.floor(hz(91) * 20), oy + 6 + Math.floor(hz(92) * 18), Math.floor(hz(93) * 5));
+      else if (hz(90) < 0.28) kiesel(m, ox + 8 + hz(94) * 14, oy + 10 + hz(95) * 12);
+      else if (ch === '.' && hz(90) < 0.42) { const a = ox + 8 + hz(96) * 12, b = oy + 12 + hz(97) * 10; for (const [dx, dy, g] of [[0, 0, 3], [6, 2, 2]]) { m.re(a + dx - 1, b + dy, 2, 2 + g, '#f2e6cc'); m.px(a + dx, b + dy + 1, '#c8b890'); m.el(a + dx, b + dy, g + 1, g * 0.7 + 0.6, '#cc523e'); m.px(a + dx - 1, b + dy - 1, '#fff0e0'); m.px(a + dx + 1, b + dy, '#fff0e0'); } }
     } else if (ch === '=') {
-      for (let i = 0; i < 2; i++) if (hz(20 + i) < 0.5) { const a = ox + 6 + hz(22 + i) * 20, b = oy + 6 + hz(24 + i) * 20; m.el(a, b, 1.7, 1.2, '#a89068'); m.px(a - 1, b - 1, '#ead8b0'); m.px(a + 1, b + 1, '#847050'); }
-      if (hz(26) < 0.35) m.re(ox + 4 + hz(27) * 18, oy + 4 + hz(28) * 24, 3, 1, '#ead4a4');
+      for (let i = 0; i < 4; i++) if (hz(20 + i) < 0.62) kiesel(m, ox + 5 + hz(22 + i) * 22, oy + 5 + hz(24 + i) * 22);
+      if (hz(26) < 0.55) m.re(ox + 4 + hz(27) * 18, oy + 4 + hz(28) * 24, 4, 1, '#ead4a4');
+      if (hz(29) < 0.4) m.re(ox + 6 + hz(30) * 16, oy + 8 + hz(31) * 16, 5, 1, '#b89058');
+      const nach = (dx, dy) => { const c = at(x + dx, y + dy); return c === '.' || c === '*' || c === ',' || c === 'u'; };
+      if (nach(0, -1)) for (let i = 0; i < 3; i++) halmBueschel(m, ox + 3 + i * 9, oy + 1, i === 1);
+      if (nach(0, 1)) for (let i = 0; i < 3; i++) halmBueschel(m, ox + 2 + i * 9, oy + 26, false);
+      if (nach(-1, 0)) halmBueschel(m, ox + 1, oy + 12, true);
+      if (nach(1, 0)) halmBueschel(m, ox + 26, oy + 14, false);
+    } else if (ch === ':') {
+      if (hz(33) < 0.22) kiesel(m, ox + 10 + hz(34) * 12, oy + 12 + hz(35) * 10);
+    } else if (ch === '~') {
+      if (at(x, y - 1) !== '~' && at(x, y - 1) !== 'B') for (let i = 0; i < 4; i++) m.px(ox + 4 + i * 7, oy + 2 + (i & 1), '#e8f6ff');
     }
   }
   for (let y = 0; y < k.h; y++) for (let x = 0; x < k.w; x++) {
@@ -422,7 +462,7 @@ function kartenTeile(k) {
     while (offen.length) { const [a, b] = offen.pop(); x0 = Math.min(x0, a); x1 = Math.max(x1, a); y0 = Math.min(y0, b); y1 = Math.max(y1, b); if (k.z[b][a] === 'D') { tx = a; ty = b; } for (const [da, db] of N4) { const c = a + da, e = b + db; if (c >= 0 && e >= 0 && c < k.w && e < k.h && 'RWDZH'.includes(k.z[e][c]) && !gesehen.has(e * k.w + c)) { gesehen.add(e * k.w + c); offen.push([c, e]); } } }
     const tor = (k.tore || []).find(t => t[0] === tx && t[1] === ty), ziel = tor ? tor[2] : '', art = ziel.startsWith('rasthaus') ? 'rast' : ziel.startsWith('kraemer') ? 'kram' : ziel.startsWith('zelt') ? 'zelt' : ziel.startsWith('halle') ? 'halle' : 'heim';
     const hb = hausBild(art, x1 - x0 + 1, y1 - y0 + 1, tx < 0 ? (x1 - x0) >> 1 : tx - x0, (x0 * 7 + y0 * 13) % 12);
-    d.push({ y: y1 * K2 - 1, x: x0 * K2 - 12, t: (y1 + 1) * K2 - hb.c.height, b: hb.c, fenster: hb.fenster, licht: hb.licht.map(l => [x0 * K2 - 12 + l[0], (y1 + 1) * K2 - hb.c.height + l[1], 0]), s: [(x0 + x1 + 1) * 16, (y1 + 1) * K2 + 1, (x1 - x0 + 1) * 16 + 8, 6] });
+    d.push({ y: y1 * K2 - 1, x: x0 * K2 - 12, t: (y1 + 1) * K2 - hb.c.height, b: hb.c, fenster: hb.fenster, licht: hb.licht.map(l => [x0 * K2 - 12 + l[0], (y1 + 1) * K2 - hb.c.height + l[1], 0]), s: [(x0 + x1 + 1) * 16, (y1 + 1) * K2 + 2, (x1 - x0 + 1) * 16 + 10, 9] });
   }
   if (alt) { k.teile = { boden: alt.boden, dinge: d }; return k.teile; }
   const boden = bodenBild(k);
@@ -500,20 +540,34 @@ function figurBild(look) {
   for (let d = 0; d < 4; d++) for (let fr = 0; fr < 2; fr++) {
     X.save(); X.translate((d * 2 + fr) * 34 + 1, 2);
     const seit = d > 1, li = d === 2;
-    const b1 = fr ? 7 : 9, b2 = fr ? 9 : 7;
-    if (!seit) { m.re(11, 29, 4, b1, L.hose); m.re(17, 29, 4, b2, L.hose); m.re(11, 29, 1, b1, ton(L.hose, 1.22)); m.re(10, 29 + b1, 6, 3, '#3a2a20'); m.re(16, 29 + b2, 6, 3, '#3a2a20'); m.re(10, 29 + b1, 6, 1, '#5e4634'); m.re(16, 29 + b2, 6, 1, '#5e4634'); }
-    else { m.re(12 + (fr ? -2 : 1), 29, 4, 8, ton(L.hose, 0.8)); m.re(15 + (fr ? 2 : -1), 29, 4, 8, L.hose); m.re(11 + (fr ? -2 : 1) + (li ? -1 : 1), 37, 6, 3, '#3a2a20'); m.re(14 + (fr ? 2 : -1) + (li ? -1 : 1), 37, 6, 3, '#3a2a20'); }
-    m.re(10, 18, 12, 12, L.hemd); m.re(10, 18, 3, 12, ton(L.hemd, 1.18)); m.re(19, 18, 3, 12, ton(L.hemd, 0.76)); m.re(10, 28, 12, 2, ton(L.hemd, 0.58)); m.re(15, 28, 2, 2, '#f0d060'); m.re(13, 17, 6, 2, ton(L.haut, 0.88)); m.re(9, 19, 1, 8, ton(L.hemd, 1.05)); m.re(22, 19, 1, 8, ton(L.hemd, 0.82)); m.px(10, 18, ton(L.hemd, 1.08)); m.px(21, 18, ton(L.hemd, 0.7)); m.px(11, 29, ton(L.hose, 0.85)); m.px(20, 29, ton(L.hose, 0.7));
-    if (!seit) { for (const [ax, hell] of [[6, 1.12], [23, 0.8]]) { m.re(ax, 19, 3, 8, ton(L.hemd, hell)); m.re(ax, 26 + (fr && ax === 6 ? -1 : 0), 3, 3, L.haut); } if (d === 0) { m.re(14, 19, 4, 1, ton(L.hemd, 0.7)); m.px(16, 22, ton(L.hemd, 0.65)); m.px(16, 25, ton(L.hemd, 0.65)); } }
-    else { m.re(13 + (fr ? (li ? 2 : -2) : 0), 20, 5, 8, ton(L.hemd, 0.85)); m.re(14 + (fr ? (li ? 2 : -2) : 0), 27, 3, 3, L.haut); }
-    m.el(16, 10, 8.1, 8.4, L.haut); m.re(10, 7, 12, 9, L.haut); m.re(11, 16, 10, 2, ton(L.haut, 0.84)); m.px(9, 11, L.haut); m.px(23, 11, ton(L.haut, 0.9));
-    const H = L.haar, H2 = ton(H, 1.32), H3 = ton(H, 0.7);
-    if (d === 0) { m.re(8, 2, 16, 6, H); m.re(7, 5, 3, 8, H); m.re(22, 5, 3, 8, H); m.re(10, 2, 8, 2, H2); m.re(8, 7, 4, 2, H); m.re(16, 7, 5, 1, H); m.re(21, 7, 3, 2, H3); if (L.lang) { m.re(6, 7, 3, 15, H); m.re(23, 7, 3, 15, H3); }
+    const b1 = fr ? 6 : 8, b2 = fr ? 8 : 6;
+    if (!seit) {
+      m.re(12, 30, 4, b1, L.hose); m.re(17, 30, 4, b2, L.hose);
+      m.re(12, 30, 1, b1, ton(L.hose, 1.22)); m.re(17, 30, 1, b2, ton(L.hose, 1.12));
+      m.re(11, 30 + b1, 6, 3, '#3a2a20'); m.re(16, 30 + b2, 6, 3, '#3a2a20');
+      m.re(11, 30 + b1, 6, 1, '#6a4e38'); m.re(16, 30 + b2, 6, 1, '#6a4e38');
+      m.px(15, 32 + b1, '#c8b090'); m.px(20, 32 + b2, '#c8b090');
+    } else {
+      m.re(13 + (fr ? -2 : 1), 30, 4, 8, ton(L.hose, 0.8)); m.re(16 + (fr ? 2 : -1), 30, 4, 8, L.hose);
+      m.re(12 + (fr ? -2 : 1) + (li ? -1 : 1), 38, 6, 3, '#3a2a20'); m.re(15 + (fr ? 2 : -1) + (li ? -1 : 1), 38, 6, 3, '#3a2a20');
+    }
+    m.re(11, 19, 11, 12, L.hemd); m.re(11, 19, 3, 12, ton(L.hemd, 1.2)); m.re(19, 19, 3, 12, ton(L.hemd, 0.74));
+    m.re(11, 29, 11, 2, ton(L.hemd, 0.58)); m.re(15, 29, 2, 2, '#f0d060'); m.re(13, 18, 6, 2, ton(L.haut, 0.88));
+    m.px(11, 19, ton(L.hemd, 1.1)); m.px(21, 19, ton(L.hemd, 0.68));
+    if (!seit) {
+      for (const [ax, hell] of [[7, 1.14], [23, 0.78]]) { m.re(ax, 20, 3, 8, ton(L.hemd, hell)); m.re(ax, 27 + (fr && ax === 7 ? -1 : 0), 3, 3, L.haut); m.px(ax + 1, 29, ton(L.haut, 0.86)); }
+      if (d === 0) { m.re(14, 20, 4, 1, ton(L.hemd, 0.7)); m.px(16, 23, ton(L.hemd, 0.65)); m.px(16, 26, ton(L.hemd, 0.65)); }
+    } else { m.re(14 + (fr ? (li ? 2 : -2) : 0), 21, 5, 8, ton(L.hemd, 0.85)); m.re(15 + (fr ? (li ? 2 : -2) : 0), 28, 3, 3, L.haut); }
+    m.el(16, 10, 8.6, 8.8, L.haut); m.re(9, 6, 14, 10, L.haut); m.re(11, 16, 10, 2, ton(L.haut, 0.84)); m.px(8, 11, L.haut); m.px(24, 11, ton(L.haut, 0.9));
+    const H = L.haar, H2 = ton(H, 1.34), H3 = ton(H, 0.68);
+    if (d === 0) {
+      m.re(8, 1, 16, 7, H); m.re(7, 4, 3, 9, H); m.re(22, 4, 3, 9, H); m.re(10, 1, 8, 2, H2); m.re(8, 6, 4, 2, H); m.re(16, 6, 5, 2, H); m.re(21, 6, 3, 2, H3);
+      if (L.lang) { m.re(6, 6, 3, 16, H); m.re(23, 6, 3, 16, H3); }
       for (const ex of [11, 19]) { m.re(ex, 10, 3, 4, '#ffffff'); m.re(ex + (ex < 16 ? 1 : 0), 11, 2, 3, '#2a2030'); m.px(ex + (ex < 16 ? 1 : 0), 11, '#ffffff'); m.re(ex, 9, 3, 1, H3); }
-      m.re(14, 15, 4, 1, '#b86a58'); m.px(10, 14, '#f0a898'); m.px(21, 14, '#f0a898'); }
-    else if (d === 1) { m.re(7, 2, 18, 15, H); m.re(9, 3, 9, 3, H2); m.re(21, 5, 4, 12, H3); m.re(9, 16, 14, 1, H3); if (L.lang) m.re(6, 7, 20, 15, H); if (L.lang) m.re(22, 9, 4, 13, H3); }
-    else { m.re(8, 2, 16, 6, H); m.re(li ? 14 : 7, 5, 11, 11, H); m.re(li ? 10 : 14, 3, 8, 2, H2); m.re(li ? 21 : 7, 7, 3, 9, H3); if (L.lang) m.re(li ? 16 : 6, 7, 10, 15, H); const ex = li ? 10 : 19; m.re(ex, 10, 3, 4, '#ffffff'); m.re(li ? ex : ex + 1, 11, 2, 3, '#2a2030'); m.re(ex, 9, 3, 1, H3); m.re(li ? 9 : 20, 15, 3, 1, '#b86a58'); m.px(li ? 7 : 24, 12, ton(L.haut, 0.85)); }
-    if (L.hut) { const U = L.hut; m.re(5, 4, 22, 3, U); m.re(5, 6, 22, 1, ton(U, 0.7)); m.re(9, 0, 14, 5, U); m.re(9, 0, 14, 1, ton(U, 1.28)); m.re(10, 1, 5, 2, ton(U, 1.18)); m.re(9, 3, 14, 1, ton(U, 0.6)); }
+      m.re(14, 15, 4, 1, '#c07060'); m.px(10, 14, '#f0a898'); m.px(21, 14, '#f0a898');
+    } else if (d === 1) { m.re(7, 1, 18, 16, H); m.re(9, 2, 9, 3, H2); m.re(21, 4, 4, 13, H3); m.re(9, 16, 14, 1, H3); if (L.lang) { m.re(6, 6, 20, 16, H); m.re(22, 8, 4, 14, H3); } }
+    else { m.re(8, 1, 16, 7, H); m.re(li ? 14 : 7, 4, 11, 12, H); m.re(li ? 10 : 14, 2, 8, 2, H2); m.re(li ? 21 : 7, 6, 3, 10, H3); if (L.lang) m.re(li ? 16 : 6, 6, 10, 16, H); const ex = li ? 10 : 19; m.re(ex, 10, 3, 4, '#ffffff'); m.re(li ? ex : ex + 1, 11, 2, 3, '#2a2030'); m.re(ex, 9, 3, 1, H3); m.re(li ? 9 : 20, 15, 3, 1, '#c07060'); m.px(li ? 7 : 24, 12, ton(L.haut, 0.85)); }
+    if (L.hut) { const U = L.hut; m.re(4, 4, 24, 3, U); m.re(4, 6, 24, 1, ton(U, 0.7)); m.re(8, 0, 16, 5, U); m.re(8, 0, 16, 1, ton(U, 1.28)); m.re(10, 1, 6, 2, ton(U, 1.18)); m.re(8, 3, 16, 1, ton(U, 0.6)); }
     X.restore();
   }
   FIGUR_CACHE[key] = umriss(m.c, '#2a2030'); return FIGUR_CACHE[key];
