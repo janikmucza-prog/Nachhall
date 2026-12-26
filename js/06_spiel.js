@@ -459,7 +459,7 @@ function zeichneWelt() {
       if (y < 0 || x < 0 || y >= k.h || x >= k.w) continue;
       const ch = k.z[y][x], ox = x * K2 - kx, oy = y * K2 - ky, sway = Math.round(Math.sin(bildNr / 14 + x * 0.7 + y) * 1.5);
       if (ch === '*' || (ch === '.' && hashI(x, y, 90) < 0.34)) { ctx.fillStyle = '#f27aa2'; ctx.fillRect(ox + 10 + sway, oy + 12, 2, 2); ctx.fillStyle = '#f8d64e'; ctx.fillRect(ox + 18 - sway, oy + 18, 2, 2); }
-      if (k.titel === 'Lianenfurt' && ch === '~') { ctx.fillStyle = 'rgba(200,244,250,' + (0.18 + 0.1 * Math.sin(bildNr / 8 + x)).toFixed(3) + ')'; ctx.fillRect(ox + ((bildNr + x * 3) % 20), oy + 10 + ((y + (bildNr >> 3)) % 8), 8, 1); }
+      if (k.titel === 'Lianenfurt' && ch === '~') { const gx = ox + 6 + ((hashI(x, y, 17) * 18 + bildNr * 0.15) % 18), gy = oy + 8 + hashI(x, y, 19) * 14 + Math.sin(bildNr / 11 + x) * 1.4; ctx.fillStyle = 'rgba(210,246,250,' + (0.16 + 0.1 * Math.sin(bildNr / 9 + x + y)).toFixed(3) + ')'; ctx.fillRect(Math.round(gx), Math.round(gy), 2, 1); ctx.fillRect(Math.round(gx + 3), Math.round(gy + 2), 1, 1); }
     }
     for (const b of W.blaetter || []) { ctx.fillStyle = b.c; ctx.fillRect(Math.round(b.x - kx), Math.round(b.y - ky), 2, 2); }
   }

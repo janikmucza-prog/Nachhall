@@ -1138,6 +1138,28 @@ function zeichneWesen(c, opt) {
   muster();
   zubehoer();
   drawFace();
+  if (B && !opt.mini) {
+    const b = body || P.bounds();
+    if (b && b.x1 >= 0) {
+      const mx = Math.round(((b.x0 !== undefined ? b.x0 : b.x0) + (b.x1)) / 2), y0 = Math.round(b.y0 + 2), y1 = Math.round(b.y1 - 2);
+      for (let y = y0; y <= y1; y++) {
+        if (P.get(mx, y) === M || P.get(mx, y) === L) { P.set(mx, y, M, 2); P.sh[y * G + mx] = 2; }
+        if (P.get(mx - 1, y) === M) P.sh[y * G + mx - 1] = 2;
+        if (P.get(mx + 1, y) === M) P.sh[y * G + mx + 1] = 1;
+      }
+      if (head) {
+        const hx = Math.round(head.x), hy = Math.round(head.y);
+        for (let i = -2; i <= 2; i++) if (P.get(hx + i, hy + Math.round(head.ry * 0.15))) P.sh[Math.round(hy + head.ry * 0.15) * G + hx + i] = 2;
+        P.stamp(ell(hx, hy + head.ry * 0.35, Math.max(2, head.rx * 0.22), Math.max(1.4, head.ry * 0.16)), A, { over: [M, L], sep: false, keepSh: true });
+      }
+      for (const d of [-1, 1]) {
+        const sx = Math.round(mx + d * (b.x1 - b.x0) * 0.28), sy = Math.round(b.y0 + (b.y1 - b.y0) * 0.28);
+        if (P.get(sx, sy) === M) { P.set(sx, sy, A, 1); P.set(sx + d, sy + 1, A, 2); }
+      }
+    }
+    if (head) ears(ohr, head.x, head.y, head.rx, head.ry, Math.max(3 * Z, head.rx * (0.7 + ev * 0.22)));
+    if (body && schweif && schweif !== 'none') tail(schweif, (body.x0 + body.x1) / 2, body.y1 - 2 * S, 11 * S, f.tailDir);
+  }
   // schwebende Notenzeichen fuer Schall, Runen fuer Traum (nur gross)
   if (!opt.mini && T('erz') && body && !B && c.arche !== 'golem') { const y = Math.round(body.y0 + (body.y1 - body.y0) * 0.62); for (let i = -1; i <= 1; i += 2) { const x = Math.round((body.x0 + body.x1) / 2 + i * (body.x1 - body.x0) * 0.28); if (P.get(x, y) === M && P.get(x, y + 2) === M) { P.set(x, y, X, 1); P.set(x, y + 1, X, 1); P.set(x + i, y + 2, X, 1); } } }
   return P;
@@ -1151,6 +1173,21 @@ function wesenCanvas(c, opt) {
   const ctx = cv.getContext('2d'); const id = ctx.createImageData(P.w, P.h);
   if (opt.view === 'back') { for (let y = 0; y < P.h; y++) for (let x = 0; x < P.w; x++) { const a = (y * P.w + x) * 4, b = (y * P.w + (P.w - 1 - x)) * 4; id.data[a] = data[b]; id.data[a + 1] = data[b + 1]; id.data[a + 2] = data[b + 2]; id.data[a + 3] = data[b + 3]; } }
   else id.data.set(data);
+  if (opt.view === 'back') {
+    const w = P.w, h = P.h, src = new Uint8ClampedArray(id.data), d = id.data;
+    const voll = (x, y) => x >= 0 && y >= 0 && x < w && y < h && src[(y * w + x) * 4 + 3] > 180;
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+      const i = (y * w + x) * 4;
+      if (src[i + 3] > 180) {
+        d[i] = Math.max(0, src[i] - 8); d[i + 1] = Math.max(0, src[i + 1] - 6); d[i + 2] = Math.max(0, src[i + 2] - 4);
+        continue;
+      }
+      let nah = 0, nah2 = 0;
+      for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) if (voll(x + dx, y + dy)) { if (Math.abs(dx) + Math.abs(dy) <= 1) nah = 1; else nah2 = 1; }
+      if (nah) { d[i] = 18; d[i + 1] = 14; d[i + 2] = 22; d[i + 3] = 255; }
+      else if (nah2) { d[i] = 28; d[i + 1] = 22; d[i + 2] = 32; d[i + 3] = 220; }
+    }
+  }
   ctx.putImageData(id, 0, 0);
   return cv;
 }

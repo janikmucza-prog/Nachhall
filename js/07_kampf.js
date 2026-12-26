@@ -320,7 +320,7 @@ function zeichneKampf() {
   const mitte = (seite) => seite.eigen ? [60, 78] : [178, 36];
   for (const seite of [K.er, K.ich]) {
     const k = seite.k; seite.zeig += (k.kp - seite.zeig) * 0.15; if (seite.blink > 0) seite.blink--;
-    const g = seite.eigen ? 96 : 64, ri = seite.eigen ? 1 : -1; let x = seite.eigen ? 12 - K.ein * 2 : 146 + K.ein * 2, y = seite.eigen ? 26 : 3, weiss = 0, ton2 = null;
+    const g = seite.eigen ? 96 : 64, ri = seite.eigen ? 1 : -1; let x = seite.eigen ? 10 - K.ein * 2 : 146 + K.ein * 2, y = seite.eigen ? 18 : 3, weiss = 0, ton2 = null;
     if (anim && anim.von === seite) {
       const s = Math.sin(Math.min(1, p / 0.6) * Math.PI);
       if (an.bewegung === 'vorstoss') { x += ri * s * 16; y -= ri * s * 6; } else if (an.bewegung === 'sprung') { y -= Math.abs(Math.sin(Math.min(1, p / 0.7) * Math.PI)) * 14; x += ri * s * 6; }
