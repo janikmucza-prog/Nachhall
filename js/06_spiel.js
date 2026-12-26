@@ -408,7 +408,7 @@ function zeichneWelt() {
   const ky = bh <= 320 ? -Math.floor((320 - bh) / 2) : Math.round(Math.max(0, Math.min(bh - 320, s.py * 2 + 16 - 160)));
   ctx.setTransform(SC / 2, 0, 0, SC / 2, 0, 0);                    // feine Ebene: 480 x 320
   if (k.innen) { ctx.fillStyle = '#14101c'; ctx.fillRect(0, 0, 480, 320); }
-  const bew = [], schatten = (x, y) => { ctx.fillStyle = 'rgba(12,44,34,0.3)'; ctx.fillRect(x + 7, y + 27, 18, 4); ctx.fillRect(x + 10, y + 26, 12, 6); };
+  const bew = [], schatten = (x, y) => { ctx.fillStyle = 'rgba(16,24,20,0.28)'; ctx.beginPath(); ctx.ellipse(x + 16, y + 30, 11, 4.2, 0, 0, Math.PI * 2); ctx.fill(); };
   const grasVorn = (tx, ty) => { if (kachel(tx, ty) === ',') ctx.drawImage(hochBild(hochSaat(tx, ty), true), tx * K2 - 3 - kx, ty * K2 - 3 - ky); };
   // Wesen im hohen Gras bleiben verborgen: man sieht nur das Rascheln. Seltene rascheln kuerzer und seltener.
   for (const e of W.wesen) bew.push({ y: e.y * K2 + 2, z() {
