@@ -532,75 +532,68 @@ const MAL = {
 };
 
 const FIGUR_CACHE = {};
+const FIG_W = 32, FIG_H = 48, FIG_FRAMES = 3;
 function figurBild(look) {
   const key = JSON.stringify(look); if (FIGUR_CACHE[key]) return FIGUR_CACHE[key];
   const L = Object.assign({ haut: '#f0c49a', haar: '#5a3c22', hemd: '#c85040', hose: '#3a4a78', hut: null, lang: false }, look);
-  const ton = (hex, f) => { const n = parseInt(hex.slice(1), 16), q = (v) => Math.max(0, Math.min(255, Math.round(v * f))); return 'rgb(' + q(n >> 16) + ',' + q((n >> 8) & 255) + ',' + q(n & 255) + ')'; };
-  const m = mal(34 * 8, 44, 5), X = m.x;
-  const schuh = (x, y, hell) => { m.el(x, y, 3.2, 1.7, hell ? '#5a4030' : '#3a2a20'); m.el(x - 0.4, y - 0.6, 2.4, 1.1, hell ? '#7a5840' : '#4a3428'); m.px(x - 1, y - 1, '#c8b090'); };
-  for (let d = 0; d < 4; d++) for (let fr = 0; fr < 2; fr++) {
-    X.save(); X.translate((d * 2 + fr) * 34 + 1, 1);
-    const seit = d > 1, li = d === 2, vorn = d === 0;
-    const schritt = fr ? 1 : 0;
+  const ton = (hex, f) => { const n = parseInt(hex.slice(1), 16), q = (v) => Math.max(0, Math.min(255, Math.round(v * f))); return '#' + [q(n >> 16), q((n >> 8) & 255), q(n & 255)].map(v => v.toString(16).padStart(2, '0')).join(''); };
+  const blatt = document.createElement('canvas'); blatt.width = FIG_W * 12; blatt.height = FIG_H;
+  const BX = blatt.getContext('2d'); BX.imageSmoothingEnabled = false;
+  for (let d = 0; d < 4; d++) for (let fr = 0; fr < FIG_FRAMES; fr++) {
+    const c = document.createElement('canvas'); c.width = 16; c.height = 24; const x = c.getContext('2d');
+    const px = (a, b, col) => { x.fillStyle = col; x.fillRect(a, b, 1, 1); };
+    const re = (a, b, w, h, col) => { x.fillStyle = col; x.fillRect(a, b, w, h); };
+    const haut = L.haut, haut2 = ton(haut, 0.86), haar = L.haar, haar2 = ton(haar, 1.28), haar3 = ton(haar, 0.72);
+    const hemd = L.hemd, hemd2 = ton(hemd, 1.18), hemd3 = ton(hemd, 0.74), hose = L.hose, hose2 = ton(hose, 0.78);
+    const schuh = '#3a2a22', schuh2 = '#5a4030', auge = '#2a2438';
+    const seit = d > 1, li = d === 2, vorn = d === 0, schritt = fr === 0 ? 0 : fr === 1 ? -1 : 1;
+    // legs and shoes, 4px tall
     if (!seit) {
-      const ly = 31 + (schritt ? 1 : 0), ry = 31 + (schritt ? 0 : 1);
-      m.re(12, 29, 3, ly - 28, L.hose); m.re(18, 29, 3, ry - 28, L.hose);
-      m.re(12, 29, 1, ly - 28, ton(L.hose, 1.18)); m.re(20, 29, 1, ry - 28, ton(L.hose, 0.78));
-      schuh(13, ly + 2, true); schuh(19, ry + 2, false);
+      const ly = 18 + (schritt < 0 ? 1 : 0), ry = 18 + (schritt > 0 ? 1 : 0);
+      re(5, ly, 2, 3, hose); re(9, ry, 2, 3, hose); px(5, ly, ton(hose, 1.15)); px(10, ry, hose2);
+      re(5, ly + 3, 2, 2, schuh); re(9, ry + 3, 2, 2, schuh2); px(5, ly + 3, '#c8b090');
     } else {
-      const hx = li ? -1 : 1;
-      m.re(14 + (schritt ? -2 : 1) * hx, 29, 3, 7, ton(L.hose, 0.82));
-      m.re(16 + (schritt ? 2 : -1) * hx, 29, 3, 7, L.hose);
-      schuh(15 + (schritt ? -2 : 1) * hx, 38, false); schuh(18 + (schritt ? 2 : -1) * hx, 38, true);
+      const hx = li ? -1 : 1, vor = 7 + schritt * hx, zur = 7 - schritt * hx;
+      re(vor, 18, 2, 3, hose); re(zur, 18, 2, 3, hose2);
+      re(vor + (li ? -1 : 1), 21, 3, 2, schuh); re(zur, 21, 2, 2, schuh2);
     }
-    m.el(16, 24, 6.2, 6.4, L.hemd);
-    m.re(11, 20, 10, 8, L.hemd);
-    m.re(11, 20, 2, 8, ton(L.hemd, 1.16)); m.re(19, 20, 2, 8, ton(L.hemd, 0.76));
-    m.re(12, 27, 8, 2, ton(L.hemd, 0.62));
-    m.el(16, 19, 3.2, 1.5, ton(L.hemd, 1.08));
-    m.re(14, 18, 4, 2, ton(L.haut, 0.9));
-    if (L.lang) { m.el(16, 28, 6.4, 2.4, ton(L.hemd, 0.88)); m.re(11, 26, 10, 3, ton(L.hemd, 0.8)); }
+    // torso, collar, arms, hands
+    re(4, 12, 8, 6, hemd); re(4, 12, 1, 6, hemd2); re(11, 12, 1, 6, hemd3); re(5, 17, 6, 1, hemd3);
+    re(6, 11, 4, 1, haut2); re(6, 12, 4, 1, hemd2);
+    if (vorn) { re(7, 13, 2, 4, hemd3); px(8, 14, '#f0d060'); }
+    if (L.lang) { re(4, 16, 8, 2, ton(hemd, 0.88)); re(5, 18, 6, 1, ton(hemd, 0.8)); }
     if (!seit) {
-      m.el(8, 23 + (schritt ? -1 : 0), 2.1, 3.4, ton(L.hemd, 1.1));
-      m.el(24, 23 + (schritt ? 0 : -1), 2.1, 3.4, ton(L.hemd, 0.78));
-      m.el(8, 27 + (schritt ? -1 : 0), 1.6, 1.5, L.haut);
-      m.el(24, 27 + (schritt ? 0 : -1), 1.6, 1.5, L.haut);
-      if (vorn) { m.re(15, 21, 2, 5, ton(L.hemd, 0.7)); m.px(16, 23, '#f0d060'); }
+      const la = 12 + (schritt > 0 ? -1 : 0), ra = 12 + (schritt < 0 ? -1 : 0);
+      re(2, la, 2, 3, hemd2); re(12, ra, 2, 3, hemd3);
+      re(2, la + 3, 2, 2, haut); re(12, ra + 3, 2, 2, haut);
     } else {
-      const ax = 15 + (schritt ? (li ? 2 : -2) : 0);
-      m.el(ax + 1, 24, 2.2, 3.6, ton(L.hemd, 0.86));
-      m.el(ax + 1, 28, 1.5, 1.4, L.haut);
+      const ax = 6 + schritt * (li ? -1 : 1);
+      re(ax, 13, 2, 3, hemd3); re(ax, 16, 2, 2, haut);
     }
-    m.el(16, 11, 8.4, 8.6, L.haut);
-    m.el(16, 15, 6.2, 3.2, ton(L.haut, 0.92));
-    m.px(8, 12, L.haut); m.px(24, 12, ton(L.haut, 0.88));
-    const H = L.haar, H2 = ton(H, 1.32), H3 = ton(H, 0.7);
+    // head: stepped pixel silhouette, eyes low on the face
+    re(4, 3, 8, 8, haut); re(3, 4, 10, 6, haut); re(5, 10, 6, 1, haut2); px(4, 9, haut2); px(11, 9, haut2);
     if (vorn) {
-      m.el(16, 7, 8.6, 6.2, H); m.el(16, 5, 7.2, 4.2, H2);
-      m.el(9, 11, 2.4, 4.2, H); m.el(23, 11, 2.4, 4.2, H3);
-      m.el(12, 8, 3.2, 2.2, H); m.el(19, 8, 3.4, 2.0, H);
-      if (L.lang) { m.el(8, 16, 2.2, 7.5, H); m.el(24, 16, 2.2, 7.5, H3); m.el(16, 4, 3.2, 2.2, H2); }
-      for (const ex of [12, 19]) { m.re(ex, 11, 2, 3, '#2a2438'); m.px(ex, 11, '#ffffff'); m.px(ex + 1, 13, '#1a1824'); }
-      m.re(15, 16, 3, 1, '#c07060'); m.px(10, 14, '#f0a090'); m.px(22, 14, '#f0a090');
+      re(4, 2, 8, 3, haar); re(3, 3, 10, 2, haar); re(5, 1, 6, 1, haar2); re(4, 2, 6, 1, haar2);
+      re(3, 5, 2, 3, haar); re(11, 5, 2, 3, haar3); re(5, 4, 2, 1, haar); re(9, 4, 2, 1, haar);
+      if (L.lang) { re(2, 5, 2, 7, haar); re(12, 5, 2, 7, haar3); re(6, 1, 4, 1, haar2); }
+      re(5, 7, 1, 2, auge); re(10, 7, 1, 2, auge); px(5, 7, '#ffffff'); px(10, 7, '#ffffff');
+      px(4, 9, '#e8a090'); px(11, 9, '#e8a090');
     } else if (d === 1) {
-      m.el(16, 9, 8.8, 8.2, H); m.el(14, 6, 5.5, 3.4, H2); m.el(22, 11, 3.2, 5.5, H3);
-      if (L.lang) { m.el(16, 16, 8.2, 7.2, H); m.el(22, 17, 3.4, 6.2, H3); m.el(16, 5, 3.4, 2.4, H2); }
+      re(4, 2, 8, 8, haar); re(3, 3, 10, 6, haar); re(5, 1, 6, 1, haar2); re(11, 4, 2, 5, haar3);
+      if (L.lang) { re(3, 8, 10, 4, haar); re(12, 8, 2, 5, haar3); }
     } else {
-      m.el(16, 8, 8.2, 6.4, H); m.el(li ? 18 : 14, 6, 5.2, 3.2, H2);
-      m.el(li ? 20 : 12, 12, 4.4, 5.2, H); m.el(li ? 11 : 21, 11, 2.2, 4.4, H3);
-      if (L.lang) m.el(li ? 20 : 12, 17, 3.4, 7.2, H);
-      const ex = li ? 11 : 19; m.re(ex, 11, 2, 3, '#2a2438'); m.px(ex, 11, '#ffffff');
-      m.re(li ? 10 : 20, 16, 2, 1, '#c07060');
+      re(4, 2, 8, 3, haar); re(3, 3, 10, 2, haar); re(li ? 5 : 4, 1, 6, 1, haar2);
+      re(li ? 9 : 3, 4, 4, 5, haar); re(li ? 3 : 11, 5, 2, 3, haar3);
+      if (L.lang) re(li ? 10 : 3, 7, 3, 6, haar);
+      const ex = li ? 5 : 10; re(ex, 7, 1, 2, auge); px(ex, 7, '#ffffff');
     }
     if (L.hut) {
-      const U = L.hut;
-      m.el(16, 6, 10.2, 2.4, U); m.el(16, 7, 10.2, 1.3, ton(U, 0.72));
-      m.el(16, 3, 6.4, 3.6, U); m.el(15, 2, 4.2, 2.2, ton(U, 1.22));
-      m.re(11, 5, 10, 1, ton(U, 0.62));
+      const U = L.hut, U2 = ton(U, 1.22), U3 = ton(U, 0.7);
+      re(2, 4, 12, 2, U); re(3, 5, 10, 1, U3); re(4, 1, 8, 3, U); re(5, 1, 5, 1, U2); re(4, 3, 8, 1, U3);
     }
-    X.restore();
+    BX.drawImage(umriss(c, '#2c2430'), (d * FIG_FRAMES + fr) * FIG_W, 0, FIG_W, FIG_H);
   }
-  FIGUR_CACHE[key] = umriss(m.c, '#2c2430'); return FIGUR_CACHE[key];
+  FIGUR_CACHE[key] = blatt; return blatt;
 }
 
 const KAMPF_BG = {};
