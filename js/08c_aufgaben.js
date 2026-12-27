@@ -114,12 +114,21 @@ Object.assign(EXTRA_BILD, {
 }; }
 
 // ---------- Tagebuch: Seite Aufgaben ----------
-function aufgabenListe() { return AUFGABEN.filter(q => qStand(q) === 1).concat(AUFGABEN.filter(q => qStand(q) === 2)); }
+// Erledigtes ist zugeklappt, bis man den Knopf unter der Liste drueckt. Der Knopf ist immer der letzte Eintrag
+const aufgabenErledigt = () => AUFGABEN.filter(q => qStand(q) === 2);
+function aufgabenListe() { return SP.zeigErledigt ? aufgabenErledigt() : AUFGABEN.filter(q => qStand(q) === 1); }
+const aufgabenAb = (i, n) => Math.max(0, Math.min(n - 5, Math.min(i, n - 1) - 2));
 function maleAufgaben(i) {
-  const L = aufgabenListe(), da = AUFGABEN.filter(q => qStand(q) === 2).length; mb(pergament(286, 272, 73), 92, 20); mt('Erledigt ' + da + ' von ' + AUFGABEN.length, 8, 146, { g: 6, c: '#d8bc94' });
-  if (!L.length) { umbruch('Noch keine Aufgaben. Achte auf Leute mit einem gelben Fragezeichen über dem Kopf: Sie haben etwas für dich zu tun.', 124, 7).forEach((t, k) => tx(t, 101, 32 + k * 10, { g: 7, c: TINTE2 })); umbruch('Ein grünes Ausrufezeichen heißt: Hier kannst du etwas abgeben.', 124, 7).forEach((t, k) => tx(t, 101, 90 + k * 10, { g: 7, c: TINTE2 })); return; }
-  const ab = Math.max(0, Math.min(L.length - 6, i - 3)); L.slice(ab, ab + 6).forEach((q, k) => { const y = 21 + k * 20.5, an = ab + k === i, weg = qStand(q) === 2, v = SP.flags.verfolgt === q.id && !weg; mb(holzTafel(166, 38, an, k), 5, y); mt(passend(q.name, 68, 7), 17, y + 5, { g: 7, c: weg ? '#a08868' : an ? '#fff6d8' : '#e4caa2' }); ctx.fillStyle = weg ? '#5aa050' : q.fertig() ? '#7ae068' : v ? '#ffd04a' : '#6a4a34'; ctx.fillRect(10, y + 7, 4, 4); });
-  const q = L[i], weg = qStand(q) === 2; let y = 27; for (const t of umbruch(q.name, 124, 8)) { tx(t, 101, y, { fett: true, c: TINTE }); y += 10; } tx(passend(geberName(q) + ', ' + KARTEN[q.geber[0]].titel, 124, 6), 101, y + 1, { g: 6, c: TINTE2 }); strich(101, y + 11, 124); y += 16;
-  for (const t of umbruch(weg ? 'Erledigt. ' + (q.geheim ? 'Dabei hast du einen Ort gefunden, der auf keiner Karte stand.' : 'Gut gemacht.') : qText(q), 124, 7)) { tx(t, 101, y, { g: 7, c: weg ? '#3a7a3a' : TINTE }); y += 9.5; }
+  const L = aufgabenListe(), da = aufgabenErledigt().length, offen = AUFGABEN.filter(q => qStand(q) === 1).length, zeig = SP.zeigErledigt, P = (t, x, y, w, c) => { for (const z of umbruch(t, w, 7)) { tx(z, x, y, { g: 7, c }); y += 9.5; } return y; }; mb(pergament(286, 272, 73), 92, 20);
+  const ab = aufgabenAb(i, L.length); L.slice(ab, ab + 5).forEach((q, k) => { const y = 21 + k * 22, an = ab + k === i, weg = qStand(q) === 2, v = SP.flags.verfolgt === q.id && !weg; mb(holzTafel(166, 40, an, k), 5, y); mt(passend(q.name, 68, 7), 17, y + 5.5, { g: 7, c: weg ? '#b89c78' : an ? '#fff6d8' : '#e4caa2' }); ctx.fillStyle = weg ? '#5aa050' : q.fertig() ? '#7ae068' : v ? '#ffd04a' : '#6a4a34'; ctx.fillRect(10, y + 7.5, 4, 4); });
+  if (ab > 0) mt('▲', 86, 23, { a: 'right', g: 6, c: '#ffd890' }); if (ab + 5 < L.length) mt('▼', 86, 119, { a: 'right', g: 6, c: '#ffd890' }); if (!L.length) umbruch(zeig ? 'Noch nichts erledigt.' : 'Gerade ist nichts offen.', 78, 7).forEach((t, k) => mt(t, 10, 28 + k * 10, { g: 7, c: '#d8bc94' }));
+  { const an = i >= L.length; mb(holzTafel(166, 40, an, 7), 5, 135); mt(zeig ? 'Offene zeigen: ' + offen : 'Erledigte zeigen: ' + da, 46, 141, { a: 'center', g: 7, c: an ? '#fff6d8' : '#e4caa2' }); }
+  if (i >= L.length) {
+    tx('Aufgaben', 101, 27, { fett: true, c: TINTE }); strich(101, 38, 124); [['Offen', offen], ['Erledigt', da + ' von ' + AUFGABEN.length]].forEach((z, k) => { tx(z[0], 101, 42 + k * 10, { g: 7, c: TINTE2 }); tx(String(z[1]), 225, 42 + k * 10, { g: 7, a: 'right', c: TINTE }); });
+    const neu = {}; for (const q of AUFGABEN) if (!qStand(q) && q.ab() && warIn(q.geber[0])) neu[q.geber[0]] = (neu[q.geber[0]] || 0) + 1; const O = Object.keys(neu); tx('Hier braucht noch jemand Hilfe', 101, 67, { g: 6, c: TINTE2 }); if (!O.length) P('An den Orten, die du kennst, gibt es gerade keine neuen Aufgaben.', 101, 76, 124, TINTE); O.slice(0, 4).forEach((id, k) => { tx(passend(KARTEN[id].titel, 100, 7), 101, 76 + k * 9.5, { g: 7, c: TINTE }); tx(String(neu[id]), 225, 76 + k * 9.5, { g: 7, a: 'right', c: TINTE }); }); if (O.length > 4) tx('und an ' + (O.length - 4) + ' weiteren Orten', 101, 114, { g: 6, c: TINTE2 });
+    P('Gelbes ? über dem Kopf: neue Aufgabe. Grünes !: hier abgeben.', 101, 126, 124, TINTE2); return;
+  }
+  const q = L[i], weg = qStand(q) === 2, reif = !weg && q.fertig(); let y = 27; for (const t of umbruch(q.name, 124, 8)) { tx(t, 101, y, { fett: true, c: TINTE }); y += 10; } tx(passend(geberName(q) + ', ' + KARTEN[q.geber[0]].titel, 124, 6), 101, y + 1, { g: 6, c: TINTE2 }); strich(101, y + 11, 124); y += 16;
+  if (weg) P('Erledigt. ' + (q.geheim ? 'Dabei hast du einen Ort gefunden, der auf keiner Karte stand: ' + KARTEN[q.geheim].titel + '.' : 'Gut gemacht.'), 101, y, 124, '#3a7a3a'); else { if (reif && !q.dinge) y = P('Geschafft! Geh zurück und erzähl davon.', 101, y, 124, '#3a7a3a') + 3; P(qText(q), 101, y, 124, TINTE); }
   tx('Lohn', 101, 118, { g: 6, c: TINTE2 }); umbruch(lohnText(q), 124, 6).slice(0, 2).forEach((t, k) => tx(t, 101, 126 + k * 8, { g: 6, c: TINTE })); if (!weg) tx(SP.flags.verfolgt === q.id ? 'Stern auf der Karte: an' : 'A: Stern auf der Karte setzen', 226, 144, { g: 6, a: 'right', c: '#b0402e' });
 }

@@ -37,7 +37,7 @@ function ton(midi, dauer, art, laut) {
 function klick() { ton(84, 0.05, 'square', 0.04); }
 function lied(id) {
   if (liedId === id) return; liedId = id; liedSchritt = 0; if (liedZeit) clearTimeout(liedZeit);
-  const tick = () => { const L = LIEDER[liedId]; if (!L) return; const i = liedSchritt % L.n.length; if (L.einmal && liedSchritt >= L.n.length) return; if (L.n[i]) ton(L.n[i], L.t / 1000 * 1.8, 'square', 0.035); if (L.b && i % 8 === 0) ton(L.b[(i / 8) % L.b.length], L.t / 1000 * 7, 'triangle', 0.07); liedSchritt++; liedZeit = setTimeout(tick, L.t); };
+  const tick = () => { const L = LIEDER[liedId]; if (!L) return; const i = liedSchritt % L.n.length; if (L.einmal && liedSchritt >= L.n.length) return; if (L.n[i] && OPT.musik) ton(L.n[i], L.t / 1000 * 1.8, 'square', 0.035); if (L.b && i % 8 === 0 && OPT.musik) ton(L.b[(i / 8) % L.b.length], L.t / 1000 * 7, 'triangle', 0.07); liedSchritt++; liedZeit = setTimeout(tick, L.t); };
   tick();
 }
 
@@ -83,7 +83,7 @@ function sag(text, o) {
   let s = 0, z = 0; const lang = () => seiten[s].join('').length;
   return fenster({
     merk: 'text:' + String(text).slice(0, 60),
-    zeichne() { z += 1.2; kasten(0, 116, 240, 44); if (o.wer) { kasten(4, 104, breite(o.wer, 7) + 12, 14, { c: '#fff7e6' }); tx(o.wer, 10, 107, { g: 7, c: '#8a4a2a' }); } let n = Math.floor(z); for (let i = 0; i < seiten[s].length; i++) { const t = seiten[s][i].slice(0, Math.max(0, n)); n -= seiten[s][i].length; tx(t, 9, 122 + i * 11.5); } if (z >= lang() && (bildNr >> 4) % 2) { ctx.fillStyle = '#c85040'; ctx.fillRect(226, 150, 5, 2); ctx.fillRect(227, 152, 3, 1); ctx.fillRect(228, 153, 1, 1); } },
+    zeichne() { z += TEXTTEMPO[OPT.text][1]; kasten(0, 116, 240, 44); if (o.wer) { kasten(4, 104, breite(o.wer, 7) + 12, 14, { c: '#fff7e6' }); tx(o.wer, 10, 107, { g: 7, c: '#8a4a2a' }); } let n = Math.floor(z); for (let i = 0; i < seiten[s].length; i++) { const t = seiten[s][i].slice(0, Math.max(0, n)); n -= seiten[s][i].length; tx(t, 9, 122 + i * 11.5); } if (z >= lang() && (bildNr >> 4) % 2) { ctx.fillStyle = '#c85040'; ctx.fillRect(226, 150, 5, 2); ctx.fillRect(227, 152, 3, 1); ctx.fillRect(228, 153, 1, 1); } },
     taste(k) { if (k !== 'a' && k !== 'b') return; if (z < lang()) { z = 999; return; } klick(); if (s < seiten.length - 1) { s++; z = 0; } else this.fertig(); },
   });
 }
@@ -146,7 +146,7 @@ function laden() {
   return lokal;
 }
 function gib(item, n) { SP.beutel[item] = (SP.beutel[item] || 0) + (n || 1); if (SP.beutel[item] <= 0) delete SP.beutel[item]; }
-function heileTeam() { for (const k of SP.team) { k.rest = {}; k.kp = maxKP(k); k.zustand = null; for (const a of k.att) a.e = ATTACKEN[a.id] ? ATTACKEN[a.id].einsaetze : 10; } }
+function heileTeam() { for (const k of SP.team.concat(SP.gehege)) { k.rest = {}; k.kp = maxKP(k); k.zustand = null; for (const a of k.att) a.e = ATTACKEN[a.id] ? ATTACKEN[a.id].einsaetze : 10; } }
 function nacht() { const f = (SP.zeit % 2400) / 2400; return f >= 0.65 && f < 0.95; }
 function ersterFitter() { return SP.team.find(k => k.kp > 0); }
 
@@ -344,18 +344,7 @@ const EREIGNIS = {
   async rasthaus() {
     await rede('Willkommen im Rasthaus. Ruht euch aus, das kostet nichts.', 'Wirtin');
     heileTeam(); SP.rast = { karte: W.karte.id, x: 4, y: 3 }; for (const m of [60, 64, 67, 72]) { ton(m, 0.25, 'triangle', 0.08); await pause(9); }
-    await rede('So. Alle wieder munter. Komm gut weiter!', 'Wirtin');
-  },
-  async kraemer() {
-    await rede('Siegel, Tee und Sud. Was darf es sein?', 'Krämer');
-    const waren = ['siegel', 'heiltee', 'kraeutersud', 'klartee', 'weckwurz']; if (SP.zeichen.length) waren.splice(1, 0, 'silbersiegel'); if (SP.flags.stufen_da) waren.splice(waren.indexOf('kraeutersud') + 1, 0, 'starksud'); if (SP.flags.tief_da) waren.splice(2, 0, 'goldsiegel');
-    for (; ;) {
-      const i = await wahl(waren.map(id => ({ text: ITEMS[id].name, rechts: ITEMS[id].preis + ' M' })).concat([{ text: 'Fertig' }]), { x: 96, y: 8, w: 140, titel: 'Geld: ' + SP.geld + ' M', info(n) { if (waren[n]) { kasten(0, 116, 240, 44); umbruch(ITEMS[waren[n]].text, 222).forEach((z, q) => tx(z, 9, 122 + q * 11.5)); tx('Im Beutel: ' + (SP.beutel[waren[n]] || 0), 9, 146, { g: 7, c: '#6a5a4a' }); } } });
-      if (i < 0 || i >= waren.length) break;
-      const it = ITEMS[waren[i]]; if (SP.geld < it.preis) { await rede('Dafür reicht dein Geld nicht.', 'Krämer'); continue; }
-      SP.geld -= it.preis; gib(waren[i], 1); ton(84, 0.08, 'square', 0.05);
-    }
-    await rede('Beehre mich bald wieder.', 'Krämer');
+    await rede('So. Alle wieder munter' + (SP.gehege.length ? ', auch die im Gehege' : '') + '. Komm gut weiter!', 'Wirtin');
   },
   async pflanze(x) {
     if (SP.flags.halle1_offen) return sag('Die Pflanze wiegt sich wach hin und her.');
@@ -395,8 +384,8 @@ async function titel() {
     if (stand && !(await frage('Der alte Spielstand wird dabei überschrieben. Neu anfangen?'))) continue;
     await rede(['Vor langer Zeit hat die Welt etwas vergessen. Mit Absicht.', 'Jede Kreatur trägt einen Rest davon in sich. Wer sie bindet und in die Chronik schreibt, holt ein Stück zurück.', 'Die einen nennen das Forschung. Die anderen eine Riesendummheit.']);
     await sag('Wie heißt du?');
-    const namen = ['Mika', 'Runa', 'Tavi', 'Enna', 'Koro', 'Lio', 'Suri', 'Jaro'], n = await wahl(namen, { x: 60, y: 30, w: 120, spalten: 2, ab: false });
-    SP = neuerStand(namen[n]); break;
+    const namen = ['Mika', 'Runa', 'Tavi', 'Enna', 'Koro', 'Lio', 'Suri', 'Jaro'], n = await wahl(namen.concat(['Eigener Name']), { x: 56, y: 30, w: 128, spalten: 2, ab: false }); let name = namen[n]; if (!name) { name = await namensFeld('Wie heißt du?', '', 10); if (!name) continue; }
+    SP = neuerStand(name); break;
   }
   modus = 'welt'; ladeKarte(SP.karte, SP.x, SP.y, SP.dir);
   if (!SP.flags.intro) { SP.flags.intro = 1; ereignis(() => rede(['Guten Morgen, ' + SP.name + '!', 'Ilva ist im Dorf. Ihr Zelt steht im Osten von Wurzelheim. Sie hat nach dir gefragt.'], 'Mama')); }

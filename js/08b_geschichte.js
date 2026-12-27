@@ -40,7 +40,8 @@ function zielHier() { const moor = ['irrweg', 'stelzenried', 'schilfsee', 'altri
 // ---------- Tagebuch: Ziel, Seiten, Briefe ----------
 const TAGEBUCH = ['Ziel', 'Aufgaben', 'Seiten', 'Briefe'];
 async function tagebuchMenue() {
-  const ZL = ZIELE.filter(z => z.da()); let r = 0, i = Math.max(0, SEITEN.findIndex(s => s.da())), a = 0, v = Math.max(0, ZL.length - 2); { const o = ZL.findIndex(schrittVon); if (o >= 0) v = Math.min(v, Math.max(0, o)); const q = ZL.indexOf(ZIELE[{ moor: 1, stufen: 2, tief: 3, kueste: 4 }[(KARTEN[ortAussen(W.karte.id)] || {}).region]]); if (q >= 0) v = Math.max(0, Math.min(ZL.length - 2, q)); }
+  const alle = () => ZIELE.filter(z => z.da()), zuL = () => { const f = alle().filter(z => !schrittVon(z)), o = alle().filter(schrittVon); return SP.zeigErledigt ? f : o; }; let ZL = zuL(), r = 0, i = Math.max(0, SEITEN.findIndex(s => s.da())), a = 0, v = 0; if (!ZL.length && !SP.zeigErledigt && alle().length) ZL = []; { const q = ZL.indexOf(ZIELE[{ moor: 1, stufen: 2, tief: 3, kueste: 4 }[(KARTEN[ortAussen(W.karte.id)] || {}).region] || 0]); if (q > 0) v = Math.max(0, Math.min(ZL.length - 2, q)); }
+  const umschalten = () => { SP.zeigErledigt = !SP.zeigErledigt; ZL = zuL(); v = 0; a = 0; klick(); };
   for (; ;) {
     const was = await fenster({
       merk: 'tagebuch', zeiger() { return r * 10 + i; },
@@ -48,13 +49,13 @@ async function tagebuchMenue() {
         mb(holzGrund(3), 0, 0); mt('Tagebuch', 8, 4, { fett: true }); reiter(TAGEBUCH, r, 72, 3, 39);
         if (r === 0) {
           mb(pergament(460, 272, 71), 5, 20); let y = 26;
-          if (v > 0) tx('▲', 224, 24, { g: 6, c: '#b0402e' }); if (v + 2 < ZL.length) tx('▼', 224, 146, { g: 6, c: '#b0402e' }); if (ZL.length < 2) tx('Weiter im Süden liegt noch mehr. Sehr viel mehr.', 14, 93, { g: 7, c: TINTE2 });
+          if (v > 0) tx('▲', 224, 24, { g: 6, c: '#b0402e' }); if (v + 2 < ZL.length) tx('▼', 224, 146, { g: 6, c: '#b0402e' }); if (!ZL.length) tx(SP.zeigErledigt ? 'Noch ist kein Ziel ganz geschafft.' : 'Alles geschafft! Mehr Ziele gibt es gerade nicht.', 14, 30, { g: 7, c: TINTE2 }); if (!SP.zeigErledigt && ZL.length === 1 && alle().length < 3) tx('Weiter im Süden liegt noch mehr. Sehr viel mehr.', 14, 93, { g: 7, c: TINTE2 }); if (SP.zeigErledigt || alle().some(z => !schrittVon(z))) tx(SP.zeigErledigt ? 'A: offene Ziele zeigen (' + alle().filter(schrittVon).length + ')' : 'A: erledigte Ziele zeigen (' + alle().filter(z => !schrittVon(z)).length + ')', 14, 146, { g: 6, c: '#b0402e' });
           for (const z of ZL.slice(v, v + 2)) {
             const s = schrittVon(z), n = z.schritte.filter(q => q.ok()).length; tx(z.name, 14, y, { fett: true, c: TINTE });
             z.schritte.forEach((q, k) => { const x = 222 - (z.schritte.length - k) * 9; ctx.fillStyle = '#6a4426'; ctx.fillRect(x, y + 1, 7, 7); ctx.fillStyle = q.ok() ? '#5aa050' : q === s ? '#ffd04a' : '#e8d8b0'; ctx.fillRect(x + 1, y + 2, 5, 5); });
             strich(14, y + 12, 210); umbruch(s ? satzVon(s) : z.fertig, 206, 7).slice(0, 4).forEach((t, k) => tx(t, 14, y + 16 + k * 10, { g: 7, c: s ? TINTE : '#3a7a3a' })); y += 63;
           }
-        } else if (r === 1) maleAufgaben(Math.min(a, Math.max(0, aufgabenListe().length - 1))); else if (r === 2) {
+        } else if (r === 1) maleAufgaben(Math.min(a, aufgabenListe().length)); else if (r === 2) {
           mb(pergament(300, 272, 72), 85, 20);
           SEITEN.forEach((s, k) => { const y = 21 + k * 26.5, an = k === i; mb(holzTafel(152, 48, an, k), 5, y); mt('Seite ' + (k + 1), 12, y + 3, { g: 7, c: an ? '#fff6d8' : '#e4caa2' }); mt(s.da() ? s.ort : 'fehlt', 12, y + 12, { g: 6, c: s.da() ? '#ffd890' : '#a08868' }); });
           const s = SEITEN[i]; tx('Das Versprechen', 94, 27, { fett: true, c: TINTE }); strich(94, 39, 132); let y = 43;
@@ -65,15 +66,15 @@ async function tagebuchMenue() {
       },
       tipp(px, py) {
         const n = reiterBei(px, py, 4, 72, 3, 39); if (n >= 0) { klick(); if (n === 3) return this.fertig('briefe'); r = n; return; }
-        if (r === 0) return this.taste(py < 84 ? 'up' : 'down');
-        if (r === 1) { const L = aufgabenListe().length, ab = Math.max(0, Math.min(L - 6, a - 3)), q = ab + Math.floor((py - 21) / 20.5); if (px < 90 && py >= 21 && q < L && q < ab + 6) { a = q; klick(); } else if (px >= 92) this.taste('a'); }
+        if (r === 0) return this.taste(py > 142 && px < 180 ? 'a' : py < 84 ? 'up' : 'down');
+        if (r === 1) { const L = aufgabenListe().length, ab = aufgabenAb(a, L), q = ab + Math.floor((py - 21) / 22); if (px < 90 && py >= 134) return umschalten(); if (px < 90 && py >= 21 && q < L && q < ab + 5) { a = q; klick(); } else if (px >= 92 && a < L) this.taste('a'); }
         else if (r === 2 && px < 82 && py >= 21) { const q = Math.floor((py - 21) / 26.5); if (q < 5) { i = q; klick(); } }
       },
       taste(k) {
         const L = aufgabenListe(), hoch = k === 'up', runter = k === 'down'; if (k === 'b' || k === 'm') return this.fertig(null);
         if (k === 'left') { if (r > 0) { r--; klick(); } } else if (k === 'right') { klick(); if (r === 2) return this.fertig('briefe'); r++; }
-        else if (hoch || runter) { if (r === 0) { v = Math.max(0, Math.min(ZL.length - 2, v + (hoch ? -1 : 1))); klick(); } else if (r === 1 && L.length) { a = (Math.min(a, L.length - 1) + (hoch ? L.length - 1 : 1)) % L.length; klick(); } else if (r === 2) { i = (i + (hoch ? 4 : 1)) % 5; klick(); } }
-        else if (k === 'a') { if (r === 1 && L[a] && SP.flags['q_' + L[a].id] === 1) { SP.flags.verfolgt = SP.flags.verfolgt === L[a].id ? 0 : L[a].id; ton(79, 0.1, 'square', 0.05); } else if (r === 0) { klick(); r = 1; } }
+        else if (hoch || runter) { if (r === 0) { v = Math.max(0, Math.min(ZL.length - 2, v + (hoch ? -1 : 1))); klick(); } else if (r === 1) { const z = L.length + 1; a = (Math.min(a, L.length) + (hoch ? z - 1 : 1)) % z; klick(); } else if (r === 2) { i = (i + (hoch ? 4 : 1)) % 5; klick(); } }
+        else if (k === 'a') { if (r === 0 || (r === 1 && a >= L.length)) umschalten(); else if (r === 1 && L[a] && SP.flags['q_' + L[a].id] === 1) { SP.flags.verfolgt = SP.flags.verfolgt === L[a].id ? 0 : L[a].id; ton(79, 0.1, 'square', 0.05); } }
       },
     });
     if (was !== 'briefe') return; await briefMenue();
