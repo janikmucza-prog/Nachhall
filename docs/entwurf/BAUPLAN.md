@@ -238,3 +238,18 @@ RAND BESTÄTIGT (Nutzer, nach den Bildern von haus_t2, haus_g1, haus_g2: „ja, 
 ## TESTTEMPO (Wunsch des Nutzers, 27.12.2026: Testläufe schneller)
 Beim Durchspielen schneller.js aus dem Scratchpad einbinden (malt nur jedes 8. Bild). Lange Läufe in Teile von höchstens drei Minuten schneiden und von gespeicherten Ständen aus zwei Teile gleichzeitig laufen lassen. Nach jedem Teil sofort auswerten. Zum Schluss je Biotop eine Stichprobe mit echter Bildschleife in normalem Tempo.
 Wenn ein Fehler nur mit schneller.js auftritt, mit MAL_JEDES = 1 gegenprüfen. Am Spiel selbst ändert sich nichts.
+
+## ENTSCHEIDUNGEN DES NUTZERS (27.12.2026, etwa 15:30 UTC)
+- Stufenland/Tieflicht dürfen als Fassung 20 auf main, sobald alles grün ist (gilt nur für diese Fassung).
+- Drehscheibenhof: Randfelder schließen, damit die Scheibe nötig ist.
+- Granita bleibt so stark, wie sie ist.
+- Fundhafen: noch offen, der Nutzer wollte erst ein Bild sehen.
+
+## NACHTRAG STÄDTE (Nutzer, 27.12.2026, nach dem Vergleich mit HeartGold)
+Wortlaut: „so viel Platz … an sich schön … Sorge das es im Spiel dann so leer wirkt, zurückbauen würde ich nichts, aber Wahrzeichen machen schon Sinn … unsere Städte sehen nicht so richtig wie Städte aus“.
+- Nichts zurückbauen: alle vorhandenen Häuser und Dinge bleiben.
+- In der Spielsicht (15 x 10 Felder) zeigt fast jeder Ausschnitt nur ein Haus und viel Boden (Beleg: hf.png, Hohenfrost). Ziel: je Ausschnitt mindestens zwei bis drei Bauten oder eine geschlossene Kante aus Mauer, Zaun, Hecke, Marktstand.
+- Lücken mit schlichten Reihenhäusern des Landes füllen (Seite an Seite, gemeinsame Wände, Torbögen, Durchgänge, Innenhöfe), Pflaster mit Bordsteinen statt Wiese oder Schnee zwischen den Häusern, Straßen mit klaren Kanten, ein richtiger Platz, Gassen von 1 bis 2 Feldern.
+- Je Stadt genau ein Wahrzeichen, etwa doppelt so hoch wie jedes andere Haus, von weitem zu sehen.
+- Grenze bleibt: höchstens 3 bis 4 Leute je Ausschnitt; dafür Bewegung durch Rauch, Fahnen, Wasser, Tiere.
+- Zuerst Muster in EINER Stadt (Hohenfrost), Bilder zeigen, dann die übrigen drei. Dörfer bleiben locker und ruhig.
