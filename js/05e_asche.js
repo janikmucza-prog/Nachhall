@@ -46,7 +46,7 @@ Object.assign(GEBIETE_MEHR, {
     wesen: { zahl: 8, arten: [['Kneifzang', 41, 42, 26], ['Tortugar', 41, 43, 20], ['Glutmolch', 41, 42, 18], ['Spiralon', 41, 43, 14], ['Haubenzahn', 42, 43, 12], ['Bleicholm', 42, 43, 12, 'nacht'], ['Reißkiefer', 43, 43, 5, 'selten']] },
     marken: {
       α: { an: 'russheim', marke: 'β' }, β: { an: 'lavafurt', marke: 'γ', wenn: 'asche_tunnel', sonst: 'ascheTunnelZu' }, κ: { kletter: 1, grund: '.' },
-      a: { extra: 'aschehaufen', event: 'ascheFunzel' },
+      a: { extra: 'aschehaufen', event: 'ascheKokel' },
       1: { item: 'goldsiegel', n: 2, text: 'In der Felsnische liegen zwei Goldsiegel. Jemand hat sie vor der Flut gerettet und dann vergessen, wo oben ist.' },
       2: { item: 'starksud', text: 'Eine Flasche im schwarzen Sand. Keine Post, nur Sud. Auch gut.' },
       3: { item: 'glutkern', text: 'Wo die Lava ins Meer läuft, liegt etwas Rundes und hustet Dampf.' },
@@ -348,7 +348,7 @@ Object.assign(GEBIETE_MEHR, {
     '###..==.....ggg....gggg###',
     '####.===....gg..c..ggg####',
     '#####.====...g.....ggg####',
-    '######.====..gg....gg#####',
+    '######.====..gg...ggg#####',
     '#######..==..ggggggg######',
     '########.....ggggg########',
     '########.....g############',

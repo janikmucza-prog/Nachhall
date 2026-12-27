@@ -7,7 +7,7 @@
 // Aussehen und Regeln der Wege stehen in js/08i_heide.js. Dort sind auch Felder nach Koordinaten eingetragen
 // (Lerchen, Mohninseln, Windgassen, Scheuchen). Wer hier etwas verschiebt, schaut dort nach.
 // ===================================================================
-Object.assign(LOOK, { heide_alma: { haar: '#8a5a34', hemd: '#6a8a4a', hose: '#5a4630', lang: true, hut: '#d8b45a' }, heide_martje: { haar: '#d8d0c0', hemd: '#2f5c7a', hose: '#28384a', lang: true, hut: '#24405a' }, heide_enna: { haar: '#e8b04a', hemd: '#f2ead6', hose: '#a8543a', lang: true }, heide_fine: { haar: '#b04a2a', hemd: '#e07a4a', hose: '#4a6a8a' }, heide_mohnika: { haar: '#6a4a5a', hemd: '#b83a3a', hose: '#4a5a34', lang: true, hut: '#f0dca8' } });
+Object.assign(LOOK, { heide_swidde: { haar: '#e0dcd0', hemd: '#24304e', hose: '#20242e', hut: '#e8e4d8' }, heide_alma: { haar: '#8a5a34', hemd: '#6a8a4a', hose: '#5a4630', lang: true, hut: '#d8b45a' }, heide_martje: { haar: '#d8d0c0', hemd: '#2f5c7a', hose: '#28384a', lang: true, hut: '#24405a' }, heide_enna: { haar: '#e8b04a', hemd: '#f2ead6', hose: '#a8543a', lang: true }, heide_fine: { haar: '#b04a2a', hemd: '#e07a4a', hose: '#4a6a8a' }, heide_mohnika: { haar: '#6a4a5a', hemd: '#b83a3a', hose: '#4a5a34', lang: true, hut: '#f0dca8' } });
 Object.assign(GEBIETE_MEHR, {
   // Hohlweg in einer weichen Schlinge zwischen Kornwänden. Lerchen steigen auf und verraten, wo etwas liegt.
   lerchenweg: { titel: 'Lerchenweg', region: 'heide', musik: 'heide', z: [
@@ -83,7 +83,7 @@ Object.assign(GEBIETE_MEHR, {
     marken: { α: { an: 'windallee', marke: 'β' }, β: { an: 'grosswinden', marke: 'α' }, γ: { an: 'scheuchenfeld', marke: 'α' },
       δ: { figur: 'Treidler Jonte', look: 'handwerker', dir: 2, sicht: 4, kampf: kf([['Holzzahn', 13], ['Knuff', 13]], 420, 'Ich ziehe Kähne. Es kommt aber seit Jahren keiner. Also ziehe ich eben dich in einen Kampf!', 'Schwerer als ein Kahn. Respekt.') },
       ε: { figur: 'Anglerin Hedda', look: 'fischer', dir: 2, sicht: 4, kampf: kf([['Plansch', 12], ['Gründel', 13]], 380, 'Psst. Er beißt gleich. Er beißt seit 1. März gleich. Gut, dann kämpfen wir so lange.', 'Er hat gebissen! Genau eben! Und ich habe NICHT HINGESEHEN!') },
-      ζ: { figur: 'Kahnkapitän a. D. Swidde', look: 'kapitaen', dir: 3, sicht: 3, kampf: kf([['Glubsch', 13], ['Teichkeim', 13], ['Schuppmaul', 14]], 460, 'Mein Schiff liegt im Hafen. Seit elf Jahren. Ich bin trotzdem im Dienst!', 'Das Schiff geht zuletzt unter. Also nach mir.') },
+      ζ: { figur: 'Kahnkapitän a. D. Swidde', look: 'heide_swidde', dir: 3, sicht: 3, kampf: kf([['Glubsch', 13], ['Teichkeim', 13], ['Schuppmaul', 14]], 460, 'Mein Schiff liegt im Hafen. Seit elf Jahren. Ich bin trotzdem im Dienst!', 'Das Schiff geht zuletzt unter. Also nach mir.') },
       η: { figur: 'Schleusenwärterin Martje', id: 'heide_martje', look: 'heide_martje', dir: 0, fn: 'heideMartje' },
       λ: { extra: 'heidekurbel', event: 'heideKurbelA' }, τ: { extra: 'heidekurbel', event: 'heideKurbelC' }, φ: { extra: 'heidekurbel', event: 'heideKurbelB' }, χ: { extra: 'heidekurbel', event: 'heideKurbelB' }, σ: { extra: 'heideschuetz', event: 'heideSchuetz' }, ψ: { extra: 'heidestange', event: 'heideStange' },
       ν: { item: 'flutperle', n: 1, text: 'Im Uferkorn liegt etwas Rundes, das nach Regen klingt.' }, ρ: { item: 'goldsiegel', n: 1, text: 'Oben auf der alten Ladekante liegt ein Goldsiegel. Fracht, die niemand abgeholt hat.' }, π: { item: 'kraeutersud', n: 2, text: 'Zwei Flaschen im Kühlfach des Treidlers. Das Kühlfach ist der Schatten.' }, μ: { kletter: 1 } },
@@ -130,10 +130,10 @@ Object.assign(GEBIETE_MEHR, {
     '||||||||||||||||||||||||', '||||||||||||||||||||||||', '||S_______________||||||', '||________________|||β||',
     '||~~~~~~~~~~~~~~~~|||_||', '||~~~~~~~~~~~~~~~~_____|', '|~~~~~~~~~~~~~~~~~___ζ_|', '|_____~~~~~~~~~~~~_____|',
     '|__δ___~~~~~~~~~~~~LLL~|', '|_ε____~~~~~~~~~~~~___~|', '|~LLL~~~~~~~~~~~~~____||', '|____~~~~~~~~~~~,,____||',
-    '|_____,,________,,,,_|||', '|_________γ______,,__|||', '|_S___________________||', '||___η__________,,__||||',
+    '|_____,,________,,,,_|||', '|___________γ____,,__|||', '|_S___________________||', '||___η__________,,__||||',
     '||||||||α|||||||||||||||'],
     netz: [[[5, 14], [3, 2]], [[4, 3], [10, 13]], [[9, 3], [5, 7]], [[13, 3], [18, 7]]],      // Sackaufzug und Rutschen, Anfang und Ende
-    marken: { α: { innen: 'muehle1' }, β: { innen: 'muehle3' }, δ: { extra: 'gmklappe', event: 'gmKlappe' }, γ: { figur: 'Leiser mit Besen', look: 'leise', dir: 0, sicht: 3, kampf: Object.assign(kf([['Mucks', 15], ['Fädel', 15]], 580, 'Ich fege hier. Spuren, Mehl, Erinnerungen. Heb mal die Füße!', 'Jetzt ist es NOCH staubiger.'), { name: 'Ein Leiser mit Besen' }) },
+    marken: { α: { innen: 'muehle1' }, β: { innen: 'muehle3' }, δ: { extra: 'gmklappe', event: 'gmKlappe' }, γ: { figur: 'Leiser mit Besen', look: 'leise', dir: 2, sicht: 3, kampf: Object.assign(kf([['Mucks', 15], ['Fädel', 15]], 580, 'Ich fege hier. Spuren, Mehl, Erinnerungen. Heb mal die Füße!', 'Jetzt ist es NOCH staubiger.'), { name: 'Ein Leiser mit Besen' }) },
       ε: { item: 'silbersiegel', n: 2, text: 'Auf dem Zwischenboden liegen zwei Silbersiegel im Staub. Müllers Notgroschen.' }, ζ: { item: 'weckwurz', n: 1, text: 'Eine Weckwurz, trocken gelagert. Für müde Müller.' }, η: { extra: 'gmaufzug', event: 'gmAufzug' } },
     schildtext: ['OBERBODEN. Drei Rutschen: links für Roggen, Mitte für Hafer, rechts für Weizen. Und für Lehrlinge.', 'MÜLLERSREGEL ZWEI. Hinauf mit dem Sackaufzug. Hinunter, wie es dir gefällt.'],
     wesen: { zahl: 5, arten: [['Husch', 14, 16, 22], ['Fädel', 14, 16, 18], ['Funzel', 14, 16, 16], ['Mucks', 14, 16, 14], ['Rostfleck', 15, 16, 5, 'selten']] } },
@@ -151,7 +151,7 @@ Object.assign(GEBIETE_MEHR, {
     '~~~~~~~~~~~~~~~~~~~~~~~~~', '~~~~~~~~~~~~_~~~~~~~~~~~~', '~~~~~~~~~~~_ν_~~~~~~~~~~~', '~~~~~~~~~~~___~~~~~~~~~~~',
     '~~~~~~~~~~~___~~~~~~~~~~~', '~~~~~~~~~~~k__~~~~~~~~~~~', '~~~~~~~~~~~___~~~~~~~~~~~', '~~~~~~~~~~~___~~~~~~~~~~~',
     '~~~~~~~~~~_____~~~~~~~~~~', '~~~~~~~~~_______~~~~~~~~~', '~~_______k_____________~~', '~_ξ___________________μ_~',
-    '~~___k_________________~~', '~~~~~~~~~___α___~~~~~~~~~', '~~~~~~~~~~_____~~~~~~~~~~', '~~~~~~~~~~~___~~~~~~~~~~~',
+    '~~___k_________________~~', '~~~~~~~~~_α_____~~~~~~~~~', '~~~~~~~~~~_____~~~~~~~~~~', '~~~~~~~~~~~___~~~~~~~~~~~',
     '~~~~~~~~~~~___~~~~~~~~~~~', '~~~~~~~~~~~k__~~~~~~~~~~~', '~~~~~~~~~~~___~~~~~~~~~~~', '~~~~~~~~~~~___~~~~~~~~~~~',
     '~~~~~~~~~~~_ρ_~~~~~~~~~~~', '~~~~~~~~~~~~_~~~~~~~~~~~~', '~~~~~~~~~~~~~~~~~~~~~~~~~'],
     marken: { α: { innen: 'muehle3' }, ν: { extra: 'gmwinde', event: 'gmWinde' }, ρ: { extra: 'gmwinde', event: 'gmWinde' }, ξ: { extra: 'gmwinde', event: 'gmWinde' }, μ: { extra: 'gmwinde', event: 'gmWinde' } } },
@@ -160,9 +160,9 @@ Object.assign(GEBIETE_MEHR, {
   ernteglueck: { titel: 'Ernteglück', region: 'heide', musik: 'heide', geheim: true, z: [
     '#######################', '#######################', '#######################', '######...#####....#####',
     '####.,,,,.###.,,η,.####', '####,,ε,,,.#..,,,,,.###', '####,,,,,,.#..,,,,,.###', '####.,,==..#..==,,.####',
-    '####....===..==....####', '######....=δ==....#####', '######....====....#####', '####....==.=.==....####',
-    '####.,,==..=..==,,,.###', '####,,,=,,.=..,=,,,.###', '####.,,,,,.=..,,ζ,,####', '####..,,,..=#.,,,,.####',
-    '######...##==S....#####', '############α##########', '#######################', '#######################'],
+    '####....===..==....####', '######....=δ==....#####', '######....====....#####', '####....====.==....####',
+    '####.,,==..=..==,,,.###', '####,,,=,,.=..,=,,,.###', '####.,,,,,S=α.,,ζ,,####', '####..,,,..==.,,,,.####',
+    '######...##=.#....#####', '#######################', '#######################', '#######################'],
     marken: { α: { extra: 'heidebett', event: 'heideErwachen' }, δ: { extra: 'heideklee', event: 'heideKlee' }, ε: { item: 'goldsiegel', n: 2, text: 'Unter den blauen Blüten liegen zwei Goldsiegel. Sie sind warm wie frisches Brot.' }, ζ: { item: 'glutkern', n: 1, text: 'Ein Glutkern, rund und reif. Er wächst hier offenbar an Sträuchern.' }, η: { figur: 'Jemand mit Strohhut', look: 'opa', dir: 0, text: ['Ich habe mich 19 Jahre lang totgearbeitet. Dann habe ich mich hierhin gelegt.', 'Keine Sorge, ich schlafe bloß. Wenn du drüben Mohnika siehst: Das Essen kann sie wegstellen.'] } },
     schildtext: ['ERNTEGLÜCK. Hier ist immer der Abend nach der Ernte. Alle sind satt. Keiner hat Rückenschmerzen.'],
     wesen: { zahl: 9, arten: [['Nektaria', 13, 15, 20], ['Florabell', 13, 15, 20], ['Honigtatz', 14, 16, 16], ['Schirmflug', 14, 16, 16], ['Prunkrad', 15, 17, 8, 'selten']] } },

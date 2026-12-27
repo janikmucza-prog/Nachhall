@@ -213,3 +213,8 @@ Folgen für uns:
 - Rat der Hüter: Sitze und Aufstellung für ALLE neun Hüter und die Meister prüfen, auch für Lotte Lenz.
 - Level: Küste 33 bis 39, Rat ab 41. Flimmersand 33 bis 41 und Aschenland 41 bis 50 müssen dazu passen, der Rat bleibt die letzte Herausforderung.
 - Alte Spielstände laufen weiter, nichts Gebautes geht verloren.
+
+## NACHTRAG FLIMMERSAND (aus dem Bericht der Wege)
+- Tausendtor: nach `fs_fertig` stehen Gleich und seine Karawane dort (Aussehen „karawane“ in 05e_sand.js), das letzte Ziel schickt dorthin.
+- Tageszeit steht in region 'sand' bis `fs_fertig` auf Mittag, auch in Tausendtor und Siebenbrunn: ist gewollt, die Leute dort sollen darüber reden.
+- Odilas Antwort auf `karte_sand` ist ungeprüft. schnelltest O meldete im gemeinsamen Ordner „archiv: false“ (Korb im Archiv, Flag archiv2): Ursache suchen.
