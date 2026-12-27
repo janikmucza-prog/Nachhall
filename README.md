@@ -35,7 +35,7 @@ Die 330 Attacken, die Typentabelle, die Chroniktexte, die Dialoge und Ilvas Brie
 
 ## Testen
 
-Hallen und Wegkünste sind in `docs/hallen.md` beschrieben.
+Hallen und Wegkünste sind in `docs/hallen.md` beschrieben. Wer ein neues Biotop baut, beginnt mit `docs/biotop_bauen.md`.
 
 `python3 tools/schnelltest.py` treibt das Spiel Bild für Bild an und prüft Entwicklung, Binden, Halle, Niederlage, Speichern, Trainer, Krämer, jeden Baustein der Attacken, Briefe und Leute sowie Zufallstasten auf allen Karten. `node tools/lerntest.js` prüft die Lernlisten, `node tools/inhalte.js --pruefe` den Stand von `js/00_inhalte.js`. `python3 tools/spieltest.py` spielt den Anfang im echten Tempo und legt Bilder in `shots/` ab. Beide brauchen Python mit Playwright und Chrome.
 
