@@ -5,12 +5,12 @@
 // ===================================================================
 const HALLEN_KARTEN = {
   // ---------- Hallen. Zeichen: 1 bis 9 stehen in "marken" ----------
-  halle_kraft: { titel: 'Halle der Wurzelringer', tempel: 2, z: [
+  halle_kraft: { titel: 'Bertas Ringstube', tempel: 2, z: [
     '|||||||||||||||', '|c___________c|', '|_____________|', '|||||||K|||||||', '|_____________|', '|_____|||_____|', '|_:_________9_|', '|___|||_|||___|', '|_|:|____:|_|_|', '|_____________|', '|||||||m|||||||', '|||||||||||||||'],
     aus: ['wurzelheim', 13, 17], tuer: [[7, 3]], bloecke: [[3, 6], [7, 6], [8, 8]],
     marken: { 9: { extra: 'hebel', event: 'hallenHebel' } },
     figuren: [{ id: 'baumstark', x: 7, y: 1, look: 'baeuerin', dir: 0, fn: 'baumstark', name: 'Berta Baumstark' }, { id: 'schueler_k', x: 2, y: 2, look: 'handwerker', dir: 3, sicht: 6, name: 'Ringer Paul Plumps', kampf: { name: 'Ringer Paul Plumps', team: [['Taps', 11], ['Knuff', 11]], geld: 260, vor: 'Hier wird gerungen! Mit Kreaturen. Und mit sich selbst. Ich verliere meistens gegen mich.', nach: 'Plumps. Darum heiße ich so.' } }] },
-  halle_flut: { titel: 'Halle der hundert Rohre', tempel: 4, z: [
+  halle_flut: { titel: 'Werkstatt der hundert Rohre', tempel: 4, z: [
     '|||||||||||||||||', '|c_____________c|', '|_______________|', '|||||||~~~|||||||', '|_______________|', '|___1::::::::___|', '|____:::::::____|', '|____:::::::____|', '|____::::::::2__|', '|_______________|', '|c_____________c|', '||||||||m||||||||', '|||||||||||||||||'],
     aus: ['lianenfurt', 23, 17], tuer: [[7, 3], [8, 3], [9, 3]], marken: { 1: { extra: 'quellkopf', event: 'rohrQuelle' }, 2: { extra: 'becken', event: 'rohrBecken' } },
     figuren: [{ id: 'rohrbert', x: 8, y: 1, look: 'koch', dir: 0, fn: 'rohrbert', name: 'Rohrbert' }, { id: 'schueler_f', x: 3, y: 2, look: 'maedchen', dir: 3, sicht: 6, name: 'Lehrling Tropfi', kampf: { name: 'Lehrling Tropfi', team: [['Glitsch', 12], ['Schuppfin', 13]], geld: 300, vor: 'Rohrbert sagt, ich darf erst nach Hause, wenn ich dicht bin!', nach: 'Undicht. Schon wieder.' } }] },
@@ -64,9 +64,9 @@ const HALLEN_KARTEN = {
   // Ein Haus auf eine vorhandene Karte setzen: sieben Felder breit, Tuer in der Mitte unten
   const haus = (id, x, y, halle, wenn) => { const k = KARTEN[id], g = KARTEN[halle]; let mx = 0, my = 0; g.z.forEach((r, b) => r.forEach((c, a) => { if (c === 'm') { mx = a; my = b; } })); k.tore.push([x, y, halle, mx, my - 1].concat(wenn ? [wenn, 'halleZu'] : [])); };
   // Wurzelheim: die Halle der Wurzelringer im freien Sueden des Dorfs
-  { const k = KARTEN.wurzelheim; schreib('wurzelheim', 13, 8, '==========='); schreib('wurzelheim', 14, 8, '=.RRRRRRR....'); schreib('wurzelheim', 15, 10, 'RRRRRRR'); schreib('wurzelheim', 16, 10, 'WWWDWWW'); schreib('wurzelheim', 17, 9, '======S.'); k.schilder['15,17'] = 'HALLE DER WURZELRINGER. Hüterin Berta Baumstark. Schuhe ausziehen, Mut anlassen.'; haus('wurzelheim', 13, 16, 'halle_kraft', 'zeichen1'); for (const f of k.figuren) { if (f.x === 13 && f.y === 15) { f.x = 5; f.y = 11; } if (f.x === 11 && f.y === 15) { f.x = 18; f.y = 12; } if (f.x === 13 && f.y === 13) { f.x = 9; f.y = 12; } } }
+  { const k = KARTEN.wurzelheim; schreib('wurzelheim', 13, 8, '==========='); schreib('wurzelheim', 14, 8, '=.RRRRRRR....'); schreib('wurzelheim', 15, 10, 'RRRRRRR'); schreib('wurzelheim', 16, 10, 'WWWDWWW'); schreib('wurzelheim', 17, 9, '======S.'); k.schilder['15,17'] = 'RINGSTUBE. Berta Baumstark lehrt den Wuchtstoß. Schuhe ausziehen, Mut anlassen.'; haus('wurzelheim', 13, 16, 'halle_kraft', 'zeichen1'); for (const f of k.figuren) { if (f.x === 13 && f.y === 15) { f.x = 5; f.y = 11; } if (f.x === 11 && f.y === 15) { f.x = 18; f.y = 12; } if (f.x === 13 && f.y === 13) { f.x = 9; f.y = 12; } } }
   // Lianenfurt: das Haus unten rechts bekommt endlich eine Tuer
-  KARTEN.lianenfurt.z[16][23] = 'D'; haus('lianenfurt', 23, 16, 'halle_flut', 'zeichen1'); schreib('lianenfurt', 18, 21, 'S'); KARTEN.lianenfurt.schilder['21,18'] = 'HALLE DER HUNDERT ROHRE. Hüter Rohrbert. Wer tropft, bleibt draußen.';
+  KARTEN.lianenfurt.z[16][23] = 'D'; haus('lianenfurt', 23, 16, 'halle_flut', 'zeichen1'); schreib('lianenfurt', 18, 21, 'S'); KARTEN.lianenfurt.schilder['21,18'] = 'WERKSTATT DER HUNDERT ROHRE. Rohrbert lehrt den Schwimmritt. Wer tropft, bleibt draußen.';
   // Stelzenried: eine Huette auf neuen Stelzen neben dem langen Steg
   schreib('stelzenried', 13, 15, 'RRRRR'); schreib('stelzenried', 14, 15, 'RRRRR'); schreib('stelzenried', 15, 15, 'WWDWW'); schreib('stelzenried', 16, 14, 'BBBBBB'); haus('stelzenried', 17, 15, 'halle_kerze');
   // Fundhafen: neben dem Kraemer am Hang

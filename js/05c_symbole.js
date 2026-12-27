@@ -217,7 +217,9 @@ const SYMBOL_MALER = {
 };
 function symbolBild(name) { return stoff('symbol' + name, () => { const m = mal(48, 48, 4); SYMBOL_MALER[name](m); return umriss(m.c, '#24141a'); }); }
 // Zeichen der Hallen (30 x 32). 0 Wimmelzeichen: Bernsteinwabe. Weitere folgen mit ihren Hallen.
+const ABZEICHEN = {};                                // eigene Abzeichen neuer Biotope: Name -> Funktion, die ein Bild von 30 x 32 Punkten liefert
 function abzeichenBild(nr) {
+  if (ABZEICHEN[nr]) return stoff('abz' + nr, ABZEICHEN[nr]);
   if (nr) return abzeichenNeu(nr);
   return stoff('abz' + nr, () => umriss(formBild(30, 32, (x, y) => {
     const dx = Math.abs(x - 14.5), dy = Math.abs(y - 15.5), d = Math.max(dx * 0.866 + dy * 0.5, dy) ; if (d > 12.6) return null; const li = (x - 14.5) + (y - 15.5) * 1.3 < 0;

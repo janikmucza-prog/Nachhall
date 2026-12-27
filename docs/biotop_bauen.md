@@ -21,13 +21,30 @@ Für alle, die an der Welt weiterbauen, auch für Claude Code und Cursor. Wer si
    - `KARTEN_ORTE.<karte> = [x, y, art, blatt]` für jede Karte im Freien, x von 12 bis 150, y von 20 bis 148, mindestens 13 Abstand. Dazu die Wege in `KARTEN_WEGE` und Hinweise in `KARTEN_HINWEIS`.
 5. **Dörfer.** Ein Rasthaus heißt `rasthaus_<kürzel>`. Dann kennt der Windritt es von allein.
 6. **Ziel.** Ein Eintrag in `ZIELE`, damit das Tagebuch das Biotop führt.
-7. **Wesen.** Sie stehen nur im hohen Gras (`,`) und bleiben darin verborgen. In einem Dorf stehen höchstens vier Leute gleichzeitig draußen.
+7. **Genau eine Halle.** Jedes Biotop hat eine Arena, nicht mehr und nicht weniger. Siehe unten.
+8. **Wesen.** Sie stehen nur im hohen Gras (`,`) und bleiben darin verborgen. In einem Dorf stehen höchstens vier Leute gleichzeitig draußen.
+
+## Die Halle des Biotops
+
+In einem Dorf des Biotops steht die Halle mit einem Hüter und einem eigenen Rätsel davor. Vorbilder: `halle_kerze` und `halle_fund` in `js/05e_hallen.js`, die Ereignisse `grautvornix` und `veraGessen` in `js/08g_hallen.js`.
+
+1. Innenraum anlegen, seine Kennung beginnt mit `halle_`. Dann malt das Spiel das Haus von allein als Halle. Die Tür ist ein `D` mit einem Tor dorthin.
+2. Der Hüter kämpft mit `hallenTeam(level, [['Name', 0], ...])`. Das Team wächst mit, wenn man spät kommt.
+3. Nach dem Sieg: `await zeichenBekommen('<Zeichenname>', '<eigene Flagge>', '3 Goldsiegel', [[['Text des Hüters'], 'Name']])`. Die Siegel vorher mit `gib` geben.
+4. In der eigenen Datei anmelden:
+
+```
+ZEICHEN.push({ name: '<Zeichenname>', biotop: '<Name wie in WELT>', bild: '<name>', wer: '<Hüter>', look: '<Figur aus LOOK>', ort: '<Dorf>', karte: '<karte>', wo: 'Ein Satz, wo die Halle steht.' });
+ABZEICHEN.<name> = () => ... ;   // Bild von 30 mal 32 Punkten, die Formen 1, 2 und 7 aus abzeichenNeu sind noch frei
+```
+
+Menü, Tagebuch, Karte und der Rat der Hüter zählen die neue Halle dann von allein mit. Weitere Arenen baut man nicht. Wer daneben noch jemanden mit einem Rätsel möchte, macht einen Meister wie Berta Baumstark: Er lehrt etwas, vergibt aber kein Zeichen.
 
 ## Prüfen
 
 ```
 node tools/kartentest.js
-python3 tools/schnelltest.py X R O
+python3 tools/schnelltest.py X H R O
 ```
 
-`X` meldet jeden Ort, der auf der Karte fehlt, keinen Weg hat oder auf einem anderen liegt.
+`X` meldet jeden Ort, der auf der Karte fehlt, keinen Weg hat oder auf einem anderen liegt. Er meldet auch jedes Biotop, das keine oder mehr als eine Halle hat.
