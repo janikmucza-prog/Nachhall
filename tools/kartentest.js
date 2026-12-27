@@ -1,6 +1,6 @@
 // Prueft die Karten: Tore, Figuren, Schilder, Erreichbarkeit. Aufruf: node tools/kartentest.js
 const fs = require('fs'), path = require('path'), root = path.join(__dirname, '..');
-const src = ['00_inhalte', '01_gfx', '05_welt', '05a_biotope', '05d_gebiete', '05e_hallen'].map(f => fs.readFileSync(path.join(root, 'js', f + '.js'), 'utf8')).join('\n');
+const src = ['00_inhalte', '01_gfx', '05_welt', '05a_biotope', '05e_wege_wald_stufen', '05e_wege_tief_kueste', '05d_gebiete', '05e_hallen'].map(f => fs.readFileSync(path.join(root, 'js', f + '.js'), 'utf8')).join('\n');
 const { KARTEN, FEST } = new Function(src + ';return {KARTEN,FEST};')();
 let fehler = 0; const sag = (t) => { fehler++; console.log('FEHLER ' + t); };
 const frei = (k, x, y) => y >= 0 && x >= 0 && y < k.h && x < k.w && !FEST.includes(k.z[y][x]) && k.z[y][x] !== 'L';
@@ -44,6 +44,15 @@ for (const id in KARTEN) {
     const da = new Set([e]), offen = [e]; let raus = false; while (offen.length && !raus) { const [x, y] = offen.pop().split(',').map(Number); for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { let a = x + dx, b = y + dy; if (k.tore.some(t => t[0] === a && t[1] === b)) { raus = true; break; } if (!geht(a, b)) continue; if (enge.has(a + ',' + b)) { if (dy || !geht(a + dx, b)) continue; a += dx; } [a, b] = treibt(a, b); const q = a + ',' + b; if (!da.has(q)) { da.add(q); offen.push(q); } } }
     if (!raus) sag(id + ': die Strömung endet bei ' + e + ', von dort führt kein Weg hinaus');
   }
+}
+// Anlauf: vor jeder Kante im netz muss der Anlauf in beide Richtungen wirklich Platz haben. Gras, Dinge und Figuren zaehlen als Hindernis. Und von jedem Feld kommt man wieder zum Tor
+for (const id in KARTEN) {
+  const k = KARTEN[id]; if (!k.anlauf) continue; const steht = new Set((k.figuren || []).filter(f => !f.nurBis).map(f => f.x + ',' + f.y)), geht = (x, y) => frei(k, x, y) && !steht.has(x + ',' + y), at = (x, y) => (k.z[y] || [])[x], platz = (x, y, dx, dy) => { let n = 0; while (n < k.anlauf && at(x, y) !== ',' && geht(x - dx, y - dy)) { n++; x -= dx; y -= dy; } return n; };
+  const sprung = (x, y, dx, dy) => { let n = 1; while (at(x + dx * n, y + dy * n) === '~') n++; return n > 1 && geht(x + dx * n, y + dy * n) && platz(x, y, dx, dy) >= n - 1 ? n : 0; };
+  for (const [p, q] of k.netz) for (const [a, b] of [[p, q], [q, p]]) { const dx = Math.sign(b[0] - a[0]), dy = Math.sign(b[1] - a[1]), n = Math.abs(b[0] - a[0]) + Math.abs(b[1] - a[1]), s = sprung(a[0], a[1], dx, dy); if (s !== n) sag(id + ': Sprung ' + a + ' nach ' + b + ' braucht ' + (n - 1) + ' Schritte Anlauf, Platz ist für ' + platz(a[0], a[1], dx, dy)); }
+  const D = [[1, 0], [-1, 0], [0, 1], [0, -1]], weiter = (x, y) => D.map(([dx, dy]) => geht(x + dx, y + dy) ? [x + dx, y + dy] : ((n) => n ? [x + dx * n, y + dy * n] : null)(sprung(x, y, dx, dy))).filter(Boolean), alle = (v) => { const da = new Map([[v.join(), v]]); for (const [, [x, y]] of da) for (const n of weiter(x, y)) if (!da.has(n.join())) da.set(n.join(), n); return da; };
+  const [tx, ty] = k.tore[0], start = [tx, ty === 0 ? 1 : ty - 1], da = alle(start); for (const [e, v] of da) if (!alle(v).has(start.join())) sag(id + ': von ' + e + ' führt kein Weg zurück zum Tor');
+  for (let y = 0; y < k.h; y++) for (let x = 0; x < k.w; x++) if (geht(x, y) && !da.has(x + ',' + y) && at(x, y) !== '=') sag(id + ': Feld ' + x + ',' + y + ' ist auch mit Anlauf nicht zu erreichen');
 }
 // Ausgaenge am Rand: jedes Wegfeld fuehrt hinaus, und zwei verschiedene Ausgaenge haben Wald zwischen sich
 for (const id in KARTEN) { const k = KARTEN[id]; if (k.innen) continue; for (const y of [0, k.h - 1]) { let vor = null; for (let x = 0; x < k.w; x++) { if (FEST.includes(k.z[y][x])) continue; const t = k.tore.find(t => t[0] === x && t[1] === y); if (!t) { sag(id + ': Wegfeld am Rand ohne Ausgang bei ' + x + ',' + y); continue; } if (vor && vor[1] !== t[2] && x - vor[0] < 3) sag(id + ': Ausgaenge nach ' + vor[1] + ' und ' + t[2] + ' liegen aneinander'); vor = [x, t[2]]; } } }

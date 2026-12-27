@@ -156,7 +156,7 @@ Object.assign(GEBIETE, GEBIETE_MEHR); Object.assign(GEBIETE_INNEN, INNEN_MEHR);
     if (m.feld) { const D = KARTEN[m.an], [a, b] = m.feld; D.schneise = []; D.taten = D.taten || {}; for (let q = 0; q < D.w && D.z[b][a + q] === 'K'; q++) { D.schneise.push([a + q, b]); D.taten[(a + q) + ',' + b] = 'schneise'; } if (!D.schneise.length) throw new Error('Keine Ranken fuer die Schneise: ' + m.an); for (const f of D.figuren) if (f.y === b && f.x <= a + D.schneise.length) f.y++;       // niemand steht direkt vor den Ranken
       D.tore.push([a, b, id, x, y - 1]); k.tore.push([x, y, m.an, a + 1, b]); continue; }
     if (m.an === 'blaetterdach') { const B = KARTEN.blaetterdach; for (let q = 0; q < B.w; q++) if (B.z[B.h - 1][q] === 'K') B.z[B.h - 1][q] = q === 11 ? '=' : '#'; B.tore.push([11, B.h - 1, id, x, y + 1, 'zeichen1']); k.tore.push([x, y, 'blaetterdach', 11, B.h - 2]); B.figuren.push({ id: 'waldhueter', x: 11, y: B.h - 2, look: 'wanderer', dir: 1, fn: 'waldhueter', nurBis: 'zeichen1' }); continue; }
-    const [a, b] = oeffne(m.an, m.oben, m.x); KARTEN[m.an].tore.push([a, b, id, x, y - 1]); k.tore.push([x, y, m.an, a, b === 0 ? 1 : b - 1]);
+    const [a, b] = oeffne(m.an, m.oben, m.x); KARTEN[m.an].tore.push([a, b, id, x, y === 0 ? 1 : y - 1]); k.tore.push([x, y, m.an, a, b === 0 ? 1 : b - 1]);
   }
   // Tore, die erst durch die Geschichte aufgehen: ohne die Flagge laeuft das Ereignis "sonst"
   for (const [id, x, y, m] of rand) if (m.wenn) for (const t of KARTEN[id].tore) if (t[0] === x && t[1] === y) { t[5] = m.wenn; t[6] = m.sonst; }

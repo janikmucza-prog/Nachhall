@@ -25,6 +25,25 @@ Reihenfolge der Welt: Schilfsee (Treppe öffnet mit `moor_fertig`) → Stufenlan
 - Nur die letzten vier besuchten Karten bleiben fertig gemalt im Speicher (`speicherSparen`).
 - Level: Stufenland 18 bis 26, Tieflicht 26 bis 33, Splitterküste 33 bis 39. Gemessen mit fünf durchschnittlichen Wesen ohne Hilfsmittel: etwa jeder zweite große Kampf geht knapp gut aus.
 
+## Seitenwege (Fassung 21)
+
+Acht Umwege mit Belohnung, je einer am Rand eines alten Weges. Keiner führt an einer Sperre der Hauptgeschichte vorbei. Karten in `js/05e_wege_*.js`, Regeln, Bilder und Aufgaben in `js/08k_wege_*.js`.
+
+| Ort | Zugang | Regel |
+|---|---|---|
+| Liegender Riese | Flussaue | Ein Baum mit zwei Ebenen, oben drüber und unten durch |
+| Treibwiese | Torfstich | Die Wiese treibt dorthin, wo man sich gegen den Rand stemmt |
+| Zungengrat | Windgrat | Anlauf: so viele gerade Schritte, so weit der Sprung |
+| Wendelstein | Nebeltreppe | Eine Runde um den Turm ist ein Stockwerk |
+| Zwillingsschacht | Kristallhalle | Das Spiegelbild braucht auch ein freies Feld |
+| Schneckenmoor | Schwarzer See, später auch Tropfsteintreppe | Nur die Schneckenspur trägt |
+| Quallenbucht | Leuchtturm, später auch Gezeitenbecken | Rosa Quallen werfen drei Felder weit, blaue fünf |
+| Horchbucht | Kritzklippe | Der eigene Nachhall hält den Klaffer offen |
+
+## Gemalte Umgebung
+
+Um Innenräume liegt ein gemaltes Bild statt Schwarz: `UMGEBUNG[id] = { malen(k, breite, hoehe, ox, oy), darueber, rand }` in `js/08j_umgebung.js` und `js/08j_umgebung_alt.js`. `darueber: true` gilt für Räume, die ihr Dunkel selbst malen. Höchstens zwei Bilder bleiben im Speicher.
+
 ## Nebelmoor im Einzelnen
 
 - Altried: überflutetes Dorf. Glocke ohne Klöppel, der Klöppel liegt bei einem Leisen im Torfstich. Nach dem Läuten (`ebbe_altried`) sinkt das Wasser: Schulweg und Turmtür (`oeffnen`) sind frei. Ebbefelder stehen in der Karte als `°`.

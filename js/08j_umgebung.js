@@ -39,6 +39,7 @@ const klein = (w, h, rand, fn) => { const s = new Blatt(w, h); fn(s); if (rand) 
 const lichtpunkt = (b, x, y, r, c, a) => b.form(x - r, y - r, x + r + 1, y + r + 1, (u, v) => { const q = ((u - x) ** 2 + (v - y) ** 2) / (r * r); return q < 1 ? [c[0], c[1], c[2], a * (1 - q) * (1 - q)] : null; });
 // Schuppe wie auf Gebirgons Rücken
 const schuppe = (x, y, g, P, v) => { const r = Math.floor(y / (g * 0.62)), s = x + (r & 1) * g / 2, n = Math.floor(s / g), a = (s - n * g) / g * 2 - 1, c = (y - r * g * 0.62) / (g * 0.62), b = 1 - a * a * 0.8, u = c > b; let w = v + (hashI(n + (u && a > 0 ? 1 : 0), r + (u ? 1 : 0), 5) - 0.5) * 0.2; w += u ? (c - b < 0.1 ? -0.3 : 0.14) : 0.02 - c * 0.16 - a * 0.08 + (b - c < 0.13 ? 0.2 : 0); return tonVon(P, w + (rausch2(x, y, 5, 4) - 0.5) * 0.12, x, y, 0.5); };
+MALZEUG.UMFELD = { misch, mod, umriss, draussen, fuellen, einblenden, stempel, klein, lichtpunkt, schuppe };      // Malhelfer für js/08j_umgebung_alt.js
 
 // ---------- Leuchtende Pilze, für den Pilzgarten und die Höhle ----------
 const LI = P3('#241a4c', '#3a2870', '#573c94', '#7654b0', '#9a78c8', '#c0a6e0'), TE = P3('#0e2c44', '#164858', '#20666c', '#34847e', '#5ca496', '#94c8b4'), BL = P3('#1a2458', '#26387c', '#36529c', '#4f72b6', '#7698cc', '#a8c2e2'), RO = P3('#40204e', '#622e66', '#88447e', '#a86294', '#c48cac', '#deb8c8'), BO = P3('#1c1a46', '#262656', '#323466', '#40447a', '#535a90', '#6c74a6'), OG = P3('#4c2430', '#7c4030', '#ac643c', '#cc8c54', '#e2b47c', '#f4dab0'), LA = P3('#4a4270', '#645a88', '#8478a2', '#a498ba', '#c0b6cc', '#dcd4e0');
@@ -51,6 +52,7 @@ const pilz = (P, r, art, n) => klein(r * 2 + 4, Math.round(r * 1.42) + 6, [22, 1
     if (art === 0) { const gx = Math.floor(u * 2.6 + n * 0.37), gy = Math.floor(w * 3), h = hashI(gx, gy, n), e = Math.hypot(u * 2.6 + n * 0.37 - gx - 0.3 - h * 0.4, w * 3 - gy - 0.5); if (e < 0.17 + h * 0.18) v += 0.26; } else if (art === 1) v += Math.abs(mod(Math.hypot(u, w) * 3.6, 1) - 0.5) < 0.13 ? 0.15 : 0; else if (art === 2) v += Math.sin(Math.atan2(w + 0.5, u) * 15) > 0.6 ? -0.13 : 0.02; if (c > 0 && q > 0.8) v += 0.17; return tonVon(P, v, x, y, 0.55);
   });
 });
+MALZEUG.UMFELD.pilz = pilz;
 
 // ---------- Werkstatt für schiefe Dinge: Teeterrassen, die so schief hängen wie das Haus ----------
 {
