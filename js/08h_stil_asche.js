@@ -290,17 +290,19 @@
   }
   const ware = (B, x, y, n) => { for (let i = -13; i < 14; i++) for (let j = 0; j < 7; j++) if (Math.abs(i) < 14 - (j > 4 ? j - 4 : 0)) B.px(x + i, y + j, wahl(HOLZ, 0.76 - j * 0.08 - i / 60, x + i, y + j)); for (let i = 0; i < 5; i++) polsterklein(B, x - 9 + i * 4.6, y - 2 - (i % 2), 3, [GLUT, MESSING, GP, ROSE][(n + i) % 4]); };
   const polsterklein = (B, x, y, r, P) => { for (let j = Math.floor(-r); j < r; j++) for (let i = Math.floor(-r); i < r; i++) { const a = (i + 0.5) / r, b = (j + 0.5) / r; if (a * a + b * b < 1) B.px(x + i, y + j, wahl(P, hell(a, b, Math.sqrt(1 - a * a - b * b)), x + i, y + j)); } };
-  function hochofen(S) {
+  function* hochofen(S) {                              // in Stuecken, damit beim Hineingehen kein Bild stockt
     const { B, u, T, bw, l, q } = S, b = Math.min(bw * 0.34, 104), cx = zw(T, l + b, q - b), H = S.hoch, y0 = u - H, P = ROT;
     // Winderhitzer: dicke Tuerme mit Kuppeln, links und rechts
     const turm = (x, r, hh, M, A) => { if (r < 13) return; const y = u - hh; koerper(B, x, y + r * 0.9, u, tonne(r, 4, hh - r * 0.9, 0), M, { tex: M === GP ? gruenspan(GP, KUPFER, 'blech', 0.72) : 'ziegel', s: S.seed + (x | 0), fuss: 6 }); koerper(B, x, y, y + r * 1.02, kuppelform(r, 2.1), A, { tex: 'blech', fuss: r * KIPP, boden: false }); reif(B, x, y + r, r + 2, 7, MESSING, { niet: 12 }); for (const t of [0.45, 0.72]) reif(B, x, y + hh * t, r + 1.5, 5, A, { niet: 13 }); auge(B, x, y + hh * 0.6 + 3, Math.min(9, r * 0.36), { P: MESSING }); schlot(B, x, y - 9, y + 5, 6, A, { tex: 'blech' }); };
-    const li = cx - b * 0.78 - l, re = q - cx - b * 0.78; for (const [s, br] of [[-1, li], [1, re]]) { if (br > 78) { const r = br / 4 + 3; turm(s < 0 ? l + r : q - r, r, H * 0.66, GP, KUPFER); turm(s < 0 ? l + r * 3 - 6 : q - r * 3 + 6, r, H * 0.8, KALK, GP); } else if (br > 26) turm(s < 0 ? l + br / 2 + 2 : q - br / 2 - 2, br / 2 + 2, H * 0.72, s < 0 ? GP : KALK, KUPFER); }
+    const li = cx - b * 0.78 - l, re = q - cx - b * 0.78; for (const [s, br] of [[-1, li], [1, re]]) { if (br > 78) { const r = br / 4 + 3; turm(s < 0 ? l + r : q - r, r, H * 0.66, GP, KUPFER); turm(s < 0 ? l + r * 3 - 6 : q - r * 3 + 6, r, H * 0.8, KALK, GP); } else if (br > 26) turm(s < 0 ? l + br / 2 + 2 : q - br / 2 - 2, br / 2 + 2, H * 0.72, s < 0 ? GP : KALK, KUPFER); yield; }
     const augen = B.licht.slice(), sicht = new Uint8Array(B.w * B.h).fill(1), px = B.px; B.px = (x, y, c) => { x |= 0; y |= 0; if (x >= 0 && x < B.w && y >= 0 && y < B.h) sicht[y * B.w + x] = 0; px(x, y, c); }; const f = (t) => t < 0.05 ? b * 0.5 : t < 0.62 ? mix(b * 0.42, b * 0.92, glatt((t - 0.05) / 0.57)) : mix(b * 0.92, b * 0.98, (t - 0.62) / 0.38); for (const s of [-1, 1]) { const w = s < 0 ? li : re; if (w > 26) rohr(B, [[cx + s * b * 0.2, y0 + 16], [cx + s * b * 0.5, y0 + 2], [s < 0 ? l + Math.max(13, w * 0.24) : q - Math.max(13, w * 0.24), y0 + 6], [s < 0 ? l + Math.max(13, w * 0.24) : q - Math.max(13, w * 0.24), u - H * (w > 78 ? 0.6 : 0.68)]], 17, KUPFER, { bogen: 36, Q: GP, muffe: 30 }); }
+    yield;
     koerper(B, cx, y0 + 10, u, f, P, { tex: 'ziegel', s: S.seed, fuss: 8 }); reif(B, cx, y0 + 13, b * 0.52, 10, EISEN, { niet: 11 }); oeffnung(B, cx, y0 + 9, b * 0.5, b * 0.15, EISEN, true); B.rauch.push([Math.round(cx - 8), Math.round(y0 + 2)], [Math.round(cx + 10), Math.round(y0)]); for (const t of [0.2, 0.36]) reif(B, cx, y0 + H * t, f(t - 0.03) + 2, 6, EISEN, { niet: 14 });
+    yield;
     const gy = y0 + H * 0.36 + 22; if (gy < u - 118) auge(B, cx, gy + 4, 13, { P: MESSING, rand: 5 }); for (const s of [-1, 1]) if (gy < u - 100) auge(B, cx + s * b * 0.42, gy + 2, 9, { P: MESSING, eng: 0.86 });
     // Ringleitung mit Duesen, darunter das gluehende Maul
     const ry = u - 88; reif(B, cx, ry, b * 0.98 + 5, 15, KUPFER, { niet: 19 }); for (const s of [-0.86, -0.6, 0.6, 0.86]) { const x = cx + s * b; rohr(B, [[x, ry + 11], [x + s * 2, ry + 24], [x - s * 8, ry + 36]], 7, KUPFER, { bogen: 8, muffe: 0 }); }
-    B.schein(T, u - 40, 96, GLUT[8], 0.55); maulgross(B, T, u - 2, 42, 72); for (const s of [-1, 1]) { const x = T + s * 60; if (x > cx - b * 0.9 && x < cx + b * 0.9) auge(B, x, u - 24, 9, { P: MESSING, eng: 0.9 }); }
+    yield; B.schein(T, u - 40, 96, GLUT[8], 0.55); maulgross(B, T, u - 2, 42, 72); for (const s of [-1, 1]) { const x = T + s * 60; if (x > cx - b * 0.9 && x < cx + b * 0.9) auge(B, x, u - 24, 9, { P: MESSING, eng: 0.9 }); }
     tuer(B, T, u, { P: EISEN, R: KALK, h: 42 }); hinstellen(S, 'halle', u - 88); B.px = px; for (const a of augen) a.frei = sicht;     // vom Ofen verdeckte Bullaugen leuchten nur im sichtbaren Teil
     for (const x of [l + 10, q - 10]) feuerschale(B, x, u - 2);
   }
@@ -316,20 +318,21 @@
   // Jedes Haus ein Einzelstueck: eine Karte verteilt ihre Bauformen reihum, keine kommt zweimal vor, solange der Vorrat reicht.
   // Wer eine bestimmte Form will, traegt die Id der Tuer hier ein: [Form, Wandfarbe 0 bis 6, Gruenspan]
   const HAUSFORM = {
-    haus_hg1: ['ofen', 3], haus_hg2: ['flasche', 1], haus_hg3: ['hammerwerk', 0], haus_hg4: ['glocke', 2], haus_hg5: ['fingerhut', 0], haus_hg6: ['balg', 5], haus_hg7: ['topf', 2], haus_hg8: ['haufen', 3],
-    haus_hg9: ['retorte', 0, 1], haus_hg10: ['kessel', 4], haus_hg11: ['amboss', 3], haus_hg12: ['wulst', 2],
-    haus_rh1: [4], haus_rh2: [7], haus_rh3: [0], haus_rh4: [3], haus_rh5: [2], haus_rh6: [1],   // Russheim: Nummer der Blasenform in dorfhaus
+    hg_haus_a: ['ofen', 3], hg_haus_b: ['flasche', 1], hg_haus_c: ['hammerwerk', 0], hg_haus_d: ['glocke', 2], hg_haus_e: ['fingerhut', 0], hg_haus_f: ['balg', 5], hg_haus_g: ['topf', 2], hg_haus_h: ['haufen', 3],
+    hg_haus_i: ['retorte', 0, 1], hg_haus_j: ['kessel', 4], hg_haus_k: ['amboss', 3], hg_haus_l: ['wulst', 2],
+    rh_haus_a: [4], rh_haus_b: [7], rasthaus_rh: [0], rh_haus_c: [3], rh_haus_d: [2], rh_haus_e: [1],   // Russheim: Nummer der Blasenform in dorfhaus. Das Kurhaus ist das Rasthaus und behaelt seine eigene Form
   };
   const PASST = {                                      // Form: kleinste und groesste Breite in Feldern, kleinste und groesste Reihenzahl
     flasche: [4, 6, 4, 9], zwillinge: [6, 10, 5, 9], kessel: [6, 10, 4, 6], topf: [4, 7, 4, 7], retorte: [6, 8, 5, 8], wulst: [4, 6, 4, 9], tunnel: [6, 10, 4, 6], haufen: [5, 9, 4, 7], glocke: [5, 7, 5, 8], amboss: [5, 8, 4, 6], balg: [5, 8, 4, 6], ofen: [4, 5, 5, 8], fingerhut: [4, 5, 5, 8], hammerwerk: [7, 9, 4, 6],
   };
   const passende = (n, r) => { const L = Object.keys(PASST).filter(f => { const [a, b, c, d] = PASST[f]; return n >= a && n <= b && r >= c && r <= d; }); return L.length ? L : n > 6 ? ['kessel', 'haufen', 'tunnel'] : ['topf', 'haufen', 'flasche']; };
-  function stadthaus(w, h, T, art, seed, plan) {
-    const [f, wand, gruen] = plan || [], S = bau(w, h, T, seed, { wand, gruen: gruen || art === 'kram' || art === 'halle' }); if (art === 'rast') rasthaus(S); else if (art === 'kram') kramladen(S); else if (art === 'halle') hochofen(S); else { const L = passende(Math.round(S.bw / 32), Math.round((h - 44) / 32)); FORM[FORM[f] ? f : L[S.los(L.length, 1)]](S); } gruenzeug(S, art === 'halle' ? 0 : 1); return S.B.fertig();
+  const stadthaus = (...a) => amStueck(hausStueck(...a));
+  function* hausStueck(w, h, T, art, seed, plan) {
+    const [f, wand, gruen] = plan || [], S = bau(w, h, T, seed, { wand, gruen: gruen || art === 'kram' || art === 'halle' }); if (art === 'rast') rasthaus(S); else if (art === 'kram') kramladen(S); else if (art === 'halle') yield* hochofen(S); else { const L = passende(Math.round(S.bw / 32), Math.round((h - 44) / 32)); FORM[FORM[f] ? f : L[S.los(L.length, 1)]](S); } yield; gruenzeug(S, art === 'halle' ? 0 : 1); return S.B.fertig();
   }
   const PLAN = new WeakMap();                          // Karte -> { 'breite,hoehe,tuer,seed': Bauplan }
   function planen(k, stadt) {
-    if (PLAN.has(k)) return PLAN.get(k); const H = [], P = new Map(), zahl = {}; for (const [x, y, ziel] of k.tore || []) { if ((k.z[y] || [])[x] !== 'D') continue; const ist = (a, b) => 'RWD'.includes((k.z[b] || [])[a] || '.'); let a = x, b = x, c = y; while (ist(a - 1, y)) a--; while (ist(b + 1, y)) b++; while (ist(x, c - 1)) c--; const n = b - a + 1, r = y - c + 1; if (/^(rast|kraemer|halle|fundbuero)/.test(String(ziel))) continue; H.push({ key: [n * 32 + 24, x - a, (a * 5 + y * 3) % 12].join(), n, r, ziel, s: (a * 5 + y * 3) % 12, x: a, y }); }
+    if (PLAN.has(k)) return PLAN.get(k); const H = [], P = new Map(), zahl = {}; for (const [x, y, ziel] of k.tore || []) { if ((k.z[y] || [])[x] !== 'D') continue; const ist = (a, b) => 'RWD'.includes((k.z[b] || [])[a] || '.'); let a = x, b = x, c = y; while (ist(a - 1, y)) a--; while (ist(b + 1, y)) b++; while (ist(x, c - 1)) c--; const n = b - a + 1, r = y - c + 1; if (/^(rast|kraemer|halle|fundbuero)/.test(String(ziel)) && !HAUSFORM[ziel]) continue; H.push({ key: [n * 32 + 24, x - a, (a * 5 + y * 3) % 12].join(), n, r, ziel, s: (a * 5 + y * 3) % 12, x: a, y }); }
     const nimm = (h, f) => { zahl[f] = (zahl[f] || 0) + 1; h.plan = f; }; for (const h of H) if (HAUSFORM[h.ziel]) { nimm(h, HAUSFORM[h.ziel][0]); h.plan = stadt ? HAUSFORM[h.ziel] : HAUSFORM[h.ziel][0]; } H.filter(h => h.plan === undefined).map(h => (h.L = stadt ? passende(h.n, h.r) : h.r < 4 ? [1, 4, 0] : h.n < 5 ? [2, 7, 0, 4] : [0, 1, 2, 3, 4, 7], h)).sort((a, b) => a.L.length - b.L.length || a.y - b.y || a.x - b.x).forEach(h => { const w = (f) => (zahl[f] || 0) * 9 + hashI(h.x * 7 + h.y, stadt ? Object.keys(PASST).indexOf(f) : f, 77); const f = h.L.reduce((a, b) => w(b) < w(a) ? b : a); nimm(h, f); if (stadt) h.plan = [f, Math.floor(hashI(h.x, h.y, 78) * 7)]; });
     for (const h of H) P.set(h.key, h.plan); PLAN.set(k, P); return P;
   }
@@ -354,7 +357,7 @@
   }
   function dorfhaus(w, h, T, art, seed, form) {
     const S = bau(w, h, T, seed, { gruen: 1 }), { B, u, l, q, bw, frei } = S, los = S.los, H = Math.min(S.hoch, bw * 0.74 + 22), breit = bw > 170, v = art === 'halle' ? 9 : art === 'rast' ? 5 : art === 'kram' ? 6 : form === undefined ? los(5, 1) : form, PUTZ = [KALK, OCKER, HOLZ, ROSE][los(4, 3)], TUER = [PATINA, KUPFER, MESSING, EISEN][los(4, 4)], ende = () => { gruenzeug(S, 4); hinstellen(S, art, u - 58); return B.fertig(); };
-    if (art === 'halle') { hochofen(S); return B.fertig(); }
+    if (art === 'halle') { amStueck(hochofen(S)); return B.fertig(); }
     const kamin = (x, y, r) => schlot(B, x, y - 20, y + 12, r || 8, LAVAST, { tex: 'stein', R: LAVAST });
     if (v === 0 || v === 5) {                          // eine grosse Blase, vorn aufgeschnitten
       const b = bw / 2, cx = S.cx; kamin(cx + frei * b * 0.42, u - H * 0.98, 9); const fb = Math.min(b * 0.74, 78); blase(S, cx, b, H, { moos: 0.5 }); const fx = zw(T, cx - b * 0.92 + fb, cx + b * 0.92 - fb), fh = Math.min(H * 0.68, fb * 1.3); stube(S, fx, fb, fh, PUTZ, { holz: PUTZ === HOLZ }); const L = plaetze(fx - fb + 8, fx + fb - 8, T, 30, 30); L.forEach(x => auge(B, x, u - 26, Math.min(10, fb * 0.18), { P: TUER })); if (fh > 88) auge(B, fx, u - fh + 24, 9, { P: TUER }); for (const s of [-1, 1]) { const x = cx + s * b * 0.86; if (Math.abs(x - fx) > fb + 14) auge(B, x, u - H * 0.3, 7, { P: LAVAST, eng: 0.7 }); }
@@ -604,9 +607,15 @@
   const MEIN = { asche: 1, aschestadt: 1 }; let HIERK = null; const jetzt = () => HIERK || (typeof W !== 'undefined' && W ? W.karte : null), meins = () => { const k = jetzt(); return !!k && !k.innen && !!MEIN[bioVon(k)]; };
   for (const n in NEU) stadtDing(n, NEU[n].breit, NEU[n].fn, NEU[n]); stadtDing('schmelzkessel', 5, MOEBEL.schmelzkessel.fn, MOEBEL.schmelzkessel); delete MOEBEL.schmelzkessel;
   { const alt = stadtBild; stadtBild = function (name, v, ph) { const M = MOEBEL[name]; if (!M || !meins()) return alt(name, v, ph); return stoff('aschemoebel_' + name + '_' + (v || 0) + '_' + (ph || 0), () => { const D = Object.assign({}, STADT_DING[name], { phasen: 1, phase: undefined, licht: undefined, fenster: undefined }, M), c = M.fn(typeof v === 'string' ? v : (v || 0) % D.arten, ph || 0); STADT_WAS.set(c, { D, v: v || 0 }); return c; }); }; }
+  // Im Dorf deckt unser Untergrund jeden Punkt. Der alte darunter wird darum gar nicht erst gemalt und umgefaerbt, nur seine Randbaeume vor Haeusern bleiben weg
+  const DORF = (k) => !k.innen && !k.aschWeit && bioVon(k) === 'asche';
+  { const alt = bodenBild; bodenBild = function (k) {
+    if (!DORF(k)) return alt(k); fleck(0, 0); const kn = hausKaesten(k); k.ohneBaum = new Set(); if (kn.length) for (let y = 0; y < k.h; y++) for (let x = 0; x < k.w; x++) if (k.z[y][x] === '#') { let t = 0; while (t < 2 && (y - 1 - t < 0 || k.z[y - 1 - t][x] === '#')) t++; if (baumTrifftHaus(x, y, t, kn)) k.ohneBaum.add(y * k.w + x); }
+    return Array.from({ length: k.z.some(r => r.includes('~') || r.includes('B')) ? 3 : 1 }, () => { const c = document.createElement('canvas'); c.width = k.w * K2; c.height = k.h * K2; return c; }); }; }
+  { const alt = bioBoden; bioBoden = function (c, k) { if (!DORF(k)) return alt(c, k); const u = umfaerben; umfaerben = (b) => b; try { return alt(c, k); } finally { umfaerben = u; } }; }
   LAND.aschestadt.feld = feldmaler(true, LAND.aschestadt.feld); LAND.asche.feld = feldmaler(false, LAND.asche.feld);
   Object.assign(LAND.aschestadt, { haus: stadthaus, baum: randbaum, nieder: randklein, laub: WIESE, ding }); Object.assign(LAND.asche, { haus: dorfhaus, baum: randbaum, nieder: randklein, laub: WIESE, ding });
-  { const alt = bioHaus; bioHaus = function (r, w, h, tx0, art, seed) { const p = MEIN[r] && HIERK && !art ? planen(HIERK, r === 'aschestadt').get([w, tx0, seed].join()) : undefined; return p === undefined ? alt(r, w, h, tx0, art, seed) : stoff('aschhaus' + [r, w, h, tx0, seed, p].join(), () => LAND[r].haus(w, h, tx0 * K2 + 28, art, seed, p)); }; }
+  { const alt = bioHaus; bioHaus = function (r, w, h, tx0, art, seed) { const Q = MEIN[r] && HIERK ? planen(HIERK, r === 'aschestadt') : null, n = [w, tx0, seed].join(); if (Q && r === 'asche' && art === 'rast' && Q.has(n)) art = undefined; const p = Q && !art ? Q.get(n) : undefined; return p === undefined ? alt(r, w, h, tx0, art, seed) : stoff('aschhaus' + [r, w, h, tx0, seed, p].join(), () => LAND[r].haus(w, h, tx0 * K2 + 28, art, seed, p)); }; }
   // Rand: Felsgruppen mit freier Asche dazwischen. Zur Karte hin steht immer etwas Niedriges, dahinter in Gruppen das Hohe, dazwischen bleibt Luft
   let MALT = false; const BAUMWAHL = new WeakMap();
   { const alt = baumDing; baumDing = function (x, y, tiefe) {
@@ -891,7 +900,7 @@
   // Kein Randbaum waechst vor einer Haeuserzeile
   const zeilenkaesten = (deko) => (deko || []).filter(d => d[0] === 'aschzeile').map(([, x, y, v]) => ({ l: x * 32 + 4, r: (x + zeileLesen(v).reduce((a, q) => a + q.w, 0)) * 32 - 4, t: (y - 1) * 32, b: (y + 1) * 32 - 12 })), verdeckt = (o, Z) => Z.some(q => o.x < q.r && o.x + o.b.width > q.l && o.t < q.b && o.t + o.b.height > q.t);
   { const alt = hausBild; hausBild = function (art, bw, bh, ...r) { if (!JETZT) return alt(art, bw, bh, ...r); return { c: { width: bw * 32 + 24, height: bh * 32 + (bh >= 3 ? 44 : 38) }, fenster: [], licht: [] }; }; }
-  { const alt = bioHaus; bioHaus = function (r, w, h, tx0, art, seed) { if (!JETZT || r !== 'aschestadt') return alt(r, w, h, tx0, art, seed); const p = art ? undefined : planen(JETZT, true).get([w, tx0, seed].join()); return new Spaeter(w, h, 'aschhaus' + [r, w, h, tx0, art || '', seed, p].join(), () => stadthaus(w, h, tx0 * K2 + 28, art, seed, p)); }; }
+  { const alt = bioHaus; bioHaus = function (r, w, h, tx0, art, seed) { if (!JETZT || r !== 'aschestadt') return alt(r, w, h, tx0, art, seed); const p = art ? undefined : planen(JETZT, true).get([w, tx0, seed].join()); return new Spaeter(w, h, 'aschhaus' + [r, w, h, tx0, art || '', seed, p].join(), () => stadthaus(w, h, tx0 * K2 + 28, art, seed, p), () => hausStueck(w, h, tx0 * K2 + 28, art, seed, p)); }; }
   { const alt = bodenBild; bodenBild = function (k) { if (!JETZT || k !== JETZT) return alt(k); k.ohneBaum = new Set(); return [leinen(1, 1)]; }; }
   { const alt = bioBoden; bioBoden = function (c, k) { if (!JETZT || k !== JETZT) return alt(c, k); k.landgruen = () => 0; if (k.teile) for (const o of k.teile.dinge) if (o.s && o.b && (o.baum ? verdeckt(o, zeilenkaesten(k.stadtdeko)) : o.b.width > 60)) delete o.s; return stadtBodenBau(k); }; }
   { const alt = kartenTeile; kartenTeile = function (k) {
