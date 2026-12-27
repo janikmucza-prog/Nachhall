@@ -2,6 +2,7 @@
 // ===================================================================
 // NACHHALL  -  Aufgaben: Leute mit ? haben etwas zu tun fuer dich, bei ! kannst du abgeben.
 // Stand je Aufgabe in SP.flags['q_' + id]: 1 angenommen, 2 erledigt.
+// danach: was der Auftraggeber sagt, wenn alles erledigt ist, danachAn: dasselbe fuer den Empfaenger. Ohne danach gilt wieder sein alter Text.
 // ===================================================================
 const hatWesen = (...n) => n.some(x => SP.gebunden[wesenNr(x)]), warIn = (id) => !!(SP.besucht || {})[id];
 const sammelZahl = (q) => q.dinge.filter((_, i) => fl('s_' + q.id + i)).length;
@@ -24,7 +25,8 @@ const AUFGABEN = [
     text: 'Binde ein Wesen, das leuchtet: Glimm, Funzel, Lampyr oder Funkelkorn. Die meisten kommen nur nachts heraus.', fertig: () => hatWesen('Glimm', 'Funzel', 'Lampyr', 'Funkelkorn', 'Flämmlein'), ende: ['Oh, das ist schön. Das ist viel schöner als meine Laterne. Und es atmet!', 'Dann gehe ich jetzt. Gleich. Noch fünf Minuten.'], lohn: [['klartee', 2], ['silbersiegel', 1]] },
   { id: 'hut', name: 'Ein Hut auf Reisen', geber: ['blaetterdach', 'd:Mann ohne Hut'], ab: () => fl('boKampf'), bild: 'hut', wort: 'Ein Hut liegt im Gras und sieht aus, als würde er zuhören.', dinge: [['tempelhain', 5, 3]],
     start: ['Früher hieß ich „Mann mit Hut“. Das war eine bessere Zeit.', 'Er ist von hier oben nach Nordwesten gesegelt, über den Dickichtweg, zu diesen alten Steinen.'], text: 'Der Hut ist zu den alten Steinen geflogen, nördlich vom Dickichtweg. Bring ihn zurück nach Blätterdach.', ort: () => 'tempelhain',
-    ende: ['Mein Hut! Er riecht nach Weihrauch und Abenteuer.', 'Weißt du was? Er hat mehr erlebt als ich. Hier, für deine Mühe.'], lohn: [['goldsiegel', 1]] },
+    ende: ['Mein Hut! Er riecht nach Weihrauch und Abenteuer.', 'Weißt du was? Er hat mehr erlebt als ich. Hier, für deine Mühe.'], lohn: [['goldsiegel', 1]],
+    danach: ['Er sitzt wieder. Ich halte ihn mit beiden Händen fest.', 'Deshalb kann ich dir nicht winken. Denk dir das Winken bitte dazu.'] },
   { id: 'ende', name: 'Wo der Weg endet', geber: ['blaetterdach', 'd:Alte Geschichtenerzählerin'], ab: () => fl('gruen_fertig'), ort: () => 'farnpfad', geheim: 'lichtung',
     start: ['Ich kenne eine Geschichte über einen Weg, der endet. Aber nur für Leute, die umdrehen.', 'Auf dem Farnpfad gibt es so eine Stelle. Seit der Boden ruhig ist, träume ich jede Nacht davon. Schaust du für mich nach?'], text: () => warIn('lichtung') ? 'Du warst dort. Erzähl es der Geschichtenerzählerin in Blätterdach.' : 'Such auf dem Farnpfad die Stelle, an der der Weg endet.', fertig: () => warIn('lichtung'),
     ende: ['Ein Nest, das singt? Warte, langsam. Ich brauche etwas zu schreiben.', 'Jetzt hat meine Geschichte ein Ende. Und du kommst darin vor. Mit größerer Nase, für die Spannung.'], lohn: [['weckwurz', 2]], geld: 500 },
@@ -36,7 +38,8 @@ const AUFGABEN = [
     ende: ['Du hast Talent! Der Trick: Nach zwei Stichen bleiben nur noch wenige Felder übrig. Rechnen statt Schaufeln.', 'Die Tasse? Ach, die steht zu Hause. Ich wollte nur sehen, ob du es durchziehst.'], geld: 700, lohn: [['weckwurz', 1]] },
   { id: 'boot', name: 'Ein Boot für niemanden', geber: ['altried', 'g:altried3'], ab: () => fl('k_g:altried3'), bild: 'holz', wort: 'Eine gute Planke, schwarz vom Moorwasser. Hält ewig.', dinge: [['irrweg', 13, 14], ['torfstich', 19, 13], ['schilfsee', 18, 12]], geheim: 'nebelinsel',
     start: ['Ich baue Boote für ein Dorf, das keins mehr braucht. Aber eins baue ich noch fertig. Für dich, wenn du willst.', 'Mir fehlen drei Planken Moorholz. Die liegen im Irrweg, am Schilfsee und im Torfstich.', 'Da draußen im Nebel ist nämlich eine Insel. Die steht auf keiner Karte. Mein Großvater ist einmal vorbeigefahren. Er hat danach nicht mehr viel geredet.'], text: 'Finde drei Planken Moorholz: im Irrweg, am Schilfsee und im Torfstich.',
-    ende: ['Moorholz! Warte. Hier ein Nagel, da ein Nagel... fertig. Das Loch vom letzten Kampf habe ich auch gestopft.', 'Es liegt gleich hier am Ufer, rechts von uns. Fahr einfach geradeaus, bis du nichts mehr siehst. Dann bist du richtig.'], lohn: [['kraeutersud', 1]] },
+    ende: ['Moorholz! Warte. Hier ein Nagel, da ein Nagel... fertig. Das Loch vom letzten Kampf habe ich auch gestopft.', 'Es liegt gleich hier am Ufer, rechts von uns. Fahr einfach geradeaus, bis du nichts mehr siehst. Dann bist du richtig.'], lohn: [['kraeutersud', 1]],
+    danach: ['Dein Boot schwimmt. Das sage ich ohne Stolz. Mit ein bisschen Stolz.', 'Das nächste baue ich wieder für niemanden. Aber mit zwei Sitzen.'] },
 ];
 function aufgabeVorbereiten(q) { q.bereit = 1; q.fertig = () => sammelZahl(q) === q.dinge.length; if (!q.ort) q.ort = () => (q.dinge.find((_, i) => !fl('s_' + q.id + i)) || [q.geber[0]])[0]; const alt = q.text; q.text = () => q.fertig() ? 'Alles gefunden! Bring es zurück: ' + geberName(q) + ', ' + KARTEN[q.geber[0]].titel + '.' : alt + (q.dinge.length > 1 ? ' Gefunden: ' + sammelZahl(q) + ' von ' + q.dinge.length + '.' : ''); }
 for (const q of AUFGABEN) if (q.dinge) aufgabeVorbereiten(q);
@@ -61,8 +64,11 @@ EREIGNIS.aufgabe = async function (f) {
     if (!(q.fertig() && !q.an)) return; await rede('Moment, hast du das etwa schon?', name);
   } else if (art === 'offen') { if (f.altFn && f.altFn !== 'aufgabe') await EREIGNIS[f.altFn](f); else if (Math.random() < 0.5 && f.text) await rede(f.text, name); return sag(qText(q)); }
   await rede(q.ende, name); SP.flags['q_' + q.id] = 2; for (const [i, n] of q.lohn || []) gib(i, n); if (q.geld) SP.geld += q.geld; for (const t of [67, 72, 76, 79]) { ton(t, 0.16, 'square', 0.05); await pause(6); }
-  await sag('Aufgabe erledigt: „' + q.name + '“. Du erhältst: ' + lohnText(q) + '.'); if (SP.flags.verfolgt === q.id) { const n = AUFGABEN.find(o => qStand(o) === 1); SP.flags.verfolgt = n ? n.id : 0; } if (q.id === 'boot') aufgabenDinge('altried', W.karte);
+  await sag('Aufgabe erledigt: „' + q.name + '“. Du erhältst: ' + lohnText(q) + '.'); if (SP.flags.verfolgt === q.id) { const n = AUFGABEN.find(o => qStand(o) === 1); SP.flags.verfolgt = n ? n.id : 0; } danachReden(); aufgabenDinge(W.karte.id, W.karte);
 };
+function danachReden() {                             // wer seine Aufgabe los ist, erzaehlt nicht mehr davon, als waere sie noch offen
+  for (const q of AUFGABEN) if (qStand(q) === 2) for (const [wer, t] of [[q.geber, q.danach], [q.an, q.danachAn]]) { const text = typeof t === 'function' ? t() : t, f = wer && text && wer[0] === W.karte.id && W.fig.find(e => e.id === wer[1]); if (!f) continue; if (f.kampf) { if (!fl('k_' + f.id)) continue; f.name = f.kampf.name; delete f.kampf; } f.text = text; }
+}
 function ruesteFiguren() {                           // Leute mit Aufgabe bekommen ihr Zeichen und hoeren auf herumzulaufen
   for (const f of W.fig) {
     if (f.fn !== 'aufgabe') { if (!AUFGABEN.some(q => (q.geber[0] === W.karte.id && q.geber[1] === f.id) || (q.an && q.an[0] === W.karte.id && q.an[1] === f.id))) continue; if (f.kampf) { if (!fl('k_' + f.id)) continue; f.text = f.kampf.nach; f.name = f.kampf.name; delete f.kampf; } if (!aufgabeBei(f)) continue; f.altFn = f.fn; f.fn = 'aufgabe'; }
@@ -83,7 +89,7 @@ function aufgabenDinge(id, k) {
 }
 Object.assign(EREIGNIS, {
   async aufheben(x, y) {
-    for (const q of AUFGABEN) for (let i = 0; q.dinge && i < q.dinge.length; i++) { const d = q.dinge[i]; if (d[0] !== W.karte.id || d[1] !== x || d[2] !== y || qStand(q) !== 1 || fl('s_' + q.id + i)) continue; ton(79, 0.2, 'square', 0.05); await sag(q.wort); SP.flags['s_' + q.id + i] = 1; aufgabenDinge(W.karte.id, W.karte); return sag('„' + q.name + '“: ' + sammelZahl(q) + ' von ' + q.dinge.length + ' gefunden.' + (q.fertig() ? ' Das ist alles! ' + geberName(q) + ' wartet in ' + KARTEN[q.geber[0]].titel + '.' : '')); }
+    for (const q of AUFGABEN) for (let i = 0; q.dinge && i < q.dinge.length; i++) { const d = q.dinge[i]; if (d[0] !== W.karte.id || d[1] !== x || d[2] !== y || qStand(q) !== 1 || fl('s_' + q.id + i)) continue; ton(79, 0.2, 'square', 0.05); await sag(q.wort); SP.flags['s_' + q.id + i] = 1; aufgabenDinge(W.karte.id, W.karte); return sag('„' + q.name + '“: ' + sammelZahl(q) + ' von ' + q.dinge.length + ' gefunden.' + (q.fertig() ? ' Das ist alles! ' + geberName(q) + ' wartet schon. Ort: ' + KARTEN[q.geber[0]].titel + '.' : '')); }
   },
   async spalt() { if (!fl('spalt')) { SP.flags.spalt = 1; await sag('Zwei Steine, die so dicht beieinander liegen, als würden sie tuscheln. Dazwischen ist ein Spalt. Kalte Luft kommt heraus.'); await sag('Du ziehst den Bauch ein.'); } starteWechsel('grotte', 8, 8, 1); },
   async hammer() { if (fl('hammer')) return sag('An der Wand sind Striche: Größe eines Kindes, Jahr für Jahr. Irgendwann hören sie auf.'); SP.flags.hammer = 1; ton(79, 0.2, 'square', 0.05); await sag('Auf einem Sockel liegt ein kleiner Hammer. Der Griff ist blank vom Anfassen.'); await sag('Daneben hat jemand an die Wand geschrieben: „Falls du das findest, mein Junge: Bau, was du willst.“'); await sag('Du nimmst den Hammer mit.'); },
@@ -105,7 +111,7 @@ Object.assign(EXTRA_BILD, {
 });
 
 // ---------- Einhaengen ----------
-{ const alt = betreten; betreten = function (id, k) { alt(id, k); aufgabenDinge(id, k); ruesteFiguren(); }; }
+{ const alt = betreten; betreten = function (id, k) { alt(id, k); aufgabenDinge(id, k); danachReden(); ruesteFiguren(); }; }
 { const alt = zielOrte; zielOrte = function () { const L = alt(), q = verfolgteAufgabe(), o = q && qOrt(q); return o && !L.includes(o) ? L.concat(o) : L; }; }
 { const alt = zeichneStimmung; zeichneStimmung = function (k, kx, ky, dunkel) {
   alt(k, kx, ky, dunkel); if (!sperre && bildNr % 8 === 0) ruesteFiguren(); if (UI.length) return;

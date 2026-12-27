@@ -1,6 +1,6 @@
 # Hallen, Zeichen und Wegkünste
 
-Karten: `js/05e_hallen.js`. Rätsel, Hüter, Wegkünste und Rat: `js/08g_hallen.js`. Listen `ZEICHEN` und `WEGKUENSTE`: `js/06b_menue.js`.
+Karten: `js/05e_hallen.js`. Rätsel, Hüter, Wegkünste und Rat: `js/08g_hallen.js`. Listen `ZEICHEN` und `WEGKUENSTE`: `js/06b_menue.js`. Granitas und Resas Hallen: Karten in `js/05a_biotope.js`, Bilder und Rätsel in `js/08j_alte_raeume.js`, Kampf und Zeichen in `js/08e_biotope.js`.
 
 **Regel: genau eine Halle je Biotop.** Neue Biotope bringen ihre eigene mit, siehe `docs/biotop_bauen.md`.
 
@@ -8,8 +8,8 @@ Karten: `js/05e_hallen.js`. Rätsel, Hüter, Wegkünste und Rat: `js/08g_hallen.
 |---|---|---|---|---|---|---|
 | Grünwirr | Blätterdach | Imme | Kinderreim | 9 bis 11 | Wimmelzeichen | Schneise |
 | Nebelmoor | Stelzenried | Grautvornix | Kerzen mit Nachbarn | ab 18 | Kerzenzeichen | Leuchten |
-| Stufenland | Gipfeldorf | Granita | keins | 23 bis 26 | Standzeichen | Windritt |
-| Tieflicht | Pilzgarten | Resa Nanz | keins | 29 bis 32 | Echozeichen | Ruf |
+| Stufenland | Gipfeldorf | Granita | Trittsteine: nur die mit Hufspur halten | 23 bis 26 | Standzeichen | Windritt |
+| Tieflicht | Pilzgarten | Resa Nanz | Trommelpilze werfen, Hornpilze wechseln die Tonlage | 29 bis 32 | Echozeichen | Ruf |
 | Splitterküste | Fundhafen | Vera Gessen | Fundsachen nach Rätseln zuordnen | ab 37 | Fundzeichen | Tauchgang |
 
 ## Meister

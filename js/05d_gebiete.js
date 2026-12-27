@@ -116,13 +116,14 @@ Object.assign(LOOK, { saeusel: { haar: '#dcdce8', hemd: '#5a4a7a', hose: '#2a2a3
 Object.assign(GEBIETE, GEBIETE_MEHR); Object.assign(GEBIETE_INNEN, INNEN_MEHR);
 (function baueGebiete() {
   const rand = [];
+  const matte = (h) => { for (let y = h.z.length - 1; y >= 0; y--) { const x = [...h.z[y]].indexOf('m'); if (x >= 0) return [x, y]; } return [4, 6]; };       // Innenräume haben jede Größe, man kommt über der Matte an
   for (const id in GEBIETE) {
     const k = GEBIETE[id]; k.id = id; k.tore = []; k.figuren = []; k.items = []; k.schilder = {}; k.taten = k.taten || {}; k.extras = k.extras || []; k.marke = {};
     const z = k.z.map(r => r.split('')); let schild = 0, tuer = 0; k.w = Math.max(...z.map(r => r.length)); k.h = z.length;
     const steg = (x, y) => [[0, -1], [0, 1], [1, 0], [-1, 0]].some(([a, b]) => z[y + b] && z[y + b][x + a] === 'B'), weg = (x, y) => [[0, -1], [0, 1], [1, 0], [-1, 0]].some(([a, b]) => z[y + b] && z[y + b][x + a] === '=');
     for (let y = 0; y < k.h; y++) for (let x = 0; x < z[y].length; x++) {
       const c = z[y][x]; if (c === 'S') k.schilder[x + ',' + y] = k.schildtext[schild++];
-      if (c === 'D') { const ziel = k.tueren[tuer++], h = GEBIETE_INNEN[ziel]; k.tore.push([x, y, ziel, 4, 5]); h.tore = [[4, 6, id, x, y + 1]]; }
+      if (c === 'D') { const ziel = k.tueren[tuer++], h = GEBIETE_INNEN[ziel], [mx, my] = matte(h); k.tore.push([x, y, ziel, mx, my - 1]); h.tore = [[mx, my, id, x, y + 1]]; }
       if (c === '°') { (k.ebbe = k.ebbe || []).push([x, y]); z[y][x] = '~'; continue; } const m = k.marken[c]; if (!m) continue; k.marke[c] = [x, y]; const grund = k.innen ? '_' : steg(x, y) ? 'B' : weg(x, y) && m.kampf ? '=' : '.';
       if (m.an) { z[y][x] = '='; rand.push([id, x, y, m]); }
       else if (m.zu) { z[y][x] = '='; k.tore.push([x, y, ...m.zu]); }
@@ -139,7 +140,7 @@ Object.assign(GEBIETE, GEBIETE_MEHR); Object.assign(GEBIETE_INNEN, INNEN_MEHR);
   for (const [x, y] of GEBIETE.tempel1.gesichter) { GEBIETE.tempel1.z[y][x] = 'P'; GEBIETE.tempel1.taten[x + ',' + y] = 'gesicht'; }
   for (const l of GEBIETE.irrweg.nebel.laternen) GEBIETE.irrweg.taten[l] = 'moorlaterne';
   for (let x = 0; x < GEBIETE.tempel1.w; x++) if (GEBIETE.tempel1.z[3][x] === 'K') GEBIETE.tempel1.taten[x + ',3'] = 'tempelwurzeln';
-  for (const id in GEBIETE_INNEN) { const k = GEBIETE_INNEN[id]; k.id = id; k.h = k.z.length; k.w = 9; k.z = k.z.map(r => r.split('')); KARTEN[id] = k; }
+  for (const id in GEBIETE_INNEN) { const k = GEBIETE_INNEN[id]; k.id = id; k.h = k.z.length; k.w = k.z[0].length; k.z = k.z.map(r => r.split('')); KARTEN[id] = k; }
   // Ein Tor in den Rand einer vorhandenen Karte schneiden: an der Stelle, die dem Wunsch am naechsten liegt und frei anschliesst
   const oeffne = (id, oben, wunsch) => {
     const k = KARTEN[id], ry = oben ? 0 : k.h - 1, s = oben ? 1 : -1, gut = (x, y) => '.=:*,'.includes(k.z[y][x]) && !(k.figuren || []).some(f => f.x === x && f.y === y) && !(k.briefe || []).some(b => b.x === x && b.y === y);
@@ -149,7 +150,7 @@ Object.assign(GEBIETE, GEBIETE_MEHR); Object.assign(GEBIETE_INNEN, INNEN_MEHR);
     if (!best) throw new Error('Kein Platz fuer ein Tor: ' + id); for (let t = 0; t <= best[2]; t++) k.z[ry + s * t][best[1]] = '='; return [best[1], ry];
   };
   for (const [id, x, y, m] of rand) {
-    const k = KARTEN[id], innenFeld = (kk, a, b) => kk.innen ? (kk.z[b + 1] && '_:'.includes(kk.z[b + 1][a]) ? [a, b + 1] : [a, b - 1]) : [a, b === 0 ? 1 : b === kk.h - 1 ? b - 1 : FEST.includes(kk.z[b + 1][a]) ? b - 1 : b + 1];
+    const k = KARTEN[id], innenFeld = (kk, a, b) => kk.innen ? [[a, b + 1], [a, b - 1], [a - 1, b], [a + 1, b]].find(([p, q]) => kk.z[q] && '_:'.includes(kk.z[q][p])) || [a, b - 1] : [a, b === 0 ? 1 : b === kk.h - 1 ? b - 1 : FEST.includes(kk.z[b + 1][a]) ? b - 1 : b + 1];
     if (m.innen) { const z = KARTEN[m.innen], z0 = z.marke && rand.find(r => r[0] === m.innen && r[3].innen === id); if (z0) { const a = innenFeld(z, z0[1], z0[2]); k.tore.push([x, y, m.innen, a[0], a[1]]); } else { let mx = 0, my = 0; z.z.forEach((r, q) => r.forEach((c, p) => { if (c === 'm') { mx = p; my = q; } })); k.tore.push([x, y, m.innen, mx, my - 1]); z.tore.push([mx, my, id, x, FEST.includes(k.z[y + 1][x]) ? y - 1 : y + 1]); } continue; }
     if (m.marke !== undefined) { const z = KARTEN[m.an], [a, b] = z.marke[m.marke], p = innenFeld(z, a, b); k.tore.push([x, y, m.an, p[0], p[1]]); continue; }
     if (m.feld) { const D = KARTEN[m.an], [a, b] = m.feld; D.schneise = []; D.taten = D.taten || {}; for (let q = 0; q < D.w && D.z[b][a + q] === 'K'; q++) { D.schneise.push([a + q, b]); D.taten[(a + q) + ',' + b] = 'schneise'; } if (!D.schneise.length) throw new Error('Keine Ranken fuer die Schneise: ' + m.an); for (const f of D.figuren) if (f.y === b && f.x <= a + D.schneise.length) f.y++;       // niemand steht direkt vor den Ranken

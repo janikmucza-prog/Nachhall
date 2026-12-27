@@ -7,6 +7,8 @@ const CHRONIK_TEXT = INHALT.chronik;
 const TINTE = '#3a2618', TINTE2 = '#7a5a3a', HELL = '#fdf0d0', DUNKEL = '#1c0f0a';
 function mb(c, x, y) { ctx.drawImage(c, x, y, c.width / 2, c.height / 2); }                  // Bild in feinen Punkten
 function mt(s, x, y, o) { tx(s, x, y, Object.assign({ c: HELL, schatten: DUNKEL }, o)); }    // heller Text auf Holz und Leder
+// Langer Ortsname auf schmalem Platz: erst nur der Teil nach dem Komma (Das Schlafzimmer, Vorzimmer), sonst kleiner, notfalls in zwei Zeilen
+function ortsZeilen(s, w, g) { if (breite(s, g) > w && s.includes(', ')) { s = s.slice(s.indexOf(', ') + 2); s = s[0].toUpperCase() + s.slice(1); } return breite(s, g) <= w ? [s] : umbruch(s, w, g - 1); }
 function passend(s, w, g) { if (breite(s, g) <= w) return s; while (s.length > 1 && breite(s + '.', g) > w) s = s.slice(0, -1); return s + '.'; }
 function goldRahmen(x, y, w, h) { const p = (a, b, c, d, f) => { ctx.fillStyle = f; ctx.fillRect(a, b, c, d); }; for (const [e, f] of [[0, '#3a1e10'], [0.5, '#ffe49a'], [1, '#e0a83e'], [1.5, '#7a4a18']]) { p(x + e, y + e, w - 2 * e, 0.5, f); p(x + e, y + h - e - 0.5, w - 2 * e, 0.5, f); p(x + e, y + e, 0.5, h - 2 * e, f); p(x + w - e - 0.5, y + e, 0.5, h - 2 * e, f); } }
 function strich(x, y, w) { ctx.fillStyle = 'rgba(112,70,40,0.45)'; ctx.fillRect(x, y, w, 0.5); }
@@ -35,7 +37,7 @@ function menueTafel(start) {
       mb(holzGrund(1), 0, 0); mb(blattEcke(1, 2), 181, 0); mb(blattEcke(2, 3), 0, 118);
       // Ausweis
       mb(pergament(152, 218, 3), 5, 7); mb(typBuehne('ranke', 60, 68), 11, 13); goldRahmen(10.5, 12.5, 31, 35); ctx.drawImage(figurBild(LOOK.spieler), 0, 0, FIG_W, FIG_H, 18, 20, FIG_W / 2, FIG_H / 2);
-      tx(passend(SP.name, 32, 8), 45, 14, { fett: true, c: TINTE }); tx(tageszeit(), 45, 26, { g: 7, c: TINTE2 }); tx(passend(W.karte.titel, 64, 7), 11, 52, { g: 7, c: TINTE }); strich(11, 63, 64);
+      tx(passend(SP.name, 32, 8), 45, 14, { fett: true, c: TINTE }); tx(tageszeit(), 45, 26, { g: 7, c: TINTE2 }); { const O = ortsZeilen(W.karte.titel, 64, 7); if (O.length < 2) tx(O[0], 11, 52, { g: breite(O[0], 7) > 64 ? 6 : 7, c: TINTE }); else O.slice(0, 2).forEach((t, n) => tx(n && O.length > 2 ? passend(t + ' ' + O[2], 64, 6) : t, 11, 48.6 + n * 6.8, { g: 6, c: TINTE })); } strich(11, 63, 64);
       [['Marken', SP.geld], ['Zeichen', SP.zeichen.length], ['Spielzeit', Math.floor(min / 60) + ':' + String(min % 60).padStart(2, '0')]].forEach((z, n) => { tx(z[0], 11, 66 + n * 10, { g: 7, c: TINTE2 }); tx(String(z[1]), 75, 66 + n * 10, { g: 7, a: 'right', c: TINTE }); });
       strich(11, 97.5, 64); tx('Chronik', 11, 99, { g: 6, c: TINTE2 }); tx(geb + '/' + WESEN_ANZAHL, 75, 99, { g: 6, a: 'right', c: TINTE }); balken(12, 109, 62, geb / WESEN_ANZAHL, '#d09030');
       // Tafeln

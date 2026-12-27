@@ -8,6 +8,7 @@ for (const id in KARTEN) for (const [x, y] of KARTEN[id].schneise || []) KARTEN[
 for (const id in KARTEN) for (const [x, y] of KARTEN[id].ebbe || []) KARTEN[id].z[y][x] = '=';           // nach dem Läuten in Altried
 for (const id in KARTEN) for (const [x, y] of KARTEN[id].oeffnen || []) KARTEN[id].z[y][x] = '=';
 for (const id in KARTEN) { const k = KARTEN[id]; for (const g of (k.schalter || { felder: [] }).felder) for (const [x, y] of g) k.z[y][x] = '.'; for (const p in k.strom || {}) { const [x, y] = p.split(',').map(Number); k.z[y][x] = '.'; } if (k.portale) k.netz = k.portale; if (id === 'drehhof') for (let y = 6; y < 20; y++) k.z[y][13] = k.z[y][13] === 'k' ? 'k' : '.'; if (id === 'drehhof') for (let x = 5; x < 22; x++) k.z[13][x] = '.'; for (let y = 0; y < k.h; y++) for (let x = 0; x < k.w; x++) if (k.z[y][x] === 'K' && k.innen && id !== 'halle1') k.z[y][x] = '_'; }
+for (const id in KARTEN) for (const e of KARTEN[id].engen || []) { const [x, y] = e.split(',').map(Number); if (frei(KARTEN[id], x, y)) sag(id + ': Enge bei ' + e + ' ist ohnehin frei'); KARTEN[id].z[y][x] = '.'; }      // Felder, an deren Ding man sich vorbeizwaengt
 for (const id in KARTEN) for (const [x, y] of KARTEN[id].tuer || []) KARTEN[id].z[y][x] = '_';                 // die Tore in den Hallen, nach dem Raetsel
 for (const id in KARTEN) {
   const k = KARTEN[id];
@@ -30,9 +31,19 @@ for (const id in KARTEN) {
   const seen = new Set([start[0] + ',' + start[1]]), offen = [[start[0], start[1]]];
   while (offen.length) { const [x, y] = offen.pop(); for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const a = x + dx, b = y + dy, key = a + ',' + b; if (seen.has(key)) continue; const tor = (k.tore || []).some(t => t[0] === a && t[1] === b); if ((frei(k, a, b) && !steht.has(key)) || tor) { seen.add(key); if (!tor || frei(k, a, b)) offen.push([a, b]); } } for (const [p, q] of k.netz || []) for (const [v, n] of [[p, q], [q, p]]) if (v[0] === x && v[1] === y && !seen.has(n[0] + ',' + n[1])) { seen.add(n[0] + ',' + n[1]); offen.push(n); } }
   for (const t of k.tore) if (!(id === 'tempel1' && t[2] === 'tempel3') && !seen.has(t[0] + ',' + t[1])) sag(id + ': Tor bei ' + t[0] + ',' + t[1] + ' ist nicht erreichbar');
+  for (const it of k.items || []) if (!/W$/.test(it.flag) && ![[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dy]) => seen.has((it.x + dx) + ',' + (it.y + dy)))) sag(id + ': Fund bei ' + it.x + ',' + it.y + ' ist nicht erreichbar');      // W am Ende: liegt im Wasser, nur schwimmend (js/05e_hallen.js)
   for (const b of k.briefe || []) if (![[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dy]) => seen.has((b.x + dx) + ',' + (b.y + dy)))) sag(id + ': Brief ' + b.nr + ' ist nicht erreichbar');
   const hinterRaetsel = { halle1: ['imme'] }, wesen = k.wesen ? k.wesen.arten.map(a => a[0]) : [];  // eslint-disable-line          // erst nach dem Reim erreichbar
   for (const f of k.figuren || []) if (!(hinterRaetsel[id] || []).includes(f.id) && ![[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dy]) => seen.has((f.x + dx) + ',' + (f.y + dy)))) sag(id + ': Figur ' + f.id + ' ist nicht erreichbar');
+}
+// Stroemung: von jedem Feld, auf dem sie einen absetzt, muss man wieder zu einem Ausgang kommen, notfalls mit einer anderen Stroemung
+for (const id in KARTEN) {
+  const k = KARTEN[id]; if (!k.strom) continue; const steht = new Set((k.figuren || []).filter(f => !f.nurBis).map(f => f.x + ',' + f.y)), enge = new Set(k.engen || []), geht = (x, y) => !steht.has(x + ',' + y) && (!!k.strom[x + ',' + y] || frei(k, x, y));
+  const treibt = (x, y) => { for (let n = 0, d; n < 70 && (d = k.strom[x + ',' + y]) && geht(x + d[0], y + d[1]); n++) { x += d[0]; y += d[1]; } return [x, y]; };
+  for (const e of new Set(Object.keys(k.strom).map(p => treibt(...p.split(',').map(Number)).join()))) {
+    const da = new Set([e]), offen = [e]; let raus = false; while (offen.length && !raus) { const [x, y] = offen.pop().split(',').map(Number); for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { let a = x + dx, b = y + dy; if (k.tore.some(t => t[0] === a && t[1] === b)) { raus = true; break; } if (!geht(a, b)) continue; if (enge.has(a + ',' + b)) { if (dy || !geht(a + dx, b)) continue; a += dx; } [a, b] = treibt(a, b); const q = a + ',' + b; if (!da.has(q)) { da.add(q); offen.push(q); } } }
+    if (!raus) sag(id + ': die Strömung endet bei ' + e + ', von dort führt kein Weg hinaus');
+  }
 }
 // Ausgaenge am Rand: jedes Wegfeld fuehrt hinaus, und zwei verschiedene Ausgaenge haben Wald zwischen sich
 for (const id in KARTEN) { const k = KARTEN[id]; if (k.innen) continue; for (const y of [0, k.h - 1]) { let vor = null; for (let x = 0; x < k.w; x++) { if (FEST.includes(k.z[y][x])) continue; const t = k.tore.find(t => t[0] === x && t[1] === y); if (!t) { sag(id + ': Wegfeld am Rand ohne Ausgang bei ' + x + ',' + y); continue; } if (vor && vor[1] !== t[2] && x - vor[0] < 3) sag(id + ': Ausgaenge nach ' + vor[1] + ' und ' + t[2] + ' liegen aneinander'); vor = [x, t[2]]; } } }
