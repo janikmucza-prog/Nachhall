@@ -5,6 +5,8 @@ const { KARTEN, FEST } = new Function(src + ';return {KARTEN,FEST};')();
 let fehler = 0; const sag = (t) => { fehler++; console.log('FEHLER ' + t); };
 const frei = (k, x, y) => y >= 0 && x >= 0 && y < k.h && x < k.w && !FEST.includes(k.z[y][x]) && k.z[y][x] !== 'L';
 for (const id in KARTEN) for (const [x, y] of KARTEN[id].schneise || []) KARTEN[id].z[y][x] = '=';       // so, wie es nach dem Freischneiden aussieht
+for (const id in KARTEN) for (const [x, y] of KARTEN[id].ebbe || []) KARTEN[id].z[y][x] = '=';           // nach dem Läuten in Altried
+for (const id in KARTEN) for (const [x, y] of KARTEN[id].oeffnen || []) KARTEN[id].z[y][x] = '=';
 for (const id in KARTEN) {
   const k = KARTEN[id];
   for (const t of k.tore || []) {
