@@ -18,6 +18,25 @@ function umfaerben(c, wahlTon) {                    // Bildpunkte nach Helligkei
   }
   x.putImageData(im, 0, 0); return n;
 }
+// Aus einer sonnigen Stube wird ein verlassener Raum: ausgeblichen, dazu Pfuetzen und Moos (nass) oder Loecher, Zettel und Spinnweben (staub)
+function verfallen(bild, k) {
+  const nass = k.verfall === 'nass', viele = Array.isArray(bild), aus = (viele ? bild : [bild]).map(c => {
+    const X = c.getContext('2d'), im = X.getImageData(0, 0, c.width, c.height), d = im.data, ton = nass ? [54, 122, 128] : [104, 92, 84];
+    for (let i = 0; i < d.length; i += 4) {
+      const q = i >> 2, x = q % c.width, y = (q / c.width) | 0, g = d[i] * 0.3 + d[i + 1] * 0.55 + d[i + 2] * 0.15, boden = !'|k'.includes((k.z[y >> 5] || [])[x >> 5] || '|'), moos = nass && rausch2(x, y, 16, 5) + (boden ? 0 : 0.08) > 0.7, f = nass ? 0.62 : 0.6;
+      const l = moos ? MOOS[1 + ((rausch2(x, y, 3, 6) * 2.6) | 0)] : null; for (let j = 0; j < 3; j++) { const v = d[i + j] * 0.42 + g * 0.58; d[i + j] = l ? l[j] * (0.6 + g / 400) : (v * 0.62 + ton[j] * (g / 255) * 0.62) * (f + 0.12); }
+    }
+    X.putImageData(im, 0, 0); const m = malAuf(X, 31), W1 = c.width, H1 = c.height;
+    if (nass) for (const [x, y, a, b] of [[84, 146, 30, 9], [196, 150, 34, 10], [230, 74, 20, 6], [140, 86, 18, 5], [118, 182, 16, 4]]) { m.el(x, y, a, b, '#1f4a54'); m.el(x, y + 1, a - 2, b - 2, '#2f6a72'); m.re(x - a * 0.5, y - b * 0.3, a * 0.5, 1, '#8ed0cc'); m.re(x + a * 0.1, y + b * 0.3, a * 0.4, 1, '#5aa4a4'); }
+    else {
+      for (const [x, y, a] of [[70, 150, 22], [206, 118, 28], [176, 172, 18]]) { m.re(x, y, a, 7, '#120e10'); m.re(x + 4, y + 7, a - 9, 6, '#120e10'); m.re(x, y - 1, a, 1, '#6a5a50'); m.re(x + a * 0.3, y, 3, 4, '#5a4a40'); }
+      for (let i = 0; i < 16; i++) { const x = 40 + m.r() * 200, y = 72 + m.r() * 108; m.re(x, y, 7, 5, i % 3 ? '#b8ae98' : '#9a9282'); m.re(x + 1, y + 1, 4, 1, '#6a6258'); m.re(x + 1, y + 3, 3, 1, '#6a6258'); }
+      for (const [x0, s1] of [[33, 1], [W1 - 34, -1]]) for (let i = 0; i < 5; i++) { m.li(x0, 33, x0 + s1 * (6 + i * 7), 33 + (30 - i * 7), '#a8a49c'); if (i < 4) m.li(x0 + s1 * (4 + i * 6), 33 + (22 - i * 5), x0 + s1 * (9 + i * 6), 33 + (17 - i * 5), '#8a867e'); }
+    }
+    const v = X.createRadialGradient(W1 / 2, H1 / 2, 50, W1 / 2, H1 / 2, W1 * 0.62); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, nass ? 'rgba(4,20,28,0.6)' : 'rgba(12,8,10,0.6)'); X.fillStyle = v; X.fillRect(0, 0, W1, H1); return c;
+  });
+  return viele ? aus : aus[0];
+}
 const MOOR_BILD = new WeakMap();
 function moorBild(c, ton) { let m = MOOR_BILD.get(c); if (!m) { m = umfaerben(c, (r, g, b) => (g >= r && g >= b ? MOOR_TON[ton] : null)); MOOR_BILD.set(c, m); } return m; }
 function toterBaum(nr) {
@@ -37,12 +56,12 @@ function toterBaum(nr) {
     const b = moorBild(BAUM[Math.min(2, tiefe)][Math.floor(h * 40) % 4], 'gras'); return Object.assign(o, { b, x: x * K2 + 16 - (b.width >> 1), t: y * K2 + 31 - b.height });
   };
   const altHoch = hochBild; hochBild = function (saat, vorn) { const c = altHoch(saat, vorn); return W && W.karte.region === 'moor' ? moorBild(c, 'schilf') : c; };
-  const altInnen = innenBild; innenBild = function (k) { return k.tempel ? tempelBoden(k) : altInnen(k); };
+  const altInnen = innenBild; innenBild = function (k) { return k.tempel ? tempelBoden(k) : k.verfall ? verfallen(altInnen(k), k) : altInnen(k); };
   const altTeile = kartenTeile; kartenTeile = function (k) {
     if (k.teile && !k.neu) return k.teile; const vor = MOOR; MOOR = k.region === 'moor'; const erst = !k.teile, t = altTeile(k); MOOR = vor;
     if (k.region === 'moor') {
       if (erst) t.boden = t.boden.map(c => umfaerben(c, (r, g, b, x, y) => { const f = k.z[(y / K2) | 0][(x / K2) | 0]; const steg = f === 'B' || (k.titel === 'Stelzenried' && (f === 'l' || f === 'M')); return steg ? MOOR_TON.holz : g >= r && g >= b ? (f === ',' ? MOOR_TON.schilf : MOOR_TON.gras) : b > r ? MOOR_TON.wasser : MOOR_TON.erde; }));
-      for (const o of t.dinge) if (o.b && !o.baum && !o.fenster) { if (o.b.width < 60) o.b = moorBild(o.b, 'gras'); else if (k.wasser) { const alt = o.b; o.b = stoff('altried' + alt.width + 'x' + alt.height, () => umfaerben(alt, (r, g, b, x, y) => b > r ? MOOR_TON.wasser : rausch2(x, y, 9, 4) > 0.62 ? MOOR_TON.gras : MOOR_TON.holz)); } }
+      for (const o of t.dinge) if (o.b && !o.baum && (!o.fenster || k.wasser)) { if (o.b.width < 60) o.b = moorBild(o.b, 'gras'); else if (k.wasser) { const alt = o.b; o.licht = []; delete o.fenster; o.b = stoff('altried' + alt.width + 'x' + alt.height, () => umfaerben(alt, (r, g, b, x, y) => b > r ? MOOR_TON.wasser : rausch2(x, y, 9, 4) > 0.62 ? MOOR_TON.gras : MOOR_TON.holz)); } }
     }
     for (const e of k.extras || []) { const b = EXTRA_BILD[e.bild](), g = e.mitte !== undefined ? [e.x * K2 + e.mitte, 0] : e.bild === 'tempel' ? [e.x * K2 + 112, 24] : e.bild === 'tafel' ? [e.x * K2 + 144, 0] : [e.x * K2 + 16, 0]; t.dinge.push({ x: g[0] - (b.width >> 1), y: e.y * K2 + (e.bild === 'tempel' ? 2 : 30), t: (e.y + 1) * K2 - b.height, b }); }
     if (erst || k.neuDeko) for (const [n, x, y] of k.deko || []) { const b = EXTRA_BILD[n](); t.dinge.push({ x: x * K2 + 16 - (b.width >> 1), y: y * K2 + 30, t: (y + 1) * K2 - b.height, b }); }
@@ -52,10 +71,10 @@ function toterBaum(nr) {
   const altZeichne = zeichneKarte; zeichneKarte = function (X, k, ...r) { const vor = MOOR; MOOR = k.region === 'moor'; try { altZeichne(X, k, ...r); } finally { MOOR = vor; } };
   const altAtmo = zeichneAtmo; zeichneAtmo = function (d) { if (W.karte.region !== 'moor') altAtmo(d); };
   const altHinter = kampfHintergrund; kampfHintergrund = function (n) {
-    const c = altHinter(n), art = modus !== 'titel' && W ? (W.karte.region === 'moor' ? 'moor' : W.karte.tempel ? 'tempel' : '') : ''; if (!art) return c;
+    const c = altHinter(n), art = modus !== 'titel' && W ? (W.karte.region === 'moor' ? 'moor' : W.karte.tempel > 3 ? 'turm' : W.karte.tempel ? 'tempel' : '') : ''; if (!art) return c;
     return stoff('kampf' + art + (n ? 'n' : ''), () => {
       if (art === 'moor') { const m = umfaerben(c, (r, g, b, x, y) => y < 60 ? MOOR_TON.wasser.map(q => misch(q, n ? [60, 70, 110] : [196, 206, 196], 0.6)) : MOOR_TON.gras), x = m.getContext('2d'); for (let i = 0; i < 9; i++) { x.fillStyle = 'rgba(200,214,204,' + (n ? 0.05 : 0.1) + ')'; const y = 90 + i * 9; x.fillRect(0, y + Math.round(Math.sin(i * 2) * 4), 480, 14); } x.drawImage(toterBaum(1), 20, 48); x.drawImage(toterBaum(3), 240, 40); return m; }
-      const m = mal(480, 232, 8); m.x.drawImage(formBild(480, 232, (x, y) => y < 150 ? mauer(x, y, 5, 0) : platte(x, Math.round((y - 150) * 1.9), 3)), 0, 0); for (const x of [40, 200, 420]) m.x.drawImage(saeule(1), x, 40, 44, 118); kampfPodest(m.x, 356, 124, 92, 18, true); kampfPodest(m.x, 120, 228, 116, 24, true); return m.c;
+      const m = mal(480, 232, 8); m.x.drawImage(formBild(480, 232, (x, y) => y < 108 ? mauer(x, y, 5, 0) : y < 112 ? STEIN[0] : platte(x, Math.round((y - 112) * 1.7), 3)), 0, 0); for (const x of [40, 200, 424]) m.x.drawImage(saeule(1), x, 0, 44, 120); if (art === 'turm') { m.x.fillStyle = 'rgba(14,84,98,0.42)'; m.x.fillRect(0, 0, 480, 232); for (let i = 0; i < 40; i++) m.re(m.r() * 478, m.r() * 150, 1 + i % 2, 1 + i % 2, '#9ad4d4'); } kampfPodest(m.x, 356, 124, 92, 18, true); kampfPodest(m.x, 120, 228, 116, 24, true); return m.c;
     });
   };
 }
@@ -95,7 +114,7 @@ function tempelBoden(k) {
       const f = k.z[y][x], a = x * K2, b = y * K2; if (f === '|' && at(x, y + 1) !== '|' && hashI(x, y, 6) < 0.45) glyphe(m, a + 11, b + 12, x * 7 + y, '#23262c');
       if (f === ',') { for (let i = 0; i < 14; i++) m.el(a + m.r() * 32, b + m.r() * 32, 5, 4, hexVon(MOOS[1 + (i % 2)])); hochFeld(m, a, b, hochSaat(x, y), false); }
       if (f === '=') { const tief = (k.tore.find(t => t[0] === x && t[1] === y) || [])[2] === 'tempel3' || k.tempel === 2 || (k.tempel === 4) || (k.tempel === 5 && y < 3); for (let i = 0; i < 6; i++) { const e = tief ? i * 2 : 0, h = tief ? 5 - i : i; m.re(a + 2 + e / 2, b + 2 + i * 5, 28 - e, 5, hexVon(STEIN[Math.max(0, Math.min(5, h))])); m.re(a + 2 + e / 2, b + 2 + i * 5, 28 - e, 1, hexVon(STEIN[Math.min(5, h + 1)])); } }
-      if (f === 'm') { m.re(a, b, 32, 32, '#e8e4b8'); m.re(a, b + 10, 32, 22, '#c8dc94'); m.re(a, b, 32, 2, '#fffbe0'); }
+      if (f === 'm') { const T = k.tempel > 3 ? ['#7fb4ae', '#4f8c88', '#b8dcd4'] : ['#e8e4b8', '#c8dc94', '#fffbe0']; m.re(a, b, 32, 32, T[0]); m.re(a, b + 10, 32, 22, T[1]); m.re(a, b, 32, 2, T[2]); }
       if (f === 'K') { c.getContext('2d').save(); c.getContext('2d').translate(a, b); MAL.ranken(malAuf(c.getContext('2d'), 4)); c.getContext('2d').restore(); }
       if (f === 'T') c.getContext('2d').drawImage(zubehoer('beutel'), a + 16 - (zubehoer('beutel').width >> 1), b + 28 - zubehoer('beutel').height);
     }
@@ -256,7 +275,7 @@ Object.assign(EREIGNIS, {
   async saeusel() {
     if (SP.flags.moorlager) return rede(['Du hast die Seite gelesen? Dann weißt du jetzt mehr als die meisten von uns.', 'Am Schrein im Schilfsee geht jemand um. Mit einem Geweih. Er hat dich gehört, als du die Glocke geläutet hast.'], 'Säusel');
     await rede(['Du hast die Glocke geläutet. Ich habe es bis hier gehört. Alle haben es gehört. Das ist ja das Problem.', 'Ich heiße Säusel. Ich passe auf, dass es hier ruhig bleibt.', 'Du denkst, wir sind Diebe. Dabei räumen wir nur auf. Jeder Name in deinem Buch ist wie ein Ruf in einen tiefen Brunnen.', 'Und irgendwann ruft etwas zurück. Zeig mir, ob du damit umgehen kannst!'], 'Säusel');
-    const sieg = await kampf([neueKreatur(wesenNr('Wabernis'), 17), neueKreatur(wesenNr('Gruselin'), 18), neueKreatur(wesenNr('Stillmar'), 20)], { name: 'Säusel', geld: 1400, lied: 'halle' }); if (!sieg) return;
+    const sieg = await kampf([neueKreatur(wesenNr('Wabernis'), 16), neueKreatur(wesenNr('Gruselin'), 17), neueKreatur(wesenNr('Stillmar'), 18)], { name: 'Säusel', geld: 1400, lied: 'halle' }); if (!sieg) return;
     SP.flags.moorlager = 1; gib('goldsiegel', 3); await rede(['Hm. Du bist laut. Aber du hörst auch zu. Das ist selten.', 'In der Kiste drüben liegt eine Seite, die ich nie radieren konnte. Ich habe es versucht. Dreimal.', 'Nimm sie. Und wenn du das Archiv im Stufenland findest: Klopf an. Leise.'], 'Säusel'); await sag('Säusel gibt dir 3 Goldsiegel.');
   },
   async treppenWaechter() { await rede(['Die Treppe ins Stufenland wird gerade gezählt. Niemand darf drauf, sonst fangen sie von vorn an.', 'Komm später wieder. Bis dahin ist hier Schluss.'], 'Treppenwächter'); },
@@ -327,7 +346,7 @@ const KARTEN_ORTE = {      // Stelle auf dem Blatt, Art, Name
 };
 const KARTEN_WEGE = [['moosgarten', 'wurzelheim'], ['wurzelheim', 'farnpfad'], ['farnpfad', 'lianenfurt'], ['flussaue', 'lianenfurt'], ['lianenfurt', 'dickichtweg'], ['dickichtweg', 'tempelhain'], ['dickichtweg', 'blaetterdach'], ['dickichtweg', 'verwachsen'], ['blaetterdach', 'irrweg'], ['irrweg', 'stelzenried'], ['stelzenried', 'schilfsee'], ['stelzenried', 'altried'], ['schilfsee', 'torfstich'], ['torfstich', 'moorlager']];
 const KARTEN_HINWEIS = { verwachsen: 'Im Dickichtweg ganz links, hinter den Ranken am Schild. Dafür brauchst du das erste Hallenzeichen.', irrweg: 'Südlich von Blätterdach. Der Waldhüter lässt dich mit dem Wimmelzeichen durch.', tempelhain: 'Vom Dickichtweg nach Norden, rechts oben.', flussaue: 'Von Lianenfurt nach Norden, am rechten Rand.', moosgarten: 'Von Wurzelheim nach Norden.', altried: 'Über den Steg im Südosten von Stelzenried.', torfstich: 'Vom Schilfsee nach Süden, links unten.', moorlager: 'Hinter dem Torfstich. Am Tor fragt jemand nach einem Losungswort.' };
-function ortAussen(id) { const gesehen = new Set(); while (id && !KARTEN_ORTE[id] && !gesehen.has(id)) { gesehen.add(id); const t = KARTEN[id].tore || []; id = (t.find(q => KARTEN_ORTE[q[2]]) || t.find(q => !gesehen.has(q[2])) || [])[2]; } return id; }
+function ortAussen(id) { const gesehen = new Set([id]), offen = [id]; while (offen.length) { const a = offen.shift(); if (KARTEN_ORTE[a]) return a; for (const t of KARTEN[a].tore || []) if (!gesehen.has(t[2])) { gesehen.add(t[2]); offen.push(t[2]); } } }
 function kartenZeichen(art) {
   return stoff('kz' + art, () => { const m = mal(28, 28, 2); if (art === 'dorf') { vieleck(m, [[2, 14], [10, 5], [18, 14]], '#c85040'); vieleck(m, [[2, 14], [10, 5], [11, 6], [6, 14]], '#e87a5a'); m.re(4, 14, 12, 9, '#f4e6c4'); m.re(8, 17, 4, 6, '#6a4426'); vieleck(m, [[13, 17], [19, 10], [26, 17]], '#4a8ac0'); m.re(15, 17, 9, 7, '#e8d4a8'); m.re(18, 19, 3, 5, '#6a4426'); }
     else if (art === 'tempel') { for (let i = 0; i < 4; i++) { m.re(2 + i * 3, 20 - i * 5, 24 - i * 6, 5, '#969a86'); m.re(2 + i * 3, 20 - i * 5, 24 - i * 6, 1, '#d8d8bc'); } m.re(12, 6, 4, 19, '#565c58'); m.re(3, 21, 5, 2, '#437a44'); m.re(18, 11, 4, 2, '#437a44'); }

@@ -43,8 +43,8 @@ ABSCHNITTE = {
   aus.flucht = T.frei();
   // Trainer auf dem Weg
   const mitKampf = []; for (const id in KARTEN) for (const f of KARTEN[id].figuren || []) if (f.kampf) mitKampf.push([id, f]);
-  aus.trainer = mitKampf.length; let gewonnen = 0;
-  for (const [id, f] of mitKampf) { ladeKarte(id, 1, 1, 0); const fig = W.fig.find(q => q.id === f.id) || f; SP.team.forEach(k => { k.kp = maxKP(k); }); trainerKampf(fig, false); await T.bilder(30); const n = await T.bisFrei(4000); if (n >= 0 && SP.flags['k_' + f.id]) gewonnen++; }
+  aus.trainer = mitKampf.length; let gewonnen = 0; SP.team = [SP.team[0], neueKreatur(wesenNr('Farnwedel'), 28), neueKreatur(wesenNr('Voltgrille'), 28)];   // der Testspieler drueckt nur die erste Attacke, darum drei Typen
+  for (const [id, f] of mitKampf) { ladeKarte(id, 1, 1, 0); const fig = W.fig.find(q => q.id === f.id) || f; SP.team.forEach(k => { k.kp = maxKP(k); k.zustand = null; k.att.forEach(a => { a.e = 20; }); }); trainerKampf(fig, false); await T.bilder(30); const n = await T.bisFrei(4000); if (n >= 0 && SP.flags['k_' + f.id]) gewonnen++; }
   aus.gewonnen = gewonnen;
   // Beutel: Heiltee im Menue
   ladeKarte('farnpfad', 8, 2, 0); SP.team[0].kp = 1; await T.taste('m', 6); aus.menueOffen = UI.length > 0;
@@ -119,7 +119,7 @@ ABSCHNITTE = {
   aus.nachTorf = await marsch('schilfsee', 10, 20, 'down', 'torfstich'); await lauf(() => EREIGNIS.kloeppelLeiser()); aus.kloeppel = !!fl.kloeppel;
   ladeKarte('altried', 13, 10, 1); W.wesen = []; await lauf(() => EREIGNIS.turm()); aus.ebbe = !!fl.ebbe_altried && KARTEN.altried.z[18][5] === '=';
   fl['k_g:altried3'] = 1; ladeKarte('altried', 5, 16, 0); W.wesen = []; for (const [r, n] of [['down', 70], ['right', 400], ['up', 60]]) { druck(r, true); for (let i = 0; i < n && !(r === 'right' && W.s.x >= 12) && W.karte.id === 'altried'; i++) await T.bilder(1); druck(r, false); await T.bilder(14); } aus.schule = W.karte.id; await lauf(() => EREIGNIS.schulTafel()); aus.satz = !!fl.moorsatz;
-  aus.turm = await marsch('altried', 13, 11, 'up', 'turm1'); ladeKarte('turm2', 7, 7, 1); W.wesen = []; for (const [x, y] of [[11, 6], [11, 8], [3, 6], [3, 8]]) await lauf(() => EREIGNIS.chorglocke(x, y)); aus.chor = !!fl.turm_chor && KARTEN.turm2.z[3][7] === '_'; aus.kammer = await marsch('turm2', 7, 5, 'up', 'turm3'); W.wesen = []; await lauf(() => EREIGNIS.namenwand()); aus.merk = !!SP.gesehen[wesenNr('Merk')];
+  aus.turm = await marsch('altried', 13, 10, 'up', 'turm1'); ladeKarte('turm2', 7, 7, 1); W.wesen = []; for (const [x, y] of [[11, 6], [11, 8], [3, 6], [3, 8]]) await lauf(() => EREIGNIS.chorglocke(x, y)); aus.chor = !!fl.turm_chor && KARTEN.turm2.z[3][7] === '_'; aus.kammer = await marsch('turm2', 7, 5, 'up', 'turm3'); W.wesen = []; await lauf(() => EREIGNIS.namenwand()); aus.merk = !!SP.gesehen[wesenNr('Merk')];
   aus.nachLager = await marsch('torfstich', 12, 20, 'down', 'moorlager'); ladeKarte('moorlager', 10, 2, 0); W.wesen = []; await T.taste('a', 6); for (let i = 0; i < 60; i++) { const u = UI[UI.length - 1]; if (u && !u.merk && u.zeiger === undefined && UI.length > 1) break; if (!(u && u.merk)) break; await T.taste('a', 5); }
   await T.taste('down', 3); for (let i = 0; i < 300 && !T.frei(); i++) await T.taste('a', 3); aus.wort = !!fl.moorwort;
   ladeKarte('moorlager', 11, 14, 0); W.wesen = []; await lauf(() => EREIGNIS.saeusel()); aus.saeusel = !!fl.moorlager; await lauf(() => EREIGNIS.seitenkiste()); aus.seite = !!fl.versprechen1; ladeKarte('schilfsee', 14, 8, 3); W.wesen = []; await lauf(() => EREIGNIS.insel()); aus.geweih = !!SP.gesehen[wesenNr('Moorgeweih')]; LEUTE.still = false;

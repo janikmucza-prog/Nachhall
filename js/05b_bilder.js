@@ -1825,11 +1825,24 @@ function kampfHintergrund(n) {
   for (let i = 0; i < 260; i++) { const x = m.r() * 478, y = 160 + m.r() * 70; m.re(x, y, 1, 2 + (i % 3), i % 3 ? boden[1] : boden[3]); }
   for (let i = 0; i < 14; i++) { const x = m.r() * 470, y = 166 + m.r() * 60, f = ['#ffffff', '#f8e070', '#f8a8c0'][i % 3]; m.px(x - 1, y, f); m.px(x + 1, y, f); m.px(x, y - 1, f); m.px(x, y + 1, f); m.px(x, y, '#f0a030'); }
   m.re(0, 157, 480, 1, boden[3]);
-  kampfPodest(m.x, 356, 124, 92, 18, n); kampfPodest(m.x, 120, 228, 116, 24, n);
+  kampfHuegel(m, n); kampfPodest(m.x, 356, 124, 92, 18, n); kampfPodest(m.x, 120, 228, 116, 24, n);
   KAMPF_BG[key] = m.c; return m.c;
 }
+// Anhoehe, auf der die Gegenseite steht: waechst weich aus der Wiese, damit das Podest nicht vor den Baeumen schwebt
+function kampfHuegel(m, n) {
+  const f = n ? ['#1e4438', '#245044', '#2a5a4a', '#30665a', '#3a7868'] : ['#3d8c46', '#449448', '#4a9a50', '#5cb45a', '#86cc6c'];
+  const oben = x => { const t = Math.max(0, Math.min(1, (x - 196) / 120)), w = t * t * (3 - 2 * t); return Math.round(160 - w * 54 + Math.sin(x / 23) * 1.8 + Math.sin(x / 9) * 0.8 + Math.max(0, x - 420) * 0.12); };
+  for (let x = 196; x < 480; x++) { const y0 = oben(x); for (let y = y0; y < 170; y++) { const t = (y - y0) / 40 + (((x * 3 + y * 5) % 7) / 7 - 0.5) * 0.35; if (y > 158 && (x + y) % 2) continue; m.px(x, y, t < 0.06 ? f[4] : t < 0.3 ? f[3] : t < 0.8 ? f[2] : f[1]); } }
+  for (let i = 0; i < 90; i++) { const x = 200 + m.r() * 278, y0 = oben(x); m.re(x, y0 - 2 - (i % 3), 1, 4 + (i % 3), f[i % 2 ? 3 : 4]); m.re(x + 1, y0 - 1, 1, 3, f[2]); }
+  for (let i = 0; i < 90; i++) { const x = 220 + m.r() * 258, y = oben(x) + 6 + m.r() * 44; m.re(x, y, 1, 2 + (i % 3), f[i % 3 ? 1 : 4]); }
+}
 function kampfPodest(X, cx, cy, rx, ry, n) {
-  const m = malAuf(X, 9), f = n ? ['#1e4438', '#2c6050', '#3a7868', '#4a8c78'] : ['#3d8c46', '#4a9a50', '#6cbc62', '#a4e08c'];
-  m.el(cx, cy + 3, rx, ry, f[0]); m.el(cx, cy, rx, ry, f[1]); m.el(cx - rx * 0.1, cy - 1, rx * 0.8, ry * 0.7, f[2]); m.el(cx - rx * 0.25, cy - 2, rx * 0.4, ry * 0.35, f[3]);
-  for (let i = 0; i < rx * 0.7; i++) { const a = m.r() * 6.28, q = Math.sqrt(m.r()), x = cx + Math.cos(a) * rx * q * 0.92, y = cy + Math.sin(a) * ry * q * 0.85; m.re(x, y - 2, 1, 3, i % 2 ? f[0] : f[3]); }
+  const m = malAuf(X, 9), f = n ? ['#1e4438', '#2c6050', '#3a7868', '#4a8c78'] : ['#3d8c46', '#4fa454', '#6cbc62', '#98d880'];
+  for (let y = Math.floor(cy - ry - 5); y <= cy + ry + 8; y++) for (let x = Math.floor(cx - rx - 8); x <= cx + rx + 8; x++) {
+    const w = Math.atan2((y - cy) / ry, (x - cx) / rx), rand = 1 + Math.sin(w * 7 + cx) * 0.035 + Math.sin(w * 17) * 0.025, korn = ((x * 7 + y * 13) % 16) / 16;
+    const d = Math.hypot((x - cx) / rx, (y - cy) / ry) / rand, s = Math.hypot((x - cx) / rx, (y - cy - 4) / ry) / rand;
+    if (d < 0.8 + korn * 0.24) { const h = Math.hypot((x - cx + rx * 0.18) / rx, (y - cy + ry * 0.2) / ry) + (korn - 0.5) * 0.22; m.px(x, y, h < 0.4 ? f[3] : h < 0.78 ? f[2] : f[1]); } else if (y > cy && s < 0.86 + korn * 0.22) m.px(x, y, f[0]);
+  }
+  for (let i = 0; i < rx * 0.7; i++) { const a = m.r() * 6.28, q = Math.sqrt(m.r()), x = cx + Math.cos(a) * rx * q * 0.92, y = cy + Math.sin(a) * ry * q * 0.85; m.re(x, y - 2, 1, 3, i % 2 ? f[1] : f[3]); }
+  for (let i = 0; i < rx * 0.9; i++) { const a = m.r() * 6.28, x = cx + Math.cos(a) * rx * 0.98, y = cy + Math.sin(a) * ry * 0.98, h = 3 + (i % 4); m.re(x, y - h, 1, h, f[i % 2 ? 1 : 2]); m.re(x + 1, y - h + 2, 1, h - 2, f[0]); }
 }

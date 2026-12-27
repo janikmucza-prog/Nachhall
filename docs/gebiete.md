@@ -4,7 +4,8 @@ Karten, Wesen und Leute stehen in `js/05d_gebiete.js`, Bilder, Stimmung und Erei
 
 - Grünwirr, freiwillig: Moosgarten (nördlich von Wurzelheim), Flussaue (nördlich von Lianenfurt), Tempelhain mit Tempel in drei Etagen (nördlich vom Dickichtweg).
 - Nebelmoor: Irrweg (Laternenrätsel), Stelzenried, Schilfsee. Zugang über das Südtor von Blätterdach, sobald das Wimmelzeichen da ist.
-- Die Level im Nebelmoor (11 bis 16) passen zum heutigen Stand mit einer Halle. Im Konzept folgt es erst nach acht Hallen. Kommen die Hallen 2 bis 8 dazu, müssen die Level dort steigen.
+- Nebelmoor, zweiter Teil: Altried, Torfstich, Moorlager und der Glockenturm. Aufbau und Plan für alle Biotope: `docs/biotope.md`.
+- Die Level im Nebelmoor (11 bis 18) passen zum heutigen Stand mit einer Halle. Im Konzept folgt es erst nach acht Hallen. Kommen die Hallen 2 bis 8 dazu, müssen die Level dort steigen.
 - Tore in Groks Karten werden beim Laden an einer freien, erreichbaren Stelle in den Rand geschnitten. `node tools/kartentest.js` meldet, wenn das nach einer Kartenänderung nicht mehr geht.
 
 ## Update-Leiste
@@ -32,3 +33,5 @@ In `js/02_wesen_gfx.js`: `HALTUNG` (je Bauplan und Stufe) und `HALTUNG_EIGEN` (v
 `zweibeiner()` mit `ZWEI_ART`, `ZWEI_WER`, `STELLUNG` (Tierart, Maße, Haltung, Gegenstand), `vogelNeu()` mit `VOGEL_WER`, `VOGEL_ART`, dazu `golemNeu()`, `geistNeu()`, `drachenNeu()`, `faultier()` und `haiNeu()`. Alle nutzen `kopfWerk`: Kopfkoordinaten in Kopfgrößen, links ist vorn. In `GESTALT` (`js/03_daten_wesen.js`) sind mehrere runde Babys jetzt Jungtiere ihrer Familie.
 
 Schlangen, Aale, Olme und Würmer: `schlangenNeu()` mit `bahn` (weiche Bahn durch Punkte), `rohr`, `rohrMuster` und `schlangenKopf`. Fische: `fischNeu()` und `haiNeu()`. Krebse und Skorpione: `krebsNeu()`. Neue Gruppen in `HANDGEBAUT` eintragen, damit Zufallszeichnung und Reifezeichen dort nicht mehr greifen.
+
+Insekten und Spinnen (39): `insektNeu()` mit `kopf`, `fuehler`, `bein`, `haut` (Flügel mit Adern), `wurm`, `sprung`. Rückansicht: Gruppen in `HANDGEBAUT` zeichnen sie selbst, alle anderen laufen über `rueckenPlan()` aus PR #14.
