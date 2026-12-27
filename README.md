@@ -10,7 +10,7 @@ Name, Kreaturen, Figuren, Karten, Texte, Grafik und Musik sind eigene Schöpfung
 
 ## Stand
 
-Spielbar ist der Anfang der ersten Region Grünwirr: Wurzelheim, Farnpfad, Lianenfurt, Dickichtweg, Blätterdach und die erste Halle. Kämpfe, Binden mit Siegeln, Erfahrung für das ganze Team, Entwicklungen, Zustände, Rasthaus, Krämer, Beutel, Chronik, Tageszeit und Speichern laufen.
+Spielbar ist die ganze Geschichte: Grünwirr, Nebelmoor, Stufenland, Tieflicht und Splitterküste mit Finale und drei Enden. Dazu 386 Kreaturen, 106 Karten, 30 Aufgaben, acht Hallen mit acht Wegkünsten und der Rat der Hüter. Kämpfe, Binden mit Siegeln, Entwicklungen, Zustände, Rasthaus, Krämer, Chronik, Tagebuch, Tageszeit und Speichern laufen.
 
 Die 330 Attacken, die Typentabelle, die Chroniktexte, die Dialoge und Ilvas Briefe liegen als JSON in `inhalte/`. Das Spiel liest sie über `js/00_inhalte.js`. **Nach jeder Änderung in `inhalte/` einmal `node tools/inhalte.js` ausführen**, sonst spielt das Spiel den alten Stand.
 
@@ -34,6 +34,8 @@ Die 330 Attacken, die Typentabelle, die Chroniktexte, die Dialoge und Ilvas Brie
 | `tools/` | Vorschau der Kreaturen, Tests |
 
 ## Testen
+
+Hallen und Wegkünste sind in `docs/hallen.md` beschrieben.
 
 `python3 tools/schnelltest.py` treibt das Spiel Bild für Bild an und prüft Entwicklung, Binden, Halle, Niederlage, Speichern, Trainer, Krämer, jeden Baustein der Attacken, Briefe und Leute sowie Zufallstasten auf allen Karten. `node tools/lerntest.js` prüft die Lernlisten, `node tools/inhalte.js --pruefe` den Stand von `js/00_inhalte.js`. `python3 tools/spieltest.py` spielt den Anfang im echten Tempo und legt Bilder in `shots/` ab. Beide brauchen Python mit Playwright und Chrome.
 

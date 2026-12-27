@@ -1,6 +1,6 @@
 // Prueft die Karten: Tore, Figuren, Schilder, Erreichbarkeit. Aufruf: node tools/kartentest.js
 const fs = require('fs'), path = require('path'), root = path.join(__dirname, '..');
-const src = ['00_inhalte', '01_gfx', '05_welt', '05a_biotope', '05d_gebiete'].map(f => fs.readFileSync(path.join(root, 'js', f + '.js'), 'utf8')).join('\n');
+const src = ['00_inhalte', '01_gfx', '05_welt', '05a_biotope', '05d_gebiete', '05e_hallen'].map(f => fs.readFileSync(path.join(root, 'js', f + '.js'), 'utf8')).join('\n');
 const { KARTEN, FEST } = new Function(src + ';return {KARTEN,FEST};')();
 let fehler = 0; const sag = (t) => { fehler++; console.log('FEHLER ' + t); };
 const frei = (k, x, y) => y >= 0 && x >= 0 && y < k.h && x < k.w && !FEST.includes(k.z[y][x]) && k.z[y][x] !== 'L';
@@ -8,6 +8,7 @@ for (const id in KARTEN) for (const [x, y] of KARTEN[id].schneise || []) KARTEN[
 for (const id in KARTEN) for (const [x, y] of KARTEN[id].ebbe || []) KARTEN[id].z[y][x] = '=';           // nach dem Läuten in Altried
 for (const id in KARTEN) for (const [x, y] of KARTEN[id].oeffnen || []) KARTEN[id].z[y][x] = '=';
 for (const id in KARTEN) { const k = KARTEN[id]; for (const g of (k.schalter || { felder: [] }).felder) for (const [x, y] of g) k.z[y][x] = '.'; for (const p in k.strom || {}) { const [x, y] = p.split(',').map(Number); k.z[y][x] = '.'; } if (k.portale) k.netz = k.portale; if (id === 'drehhof') for (let y = 6; y < 20; y++) k.z[y][13] = k.z[y][13] === 'k' ? 'k' : '.'; if (id === 'drehhof') for (let x = 5; x < 22; x++) k.z[13][x] = '.'; for (let y = 0; y < k.h; y++) for (let x = 0; x < k.w; x++) if (k.z[y][x] === 'K' && k.innen && id !== 'halle1') k.z[y][x] = '_'; }
+for (const id in KARTEN) for (const [x, y] of KARTEN[id].tuer || []) KARTEN[id].z[y][x] = '_';                 // die Tore in den Hallen, nach dem Raetsel
 for (const id in KARTEN) {
   const k = KARTEN[id];
   for (const t of k.tore || []) {

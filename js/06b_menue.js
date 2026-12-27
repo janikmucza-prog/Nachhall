@@ -51,7 +51,7 @@ function hauptMenue() {
   ereignis(async () => {
     for (let was = 'chronik'; ;) {
       was = await menueTafel(was); if (!was || was === 'zurueck') return;
-      if (was === 'chronik') await chronikMenue(); else if (was === 'team') { if (SP.team.length) await teamMenue(); } else if (was === 'beutel') await beutelMenue(); else if (was === 'briefe') await tagebuchMenue(); else if (was === 'zeichen') await zeichenMenue(); else if (was === 'karte') { if (SP.flags.starter) await kartenMenue(); else await sag('Du hast noch keine Karte. Ilva hat bestimmt eine.'); }
+      if (was === 'chronik') await chronikMenue(); else if (was === 'team') { if (SP.team.length) await teamMenue(); } else if (was === 'beutel') await beutelMenue(); else if (was === 'briefe') await tagebuchMenue(); else if (was === 'zeichen') { const g = await zeichenMenue(); if (g) { await (g === 'Ruf' ? rufen() : windritt()); if (W.ruf || W.wechsel) return; } } else if (was === 'karte') { if (SP.flags.starter) await kartenMenue(); else await sag('Du hast noch keine Karte. Ilva hat bestimmt eine.'); }
       else if (was === 'speichern') await sag(speichern() ? (WOLKE.bereit ? 'Gespeichert. Der Stand liegt in deinem Claude Konto und wandert mit auf andere Geräte.' : 'Gespeichert. Der Stand liegt in diesem Browser auf diesem Gerät.') + ' Das Spiel speichert auch von selbst.' : 'Speichern ist hier gerade nicht möglich.');
       else if (was === 'ton') {
         const tasten = getComputedStyle(document.getElementById('steuer')).display !== 'none', j = await mitKulisse(() => { mb(holzGrund(1), 0, 0); mt('Optionen', 8, 5, { fett: true }); mt('Fassung ' + SPIEL_V, 232, 6, { a: 'right', g: 7, c: '#d8bc94' }); }, () => wahl([tonAn ? 'Ton ausschalten' : 'Ton einschalten'].concat(tasten ? [mitKreuz ? 'Steuerkreuz ausblenden' : 'Steuerkreuz einblenden'] : [], ['Nach Update suchen', 'Zurück']), { x: 45, y: 42, w: 150, zh: 16 })); if (j === (tasten ? 2 : 1)) { await updateSuchen(); await sag(UPDATE.neu ? 'Fassung ' + UPDATE.neu + ' ist da. Oben in der Leiste kannst du sie laden.' : 'Du hast die neueste Fassung, die ich finden kann: Nummer ' + SPIEL_V + '.'); continue; }
@@ -230,25 +230,51 @@ async function briefMenue() {
 // ---------- Zeichen ----------
 const KLINGEN = ['vier', 'zwei', 'echse', 'drache', 'krebs', 'kaefer', 'vogel', 'vogelflug', 'vogelseite', 'eule', 'langhals', 'ameise', 'fangmaul', 'robbe'];
 const WEGKUENSTE = [
-  { name: 'Schneise', ab: 1, text: 'Ranken durchtrennen', kann: (w) => KLINGEN.includes(w.arche) }, { name: 'Wuchtstoß', ab: 4, text: 'Felsen verschieben' }, { name: 'Schwimmritt', ab: 6, text: 'Über Wasser reiten' }, { name: 'Leuchten', ab: 8, text: 'Dunkle Gänge erhellen' },
-  { name: 'Windritt', ab: 10, text: 'Zum Rasthaus fliegen' }, { name: 'Kletterzug', ab: 17, text: 'Steilwände hinauf' }, { name: 'Ruf', ab: 18, text: 'Verborgenes hören' }, { name: 'Tauchgang', ab: 20, text: 'Unter Wasser' },
+  { name: 'Schneise', zeichen: 'Wimmelzeichen', text: 'Ranken durchtrennen', wer: 'Kreaturen mit Klauen oder Klingen', lang: 'Kreaturen mit Klauen oder Klingen durchtrennen Ranken. Stell dich davor und drück A.', kann: (w) => KLINGEN.includes(w.arche) },
+  { name: 'Wuchtstoß', zeichen: 'Wurzelzeichen', text: 'Felsen wegrollen', wer: 'Kraft, Fels, Erz', lang: 'Kreaturen vom Typ Kraft, Fels oder Erz rollen Felsen weg. Stell dich vor einen Felsen und drück A. Manchmal liegt etwas darunter.', kann: (w) => typIst(w, 'kraft', 'fels', 'erz') },
+  { name: 'Schwimmritt', zeichen: 'Tropfenzeichen', text: 'Über Wasser reiten', wer: 'Flut', lang: 'Kreaturen vom Typ Flut tragen dich über Flüsse und Seen. Stell dich ans Ufer und drück A.', kann: (w) => typIst(w, 'flut') },
+  { name: 'Leuchten', zeichen: 'Kerzenzeichen', text: 'Dunkles erhellen', wer: 'Licht, Glut, Funke', lang: 'Kreaturen vom Typ Licht, Glut oder Funke machen dunkle Orte von allein heller. Und sie trauen sich in Schächte.', kann: (w) => typIst(w, 'licht', 'glut', 'funke') },
+  { name: 'Windritt', zeichen: 'Standzeichen', text: 'Zu Dörfern fliegen', wer: 'Sturm, Drachen', nutzen: true, lang: 'Kreaturen vom Typ Sturm und Drachen fliegen dich zu jedem Rasthaus, das du kennst. Wähl den Windritt im Menü unter Zeichen.', kann: (w) => typIst(w, 'sturm') || w.arche === 'drache' },
+  { name: 'Ruf', zeichen: 'Echozeichen', text: 'Verborgenes finden', wer: 'Schall, Traum', nutzen: true, lang: 'Kreaturen vom Typ Schall oder Traum zeigen dir, wo auf der Karte noch etwas liegt. Auch Vergrabenes. Wähl den Ruf im Menü unter Zeichen.', kann: (w) => typIst(w, 'schall', 'traum') },
+  { name: 'Tauchgang', zeichen: 'Fundzeichen', text: 'Hinunter ins Tiefe', wer: 'Flut, ausgewachsen', lang: 'Ausgewachsene Kreaturen vom Typ Flut tauchen mit dir. Am Steg von Fundhafen liegt eine Boje.', kann: (w) => typIst(w, 'flut') && (w.k > 0 || w.n === 1) },
+  { name: 'Kletterzug', zeichen: 'Stillezeichen', text: 'Steilwände hinauf', wer: 'Krallen und Greifhände', lang: 'Kreaturen mit Krallen oder Greifhänden ziehen dich steile Wände hinauf. Im Gipfeldorf gibt es eine.', kann: (w) => ['vier', 'zwei', 'echse', 'drache', 'kaefer', 'mantis', 'ameise', 'gnom', 'frosch', 'krake', 'golem'].includes(w.arche) },
+];
+const typIst = (w, ...T) => T.includes(w.t1) || T.includes(w.t2);
+const ZEICHEN = [
+  { name: 'Wimmelzeichen', wer: 'Imme', look: 'imme', ort: 'Blätterdach', karte: 'blaetterdach', vers: 'Links gähnt, rechts lacht, die Mitte wacht,', wo: 'Imme wartet in der Halle von Blätterdach.' },
+  { name: 'Wurzelzeichen', wer: 'Berta Baumstark', look: 'baeuerin', ort: 'Wurzelheim', karte: 'wurzelheim', vers: 'drei haben zusammen das Feuer bewacht.', wo: 'Berta Baumstark hat in Wurzelheim ihre Halle aufgeschlossen, im Süden des Dorfs.' },
+  { name: 'Tropfenzeichen', wer: 'Rohrbert', look: 'koch', ort: 'Lianenfurt', karte: 'lianenfurt', vers: 'Der Erste trug Wurzeln, der Zweite trug Stein,', wo: 'In Lianenfurt, unten rechts, tropft es bei Rohrbert in der Halle der hundert Rohre.' },
+  { name: 'Kerzenzeichen', wer: 'Grautvornix', look: 'opa', ort: 'Stelzenried', karte: 'stelzenried', vers: 'der Dritte, der trug allen Atem allein.', wo: 'In Stelzenried sitzt Grautvornix in seiner Halle im Dunkeln. Jemand müsste Licht machen.' },
+  { name: 'Standzeichen', wer: 'Granita', look: 'dame', ort: 'Gipfeldorf', karte: 'gipfel', vers: 'Sie trugen es lange, sie trugen es weit', wo: 'Granita wartet in der Halle des Gipfels, hoch oben im Stufenland.' },
+  { name: 'Echozeichen', wer: 'Resa Nanz', look: 'frau', ort: 'Pilzgarten', karte: 'pilzgarten', vers: 'und wurden sehr müde nach sehr langer Zeit.', wo: 'Resa Nanz lauscht in der Halle des Nachhalls, im Pilzgarten unter der Erde.' },
+  { name: 'Fundzeichen', wer: 'Vera Gessen', look: 'oma', ort: 'Fundhafen', karte: 'fundhafen', vers: 'Wer findet, der frage. Wer fragt, der hör zu:', wo: 'In Fundhafen, am Hang über dem Steg, hütet Vera Gessen Dinge, die zurückwollen.' },
+  { name: 'Stillezeichen', wer: 'Säusel', look: 'saeusel', ort: 'Die Stille', karte: 'stille', vers: 'Der Vierte im Kreis, der sie weckt, das bist du.', wo: 'Säusel wird Hüterin. Ihre Halle hat keine Wände. Such sie in der Stille, wenn die Geschichte zu Ende erzählt ist.' },
 ];
 function wegkuensteVon(w) { return WEGKUENSTE.filter(g => g.kann && g.kann(w)).map(g => g.name); }
 function zeichenMenue() {
-  let seite = 0;
+  let seite = 0, i = Math.min(7, SP.zeichen.length ? ZEICHEN.findIndex(z => z.name === SP.zeichen[SP.zeichen.length - 1]) : 0), j = 0; const hat = (n) => SP.zeichen.includes(ZEICHEN[n].name), X = (n) => 12 + (n % 4) * 28, Y = (n) => 25 + Math.floor(n / 4) * 32;
   return fenster({
-    merk: 'zeichen',
+    merk: 'zeichen', zeiger() { return seite ? j : i; },
     zeichne() {
+      mb(lederGrund(['#16283a', '#1f3a50', '#2a4c66', '#38607c'], 6), 0, 0); reiter(['Zeichen', 'Wegkünste'], seite, 8, 5, 60); mt(ZEICHEN.filter((_, n) => hat(n)).length + ' von 8', 230, 8, { a: 'right', g: 7, c: '#ffe08a' });
       if (seite) {
-        mb(lederGrund(['#16283a', '#1f3a50', '#2a4c66', '#38607c'], 6), 0, 0); reiter(['Zeichen', 'Wegkünste'], 1, 8, 5, 60);
-        WEGKUENSTE.forEach((g, n) => { const x = 8 + (n % 2) * 113, y = 24 + Math.floor(n / 2) * 32, frei = SP.zeichen.length >= g.ab; mb(holzTafel(222, 60, false, n), x, y); if (frei) goldRahmen(x, y, 111, 30); mt(g.name, x + 6, y + 3, { g: 7, fett: true, c: frei ? '#ffe08a' : '#a88c6c' }); mt(frei ? 'bereit' : 'Zeichen ' + g.ab, x + 105, y + 4, { a: 'right', g: 6, c: frei ? '#a4e08c' : '#a88c6c' }); mt(passend(g.text, 100, 6), x + 6, y + 13, { g: 6, c: frei ? HELL : '#94785c' }); if (frei) { const k = SP.team.find(q => g.kann && g.kann(WESEN[q.nr])); mt(k ? wesenName(k) + ' kann das' : 'Niemand im Team kann das', x + 6, y + 20, { g: 6, c: k ? '#a4e08c' : '#f0a080' }); } }); return;
+        WEGKUENSTE.forEach((g, n) => { const x = 8 + (n % 2) * 113, y = 24 + Math.floor(n / 2) * 25, frei = SP.zeichen.includes(g.zeichen), k = frei && SP.team.find(q => g.kann(WESEN[q.nr])); mb(holzTafel(222, 46, n === j, n), x, y); if (n === j) goldRahmen(x, y, 111, 23); mt(g.name, x + 6, y + 2, { g: 7, fett: true, c: frei ? '#ffe08a' : '#a88c6c' }); mt(!frei ? 'noch nicht' : g.nutzen ? 'mit A' : 'bereit', x + 105, y + 3, { a: 'right', g: 6, c: frei ? '#a4e08c' : '#a88c6c' }); mt(frei && !k ? 'Niemand im Team kann das' : frei ? passend(wesenName(k), 98, 6) + ' kann das' : g.text, x + 6, y + 11.5, { g: 6, c: !frei ? '#94785c' : k ? '#a4e08c' : '#f0a080' }); });
+        const g = WEGKUENSTE[j]; mb(pergament(448, 60, 9), 8, 126); tx(g.text + '. Das können: ' + g.wer + '.', 14, 128, { g: 7, c: TINTE }); tx(SP.zeichen.includes(g.zeichen) ? (g.nutzen ? 'A drücken, um es zu benutzen.' : 'Stell dich davor und drück A.') : 'Kommt mit dem ' + g.zeichen + '.', 14, 140, { g: 7, c: TINTE2 }); return;
       }
-      mb(lederGrund(['#16283a', '#1f3a50', '#2a4c66', '#38607c'], 6), 0, 0); reiter(['Zeichen', 'Wegkünste'], 0, 8, 5, 60); mt(SP.zeichen.length + ' von 24', 230, 8, { a: 'right', g: 7, c: '#ffe08a' });
-      ['Grünwirr', 'Stufenland', 'Tieflicht'].forEach((r, z) => { const y = 24 + z * 37; mt(r, 10, y, { g: 7, c: '#b8d0e4' }); for (let q = 0; q < 8; q++) { const x = 10 + q * 28, nr = z * 8 + q; if (nr < SP.zeichen.length) { mb(abzeichenBild(nr), x + 4, y + 11); if ((bildNr + q * 20) % 150 < 14) { ctx.fillStyle = '#fff'; ctx.fillRect(x + 14, y + 13, 1, 5); ctx.fillRect(x + 12, y + 15, 5, 1); } } else { mb(schattenriss(abzeichenBild(0), 'abz', '#5a86a4'), x + 4, y + 11.5); mb(schattenriss(abzeichenBild(0), 'abz', '#122434'), x + 4, y + 11); } } });
-      mt(SP.zeichen.length ? 'Zuletzt: ' + SP.zeichen[SP.zeichen.length - 1] : 'Noch kein Zeichen einer Hüterin oder eines Hüters.', 120, 140, { a: 'center', g: 7 });
+      ZEICHEN.forEach((z, n) => { const x = X(n), y = Y(n); if (n === i) goldRahmen(x - 3, y - 2, 25, 27); if (hat(n)) { mb(abzeichenBild(n), x + 2, y + 3); if ((bildNr + n * 20) % 150 < 14) { ctx.fillStyle = '#fff'; ctx.fillRect(x + 12, y + 5, 1, 5); ctx.fillRect(x + 10, y + 7, 5, 1); } } else { mb(schattenriss(abzeichenBild(n), 'abz' + n, '#5a86a4'), x + 2, y + 3.5); mb(schattenriss(abzeichenBild(n), 'abz' + n, '#122434'), x + 2, y + 3); } });
+      const z = ZEICHEN[i], da = hat(i), g = WEGKUENSTE.find(q => q.zeichen === z.name); mb(pergament(204, 126, 8), 128, 24); tx(da ? z.name : 'Noch nicht', 134, 27, { fett: true, c: da ? '#8a4a1a' : TINTE2 }); tx(z.ort, 134, 39, { g: 7, c: TINTE }); tx(da ? z.wer : '? ? ?', 134, 49, { g: 7, c: TINTE2 }); strich(134, 61, 88); tx('Wegkunst', 134, 63, { g: 6, c: TINTE2 }); tx(g.name, 134, 71, { g: 7, c: TINTE });
+      mb(pergament(448, 116, 9), 8, 95); tx(da ? 'Aus dem alten Lied' : 'Wo?', 14, 98, { g: 6, c: TINTE2 }); umbruch(da ? '„' + z.vers + '“' : i === 0 || SP.zeichen.length ? z.wo : 'Hol dir erst das Wimmelzeichen bei Imme in Blätterdach.', 212, 7.5).slice(0, 4).forEach((t, q) => tx(t, 14, 108 + q * 10.5, { g: 7.5, c: TINTE }));
+      if (da && ZEICHEN.every((_, n) => hat(n))) tx(SP.flags.rat ? 'Du bist Hüter des neunten Platzes.' : 'Das Lied ist komplett. Im Gipfeldorf wartet jemand darauf.', 14, 138, { g: 7, c: '#8a4a1a' });
     },
-    tipp(px, py) { const n = reiterBei(px, py, 2, 8, 5, 60); if (n >= 0) { seite = n; klick(); } },
-    taste(k) { if (k === 'left' || k === 'right') { seite = 1 - seite; return klick(); } if (k === 'a' || k === 'b' || k === 'm') { klick(); this.fertig(); } },
+    tipp(px, py) {
+      const n = reiterBei(px, py, 2, 8, 5, 60); if (n >= 0) { seite = n; return klick(); }
+      if (!seite) { for (let q = 0; q < 8; q++) if (px >= X(q) - 3 && px < X(q) + 24 && py >= Y(q) - 2 && py < Y(q) + 27) { i = q; klick(); } return; }
+      const s = Math.floor((px - 8) / 113), r = Math.floor((py - 24) / 25), q = r * 2 + s; if (s >= 0 && s < 2 && r >= 0 && r < 4) { if (q === j) return this.taste('a'); j = q; klick(); }
+    },
+    taste(k) {
+      if (k === 'b' || k === 'm') { klick(); return this.fertig(); } if (k === 'a') { const g = WEGKUENSTE[j]; if (seite && g.nutzen && SP.zeichen.includes(g.zeichen)) { klick(); return this.fertig(g.name); } seite = 1 - seite; return klick(); }
+      const sp = seite ? 2 : 4; let n = seite ? j : i; if (k === 'left') { if (!(n % sp) && seite) { seite = 0; return klick(); } n = Math.max(0, n - 1); } else if (k === 'right') { if (n % sp === sp - 1 && !seite) { seite = 1; return klick(); } n = Math.min(7, n + 1); } else if (k === 'up') n = n >= sp ? n - sp : n; else if (k === 'down') n = n + sp < 8 ? n + sp : n; if (seite) j = n; else i = n; ton(76, 0.03, 'square', 0.03);
+    },
   });
 }
 
