@@ -285,15 +285,15 @@ function bodenBild(k) {
   fleck(0, 0); const W = k.w * K2, H = k.h * K2, w2 = k.w + 2, at = (x, y) => kachelAussen(k, x, y);
   const klasse = (set) => { const f = new Float32Array(w2 * (k.h + 2)); for (let j = -1; j <= k.h; j++) for (let i = -1; i <= k.w; i++) f[(j + 1) * w2 + i + 1] = set.includes(at(i, j)) ? 1 : 0; return f; };
   const F = [klasse(AUSSEN_WEG), klasse(':w'), klasse('~B'), klasse(','), klasse('#'), klasse(AUSSEN_BAU)];
-  const basis = new Uint8ClampedArray(W * H * 4), nass = [], v = new Float32Array(6), ist = new Uint8Array(W * H), klar = (i, j) => 'BD:RWZHw'.includes((k.z[j] || [])[i] || '.');
+  const basis = new Uint8ClampedArray(W * H * 4), nass = [], v = new Float32Array(6), ist = new Uint8Array(W * H), KLAR = klasse('BD:RWZHw'), klar = (i, j) => (i < 0 || j < 0 || i >= k.w || j >= k.h) ? 0 : KLAR[(j + 1) * w2 + i + 1];
+  const EINS = new Uint8Array(w2 * (k.h + 2)); for (let o = 0; o + w2 + 1 < EINS.length; o++) EINS[o] = F.every(f => f[o] === f[o + 1] && f[o] === f[o + w2] && f[o] === f[o + w2 + 1]) ? 1 : 0;      // mitten in einer Flaeche muss nichts gemischt werden
   for (let y = 0; y < H; y++) {
     for (let x = 0; x < W; x++) {
       let wx = 0, wy = 0; if (k.bio !== 'archiv' && !klar(x >> 5, y >> 5)) { wx = welle(x + 200, y) * 34; wy = welle(x, y + 260) * 34; const r = Math.min(1, Math.min(x, y, W - 1 - x, H - 1 - y) / 20, klar((x >> 5) - 1, y >> 5) ? ((x & 31) + 1) / 32 : 1, klar((x >> 5) + 1, y >> 5) ? (32 - (x & 31)) / 32 : 1, klar(x >> 5, (y >> 5) - 1) ? ((y & 31) + 1) / 32 : 1, klar(x >> 5, (y >> 5) + 1) ? (32 - (y & 31)) / 32 : 1); wx *= r; wy *= r; }
       const vv = (y + wy - 15.5) / 32, j = Math.max(-1, Math.min(k.h - 1, Math.floor(vv))), b = vv - j, u = (x + wx - 15.5) / 32, i = Math.max(-1, Math.min(k.w - 1, Math.floor(u))), a = u - i, o = (j + 1) * w2 + i + 1;
-      for (let q = 0; q < 6; q++) { const f = F[q]; v[q] = (f[o] * (1 - a) + f[o + 1] * a) * (1 - b) + (f[o + w2] * (1 - a) + f[o + w2 + 1] * a) * b; }
+      if (EINS[o]) for (let q = 0; q < 6; q++) v[q] = F[q][o]; else for (let q = 0; q < 6; q++) { const f = F[q]; v[q] = (f[o] * (1 - a) + f[o + 1] * a) * (1 - b) + (f[o + w2] * (1 - a) + f[o + w2 + 1] * a) * b; }
       const wob = (hashI(x >> 2, y >> 2, 3) - 0.5) * 0.04;
-      let c = grasFarbe(x, y, 0);
-      if (v[4] + wob > 0.5) c = grasFarbe(x, y, 1); else if (v[4] + wob > 0.4) c = TON.gras[0];
+      let c = v[4] + wob > 0.5 ? grasFarbe(x, y, 1) : v[4] + wob > 0.4 ? TON.gras[0] : v[2] > 0.99 ? null : grasFarbe(x, y, 0);
       if (v[3] + wob > 0.5) c = grasFarbe(x, y, 2); else if (v[3] + wob > 0.42) c = TON.grasKante;
       const fp = v[0] + wob * 0.75;
       if (fp > 0.5) c = fp < 0.56 ? TON.sandRand : fp < 0.62 ? TON.sandInnen : wegFarbe(x, y);

@@ -16,6 +16,7 @@ const BIO = {
   archiv: { gras: ['#2a2430', '#3c343e', '#524852', '#6a5e66', '#8c7e82'], hoch: ['#6a604e', '#968a70', '#c0b494', '#dcd2b4', '#f4ecd4'], wasser: ['#1c1a2c', '#2c2a44', '#44426a', '#6c6a98', '#b0b0d8'], erde: ['#3a1a26', '#5a2a38', '#7e404c', '#a05c62', '#cc9494'], holz: ['#2c1e1a', '#4a3228', '#6e4c3a', '#967052', '#c49c74'], stein: ['#2e2a34', '#484250', '#686070', '#908898', '#c4bcc8'], platz: ['#342c38', '#4a404c', '#645860', '#80727a', '#a89aa0'], aussen: '#17131c', weg: '#7e404c', weg2: '#5a2a38' },
 };
 for (const r in BIO) for (const n of ['gras', 'hoch', 'wasser', 'erde', 'holz', 'stein', 'platz']) BIO[r][n + '3'] = BIO[r][n].map(farbe3);
+const LAND = {};                                     // die vergessenen Laender haengen hier ihr Aussehen ein, siehe js/08g_laender_bild.js
 const bioVon = (k) => k.bio || k.region;             // ein Ort darf anders aussehen als sein Biotop
 function bioFarbe(k, n) { return BIO[bioVon(k)] ? BIO[bioVon(k)][n] : null; }
 let BIOJETZT = null, BIONIEDRIG = false;                                // fuer welches Biotop wird gerade gemalt?
@@ -118,6 +119,7 @@ function bioBoden(c, k) {
       if ((f === '=' || f === ':') && g > 0.6) { m.li(a + 4, b + h * 28, a + 28, b + g * 26, f === ':' ? B.platz[1] : B.erde[1]); if (h > 0.6) m.re(a + 14, b + 14, 3, 3, '#54ccb0'); }
       if (f === ':') { m.re(a, b, 32, 1, B.platz[1]); m.re(a, b, 1, 32, B.platz[1]); if (h < 0.2) { m.el(a + 16, b + 16, 5, 5, '#1e9490'); m.el(a + 16, b + 16, 3, 3, '#a8f4d0'); } }
       if (f === '~' && tiefW(x, y)) for (let i = 0; i < 3; i++) m.re(a + m.r() * 28, b + m.r() * 30, 2 + m.r() * 5, 1, i ? '#38a0b8' : '#a0f4f0');
+    } else if (LAND[reg]) { if (LAND[reg].feld) LAND[reg].feld(m, { k, x, y, a, b, f, h, g, at, weg, tiefW, B });
     } else {
       if (f === '.' || f === '*') { for (let i = 0; i < 2; i++) { const q = b + 5 + i * 15 + h * 6; for (let j = 0; j < 14; j++) m.re(a + j * 2 + h * 4, q + Math.sin(j / 2 + g * 6) * 1.6, 2, 1, B.gras[i ? 1 : 3]); } if (g > 0.78) { const p = a + 6 + h * 16, q = b + 8 + g * 12; if (h > 0.5) { m.el(p, q, 4, 3, '#f0b0a0'); m.el(p, q - 1, 3, 2, '#ffe0d0'); m.re(p - 2, q, 1, 2, '#d08878'); m.re(p + 1, q, 1, 2, '#d08878'); } else { m.re(p, q - 3, 2, 8, '#e88a50'); m.re(p - 3, q, 8, 2, '#e88a50'); m.re(p, q, 2, 2, '#ffc890'); } } if (h < 0.07) { m.re(a + 8, b + 14, 14, 4, '#a0907e'); m.re(a + 8, b + 14, 14, 1, '#e8dcc4'); } }
       if (f === ':') { m.re(a, b, 32, 1, B.platz[1]); m.re(a, b + 16, 32, 1, B.platz[1]); m.re(a + (y % 2 ? 8 : 20), b, 1, 16, B.platz[1]); m.re(a + (y % 2 ? 24 : 6), b + 16, 1, 16, B.platz[1]); }
@@ -127,7 +129,7 @@ function bioBoden(c, k) {
   return n;
 }
 const BIO_DING = new WeakMap();
-function bioDing(b, r) { let q = BIO_DING.get(b); if (!q) BIO_DING.set(b, q = {}); if (!q[r]) { const B = BIO[r]; q[r] = umfaerben(b, (R, G, A) => { if (R < 50 && G < 50 && A < 60) return null; const sat = Math.max(R, G, A) - Math.min(R, G, A); if (sat > 90 && !(G >= R && G >= A)) return null; const T = bioTon(B, R, G, A); return T === B.wasser3 ? null : T === B.gras3 ? (r === 'kueste' ? B.hoch3 : r === 'tief' ? BIO_PILZ[1] : BIO_LAUB[0]) : T; }); } return q[r]; }
+function bioDing(b, r) { let q = BIO_DING.get(b); if (!q) BIO_DING.set(b, q = {}); if (!q[r]) { const B = BIO[r]; q[r] = umfaerben(b, (R, G, A) => { if (R < 50 && G < 50 && A < 60) return null; const sat = Math.max(R, G, A) - Math.min(R, G, A); if (sat > 90 && !(G >= R && G >= A)) return null; const T = bioTon(B, R, G, A); return T === B.wasser3 ? null : T === B.gras3 ? (LAND[r] && LAND[r].laub ? LAND[r].laub : r === 'kueste' ? B.hoch3 : r === 'tief' ? BIO_PILZ[1] : BIO_LAUB[0]) : T; }); } return q[r]; }
 {
   const altBaum = baumDing; baumDing = function (x, y, tiefe) {
     if (!BIOJETZT) return altBaum(x, y, tiefe); const o = altBaum(x, y, tiefe); if (BIONIEDRIG) { const b = hoehlenFels(Math.floor(hashI(x, y, 77) * 10)); return Object.assign(o, { b, x: x * K2 + 16 - (b.width >> 1), t: y * K2 + 34 - b.height }); } const b = randBild(BIOJETZT, Math.floor(hashI(x, y, 77) * 16), tiefe); return Object.assign(o, { b, x: x * K2 + 16 - (b.width >> 1) + Math.round((hashI(x, y, 5) - 0.5) * 8), t: y * K2 + 33 - b.height });

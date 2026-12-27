@@ -309,6 +309,17 @@ function ansprechen() {
   if (c === 'k') return ereignis(() => sag('Bücher, Gläser, getrocknete Blätter. Alles ein bisschen staubig.'));
 }
 
+async function handel(waren, wer, hallo, tschuess) {    // Ladentisch: verkauft genau diese Dinge
+  await rede(hallo, wer);
+  for (; ;) {
+    const i = await wahl(waren.map(id => ({ text: ITEMS[id].name, rechts: ITEMS[id].preis + ' M' })).concat([{ text: 'Fertig' }]), { x: 96, y: 8, w: 140, titel: 'Geld: ' + SP.geld + ' M', info(n) { if (waren[n]) { kasten(0, 116, 240, 44); umbruch(ITEMS[waren[n]].text, 222).forEach((z, q) => tx(z, 9, 122 + q * 11.5)); tx('Im Beutel: ' + (SP.beutel[waren[n]] || 0), 9, 146, { g: 7, c: '#6a5a4a' }); } } });
+    if (i < 0 || i >= waren.length) break;
+    const it = ITEMS[waren[i]]; if (SP.geld < it.preis) { await rede('Dafür reicht dein Geld nicht.', wer); continue; }
+    SP.geld -= it.preis; gib(waren[i], 1); ton(84, 0.08, 'square', 0.05);
+  }
+  await rede(tschuess, wer);
+}
+
 const EREIGNIS = {
   async mama() { await rede(['Da bist du ja. Du siehst müde aus.', 'Setz dich kurz. So. Jetzt geht es allen wieder gut.'], 'Mama'); heileTeam(); ton(72, 0.3, 'triangle', 0.08); if (!SP.flags.starter) await rede('Ilva ist im Dorf! Ihr Zelt steht im Osten. Sie wollte dich sehen.', 'Mama'); },
   async wacheWurzelheim() { await rede(['Ohne Kreatur in den Farn? Kommt nicht in Frage.', 'Geh zu Ilva. Ihr Zelt steht dort drüben.'], 'Torwächter'); },
@@ -343,19 +354,12 @@ const EREIGNIS = {
   },
   async rasthaus() {
     await rede('Willkommen im Rasthaus. Ruht euch aus, das kostet nichts.', 'Wirtin');
-    heileTeam(); SP.rast = { karte: W.karte.id, x: 4, y: 3 }; for (const m of [60, 64, 67, 72]) { ton(m, 0.25, 'triangle', 0.08); await pause(9); }
+    heileTeam(); SP.rast = { karte: W.karte.id, x: W.s.x, y: W.s.y }; for (const m of [60, 64, 67, 72]) { ton(m, 0.25, 'triangle', 0.08); await pause(9); }
     await rede('So. Alle wieder munter. Komm gut weiter!', 'Wirtin');
   },
-  async kraemer() {
-    await rede('Siegel, Tee und Sud. Was darf es sein?', 'Krämer');
-    const waren = ['siegel', 'heiltee', 'kraeutersud', 'klartee', 'weckwurz']; if (SP.zeichen.length) waren.splice(1, 0, 'silbersiegel'); if (SP.flags.stufen_da) waren.splice(waren.indexOf('kraeutersud') + 1, 0, 'starksud'); if (SP.flags.tief_da) waren.splice(2, 0, 'goldsiegel');
-    for (; ;) {
-      const i = await wahl(waren.map(id => ({ text: ITEMS[id].name, rechts: ITEMS[id].preis + ' M' })).concat([{ text: 'Fertig' }]), { x: 96, y: 8, w: 140, titel: 'Geld: ' + SP.geld + ' M', info(n) { if (waren[n]) { kasten(0, 116, 240, 44); umbruch(ITEMS[waren[n]].text, 222).forEach((z, q) => tx(z, 9, 122 + q * 11.5)); tx('Im Beutel: ' + (SP.beutel[waren[n]] || 0), 9, 146, { g: 7, c: '#6a5a4a' }); } } });
-      if (i < 0 || i >= waren.length) break;
-      const it = ITEMS[waren[i]]; if (SP.geld < it.preis) { await rede('Dafür reicht dein Geld nicht.', 'Krämer'); continue; }
-      SP.geld -= it.preis; gib(waren[i], 1); ton(84, 0.08, 'square', 0.05);
-    }
-    await rede('Beehre mich bald wieder.', 'Krämer');
+  async kraemer() {                                  // mehr Zeichen, mehr Waren. Wer schon weit gereist ist, behaelt sie auch mit weniger Zeichen
+    const waren = ['siegel', 'heiltee', 'kraeutersud', 'klartee', 'weckwurz'], n = SP.zeichen.length; if (n) waren.splice(1, 0, 'silbersiegel'); if (SP.flags.stufen_da || n >= 2) waren.splice(waren.indexOf('kraeutersud') + 1, 0, 'starksud'); if (SP.flags.tief_da || n >= 3) waren.splice(n ? 2 : 1, 0, 'goldsiegel');
+    await handel(waren, 'Krämer', 'Siegel, Tee und Sud. Was darf es sein?', 'Beehre mich bald wieder.');
   },
   async pflanze(x) {
     if (SP.flags.halle1_offen) return sag('Die Pflanze wiegt sich wach hin und her.');

@@ -16,19 +16,19 @@ Object.assign(SEITEN[2], { wer: 'geflüstert von den Leisen', da: () => fl('seit
 Object.assign(SEITEN[3], { wer: 'geatmet von Tiefatem', da: () => fl('seite4'), text: ['„Ich habe es versprochen, und ich halte es.“', '„Jeden Namen. Jeden Streit. Jeden Abend, den ihr nicht mehr wolltet. Auch deinen.“', '„Es ist nicht schwer, viel zu tragen. Es ist schwer, es allein zu tragen.“'] });
 Object.assign(SEITEN[4], { wer: 'in deiner Handschrift', da: () => fl('seite5'), text: ['„Falls ich es wieder vergesse: Ich habe die Schläfer schon einmal gefragt, wer schuld ist.“', '„Sie haben gelacht. Alle drei. Fragt nicht, wer angefangen hat. Fragt, wer anfängt.“', '„Diesmal schreibe ich es auf. Ich verspreche, dass ich“'] });
 ZIELE.push(
-  { name: 'Stufenland', da: () => warIn('nebeltreppe'), fertig: 'Der zweite Schläfer hat endlich gelacht. Die Treppen bleiben, wo sie sind.', schritte: [
+  { region: 'stufen', name: 'Stufenland', da: () => warIn('nebeltreppe'), fertig: 'Der zweite Schläfer hat endlich gelacht. Die Treppen bleiben, wo sie sind.', schritte: [
     { t: 'Die Treppen verrutschen. Frag in den Terrassengärten die Bürgermeisterin, was der Berg hat.', ok: () => fl('quitte'), ort: () => 'terrassen' },
     { t: () => 'Drei lachende Gesichter kennen je einen Teil eines Witzes: im Spiegelhof, am Windgrat und zuletzt im Drehscheibenhof. Gehört: ' + ['lach1', 'lach2', 'lach3'].filter(fl).length + ' von 3.', ok: () => fl('lach3'), ort: () => !fl('lach1') ? 'spiegelhof' : !fl('lach2') ? 'windgrat' : 'drehhof' },
     { t: () => 'Hinter dem dritten Gesicht liegt das Archiv der Leisen. ' + (!fl('bo_archiv') ? 'Jemand, den du kennst, bewacht es.' : !fl('seite3') ? 'Lies die Seite auf dem Pult.' : 'Such im Zettelkasten die Pointe.'), ok: () => fl('seite3') && fl('pointe'), ort: () => 'archiv' },
     { t: 'Steig im Gipfeldorf in den Tempel auf dem Rückgrat und erzähl dem Berg das Ende seines Witzes.', ok: () => fl('stufen_fertig'), ort: () => 'gipfel' },
     { t: 'Hol dir bei Hüterin Granita in der Halle des Gipfels das Standzeichen.', ok: () => fl('zeichen2'), ort: () => 'gipfel' } ] },
-  { name: 'Tieflicht', da: () => warIn('tropfstein'), fertig: 'Der dritte Schläfer atmet. Licht und Wind gehen durch alle Höhlen.', schritte: [
+  { region: 'tief', name: 'Tieflicht', da: () => warIn('tropfstein'), fertig: 'Der dritte Schläfer atmet. Licht und Wind gehen durch alle Höhlen.', schritte: [
     { t: 'Das Licht wird schwächer. Frag im Pilzgarten die Pilzbäuerin Morchel, seit wann.', ok: () => fl('morchel'), ort: () => 'pilzgarten' },
     { t: () => 'Drei verlorene Atemzüge stecken fest: in der Kristallhalle, in der Echogrotte und im Unterfluss. Gefunden: ' + ['atem1', 'atem2', 'atem3'].filter(fl).length + ' von 3.', ok: () => fl('atem1') && fl('atem2') && fl('atem3'), ort: () => !fl('atem1') ? 'kristallhalle' : !fl('atem2') ? 'echogrotte' : 'unterfluss' },
     { t: 'Säusel bewacht in der Stille die Tür zum Schlafzimmer. Rede mit ihr. Leise.', ok: () => fl('saeusel_tief'), ort: () => 'stille' },
     { t: 'Finde im Schlafzimmer das Bett und bring Tiefatem seine Atemzüge zurück.', ok: () => fl('tief_fertig'), ort: () => 'stille' },
     { t: 'Hol dir bei Resa Nanz in der Halle des Nachhalls das Echozeichen.', ok: () => fl('zeichen3'), ort: () => 'pilzgarten' } ] },
-  { name: 'Splitterküste', da: () => warIn('klippenweg'), fertig: 'Die Geschichte ist erzählt. Ob sie zu Ende ist, entscheidest du.', schritte: [
+  { region: 'kueste', name: 'Splitterküste', da: () => warIn('klippenweg'), fertig: 'Die Geschichte ist erzählt. Ob sie zu Ende ist, entscheidest du.', schritte: [
     { t: 'Fahr mit dem Klippenweg nach Fundhafen und frag im Fundbüro nach der letzten Seite.', ok: () => fl('fundbuero'), ort: () => 'fundhafen' },
     { t: () => 'Die letzte Seite ist zerrissen. Zwei Schnipsel liegen im Gezeitenbecken und auf der Inselkette. Gefunden: ' + ['schnipsel1', 'schnipsel2'].filter(fl).length + ' von 2.', ok: () => fl('schnipsel1') && fl('schnipsel2'), ort: () => !fl('schnipsel1') ? 'gezeiten' : 'inselkette' },
     { t: 'Den dritten Schnipsel hat Ilva. Besuch sie auf der Kritzklippe.', ok: () => fl('schnipsel3'), ort: () => 'kritzklippe' },
@@ -97,7 +97,7 @@ Object.assign(EREIGNIS, {
   },
   async granita(f) {
     if (fl('zeichen2')) return rede(['Fallen ist keine Schande. Liegen bleiben auch nicht. Man sieht von dort die Wolken besser.'], 'Granita'); await rede(['Granita, Hüterin des Gipfels. Ich bin einmal den ganzen Berg heruntergefallen. Zweimal, wenn man das Hüpfen mitzählt.', 'Seitdem weiß ich: Wer steht, steht nur zwischen zwei Stürzen. Zeig mir, wie du stehst!'], 'Granita');
-    const sieg = await kampf(mon(['Felsgrimm', 23], ['Rammhorn', 23], ['Treppan', 24], ['Gipfelram', 26]), { name: 'Hüterin Granita', geld: 2000, lied: 'halle' }); if (!sieg) return; SP.flags.zeichen2 = 1; SP.zeichen.push('Standzeichen'); gib('goldsiegel', 3); await klaenge([67, 72, 76, 79, 84], 0.25, 'square', 7); await sag('Du erhältst das Standzeichen und 3 Goldsiegel.'); await rede(['Gut gestanden. Und gut gewackelt.', 'Weißt du, was komisch ist? Mein Großvater kannte ein Kinderlied über drei, die schlafen. Der Mittlere, hieß es, lacht im Traum.'], 'Granita');
+    const sieg = await kampf(mon(['Felsgrimm', 23], ['Rammhorn', 23], ['Treppan', 24], ['Gipfelram', 26]), { name: 'Hüterin Granita', geld: 2000, lied: 'halle' }); if (!sieg) return; await verleiheZeichen('zeichen2', 'Standzeichen'); await rede(['Gut gestanden. Und gut gewackelt.', 'Weißt du, was komisch ist? Mein Großvater kannte ein Kinderlied über drei, die schlafen. Der Mittlere, hieß es, lacht im Traum.'], 'Granita');
   },
   async tempelZu() { await sag('Das Tor des Tempels ist zu. Darüber steht: „Komm wieder, wenn du etwas zu erzählen hast.“'); },
   async abstiegZu() { await sag('Hier ist eine Fuge im Fels, so breit wie eine Treppe. Warme Luft kommt heraus. Noch hält der Berg sie geschlossen.'); },
@@ -114,10 +114,12 @@ Object.assign(EREIGNIS, {
 // Drehscheibe, Gezeiten und Schlagseite: Felder, die je nach Stand begehbar sind
 KARTEN.drehhof.schalter = { flag: 'dreh', auf: 'B', zu: '~', zustand: [[0, 1], [1, 2], [2, 3], [3, 0]], felder: [[16, 17, 18, 19].map(y => [13, y]), [7, 8, 9, 10, 11].map(x => [x, 13]), [15, 16, 17, 18, 19].map(x => [x, 13]), [7, 8, 9, 10].map(y => [13, y])] };
 for (const g of KARTEN.drehhof.schalter.felder) for (let i = g.length - 1; i >= 0; i--) if (KARTEN.drehhof.z[g[i][1]][g[i][0]] === ':') g.splice(i, 1);
-// Kartenbilder sind gross. Nur die letzten vier Orte bleiben fertig gemalt im Speicher, sonst geht dem iPad irgendwann der Platz aus.
+// Kartenbilder sind gross (4 KB je Feld und Wasserbild). Deshalb zaehlt die Flaeche: Es bleibt fertig gemalt, was zusammen in den Platz passt, die letzten Orte zuerst.
 const FRISCH = [];
 function bodenFrei(k) { const L = Object.values(k.bodenJe || {}); if (k.teile && !k.innen) L.push(k.teile.boden); for (const b of L) for (const c of b) c.width = c.height = 0; k.teile = null; k.bodenJe = null; }
-function speicherSparen(id) { const n = FRISCH.indexOf(id); if (n >= 0) FRISCH.splice(n, 1); FRISCH.push(id); while (FRISCH.length > 4) bodenFrei(KARTEN[FRISCH.shift()]); }
+const FELDER_MAX = 11000;                            // etwa 43 MB. Eine grosse Stadt mit Wasser braucht 7700, ihre Haeuser bleiben daneben liegen
+function bildFelder(k) { const wasser = !k.innen && k.z.some(r => r.includes('~')); return k.w * k.h * (wasser ? 3 : 1) * (1 + Object.keys(k.bodenJe || {}).length); }
+function speicherSparen(id) { const n = FRISCH.indexOf(id); if (n >= 0) FRISCH.splice(n, 1); FRISCH.push(id); let summe = 0; for (let i = FRISCH.length - 1; i >= 0; i--) { summe += bildFelder(KARTEN[FRISCH[i]]); if (summe > FELDER_MAX && i < FRISCH.length - 1) { for (const alt of FRISCH.splice(0, i + 1)) bodenFrei(KARTEN[alt]); break; } } }
 function schalte(k) { const S = k.schalter, st = S.zustand[(SP.flags[S.flag] || 0) % S.zustand.length], soll = {}; S.felder.forEach((g, n) => g.forEach(([x, y]) => { soll[x + ',' + y] = soll[x + ',' + y] === S.auf || st.includes(n) ? S.auf : S.zu; })); let neu = false; for (const p in soll) { const [x, y] = p.split(',').map(Number); if (k.z[y][x] !== soll[p]) { k.z[y][x] = soll[p]; neu = true; } } if (neu) { if (k.teile) (k.bodenJe = k.bodenJe || {})[k.bodenStand] = k.teile.boden; k.teile = null; k.neu = true; } k.bodenStand = SP.flags[S.flag] || 0; }
 
 // ---------- TIEFLICHT ----------
@@ -170,7 +172,7 @@ Object.assign(EREIGNIS, {
   },
   async resonanz() {
     if (fl('zeichen3')) return rede(['Hör mal. Dein Zeichen summt noch. Das hört erst auf, wenn du es vergisst.'], 'Resa Nanz'); await rede(['Resa Nanz. Hüterin des Nachhalls. Sag etwas. Irgendwas.', '...Schön. Ich höre daran, wie du kämpfst. Lass uns sehen, ob ich recht habe!'], 'Resa Nanz');
-    const sieg = await kampf(mon(['Glockenhall', 29], ['Donnerpauk', 29], ['Konzertan', 30], ['Grottenchor', 32]), { name: 'Hüterin Resa Nanz', geld: 2900, lied: 'halle' }); if (!sieg) return; SP.flags.zeichen3 = 1; SP.zeichen.push('Echozeichen'); gib('goldsiegel', 3); await klaenge([67, 72, 76, 79, 84], 0.25, 'square', 7); await sag('Du erhältst das Echozeichen und 3 Goldsiegel.'); await rede(['Ich hatte unrecht. Du kämpfst wie jemand, der das schon einmal gemacht hat.', 'Bei uns heißt es: Nichts verschwindet. Es wird nur leiser. Man muss lange genug hinhören.'], 'Resa Nanz');
+    const sieg = await kampf(mon(['Glockenhall', 29], ['Donnerpauk', 29], ['Konzertan', 30], ['Grottenchor', 32]), { name: 'Hüterin Resa Nanz', geld: 2900, lied: 'halle' }); if (!sieg) return; await verleiheZeichen('zeichen3', 'Echozeichen'); await rede(['Ich hatte unrecht. Du kämpfst wie jemand, der das schon einmal gemacht hat.', 'Bei uns heißt es: Nichts verschwindet. Es wird nur leiser. Man muss lange genug hinhören.'], 'Resa Nanz');
   },
   async djMyzel() { await rede(['Yo. Ich bin Myzel. Ich lege hier auf, seit es Steine gibt. Na ja, seit Donnerstag.', 'Diese Boxen sind gewachsen, nicht gebaut. Zwei Achtzehner unten, und oben ein Hut. Spürst du das im Brustkorb? Das ist kein Bass. Das ist ein Freund.'], 'Pilz-DJ Myzel'); },
   async boxenpilz() { for (const t of [33, 33, 45, 33]) { ton(t, 0.3, 'sine', 0.16); await pause(12); } await sag('WUMM. Der Pilz atmet einmal tief aus. Deine Haare liegen jetzt anders.'); },
@@ -349,7 +351,7 @@ for (const id of ['rueckgrat3', 'schlaf3', 'atem']) KARTEN[id].kamera = 40;     
   if (W.blitz > 0) { W.blitz--; ctx.fillStyle = 'rgba(220,244,255,' + (W.blitz / 16 * 0.9).toFixed(2) + ')'; ctx.fillRect(0, 0, 240, 160); }
 }; }
 
-// ---------- Karte: fuenf Biotope auf vier Blaettern ----------
+// ---------- Karte: ein Blatt je Land ----------
 Object.assign(KARTEN_ORTE, {
   nebeltreppe: [38, 124, 'stufe', 1], terrassen: [48, 98, 'dorf', 1], spiegelhof: [24, 76, 'stufe', 1], windgrat: [112, 86, 'stufe', 1], drehhof: [40, 52, 'stufe', 1], archiv: [16, 40, 'tempel', 1], gipfel: [82, 32, 'dorf', 1], wolkenbank: [84, 114, 'geheim', 1], zwischenstufe: [66, 134, 'geheim', 1],
   tropfstein: [74, 30, 'hoehle', 2], pilzgarten: [74, 56, 'dorf', 2], kristallhalle: [36, 72, 'hoehle', 2], echogrotte: [26, 98, 'hoehle', 2], unterfluss: [112, 74, 'hoehle', 2], schwarzersee: [124, 102, 'moor', 2], stille: [74, 124, 'tempel', 2], tanzhoehle: [106, 44, 'geheim', 2], kristallherz: [40, 38, 'geheim', 2],
@@ -357,7 +359,9 @@ Object.assign(KARTEN_ORTE, {
 });
 KARTEN_WEGE.push(['nebeltreppe', 'terrassen'], ['terrassen', 'spiegelhof'], ['terrassen', 'windgrat'], ['spiegelhof', 'drehhof'], ['drehhof', 'gipfel'], ['windgrat', 'gipfel'], ['drehhof', 'archiv'], ['terrassen', 'wolkenbank'], ['nebeltreppe', 'zwischenstufe'], ['tropfstein', 'pilzgarten'], ['pilzgarten', 'kristallhalle'], ['pilzgarten', 'unterfluss'], ['kristallhalle', 'echogrotte'], ['unterfluss', 'schwarzersee'], ['echogrotte', 'stille'], ['schwarzersee', 'stille'], ['pilzgarten', 'tanzhoehle'], ['tropfstein', 'kristallherz'], ['klippenweg', 'fundhafen'], ['fundhafen', 'gezeiten'], ['fundhafen', 'wrackbucht'], ['gezeiten', 'inselkette'], ['inselkette', 'leuchtturm'], ['wrackbucht', 'kritzklippe'], ['fundhafen', 'mondbucht'], ['fundhafen', 'flascheninsel'], ['stelzenried', 'irrlichthain']);
 Object.assign(KARTEN_HINWEIS, { terrassen: 'Oben am Ende der Nebeltreppe.', spiegelhof: 'Der linke Weg nach Norden aus den Terrassengärten.', windgrat: 'Der rechte Weg nach Norden aus den Terrassengärten.', drehhof: 'Nördlich vom Spiegelhof.', gipfel: 'Über den Windgrat oder den Drehscheibenhof.', archiv: 'Hinter dem dritten lachenden Gesicht im Drehscheibenhof.', pilzgarten: 'Nach Süden durch das Tropfsteintor.', kristallhalle: 'Der linke Weg nach Süden aus dem Pilzgarten.', unterfluss: 'Der rechte Weg nach Süden aus dem Pilzgarten.', echogrotte: 'Südlich der Kristallhalle. Dunkel.', schwarzersee: 'Südlich vom Unterfluss.', stille: 'Hinter der Echogrotte oder dem Schwarzen See.', fundhafen: 'Den Klippenweg hinunter.', gezeiten: 'Der linke Weg nach Süden aus Fundhafen.', wrackbucht: 'Der rechte Weg nach Süden aus Fundhafen.', inselkette: 'Südlich vom Gezeitenbecken.', leuchtturm: 'Ganz am Ende der Inselkette.', kritzklippe: 'Südlich der Wrackbucht.' });
-const BLATT = [['Wald', 'irrweg'], ['Stufen', 'nebeltreppe'], ['Tief', 'tropfstein'], ['Küste', 'klippenweg']];
+const BLATT = [                                      // kurzer Name, erster Ort, Land, Farbwolke, Schrift
+  ['Wald', 'irrweg'], ['Stufen', 'nebeltreppe', 'Stufenland', 'rgba(216,170,80,0.26)', '#8a6420'], ['Tief', 'tropfstein', 'Tieflicht', 'rgba(90,70,170,0.24)', '#4a3a8a'], ['Küste', 'klippenweg', 'Splitterküste', 'rgba(40,150,180,0.24)', '#1a6a84'],
+  ['Heide', 'lerchenweg', 'Goldheide', 'rgba(224,180,50,0.3)', '#8a5a14'], ['Frost', 'schneepass', 'Frostkamm', 'rgba(120,180,230,0.34)', '#2a5a8a'], ['Sand', 'duenenweg', 'Flimmersand', 'rgba(236,140,70,0.27)', '#a04a18'], ['Asche', 'aschenstrand', 'Aschenland', 'rgba(90,60,64,0.32)', '#7a2a1c'],
+];
 function kartenBlatt(id) { return (KARTEN_ORTE[id] || [])[3] || 0; }
-function blaetterDa() { return BLATT.map((b, n) => n).filter(n => !n || warIn(BLATT[n][1])); }
-{ const alt = zielHier; zielHier = function () { const k = W.karte, r = k.region || (KARTEN[ortAussen(k.id)] || {}).region, n = { stufen: 2, tief: 3, kueste: 4 }[r]; if (!n) return alt(); const s = schrittVon(ZIELE[n]); return s ? satzVon(s) : ''; }; }
+function blaetterDa() { const da = new Set(Object.keys(KARTEN_ORTE).filter(warIn).map(kartenBlatt)); return BLATT.map((b, n) => n).filter(n => !n || da.has(n)); }      // ein Blatt gibt es, sobald man irgendwo darauf war

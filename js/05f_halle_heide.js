@@ -1,0 +1,65 @@
+'use strict';
+// ===================================================================
+// NACHHALL  -  Karte: Halle von Großwinden: Die Drehmühle
+// Unten der runde Mahlboden: in der Mitte das Mahlwerk (O) auf einer Nabe (:), darum ein Schacht (~), aussen acht Kammern.
+// Vier Flügelstege drehen sich um die Nabe. Hier sind alle acht Lagen offen eingezeichnet, js/08j_halle_heide.js schliesst, was gerade nicht anliegt.
+// Oben im Flügelkopf wartet die Hüterin.
+// ===================================================================
+Object.assign(INNEN_MEHR, {
+  halle_heide: { titel: 'Die Drehmühle', innen: true, stil: 'drehmuehle', musik: 'halle', z: [
+    '|||||||||||||||||||||||||',
+    '|||||||||||||||||||||||||',
+    '||||||||||||α||||||||||||',
+    '|||||||||f_____q|||||||||',
+    '|||||||ug_______xi|||||||',
+    '|||||uu_g_______xiii|||||',
+    '||||u____g_____x___ii||||',
+    '|||s_____~~___~~____β_|||',
+    '|||_____~~~___~~~____q|||',
+    '||τ______~~___~~_______||',
+    '||pp__~___~:::~___~__ll||',
+    '|d__p~~~_:::::::_~~~lnnb|',
+    '|d___~~~~:::::::~~~~___b|',
+    '|d______:::OOO:::_______|',
+    '|_______:::OOO:::______q|',
+    '|__μ____:::OOO:::_______|',
+    '|e___~~~~:::::::~~~~__qt|',
+    '|ee_p~~~_:::γ:::_~~~j___|',
+    '||pp__~___~:::~___~___j||',
+    '||w______~~___~~_______||',
+    '|||_____~~~___~~~____ε|||',
+    '|||δ_____~~___~~______|||',
+    '||||q__ggg_____x__sss||||',
+    '|||||gggg_S_____xsss|||||',
+    '|||||||gg______lxs|||||||',
+    '|||||||||w_____l|||||||||',
+    '||||||||||||m||||||||||||'],
+    schildtext: ['DIE DREHMÜHLE. Acht Kammern, vier Flügelstege, einer davon kaputt. Ein Stück Kuchen dreht um eine Kammer, zwei Stücke um zwei.'],
+    taten: { '21,8': 'muehlHebel', '23,14': 'muehlHebel', '4,22': 'muehlHebel', '9,25': 'muehlSeil', '10,23': 'muehlSchild' },
+    marken: {
+      α: { innen: 'halle_heide2' },
+      τ: { item: 'silbersiegel', n: 2, text: 'Im leeren Nest liegen zwei Silbersiegel. Die Tauben haben sie sorgfältig zugedeckt.' },
+      β: { figur: 'Schülerin Kleie', look: 'maedchen', dir: 0, sicht: 3, kampf: { name: 'Schülerin Kleie', team: [['Pusteblum', 14], ['Schnäbel', 14]], geld: 520, vor: 'Ich zähle hier Körner. Siebentausenddreihundert... und jetzt hast du mich angesprochen. DANKE!', nach: 'Eins. Zwei. Drei. Geh ruhig. Vier.' } },
+      γ: { figur: 'Schüler Grieß', look: 'schueler', dir: 0, sicht: 3, kampf: { name: 'Schüler Grieß', team: [['Mümmel', 13], ['Plappel', 13]], geld: 480, vor: 'Alle wollen zur Treppe. Alle stehen vor dem kaputten Flügel. Alle gucken so wie du!', nach: 'Kleiner Rat: Nicht den Flügel anstarren. Die Hebel sind außen.' } },
+      δ: { figur: 'Sackträger Dinkel', look: 'handwerker', dir: 3, sicht: 5, kampf: { name: 'Sackträger Dinkel', team: [['Wusch', 14], ['Knuff', 14]], geld: 560, vor: 'Halt! An den Hebel darf nur, wer einen Sack heben kann. Oder mich!', nach: 'Na gut. Heb wenigstens den Hebel. Der ist leichter als Roggen.' } },
+      ε: { figur: 'Siebmeisterin Spelz', look: 'haendlerin', dir: 1, sicht: 3, kampf: { name: 'Siebmeisterin Spelz', team: [['Teichnadel', 14], ['Piep', 15]], geld: 580, vor: 'Bei mir kommt nur das Feine durch. Bist du fein? Wir schütteln dich mal!', nach: 'Grob, aber herzlich. Du darfst durchfallen. Durch das Sieb, meine ich.' } },
+      μ: { figur: 'Müller Mahlzahn', look: 'opa', dir: 3, text: ['Vier Flügel hat sie. Drei tragen. Beim vierten hat jemand gesagt: „Das hält schon.“ Das war ich.', 'Beim Bett steht der kleine Hebel, ein Stück Kuchen. Bei den Säcken und beim Korn stehen große, zwei Stück.', 'Die Küche hat eine Hintertür zur Siebkammer. Falls der Steg mal ohne dich losfährt.', 'Und wenn du dich völlig verdreht hast: Am Eingang hängt ein Seil. Einmal ziehen, alles auf Anfang.'] },
+    } },
+  halle_heide2: { titel: 'Der Flügelkopf', innen: true, stil: 'drehmuehle', musik: 'halle', z: [
+    '|||||||||||||||||||',
+    '|||||||||||||||||||',
+    '|||||||||||||||||||',
+    '|||||||||||||||||||',
+    '|||||||||||||||||||',
+    '|||f_____O_____s|||',
+    '||____β_OOO___x__||',
+    '||b_____OOO_____w||',
+    '||b_____OOO______||',
+    '||_____OOOOO_____||',
+    '|||_____________|||',
+    '||||________α__||||',
+    '|||||_________|||||',
+    '|||||||_____|||||||',
+    '|||||||||||||||||||'],
+    marken: { α: { innen: 'halle_heide' }, β: { id: 'wieke', figur: 'Wieke Flaute', look: 'wieke', dir: 0, fn: 'wieke' } } },
+});

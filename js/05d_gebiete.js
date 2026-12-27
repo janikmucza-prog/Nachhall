@@ -3,6 +3,10 @@
 // NACHHALL  -  Weitere Gebiete: Moosgarten, Flussaue, Tempelhain mit dem versunkenen Tempel, Nebelmoor
 // Ziffern in den Karten sind Marken. Was dort steht, liegt oder wohin es fuehrt, sagt die Liste "marken".
 // Randtore werden ueber Paare verbunden ("an"). So bleiben die Karten der anderen Dateien unberuehrt.
+// Marken: { an, oben, x | marke | feld, sperre: [Flagge, Ereignis] | wenn, sonst }  { innen, marke? }  { item, n, text }  { figur, look, dir, text | fn | kampf, sicht, nurBis, nurAb, laden }
+//   { extra, event }  { tat }  { wucht: 1 } Felsblock  { kletter: 1 } Steilwand (Nebenwege, bis zur Wegkunst fest: js/08g_laender.js prueft das in frei(); "grund" sagt, welcher Boden darunter liegt)
+// Weitere Zeichen: % Eis (man gleitet, bis etwas im Weg ist)  ° Wasser, das bei Ebbe zum Weg wird.   Angaben an der Karte: schwimm, landung, treppen, strom, wind, portale, schalter
+// Innenraeume haben jede Groesse. Man kommt ueber der Matte "m" der untersten Reihe an. treppen: [[x, y, Zielkarte, zx, zy]] macht aus dem Feld eine Stufe.
 // ===================================================================
 const GEBIETE = {
   // ---------- Gruenwirr, freiwillige Zonen ----------
@@ -59,8 +63,8 @@ const GEBIETE = {
     wesen: { zahl: 10, arten: [['Glucks', 13, 15, 16], ['Paddel', 13, 15, 14], ['Tintling', 13, 15, 12], ['Sandstern', 13, 15, 12], ['Ködrich', 14, 16, 10], ['Schlüpf', 14, 16, 8], ['Züngel', 13, 15, 14], ['Gleitwog', 15, 16, 4, 'selten'], ['Flämmlein', 14, 16, 18, 'nacht'], ['Grauwelp', 14, 16, 14, 'nacht']] } },
   // ---------- Orte, die erst durch die Geschichte aufgehen (Zugang in js/08b_geschichte.js) ----------
   atem: { titel: 'Unter der Riesenwurzel', innen: true, tempel: 1, musik: 'halle', geheim: true, z: [
-    '|||||||||||||||', '|kkkkkkkkkkkkk|', '|kkkkkkkkkkkkk|', '|kkkkkkkkkkkkk|', '|kkkkkkkkkkkkk|', '|c___________c|', '|_____:::_____|', '|,,___:::___,,|', '|c___________c|', '|||||||m|||||||', '|||||||||||||||'],
-    marken: {}, taten: Object.fromEntries([...Array(13)].map((_, n) => [(n + 1) + ',4', 'urwurz'])) },
+    '||||||||||||||||||||||', '||||||||||||||||||||||', '||||||||||kkkkkkk|||||', '|||||||||kkkkkkkkk||||', '|||||__||kkkkkkkkk_|||', '||||____|kkkkkkkkk__||', '|||___,__kkkkkkkkk__||', '|||______kkkkkkkkk__||', '||||_______________,||', '|||||||m|___________||', '|||||||||__,,_____o_||', '||||||||||_________|||', '|||||||||||__,__||||||', '||||||||||||||||||||||'],
+    marken: {}, taten: Object.fromEntries([...Array(9)].map((_, n) => [(n + 9) + ',7', 'urwurz']).concat([4, 5, 6].flatMap(y => [['9,' + y, 'urwurz'], ['17,' + y, 'urwurz']]))) },
   lichtung: { titel: 'Alte Lichtung', musik: 'halle', geheim: true, z: [
     '##################', '######......######', '####..*.,,.*..####', '###..,,,,,,,,..###', '###.*,,....,,*.###', '##..,,..**..,,..##', '##..,,..1*..,,..##', '##.*,,......,,*.##', '###..,,....,,..###', '###...,....,...###', '#####..*..*..#####', '########=.########', '########=#########'],
     marken: { 1: { extra: 'nest', event: 'wabenbrumm' } },
@@ -89,9 +93,9 @@ const GEBIETE = {
     marken: { 1: { innen: 'turm1' }, 3: { innen: 'turm3' }, 4: { extra: 'glocke3', event: 'chorglocke' }, 5: { extra: 'glocke1', event: 'chorglocke' }, 6: { extra: 'glocke4', event: 'chorglocke' }, 7: { extra: 'glocke2', event: 'chorglocke' } },
     wesen: { zahl: 3, arten: [['Bimmel', 16, 18, 22], ['Buh', 16, 18, 18], ['Wimmer', 16, 18, 16], ['Dong', 16, 18, 10]] } },
   turm3: { titel: 'Glockenturm, Kammer der Namen', innen: true, tempel: 6, musik: 'halle', z: [
-    '|||||||||||||||||', '|c__kkkkkkkkk__c|', '|___kkkkkkkkk___|', '|_______________|', '|_c__c_____c__c_|', '|_____:::::_____|', '|~~~~_:::::_~~~~|', '|~~~~_______~~~~|', '|_______,_______|', '|c_2_________1_c|', '|||||||||||||||||'],
-    marken: { 1: { innen: 'turm2' }, 2: { item: 'goldsiegel', n: 2, text: 'Zwei Goldsiegel. Darauf eingeritzt: „Für den, der zuhört.“' } }, extras: [{ bild: 'namenwand', x: 4, y: 2, mitte: 144 }],
-    taten: { '4,2': 'namenwand', '5,2': 'namenwand', '6,2': 'namenwand', '7,2': 'namenwand', '8,2': 'namenwand', '9,2': 'namenwand', '10,2': 'namenwand', '11,2': 'namenwand', '12,2': 'namenwand' },
+    '|||||||||||||||||||||', '|||||||||||||||||||||', '|||||||_______|||||||', '|||||___________|||||', '|||,_____________,|||', '||,,___~~~~~~~___,_||', '||____~~~~~~~~~____||', '|____~~~xxxxx~~~____|', '|_1__~~~xxxxx~~~__2_|', '|____~~~~~~~~~~~____|', '|||,,||~~~~~~~||,,|||', '|||||||||||||||||||||'],
+    marken: { 1: { innen: 'turm2' }, 2: { item: 'goldsiegel', n: 2, text: 'Zwei Goldsiegel. Darauf eingeritzt: „Für den, der zuhört.“' } }, 
+    taten: Object.fromEntries(['7,1', '8,1', '9,1', '10,1', '11,1', '12,1', '13,1', '5,2', '6,2', '14,2', '15,2', '3,3', '4,3', '16,3', '17,3'].map(p => [p, 'namenwand'])),
     wesen: { zahl: 3, arten: [['Tränchen', 16, 18, 20], ['Wabernis', 16, 18, 20], ['Klabaut', 16, 18, 16], ['Ritzstein', 17, 18, 6, 'selten']] } },
   torfstich: { titel: 'Torfstich', region: 'moor', musik: 'moor', z: [
     '#########1################', '######...=....,,,#########', '####.....=...,,,,,..######', '###..u...==..,,,,,...#####', '###.......=...,,,..q..####', '##..~~~~..=......~~~~..###', '##..~~~~..===....~~~~..###', '##..~~~~....=....~~~~..###', '##..7.......=.......8..###', '###..,,,....=..2..,,,..###', '###.,,,,,.===....,,,,,.###', '###.,,,,,.=.....,,,,,..###', '##..,,,...=..~~~~.,,...###', '##........=..~~~~......###', '##.~~~~...=..~~~~..3...###', '##.~~~~...===..........###', '##.~~~~.4...=...,,,.9..###', '##..........=..,,,,,..####', '###..5......=..,,,,..#####', '####......S.=...,,..######', '######......=......#######', '############6#############'],
@@ -106,40 +110,49 @@ const GEBIETE_INNEN = {
   schule_a: { titel: 'Versunkene Schule', innen: true, verfall: 'nass', musik: 'halle', z: ['|||||||||', '|k__e__k|', '|_______|', '|t_t_t_t|', '|_______|', '|t_t_t__|', '||||m||||'], taten: { '4,1': 'schulTafel', '1,3': 'schulTisch', '3,3': 'schulTisch', '5,3': 'schulTisch', '7,3': 'schulTisch', '1,5': 'schulTisch', '3,5': 'schulTisch', '5,5': 'schulTisch', '1,1': 'schulRegal', '7,1': 'schulRegal' } },
   rasthaus_s: { titel: 'Rasthaus auf Stelzen', innen: true, musik: 'dorf', stil: 'rast', z: RAST_INNEN, figuren: [{ id: 'heil_s', x: 4, y: 1, look: 'heilerin', dir: 0, fn: 'rasthaus' }] },
   haus_archiv: { titel: 'Verlassenes Haus', innen: true, verfall: 'staub', musik: 'halle', z: ['|||||||||', '|k_k_k_k|', '|_______|', '|__o____|', '|_______|', '|_______|', '||||m||||'], taten: { '1,1': 'archivRegal', '3,1': 'archivRegal', '5,1': 'archivRegal', '7,1': 'archivRegal', '3,3': 'archivKorb' } },
-  haus_stelz: { titel: 'Hütte auf Stelzen', innen: true, stil: 'fischer', musik: 'dorf', z: HAUS_INNEN, figuren: [{ id: 'g:stelz', x: 2, y: 3, look: 'opa', dir: 3, name: 'Alter Moorgänger', text: ['Mein Großvater sprach von einem Versprechen. Zwischen uns und ihnen.', 'Was genau versprochen war, wusste er nicht mehr. Nur, dass wir es waren, die es gebrochen haben.'] }] },
+  haus_stelz: { titel: 'Hütte auf Stelzen', innen: true, stil: 'fischer', musik: 'dorf', z: ['~~~~~~~~~~~~~~', '~||||||||~~~~~', '~|kn_bb_|~~~~~', '~|______|~~~~~', '~|_t____||_o~~', '~|_q__x______~', '~|___________~', '~||_______g_~~', '~~||m|||_p_~~~', '~~~~~~~~~~~~~~'], figuren: [{ id: 'g:stelz', x: 10, y: 5, look: 'opa', dir: 3, name: 'Alter Moorgänger', text: ['Mein Großvater sprach von einem Versprechen. Zwischen uns und ihnen.', 'Was genau versprochen war, wusste er nicht mehr. Nur, dass wir es waren, die es gebrochen haben.'] }] },
 };
 KARTEN.haus_b2.figuren[0].text = ['Ein Zeichen der Hüterin öffnet neue Wege.', 'Mit dem ersten kannst du Ranken durchtrennen lassen. Wegkunst Schneise heißt das.'];
+Object.assign(KARTEN.haus_b2, { z: ['|||||||||||||', '|||kk_|||x|||', '||_____||__g|', '|q_________l|', '|tt________b|', '||_____|||_b|', '||||m||||||||'].map(r => r.split('')), w: 13, h: 7 });       // eine Stube in zwei zusammengewachsenen Stämmen
 // Der Nebenpfad am Dickichtweg lag ganz unter Baumkronen. Hier wird die Stelle frei, mit Pfad und Schild
 { const D = KARTEN.dickichtweg, setz = (y, x, t) => [...t].forEach((c, i) => { D.z[y][x + i] = c; });
   setz(10, 2, '========='); setz(11, 0, 'u..'); setz(12, 0, 'uu.'); setz(13, 0, 'uuu'); setz(14, 0, 'uu'); D.schilder = D.schilder || {}; setz(11, 4, 'S'); D.schilder['4,11'] = 'VERWACHSENER PFAD. Hinter den Ranken. Eine Kreatur mit Klauen oder Klingen schneidet sie frei, sobald du das erste Hallenzeichen hast.'; }
 Object.assign(LOOK, { saeusel: { haar: '#dcdce8', hemd: '#5a4a7a', hose: '#2a2a3a', lang: true } });
 Object.assign(GEBIETE, GEBIETE_MEHR); Object.assign(GEBIETE_INNEN, INNEN_MEHR);
+const KARTEN_FEHLER = [];                            // was sich nicht verbinden liess. tools/kartentest.js zaehlt es auf, das Spiel laeuft trotzdem
 (function baueGebiete() {
-  const rand = [];
-  for (const id in GEBIETE) {
-    const k = GEBIETE[id]; k.id = id; k.tore = []; k.figuren = []; k.items = []; k.schilder = {}; k.taten = k.taten || {}; k.extras = k.extras || []; k.marke = {};
+  const rand = [], rueck = [], melde = (t) => { KARTEN_FEHLER.push(t); if (typeof console !== 'undefined') console.error('Karte: ' + t); };
+  const matten = (id) => { const h = GEBIETE_INNEN[id] || GEBIETE[id], L = []; if (h) for (let y = h.z.length - 1; y >= 0 && !L.length; y--) [...h.z[y]].forEach((c, x) => { if (c === 'm') L.push([x, y]); }); return L; };       // alle Matten der untersten Reihe
+  const mittlere = (L) => L[(L.length - 1) >> 1];
+  const lies = (id, k) => {
+    k.id = id; k.tore = []; k.figuren = GEBIETE[id] ? [] : k.figuren || []; k.items = []; k.schilder = {}; k.taten = k.taten || {}; k.extras = k.extras || []; k.marke = {}; k.marken = k.marken || {};
     const z = k.z.map(r => r.split('')); let schild = 0, tuer = 0; k.w = Math.max(...z.map(r => r.length)); k.h = z.length;
     const steg = (x, y) => [[0, -1], [0, 1], [1, 0], [-1, 0]].some(([a, b]) => z[y + b] && z[y + b][x + a] === 'B'), weg = (x, y) => [[0, -1], [0, 1], [1, 0], [-1, 0]].some(([a, b]) => z[y + b] && z[y + b][x + a] === '=');
     for (let y = 0; y < k.h; y++) for (let x = 0; x < z[y].length; x++) {
-      const c = z[y][x]; if (c === 'S') k.schilder[x + ',' + y] = k.schildtext[schild++];
-      if (c === 'D') { const ziel = k.tueren[tuer++], h = GEBIETE_INNEN[ziel]; k.tore.push([x, y, ziel, 4, 5]); h.tore = [[4, 6, id, x, y + 1]]; }
+      const c = z[y][x]; if (c === 'S') k.schilder[x + ',' + y] = (k.schildtext || [])[schild++];
+      if (c === 'D') { const ziel = (k.tueren || [])[tuer++], M = mittlere(matten(ziel)); if (!M) { melde(id + ': Tür ' + tuer + ' bei ' + x + ',' + y + ' führt zu "' + ziel + '", dort fehlt der Raum oder die Matte'); continue; } k.tore.push([x, y, ziel, M[0], M[1] - 1]); rueck.push([ziel, id, x, y + 1]); }
       if (c === '°') { (k.ebbe = k.ebbe || []).push([x, y]); z[y][x] = '~'; continue; } const m = k.marken[c]; if (!m) continue; k.marke[c] = [x, y]; const grund = k.innen ? '_' : steg(x, y) ? 'B' : weg(x, y) && m.kampf ? '=' : '.';
       if (m.an) { z[y][x] = '='; rand.push([id, x, y, m]); }
       else if (m.zu) { z[y][x] = '='; k.tore.push([x, y, ...m.zu]); }
       else if (m.innen) { z[y][x] = '='; rand.push([id, x, y, m]); }
       else if (m.item) { z[y][x] = 'T'; k.items.push({ x, y, item: m.item, n: m.n, flag: 'fund_' + id + c, text: m.text, unter: grund }); }
+      else if (m.wucht || m.kletter) { const quer = (a, b) => (z[y + b] || [])[x + a] === '=' && (z[y - b] || [])[x - a] === '='; z[y][x] = m.grund || (!k.innen && (quer(1, 0) || quer(0, 1)) ? '=' : grund); (k.wege = k.wege || []).push({ x, y, art: m.wucht ? 'wucht' : 'kletter', flag: 'weg_' + id + c }); k.taten[x + ',' + y] = m.wucht ? 'wuchtfels' : 'steilwand'; }
       else if (m.tat) { z[y][x] = 'u'; k.taten[x + ',' + y] = m.tat; }
       else if (m.extra !== undefined) { z[y][x] = 'k'; if (m.extra) k.extras.push({ bild: m.extra, x, y, mitte: 16 }); k.taten[x + ',' + y] = m.event || m.extra; }
-      else { z[y][x] = grund; const f = { id: m.id || 'g:' + id + c, x, y, look: m.look, dir: m.dir || 0, name: m.figur }; for (const e of ['text', 'fn', 'sicht', 'nurBis']) if (m[e]) f[e] = m[e]; if (m.kampf) f.kampf = Object.assign({ name: m.figur }, m.kampf); k.figuren.push(f); }
+      else { z[y][x] = grund; const f = { id: m.id || 'g:' + id + c, x, y, look: m.look, dir: m.dir || 0, name: m.figur }; for (const e of ['text', 'fn', 'sicht', 'nurBis', 'nurAb', 'laden']) if (m[e]) f[e] = m[e]; if (m.kampf) f.kampf = Object.assign({ name: m.figur }, m.kampf); k.figuren.push(f); }
     }
     for (const f of k.leute || []) k.figuren.push(f);
+    for (const [x, y, ziel, zx, zy] of k.treppen || []) { z[y][x] = 'a'; k.tore.push([x, y, ziel, zx, zy]); }
     k.z = z.map(r => { while (r.length < k.w) r.push(k.innen ? '|' : '#'); return r; }); KARTEN[id] = k;
-  }
+  };
+  for (const id in GEBIETE) lies(id, GEBIETE[id]);
   // unsichtbar feste Felder unter den drei Gesichtern im Tempel
   for (const [x, y] of GEBIETE.tempel1.gesichter) { GEBIETE.tempel1.z[y][x] = 'P'; GEBIETE.tempel1.taten[x + ',' + y] = 'gesicht'; }
   for (const l of GEBIETE.irrweg.nebel.laternen) GEBIETE.irrweg.taten[l] = 'moorlaterne';
   for (let x = 0; x < GEBIETE.tempel1.w; x++) if (GEBIETE.tempel1.z[3][x] === 'K') GEBIETE.tempel1.taten[x + ',3'] = 'tempelwurzeln';
-  for (const id in GEBIETE_INNEN) { const k = GEBIETE_INNEN[id]; k.id = id; k.h = k.z.length; k.w = 9; k.z = k.z.map(r => r.split('')); KARTEN[id] = k; }
+  const MATTEN = {}; for (const id of new Set(rueck.map(r => r[0]))) MATTEN[id] = matten(id);
+  for (const id in GEBIETE_INNEN) { GEBIETE_INNEN[id].innen = true; lies(id, GEBIETE_INNEN[id]); }
+  for (const [raum, id, x, y] of rueck) for (const [a, b] of MATTEN[raum]) if (!KARTEN[raum].tore.some(t => t[0] === a && t[1] === b)) KARTEN[raum].tore.push([a, b, id, x, y]);
   // Ein Tor in den Rand einer vorhandenen Karte schneiden: an der Stelle, die dem Wunsch am naechsten liegt und frei anschliesst
   const oeffne = (id, oben, wunsch) => {
     const k = KARTEN[id], ry = oben ? 0 : k.h - 1, s = oben ? 1 : -1, gut = (x, y) => '.=:*,'.includes(k.z[y][x]) && !(k.figuren || []).some(f => f.x === x && f.y === y) && !(k.briefe || []).some(b => b.x === x && b.y === y);
@@ -149,13 +162,15 @@ Object.assign(GEBIETE, GEBIETE_MEHR); Object.assign(GEBIETE_INNEN, INNEN_MEHR);
     if (!best) throw new Error('Kein Platz fuer ein Tor: ' + id); for (let t = 0; t <= best[2]; t++) k.z[ry + s * t][best[1]] = '='; return [best[1], ry];
   };
   for (const [id, x, y, m] of rand) {
-    const k = KARTEN[id], innenFeld = (kk, a, b) => kk.innen ? (kk.z[b + 1] && '_:'.includes(kk.z[b + 1][a]) ? [a, b + 1] : [a, b - 1]) : [a, b === 0 ? 1 : b === kk.h - 1 ? b - 1 : FEST.includes(kk.z[b + 1][a]) ? b - 1 : b + 1];
-    if (m.innen) { const z = KARTEN[m.innen], z0 = z.marke && rand.find(r => r[0] === m.innen && r[3].innen === id); if (z0) { const a = innenFeld(z, z0[1], z0[2]); k.tore.push([x, y, m.innen, a[0], a[1]]); } else { let mx = 0, my = 0; z.z.forEach((r, q) => r.forEach((c, p) => { if (c === 'm') { mx = p; my = q; } })); k.tore.push([x, y, m.innen, mx, my - 1]); z.tore.push([mx, my, id, x, FEST.includes(k.z[y + 1][x]) ? y - 1 : y + 1]); } continue; }
-    if (m.marke !== undefined) { const z = KARTEN[m.an], [a, b] = z.marke[m.marke], p = innenFeld(z, a, b); k.tore.push([x, y, m.an, p[0], p[1]]); continue; }
+    if (!KARTEN[m.innen || m.an]) { melde(id + ': Marke bei ' + x + ',' + y + ' führt nach "' + (m.innen || m.an) + '", das es nicht gibt'); continue; }
+    const k = KARTEN[id], geht = (kk, a, b) => kk.z[b] && kk.z[b][a] !== undefined && !FEST.includes(kk.z[b][a]) && kk.z[b][a] !== 'L', innenFeld = (kk, a, b) => kk.innen ? (kk.z[b + 1] && '_:'.includes(kk.z[b + 1][a]) ? [a, b + 1] : geht(kk, a, b - 1) ? [a, b - 1] : [[0, 1], [1, 0], [-1, 0]].filter(([p, q]) => geht(kk, a + p, b + q)).map(([p, q]) => [a + p, b + q])[0] || [a, b - 1]) : [a, b === 0 ? 1 : b === kk.h - 1 ? b - 1 : FEST.includes(kk.z[b + 1][a]) ? b - 1 : b + 1];
+    if (m.innen) { const z = KARTEN[m.innen], z0 = z.marke && ((m.marke !== undefined && rand.find(r => r[0] === m.innen && z.marke[m.marke] && r[1] === z.marke[m.marke][0] && r[2] === z.marke[m.marke][1])) || rand.find(r => r[0] === m.innen && r[3].innen === id)); if (z0) { const a = innenFeld(z, z0[1], z0[2]); k.tore.push([x, y, m.innen, a[0], a[1]]); } else { const L = []; for (let q = z.h - 1; q >= 0 && !L.length; q--) z.z[q].forEach((c, p) => { if (c === 'm') L.push([p, q]); }); if (!L.length) { melde(id + ': ' + m.innen + ' hat weder Treppe zurück noch Matte'); continue; } const [mx, my] = mittlere(L); k.tore.push([x, y, m.innen, mx, my - 1]); for (const [p, q] of L) z.tore.push([p, q, id, x, FEST.includes((k.z[y + 1] || [])[x] || '#') ? y - 1 : y + 1]); } continue; }
+    if (m.marke !== undefined) { const z = KARTEN[m.an]; if (!(z.marke || {})[m.marke]) { melde(id + ': in ' + m.an + ' gibt es keine Marke ' + m.marke); continue; } const [a, b] = z.marke[m.marke], p = innenFeld(z, a, b); k.tore.push([x, y, m.an, p[0], p[1]]); continue; }
     if (m.feld) { const D = KARTEN[m.an], [a, b] = m.feld; D.schneise = []; D.taten = D.taten || {}; for (let q = 0; q < D.w && D.z[b][a + q] === 'K'; q++) { D.schneise.push([a + q, b]); D.taten[(a + q) + ',' + b] = 'schneise'; } if (!D.schneise.length) throw new Error('Keine Ranken fuer die Schneise: ' + m.an); for (const f of D.figuren) if (f.y === b && f.x <= a + D.schneise.length) f.y++;       // niemand steht direkt vor den Ranken
       D.tore.push([a, b, id, x, y - 1]); k.tore.push([x, y, m.an, a + 1, b]); continue; }
     if (m.an === 'blaetterdach') { const B = KARTEN.blaetterdach; for (let q = 0; q < B.w; q++) if (B.z[B.h - 1][q] === 'K') B.z[B.h - 1][q] = q === 11 ? '=' : '#'; B.tore.push([11, B.h - 1, id, x, y + 1, 'zeichen1']); k.tore.push([x, y, 'blaetterdach', 11, B.h - 2]); B.figuren.push({ id: 'waldhueter', x: 11, y: B.h - 2, look: 'wanderer', dir: 1, fn: 'waldhueter', nurBis: 'zeichen1' }); continue; }
-    const [a, b] = oeffne(m.an, m.oben, m.x); KARTEN[m.an].tore.push([a, b, id, x, y - 1]); k.tore.push([x, y, m.an, a, b === 0 ? 1 : b - 1]);
+    let ort; try { ort = oeffne(m.an, m.oben, m.x); } catch (e) { melde(id + ': ' + e.message); continue; }
+    const [a, b] = ort; KARTEN[m.an].tore.push([a, b, id, x, y === 0 ? 1 : y - 1].concat(m.sperre || [])); k.tore.push([x, y, m.an, a, b === 0 ? 1 : b - 1]);
   }
   // Tore, die erst durch die Geschichte aufgehen: ohne die Flagge laeuft das Ereignis "sonst"
   for (const [id, x, y, m] of rand) if (m.wenn) for (const t of KARTEN[id].tore) if (t[0] === x && t[1] === y) { t[5] = m.wenn; t[6] = m.sonst; }
