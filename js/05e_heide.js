@@ -114,7 +114,7 @@ Object.assign(GEBIETE_MEHR, {
     wesen: { zahl: 11, arten: [['Krah', 13, 15, 18], ['Stups', 13, 15, 18], ['Buddel', 13, 15, 14], ['Fratz', 13, 15, 12], ['Schnurr', 13, 15, 12], ['Buh', 14, 16, 14, 'nacht'], ['Fiedelbein', 16, 17, 4, 'selten'], ['Rabenschalk', 16, 17, 3, 'selten']] } },
 
   // ---------- Die Große Mühle: Radkeller, Kornrutschen, Gebälk, Haube ----------
-  muehle1: { titel: 'Große Mühle, Radkeller', innen: true, region: 'heide', musik: 'halle', z: [
+  muehle1: { titel: 'Große Mühle', innen: true, region: 'heide', musik: 'halle', z: [
     '||||||||||||||||||||||', '||||||||||||||||||||||', '|__β__S_||||||||||||||', '|_ε____η||||||||||||||',
     '|~~~~~~~||||||||||||||', '|~~~~~~~||||||||||||||', '|~~~ο_π~||||||||||||||', '|ξ_~~_~~ζ|||||||||||||',
     '|~~~~~~~|||||||||||α||', '|~~~~~~~~||||||||||_||', '|______~~~~~~~~~~___S|', '|__γ____~~~~~~~~~____|',
@@ -162,7 +162,7 @@ Object.assign(GEBIETE_MEHR, {
     '####.,,,,.###.,,η,.####', '####,,ε,,,.#..,,,,,.###', '####,,,,,,.#..,,,,,.###', '####.,,==..#..==,,.####',
     '####....===..==....####', '######....=δ==....#####', '######....====....#####', '####....====.==....####',
     '####.,,==..=..==,,,.###', '####,,,=,,.=..,=,,,.###', '####.,,,,,S=α.,,ζ,,####', '####..,,,..==.,,,,.####',
-    '######...##=.#....#####', '#######################', '#######################', '#######################'],
+    '######.....=......#####', '#######################', '#######################', '#######################'],
     marken: { α: { extra: 'heidebett', event: 'heideErwachen' }, δ: { extra: 'heideklee', event: 'heideKlee' }, ε: { item: 'goldsiegel', n: 2, text: 'Unter den blauen Blüten liegen zwei Goldsiegel. Sie sind warm wie frisches Brot.' }, ζ: { item: 'glutkern', n: 1, text: 'Ein Glutkern, rund und reif. Er wächst hier offenbar an Sträuchern.' }, η: { figur: 'Jemand mit Strohhut', look: 'opa', dir: 0, text: ['Ich habe mich 19 Jahre lang totgearbeitet. Dann habe ich mich hierhin gelegt.', 'Keine Sorge, ich schlafe bloß. Wenn du drüben Mohnika siehst: Das Essen kann sie wegstellen.'] } },
     schildtext: ['ERNTEGLÜCK. Hier ist immer der Abend nach der Ernte. Alle sind satt. Keiner hat Rückenschmerzen.'],
     wesen: { zahl: 9, arten: [['Nektaria', 13, 15, 20], ['Florabell', 13, 15, 20], ['Honigtatz', 14, 16, 16], ['Schirmflug', 14, 16, 16], ['Prunkrad', 15, 17, 8, 'selten']] } },
