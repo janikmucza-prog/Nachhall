@@ -26,7 +26,7 @@ function tageszeit() { const f = (SP.zeit % 2400) / 2400; return f < 0.15 || f >
 
 // ---------- Hauptmenue ----------
 function menueTafel(start) {
-  const E = [['chronik', 'Chronik'], ['team', 'Team'], ['beutel', 'Beutel'], ['briefe', 'Briefe'], ['karte', 'Karte'], ['zeichen', 'Zeichen'], ['speichern', 'Speichern'], ['ton', 'Optionen'], ['zurueck', 'Zurück']];
+  const E = [['chronik', 'Chronik'], ['team', 'Team'], ['beutel', 'Beutel'], ['briefe', 'Tagebuch'], ['karte', 'Karte'], ['zeichen', 'Zeichen'], ['speichern', 'Speichern'], ['ton', 'Optionen'], ['zurueck', 'Zurück']];
   let i = Math.max(0, E.findIndex(e => e[0] === start)); const X = (n) => 86 + (n % 3) * 50, Y = (n) => 7 + Math.floor(n / 3) * 37;
   const geb = Object.keys(SP.gebunden).length, min = Math.floor(SP.zeit / 60);
   return fenster({
@@ -51,7 +51,7 @@ function hauptMenue() {
   ereignis(async () => {
     for (let was = 'chronik'; ;) {
       was = await menueTafel(was); if (!was || was === 'zurueck') return;
-      if (was === 'chronik') await chronikMenue(); else if (was === 'team') { if (SP.team.length) await teamMenue(); } else if (was === 'beutel') await beutelMenue(); else if (was === 'briefe') await briefMenue(); else if (was === 'zeichen') await zeichenMenue(); else if (was === 'karte') { if (SP.flags.starter) await kartenMenue(); else await sag('Du hast noch keine Karte. Ilva hat bestimmt eine.'); }
+      if (was === 'chronik') await chronikMenue(); else if (was === 'team') { if (SP.team.length) await teamMenue(); } else if (was === 'beutel') await beutelMenue(); else if (was === 'briefe') await tagebuchMenue(); else if (was === 'zeichen') await zeichenMenue(); else if (was === 'karte') { if (SP.flags.starter) await kartenMenue(); else await sag('Du hast noch keine Karte. Ilva hat bestimmt eine.'); }
       else if (was === 'speichern') await sag(speichern() ? (WOLKE.bereit ? 'Gespeichert. Der Stand liegt in deinem Claude Konto und wandert mit auf andere Geräte.' : 'Gespeichert. Der Stand liegt in diesem Browser auf diesem Gerät.') + ' Das Spiel speichert auch von selbst.' : 'Speichern ist hier gerade nicht möglich.');
       else if (was === 'ton') {
         const tasten = getComputedStyle(document.getElementById('steuer')).display !== 'none', j = await mitKulisse(() => { mb(holzGrund(1), 0, 0); mt('Optionen', 8, 5, { fett: true }); mt('Fassung ' + SPIEL_V, 232, 6, { a: 'right', g: 7, c: '#d8bc94' }); }, () => wahl([tonAn ? 'Ton ausschalten' : 'Ton einschalten'].concat(tasten ? [mitKreuz ? 'Steuerkreuz ausblenden' : 'Steuerkreuz einblenden'] : [], ['Nach Update suchen', 'Zurück']), { x: 45, y: 42, w: 150, zh: 16 })); if (j === (tasten ? 2 : 1)) { await updateSuchen(); await sag(UPDATE.neu ? 'Fassung ' + UPDATE.neu + ' ist da. Oben in der Leiste kannst du sie laden.' : 'Du hast die neueste Fassung, die ich finden kann: Nummer ' + SPIEL_V + '.'); continue; }

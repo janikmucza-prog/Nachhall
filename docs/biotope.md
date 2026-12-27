@@ -16,5 +16,5 @@ Die Zahl der Orte steht im Konzept, Namen und besondere Orte der letzten drei Bi
 
 - Altried: überflutetes Dorf. Glocke ohne Klöppel, der Klöppel liegt bei einem Leisen im Torfstich. Nach dem Läuten (`ebbe_altried`) sinkt das Wasser: Schulweg und Turmtür (`oeffnen`) sind frei. Ebbefelder stehen in der Karte als `°`.
 - Glockenturm: `turm1` Läutstube mit Spruch, `turm2` Chor mit vier Glocken (Reihenfolge klein, dick, gesprungen, grün; Flag `turm_chor`), `turm3` Kammer der Namen mit Merk.
-- Moorlager: Losungswort von der Schultafel, Säusel, erste Seite von „Das Versprechen“. Danach Moorgeweih am Schrein im Schilfsee.
+- Moorlager: Losungswort von der Schultafel, Säusel, Seite 2 von „Das Versprechen“ (siehe `docs/geschichte.md`). Danach Moorgeweih am Schrein im Schilfsee.
 - Verfallene Räume: `verfall: 'nass'` oder `'staub'` bei einem Innenraum in `GEBIETE_INNEN`.

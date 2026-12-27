@@ -14,7 +14,7 @@ for (const id in KARTEN) {
     if (!'Dm='.includes(ch)) sag(id + ': Tor bei ' + x + ',' + y + ' liegt auf "' + ch + '"');
     const z = KARTEN[ziel]; if (!z) { sag(id + ': Ziel ' + ziel + ' fehlt'); continue; }
     if (!frei(z, zx, zy)) sag(id + ': Ankunft in ' + ziel + ' bei ' + zx + ',' + zy + ' ist nicht begehbar ("' + (z.z[zy] && z.z[zy][zx]) + '")');
-    if (!(z.tore || []).some(r => r[2] === id && Math.abs(r[0] - zx) + Math.abs(r[1] - zy) === 1)) sag(id + ': neben der Ankunft in ' + ziel + ' (' + zx + ',' + zy + ') liegt kein Tor zurück');
+    if (!k.geheim && !(z.tore || []).some(r => r[2] === id && Math.abs(r[0] - zx) + Math.abs(r[1] - zy) === 1)) sag(id + ': neben der Ankunft in ' + ziel + ' (' + zx + ',' + zy + ') liegt kein Tor zurück');
   }
   for (const f of k.figuren || []) { if (!frei(k, f.x, f.y)) sag(id + ': Figur ' + f.id + ' steht auf "' + k.z[f.y][f.x] + '"'); if ((k.tore || []).some(t => t[0] === f.x && t[1] === f.y)) sag(id + ': Figur ' + f.id + ' steht im Tor'); }
   for (const s in k.schilder || {}) { const [x, y] = s.split(',').map(Number); if (k.z[y][x] !== 'S') sag(id + ': Schildtext bei ' + s + ' ohne Schild'); }

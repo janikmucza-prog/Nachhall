@@ -162,8 +162,8 @@ function sichererPlatz(k, x, y) {
 const LEUTE = { alle: false, still: false };       // nur fuer Tests
 const FESTER_PLATZ = /Fischer|Angler|Krämer|Koch|Wäscherin|Brunnen|Brücke|Lagerfeuer|Fährmann|Wächter|Schuster|Wirtin/;
 function nichtDa(k) {                               // wer gerade nicht draussen ist. Alle fuenf Minuten sind andere da, so trifft man mit der Zeit jeden
-  const L = (k.figuren || []).filter(f => String(f.id).startsWith('d:')); if (LEUTE.alle || k.innen) return new Set();
-  const n = nacht() ? 1 : k.wesen ? 3 : 4; if (L.length <= n) return new Set();
+  const L = (k.figuren || []).filter(f => String(f.id).startsWith('d:') && !(typeof istGeber === 'function' && istGeber(k.id, f.id))); if (LEUTE.alle || k.innen) return new Set();
+  const fest = typeof istGeber === 'function' ? (k.figuren || []).filter(f => String(f.id).startsWith('d:') && istGeber(k.id, f.id)).length : 0, n = Math.max(1, (nacht() ? 1 : k.wesen ? 3 : 4) - fest); if (L.length <= n) return new Set();
   L.sort((a, b) => hashStr(a.id) - hashStr(b.id)); const ab = Math.floor(SP.zeit / 300) * n, da = new Set(); for (let i = 0; i < n; i++) da.add(L[(ab + i) % L.length]); return new Set(L.filter(f => !da.has(f)));
 }
 function gehtHerum(f) { return !f.fn && !f.kampf && !f.sicht && !f.wesen && f.id !== 'wache' && f.text && !W.karte.innen && !FESTER_PLATZ.test(f.name || ''); }
@@ -191,7 +191,7 @@ function ladeKarte(id, x, y, dir) {
   if (bx < 0 || by < 0 || bx >= k.w || by >= k.h || FEST.includes(k.z[by][bx]) || k.z[by][bx] === 'L') { bx = x; by = Math.min(k.h - 1, y + 1); }
   W.partner = { x: bx, y: by, px: bx * TS, py: by * TS, dir: W.s.dir, herz: 0, geht: 0 };
   const weg = nichtDa(k);
-  for (const f of k.figuren || []) { if (f.id === 'wache' && SP.flags.starter) continue; if (f.id === 'bo_zelt' && SP.flags.boKampf) continue; if (f.id === 'ilva' && SP.flags.zeichen1) continue; if (weg.has(f) || (f.nurBis && SP.flags[f.nurBis])) continue; W.fig.push(Object.assign({}, f, { px: f.x * TS, py: f.y * TS, hx: f.x, hy: f.y, t: 50 + zufall(160), geht: 0, schritt: 0 })); }
+  for (const f of k.figuren || []) { if (f.id === 'wache' && SP.flags.starter) continue; if (f.id === 'bo_zelt' && SP.flags.boKampf) continue; if (f.id === 'ilva' && SP.flags.zeichen1) continue; if (weg.has(f) || (f.nurBis && SP.flags[f.nurBis]) || (f.nurAb && !SP.flags[f.nurAb])) continue; W.fig.push(Object.assign({}, f, { px: f.x * TS, py: f.y * TS, hx: f.x, hy: f.y, t: 50 + zufall(160), geht: 0, schritt: 0 })); }
   if (id === 'halle1' && SP.flags.halle1_offen) oeffneHalle();
   if (typeof betreten === 'function') betreten(id, k);
   // Ein Spielstand aus einer frueheren Fassung kann auf einem Feld stehen, das heute ein Haus oder Baum ist: dann auf das naechste erreichbare Feld

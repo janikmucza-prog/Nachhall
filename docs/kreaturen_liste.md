@@ -7,35 +7,35 @@ Erzeugt aus `js/03_daten_wesen.js` mit `node tools/liste.js`. Nicht von Hand än
 | 1 | Knospel | Ranke | Knolle mit Blättern | 1 von 3 |  | Startkreatur |
 | 2 | Rankiro | Ranke | Zweibeiner | 2 von 3 | Knospel | Startkreatur |
 | 3 | Dornhaupt | Ranke | Langhals | 3 von 3 | Rankiro | Startkreatur |
-| 4 | Zündel | Glut | rundes Kerlchen | 1 von 3 |  | Startkreatur |
+| 4 | Zündel | Glut | Vierbeiner | 1 von 3 |  | Startkreatur |
 | 5 | Lohfang | Glut | Vierbeiner | 2 von 3 | Zündel | Startkreatur |
 | 6 | Brandmähne | Glut | Vierbeiner | 3 von 3 | Lohfang | Startkreatur |
 | 7 | Plitsch | Flut | Tropfenwesen | 1 von 3 |  | Startkreatur |
 | 8 | Welluk | Flut | Zweibeiner | 2 von 3 | Plitsch | Startkreatur |
 | 9 | Flutrion | Flut | Drache | 3 von 3 | Welluk | Startkreatur |
 | 10 | Tschilp | Sturm | vogelseite | 1 von 3 |  | häufig |
-| 11 | Federik | Sturm | vogelseite | 2 von 3 | Tschilp | häufig |
+| 11 | Federik | Sturm | Vogel | 2 von 3 | Tschilp | häufig |
 | 12 | Böenfalk | Sturm | vogelflug | 3 von 3 | Federik | häufig |
 | 13 | Raupert | Schwarm | Raupe | 1 von 3 |  | häufig |
 | 14 | Wickelruh | Schwarm | Kokon | 2 von 3 | Raupert | häufig |
 | 15 | Falterra | Schwarm / Sturm | Falter oder Fluginsekt | 3 von 3 | Wickelruh | häufig |
 | 16 | Piekel | Schwarm / Moder | Ameise oder Grille | 1 von 3 |  | häufig |
-| 17 | Dornwacht | Schwarm / Moder | Ameise oder Grille | 2 von 3 | Piekel | häufig |
+| 17 | Dornwacht | Schwarm / Moder | Käfer oder Spinne | 2 von 3 | Piekel | häufig |
 | 18 | Hornissa | Schwarm / Moder | Falter oder Fluginsekt | 3 von 3 | Dornwacht | häufig |
-| 19 | Nagwitz | Schwarm | rundes Kerlchen | 1 von 2 |  | häufig |
+| 19 | Nagwitz | Schwarm | Zweibeiner | 1 von 2 |  | häufig |
 | 20 | Nagbold | Schwarm | Zweibeiner | 2 von 2 | Nagwitz | häufig |
 | 21 | Kläff | Kraft | Vierbeiner | 1 von 2 |  | häufig |
 | 22 | Spürtreu | Kraft | Vierbeiner | 2 von 2 | Kläff | häufig |
-| 23 | Mümmel | Sturm | rundes Kerlchen | 1 von 2 |  | häufig |
+| 23 | Mümmel | Sturm | Zweibeiner | 1 von 2 |  | häufig |
 | 24 | Sprungohr | Sturm | Zweibeiner | 2 von 2 | Mümmel | häufig |
 | 25 | Hangel | Ranke / Kraft | Zweibeiner | 1 von 3 |  | mittel |
 | 26 | Schwingo | Ranke / Kraft | Zweibeiner | 2 von 3 | Hangel | mittel |
 | 27 | Astkaiser | Ranke / Kraft | Zweibeiner | 3 von 3 | Schwingo | mittel |
 | 28 | Grashupf | Schwarm / Ranke | Ameise oder Grille | 1 von 2 |  | häufig |
-| 29 | Weitsatz | Schwarm / Ranke | Ameise oder Grille | 2 von 2 | Grashupf | häufig |
+| 29 | Weitsatz | Schwarm / Ranke | Gottesanbeterin | 2 von 2 | Grashupf | häufig |
 | 30 | Plappel | Sturm / Schall | Vogel | 1 von 3 |  | häufig |
 | 31 | Echovogel | Sturm / Schall | Vogel | 2 von 3 | Plappel | häufig |
-| 32 | Prachtara | Sturm / Schall | Vogel | 3 von 3 | Echovogel | häufig |
+| 32 | Prachtara | Sturm / Schall | vogelflug | 3 von 3 | Echovogel | häufig |
 | 33 | Kerno | Ranke | Knolle mit Blättern | 1 von 3 |  | mittel |
 | 34 | Jungstamm | Ranke | Knolle mit Blättern | 2 von 3 | Kerno | mittel |
 | 35 | Baumhüter | Ranke | Baum | 3 von 3 | Jungstamm | mittel |
@@ -44,10 +44,10 @@ Erzeugt aus `js/03_daten_wesen.js` mit `node tools/liste.js`. Nicht von Hand än
 | 38 | Myzelord | Ranke / Moder | Pilz | 3 von 3 | Sporling | mittel |
 | 39 | Plansch | Flut | Robbe oder Otter | 1 von 3 |  | häufig |
 | 40 | Gleitpelz | Flut | Robbe oder Otter | 2 von 3 | Plansch | häufig |
-| 41 | Stromotter | Flut | Robbe oder Otter | 3 von 3 | Gleitpelz | häufig |
+| 41 | Stromotter | Flut | Zweibeiner | 3 von 3 | Gleitpelz | häufig |
 | 42 | Zirp | Schall / Schwarm | Ameise oder Grille | 1 von 3 |  | häufig |
 | 43 | Fiedelbein | Schall / Schwarm | Ameise oder Grille | 2 von 3 | Zirp | häufig |
-| 44 | Konzertan | Schall / Schwarm | Ameise oder Grille | 3 von 3 | Fiedelbein | häufig |
+| 44 | Konzertan | Schall / Schwarm | Gottesanbeterin | 3 von 3 | Fiedelbein | häufig |
 | 45 | Schnurr | Schatten | Vierbeiner | 1 von 2 |  | häufig |
 | 46 | Samtpfot | Schatten | Vierbeiner | 2 von 2 | Schnurr | häufig |
 | 47 | Zissel | Moder | Schlange | 1 von 3 |  | mittel |
@@ -56,7 +56,7 @@ Erzeugt aus `js/03_daten_wesen.js` mit `node tools/liste.js`. Nicht von Hand än
 | 50 | Funzel | Schwarm / Licht | Raupe | 1 von 3 |  | mittel |
 | 51 | Lampyr | Schwarm / Licht | Ameise oder Grille | 2 von 3 | Funzel | mittel |
 | 52 | Lumiphor | Schwarm / Licht | Falter oder Fluginsekt | 3 von 3 | Lampyr | mittel |
-| 53 | Wühlmade | Schwarm / Kraft | rundes Kerlchen | 1 von 3 |  | häufig |
+| 53 | Wühlmade | Schwarm / Kraft | Raupe | 1 von 3 |  | häufig |
 | 54 | Panzwurm | Schwarm / Kraft | Käfer oder Spinne | 2 von 3 | Wühlmade | häufig |
 | 55 | Brummhorn | Schwarm / Kraft | Käfer oder Spinne | 3 von 3 | Panzwurm | häufig |
 | 56 | Fädel | Schwarm / Schatten | Käfer oder Spinne | 1 von 3 |  | mittel |
@@ -66,7 +66,7 @@ Erzeugt aus `js/03_daten_wesen.js` mit `node tools/liste.js`. Nicht von Hand än
 | 60 | Tupfquak | Moder / Flut | Frosch | 2 von 3 | Glubsch | häufig |
 | 61 | Pfeilgift | Moder / Flut | Frosch | 3 von 3 | Tupfquak | häufig |
 | 62 | Schnäbel | Sturm / Ranke | vogelseite | 1 von 2 |  | häufig |
-| 63 | Bunthorn | Sturm / Ranke | vogelseite | 2 von 2 | Schnäbel | häufig |
+| 63 | Bunthorn | Sturm / Ranke | Vogel | 2 von 2 | Schnäbel | häufig |
 | 64 | Dösel | Traum / Ranke | Zweibeiner | 1 von 2 |  | häufig |
 | 65 | Trödelast | Traum / Ranke | Zweibeiner | 2 von 2 | Dösel | häufig |
 | 66 | Fauch | Kraft | Vierbeiner | 1 von 3 |  | mittel |
@@ -76,9 +76,9 @@ Erzeugt aus `js/03_daten_wesen.js` mit `node tools/liste.js`. Nicht von Hand än
 | 70 | Honigtatz | Kraft / Schwarm | Zweibeiner | 2 von 3 | Taps | mittel |
 | 71 | Brummgrizz | Kraft / Schwarm | Zweibeiner | 3 von 3 | Honigtatz | mittel |
 | 72 | Träller | Schall / Sturm | vogelseite | 1 von 2 |  | häufig |
-| 73 | Liedrik | Schall / Sturm | vogelseite | 2 von 2 | Träller | häufig |
+| 73 | Liedrik | Schall / Sturm | Vogel | 2 von 2 | Träller | häufig |
 | 74 | Sirrflug | Sturm / Licht | vogelseite | 1 von 2 |  | häufig |
-| 75 | Nektaria | Sturm / Licht | vogelseite | 2 von 2 | Sirrflug | häufig |
+| 75 | Nektaria | Sturm / Licht | vogelflug | 2 von 2 | Sirrflug | häufig |
 | 76 | Lauerblatt | Schwarm / Ranke | Gottesanbeterin | 1 von 2 |  | mittel |
 | 77 | Sensenblum | Schwarm / Ranke | Gottesanbeterin | 2 von 2 | Lauerblatt | mittel |
 | 78 | Piekknirps | Ranke | Kaktus oder Koralle | 1 von 2 |  | häufig |
@@ -94,9 +94,9 @@ Erzeugt aus `js/03_daten_wesen.js` mit `node tools/liste.js`. Nicht von Hand än
 | 88 | Rüsselhorn | Schall / Kraft | Vierbeiner | 2 von 3 | Tröt | mittel |
 | 89 | Mammutan | Schall / Kraft | Vierbeiner | 3 von 3 | Rüsselhorn | mittel |
 | 90 | Schuppmaul | Flut / Kraft | Echse | 1 von 2 |  | mittel |
-| 91 | Reißkiefer | Flut / Kraft | Echse | 2 von 2 | Schuppmaul | mittel |
+| 91 | Reißkiefer | Flut / Kraft | Raubsaurier | 2 von 2 | Schuppmaul | mittel |
 | 92 | Emsig | Schwarm / Glut | Ameise oder Grille | 1 von 2 |  | häufig |
-| 93 | Brandemse | Schwarm / Glut | Ameise oder Grille | 2 von 2 | Emsig | häufig |
+| 93 | Brandemse | Schwarm / Glut | Käfer oder Spinne | 2 von 2 | Emsig | häufig |
 | 94 | Kuller | Erz / Fels | Schildkröte oder Gürteltier | 1 von 2 |  | häufig |
 | 95 | Gürtelpanz | Erz / Fels | Schildkröte oder Gürteltier | 2 von 2 | Kuller | häufig |
 | 96 | Flacker | Funke | Vierbeiner | 1 von 3 |  | mittel |
@@ -105,7 +105,7 @@ Erzeugt aus `js/03_daten_wesen.js` mit `node tools/liste.js`. Nicht von Hand än
 | 99 | Zappel | Funke | Vierbeiner | 1 von 3 |  | häufig |
 | 100 | Wuselblitz | Funke | Vierbeiner | 2 von 3 | Zappel | häufig |
 | 101 | Donnerpelz | Funke | Vierbeiner | 3 von 3 | Wuselblitz | häufig |
-| 102 | Kullerkies | Fels | rundes Kerlchen | 1 von 3 |  | häufig |
+| 102 | Kullerkies | Fels | Golem | 1 von 3 |  | häufig |
 | 103 | Brockel | Fels | Golem | 2 von 3 | Kullerkies | häufig |
 | 104 | Felsgrimm | Fels | Golem | 3 von 3 | Brockel | häufig |
 | 105 | Buddel | Fels | Igel | 1 von 3 |  | häufig |
@@ -121,16 +121,16 @@ Erzeugt aus `js/03_daten_wesen.js` mit `node tools/liste.js`. Nicht von Hand än
 | 115 | Quallux | Flut / Moder | Qualle | 2 von 3 | Wabbel | häufig |
 | 116 | Nesselkron | Flut / Moder | Qualle | 3 von 3 | Quallux | häufig |
 | 117 | Gründel | Flut / Sturm | vogelseite | 1 von 2 |  | häufig |
-| 118 | Teichlord | Flut / Sturm | vogelseite | 2 von 2 | Gründel | häufig |
+| 118 | Teichlord | Flut / Sturm | Stelzvogel | 2 von 2 | Gründel | häufig |
 | 119 | Holzzahn | Flut / Ranke | Zweibeiner | 1 von 2 |  | häufig |
 | 120 | Dammwerk | Flut / Ranke | Zweibeiner | 2 von 2 | Holzzahn | häufig |
 | 121 | Teichkeim | Ranke / Flut | Blume | 1 von 2 |  | mittel |
 | 122 | Lotosia | Ranke / Flut | Blume | 2 von 2 | Teichkeim | mittel |
 | 123 | Husch | Sturm / Schatten | Vogel | 1 von 3 |  | häufig |
 | 124 | Flattrix | Sturm / Schatten | Vogel | 2 von 3 | Husch | häufig |
-| 125 | Nachtsegler | Sturm / Schatten | Vogel | 3 von 3 | Flattrix | häufig |
+| 125 | Nachtsegler | Sturm / Schatten | vogelflug | 3 von 3 | Flattrix | häufig |
 | 126 | Krah | Sturm / Schatten | vogelseite | 1 von 2 |  | häufig |
-| 127 | Rabenschalk | Sturm / Schatten | vogelseite | 2 von 2 | Krah | häufig |
+| 127 | Rabenschalk | Sturm / Schatten | Vogel | 2 von 2 | Krah | häufig |
 | 128 | Schuhu | Sturm / Licht | Eule | 1 von 2 |  | häufig |
 | 129 | Uhubert | Sturm / Licht | Eule | 2 von 2 | Schuhu | häufig |
 | 130 | Fuchsfunk | Glut | Vierbeiner | 1 von 2 |  | mittel |
@@ -140,7 +140,7 @@ Erzeugt aus `js/03_daten_wesen.js` mit `node tools/liste.js`. Nicht von Hand än
 | 134 | Trotzflamm | Glut / Kraft | Flammenwesen | 1 von 2 |  | mittel |
 | 135 | Wutglut | Glut / Kraft | Zweibeiner | 2 von 2 | Trotzflamm | mittel |
 | 136 | Asching | Glut / Moder | Echse | 1 von 2 |  | mittel |
-| 137 | Glutmolch | Glut / Moder | Echse | 2 von 2 | Asching | mittel |
+| 137 | Glutmolch | Glut / Moder | Drache | 2 von 2 | Asching | mittel |
 | 138 | Glimmspatz | Glut / Sturm | vogelseite | 1 von 3 |  | selten |
 | 139 | Lodrian | Glut / Sturm | Vogel | 2 von 3 | Glimmspatz | selten |
 | 140 | Phönax | Glut / Sturm | vogelflug | 3 von 3 | Lodrian | selten |
@@ -167,9 +167,9 @@ Erzeugt aus `js/03_daten_wesen.js` mit `node tools/liste.js`. Nicht von Hand än
 | 161 | Spiralon | Schwarm / Flut | Schnecke oder Muschel | 2 von 2 | Kriechhaus | häufig |
 | 162 | Matsch | Flut / Moder | Tropfenwesen | 1 von 3 |  | mittel |
 | 163 | Moorwatz | Flut / Moder | Zweibeiner | 2 von 3 | Matsch | mittel |
-| 164 | Sumpfgroll | Flut / Moder | Zweibeiner | 3 von 3 | Moorwatz | mittel |
+| 164 | Sumpfgroll | Flut / Moder | Golem | 3 von 3 | Moorwatz | mittel |
 | 165 | Schwel | Moder | Wolke | 1 von 3 |  | mittel |
-| 166 | Schwadem | Moder | Wolke | 2 von 3 | Schwel | mittel |
+| 166 | Schwadem | Moder | Geist | 2 von 3 | Schwel | mittel |
 | 167 | Miasmor | Moder | Wolke | 3 von 3 | Schwadem | mittel |
 | 168 | Flämmlein | Schatten / Glut | Flammenwesen | 1 von 3 |  | mittel |
 | 169 | Irrwisch | Schatten / Glut | Flammenwesen | 2 von 3 | Flämmlein | mittel |
@@ -194,7 +194,7 @@ Erzeugt aus `js/03_daten_wesen.js` mit `node tools/liste.js`. Nicht von Hand än
 | 188 | Nixengeist | Traum / Flut | Geist | 2 von 2 | Tränchen | mittel |
 | 189 | Fratz | Schatten | Maske | 1 von 2 |  | mittel |
 | 190 | Grimasso | Schatten | Maske | 2 von 2 | Fratz | mittel |
-| 191 | Mucks | Schatten / Traum | rundes Kerlchen | 1 von 2 |  | mittel |
+| 191 | Mucks | Schatten / Traum | Geist | 1 von 2 |  | mittel |
 | 192 | Stillmar | Schatten / Traum | Geist | 2 von 2 | Mucks | mittel |
 | 193 | Wimmer | Schall / Schatten | Geist | 1 von 2 |  | mittel |
 | 194 | Klageweib | Schall / Schatten | Geist | 2 von 2 | Wimmer | mittel |
@@ -208,14 +208,14 @@ Erzeugt aus `js/03_daten_wesen.js` mit `node tools/liste.js`. Nicht von Hand än
 | 202 | Paukenherr | Schall / Kraft | Zweibeiner | 3 von 3 | Schlagfell | mittel |
 | 203 | Piep | Schall / Sturm | Vogel | 1 von 3 |  | mittel |
 | 204 | Flötan | Schall / Sturm | Vogel | 2 von 3 | Piep | mittel |
-| 205 | Orgelwind | Schall / Sturm | Vogel | 3 von 3 | Flötan | mittel |
+| 205 | Orgelwind | Schall / Sturm | vogelflug | 3 von 3 | Flötan | mittel |
 | 206 | Summ | Schall / Schwarm | Falter oder Fluginsekt | 1 von 2 |  | häufig |
 | 207 | Brummbass | Schall / Schwarm | Falter oder Fluginsekt | 2 von 2 | Summ | häufig |
 | 208 | Winsel | Schall | Vierbeiner | 1 von 2 |  | mittel |
 | 209 | Jaulwolf | Schall | Vierbeiner | 2 von 2 | Winsel | mittel |
 | 210 | Dong | Schall / Erz | gong | 1 von 2 |  | mittel |
 | 211 | Tempelgong | Schall / Erz | gong | 2 von 2 | Dong | mittel |
-| 212 | Wumms | Schall / Funke | rundes Kerlchen | 1 von 2 |  | selten |
+| 212 | Wumms | Schall / Funke | Zweibeiner | 1 von 2 |  | selten |
 | 213 | Donnerpauk | Schall / Funke | Zweibeiner | 2 von 2 | Wumms | selten |
 | 214 | Sockel | Fels / Licht | Totem | 1 von 3 |  | mittel |
 | 215 | Treppan | Fels / Licht | Totem | 2 von 3 | Sockel | mittel |
@@ -228,12 +228,12 @@ Erzeugt aus `js/03_daten_wesen.js` mit `node tools/liste.js`. Nicht von Hand än
 | 222 | Noviz | Kraft / Licht | Zweibeiner | 1 von 2 |  | selten |
 | 223 | Altmeister | Kraft / Licht | Zweibeiner | 2 von 2 | Noviz | selten |
 | 224 | Züngel | Moder | Schlange | 1 von 2 |  | mittel |
-| 225 | Haubenzahn | Moder | Schlange | 2 von 2 | Züngel | mittel |
+| 225 | Haubenzahn | Moder | Drache | 2 von 2 | Züngel | mittel |
 | 226 | Eitel | Sturm / Licht | Vogel | 1 von 2 |  | selten |
 | 227 | Prunkrad | Sturm / Licht | Vogel | 2 von 2 | Eitel | selten |
 | 228 | Trippel | Kraft / Sturm | Stelzvogel | 1 von 2 |  | mittel |
 | 229 | Wirbelfuß | Kraft / Sturm | Stelzvogel | 2 von 2 | Trippel | mittel |
-| 230 | Glimm | Licht | rundes Kerlchen | 1 von 3 |  | mittel |
+| 230 | Glimm | Licht | Zweibeiner | 1 von 3 |  | mittel |
 | 231 | Leuchtan | Licht | Zweibeiner | 2 von 3 | Glimm | mittel |
 | 232 | Sonnenmähn | Licht | Vierbeiner | 3 von 3 | Leuchtan | mittel |
 | 233 | Funkelkorn | Licht | Stern | 1 von 2 |  | mittel |
@@ -251,14 +251,14 @@ Erzeugt aus `js/03_daten_wesen.js` mit `node tools/liste.js`. Nicht von Hand än
 | 245 | Wusch | Sturm | Wirbelwind | 1 von 2 |  | häufig |
 | 246 | Wirbelon | Sturm | Wirbelwind | 2 von 2 | Wusch | häufig |
 | 247 | Flausch | Sturm / Funke | Wolke | 1 von 3 |  | mittel |
-| 248 | Grauschwad | Sturm / Funke | Wolke | 2 von 3 | Flausch | mittel |
+| 248 | Grauschwad | Sturm / Funke | Geist | 2 von 3 | Flausch | mittel |
 | 249 | Gewittrax | Sturm / Funke | Wolke | 3 von 3 | Grauschwad | mittel |
 | 250 | Pusteblum | Sturm / Ranke | Blume | 1 von 2 |  | häufig |
 | 251 | Schirmflug | Sturm / Ranke | Blume | 2 von 2 | Pusteblum | häufig |
 | 252 | Funkspatz | Funke / Sturm | vogelseite | 1 von 2 |  | häufig |
-| 253 | Donnerfink | Funke / Sturm | vogelseite | 2 von 2 | Funkspatz | häufig |
+| 253 | Donnerfink | Funke / Sturm | vogelflug | 2 von 2 | Funkspatz | häufig |
 | 254 | Knister | Funke / Schwarm | Ameise oder Grille | 1 von 2 |  | häufig |
-| 255 | Voltgrille | Funke / Schwarm | Ameise oder Grille | 2 von 2 | Knister | häufig |
+| 255 | Voltgrille | Funke / Schwarm | Gottesanbeterin | 2 von 2 | Knister | häufig |
 | 256 | Flimmer | Funke / Schatten | Kugelgestirn | 1 von 2 |  | selten |
 | 257 | Störgeist | Funke / Schatten | Geist | 2 von 2 | Flimmer | selten |
 | 258 | Scharte | Sturm / Erz | vogelseite | 1 von 2 |  | mittel |
@@ -278,11 +278,11 @@ Erzeugt aus `js/03_daten_wesen.js` mit `node tools/liste.js`. Nicht von Hand än
 | 272 | Grottzang | Schwarm / Fels | Krebs oder Skorpion | 2 von 2 | Dunkelkrab | häufig |
 | 273 | Dämmerpilz | Ranke / Licht | Pilz | 1 von 2 |  | häufig |
 | 274 | Glimmhut | Ranke / Licht | Pilz | 2 von 2 | Dämmerpilz | häufig |
-| 275 | Rufel | Schall / Fels | rundes Kerlchen | 1 von 3 |  | mittel |
+| 275 | Rufel | Schall / Fels | Golem | 1 von 3 |  | mittel |
 | 276 | Widerhall | Schall / Fels | Golem | 2 von 3 | Rufel | mittel |
 | 277 | Grottenchor | Schall / Fels | Golem | 3 von 3 | Widerhall | mittel |
 | 278 | Fahl | Flut / Traum | Echse | 1 von 2 |  | mittel |
-| 279 | Bleicholm | Flut / Traum | Echse | 2 von 2 | Fahl | mittel |
+| 279 | Bleicholm | Flut / Traum | Schlange | 2 von 2 | Fahl | mittel |
 | 280 | Tastfisch | Flut / Licht | Fisch | 1 von 2 |  | mittel |
 | 281 | Tiefglimm | Flut / Licht | Fisch | 2 von 2 | Tastfisch | mittel |
 | 282 | Zunder | Glut / Fels | Raupe | 1 von 2 |  | mittel |
@@ -357,14 +357,14 @@ Erzeugt aus `js/03_daten_wesen.js` mit `node tools/liste.js`. Nicht von Hand än
 | 351 | Ambrakäf | Schwarm / Fels | Käfer oder Spinne | 3 von 3 | Bernbrumm | selten |
 | 352 | Kiemling | Flut / Schatten | Echse | 1 von 3 |  | selten |
 | 353 | Lagunix | Flut / Schatten | Schlange | 2 von 3 | Kiemling | selten |
-| 354 | Tiefenahn | Flut / Schatten | Schlange | 3 von 3 | Lagunix | selten |
+| 354 | Tiefenahn | Flut / Schatten | Drache | 3 von 3 | Lagunix | selten |
 | 355 | Urschwing | Sturm / Fels | vogelflug | 1 von 2 |  | selten |
 | 356 | Gleitzahn | Sturm / Fels | vogelflug | 2 von 2 | Urschwing | selten |
 | 357 | Runzel | Traum | Gnom | 1 von 2 |  | selten |
 | 358 | Uraltus | Traum | Gnom | 2 von 2 | Runzel | selten |
 | 359 | Krüglein | Fels / Schatten | Urne | 1 von 2 |  | selten |
 | 360 | Urnengeist | Fels / Schatten | Urne | 2 von 2 | Krüglein | selten |
-| 361 | Flechtling | Ranke / Fels | rundes Kerlchen | 1 von 2 |  | mittel |
+| 361 | Flechtling | Ranke / Fels | Golem | 1 von 2 |  | mittel |
 | 362 | Altmoos | Ranke / Fels | Golem | 2 von 2 | Flechtling | mittel |
 | 363 | Ritzstein | Fels / Licht | Steintafel | 1 von 2 |  | selten |
 | 364 | Schriftwart | Fels / Licht | Steintafel | 2 von 2 | Ritzstein | selten |
