@@ -18,6 +18,10 @@ Reihenfolge der Welt: Schilfsee (Treppe öffnet mit `moor_fertig`) → Stufenlan
 
 - Karten: `js/05a_biotope.js`. Aussehen, Farben, Musik, Stimmung und Gegenstände: `js/08d_biotop_bild.js`. Ereignisse, Rätsel, Finale, Aufgaben, Kartenblätter: `js/08e_biotope.js`.
 - `schalter`: Felder, die je nach Flag begehbar sind (Drehscheibe `dreh`, Gezeiten `flut`, Wrack `schlagseite`). `strom`: Felder, die einen weitertragen. `portale`: Paare von Spiegelsplittern. `wind`: Zeilen mit Windrichtung, Schutz bietet ein Fels direkt darüber. `echo`: fast dunkel, A ins Leere macht für kurze Zeit Licht. `einweg`: Karte ohne Rückweg durch dasselbe Tor.
+- Kleinkram am Boden, Teereihen, Fahnen, Kissen und Kristalle: `js/08f_schmuck.js`. Neue Bodendinge in `STREU` (je Biotop) oder `AUFWASSER` eintragen, sie verteilen sich von selbst. Begehbar bleibt, was in der Karte begehbar ist.
+- `bio` an einer Karte: anderes Aussehen als das Biotop (Archiv der Leisen: Regale statt Bäume, Dielen statt Wiese). `dunkelheit: 1` macht einen Ort dämmrig, Laternen leuchten.
+- Ufer, Wege und Wiesen: `bodenBild` in `js/05b_bilder.js` verbiegt die Kanten mit einem weichen Muster (`welle`), Flecken kommen aus `fleck`. Brücken, Plätze und Häuser bleiben gerade.
+- Randbewuchs wird zum Weg hin niedriger (`randBild`), damit er niemanden verdeckt.
 - Nur die letzten vier besuchten Karten bleiben fertig gemalt im Speicher (`speicherSparen`).
 - Level: Stufenland 18 bis 26, Tieflicht 26 bis 33, Splitterküste 33 bis 39. Gemessen mit fünf durchschnittlichen Wesen ohne Hilfsmittel: etwa jeder zweite große Kampf geht knapp gut aus.
 

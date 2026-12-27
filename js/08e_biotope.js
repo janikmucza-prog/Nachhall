@@ -116,9 +116,9 @@ KARTEN.drehhof.schalter = { flag: 'dreh', auf: 'B', zu: '~', zustand: [[0, 1], [
 for (const g of KARTEN.drehhof.schalter.felder) for (let i = g.length - 1; i >= 0; i--) if (KARTEN.drehhof.z[g[i][1]][g[i][0]] === ':') g.splice(i, 1);
 // Kartenbilder sind gross. Nur die letzten vier Orte bleiben fertig gemalt im Speicher, sonst geht dem iPad irgendwann der Platz aus.
 const FRISCH = [];
-function bodenFrei(k) { if (k.teile && !k.innen) for (const c of k.teile.boden) c.width = c.height = 0; k.teile = null; }
+function bodenFrei(k) { const L = Object.values(k.bodenJe || {}); if (k.teile && !k.innen) L.push(k.teile.boden); for (const b of L) for (const c of b) c.width = c.height = 0; k.teile = null; k.bodenJe = null; }
 function speicherSparen(id) { const n = FRISCH.indexOf(id); if (n >= 0) FRISCH.splice(n, 1); FRISCH.push(id); while (FRISCH.length > 4) bodenFrei(KARTEN[FRISCH.shift()]); }
-function schalte(k) { const S = k.schalter, st = S.zustand[(SP.flags[S.flag] || 0) % S.zustand.length], soll = {}; S.felder.forEach((g, n) => g.forEach(([x, y]) => { soll[x + ',' + y] = soll[x + ',' + y] === S.auf || st.includes(n) ? S.auf : S.zu; })); let neu = false; for (const p in soll) { const [x, y] = p.split(',').map(Number); if (k.z[y][x] !== soll[p]) { k.z[y][x] = soll[p]; neu = true; } } if (neu) { bodenFrei(k); k.neu = true; } }
+function schalte(k) { const S = k.schalter, st = S.zustand[(SP.flags[S.flag] || 0) % S.zustand.length], soll = {}; S.felder.forEach((g, n) => g.forEach(([x, y]) => { soll[x + ',' + y] = soll[x + ',' + y] === S.auf || st.includes(n) ? S.auf : S.zu; })); let neu = false; for (const p in soll) { const [x, y] = p.split(',').map(Number); if (k.z[y][x] !== soll[p]) { k.z[y][x] = soll[p]; neu = true; } } if (neu) { if (k.teile) (k.bodenJe = k.bodenJe || {})[k.bodenStand] = k.teile.boden; k.teile = null; k.neu = true; } k.bodenStand = SP.flags[S.flag] || 0; }
 
 // ---------- TIEFLICHT ----------
 const MELODIE_TON = [57, 62, 66, 71], KRISTALL_ORT = { '10,10': 0, '18,10': 1, '10,14': 2, '18,14': 3 };
@@ -333,7 +333,8 @@ async function schieben(weiter, laut) {               // laesst die Figur gleite
 function windStand() { const t = (W.windT || 0) % 330; return t < 230 ? 'ruhig' : t < 262 ? 'gleich' : 'boe'; }
 
 // ---------- Anzeige ----------
-const LIEGT = { rueckgrat3: ['Gebirgon', 210], schlaf3: ['Tiefatem', 206] };
+const LIEGT = { rueckgrat3: ['Gebirgon', 124], schlaf3: ['Tiefatem', 156] };
+for (const id of ['rueckgrat3', 'schlaf3', 'atem']) KARTEN[id].kamera = 40;          // Blick etwas nach oben, damit der Schlaefer ganz zu sehen ist
 { const alt = zeichneStimmung; zeichneStimmung = function (k, kx, ky, dunkel) {
   const L = LIEGT[k.id]; if (L) { const a = Math.sin(bildNr / 52) * (k.id === 'schlaf3' && !fl('tief_fertig') ? 0 : 1), g = L[1], h = g * (1 + a * 0.02); ctx.drawImage(wesenBild(wesenNr(L[0]), 'f', false, false, !W.auge), 120 - g / 2 - kx / 2, 90 - h - ky / 2, g, h); if (k.id === 'schlaf3' && !fl('tief_fertig')) { ctx.fillStyle = 'rgba(40,60,200,0.28)'; ctx.fillRect(0, 0, 240, 90 - ky / 2); } }
   if (k.id === 'spiegelhof') { const S = lichtStrahl(); for (const [w, c] of [[5, 'rgba(255,220,110,0.22)'], [2.4, 'rgba(255,236,150,0.6)'], [1, '#fffbe0']]) { ctx.strokeStyle = c; ctx.lineWidth = w + (w > 2 ? Math.sin(bildNr / 12) * 0.5 : 0); ctx.beginPath(); S.P.forEach(([x, y], n) => ctx[n ? 'lineTo' : 'moveTo'](x * 16 + 8 - kx / 2, y * 16 + (n ? 0 : -4) - ky / 2)); ctx.stroke(); } }

@@ -21,6 +21,12 @@ Im Konzept kommt sie mit dem zweiten Zeichen. Solange es nur eine Halle gibt, sc
 
 Jede Familie hat ein Leitmerkmal an einem Ort (`LEIT` in `js/03_daten_wesen.js`, sonst nach Familie gewählt): Kamm, Keim, Horn, Schweif, Schultern, Schwingen oder Kragen. Es steckt schon klein in der ersten Stufe, wächst mit, und die letzte Stufe bekommt ein zweites Merkmal dazu. Geformt wird es nach dem Typ (`zier` in `js/02_wesen_gfx.js`). Dazu ändern sich Proportionen und Farben, und `GESTALT` gibt einzelnen Stufen einen ganz neuen Körper.
 
+## Einzelstücke
+
+96 Wesen (Pflanzen, Pilze, Tropfen, Flammen, Wolken, Frösche, Echsen, Schnecken, Igel, Pinguine, kleine Vögel, Robben, Schildkröten, Quallen, Kraken, Rochen, Eulen, die Wale und Urwurz) sind einzeln nach ihrem Chroniktext gezeichnet: `eigenNeu()` in `js/02_wesen_gfx.js`, ein Eintrag je Name in `W`, dazu der Name in `EIGEN_WESEN`. Koordinaten: x nach rechts, y vom Boden nach oben. Farben kommen weiter aus der Familie, `L` mit `auf(M)` (Bauch) fällt von hinten automatisch weg, Besonderheiten der Rückansicht stehen in `R`.
+
+Noch nach Bauplan gezeichnet: Langhälse, Stelzvögel, Urzeitechsen, Zwerge, Masken, Glocken, Gongs, Totems, Kristalle, Sterne, Ritter, Wirbel und die Stimmgabel.
+
 ## Ausdruck der Wesen
 
 In `js/02_wesen_gfx.js`: `HALTUNG` (je Bauplan und Stufe) und `HALTUNG_EIGEN` (von Hand je Name) lehnen, drehen, ducken oder hängen das fertige Bild. `augeFein` zeichnet die Augen je Stufe, `hautVon` wählt die Oberfläche (Fell, Federn, Schuppen, Stein, Blatt, Metall, glatt), `wesenPalette` hält zwei Hauptfarben und einen Akzent. Im Kampf atmen und blinzeln die Wesen (`maleWesen` in `js/07_kampf.js`), die Entwicklung läuft über `entwicklungsSzene`.

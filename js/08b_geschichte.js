@@ -329,7 +329,7 @@ function klangSchritt() {
 // ---------- Stimmung und Anzeige ----------
 { const alt = zeichneStimmung; zeichneStimmung = function (k, kx, ky, dunkel) {
   if (k.id === 'atem') {
-    const a = Math.sin(bildNr / 46), b = wesenBild(wesenNr('Urwurz'), 'f', false, false, !W.auge), g = 196, h = g * (1 + a * 0.022); ctx.drawImage(b, 120 - g / 2 - kx / 2, 84 - h - ky / 2 + 6, g, h);
+    const a = Math.sin(bildNr / 46), b = wesenBild(wesenNr('Urwurz'), 'f', false, false, !W.auge), g = 158, h = g * (1 + a * 0.022); ctx.drawImage(b, 120 - g / 2 - kx / 2, 84 - h - ky / 2 + 6, g, h);
     ctx.fillStyle = 'rgba(150,240,150,' + (0.05 + 0.04 * a).toFixed(3) + ')'; ctx.fillRect(0, 0, 240, 160);
   }
   alt(k, kx, ky, dunkel);

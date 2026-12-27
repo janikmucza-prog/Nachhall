@@ -185,11 +185,11 @@ function baumTrifftHaus(x, y, tiefe, kaesten) {
 }
 function wegZeichen(ch) { return ch === '=' || ch === ':' || ch === 'B' || ch === 'D'; }
 function kachelAussen(k, x, y) {
-  if (y >= 0 && x >= 0 && y < k.h && x < k.w) return k.z[y][x];
+  if (y >= 0 && x >= 0 && y < k.h && x < k.w) { const c = k.z[y][x]; return c === '#' && k.ohneBaum && k.ohneBaum.has(y * k.w + x) ? '.' : c; }
   const ix = x < 0 ? 0 : x >= k.w ? k.w - 1 : x, iy = y < 0 ? 0 : y >= k.h ? k.h - 1 : y;
   const innen = k.z[iy][ix];
   if (wegZeichen(innen)) return innen === ':' ? ':' : '=';
-  return '#';
+  return innen === '~' ? '~' : '#';
 }
 function amAusgang(k, x, y) {
   const ix = x < 0 ? 0 : x >= k.w ? k.w - 1 : x;
@@ -225,10 +225,16 @@ const TON = {
   welle: farbe3('#9adce0'), schaum: farbe3('#e8f6f4'), wasserTief: farbe3('#124e5c'),
   ufer: ['#4e6a40', '#6a7e4c', '#8a9460', '#3e7a46'].map(farbe3),
 };
+// Weiches Fleckenmuster, einmal gerechnet und gekachelt: Wiese und Wege bekommen Inseln statt Quadrate
+let FLECKEN = null, WELLEN = null;
+function fleck(x, y) {
+  if (!FLECKEN) { FLECKEN = new Float32Array(512 * 512); WELLEN = new Float32Array(512 * 512); const n = (a, b, g, s) => { const m = 512 / g, u = a / g, v = b / g, i = u | 0, j = v | 0, fx = u - i, fy = v - j, p = fx * fx * (3 - 2 * fx), q = fy * fy * (3 - 2 * fy), h = (c, d) => hashI(c % m, d % m, s); return (h(i, j) * (1 - p) + h(i + 1, j) * p) * (1 - q) + (h(i, j + 1) * (1 - p) + h(i + 1, j + 1) * p) * q; }; for (let b = 0; b < 512; b++) for (let a = 0; a < 512; a++) FLECKEN[b * 512 + a] = n(a, b, 64, 3) * 0.55 + n(a, b, 16, 7) * 0.33 + n(a, b, 4, 11) * 0.12; for (let b = 0; b < 512; b++) for (let a = 0; a < 512; a++) WELLEN[b * 512 + a] = n(a, b, 64, 23) * 0.5 + n(a, b, 32, 29) * 0.38 + n(a, b, 16, 31) * 0.12 - 0.5; }
+  return FLECKEN[((y & 511) << 9) | (x & 511)];
+}
+const welle = (x, y) => WELLEN[((y & 511) << 9) | (x & 511)];
 function grasFarbe(x, y, art) {
-  const tx = x >> 5, ty = y >> 5, lx = x & 31, ly = y & 31;
-  const feld = hashI(tx, ty, art === 1 ? 17 : 4);
-  let c = art === 1 ? (feld < 0.35 ? TON.wald[1] : TON.wald[2]) : art === 2 ? TON.hoch[1] : (feld < 0.22 ? TON.gras[1] : TON.gras[2]);
+  const tx = x >> 5, ty = y >> 5, lx = x & 31, ly = y & 31, feld = fleck(x, y);
+  let c = art === 1 ? (feld < 0.46 ? TON.wald[1] : TON.wald[2]) : art === 2 ? TON.hoch[1] : (feld < 0.39 ? TON.gras[1] : feld < 0.405 && (x + y) & 1 ? TON.gras[1] : feld > 0.66 ? TON.gras[3] : TON.gras[2]);
   if (art !== 0) return c;
   const hx = 3 + Math.floor(hashI(tx, ty, 14) * 22), hy = 5 + Math.floor(hashI(tx, ty, 15) * 18);
   if (lx >= hx && lx <= hx + 1 && ly >= hy && ly <= hy + 2) return TON.grasDunkel;
@@ -238,9 +244,9 @@ function grasFarbe(x, y, art) {
   return c;
 }
 function wegFarbe(x, y) {
-  const n = hashI(x >> 3, y >> 3, 5);
-  if (n < 0.22) return TON.sand[1];
-  if (n > 0.86) return TON.sand[2];
+  const n = fleck(x * 2 + 90, y * 2 + 40);
+  if (n < 0.37) return TON.sand[1];
+  if (n > 0.64) return TON.sand[2];
   return TON.sand[0];
 }
 function pflasterFarbe(x, y) {
@@ -275,14 +281,15 @@ function wasserFarbe(x, y, ph, art) {
   return c;
 }
 function bodenBild(k) {
-  const W = k.w * K2, H = k.h * K2, w2 = k.w + 2, at = (x, y) => kachelAussen(k, x, y);
+  if (k.titel !== 'Blätterdach') { const kn = hausKaesten(k); k.ohneBaum = new Set(); if (kn.length) for (let y = 0; y < k.h; y++) for (let x = 0; x < k.w; x++) if (k.z[y][x] === '#') { let t = 0; while (t < 2 && (y - 1 - t < 0 || k.z[y - 1 - t][x] === '#')) t++; if (baumTrifftHaus(x, y, t, kn)) k.ohneBaum.add(y * k.w + x); } }
+  fleck(0, 0); const W = k.w * K2, H = k.h * K2, w2 = k.w + 2, at = (x, y) => kachelAussen(k, x, y);
   const klasse = (set) => { const f = new Float32Array(w2 * (k.h + 2)); for (let j = -1; j <= k.h; j++) for (let i = -1; i <= k.w; i++) f[(j + 1) * w2 + i + 1] = set.includes(at(i, j)) ? 1 : 0; return f; };
   const F = [klasse(AUSSEN_WEG), klasse(':w'), klasse('~B'), klasse(','), klasse('#'), klasse(AUSSEN_BAU)];
-  const basis = new Uint8ClampedArray(W * H * 4), nass = [], v = new Float32Array(6);
+  const basis = new Uint8ClampedArray(W * H * 4), nass = [], v = new Float32Array(6), ist = new Uint8Array(W * H), klar = (i, j) => 'BD:RWZHw'.includes((k.z[j] || [])[i] || '.');
   for (let y = 0; y < H; y++) {
-    const vv = (y - 15.5) / 32, j = Math.floor(vv), b = vv - j;
     for (let x = 0; x < W; x++) {
-      const u = (x - 15.5) / 32, i = Math.floor(u), a = u - i, o = (j + 1) * w2 + i + 1;
+      let wx = 0, wy = 0; if (k.bio !== 'archiv' && !klar(x >> 5, y >> 5)) { wx = welle(x + 200, y) * 34; wy = welle(x, y + 260) * 34; const r = Math.min(1, Math.min(x, y, W - 1 - x, H - 1 - y) / 20, klar((x >> 5) - 1, y >> 5) ? ((x & 31) + 1) / 32 : 1, klar((x >> 5) + 1, y >> 5) ? (32 - (x & 31)) / 32 : 1, klar(x >> 5, (y >> 5) - 1) ? ((y & 31) + 1) / 32 : 1, klar(x >> 5, (y >> 5) + 1) ? (32 - (y & 31)) / 32 : 1); wx *= r; wy *= r; }
+      const vv = (y + wy - 15.5) / 32, j = Math.max(-1, Math.min(k.h - 1, Math.floor(vv))), b = vv - j, u = (x + wx - 15.5) / 32, i = Math.max(-1, Math.min(k.w - 1, Math.floor(u))), a = u - i, o = (j + 1) * w2 + i + 1;
       for (let q = 0; q < 6; q++) { const f = F[q]; v[q] = (f[o] * (1 - a) + f[o + 1] * a) * (1 - b) + (f[o + w2] * (1 - a) + f[o + w2 + 1] * a) * b; }
       const wob = (hashI(x >> 2, y >> 2, 3) - 0.5) * 0.04;
       let c = grasFarbe(x, y, 0);
@@ -295,21 +302,24 @@ function bodenBild(k) {
       if (fc > 0.5) c = fc < 0.545 ? TON.fuge : pflasterFarbe(x, y);
       else if (fc > 0.45 && fp <= 0.5) c = TON.grasKante;
       const fa = v[2] + wob * 0.9;
-      if (fa > 0.48) { c = null; nass.push(y * W + x, fa < 0.58 ? 1 : fa > 0.88 ? 2 : 0); }
+      if (fa > 0.48) { c = null; ist[y * W + x] = 1; nass.push(y * W + x, fa < 0.58 ? 1 : fa > 0.88 ? 2 : 0); }
       else if (fa > 0.22) c = fa > 0.4 ? TON.ufer[0] : fa > 0.32 ? TON.ufer[1] : fa > 0.26 ? TON.ufer[2] : TON.ufer[3];
       if (c) { const p = (y * W + x) * 4; basis[p] = c[0]; basis[p + 1] = c[1]; basis[p + 2] = c[2]; basis[p + 3] = 255; }
     }
   }
+  // Abstand jedes Wasserpunkts zum Ufer in vier Richtungen, damit Schaum und Schatten der Uferlinie folgen
+  const dO = new Uint8Array(W * H), dU = new Uint8Array(W * H), dL = new Uint8Array(W * H), dR = new Uint8Array(W * H);
+  if (nass.length) for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const p = y * W + x; if (ist[p]) { dO[p] = y ? Math.min(99, dO[p - W] + 1) : 99; dL[p] = x ? Math.min(99, dL[p - 1] + 1) : 99; } const q = W * H - 1 - p; if (ist[q]) { dU[q] = y ? Math.min(99, dU[q + W] + 1) : 99; dR[q] = x ? Math.min(99, dR[q + 1] + 1) : 99; } }
   const bilder = [];
   for (let ph = 0; ph < (nass.length ? 3 : 1); ph++) {
     const d = new Uint8ClampedArray(basis);
     for (let q = 0; q < nass.length; q += 2) {
       const idx = nass[q], art = nass[q + 1], x = idx % W, y = (idx - x) / W; let c = wasserFarbe(x, y, ph, art);
-      const tx = (x / K2) | 0, ty = (y / K2) | 0, lokal = y - ty * K2;
-      if (art !== 1 && lokal < 10 && at(tx, ty - 1) !== '~' && at(tx, ty - 1) !== 'B') c = lokal < 2 ? TON.schaum : lokal < 6 ? TON.wasser[3] : TON.wasser[0];
-      if (art !== 1 && lokal > 22 && at(tx, ty + 1) !== '~' && at(tx, ty + 1) !== 'B') c = lokal > 29 ? TON.wasserTief : lokal > 26 ? TON.wasser[2] : TON.wasser[0];
-      if (art !== 1 && (x & 31) < 7 && at(tx - 1, ty) !== '~' && at(tx - 1, ty) !== 'B') c = (x & 31) < 2 ? TON.schaum : TON.wasser[3];
-      if (art !== 1 && (x & 31) > 24 && at(tx + 1, ty) !== '~' && at(tx + 1, ty) !== 'B') c = (x & 31) > 29 ? TON.wasserTief : TON.wasser[0];
+      const o = dO[idx] - 1, u = dU[idx] - 1, l = dL[idx] - 1, r = dR[idx] - 1, w = ((x * 7 + ph * 11) >> 4) & 1;
+      if (o < 10) c = o < 2 + w ? TON.schaum : o < 6 ? TON.wasser[3] : art === 1 ? c : TON.wasser[0];
+      if (l < 6 && o > 1) c = l < 2 ? TON.schaum : TON.wasser[3];
+      if (r < 6) c = r < 2 ? TON.wasserTief : TON.wasser[0];
+      if (u < 8) c = u < 2 ? TON.wasserTief : u < 5 ? TON.wasser[2] : TON.wasser[0];
       const p = idx * 4; d[p] = c[0]; d[p + 1] = c[1]; d[p + 2] = c[2]; d[p + 3] = 255;
     }
     const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const X = cv.getContext('2d'); X.imageSmoothingEnabled = false; X.putImageData(new ImageData(d, W, H), 0, 0);
@@ -615,7 +625,7 @@ function maleBlaetterdach(k, X, at) {
 function bodenSchmuck(k, X, at) {
   const m = malAuf(X, 5);
   for (let y = 0; y < k.h; y++) for (let x = 0; x < k.w; x++) {
-    const ch = k.z[y][x], ox = x * K2, oy = y * K2, hz = (s) => hashI(x, y, s);
+    const ch = at(x, y), ox = x * K2, oy = y * K2, hz = (s) => hashI(x, y, s);
     if ('.*SlnuqxjFTE^YMAO'.includes(ch) || ch === '.') {
       const n = ch === '.' || ch === 'O' ? 4 : 2;
       for (let i = 0; i < n; i++) { const a = hz(40 + i), b = hz(50 + i); if (a < 0.74) halmBueschel(m, ox + 3 + Math.floor(a * 24), oy + 4 + Math.floor(b * 22), b > 0.78); }
@@ -634,8 +644,6 @@ function bodenSchmuck(k, X, at) {
     } else if (ch === ':') {
       if (hz(33) < 0.14) kiesel(m, ox + 12 + hz(34) * 8, oy + 14 + hz(35) * 6);
     } else if (ch === '~') {
-      if (at(x, y - 1) !== '~' && at(x, y - 1) !== 'B') { m.re(ox + 2, oy + 1, 28, 1, '#d8f0ee'); m.px(ox + 8, oy + 2, '#eaf8f6'); m.px(ox + 20, oy + 2, '#eaf8f6'); }
-      if (at(x, y + 1) !== '~' && at(x, y + 1) !== 'B') { m.re(ox + 2, oy + 30, 28, 1, '#0f4a58'); }
     }
   }
   for (let y = 0; y < k.h; y++) for (let x = 0; x < k.w; x++) {
@@ -703,7 +711,7 @@ function dschungelLicht(k, X) {
   const at = (x, y) => kachelAussen(k, x, y), ort = k.titel;
   const tief = ort === 'Farnpfad' || ort === 'Dickichtweg';
   const freiBoden = (ch) => ch !== '#' && ch !== '~' && ch !== 'B' && ch !== 'L';
-  const schattenBand = (ox, oy, w, h, a) => { X.fillStyle = 'rgba(18,40,32,' + a + ')'; X.fillRect(ox, oy, w, h); };
+  const schattenBand = (ox, oy, w, h, a) => { X.fillStyle = 'rgba(18,40,32,' + a + ')'; const z = (p) => Math.round((fleck(p * 5, 77) - 0.5) * 12); if (w === K2 && h < 9) for (let i = 0; i < K2; i += 2) X.fillRect(ox + i, oy + (oy & 31 ? z(ox + i) : 0), 2, oy & 31 ? h : Math.max(1, h + z(ox + i))); else if (h === K2) for (let i = 0; i < K2; i += 2) X.fillRect(ox + (ox & 31 ? z(oy + i) : 0), oy + i, ox & 31 ? w : Math.max(1, w + z(oy + i)), 2); else X.fillRect(ox, oy, w, h); };
   for (let y = 0; y < k.h; y++) for (let x = 0; x < k.w; x++) {
     const ch = k.z[y][x]; if (!freiBoden(ch)) continue;
     const ox = x * K2, oy = y * K2;
@@ -1236,7 +1244,7 @@ function kartenTeile(k) {
   for (const c of boden) {
     const X = c.getContext('2d');
     X.fillStyle = '#5fa84f';
-    for (let y = 0; y < k.h; y++) for (let x = 0; x < k.w; x++) if (k.z[y][x] === '#' && baumTrifftHaus(x, y, 1, kaesten)) { if (k.titel === 'Blätterdach') { const c = kronenBodenFarbe(x * K2 + 16, y * K2 + 16); X.fillStyle = 'rgb(' + c[0] + ',' + c[1] + ',' + c[2] + ')'; } X.fillRect(x * K2, y * K2, K2, K2); }
+    if (k.titel === 'Blätterdach') for (let y = 0; y < k.h; y++) for (let x = 0; x < k.w; x++) if (k.z[y][x] === '#' && baumTrifftHaus(x, y, 1, kaesten)) { if (k.titel === 'Blätterdach') { const c = kronenBodenFarbe(x * K2 + 16, y * K2 + 16); X.fillStyle = 'rgb(' + c[0] + ',' + c[1] + ',' + c[2] + ')'; } X.fillRect(x * K2, y * K2, K2, K2); }
     for (const o of d) if (o.s) {
       const rx = o.s[2], ry = o.s[3] || Math.max(3, Math.round(rx * 0.36));
       X.fillStyle = 'rgba(16,42,40,0.12)';
