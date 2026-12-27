@@ -218,3 +218,23 @@ Folgen für uns:
 - Tausendtor: nach `fs_fertig` stehen Gleich und seine Karawane dort (Aussehen „karawane“ in 05e_sand.js), das letzte Ziel schickt dorthin.
 - Tageszeit steht in region 'sand' bis `fs_fertig` auf Mittag, auch in Tausendtor und Siebenbrunn: ist gewollt, die Leute dort sollen darüber reden.
 - Odilas Antwort auf `karte_sand` ist ungeprüft. schnelltest O meldete im gemeinsamen Ordner „archiv: false“ (Korb im Archiv, Flag archiv2): Ursache suchen.
+
+## NACHTRAG RAND (Wunsch des Nutzers, 27.12.2026, nach Bildern der neuen Räume und Routen)
+„Bei den neuen fehlt mir der Rand der einfach schwarz ist das finde ich etwas blöd.“
+Regel: In keinem neuen Raum und auf keiner neuen Route darf rund um die begehbare Fläche leeres Schwarz stehen, auch nicht außerhalb der Karte, wenn der Raum kleiner als der Bildschirm ist. Überall ist eine gemalte Umgebung, die zum Raum und zum Biotop passt, und keine zwei sind gleich. Sie bleibt ruhiger und etwas dunkler oder blasser als der Raum, damit man sofort sieht, wo man laufen kann.
+Technik: js/08j_umgebung.js (zuerst im Vorab gebaut), UMGEBUNG[id].
+Gemessener Schwarzanteil in /home/user/Nachhall (Prozent der Karte): wrack1 55, nordlicht 53, muehle3 50, kaufhaus3 43, wrack2 42, sanduhr2 39, kaufhaus2 39, haus_t2 38, halle3 35, haus_b2 34, sanduhr1 34, muehle1 32, halle_heide2 32, turm2 31, muehle2 30, gletscher2 30, haus_b 29, sanduhr3 29, gletscher4 27, kaufhaus1 27, halle_asche 25, gletscher3 24, halle_heide 24, haus_g2 23, sanduhr4 21, halle_sand 21, schule_a 20, haus_g1 18, schlaf1 17, haus_p 17, glutpass 15, haus_f1 15, haus_f2 15, wrack3 14, haus_archiv 13, halle2 13, turm1 10. Messen mit schwarz.js (Wurzelordner angeben), Spielsicht mit rand/sicht.js.
+
+## NACHTRAG ALTE LÄNDER (vom Nutzer bestätigt am 27.12.2026: „Ja bitte“), Bau NACH der ersten spielbaren Fassung
+1. Gemalter Rand auch um die alten Häuser und Innenräume (Rasthäuser, Krämer, haus_*, Tempel, Hallen aus Fassung 19). Die Räume selbst bleiben unverändert, nur das Schwarz drumherum wird ersetzt.
+2. Acht neue Routen: je zwei in Grünwirr/Moor, Stufenland, Tieflicht und an der Splitterküste. Die alten Wege bleiben, wie sie sind; nur je ein Zugang wird angeschlossen. Jede Route hat einen eigenen Einfall und eigenen Grundriss, keine gleicht einer vorhandenen. Handlung um die vorhandene Geschichte herum, Texte auf dem vorhandenen Niveau, alte Spielstände müssen weiterlaufen.
+3. Noch offen, vom Nutzer nicht beantwortet: Randfelder im Drehscheibenhof schließen, damit man die Scheibe drehen muss. Nicht ohne sein Ja ändern.
+
+## NACHTRAG GRAS (Nachfrage des Nutzers, 27.12.2026)
+Jede Route braucht genug hohes Gras. Maß sind die alten Routen mit 66 bis 77 Feldern. Zu knapp sind bisher: windallee 27, aschenstrand 29, glutpass 29, glaswueste 31, schwefelweg 35, treibsand 42. Beim Weiterbau mehr Gras pflanzen, passend zum Land. Zählen mit gras2.js.
+OBSIDIANFELD (Wunsch des Nutzers: „Ja Gras Inseln mit Asche bedeckten Gras oder so“): fünf bis sieben Grasinseln zwischen dem schwarzen Glas, zusammen etwa 60 bis 70 Felder `,`, erreichbar über die Schneisen. Eigenes Bild: graues, mit Asche bedecktes Gras, nur an den Spitzen noch grün, beim Durchlaufen stäubt Asche auf. Mit 7 bis 8 Arten Level 45 bis 47, darunter eine seltene und eine nur nachts. Das aschebedeckte Gras auch auf den anderen Routen im Aschenland verwenden, damit das Land ein eigenes Gras hat. Spiegelrätsel darf dadurch nicht umgehbar werden.
+RAND BESTÄTIGT (Nutzer, nach den Bildern von haus_t2, haus_g1, haus_g2: „ja, mach die anderen Räume auch so“): Maßstab ist /tmp/claude-0/s/377240241359/scratchpad/rand_zeig/stufenland_rand.png. Gilt für alle neuen Räume und Routen in allen Ländern, auch Hallen, Kaufhaus, Mühle, Gletscher, Sanduhr, Wrack, Turm, und danach für die alten Häuser. Umgebung ruhiger als der Raum, keine harten Kanten am Eingang.
+
+## TESTTEMPO (Wunsch des Nutzers, 27.12.2026: Testläufe schneller)
+Beim Durchspielen schneller.js aus dem Scratchpad einbinden (malt nur jedes 8. Bild). Lange Läufe in Teile von höchstens drei Minuten schneiden und von gespeicherten Ständen aus zwei Teile gleichzeitig laufen lassen. Nach jedem Teil sofort auswerten. Zum Schluss je Biotop eine Stichprobe mit echter Bildschleife in normalem Tempo.
+Wenn ein Fehler nur mit schneller.js auftritt, mit MAL_JEDES = 1 gegenprüfen. Am Spiel selbst ändert sich nichts.
