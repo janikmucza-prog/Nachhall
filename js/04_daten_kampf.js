@@ -96,6 +96,7 @@ const ITEMS = {
   goldsiegel: { name: 'Goldsiegel', fach: 'siegel', preis: 1200, bind: 2, text: 'Bindet doppelt so gut wie ein einfaches Siegel.' },
   heiltee: { name: 'Heiltee', fach: 'heilung', preis: 150, heil: 20, text: 'Heilt 20 Kraftpunkte.' },
   kraeutersud: { name: 'Kräutersud', fach: 'heilung', preis: 400, heil: 50, text: 'Heilt 50 Kraftpunkte.' },
+  starksud: { name: 'Starker Sud', fach: 'heilung', preis: 950, heil: 130, text: 'Heilt 130 Kraftpunkte. Schmeckt nach Mut und Socken.' },
   klartee: { name: 'Klartee', fach: 'heilung', preis: 250, klar: true, text: 'Beendet jeden Zustand.' },
   weckwurz: { name: 'Weckwurz', fach: 'heilung', preis: 900, weck: true, text: 'Holt eine besiegte Kreatur mit halben Kraftpunkten zurück.' },
   glutkern: { name: 'Glutkern', fach: 'besonderes', preis: 2100, text: 'Lässt manche Kreaturen sich erinnern.' },

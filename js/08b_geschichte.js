@@ -40,7 +40,7 @@ function zielHier() { const moor = ['irrweg', 'stelzenried', 'schilfsee', 'altri
 // ---------- Tagebuch: Ziel, Seiten, Briefe ----------
 const TAGEBUCH = ['Ziel', 'Aufgaben', 'Seiten', 'Briefe'];
 async function tagebuchMenue() {
-  let r = 0, i = Math.max(0, SEITEN.findIndex(s => s.da())), a = 0;
+  const ZL = ZIELE.filter(z => z.da()); let r = 0, i = Math.max(0, SEITEN.findIndex(s => s.da())), a = 0, v = Math.max(0, ZL.length - 2); { const o = ZL.findIndex(schrittVon); if (o >= 0) v = Math.min(v, Math.max(0, o)); const q = ZL.indexOf(ZIELE[{ moor: 1, stufen: 2, tief: 3, kueste: 4 }[(KARTEN[ortAussen(W.karte.id)] || {}).region]]); if (q >= 0) v = Math.max(0, Math.min(ZL.length - 2, q)); }
   for (; ;) {
     const was = await fenster({
       merk: 'tagebuch', zeiger() { return r * 10 + i; },
@@ -48,8 +48,8 @@ async function tagebuchMenue() {
         mb(holzGrund(3), 0, 0); mt('Tagebuch', 8, 4, { fett: true }); reiter(TAGEBUCH, r, 72, 3, 39);
         if (r === 0) {
           mb(pergament(460, 272, 71), 5, 20); let y = 26;
-          for (const z of ZIELE) {
-            if (!z.da()) { tx('Weiter im Süden liegt noch mehr. Sehr viel mehr.', 14, y + 4, { g: 7, c: TINTE2 }); break; }
+          if (v > 0) tx('▲', 224, 24, { g: 6, c: '#b0402e' }); if (v + 2 < ZL.length) tx('▼', 224, 146, { g: 6, c: '#b0402e' }); if (ZL.length < 2) tx('Weiter im Süden liegt noch mehr. Sehr viel mehr.', 14, 93, { g: 7, c: TINTE2 });
+          for (const z of ZL.slice(v, v + 2)) {
             const s = schrittVon(z), n = z.schritte.filter(q => q.ok()).length; tx(z.name, 14, y, { fett: true, c: TINTE });
             z.schritte.forEach((q, k) => { const x = 222 - (z.schritte.length - k) * 9; ctx.fillStyle = '#6a4426'; ctx.fillRect(x, y + 1, 7, 7); ctx.fillStyle = q.ok() ? '#5aa050' : q === s ? '#ffd04a' : '#e8d8b0'; ctx.fillRect(x + 1, y + 2, 5, 5); });
             strich(14, y + 12, 210); umbruch(s ? satzVon(s) : z.fertig, 206, 7).slice(0, 4).forEach((t, k) => tx(t, 14, y + 16 + k * 10, { g: 7, c: s ? TINTE : '#3a7a3a' })); y += 63;
@@ -65,13 +65,14 @@ async function tagebuchMenue() {
       },
       tipp(px, py) {
         const n = reiterBei(px, py, 4, 72, 3, 39); if (n >= 0) { klick(); if (n === 3) return this.fertig('briefe'); r = n; return; }
+        if (r === 0) return this.taste(py < 84 ? 'up' : 'down');
         if (r === 1) { const L = aufgabenListe().length, ab = Math.max(0, Math.min(L - 6, a - 3)), q = ab + Math.floor((py - 21) / 20.5); if (px < 90 && py >= 21 && q < L && q < ab + 6) { a = q; klick(); } else if (px >= 92) this.taste('a'); }
         else if (r === 2 && px < 82 && py >= 21) { const q = Math.floor((py - 21) / 26.5); if (q < 5) { i = q; klick(); } }
       },
       taste(k) {
         const L = aufgabenListe(), hoch = k === 'up', runter = k === 'down'; if (k === 'b' || k === 'm') return this.fertig(null);
         if (k === 'left') { if (r > 0) { r--; klick(); } } else if (k === 'right') { klick(); if (r === 2) return this.fertig('briefe'); r++; }
-        else if (hoch || runter) { if (r === 1 && L.length) { a = (Math.min(a, L.length - 1) + (hoch ? L.length - 1 : 1)) % L.length; klick(); } else if (r === 2) { i = (i + (hoch ? 4 : 1)) % 5; klick(); } }
+        else if (hoch || runter) { if (r === 0) { v = Math.max(0, Math.min(ZL.length - 2, v + (hoch ? -1 : 1))); klick(); } else if (r === 1 && L.length) { a = (Math.min(a, L.length - 1) + (hoch ? L.length - 1 : 1)) % L.length; klick(); } else if (r === 2) { i = (i + (hoch ? 4 : 1)) % 5; klick(); } }
         else if (k === 'a') { if (r === 1 && L[a] && SP.flags['q_' + L[a].id] === 1) { SP.flags.verfolgt = SP.flags.verfolgt === L[a].id ? 0 : L[a].id; ton(79, 0.1, 'square', 0.05); } else if (r === 0) { klick(); r = 1; } }
       },
     });

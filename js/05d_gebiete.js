@@ -53,8 +53,8 @@ const GEBIETE = {
     tueren: ['rasthaus_s', 'haus_archiv', 'haus_stelz'],
     },
   schilfsee: { titel: 'Schilfsee', region: 'moor', musik: 'moor', z: [
-    '###########1##############', '#####......=......########', '###..,,,...,=..,,,,.######', '##..,,.,,,.=.,,,.,,..#####', '##.~~.,,,,.=..,,,..~~.####', '##~~~~.....==.....~~~~.###', '##~~~~~~...B~~~~~~~~~~.###', '##.~~~~~~~~B~~~~~~~~~..###', '##..~~~~~~~B~~~2~~~....###', '##.,,.~~~BBBBBBBBB..,,.###', '##.,,,.~~B~~~~~~~=.,,,.###', '##.,,,.~~B~~~~~~.=.,,..###', '###....~7B~~~~...=..,..###', '##..3.~~~B~~~..^.==....###', '##...~~~~B~~......=.q..###', '##.,,.~~~BB...,,..=....###', '##.,,,...==..,,,.,=.4..###', '##..,,....====,.,.=...####', '####......S.5======..#####', '#####...............######', '######............########', '##########6###############'],
-    marken: { 7: { extra: 'angel', event: 'angeln' }, 1: { an: 'stelzenried', marke: 7 }, 2: { extra: 'insel' }, 3: { item: 'frostkristall', n: 1, text: 'Ein Kristall, so kalt, dass der Nebel um ihn herum fällt.' }, 4: { figur: 'Sammler Hanno', look: 'sammler', dir: 2, sicht: 2, kampf: { team: [['Matsch', 14], ['Glucks', 14], ['Schwel', 15]], geld: 420, vor: 'Im Moor findet man alles. Nur nie den Ausgang. Kämpfen wir so lange!', nach: 'Du findest bestimmt hinaus. Nimm mich mit?' } }, 5: { figur: 'Treppenwächter', look: 'wanderer', dir: 1, fn: 'treppenWaechter' }, 6: { an: 'torfstich', marke: 1 } },
+    '###########1##############', '#####......=......########', '###..,,,...,=..,,,,.######', '##..,,.,,,.=.,,,.,,..#####', '##.~~.,,,,.=..,,,..~~.####', '##~~~~.....==.....~~~~.###', '##~~~~~~...B~~~~~~~~~~.###', '##.~~~~~~~~B~~~~~~~~~..###', '##..~~~~~~~B~~~2~~~....###', '##.,,.~~~BBBBBBBBB..,,.###', '##.,,,.~~B~~~~~~~=.,,,.###', '##.,,,.~~B~~~~~~.=.,,..###', '###....~7B~~~~...=..,..###', '##..3.~~~B~~~..^.==....###', '##...~~~~B~~......=.q..###', '##.,,.~~~BB...,,..=....###', '##.,,,...==..,,,.,=.4..###', '##..,,....====,.,.=...####', '####......S.5======8.#####', '#####...............######', '######............########', '##########6###############'],
+    marken: { 8: { an: 'nebeltreppe', marke: 'α', wenn: 'moor_fertig', sonst: 'treppenWaechter' }, 7: { extra: 'angel', event: 'angeln' }, 1: { an: 'stelzenried', marke: 7 }, 2: { extra: 'insel' }, 3: { item: 'frostkristall', n: 1, text: 'Ein Kristall, so kalt, dass der Nebel um ihn herum fällt.' }, 4: { figur: 'Sammler Hanno', look: 'sammler', dir: 2, sicht: 2, kampf: { team: [['Matsch', 14], ['Glucks', 14], ['Schwel', 15]], geld: 420, vor: 'Im Moor findet man alles. Nur nie den Ausgang. Kämpfen wir so lange!', nach: 'Du findest bestimmt hinaus. Nimm mich mit?' } }, 5: { figur: 'Treppenwächter', look: 'wanderer', dir: 1, fn: 'treppenWaechter' }, 6: { an: 'torfstich', marke: 1 } },
     schildtext: ['STUFENLAND. 11.482 Stufen. Bitte nicht drängeln.'],
     wesen: { zahl: 10, arten: [['Glucks', 13, 15, 16], ['Paddel', 13, 15, 14], ['Tintling', 13, 15, 12], ['Sandstern', 13, 15, 12], ['Ködrich', 14, 16, 10], ['Schlüpf', 14, 16, 8], ['Züngel', 13, 15, 14], ['Gleitwog', 15, 16, 4, 'selten'], ['Flämmlein', 14, 16, 18, 'nacht'], ['Grauwelp', 14, 16, 14, 'nacht']] } },
   // ---------- Orte, die erst durch die Geschichte aufgehen (Zugang in js/08b_geschichte.js) ----------
@@ -113,6 +113,7 @@ KARTEN.haus_b2.figuren[0].text = ['Ein Zeichen der Hüterin öffnet neue Wege.',
 { const D = KARTEN.dickichtweg, setz = (y, x, t) => [...t].forEach((c, i) => { D.z[y][x + i] = c; });
   setz(10, 2, '========='); setz(11, 0, 'u..'); setz(12, 0, 'uu.'); setz(13, 0, 'uuu'); setz(14, 0, 'uu'); D.schilder = D.schilder || {}; setz(11, 4, 'S'); D.schilder['4,11'] = 'VERWACHSENER PFAD. Hinter den Ranken. Eine Kreatur mit Klauen oder Klingen schneidet sie frei, sobald du das erste Hallenzeichen hast.'; }
 Object.assign(LOOK, { saeusel: { haar: '#dcdce8', hemd: '#5a4a7a', hose: '#2a2a3a', lang: true } });
+Object.assign(GEBIETE, GEBIETE_MEHR); Object.assign(GEBIETE_INNEN, INNEN_MEHR);
 (function baueGebiete() {
   const rand = [];
   for (const id in GEBIETE) {
@@ -124,6 +125,7 @@ Object.assign(LOOK, { saeusel: { haar: '#dcdce8', hemd: '#5a4a7a', hose: '#2a2a3
       if (c === 'D') { const ziel = k.tueren[tuer++], h = GEBIETE_INNEN[ziel]; k.tore.push([x, y, ziel, 4, 5]); h.tore = [[4, 6, id, x, y + 1]]; }
       if (c === '°') { (k.ebbe = k.ebbe || []).push([x, y]); z[y][x] = '~'; continue; } const m = k.marken[c]; if (!m) continue; k.marke[c] = [x, y]; const grund = k.innen ? '_' : steg(x, y) ? 'B' : weg(x, y) && m.kampf ? '=' : '.';
       if (m.an) { z[y][x] = '='; rand.push([id, x, y, m]); }
+      else if (m.zu) { z[y][x] = '='; k.tore.push([x, y, ...m.zu]); }
       else if (m.innen) { z[y][x] = '='; rand.push([id, x, y, m]); }
       else if (m.item) { z[y][x] = 'T'; k.items.push({ x, y, item: m.item, n: m.n, flag: 'fund_' + id + c, text: m.text, unter: grund }); }
       else if (m.tat) { z[y][x] = 'u'; k.taten[x + ',' + y] = m.tat; }
@@ -147,14 +149,16 @@ Object.assign(LOOK, { saeusel: { haar: '#dcdce8', hemd: '#5a4a7a', hose: '#2a2a3
     if (!best) throw new Error('Kein Platz fuer ein Tor: ' + id); for (let t = 0; t <= best[2]; t++) k.z[ry + s * t][best[1]] = '='; return [best[1], ry];
   };
   for (const [id, x, y, m] of rand) {
-    const k = KARTEN[id], innenFeld = (kk, a, b) => kk.innen ? (kk.z[b + 1] && '_:'.includes(kk.z[b + 1][a]) ? [a, b + 1] : [a, b - 1]) : [a, b === 0 ? 1 : b === kk.h - 1 ? b - 1 : b + 1];
-    if (m.innen) { const z = KARTEN[m.innen], z0 = z.marke && rand.find(r => r[0] === m.innen && r[3].innen === id); if (z0) { const a = innenFeld(z, z0[1], z0[2]); k.tore.push([x, y, m.innen, a[0], a[1]]); } else { let mx = 0, my = 0; z.z.forEach((r, q) => r.forEach((c, p) => { if (c === 'm') { mx = p; my = q; } })); k.tore.push([x, y, m.innen, mx, my - 1]); z.tore.push([mx, my, id, x, y + 1]); } continue; }
+    const k = KARTEN[id], innenFeld = (kk, a, b) => kk.innen ? (kk.z[b + 1] && '_:'.includes(kk.z[b + 1][a]) ? [a, b + 1] : [a, b - 1]) : [a, b === 0 ? 1 : b === kk.h - 1 ? b - 1 : FEST.includes(kk.z[b + 1][a]) ? b - 1 : b + 1];
+    if (m.innen) { const z = KARTEN[m.innen], z0 = z.marke && rand.find(r => r[0] === m.innen && r[3].innen === id); if (z0) { const a = innenFeld(z, z0[1], z0[2]); k.tore.push([x, y, m.innen, a[0], a[1]]); } else { let mx = 0, my = 0; z.z.forEach((r, q) => r.forEach((c, p) => { if (c === 'm') { mx = p; my = q; } })); k.tore.push([x, y, m.innen, mx, my - 1]); z.tore.push([mx, my, id, x, FEST.includes(k.z[y + 1][x]) ? y - 1 : y + 1]); } continue; }
     if (m.marke !== undefined) { const z = KARTEN[m.an], [a, b] = z.marke[m.marke], p = innenFeld(z, a, b); k.tore.push([x, y, m.an, p[0], p[1]]); continue; }
     if (m.feld) { const D = KARTEN[m.an], [a, b] = m.feld; D.schneise = []; D.taten = D.taten || {}; for (let q = 0; q < D.w && D.z[b][a + q] === 'K'; q++) { D.schneise.push([a + q, b]); D.taten[(a + q) + ',' + b] = 'schneise'; } if (!D.schneise.length) throw new Error('Keine Ranken fuer die Schneise: ' + m.an); for (const f of D.figuren) if (f.y === b && f.x <= a + D.schneise.length) f.y++;       // niemand steht direkt vor den Ranken
       D.tore.push([a, b, id, x, y - 1]); k.tore.push([x, y, m.an, a + 1, b]); continue; }
     if (m.an === 'blaetterdach') { const B = KARTEN.blaetterdach; for (let q = 0; q < B.w; q++) if (B.z[B.h - 1][q] === 'K') B.z[B.h - 1][q] = q === 11 ? '=' : '#'; B.tore.push([11, B.h - 1, id, x, y + 1, 'zeichen1']); k.tore.push([x, y, 'blaetterdach', 11, B.h - 2]); B.figuren.push({ id: 'waldhueter', x: 11, y: B.h - 2, look: 'wanderer', dir: 1, fn: 'waldhueter', nurBis: 'zeichen1' }); continue; }
     const [a, b] = oeffne(m.an, m.oben, m.x); KARTEN[m.an].tore.push([a, b, id, x, y - 1]); k.tore.push([x, y, m.an, a, b === 0 ? 1 : b - 1]);
   }
+  // Tore, die erst durch die Geschichte aufgehen: ohne die Flagge laeuft das Ereignis "sonst"
+  for (const [id, x, y, m] of rand) if (m.wenn) for (const t of KARTEN[id].tore) if (t[0] === x && t[1] === y) { t[5] = m.wenn; t[6] = m.sonst; }
   // Die Turmtuer in Altried: sie ist erst nach dem Laeuten offen (oeffnen)
   KARTEN.altried.tore.push([13, 9, 'turm1', 7, 9]); KARTEN.turm1.tore.push([7, 10, 'altried', 13, 10]);
   KARTEN.atem.tore.push([7, 9, 'wurzelheim', 11, 10]); KARTEN.lichtung.tore.push([8, 12, 'farnpfad', 16, 8]); KARTEN.grotte.tore.push([8, 9, 'flussaue', 8, 2]);

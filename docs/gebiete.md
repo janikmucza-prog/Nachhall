@@ -4,7 +4,8 @@ Karten, Wesen und Leute stehen in `js/05d_gebiete.js`, Bilder, Stimmung und Erei
 
 - Grünwirr, freiwillig: Moosgarten (nördlich von Wurzelheim), Flussaue (nördlich von Lianenfurt), Tempelhain mit Tempel in drei Etagen (nördlich vom Dickichtweg).
 - Nebelmoor: Irrweg (Laternenrätsel), Stelzenried, Schilfsee. Zugang über das Südtor von Blätterdach, sobald das Wimmelzeichen da ist.
-- Nebelmoor, zweiter Teil: Altried, Torfstich, Moorlager und der Glockenturm. Aufbau und Plan für alle Biotope: `docs/biotope.md`.
+- Nebelmoor, zweiter Teil: Altried, Torfstich, Moorlager und der Glockenturm. Aufbau aller Biotope: `docs/biotope.md`.
+- Stufenland, Tieflicht und Splitterküste stehen in `js/05a_biotope.js`, `js/08d_biotop_bild.js` und `js/08e_biotope.js`.
 - Die Level im Nebelmoor (11 bis 18) passen zum heutigen Stand mit einer Halle. Im Konzept folgt es erst nach acht Hallen. Kommen die Hallen 2 bis 8 dazu, müssen die Level dort steigen.
 - Tore in Groks Karten werden beim Laden an einer freien, erreichbaren Stelle in den Rand geschnitten. `node tools/kartentest.js` meldet, wenn das nach einer Kartenänderung nicht mehr geht.
 

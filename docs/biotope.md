@@ -6,11 +6,20 @@ Regel: Jedes Biotop bekommt sechs bis sieben Zonen und einen besonderen Ort mit 
 | --- | --- | --- | --- | --- | --- |
 | Grünwirr | Farnpfad, Moosgarten, Flussaue, Dickichtweg, Verwachsener Pfad, Tempelhain | Tempel der Gesichter, drei Etagen | Kinderreim, Pflanzen | Jemand hat den Tempel aus allen Karten radiert | gebaut |
 | Nebelmoor | Irrweg, Stelzenried, Schilfsee, Altried, Torfstich, Moorlager | Versunkener Glockenturm, drei Etagen abwärts | Laternen, Klang der vier Glocken | Hier stehen die Namen, die bewahrt werden sollten, auch der eigene | gebaut |
-| Stufenland | Nebeltreppe, Terrassengärten, Spiegelhof, Windgrat, Drehscheibenhalle, Archiv der Leisen, Gipfeldorf | Tempel auf dem Rückgrat, Etagen aufwärts | Spiegel, Drehscheiben, Bodenplatten | Die Stufen sind Schuppen: Der Berg ist der zweite Schläfer | Vorschlag |
-| Tieflicht | Tropfsteintor, Pilzgarten, Kristallhalle, Echogrotte, Unterfluss, Schwarzer See | Das Schlafzimmer, eine Kammer unter allen Biotopen | Echo, Licht und Dunkel | Der dritte Schläfer hält den Atem an, solange noch jemand zuhört | Vorschlag |
-| Splitterküste | Klippenweg, Gezeitenbecken, Wrackbucht, Inselkette, Leuchtturm, Hütte der Mentorin | Das Wrack der Zusage, Decks unter Wasser | Ebbe und Flut | Das Schiff brachte das Versprechen her, die letzte Seite fehlt | Vorschlag |
+| Stufenland | Nebeltreppe, Terrassengärten, Spiegelhof, Windgrat, Drehscheibenhof, Archiv der Leisen, Gipfeldorf | Tempel auf dem Rückgrat, drei Etagen aufwärts | Spiegel und Lichtstrahl, Wind, Drehscheibe, Trittsteine | Der Berg ist der zweite Schläfer und wartet seit tausend Jahren auf eine Pointe | gebaut |
+| Tieflicht | Tropfsteintor, Pilzgarten, Kristallhalle, Echogrotte, Unterfluss, Schwarzer See, Die Stille | Das Schlafzimmer, drei Räume | Melodie nachspielen, Echo als Licht, Strömung, Traumtüren | Der dritte Schläfer hält die Luft an, damit er nichts verrät | gebaut |
+| Splitterküste | Klippenweg, Fundhafen, Gezeitenbecken, Inselkette, Leuchtturmfels, Wrackbucht, Kritzklippe | Das Wrack der Zusage, drei Decks, danach der Leuchtturm | Ebbe und Flut, Spiegelsplitter, Schlagseite | Die letzte Seite ist in der eigenen Handschrift | gebaut |
 
-Die Zahl der Orte steht im Konzept, Namen und besondere Orte der letzten drei Biotope sind Vorschläge.
+Geheime Orte, die erst eine Aufgabe öffnet: Wolkenbank (`horn`), Zwischenstufe (`zaehlen`), Tanzhöhle (`bass`), Kristallherz (`ader`), Mondbucht (`mond`), Insel der Flaschenpost (`flaschen`), Irrlichthain (`sechzehn`). Jeder hat ein eigenes Wesen, das sonst nirgends vorkommt.
+
+Reihenfolge der Welt: Schilfsee (Treppe öffnet mit `moor_fertig`) → Stufenland → Abstieg im Gipfeldorf (`stufen_fertig`) → Tieflicht → Kahn auf dem Schwarzen See (`tief_fertig`) → Splitterküste → Segelboot zurück nach Lianenfurt. Die Welt ist ein Ring.
+
+## Stufenland, Tieflicht, Splitterküste: Technik
+
+- Karten: `js/05a_biotope.js`. Aussehen, Farben, Musik, Stimmung und Gegenstände: `js/08d_biotop_bild.js`. Ereignisse, Rätsel, Finale, Aufgaben, Kartenblätter: `js/08e_biotope.js`.
+- `schalter`: Felder, die je nach Flag begehbar sind (Drehscheibe `dreh`, Gezeiten `flut`, Wrack `schlagseite`). `strom`: Felder, die einen weitertragen. `portale`: Paare von Spiegelsplittern. `wind`: Zeilen mit Windrichtung, Schutz bietet ein Fels direkt darüber. `echo`: fast dunkel, A ins Leere macht für kurze Zeit Licht. `einweg`: Karte ohne Rückweg durch dasselbe Tor.
+- Nur die letzten vier besuchten Karten bleiben fertig gemalt im Speicher (`speicherSparen`).
+- Level: Stufenland 18 bis 26, Tieflicht 26 bis 33, Splitterküste 33 bis 39. Gemessen mit fünf durchschnittlichen Wesen ohne Hilfsmittel: etwa jeder zweite große Kampf geht knapp gut aus.
 
 ## Nebelmoor im Einzelnen
 

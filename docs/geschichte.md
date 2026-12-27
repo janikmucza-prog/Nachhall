@@ -1,6 +1,6 @@
 # Geschichte, Ziele und Aufgaben
 
-Code: `js/08b_geschichte.js` (Hauptgeschichte, Tagebuch, Randorte), `js/08c_aufgaben.js` (Aufgaben), Karten in `js/05d_gebiete.js`.
+Code: `js/08b_geschichte.js` (Hauptgeschichte, Tagebuch, Randorte), `js/08c_aufgaben.js` (Aufgaben), `js/08e_biotope.js` (Stufenland, Tieflicht, Splitterküste, Finale), Karten in `js/05d_gebiete.js`.
 
 ## Grundidee
 
@@ -10,9 +10,9 @@ Code: `js/08b_geschichte.js` (Hauptgeschichte, Tagebuch, Randorte), `js/08c_aufg
 | --- | --- | --- | --- | --- |
 | 1 | Grünwirr | Menschen | Die Kreaturen haben das Versprechen gebrochen | gebaut |
 | 2 | Nebelmoor | Kreaturen (Krallenschrift) | Die Menschen haben vergessen | gebaut |
-| 3 | Stufenland | Die Leisen | Das Vergessen war ein Geschenk | geplant |
-| 4 | Tieflicht | Ein Schläfer | Er trägt alle Erinnerungen allein | geplant |
-| 5 | Splitterküste | Die Spielfigur | Die Seite ist in der eigenen Handschrift | geplant |
+| 3 | Stufenland | Die Leisen | Das Vergessen war ein Geschenk | gebaut |
+| 4 | Tieflicht | Ein Schläfer | Er trägt alle Erinnerungen allein | gebaut |
+| 5 | Splitterküste | Die Spielfigur | Die Seite ist in der eigenen Handschrift | gebaut |
 
 Wendung: Die Spielfigur war schon einmal hier und hat alles vergessen. Hinweise bisher: der frisch gehauene Name in der Kammer der Namen, Urwurz („Schon wieder du“), Runhild („Du hast mich das alles schon einmal gefragt“).
 
@@ -30,10 +30,28 @@ Beben nach dem ersten Hallenzeichen, drei Horchsteine an den Randorten, Tempelta
 
 Drei verlorene Namen: Gerold (Irrweg), Edda (Angel am Schilfsee), Linde (Graben im Torfstich). Eintragen an der Namenwand, Entscheidung über Edda (`edda` 1 eingetragen, 2 Wunsch geachtet). Mit Seite 2 zusammen `moor_fertig`: dünner Nebel, Altried bewohnt. Angel und Torfhaufen bleiben nutzbar.
 
+## Stufenland
+
+Drei lachende Gesichter kennen je einen Teil eines Witzes (`lach1` Spiegelhof, `lach2` Windgrat, `lach3` Drehscheibenhof). Das dritte führt ins Archiv der Leisen: Bo hat sich ihnen angeschlossen (`rivale` 1 kommt mit, 2 geht seinen Weg), Seite 3 (`seite3`), Pointe im Zettelkasten (`pointe`). Im Tempel auf dem Rückgrat bekommt Gebirgon das Ende erzählt (`stufen_fertig`). Danach wackeln keine Treppen mehr und der Weg nach unten ist offen. Halle: Granita, Standzeichen.
+
+## Tieflicht
+
+Tiefatem hält die Luft an. Drei Atemzüge (`atem1` Melodie, `atem2` Echogrotte, `atem3` Unterfluss), dann Säusel in der Stille (`saeusel_tief`), Traumtüren (`traum`, wahr ist die dritte), Seite 4 und eine Erinnerung (`erinnerung` 1 angenommen, 2 aufgeschoben). Danach `tief_fertig`: Licht in allen Höhlen, Wind auf dem See. Halle: Resa Nanz, Echozeichen.
+
+## Splitterküste und Finale
+
+Die letzte Seite ist zerrissen: `schnipsel1` Gezeitenbecken, `schnipsel2` Inselkette, `schnipsel3` Ilva. Sie erzählt, was sie angerichtet hat (`ilva_antwort` 1 verziehen, 2 verärgert). Zusammengesetzt am Schreibtisch im Wrack (`seite5`). Auf dem Leuchtturm wartet Bo als Freund oder Gegner, oben die Entscheidung (`ende`):
+
+1. Alle wecken. Gegen Säusel.
+2. Schlafen lassen. Gegen Ilva.
+3. Neu anfangen, mit allen. Gegen Säusel, braucht `CHRONIK_ZIEL` (120) gebundene Wesen.
+
+Die Wahl lässt sich wiederholen. Nach jedem Ende lassen sich binden: Urwurz, Gebirgon, Tiefatem, Lohgreif (Leuchtfeuer), Tiefenkron (Kahn), Animara (Insel im Nebel, ab Seite 5).
+
 ## Aufgaben
 
 Eintrag in `AUFGABEN`: `geber` (Karte, Figur), optional `an` (Empfänger), `ab` (ab wann), `text`, `fertig`, `lohn`, `geld`, `dinge` (Fundstücke, liegen nur während der Aufgabe da), `geheim` (Ort, zu dem sie führt). Gelbes ? heißt verfügbar, grünes ! heißt abgeben. Auftraggeber stehen immer an ihrem Platz (`istGeber`).
 
-Geheime Orte (`KARTEN_ORTE` mit Art `geheim`) erscheinen erst nach dem ersten Besuch auf der Karte: Alte Lichtung, Hinter dem Felsspalt, Insel im Nebel.
+Geheime Orte (`KARTEN_ORTE` mit Art `geheim`) erscheinen erst nach dem ersten Besuch auf der Karte: Alte Lichtung, Hinter dem Felsspalt, Insel im Nebel und sieben weitere (siehe `docs/biotope.md`). 30 Aufgaben insgesamt.
 
-Prüfen: `python3 tools/schnelltest.py V Q` spielt Geschichte und alle Aufgaben durch.
+Prüfen: `python3 tools/schnelltest.py V Q W` spielt Geschichte, alle Aufgaben, die drei neuen Biotope und alle drei Enden durch.

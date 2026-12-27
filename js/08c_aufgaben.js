@@ -38,7 +38,8 @@ const AUFGABEN = [
     start: ['Ich baue Boote für ein Dorf, das keins mehr braucht. Aber eins baue ich noch fertig. Für dich, wenn du willst.', 'Mir fehlen drei Planken Moorholz. Die liegen im Irrweg, am Schilfsee und im Torfstich.', 'Da draußen im Nebel ist nämlich eine Insel. Die steht auf keiner Karte. Mein Großvater ist einmal vorbeigefahren. Er hat danach nicht mehr viel geredet.'], text: 'Finde drei Planken Moorholz: im Irrweg, am Schilfsee und im Torfstich.',
     ende: ['Moorholz! Warte. Hier ein Nagel, da ein Nagel... fertig. Das Loch vom letzten Kampf habe ich auch gestopft.', 'Es liegt gleich hier am Ufer, rechts von uns. Fahr einfach geradeaus, bis du nichts mehr siehst. Dann bist du richtig.'], lohn: [['kraeutersud', 1]] },
 ];
-for (const q of AUFGABEN) if (q.dinge) { q.fertig = () => sammelZahl(q) === q.dinge.length; if (!q.ort) q.ort = () => (q.dinge.find((_, i) => !fl('s_' + q.id + i)) || [q.geber[0]])[0]; const alt = q.text; q.text = () => q.fertig() ? 'Alles gefunden! Bring es zurück: ' + geberName(q) + ', ' + KARTEN[q.geber[0]].titel + '.' : alt + (q.dinge.length > 1 ? ' Gefunden: ' + sammelZahl(q) + ' von ' + q.dinge.length + '.' : ''); }
+function aufgabeVorbereiten(q) { q.bereit = 1; q.fertig = () => sammelZahl(q) === q.dinge.length; if (!q.ort) q.ort = () => (q.dinge.find((_, i) => !fl('s_' + q.id + i)) || [q.geber[0]])[0]; const alt = q.text; q.text = () => q.fertig() ? 'Alles gefunden! Bring es zurück: ' + geberName(q) + ', ' + KARTEN[q.geber[0]].titel + '.' : alt + (q.dinge.length > 1 ? ' Gefunden: ' + sammelZahl(q) + ' von ' + q.dinge.length + '.' : ''); }
+for (const q of AUFGABEN) if (q.dinge) aufgabeVorbereiten(q);
 const qStand = (q) => SP.flags['q_' + q.id] || 0, qText = (q) => typeof q.text === 'function' ? q.text() : q.text, qZiel = (q) => q.an || q.geber;
 function geberName(q) { return q.geber[1].startsWith('d:') ? q.geber[1].slice(2) : (KARTEN[q.geber[0]].figuren.find(f => f.id === q.geber[1]) || {}).name || ''; }
 function qOrt(q) { return q.fertig() ? qZiel(q)[0] : q.ort ? q.ort() : null; }
@@ -47,7 +48,7 @@ function verfolgteAufgabe() { const q = AUFGABEN.find(a => a.id === SP.flags.ver
 function istGeber(ort, id) { return AUFGABEN.some(q => (q.geber[0] === ort && q.geber[1] === id && (qStand(q) === 1 || (!qStand(q) && q.ab()))) || (q.an && q.an[0] === ort && q.an[1] === id && qStand(q) === 1)); }
 function aufgabeBei(f) {                             // [Aufgabe, 'neu' | 'offen' | 'fertig']
   const o = W.karte.id; for (const q of AUFGABEN) { const s = qStand(q), z = qZiel(q); if (s === 1 && z[0] === o && z[1] === f.id && q.fertig()) return [q, 'fertig']; }
-  for (const q of AUFGABEN) if (q.geber[0] === o && q.geber[1] === f.id) { const s = qStand(q); if (s === 1) return [q, 'offen']; if (!s && q.ab()) return [q, 'neu']; } return null;
+  for (const q of AUFGABEN) if (q.geber[0] === o && q.geber[1] === f.id && qStand(q) !== 2) { const s = qStand(q); if (s === 1) return [q, 'offen']; if (!s && q.ab()) return [q, 'neu']; } return null;
 }
 function lohnText(q) { return [].concat(q.geld ? [q.geld + ' Marken'] : [], (q.lohn || []).map(([i, n]) => (n > 1 ? n + ' ' : '') + ITEMS[i].name)).join(', '); }
 

@@ -283,7 +283,7 @@ function weltSchritt() {
 function angekommen() {
   const s = W.s, k = W.karte;
   const tor = (k.tore || []).find(t => t[0] === s.x && t[1] === s.y);
-  if (tor && tor[5] && !SP.flags[tor[5]]) { ereignis(async () => { await EREIGNIS.waldhueter(); s.y--; s.py = s.y * TS; s.dir = 1; }); return; }
+  if (tor && tor[5] && !SP.flags[tor[5]]) { ereignis(async () => { await EREIGNIS[tor[6] || 'waldhueter'](); const zu = s.vx === undefined || Math.abs(s.vx - s.x) + Math.abs(s.vy - s.y) !== 1; if (zu) s.y--; else { s.x = s.vx; s.y = s.vy; } s.px = s.x * TS; s.py = s.y * TS; s.dir = [1, 0, 3, 2][s.dir]; }); return; }
   if (tor && k.nebel && tor[2] === k.nebel.ziel && !SP.flags[k.nebel.flag]) { ereignis(() => EREIGNIS.nebelKreis()); return; }
   if (tor) { ton(60, 0.08, 'triangle', 0.06); starteWechsel(tor[2], tor[3], tor[4]); return; }
   const e = W.wesen.find(o => o.x === s.x && o.y === s.y); if (e) { wildKampf(e); return; }
@@ -348,7 +348,7 @@ const EREIGNIS = {
   },
   async kraemer() {
     await rede('Siegel, Tee und Sud. Was darf es sein?', 'Krämer');
-    const waren = ['siegel', 'heiltee', 'kraeutersud', 'klartee', 'weckwurz']; if (SP.zeichen.length) waren.splice(1, 0, 'silbersiegel');
+    const waren = ['siegel', 'heiltee', 'kraeutersud', 'klartee', 'weckwurz']; if (SP.zeichen.length) waren.splice(1, 0, 'silbersiegel'); if (SP.flags.stufen_da) waren.splice(waren.indexOf('kraeutersud') + 1, 0, 'starksud'); if (SP.flags.tief_da) waren.splice(2, 0, 'goldsiegel');
     for (; ;) {
       const i = await wahl(waren.map(id => ({ text: ITEMS[id].name, rechts: ITEMS[id].preis + ' M' })).concat([{ text: 'Fertig' }]), { x: 96, y: 8, w: 140, titel: 'Geld: ' + SP.geld + ' M', info(n) { if (waren[n]) { kasten(0, 116, 240, 44); umbruch(ITEMS[waren[n]].text, 222).forEach((z, q) => tx(z, 9, 122 + q * 11.5)); tx('Im Beutel: ' + (SP.beutel[waren[n]] || 0), 9, 146, { g: 7, c: '#6a5a4a' }); } } });
       if (i < 0 || i >= waren.length) break;
