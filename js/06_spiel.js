@@ -158,6 +158,16 @@ function sichererPlatz(k, x, y) {
   while (offen.length) { const [a, b] = offen.pop(); for (const [dx, dy] of N4) { const c = a + dx, e = b + dy, key = c + ',' + e; if (seen.has(key) || !frei(c, e)) continue; seen.add(key); offen.push([c, e]); const d = Math.abs(c - x) + Math.abs(e - y); if (d < bd && !(k.tore || []).some(t => t[0] === c && t[1] === e)) { bd = d; best = [c, e]; } } }
   return best || [x, y];
 }
+// Die alten Häuser heißen kurz, ihr voller Name lebt in der Begrüßung weiter
+const HAUSGRUSS = {
+  rasthaus_t: 'Willkommen auf der halben Treppe. Die andere Hälfte ist heute woanders. Ruht euch aus, das kostet nichts.',
+  rasthaus_g: 'Willkommen in der dünnen Luft. Atmet langsam, sie muss für alle reichen. Ausruhen kostet nichts.',
+  rasthaus_p: 'Willkommen am warmen Stiel. Bitte nicht daran knabbern, er trägt das Dach. Ruht euch aus, das kostet nichts.',
+  rasthaus_f: 'Willkommen beim letzten Rest. Die Betten sind angespült, die Suppe nicht. Ruht euch aus, das kostet nichts.',
+  kraemer_t: 'Siegel, Tee und Sud, alles auf Stufe drei. Die wandert, also greif schnell zu. Was darf es sein?',
+  kraemer_p: 'Siegel, Tee und Sud, alles unter einem Hut. Was darf es sein?',
+  kraemer_f: 'Siegel, Tee und Sud. Alles schon mal gehabt, nur noch nicht von dir. Was darf es sein?',
+};
 // ---------- Leute: nie alle gleichzeitig unterwegs, und wer keinen festen Platz hat, laeuft herum ----------
 const LEUTE = { alle: false, still: false };       // nur fuer Tests
 const FESTER_PLATZ = /Fischer|Angler|Krämer|Koch|Wäscherin|Brunnen|Brücke|Lagerfeuer|Fährmann|Wächter|Schuster|Wirtin/;
@@ -166,7 +176,9 @@ function nichtDa(k) {                               // wer gerade nicht draussen
   const fest = typeof istGeber === 'function' ? (k.figuren || []).filter(f => String(f.id).startsWith('d:') && istGeber(k.id, f.id)).length : 0, n = Math.max(1, (nacht() ? 1 : k.wesen ? 3 : 4) - fest); if (L.length <= n) return new Set();
   L.sort((a, b) => hashStr(a.id) - hashStr(b.id)); const ab = Math.floor(SP.zeit / 300) * n, da = new Set(); for (let i = 0; i < n; i++) da.add(L[(ab + i) % L.length]); return new Set(L.filter(f => !da.has(f)));
 }
-function gehtHerum(f) { return !f.fn && !f.kampf && !f.sicht && !f.wesen && f.id !== 'wache' && f.text && !W.karte.innen && !FESTER_PLATZ.test(f.name || ''); }
+// Leute aus der JSON werden über ihre Kennung geprüft, darin steht noch, wo sie hingehören. Wer sonst bleiben soll, steht in BLEIBT_DA
+const BLEIBT_DA = ['g:unterflussζ', 'g:fundhafenλ', 'g:eisspiegelη', 'sw_brunnen', 'gw_kuni'];
+function gehtHerum(f) { return !f.fn && !f.kampf && !f.sicht && !f.wesen && f.id !== 'wache' && f.text && !W.karte.innen && !FESTER_PLATZ.test(String(f.id).startsWith('d:') ? f.id : f.name || '') && !BLEIBT_DA.includes(f.id); }
 function platzFuer(f, x, y) { return '.=:*B'.includes(kachel(x, y)) && frei(x, y) && !(x === W.s.x && y === W.s.y) && !(W.karte.tore || []).some(t => Math.abs(t[0] - x) + Math.abs(t[1] - y) < 2); }
 function schickeLos(f, d) { f.vx = f.x; f.vy = f.y; f.dir = d; f.x += DX[d]; f.y += DY[d]; f.geht = 32; }
 function leuteSchritt() {
@@ -315,7 +327,7 @@ function ansprechen() {
   if (c === 'o' && k.koerbe) return ereignis(() => EREIGNIS.korb(k.koerbe[pos]));
   if (c === 'P' || c === 'Q') return ereignis(() => EREIGNIS.pflanze(x));
   if (c === 'b') return ereignis(() => sag('Weich. Aber jetzt ist keine Zeit zum Schlafen.'));
-  if (c === 'k') return ereignis(() => sag('Bücher, Gläser, getrocknete Blätter. Alles ein bisschen staubig.'));
+  if (c === 'k') return ereignis(() => sag(k.innen ? 'Bücher, Gläser, getrocknete Blätter. Alles ein bisschen staubig.' : 'Das hat hier jemand abgestellt. Nur kurz, seit Jahren.'));
 }
 
 const EREIGNIS = {
@@ -351,7 +363,7 @@ const EREIGNIS = {
     await rede('Der Junge rennt immer. Geh du in Ruhe. Durch das Südtor kommst du auf den Farnpfad.', 'Ilva');
   },
   async rasthaus() {
-    await rede('Willkommen im Rasthaus. Ruht euch aus, das kostet nichts.', 'Wirtin');
+    await rede(HAUSGRUSS[W.karte.id] || 'Willkommen im Rasthaus. Ruht euch aus, das kostet nichts.', 'Wirtin');
     heileTeam(); SP.rast = { karte: W.karte.id, x: 4, y: 3 }; for (const m of [60, 64, 67, 72]) { ton(m, 0.25, 'triangle', 0.08); await pause(9); }
     await rede('So. Alle wieder munter' + (SP.gehege.length ? ', auch die im Gehege' : '') + '. Komm gut weiter!', 'Wirtin');
   },

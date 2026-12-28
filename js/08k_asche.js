@@ -55,8 +55,8 @@ const HG_TAG = {
 };
 // Wer erst durch eine Aufgabe dazukommt
 const HG_SPAETER = [
-  { id: 'hg_norbert', karte: 'hammerglut', look: 'ai_norbert', name: 'Norbert Spät, Nachtschicht', fn: 'hgSteht', ab: () => hgN('hg_nachtschicht'), text: ['Ruhige Nacht. Der Kessel blubbert, ich nicke. Mehr muss man nicht bereden.', 'Fay hat um zehn „Gute Nacht“ gesagt. Zu MIR. Jetzt übt sie noch das Gehen. Bis zur Tür klappt es schon.'] },
-  { id: 'hg_thorhild', karte: 'hammerglut', look: 'ai_thorhild', name: 'Schmiedemeisterin Thorhild Esser', fn: 'hgMahl', ab: () => hgN('hg_mahlzeit'), text: ['Ich sitze. Ich esse. Von hier unten ist die Esse riesig. Und ich dachte all die Jahre, ich wäre das.', 'Und jetzt HABE ich Hunger. Sag das keinem. Den Witz mit dem Namen hatte ich gerade erst hinter mir.'] },
+  { id: 'hg_norbert', karte: 'hammerglut', look: 'ai_norbert', name: 'Norbert Spät', fn: 'hgSteht', ab: () => hgN('hg_nachtschicht'), text: ['Ruhige Nacht. Der Kessel blubbert, ich nicke. Mehr muss man nicht bereden.', 'Fay hat um zehn „Gute Nacht“ gesagt. Zu MIR. Jetzt übt sie noch das Gehen. Bis zur Tür klappt es schon.'] },
+  { id: 'hg_thorhild', karte: 'hammerglut', look: 'ai_thorhild', name: 'Thorhild', fn: 'hgMahl', ab: () => hgN('hg_mahlzeit'), text: ['Ich sitze. Ich esse. Von hier unten ist die Esse riesig. Und ich dachte all die Jahre, ich wäre das.', 'Und jetzt HABE ich Hunger. Sag das keinem. Den Witz mit dem Namen hatte ich gerade erst hinter mir.'] },
   { id: 'rh_kleines', karte: 'hammerglut', platz: [43, 36, 0], look: 'rh_kleines', name: 'Kleines Haus', fn: 'rhGruss', ab: () => SP.flags.q_rh_haus === 1 && !fl('rh_gefunden'), text: ['...'] },
   { id: 'rh_kleines', karte: 'russheim', platz: [20, 16, 0], look: 'rh_kleines', name: 'Kleines Haus', ab: () => hgN('rh_haus'), text: ['Das kleine Haus sieht dich an. Mit dem einzigen Fenster, das es hat.', 'Es wackelt mit der Fußmatte.'] },
 ];
@@ -251,7 +251,7 @@ function hgRauchMalen(kx, ky) {
 }; }
 
 // ===================================================================
-// Der Keil: Stadträtsel und Handwerk. Farbe weiß Hartmut Klein (Eidotter), Schläge weiß Fortunat Bolz (fünf), Abkühlen weiß Justus Nass (Asche)
+// Der Keil: Stadträtsel und Handwerk. Farbe weiß Hartmut (Eidotter), Schläge weiß Fortunat Bolz (fünf), Abkühlen weiß Justus Nass (Asche)
 // ===================================================================
 const HG_FARBEN = [['wie Rotkohl', 110], ['wie eine reife Kirsche', 105], ['wie eine Apfelsine', 100], ['wie ein Eidotter', 115], ['wie der Vollmond', 90]];
 function hgStufe(b) { let i = 0; while (i < HG_FARBEN.length && b >= HG_FARBEN[i][1]) b -= HG_FARBEN[i++][1]; return i; }      // 5: geschmolzen
@@ -274,13 +274,13 @@ async function hgSchmieden() {
 }
 Object.assign(EREIGNIS, {
   async hgAmboss(x, y) {
-    const leise = W.fig.some(f => f.id === 'hg_leise'), N = 'Leise, Lehrling'; if (SP.flags.hg_glut > 0) return EREIGNIS.hgFeuer(x, y);
+    const leise = W.fig.some(f => f.id === 'hg_leise'), N = 'Ambossleise'; if (SP.flags.hg_glut > 0) return EREIGNIS.hgFeuer(x, y);
     if (fl('hg_keil') || hgN('hg_mahlzeit')) return sag('Der Amboss. In die Kante ist ein kleiner Keil geritzt. Daneben steht: „Fünf. Danke.“'); if (SP.flags.q_hg_mahlzeit !== 1) return sag('Ein Amboss, ein Feuer, ein Eimer Wasser, ein Topf Öl und eine Wanne warme Asche. Man müsste nur wissen, wofür.');
     if (!(await frage('Den Keil für den Großen Hammer schmieden?'))) return; if (!fl('hg_versuche') && leise) await rede('Ich halte das Licht. Und entschuldige mich schon mal für dich.', N);
     const t = await hgSchmieden(); SP.flags.hg_versuche = (SP.flags.hg_versuche || 0) + 1;
-    if (t) { await sag(t); if (SP.flags.hg_versuche % 2 === 0 || SP.flags.hg_versuche === 1) await rede(['Macht nichts. Eisen ist nicht nachtragend.', 'Drei Leute hier wissen, wie es geht. Jeder ein Drittel. Hartmut weiß die Farbe, Herr Bolz die Schläge und Herr Nass das Abkühlen.'], leise ? N : 'Zettel am Amboss'); return; }
+    if (t) { await sag(t); if (SP.flags.hg_versuche % 2 === 0 || SP.flags.hg_versuche === 1) await rede(['Macht nichts. Eisen ist nicht nachtragend.', 'Drei Leute hier wissen, wie es geht. Jeder ein Drittel. Hartmut weiß die Farbe, Fortunat die Schläge und Justus das Abkühlen.'], leise ? N : 'Zettel am Amboss'); return; }
     SP.flags.hg_keil = 1; await sag('Du legst ihn in die Asche und wartest. Es dauert so lange wie ein Sonntagabend. Dann ist er da: ein Keil. Klein, grau, genau richtig.'); await klaenge([60, 64, 67, 72], 0.3, 'triangle', 8);
-    if (leise) await rede('Oh. Der ist schön. Der sagt gar nichts. Der hält einfach.', N); await sag('Bring den Keil zu Thorhild Esser in die Große Esse.');
+    if (leise) await rede('Oh. Der ist schön. Der sagt gar nichts. Der hält einfach.', N); await sag('Bring den Keil zu Thorhild in die Große Esse.');
   },
 });
 
@@ -307,14 +307,14 @@ Object.assign(EREIGNIS, {
 AUFGABEN.push(
   { id: 'hg_mahlzeit', name: 'Mahlzeit!', geber: ['hg_esse', 'hg_thorhild'], ab: () => true, ort: () => 'hammerglut', fertig: () => fl('hg_keil'),
     start: ['Hörst du das? Nein. Eben. Der Große Hammer hat jeden Mittag zwölf geschlagen. Dann haben alle „Mahlzeit“ gesagt und sich hingesetzt.', 'Seit der Keil im Hammerkopf gebrochen ist, schlägt keiner mehr Mittag. Und wer hört schon gern als Erster auf?', 'Ich habe den Keil vierzigmal geschmiedet. Er wurde vierzigmal ein Türstopper.', 'Meine Hände denken zu groß. Nimm du den offenen Amboss draußen, bei der Leisen.'],
-    text: () => fl('hg_keil') ? 'Der Keil ist fertig. Bring ihn Thorhild Esser in die Große Esse.' : 'Schmiede den Keil für den Großen Hammer, am offenen Amboss in Hammerglut. Drei Handwerker wissen je ein Drittel davon.',
+    text: () => fl('hg_keil') ? 'Der Keil ist fertig. Bring ihn Thorhild in die Große Esse.' : 'Schmiede den Keil für den Großen Hammer, am offenen Amboss in Hammerglut. Drei Handwerker wissen je ein Drittel davon.',
     ende: ['Zeig her. ...Hm. HM. Der ist so klein, dass man ihn für nichts hält. Genau so muss er sein.', 'Klopf, klopf. Sitzt. Ab heute schlägt er jeden Mittag zwölf. Dann setzen wir uns an den Kessel. Alle. Bis zwei.', 'Ich übe das Wort schon mal. Mahl. Zeit. Es klingt wie etwas, das einem zusteht.'], lohn: [['glutkern', 1], ['goldsiegel', 1]], geld: 2400 },
   { id: 'hg_nachtschicht', name: 'Die Nachtschicht', geber: ['hammerglut', 'hg_leberecht'], an: ['hg_esse_unten', 'hg_norbert'], ab: () => fl('zeichen_asche'), ort: () => 'hammerglut', fertig: () => true,
     start: ['Du hast das Glutzeichen. Dann DARF Fay jetzt sitzen. Ihr Rücken glaubt es noch nicht. Und heimgehen kann sie erst, wenn einer sie ablöst.', 'Hier: Früh, Haken. Spät, Haken. Nacht: „Spät, N.“, und dahinter nichts. Kein Haken, kein Kreuz. Ich halte seit Jahren den Bleistift spitz.', 'Unter der Großen Esse brennt nachts Licht. Geh du mal hinunter. Ich darf nicht. Ich bin die Pforte.'], text: 'Unter der Großen Esse in Hammerglut brennt noch Licht. Sieh nach, ob dort unten die Nachtschicht sitzt.',
     ende: ['Bin ich dran? Hat jemand gerufen? ...Leberecht hat meinen NAMEN gesagt? Mit Nachnamen?', 'Ich dachte, die da oben rufen, wenn sie mich brauchen. Und die da oben dachten, ich komme, wenn ich kann. Wir waren alle sehr rücksichtsvoll.', 'Gut. Dann gehe ich hoch. Um zehn. Das Butterbrot nehme ich mit. Am Kessel wird es vielleicht wieder weich.'], lohn: [['silbersiegel', 3], ['weckwurz', 1]], geld: 2200 },
   { id: 'hg_buch', name: 'Sehr überfällig', geber: ['hg_haus_j', 'hg_wilhelmine'], ab: () => warIn('archiv'), ort: () => fl('hg_buch') ? 'hammerglut' : 'archiv', fertig: () => fl('hg_buch'),
-    start: ['„Das Schweigen in drei Bänden.“ Band eins: da. Band drei: da. Dazwischen eine Lücke, in der man eine Katze parken kann.', 'Ausgeliehen vor dreißig Jahren, an einen Archivar Flüster vom Archiv der Leisen. Grund: „Es raschelt nicht.“ Natürlich nicht. Es ist aus Eisen.', 'Die Leihfrist war vierzehn Tage. Holst du es? Und bitte mit geradem Rücken.'],
-    text: () => fl('hg_buch') ? 'Du trägst Band zwei. Es zieht dich ein wenig nach links. Bring ihn Wilhelmine Schwer in die Eisenbücherei von Hammerglut.' : 'Hol das eiserne Buch bei Archivar Flüster im Archiv der Leisen. Der Weg dorthin führt über den Drehscheibenhof.',
+    start: ['„Das Schweigen in drei Bänden.“ Band eins: da. Band drei: da. Dazwischen eine Lücke, in der man eine Katze parken kann.', 'Ausgeliehen vor dreißig Jahren, an einen Archivar Flüster vom Leisenarchiv. Grund: „Es raschelt nicht.“ Natürlich nicht. Es ist aus Eisen.', 'Die Leihfrist war vierzehn Tage. Holst du es? Und bitte mit geradem Rücken.'],
+    text: () => fl('hg_buch') ? 'Du trägst Band zwei. Es zieht dich ein wenig nach links. Bring ihn Wilhelmine in die Eisenbücherei von Hammerglut.' : 'Hol das eiserne Buch bei Archivar Flüster im Leisenarchiv. Der Weg dorthin führt über den Drehscheibenhof.',
     ende: ['Band zwei! Zeig. Kein Eselsohr. Es hat drei Pfund abgenommen. Er hat es wirklich gelesen.', 'Die Mahngebühr beträgt... ach. Weißt du was? Er hat die ganze Zeit darauf aufgepasst. Das ist kein Verzug. Das ist Lagerung.', 'Hier. Das steckte als Lesezeichen drin. Bei Seite vier. Da ist es am stillsten.'], lohn: [['goldsiegel', 2]], geld: 2800 },
   { id: 'hg_glut', name: 'Glut zum Mitnehmen', geber: ['hammerglut', 'hg_ortrud'], ab: () => true, ort: () => 'hammerglut', fertig: () => hgOefen() === 3,
     get start() { return [hgWarm() ? 'Der Berg heizt wieder, aber nur die Großen. Drei kleine Öfen hat er übersehen. Und so ein Hammergluter Ofen nimmt kein Feuer von Fremden.' : 'Drei Öfen kriegen wir nicht an. Mit Streichhölzern haben wir es versucht. Aber so ein Hammergluter Ofen nimmt kein Feuer von Fremden.', 'Er will Glut aus DIESEM Kessel. Früher ging der Glutträger jeden Morgen von Tür zu Tür. Dann hatte keiner mehr eine Karte, auf der Türen waren.', 'Nimm die Pfanne. Sechsunddreißig Schritte hält die Glut, dann ist sie beleidigt. An jedem offenen Feuer wird sie wieder munter.']; },
@@ -325,14 +325,14 @@ AUFGABEN.push(
     text: () => fl('rh_gefunden') ? 'Das kleine Haus ist heimgerannt. Sprich mit Frieder in Rußheim.' : 'Such das kleine Haus in Hammerglut. Es ist durchs Südtor gelaufen. Und finde heraus, wie man ein Haus richtig grüßt.',
     ende: ['Es ist DA! Es hat Ruß am Dach. Und es hat den ganzen Weg die Tür zugehalten, damit nichts herausfällt!', 'Was hast du zu ihm gesagt? ...Ach so. Stimmt. Das sage ich ja auch immer. Ich wusste nur nicht, dass es zuhört.', 'Das lag auf der Fußmatte. Ich glaube, das ist Miete. Für dich, weil du es gebracht hast.'], lohn: [['goldsiegel', 1], ['klartee', 2]], geld: 2000 },
 );
-// Archivar Flüster gibt das Buch heraus. Vorher muss man ihn einmal besiegt haben, das ist seine Art von Leseausweis
+// Flüster gibt das Buch heraus. Vorher muss man ihn einmal besiegt haben, das ist seine Art von Leseausweis
 const HG_FLUESTER = 'g:archivε', hgBuchOffen = () => SP.flags.q_hg_buch === 1 && !fl('hg_buch');
-function hgFluester() { const f = W.karte.id === 'archiv' && W.fig.find(q => q.id === HG_FLUESTER); if (f && hgBuchOffen() && fl('k_' + HG_FLUESTER) && f.fn !== 'hgFluester') { f.name = 'Archivar Flüster'; delete f.kampf; f.fn = 'hgFluester'; } }
+function hgFluester() { const f = W.karte.id === 'archiv' && W.fig.find(q => q.id === HG_FLUESTER); if (f && hgBuchOffen() && fl('k_' + HG_FLUESTER) && f.fn !== 'hgFluester') { f.name = 'Flüster'; delete f.kampf; f.fn = 'hgFluester'; } }
 Object.assign(EREIGNIS, {
   async hgFluester(f) {
     const N = f.name; if (fl('hg_buch')) return rede('Pscht. Ich lese gerade nichts. Es ist nicht dasselbe.', N);
     await rede(['Pscht! ...Ach. DAS Buch. Es ist das einzige hier, das nicht raschelt. Man klemmt sich nur die Finger. Das „Au“ muss dann leise sein.', { 1: 'Seit alle wieder wissen, was war, ist es hier ein einziges Gemurmel. Band zwei war mein Kopfkissen. Ich gebe es ungern her.', 2: 'Hier wird es jeden Tag stiller, und keiner merkt es. Da brauche ich kein Buch mehr darüber.', 3: 'Die neuen Bücher sind alle noch leer. Dagegen kommt mir das hier fast geschwätzig vor.' }[SP.flags.ende] || 'Vierzehn Tage, sagst du? Hier unten gibt es keine Tage. Nur Regale.', 'Nimm es mit. Ich habe es ausgelesen. Es steht nichts drin. Das aber sehr gut geschrieben.'], N);
-    SP.flags.hg_buch = 1; ton(31, 0.5, 'triangle', 0.1); ruettle(6, 0.02); await sag('Du nimmst Band zwei entgegen. Dein Arm wird ein Stück länger.'); await sag('Bring ihn Wilhelmine Schwer in die Eisenbücherei von Hammerglut.');
+    SP.flags.hg_buch = 1; ton(31, 0.5, 'triangle', 0.1); ruettle(6, 0.02); await sag('Du nimmst Band zwei entgegen. Dein Arm wird ein Stück länger.'); await sag('Bring ihn Wilhelmine in die Eisenbücherei von Hammerglut.');
   },
 });
 { const alt = zeichenVon; zeichenVon = function (f) { if (f.fn === 'hgFluester') return hgBuchOffen() ? '!' : ''; return alt(f); }; }

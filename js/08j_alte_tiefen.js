@@ -224,7 +224,7 @@ const weg = (L, ab) => { const A = []; let r = 0; for (let i = 0; i < L.length -
     },
   });
 }
-// ---------- Versunkene Schule: eine Aula als Viertelfächer. Die Bänke steigen im Bogen auf, das Pult steht im Moorwasser ----------
+// ---------- Alte Schule: eine Aula als Viertelfächer. Die Bänke steigen im Bogen auf, das Pult steht im Moorwasser ----------
 {
   const PG = P3('#22342c', '#3c5444', '#648064', '#8ea888', '#bccca6', '#eaf0d0'), HO = P3('#2c2018', '#54402c', '#806648', '#a88c64', '#ceb48a', '#f0dcb4'), MW = P3('#141c10', '#26341c', '#40562c', '#68803c', '#a4b85c', '#e8f0a8'), TA = P3('#0c2020', '#143430', '#1e4840', '#2c6052', '#7ca890', '#f0fae4'), ZI = P3('#3c1c18', '#6c3428', '#9c5440', '#c47c5c', '#e0a884', '#f8dcc0'), GE = P3('#5c4010', '#94701c', '#c8a030', '#ecc850', '#fce88c', '#fffcdc');
   const AX = 48, AY = 80, rr = (x, y) => Math.hypot(x - AX, (y - AY) * 1.3) / 32, ww = (x, y) => Math.atan2((y - AY) * 1.3, x - AX), STUFE = [4.55, 7.75, 10.95], Li = licht([[360, 200, 95, 0.3], [90, 380, 60, 0.1]]);
@@ -281,7 +281,7 @@ const weg = (L, ab) => { const A = []; let r = 0; for (let i = 0; i < L.length -
   };
   EREIGNIS.schulTisch = async function (x, y, ...r) { if (W.karte && W.karte.id === 'schule_a') { const p = x + ',' + y; if (NEUE[p]) return sag(NEUE[p]); if (UM[p]) { const [a, b] = UM[p].split(',').map(Number); return alt.call(this, a, b, ...r); } } return alt.call(this, x, y, ...r); };
 }
-// ---------- Verlassenes Haus der Leisen: ein Schacht voller Zettelkästen. Vier schmale Böden, dazwischen Leitern ----------
+// ---------- Stilles Haus der Leisen: ein Schacht voller Zettelkästen. Vier schmale Böden, dazwischen Leitern ----------
 {
   const SE = P3('#1e140e', '#3a281a', '#5c4028', '#84603c', '#b48c5c', '#e0c090'), PA = P3('#74644c', '#a08c68', '#c8b48c', '#e4d4b0', '#f6ecd0', '#fffdf0'), ME = P3('#4c3810', '#806020', '#b48c34', '#dcb858', '#f8e098', '#fffbdc'), RO = P3('#341414', '#602420', '#8c3c30', '#b46048', '#d89070', '#f4ccaa'), BL = P3('#1c2430', '#303e4c', '#4c6070', '#748c94', '#a8bcb8', '#e0ece0');
   const BODEN = [[2, 6, 3, 4], [3, 9, 8, 9], [1, 7, 13, 14], [2, 8, 18, 19]], LEITER = [[4, 5, 7], [6, 10, 12], [3, 15, 17]], li = (x, y) => 0.4 / (1 + Math.max(0, y - 40) / 260) * (1 - Math.min(1, Math.abs(x - 176 + (y - 60) * 0.12) / 230)) + 0.02;

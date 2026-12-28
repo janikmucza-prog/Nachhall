@@ -1,6 +1,6 @@
 'use strict';
 // ===================================================================
-// NACHHALL  -  Bild, Raetsel und Hueter: Halle von Hohenfrost: Die gefrorene Orgel
+// NACHHALL  -  Bild, Raetsel und Hueter: Halle von Hohenfrost: Eisorgel
 // Der ganze Raum ist EIN Bild: Kuppel, Orgelpfeifen aus Eiszapfen, drei Terrassen, ein gefrorener Wasserfall. Beim Heizen wechseln nur die Dinge darauf.
 // ===================================================================
 {

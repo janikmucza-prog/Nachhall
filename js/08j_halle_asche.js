@@ -1,6 +1,6 @@
 'use strict';
 // ===================================================================
-// NACHHALL  -  Bild und Ablauf: Halle von Hammerglut: Der Schichtwechsel
+// NACHHALL  -  Bild und Ablauf: Schichtwechsel: Der Schichtwechsel
 // Der ganze Raum ist EIN Bild: Boden aus Schlackeplatten, die im Bogen um den Kessel liegen, Basaltsaeulen als Wand, der Kessel in der Mitte.
 // Wo Lava ist, hat das Bild Loecher. Darunter fliesst die Lava, darueber fahren die Loren. So muss beim Raetseln nichts neu gemalt werden.
 // Flaggen: schicht_w1..3 Weichen, schicht_l1/l2 wo die Loren stehen, schicht_ufer letzter fester Boden vor einer Gusskruste.

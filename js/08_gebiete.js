@@ -215,7 +215,7 @@ Object.assign(EREIGNIS, {
     W.lat.push(key); ton(64 + W.lat.length * 4, 0.35, 'triangle', 0.09); if (W.lat.length < 3) return sag(W.lat.length === 1 ? 'Die Flamme spiegelt sich im Wasser. Als würde sie trinken.' : 'Die Laterne an der Bank flackert, dann wird sie ganz still. Eine fehlt noch.');
     SP.flags[n.flag] = 1; for (const t of [60, 64, 67, 72]) { ton(t, 0.3, 'triangle', 0.08); await pause(8); } await sag('Drei Lichter. Der Nebel atmet aus und legt sich hin. Der Weg nach Süden ist frei.');
   },
-  async haendlerPim() { await rede('Pim mein Name, fahrender Händler! Das mit dem Fahren klappt hier nicht so. Stelzen.', 'Händler Pim'); return EREIGNIS.kraemer(); },
+  async haendlerPim() { await rede('Pim mein Name, fahrender Händler! Das mit dem Fahren klappt hier nicht so. Stelzen.', 'Pim'); return EREIGNIS.kraemer(); },
   async boMoor() {
     await rede(['Da bist du ja! Ich war zuerst hier. Zweimal sogar, wegen der Laternen.', 'Weißt du, ich hab mit einem von diesen Leisen geredet. Der war gar nicht so doof.', 'Er hat gefragt, warum ich sammle. Mir ist nichts eingefallen. Egal! Kampf!'], 'Bo');
     if (!(await frage('Bist du bereit?', 'Bo'))) return rede('Gut, ich warte. Ich übe so lange Nachdenken. Es zieht ein bisschen hinter den Ohren.', 'Bo');
@@ -226,20 +226,20 @@ Object.assign(EREIGNIS, {
   },
   async archivRegal() { await sag('Lauter Bücher mit leeren Rücken. Jemand hat jeden Titel sauber ausradiert.'); if (!SP.flags.archiv1) { SP.flags.archiv1 = 1; await sag('Nur einer ist noch schwach zu lesen: „Das Versprechen, in fünf Seiten“. Alle fünf fehlen.'); } },
   async archivKorb() { if (SP.flags.archiv2) return sag('Radiergummikrümel. Eine erstaunliche Menge.'); SP.flags.archiv2 = 1; gib('goldsiegel', 1); await sag('Ein Korb voller Radiergummikrümel. Ganz unten klebt ein Zettel:'); await rede(['„Moorlager wird aufgelöst. Alles ins Archiv, Stufenland, hinter das dritte lachende Gesicht.“', '„Bitte leise umziehen. Danke. Die Leisen.“'], 'Zettel'); await sag('Darunter liegt ein vergessenes Goldsiegel.'); },
-  // ---------- Altried, Torfstich und das Lager der Leisen ----------
+  // ---------- Altried, Torfstich und das Leisenlager ----------
   async gloeckner() {
-    if (SP.flags.ebbe_altried) return rede(['Hörst du? Sie klingt noch nach. Im Wasser hält ein Ton länger.', 'Die Schule liegt jetzt trocken. Ich war da mal Klassensprecher. Von mir ist die Kritzelei im dritten Tisch.'], 'Glöckner Tamm');
-    if (SP.flags.kloeppel) return rede(['Das ist er! Der Klöppel! Komm, häng ihn ein. Mein Rücken macht das nicht mehr.'], 'Glöckner Tamm');
-    await rede(['Willkommen in Altried. Früher stand hier ein Dorf. Dann kam das Wasser und wollte auch dazugehören.', 'Wenn die Glocke schlägt, macht es Platz. War immer so. Frag mich nicht, warum es darauf hört.', 'Aber sie ist stumm. Ein Leiser hat den Klöppel mitgenommen. „Zu laut“, hat er geflüstert.', 'Er ist nach Westen, über den Schilfsee zum Torfstich.'], 'Glöckner Tamm'); SP.flags.glocke_tipp = 1;
+    if (SP.flags.ebbe_altried) return rede(['Hörst du? Sie klingt noch nach. Im Wasser hält ein Ton länger.', 'Die Schule liegt jetzt trocken. Ich war da mal Klassensprecher. Von mir ist die Kritzelei im dritten Tisch.'], 'Tamm');
+    if (SP.flags.kloeppel) return rede(['Das ist er! Der Klöppel! Komm, häng ihn ein. Mein Rücken macht das nicht mehr.'], 'Tamm');
+    await rede(['Willkommen in Altried. Tamm, Glöckner. Früher stand hier ein Dorf. Dann kam das Wasser und wollte auch dazugehören.', 'Wenn die Glocke schlägt, macht es Platz. War immer so. Frag mich nicht, warum es darauf hört.', 'Aber sie ist stumm. Ein Leiser hat den Klöppel mitgenommen. „Zu laut“, hat er geflüstert.', 'Er ist nach Westen, über den Schilfsee zum Torfstich.'], 'Tamm'); SP.flags.glocke_tipp = 1;
   },
   async turm() {
     if (SP.flags.ebbe_altried) return sag('Das Seil schaukelt noch ein wenig. Die Tür des Turms steht offen. Dahinter führt eine Treppe nach unten.');
     if (!SP.flags.kloeppel) return sag('Du ziehst am Seil. Die Glocke schwingt, aber kein Ton. Ihr fehlt der Klöppel.');
     if (!(await frage('Den Klöppel einhängen und läuten?'))) return;
     for (let i = 0; i < 3; i++) { ton(43, 1.6, 'triangle', 0.12); ton(55, 1.2, 'sine', 0.09); ton(62, 0.9, 'sine', 0.05); await pause(48); }
-    SP.flags.ebbe_altried = 1; betreten('altried', W.karte); await sag('Der Ton rollt über das Moor. Das Wasser zittert, und dann geht es. Ein alter Weg taucht auf.'); await rede(['Da! Der Schulweg! Unten am Wasser entlang, zur alten Schule!', 'Und die Turmtür ist auch wieder zu sehen. Der Turm geht viel weiter nach unten, als man denkt.', 'Als Kind habe ich mich nur bis zum Chor getraut. Dort hängen vier Glocken. Der Spruch in der Läutstube sagt, in welcher Reihenfolge.'], 'Glöckner Tamm');
+    SP.flags.ebbe_altried = 1; betreten('altried', W.karte); await sag('Der Ton rollt über das Moor. Das Wasser zittert, und dann geht es. Ein alter Weg taucht auf.'); await rede(['Da! Der Schulweg! Unten am Wasser entlang, zur alten Schule!', 'Und die Turmtür ist auch wieder zu sehen. Der Turm geht viel weiter nach unten, als man denkt.', 'Als Kind habe ich mich nur bis zum Chor getraut. Dort hängen vier Glocken. Der Spruch ganz oben im Turm sagt, in welcher Reihenfolge.'], 'Tamm');
   },
-  async spruch() { await sag('Ein Spruch, in den Stein gehauen und zur Hälfte bewachsen:'); await rede('„Erst ruft die Kleine, dann brummt die Dicke. Die dritte schweigt. Die letzte summt und weiß den Rest.“', 'Spruch in der Läutstube'); },
+  async spruch() { await sag('Ein Spruch, in den Stein gehauen und zur Hälfte bewachsen:'); await rede('„Erst ruft die Kleine, dann brummt die Dicke. Die dritte schweigt. Die letzte summt und weiß den Rest.“', 'Spruch'); },
   async chorglocke(x, y) {
     const nr = { '3,6': 3, '11,6': 1, '3,8': 4, '11,8': 2 }[x + ',' + y], T = { 1: ['Eine kleine goldene Glocke. Sie ruft hell und ein bisschen ungeduldig.', 79, 'triangle', 0.7], 2: ['Eine dicke, dunkle Glocke. Sie brummt so tief, dass dein Bauch mitklingt.', 38, 'triangle', 1.4], 3: ['Eine gesprungene Glocke. Du schlägst sie an. Nichts. Sie schweigt sehr gründlich.', 0], 4: ['Eine grün angelaufene Glocke. Sie summt noch weiter, als du die Hand längst weggenommen hast.', 62, 'sine', 1.6] }[nr];
     if (T[1]) ton(T[1], T[3], T[2], 0.1); await sag(T[0]); if (SP.flags.turm_chor) return; const F = W.chor || (W.chor = []); if (F[F.length - 1] === nr) return; F.push(nr);
@@ -249,15 +249,15 @@ Object.assign(EREIGNIS, {
   },
   async namenwand() {
     await sag('Eine Wand voller Namen. Tausende, dicht an dicht. Viele sind sauber wegradiert. Aber der Stein erinnert sich an die Mulden.');
-    await rede(['„Hier steht jeder Name, den wir versprochen haben zu bewahren.“', '„Solange einer ihn liest, schläft der Träger ruhig. Wird er vergessen, wacht er auf und sucht.“', '„Drei Große schlafen am tiefsten. Der im Tieflicht hält den Atem an, solange noch jemand zuhört.“'], 'Kammer der Namen');
+    await rede(['„Hier steht jeder Name, den wir versprochen haben zu bewahren.“', '„Solange einer ihn liest, schläft der Träger ruhig. Wird er vergessen, wacht er auf und sucht.“', '„Drei Große schlafen am tiefsten. Der im Tieflicht hält den Atem an, solange noch jemand zuhört.“'], 'Namenskammer');
     if (!SP.flags.namenwand) { SP.flags.namenwand = 1; ton(74, 1.2, 'sine', 0.07); await sag('Ganz unten rechts, frisch gehauen, der Staub liegt noch davor: ' + SP.name + '.'); await sag('Du warst noch nie hier.'); }
     const nr = wesenNr('Merk'); if (SP.gebunden[nr] || SP.flags.merk_turm) return; if (!(await frage('Einer der leuchtenden Namen bewegt sich. Berühren?'))) return; ton(84, 0.6, 'sine', 0.08); await sag('Der Name löst sich vom Stein, rollt sich zusammen und schaut dich an.'); const sieg = await kampf([neueKreatur(nr, 18)], { wild: true }); if (SP.gebunden[nr]) await sag('Ein Merk. Es weiß jetzt schon deinen Geburtstag.'); else if (sieg) { SP.flags.merk_turm = 1; await sag('Das Lichtlein huscht zurück an seinen Platz in der Wand.'); }
   },
   async torf() { await sag('Gestochener Torf, ordentlich gestapelt. Es riecht nach Erde und ein bisschen nach Geheimnis.'); },
   async kloeppelLeiser(f) {
-    await rede(['Psst. Das hier ist KEIN Glockenklöppel. Das ist ein sehr großer Löffel.', 'Weißt du, wie laut die ist? Man hört sie bis ganz unten. Und ganz unten soll keiner etwas hören.', 'Du willst ihn trotzdem? Dann kämpfen wir. Leise. Bitte.'], 'Ein Leiser');
-    const sieg = await kampf([neueKreatur(wesenNr('Buh'), 16), neueKreatur(wesenNr('Dong'), 17)], { name: 'Ein Leiser', geld: 560 }); if (!sieg) return;
-    SP.flags.kloeppel = 1; W.fig = W.fig.filter(g => g.id !== 'kloeppelleiser'); await rede(['Nimm ihn. Er ist sowieso schwer.', 'Aber wenn es unten wach wird, habe ich dich gewarnt. Ganz leise.'], 'Ein Leiser'); for (const t of [60, 67, 72]) { ton(t, 0.2, 'square', 0.05); await pause(6); } await sag('Du erhältst den Glockenklöppel. Er gehört nach Altried.');
+    await rede(['Psst. Das hier ist KEIN Glockenklöppel. Das ist ein sehr großer Löffel.', 'Weißt du, wie laut die ist? Man hört sie bis ganz unten. Und ganz unten soll keiner etwas hören.', 'Du willst ihn trotzdem? Dann kämpfen wir. Leise. Bitte.'], 'Eisenleiser');
+    const sieg = await kampf([neueKreatur(wesenNr('Buh'), 16), neueKreatur(wesenNr('Dong'), 17)], { name: 'Eisenleiser', geld: 560 }); if (!sieg) return;
+    SP.flags.kloeppel = 1; W.fig = W.fig.filter(g => g.id !== 'kloeppelleiser'); await rede(['Nimm ihn. Er ist sowieso schwer.', 'Aber wenn es unten wach wird, habe ich dich gewarnt. Ganz leise.'], 'Eisenleiser'); for (const t of [60, 67, 72]) { ton(t, 0.2, 'square', 0.05); await pause(6); } await sag('Du erhältst den Glockenklöppel. Er gehört nach Altried.');
   },
   async schulTafel() {
     await sag('An der Tafel steht immer derselbe Satz. Hundertmal. Jemand musste hier nachsitzen.'); await rede('„WEISST DU NOCH?“', 'Tafel'); if (!SP.flags.moorsatz) { SP.flags.moorsatz = 1; await sag('Darunter, klein und wütend: „Unser Losungswort steht jetzt an einer TAFEL. Toll gemacht, Gerold. Die Leisen.“'); }
@@ -265,10 +265,10 @@ Object.assign(EREIGNIS, {
   async schulTisch(x, y) { const t = { '5,3': 'Im Holz: „Tamm war hier.“ Daneben eine Schnecke mit Hut.', '1,3': 'Ein Tintenfass voller Moorwasser. Etwas darin blinzelt.', '3,3': 'Ein Heft, ganz aufgeweicht. Nur ein Wort ist noch zu lesen: „versprochen“.' }[x + ',' + y]; await sag(t || 'Ein Schultisch. Unter der Platte klebt ein sehr alter Kaugummi.'); },
   async schulRegal() { await sag('Schulbücher. „Wesen und wir, Klasse 3“. Das Kapitel „Unser Versprechen“ fehlt. Sauber herausgetrennt.'); },
   async lagerWache(f) {
-    await rede(['Halt. Hier ist nichts. Und wenn hier etwas wäre, bräuchtest du das Losungswort.'], 'Leiser am Tor'); const A = ['Bitte Ruhe', 'Weißt du noch?', 'Nachhall', 'Wieder gehen'], n = await wahl(A, {});
-    if (n === undefined || n === null || n < 0 || n === 3) return rede('Eine kluge Entscheidung. Auf Zehenspitzen, bitte.', 'Leiser am Tor');
-    if (n !== 1) return rede(['Falsch. Obwohl, höflich war es.', 'Das richtige Wort kennt nur, wer in Altried zur Schule ging. Und die liegt unter Wasser. Ha.'], 'Leiser am Tor');
-    SP.flags.moorwort = 1; ton(72, 0.2, 'triangle', 0.07); await rede(['...Wer hat dir... Gerold. Es war Gerold, oder?', 'Na gut. Komm rein. Aber Schuhe leise.'], 'Leiser am Tor'); W.fig = W.fig.filter(g => g.id !== 'lagerwache');
+    await rede(['Halt. Hier ist nichts. Und wenn hier etwas wäre, bräuchtest du das Losungswort.'], 'Torleiser'); const A = ['Bitte Ruhe', 'Weißt du noch?', 'Nachhall', 'Wieder gehen'], n = await wahl(A, {});
+    if (n === undefined || n === null || n < 0 || n === 3) return rede('Eine kluge Entscheidung. Auf Zehenspitzen, bitte.', 'Torleiser');
+    if (n !== 1) return rede(['Falsch. Obwohl, höflich war es.', 'Das richtige Wort kennt nur, wer in Altried zur Schule ging. Und die liegt unter Wasser. Ha.'], 'Torleiser');
+    SP.flags.moorwort = 1; ton(72, 0.2, 'triangle', 0.07); await rede(['...Wer hat dir... Gerold. Es war Gerold, oder?', 'Na gut. Komm rein. Aber Schuhe leise.'], 'Torleiser'); W.fig = W.fig.filter(g => g.id !== 'lagerwache');
   },
   async leisezelt() { await sag('Ein Zelt aus dickem Filz. Drinnen flüstert jemand im Schlaf. Selbst das Schnarchen ist geflüstert.'); },
   async feuer() { await sag('Ein blaues Feuer. Es knistert nicht. Die Leisen haben ihm wohl gut zugeredet.'); },
@@ -279,7 +279,7 @@ Object.assign(EREIGNIS, {
     const sieg = await kampf([neueKreatur(wesenNr('Wabernis'), 16), neueKreatur(wesenNr('Gruselin'), 17), neueKreatur(wesenNr('Stillmar'), 18)], { name: 'Säusel', geld: 1400, lied: 'halle' }); if (!sieg) return;
     SP.flags.moorlager = 1; gib('goldsiegel', 3); await rede(['Hm. Du bist laut. Aber du hörst auch zu. Das ist selten.', 'In der Kiste drüben liegt eine Seite, die ich nie radieren konnte. Ich habe es versucht. Dreimal.', 'Nimm sie. Und wenn du das Archiv im Stufenland findest: Klopf an. Leise.'], 'Säusel'); await sag('Säusel gibt dir 3 Goldsiegel.');
   },
-  async treppenWaechter() { await rede(['Die Treppe ins Stufenland wird gerade gezählt. Niemand darf drauf, sonst fangen sie von vorn an.', 'Komm später wieder. Bis dahin ist hier Schluss.'], 'Treppenwächter'); },
+  async treppenWaechter() { await rede(['Die Treppe ins Stufenland wird gerade gezählt. Niemand darf drauf, sonst fangen sie von vorn an.', 'Komm später wieder. Bis dahin ist hier Schluss.'], 'Treppenwart'); },
   async insel() {
     const mg = wesenNr('Moorgeweih'); if (SP.flags.moorlager && !SP.gebunden[mg] && !SP.flags.moorgeweih) {
       if (!SP.flags.insel) { SP.flags.insel = 1; } await sag('Das Licht im Schrein brennt heute höher. Der Nebel hält die Luft an.'); if (!(await frage('Etwas steht hinter dir. Umdrehen?'))) return;

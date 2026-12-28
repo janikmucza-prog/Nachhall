@@ -1,6 +1,6 @@
 'use strict';
 // ===================================================================
-// NACHHALL  -  Karte: Halle von Tausendtor: Haus der falschen Türen
+// NACHHALL  -  Karte: Halle von Tausendtor: Falsche Türen
 // Dreizehn achteckige Kuppelkammern als Wabe. Fuenf Paare: eine Kammer in Gold (das Vorbild) und ihr Spiegelbild in Silber.
 // Im Spiegelbild stimmt genau ein Ding nicht. Die Tuer, die zu diesem Ding gehoert, fuehrt weiter. Alle anderen fuehren freundlich zurueck.
 // Der Plan steht einmal da (linke Kammer), die rechte entsteht durch Umdrehen. Bild, Ablauf und Texte: js/08j_halle_sand.js
@@ -60,17 +60,17 @@ Object.assign(LOOK, {
 });
 Object.assign(INNEN_MEHR, {
   halle_sand: {
-    titel: 'Haus der falschen Türen', innen: true, musik: 'halle', z: HALLE_SAND.z, taten: HALLE_SAND.taten, netz: HALLE_SAND.netz,
-    schildtext: ['HAUS DER FALSCHEN TÜREN. Jede Kammer gibt es zweimal: einmal in Gold, einmal als Spiegelbild in Silber. Im Silber lügt genau ein Ding. Zu jedem Ding gehört eine Tür. Nimm die vom Lügner. Falsche Türen beißen nicht.'],
+    titel: 'Falsche Türen', innen: true, musik: 'halle', z: HALLE_SAND.z, taten: HALLE_SAND.taten, netz: HALLE_SAND.netz,
+    schildtext: ['FALSCHE TÜREN. Jede Kammer gibt es zweimal: einmal in Gold, einmal als Spiegelbild in Silber. Im Silber lügt genau ein Ding. Zu jedem Ding gehört eine Tür. Nimm die vom Lügner. Falsche Türen beißen nicht.'],
     marken: { φ: { item: 'starksud', n: 2, text: 'Unter einem Kissen: zwei Flaschen Starker Sud. Hier hat jemand für schlechte Zeiten gespart.' } },
     figuren: [
-      { id: 'sand_klinke', x: 22, y: 25, look: 'klinke', dir: 0, fn: 'sandKlinke', name: 'Türsteher Klinke' },
+      { id: 'sand_klinke', x: 22, y: 25, look: 'klinke', dir: 0, fn: 'sandKlinke', name: 'Klinke' },
       { id: 'sand_s1', x: 6, y: 21, look: 'spiegelkind', dir: 2, sicht: 3, name: 'Schüler Lug', kampf: { name: 'Schüler Lug', team: [['Tonkoloss', 37], ['Krüglein', 37]], geld: 1500, vor: 'Ich habe nie gelogen. Das hier ist meine zweite Lüge heute. Rechne nach!', nach: 'Na gut. Eins stimmt: Der Kaktus drüben war früher schlichter angezogen.' } },
-      { id: 'sand_s2', x: 21, y: 21, look: 'sandfrau', dir: 2, sicht: 3, name: 'Schülerin Schimmer', kampf: { name: 'Schülerin Schimmer', team: [['Leuchtan', 38], ['Laternix', 38]], geld: 1560, vor: 'Pst. Ich zähle Lampen. Eine, zwei, und du stehst mir im Licht!', nach: 'Ich komme immer nur auf zwei. Drüben waren es doch drei. Oder?' } },
-      { id: 'sand_s3', x: 13, y: 12, look: 'sandmann', dir: 3, sicht: 4, name: 'Schüler Dreher', kampf: { name: 'Schüler Dreher', team: [['Schattwolf', 38], ['Klapperzahn', 38], ['Störgeist', 39]], geld: 1620, vor: 'Hebst du die rechte Hand, hebt dein Spiegelbild die linke. Wer von euch kämpft jetzt gegen mich?', nach: 'Ihr wart beide gut. Im Spiegel dreht sich alles um. Fast alles.' } },
-      { id: 'sand_s4', x: 30, y: 7, look: 'dame', dir: 2, sicht: 3, name: 'Schülerin Docht', kampf: { name: 'Schülerin Docht', team: [['Aurelia', 39], ['Schriftwart', 39]], geld: 1680, vor: 'Hast du drüben mitgezählt? Nein? Dann zähle ich dich jetzt aus!', nach: 'Kerzen lügen nicht. Sie werden nur manchmal weniger.' } },
-      { id: 'sand_zimt', x: 9, y: 10, look: 'zimt', dir: 0, fn: 'sandZimt', name: 'Teemeister Zimt' },
-      { id: 'sand_gast', x: 5, y: 11, look: 'haendlerin', dir: 3, name: 'Verirrte Kundin', text: ['Ich wollte nur kurz Datteln kaufen und habe die falsche Tür genommen.', 'Das war vorletzten Winter. Der Tee ist sehr gut.'] },
+      { id: 'sand_s2', x: 21, y: 21, look: 'sandfrau', dir: 2, sicht: 3, name: 'Schimmer', kampf: { name: 'Schimmer', team: [['Leuchtan', 38], ['Laternix', 38]], geld: 1560, vor: 'Pst. Ich zähle Lampen. Eine, zwei, und du stehst mir im Licht!', nach: 'Ich komme immer nur auf zwei. Drüben waren es doch drei. Oder?' } },
+      { id: 'sand_s3', x: 13, y: 12, look: 'sandmann', dir: 3, sicht: 4, name: 'Dreher', kampf: { name: 'Dreher', team: [['Schattwolf', 38], ['Klapperzahn', 38], ['Störgeist', 39]], geld: 1620, vor: 'Hebst du die rechte Hand, hebt dein Spiegelbild die linke. Wer von euch kämpft jetzt gegen mich?', nach: 'Ihr wart beide gut. Im Spiegel dreht sich alles um. Fast alles.' } },
+      { id: 'sand_s4', x: 30, y: 7, look: 'dame', dir: 2, sicht: 3, name: 'Dochti', kampf: { name: 'Dochti', team: [['Aurelia', 39], ['Schriftwart', 39]], geld: 1680, vor: 'Hast du drüben mitgezählt? Nein? Dann zähle ich dich jetzt aus!', nach: 'Kerzen lügen nicht. Sie werden nur manchmal weniger.' } },
+      { id: 'sand_zimt', x: 9, y: 10, look: 'zimt', dir: 0, fn: 'sandZimt', name: 'Zimt' },
+      { id: 'sand_gast', x: 5, y: 11, look: 'haendlerin', dir: 3, name: 'Kundin', text: ['Ich wollte nur kurz Datteln kaufen und habe die falsche Tür genommen.', 'Das war vorletzten Winter. Der Tee ist sehr gut.'] },
       { id: 'spieglinde', x: 19, y: 4, look: 'spieglinde', dir: 0, fn: 'spieglinde', name: 'Spieglinde' },
       { id: 'trugspieglinde', x: 13, y: 4, look: 'spieglinde', dir: 0, fn: 'trugspieglinde', name: 'Spieglinde', nurBis: 'sandTrug' },
     ],

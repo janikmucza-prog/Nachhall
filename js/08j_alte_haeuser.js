@@ -7,7 +7,7 @@
 const { RAUM } = AR_PRUEFUNG, { Blatt, rausch2, P3, klemm, weich, hell, ding, raster, weichfeld, raumMalen, licht, dielen, schein, stell, HOLZ } = AR_PRUEFUNG.MALZEUG;
 const blatt = (b, x, y, l, w, P, v) => b.form(x - l, y - l, x + l, y + l, (a, c) => { const u = (a + 0.5 - x) * Math.cos(w) + (c + 0.5 - y) * Math.sin(w), q = (c + 0.5 - y) * Math.cos(w) - (a + 0.5 - x) * Math.sin(w), h = l * 0.44 * Math.sqrt(Math.max(0, 1 - (u / l) ** 2)) * (1 - u / l * 0.35); return Math.abs(q) < h ? tonVon(P, (v || 0.56) - q / l * 0.4 + (Math.abs(q) < 0.8 ? 0.16 : 0), a, c, 0.4) : null; });      // ein einzelnes Laubblatt
 
-// ---------- Haus an der Liane: ein geflochtener Boden, der hoch ueber dem Fluss haengt. Was unten vorbeischwimmt, holt der Alte mit Koerben herauf ----------
+// ---------- Lianenhaus: ein geflochtener Boden, der hoch ueber dem Fluss haengt. Was unten vorbeischwimmt, holt der Alte mit Koerben herauf ----------
 {
   const ST = P3('#5a3618', '#8a5a26', '#b98238', '#dcaa54', '#f2cf80', '#fdeebc'), LI = P3('#1c3018', '#2e4a20', '#4a6c2c', '#70923c', '#a0b858', '#d8de98'), LA = P3('#164838', '#24674a', '#3a8858', '#62a868', '#98cc84', '#d4ecb0'), WA = P3('#1c6474', '#2c8290', '#48a2a8', '#74c2bc', '#aee0d2', '#ecfcf0'), RO = P3('#5c1e24', '#96342e', '#cc5438', '#ec8450', '#fcbc84', '#ffe8c8'), BL = P3('#1e3050', '#2e4c78', '#4872a0', '#74a0c0', '#acd0dc', '#e8f8f8'), GE = P3('#6c4410', '#a87420', '#e0a836', '#fad25e', '#fff0a8', '#fffee0'), H = HOLZ.warm;
   const A = [204, 210, 154, 106], B = [452, 172, 66, 58], el = (K, x, y) => Math.sqrt(((x + 0.5 - K[0]) / K[2]) ** 2 + ((y + 0.5 - K[1]) / K[3]) ** 2), fluss = (y) => 424 + Math.sin(y / 74 + 0.6) * 34, wbreit = 74;
@@ -83,7 +83,7 @@ const blatt = (b, x, y, l, w, P, v) => b.form(x - l, y - l, x + l, y + l, (a, c)
   viele('Der Fang von heute: ein Hut, ein Schuh, ein Stück Zaun. Kein Fisch. Die Fische sind hier alle noch in Gebrauch.', '13,6');
 }
 
-// ---------- Die Leseschnecke: ein einziger Gang aus Buecherregalen, der sich zum Sessel hin aufrollt. Aussen ist es ein Schneckenhaus ----------
+// ---------- Leseschnecke: ein einziger Gang aus Buecherregalen, der sich zum Sessel hin aufrollt. Aussen ist es ein Schneckenhaus ----------
 {
   const H = P3('#2a1614', '#4e2a1e', '#7a4628', '#a86a38', '#d09a54', '#f4d28c'), LAEU = P3('#102c2c', '#1a4642', '#2a6658', '#4a8c6c', '#86b884', '#d4e6b0'), SCH = P3('#3c2420', '#6c4030', '#a06a48', '#cc9a6c', '#ecc89a', '#fff0d0'), GE = P3('#7a4a14', '#b87c24', '#ecb040', '#ffd868', '#fff2b0', '#fffff0'), PA = P3('#8c7458', '#bca078', '#e0c898', '#f4e4bc', '#fff8e0', '#ffffff'), BU = ['#b8443c', '#d8843c', '#e4bc50', '#5c9050', '#38807c', '#3c68a0', '#6c4c94', '#b45c80', '#e0d0b0', '#7c5038'].map(c => { const q = farbe3(c); return [hell(q, 0.42), hell(q, 0.7), q, hell(q, 1.24)]; });
   const C = [250, 318], p = 86, r0 = -10, qy = 1.1, HOCH = 32, U = Math.PI * 2;

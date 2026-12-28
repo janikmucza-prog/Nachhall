@@ -55,9 +55,9 @@
     nieser: { name: 'Nieser', fund: 1, mass: 'ein halbes Hatschi', preis: 90, text: 'Gefroren. Beim Auftauen kommt der Rest. Halt ein Taschentuch bereit.' },
     lampenzander: { name: 'Funzler', ruten: [1], cm: [30, 72], dick: 9, preis: 50, text: 'Macht vorne Licht, damit er hinten nachkommt.' },
     dunkelbarsch: { name: 'Dunkling', cm: [15, 36], dick: 14, preis: 50, text: 'Hat wunderschöne Farben. Sagt er.' },
-    haken: { name: 'Haken', fund: 1, mass: '4 cm, ziemlich krumm', preis: 90, text: 'Er hing an deinem. Am anderen Ende wundert sich jetzt auch jemand.' },
+    haken: { name: 'Haken', fund: 1, mass: '4 cm, ziemlich krumm', preis: 90, text: 'Er hing an deinem. Irgendwo wundert sich jetzt jemand.' },
     kofferfisch: { name: 'Kofferfisch', ruten: [1], cm: [25, 58], dick: 19, preis: 60, text: 'Handgepäck. Im Fundbüro wollten sie ihn nicht, er hat gezappelt.' },
-    ebbsprotte: { name: 'Ebbsprotte', cm: [9, 21], dick: 8, preis: 50, text: 'Kommt zweimal am Tag, geht zweimal am Tag. Man kann die Flut nach ihr stellen.' },
+    ebbsprotte: { name: 'Ebbsprotte', cm: [9, 21], dick: 8, preis: 50, text: 'Kommt und geht zweimal am Tag. Die Flut richtet sich nach ihr.' },
     dienstag: { name: 'Dienstag', fund: 1, mass: '24 Stunden lang', preis: 120, text: 'Ein ganzer Dienstag, kaum benutzt. Hinten klebt noch etwas Montag.' },
     duenenhecht: { name: 'Dünenhecht', ruten: [1], cm: [38, 88], dick: 7, preis: 60, text: 'Wartet seit Jahren auf die Flut. Er sieht es ihr nicht nach.' },
     wunschbarsch: { name: 'Wünschel', cm: [13, 31], dick: 13, preis: 60, zeit: 'nacht', text: 'Du hast einen Wunsch frei. Er auch. Seiner ist naheliegend.' },
@@ -67,13 +67,13 @@
     schwimmstein: { name: 'Bims', fund: 1, mass: 'faustgroß, wiegt fast nichts', preis: 120, text: 'Er geht nicht unter. Sag ihm bitte nicht, dass er ein Stein ist.' },
   };
   const RUTEN = [null,
-    { id: 'angel_rute1', name: 'Weidenrute', satz: 'Lockt die Kleinen und die Neugierigen.', text: 'Biegt sich schon, wenn ein Fisch nur an sie denkt. Damit fängt man die Kleinen.' },
-    { id: 'angel_rute2', name: 'Summrute', satz: 'Summt, wenn unten etwas Größeres kommt.', text: 'Die Schnur summt, wenn unten jemand vorbeikommt. Bei Großen summt sie tiefer.' },
-    { id: 'angel_rute3', name: 'Tiefenrute', satz: 'Reicht bis zu denen, die keiner mehr kennt.', text: 'Die Schnur reicht bis vorgestern. Dort unten stehen die, die keiner mehr kennt.' },
+    { id: 'angel_rute1', name: 'Weidenrute', satz: 'Lockt die Kleinen und die Neugierigen.', text: 'Biegt sich, wenn ein Fisch nur an sie denkt. Für die Kleinen.' },
+    { id: 'angel_rute2', name: 'Summrute', satz: 'Summt, wenn unten etwas Größeres kommt.', text: 'Summt, wenn unten jemand ist. Bei Großen summt sie tiefer.' },
+    { id: 'angel_rute3', name: 'Tiefenrute', satz: 'Reicht bis zu denen, die keiner mehr kennt.', text: 'Ihre Schnur reicht bis vorgestern. Dort stehen die ganz Großen.' },
   ];
   for (let n = 1; n < 4; n++) ITEMS[RUTEN[n].id] = { name: RUTEN[n].name, fach: 'besonderes', preis: 0, text: RUTEN[n].text };
-  ITEMS.angel_buch = { name: 'Fangbuch', fach: 'besonderes', preis: 0, text: 'Acht Seiten, acht Länder. Vorne stand einmal ein Name. Er ist ausgelaufen, bis auf ein T.' };
-  ITEMS.angel_schwimmer = { name: 'Schwimmer', fach: 'besonderes', preis: 0, text: 'Zwei Namen sind eingeritzt: Engelbert und deiner. So weiß das Wasser, wer da oben sitzt.' };
+  ITEMS.angel_buch = { name: 'Fangbuch', fach: 'besonderes', preis: 0, text: 'Acht Seiten, acht Länder. Vom Namen vorn ist nur ein T übrig.' };
+  ITEMS.angel_schwimmer = { name: 'Schwimmer', fach: 'besonderes', preis: 0, text: 'Zwei Namen stehen darauf: Engelbert und deiner.' };
   for (const id in KLEIN) { const q = KLEIN[id]; ITEMS['angel_' + id] = { name: q.name, fach: q.fund ? 'besonderes' : 'zutaten', preis: q.preis, text: q.text }; }
   const landVon = {}; for (const l of LAND_IDS) for (const id of LAENDER[l].klein) landVon[id] = l;
   const orteVon = (l) => Object.keys(ORTE).filter(o => ORTE[o][0] === l), istEs = (e, was) => !!e[2] && e[2].split(' ').includes(was);
@@ -608,7 +608,7 @@
   function zeigeRute(n) { let t = 0; return fenster({ merk: 'angelrute', zeichne() { t++; ctx.fillStyle = 'rgba(30,16,12,0.4)'; ctx.fillRect(0, 0, 240, 160); kasten(36, 34, 168, 78); ctx.drawImage(ruteBild(n), 42, 40, 64, 64); tx(RUTEN[n].name, 112, 42, { fett: true, g: 9, c: TINTE }); umbruch(RUTEN[n].text, 86, 7).slice(0, 5).forEach((z, q) => tx(z, 112, 56 + q * 9.5, { g: 7, c: TINTE2 })); }, tipp() { if (t > 15) { klick(); this.fertig(); } }, taste(k) { if (t > 15 && (k === 'a' || k === 'b')) { klick(); this.fertig(); } } }); }
   const alleTexte = (f) => [].concat(f.text || (f.kampf && f.kampf.nach) || []);
   async function fischer(f) {
-    const N = stand().name ? 'Fischer Engelbert' : 'Fischer am Steg', a = stand();
+    const N = stand().name ? 'Engelbert' : 'Fischer', a = stand();
     if (!hat(1)) {
       await rede(alleTexte(f), N); await rede(['Seitdem angle ich gar nicht mehr. Ich stelle morgens den Eimer hin und warte auf Kundschaft.'], N); ton(55, 0.16, 'sine', 0.09); await sag('Platsch. Ein Plansch schaut über den Stegrand, sucht sich etwas aus, legt eine Muschel hin und nickt.');
       await rede(['Siehst du? Stammkunde.', 'Meine Rute steht jetzt nur noch im Weg. Nimm du sie. Weide, selbst gebogen. Beim ersten Mal hat sie zurückgebogen.'], N); await bekommen(1);
@@ -617,17 +617,17 @@
       await sag('Du steckst das Fangbuch ein. Es liegt im Beutel unter Besonderes.'); return sag('Wo ab und zu etwas aus dem Wasser springt, kannst du angeln: hinstellen, A drücken, fertig. Hier am Fluss zum Beispiel.');
     }
     const n = vollZahl(); if (n === SEITEN8 && !a.name) {
-      await sag('Du schlägst das Buch auf und hältst es ihm hin. Acht Seiten, acht Buchstaben.'); await rede(['E. N. G. E. L... Moment. B, E, R. Und hinten mein T!', 'Engelbert. ENGELBERT! Das bin ja ich!', 'Und ich dachte die ganzen Jahre, es hätte etwas mit Angeln zu tun.'], N); a.name = 1; f.name = 'Fischer Engelbert'; await klaenge([60, 64, 67, 72, 76, 79], 0.6, 'triangle', 9);
-      await sag('Er sagt ihn noch einmal leise, dann laut, dann zum Fluss. Drüben legt der Plansch zwei Muscheln hin.'); await rede(['Hier. Mein allererster Schwimmer. Den habe ich nie weggegeben, weil mein Name draufsteht. Ich konnte nur nicht mehr lesen, dass es meiner ist.', 'Warte. ...So. Jetzt steht deiner darunter. Dann weiß das Wasser, dass wir zusammengehören.'], 'Fischer Engelbert'); gib('angel_schwimmer', 1); ton(79, 0.3, 'square', 0.05);
+      await sag('Du schlägst das Buch auf und hältst es ihm hin. Acht Seiten, acht Buchstaben.'); await rede(['E. N. G. E. L... Moment. B, E, R. Und hinten mein T!', 'Engelbert. ENGELBERT! Das bin ja ich!', 'Und ich dachte die ganzen Jahre, es hätte etwas mit Angeln zu tun.'], N); a.name = 1; f.name = 'Engelbert'; await klaenge([60, 64, 67, 72, 76, 79], 0.6, 'triangle', 9);
+      await sag('Er sagt ihn noch einmal leise, dann laut, dann zum Fluss. Drüben legt der Plansch zwei Muscheln hin.'); await rede(['Hier. Mein allererster Schwimmer. Den habe ich nie weggegeben, weil mein Name draufsteht. Ich konnte nur nicht mehr lesen, dass es meiner ist.', 'Warte. ...So. Jetzt steht deiner darunter. Dann weiß das Wasser, dass wir zusammengehören.'], 'Engelbert'); gib('angel_schwimmer', 1); ton(79, 0.3, 'square', 0.05);
       return sag('Du bekommst den Schwimmer mit den zwei Namen. Er schwimmt ab jetzt an jeder Rute: Deine Serie wächst doppelt so schnell, und die Schnur verzeiht mehr.');
     }
-    if (a.name) return rede([['Engelbert mein Name. Entschuldige, ich sage das heute jedem.', 'Meine Frau nennt mich jetzt auch so. Vorher hat sie immer „Du da“ gesagt. Vierzig Jahre. Ich dachte, das wäre ein Kosename.'], ['Der Plansch hat jetzt auch einen Namen. Kundschaft. Er hört darauf.', 'Engelbert. Es passt mir noch. Ich hatte Angst, es wäre eingelaufen.']][zufall(2)], 'Fischer Engelbert');
+    if (a.name) return rede([['Engelbert mein Name. Entschuldige, ich sage das heute jedem.', 'Meine Frau nennt mich jetzt auch so. Vorher hat sie immer „Du da“ gesagt. Vierzig Jahre. Ich dachte, das wäre ein Kosename.'], ['Der Plansch hat jetzt auch einen Namen. Kundschaft. Er hört darauf.', 'Engelbert. Es passt mir noch. Ich hatte Angst, es wäre eingelaufen.']][zufall(2)], 'Engelbert');
     const z = a.b.muschel && !a.muschel; if (z) { a.muschel = 1; await rede(['Eine von den blanken! Aus dem Wasser gezogen? Dann zahlt er da unten auch.', 'Ich bin nicht der Einzige. Das muss ich erst mal verdauen.'], N); }
     if (n) return rede(['Zeig mal her. „' + muster() + '“', n < 4 ? 'Doch. Doch, das bin ich. Hinten das T, das erkenne ich sofort.' : n < 6 ? 'Es liegt mir auf der Zunge. Da liegt es seit Jahren. Sag nichts!' : 'Gleich habe ich es. Oder du. Einer von uns hat es gleich.'], N);
     if (!z) return rede([['Und, beißt etwas? Bei mir beißt nur die Kundschaft.', 'Wenn eine Seite voll ist, zeig sie mir. Vielleicht kommt mir etwas bekannt vor.'], ['Nicht zu straff und nicht zu locker. Das hat mir jemand beigebracht. Ich hoffe, ich war es selbst.', 'Und bleib stehen, wo es gut läuft. Das Wasser merkt sich, wer nett war.']][zufall(2)], N);
   }
   async function tjark(f) {
-    const N = 'Eisfischer Tjark', a = stand(); if (!hat(2)) {
+    const N = 'Tjark', a = stand(); if (!hat(2)) {
       await rede(alleTexte(f), N); if (!hat(1)) return rede(['Hast du überhaupt schon mal geangelt? In Lianenfurt steht einer am Steg, der gibt seine Rute her.', 'Fang damit an. Mit etwas, das nicht lacht.'], N);
       await rede(['Seit Wochen geht das so. Kaum packe ich ein, lacht es da unten.', 'Ich habe extra diese Rute gebaut. Die Schnur summt, wenn einer kommt. Jetzt summt sie. Und er lacht. Zweistimmig!'], N); await rede(['Nimm du sie. Vor mir hat er die Achtung verloren.', 'Die Löcher mit den Deckeln sind von mir, vier Stück, alle am Ufer. Danach bitte wieder zumachen. Ich bin in jedes schon mal hineingefallen.'], N); return bekommen(2);
     }
@@ -636,7 +636,7 @@
     return rede(['Pssst. Hörst du? Da. Schon wieder.', 'Vier Deckel, alle vom Ufer aus zu erreichen. Hol ihn mir hoch, ich will nur wissen, worüber.'], N);
   }
   async function stegAngler(f) {
-    const N = 'Angler auf dem Steg', a = stand(); if (hat(3)) return rede([['Heute ist Dienstag. Den ganzen Tag schon.', 'Ich bin beim Nachmittag. Es regnet ein bisschen darin. Schön.'], ['Pssst. Ich habe frei.', 'Wenn da unten ein Sonntag schwimmt: Den darfst du behalten. Die sind immer so schnell vorbei.']][zufall(2)], N);
+    const N = 'Stegangler', a = stand(); if (hat(3)) return rede([['Heute ist Dienstag. Den ganzen Tag schon.', 'Ich bin beim Nachmittag. Es regnet ein bisschen darin. Schön.'], ['Pssst. Ich habe frei.', 'Wenn da unten ein Sonntag schwimmt: Den darfst du behalten. Die sind immer so schnell vorbei.']][zufall(2)], N);
     if (a.dienstag === 1 && SP.beutel.angel_dienstag) {
       await rede(['Das ist er. Ein ganzer Dienstag. Und kaum benutzt.'], N); gib('angel_dienstag', -1); a.dienstag = 2; await sag('Er trocknet ihn am Ärmel ab, klappt ihn auf und setzt sich hinein wie in einen Liegestuhl.');
       await rede(['Ich habe seit dem Frühjahr keinen freien Tag gehabt. Jetzt habe ich einen, da schreibt mir keiner etwas hinein.', 'Die Rute brauche ich heute also nicht. Nimm sie. Sie war mir immer zu lang, sie reicht bis vorgestern.', 'Da unten stehen die Großen. Die wissen noch gar nicht, dass sie keiner mehr kennt.'], N); return bekommen(3);
@@ -655,8 +655,8 @@
   function geberRede(f) {
     if (!SP || !SP.team.length || !W || K) return null; const o = W.karte.id, frei2 = f.fn !== 'aufgabe' && !(f.kampf && !fl('k_' + f.id));
     if (o === 'lianenfurt' && f.id === ENGEL) return () => fischer(f); if (!frei2) return null; if (o === 'eisspiegel' && f.id === TJARK) return () => tjark(f); if (o === 'fundhafen' && f.id === STEG) return () => stegAngler(f); if (!hat(1)) return null;
-    if (o === 'unterfluss' && f.id === DUNKEL) return () => hinweis(f, 'Angler im Dunkeln', hat(2) || hat(3) ? ['Gestern hatte ich etwas sehr Langes dran. Hinten habe ich noch gezogen, da war es vorne schon wieder weg.'] : ['Manchmal ist da etwas sehr Langes. Mit der Weide kriegst du es nicht. Da lacht es nur, und das ist kein schöner Klang im Dunkeln.'], (w) => hat(2) || hat(3) ? ['Es liegt gern, wo das Wasser ganz glatt ist. Ich sehe es nicht, ich höre es: Da plätschert nichts.', 'Heute plätschert nichts ungefähr ' + w + '. Morgen ist es woanders still.'] : []);
-    if (o === 'quallenbucht' && f.id === GLAS) return () => hinweis(f, 'Quallenfischer Glas', ['Und zwischen den Quallen zieht auch noch so ein Langer umher. Wo der liegt, hüpft gar nichts mehr. Spiegelglatt. Unheimlich.'], (w) => hat(2) || hat(3) ? ['Heute liegt er ungefähr ' + w + ' von hier. Ich schaue da nicht hin. Schau du.'] : ['Aber mit so einer Weidenrute? Nein. Es müsste eine sein, die summt.']); return null;
+    if (o === 'unterfluss' && f.id === DUNKEL) return () => hinweis(f, 'Dunkelangler', hat(2) || hat(3) ? ['Gestern hatte ich etwas sehr Langes dran. Hinten habe ich noch gezogen, da war es vorne schon wieder weg.'] : ['Manchmal ist da etwas sehr Langes. Mit der Weide kriegst du es nicht. Da lacht es nur, und das ist kein schöner Klang im Dunkeln.'], (w) => hat(2) || hat(3) ? ['Es liegt gern, wo das Wasser ganz glatt ist. Ich sehe es nicht, ich höre es: Da plätschert nichts.', 'Heute plätschert nichts ungefähr ' + w + '. Morgen ist es woanders still.'] : []);
+    if (o === 'quallenbucht' && f.id === GLAS) return () => hinweis(f, 'Glas', ['Und zwischen den Quallen zieht auch noch so ein Langer umher. Wo der liegt, hüpft gar nichts mehr. Spiegelglatt. Unheimlich.'], (w) => hat(2) || hat(3) ? ['Heute liegt er ungefähr ' + w + ' von hier. Ich schaue da nicht hin. Schau du.'] : ['Aber mit so einer Weidenrute? Nein. Es müsste eine sein, die summt.']); return null;
   }
   function geberZeichen(f) {                         // '?' hat etwas für dich, '!' wartet auf dich
     const o = W && W.karte && W.karte.id; if (!SP || !SP.team.length) return ''; const a = SP.angel || {}; if (o === 'lianenfurt' && f.id === ENGEL) return !hat(1) ? '?' : vollZahl() === SEITEN8 && !a.name ? '!' : ''; if (f.kampf && !fl('k_' + f.id)) return '';
@@ -695,7 +695,7 @@
     const tag = tagNr(); W.angelTag = tag; W.dinge = (W.dinge || []).filter(d => !d.angelstelle).concat(stellen(id).map(([x, y], i) => ({ angelstelle: 1, x: -1, y: -1, px: x * 16, py: y * 16 + 3, flach: 1, male: () => W.karte.id !== id ? null : spiegelBild(Math.floor(((bildNr + i * 41) % 192) / 8)) })));
   }
   { const alt = betreten; betreten = function (id, k) {
-    alt(id, k); if (KARTEN[id] !== k) return; if (id === 'lianenfurt' && SP.angel && SP.angel.name) for (const f of W.fig) if (f.id === ENGEL) f.name = 'Fischer Engelbert'; const q = ORTE[id]; if (!q) return; SPRUNG.t = 0; SPRUNG.naechster = 90 + zufall(90);
+    alt(id, k); if (KARTEN[id] !== k) return; if (id === 'lianenfurt' && SP.angel && SP.angel.name) for (const f of W.fig) if (f.id === ENGEL) f.name = 'Engelbert'; const q = ORTE[id]; if (!q) return; SPRUNG.t = 0; SPRUNG.naechster = 90 + zufall(90);
     W.dinge = (W.dinge || []).concat(sprungDing({ id, art: q[1], deckel: q[2] && q[2].deckel })); if (q[2] && q[2].deckel) for (const p of q[2].deckel) { const [x, y] = p.split(',').map(Number); W.dinge.push({ angeldeckel: p, x: -1, y: -1, px: x * 16 + 3, py: y * 16 + 4, flach: 1, male: () => (W.angelt && W.s.x + DX[W.s.dir] === x && W.s.y + DY[W.s.dir] === y) || (SPRUNG.t >= SPRUNG.naechster && SPRUNG.x === x && SPRUNG.y === y && SPRUNG.t - SPRUNG.naechster < 44) ? null : deckelBild(0) }); }
     if (STELLE.orte.includes(id)) stellenDinge(id);
   }; }

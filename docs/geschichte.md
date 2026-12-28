@@ -24,7 +24,7 @@ Beben nach dem ersten Hallenzeichen, drei Horchsteine an den Randorten, Tempelta
 
 - Moosgarten: Ton suchen, Töne und Balken zeigen die Nähe.
 - Flussaue: linke Fußspuren zum Bau des Nagwitz, zugreifen oder warten.
-- Verwachsener Pfad: Weg finden, ohne das hohe Gras zu berühren.
+- Rankenpfad: Weg finden, ohne das hohe Gras zu berühren.
 
 ## Nebelmoor
 
@@ -32,7 +32,7 @@ Drei verlorene Namen: Gerold (Irrweg), Edda (Angel am Schilfsee), Linde (Graben 
 
 ## Stufenland
 
-Drei lachende Gesichter kennen je einen Teil eines Witzes (`lach1` Spiegelhof, `lach2` Windgrat, `lach3` Drehscheibenhof). Das dritte führt ins Archiv der Leisen: Bo hat sich ihnen angeschlossen (`rivale` 1 kommt mit, 2 geht seinen Weg), Seite 3 (`seite3`), Pointe im Zettelkasten (`pointe`). Im Tempel auf dem Rückgrat bekommt Gebirgon das Ende erzählt (`stufen_fertig`). Danach wackeln keine Treppen mehr und der Weg nach unten ist offen. Halle: Granita, Standzeichen.
+Drei lachende Gesichter kennen je einen Teil eines Witzes (`lach1` Spiegelhof, `lach2` Windgrat, `lach3` Drehscheibenhof). Das dritte führt ins Leisenarchiv: Bo hat sich ihnen angeschlossen (`rivale` 1 kommt mit, 2 geht seinen Weg), Seite 3 (`seite3`), Pointe im Zettelkasten (`pointe`). Im Tempel auf dem Rückgrat bekommt Gebirgon das Ende erzählt (`stufen_fertig`). Danach wackeln keine Treppen mehr und der Weg nach unten ist offen. Halle: Granita, Standzeichen.
 
 ## Tieflicht
 
@@ -54,6 +54,6 @@ Eintrag in `AUFGABEN`: `geber` (Karte, Figur), optional `an` (Empfänger), `ab` 
 
 Geheime Orte (`KARTEN_ORTE` mit Art `geheim`) erscheinen erst nach dem ersten Besuch auf der Karte, zum Beispiel Alte Lichtung und Insel im Nebel (siehe `docs/biotope.md`). 80 Aufgaben insgesamt.
 
-Liegen Dinge an mehreren Orten, zählt der Text sie nach einem Doppelpunkt auf, in derselben Reihenfolge wie in `dinge`: „Finde drei Funken: im Irrweg, in Altried und im Lager der Leisen.“ Sobald ein Teil gefunden ist, macht `sammelText` daraus von allein „Noch offen: …“. Was für alle Orte gilt, steht vor dem Doppelpunkt („in der Großen Mühle: im Radkeller, …“), sonst fällt es weg, sobald der letzte Ort gefunden ist. Wer selbst zählt, nimmt `nochOffen([[gefunden, 'im Irrweg'], …])` aus `js/08b_geschichte.js`. Ob jedes Ding zu sehen ist, sagt `tools/sichttest.py`, die Ortslisten prüft Abschnitt `MC`.
+Liegen Dinge an mehreren Orten, zählt der Text sie nach einem Doppelpunkt auf, in derselben Reihenfolge wie in `dinge`: „Finde drei Funken: im Irrweg, in Altried und im Leisenlager.“ Sobald ein Teil gefunden ist, macht `sammelText` daraus von allein „Noch offen: …“. Was für alle Orte gilt, steht vor dem Doppelpunkt („in der Großen Mühle: im Radkeller, …“), sonst fällt es weg, sobald der letzte Ort gefunden ist. Wer selbst zählt, nimmt `nochOffen([[gefunden, 'im Irrweg'], …])` aus `js/08b_geschichte.js`. Ob jedes Ding zu sehen ist, sagt `tools/sichttest.py`, die Ortslisten prüft Abschnitt `MC`.
 
 Prüfen: `python3 tools/schnelltest.py V Q W` spielt Geschichte, alle Aufgaben, Stufenland, Tieflicht, Splitterküste und alle drei Enden durch. Braucht eine Aufgabe Zwischenschritte vor Ort, bekommt Abschnitt Q dafür eine Zeile `if (q.id === '…')`: hingehen, ansprechen oder drücken, nicht bloß die Flagge setzen.

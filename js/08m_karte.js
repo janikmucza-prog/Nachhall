@@ -36,7 +36,7 @@ const WEG_RIEGEL = {
   gezeiten: [['fundhafen'], 'Im Gezeitenbecken drehst du wieder an den Rädern.'], inselkette: [['leuchtturm'], 'Auf der Inselkette geht es durch die Splitter.'],
   schneckenmoor: [['tropfstein'], 'Im Schneckenmoor läufst du der Schnecke nach.'], quallenbucht: [['leuchtturm'], 'In der Quallenbucht hüpfst du von Qualle zu Qualle.'],
   alterkanal: [['scheuchenfeld'], 'Am Alten Kanal helfen vielleicht die Kurbeln.'], lavafurt: [['hammerglut'], 'An der Lavafurt springst du über die Trittsteine.'],
-  krater1: [['krater2'], 'Im Außenring hören die Säulen auf die Glutschalen.'], krater2: [['krater3'], 'Im Einsturz hören die Säulen auf die Glutschalen.'], krater3: [['krater4'], 'In der Säulenhalle helfen dir die Glutschalen.'],
+  krater1: [['krater2'], 'Im Kraterring hören die Säulen auf die Glutschalen.'], krater2: [['krater3'], 'Im Einsturz hören die Säulen auf die Glutschalen.'], krater3: [['krater4'], 'In der Säulenhalle helfen dir die Glutschalen.'],
 };
 const kartenGeheim = (id) => KARTEN_ORTE[id][2] === 'geheim' && !warIn(id);
 

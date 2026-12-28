@@ -22,7 +22,7 @@ const FREIE_SICHT = {
     return Object.assign({}, o, { y: o.y - neben, t: o.t + (bleibt ? tiefer : 9999), s: bleibt && o.s ? [o.s[0], o.s[1] + tiefer, ...o.s.slice(2)] : null });
   };
 }
-// Der Funke aus „Das sechzehnte Licht“ geht nachts wirklich nicht aus: ein warmer Schein über dem Dunkel und dem Nebel
+// Der Funke aus „Licht Nummer 16“ geht nachts wirklich nicht aus: ein warmer Schein über dem Dunkel und dem Nebel
 { const alt = zeichneStimmung; zeichneStimmung = function (k, kx, ky, dunkel) {
   alt(k, kx, ky, dunkel); if (dunkel <= 0.05) return;
   for (const e of k.extras || []) if (e.bild === 'funke') { const x = e.x * 16 + 8 - kx / 2, y = e.y * 16 + 7 - ky / 2; if (x < -30 || y < -30 || x > 270 || y > 190) continue;

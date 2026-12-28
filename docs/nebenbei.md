@@ -4,7 +4,7 @@ Alles hier ist freiwillig. Für die Geschichte ist nichts davon nötig.
 
 ## Angeln (`js/08l_angeln.js`)
 
-Geangelt wird nur in echtem Wasser: keine Wolken, keine Lava, keine Luftspiegelungen. Deshalb hat das Stufenland kein Angelgewässer, im Aschenland gibt es nur das Meer am Aschenstrand, und Siebenbrunn fehlt (sechs der sieben Wasser dort sind Sand, das echte gehört zur Aufgabe „Sechs sind schüchtern“). Von 94 Karten mit Wasserzeichen sind 18 Gewässer dabei (`ORTE`), überall sonst bleibt alles, wie es war. Der Steg im Schilfsee mit seiner Geschichte (`EREIGNIS.angeln`) ist unberührt.
+Geangelt wird nur in echtem Wasser: keine Wolken, keine Lava, keine Luftspiegelungen. Deshalb hat das Stufenland kein Angelgewässer, im Aschenland gibt es nur das Meer am Aschenstrand, und Siebenbrunn fehlt (sechs der sieben Wasser dort sind Sand, das echte gehört zur Aufgabe „Sechs Schüchterne“). Von 94 Karten mit Wasserzeichen sind 18 Gewässer dabei (`ORTE`), überall sonst bleibt alles, wie es war. Der Steg im Schilfsee mit seiner Geschichte (`EREIGNIS.angeln`) ist unberührt.
 
 ### Bedienung
 Vor das Wasser stellen, A drücken, Rute wählen. Beim Biss (Ausrufezeichen, Ton) A drücken und halten: Halten zieht, Loslassen gibt nach. Die Schnur soll im grünen Bereich bleiben, bis der Fisch am Ufer ist. Wer nur hält, dem reißt sie. Einholen (B) kostet vor dem Biss nichts, danach endet die Serie. Der Schwimmer landet da, wo man ihn sieht (`landung`), die Leiste liegt oben oder unten, je nachdem, wo sie nichts verdeckt (`leisteOben`). Verdecken Dach oder Baum das ganze Wasser oder steht man unter einem Eisloch, sagt das ein Satz, und es wird nicht geangelt. Etwa sieben von zehn Bissen sind Wesen, dann folgt ein normaler wilder Kampf. Der Rest sind kleine Fische (20 %) und Fundstücke (10 %).
@@ -12,9 +12,9 @@ Vor das Wasser stellen, A drücken, Rute wählen. Beim Biss (Ausrufezeichen, Ton
 ### Die drei Ruten
 | Rute | Von wem | Wofür |
 |---|---|---|
-| Weidenrute (`angel_rute1`) | Fischer am Steg, Lianenfurt, sobald man eine Kreatur hat. Dazu das Fangbuch | kleine und häufige Wesen. Nie stärker als das eigene Team minus zwei Level (Entwicklungsstufen zählen vor), in Lianenfurt Lv 3 bis 5 |
-| Summrute (`angel_rute2`) | Eisfischer Tjark, Eisspiegel, wenn man die Weidenrute hat | größere, dazu Lagunix an stillen Stellen |
-| Tiefenrute (`angel_rute3`) | Angler auf dem Steg, Fundhafen. Er will dafür einen Dienstag, der mit jeder Rute an der Splitterküste beißt, im Fundhafen mit der Summrute am ehesten. Wer schon einen hat, gibt ihn gleich ab | die Großen und die besonderen Fänge |
+| Weidenrute (`angel_rute1`) | Fischer, Lianenfurt, sobald man eine Kreatur hat. Dazu das Fangbuch | kleine und häufige Wesen. Nie stärker als das eigene Team minus zwei Level (Entwicklungsstufen zählen vor), in Lianenfurt Lv 3 bis 5 |
+| Summrute (`angel_rute2`) | Tjark, Eisspiegel, wenn man die Weidenrute hat | größere, dazu Lagunix an stillen Stellen |
+| Tiefenrute (`angel_rute3`) | Stegangler, Fundhafen. Er will dafür einen Dienstag, der mit jeder Rute an der Splitterküste beißt, im Fundhafen mit der Summrute am ehesten. Wer schon einen hat, gibt ihn gleich ab | die Großen und die besonderen Fänge |
 
 ### Was beißt, je Rute und Land
 Anteil an allen Würfen, gemessen mit je 40.000 Würfen, halb Tag, halb Nacht, Serie 0 bis 5. „nachts“ und „tags“ heißt: dann dreimal so gern. „selten“ wird mit der Serie häufiger. **Fett** kommt nirgends sonst wild vor, nur durch Entwicklung.
@@ -47,7 +47,7 @@ Namen sind ein Wort mit höchstens 12 Zeichen, der Witz steht im Text. Die Fisch
 
 ### Serie, Glanz und stille Stellen
 - **Serie:** Wer am selben Fleck stehen bleibt und nichts entwischen lässt, sammelt bis 10. Seltene Wesen werden damit häufiger, Glanz auch: Serie 0 1 zu 8192, Serie 5 etwa 1 zu 745, Serie 10 etwa 1 zu 390.
-- **Stille Stellen:** Im Unterfluss und in der Quallenbucht liegt das Wasser an jedem Spieltag an sechs Uferstellen spiegelglatt. Dort beißt mit Summrute oder Tiefenrute bei jedem zweiten Wurf Lagunix. Der Angler im Dunkeln und Quallenfischer Glas sagen, wie weit es bis zur nächsten ist.
+- **Stille Stellen:** Im Unterfluss und in der Quallenbucht liegt das Wasser an jedem Spieltag an sechs Uferstellen spiegelglatt. Dort beißt mit Summrute oder Tiefenrute bei jedem zweiten Wurf Lagunix. Der Dunkelangler und Glas sagen, wie weit es bis zur nächsten ist.
 
 ### Fangbuch und Belohnung
 Acht Seiten, eine je Land. Die drei Funde einer Seite bringen ein Silbersiegel, die volle Seite den Lohn des Landes und einen Buchstaben. Dem Fischer fehlt sein Name, nur das T ist ihm geblieben. Mit allen acht Seiten heißt er wieder Engelbert und gibt seinen Schwimmer her: Die Serie wächst doppelt so schnell, und die Schnur verzeiht mehr.
@@ -159,13 +159,13 @@ Als Fisch zählt jeder Gegenstand mit `fach: 'zutaten'` aus `js/08l_angeln.js`. 
 | Rußheim | Aschenland | (2, 17), 3 Plätze; (30, 21), 3 Plätze |
 | Hammerglut | Aschenland | (4, 25), 2 Plätze; (13, 27), 3 Plätze |
 
-Das Moorlager hat kein Beet, es ist das Lager der Leisen und kein Dorf. Neue Orte kommen in `ORTE`: Kennung der Karte, Land, dann je Beet `[x, y, Plätze, Rahmen, [was beim ersten Besuch wächst]]`. Rahmen stehen in `LANDART`. `BE` prüft für jedes Tor der Karte, dass kein Feld abgeschnitten wird, und für alle Orte, dass keine feste Runde (`f.gang`) durch ein Beet führt oder darin hält. Leute auf festen Runden fragen `frei()` nicht, deshalb muss das Beet ausweichen.
+Das Moorlager hat kein Beet, es ist das Leisenlager und kein Dorf. Neue Orte kommen in `ORTE`: Kennung der Karte, Land, dann je Beet `[x, y, Plätze, Rahmen, [was beim ersten Besuch wächst]]`. Rahmen stehen in `LANDART`. `BE` prüft für jedes Tor der Karte, dass kein Feld abgeschnitten wird, und für alle Orte, dass keine feste Runde (`f.gang`) durch ein Beet führt oder darin hält. Leute auf festen Runden fragen `frei()` nicht, deshalb muss das Beet ausweichen.
 
 ### Woher Saat kommt
-Alle Krämer: in den alten Ländern als dritter Punkt „Saatgut", bei den acht Krämern der vier späten Länder (`handel` in Karten `kraemer_*`) am Ende der Warenliste. Es gibt immer die Sorten des Landes, dazu Rubisaat und Mimsaat. Beim Verkaufen bringt Saat nur ein Zehntel. Saat kommt außerdem von jeder Ernte, von der Gärtnerin an den Wurzeln in Wurzelheim (führt ein und hilft höchstens einmal am Spieltag aus, wenn gar keine Saat mehr da ist; dann steht sie immer draußen) und von den Aufgaben. Andere Dateien geben sie mit `gib('saat_<kennung>', n)`.
+Alle Krämer: in den alten Ländern als dritter Punkt „Saatgut", bei den acht Krämern der vier späten Länder (`handel` in Karten `kraemer_*`) am Ende der Warenliste. Es gibt immer die Sorten des Landes, dazu Rubisaat und Mimsaat. Beim Verkaufen bringt Saat nur ein Zehntel. Saat kommt außerdem von jeder Ernte, von der Gärtnerin in Wurzelheim (führt ein und hilft höchstens einmal am Spieltag aus, wenn gar keine Saat mehr da ist; dann steht sie immer draußen) und von den Aufgaben. Andere Dateien geben sie mit `gib('saat_<kennung>', n)`.
 
 ### Aufgaben
-- **Die dritte Zutat** (`suppe`, erste Hälfte): Der Koch vor dem Rasthaus in Lianenfurt hat eine Zutat seiner Suppe vergessen. Es ist die Mimbeere, die gegen das Vergessen hilft.
+- **Die dritte Zutat** (`suppe`, erste Hälfte): Der Koch in Lianenfurt hat eine Zutat seiner Suppe vergessen. Es ist die Mimbeere, die gegen das Vergessen hilft.
 - **Die Nixbeere** (`kraut`, zweite Hälfte): Gärtner Hut im Pilzgarten hat eine Saat, auf der nichts steht. Sie blüht erst, wenn man ihr einen Namen gibt. Er steht in `SP.beete.name` und gilt danach überall: Aus „Lotte" werden Lotte, Lottesaat und Lottekuchen, eine Endung „beere" fällt bei Saat und Kuchen weg.
 
 ### Spielstand

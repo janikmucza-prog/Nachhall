@@ -7,7 +7,7 @@ const CHRONIK_TEXT = INHALT.chronik;
 const TINTE = '#3a2618', TINTE2 = '#7a5a3a', HELL = '#fdf0d0', DUNKEL = '#1c0f0a';
 function mb(c, x, y) { ctx.drawImage(c, x, y, c.width / 2, c.height / 2); }                  // Bild in feinen Punkten
 function mt(s, x, y, o) { tx(s, x, y, Object.assign({ c: HELL, schatten: DUNKEL }, o)); }    // heller Text auf Holz und Leder
-// Langer Ortsname auf schmalem Platz: erst nur der Teil nach dem Komma (Das Schlafzimmer, Vorzimmer), sonst kleiner, notfalls in zwei Zeilen
+// Langer Ortsname auf schmalem Platz: erst nur der Teil nach dem Komma (Schlafzimmer), sonst kleiner, notfalls in zwei Zeilen
 function ortsZeilen(s, w, g) { if (breite(s, g) > w && s.includes(', ')) { s = s.slice(s.indexOf(', ') + 2); s = s[0].toUpperCase() + s.slice(1); } return breite(s, g) <= w ? [s] : umbruch(s, w, g - 1); }
 function passend(s, w, g) { if (breite(s, g) <= w) return s; while (s.length > 1 && breite(s + '.', g) > w) s = s.slice(0, -1); return s + '.'; }
 function goldRahmen(x, y, w, h) { const p = (a, b, c, d, f) => { ctx.fillStyle = f; ctx.fillRect(a, b, c, d); }; for (const [e, f] of [[0, '#3a1e10'], [0.5, '#ffe49a'], [1, '#e0a83e'], [1.5, '#7a4a18']]) { p(x + e, y + e, w - 2 * e, 0.5, f); p(x + e, y + h - e - 0.5, w - 2 * e, 0.5, f); p(x + e, y + e, 0.5, h - 2 * e, f); p(x + w - e - 0.5, y + e, 0.5, h - 2 * e, f); } }
@@ -244,12 +244,12 @@ const WEGKUENSTE = [
 const typIst = (w, ...T) => T.includes(w.t1) || T.includes(w.t2);
 // Die acht Stimmen des alten Liedes. Mit biotop: Hueter einer Halle, davon gibt es genau einen je Biotop. Ohne: Meister, die nur eine Wegkunst lehren
 const STIMMEN = [
-  { name: 'Wimmelzeichen', biotop: 'Grünwirr', bild: 0, wer: 'Imme', look: 'imme', ort: 'Blätterdach', karte: 'blaetterdach', vers: 'Links gähnt, rechts lacht, die Mitte wacht,', wo: 'Imme wartet in der Halle von Blätterdach.' },
+  { name: 'Wimmelzeichen', biotop: 'Grünwirr', bild: 0, wer: 'Imme', look: 'imme', ort: 'Blätterdach', karte: 'blaetterdach', vers: 'Links gähnt, rechts lacht, die Mitte wacht,', wo: 'Imme wartet in ihrer Halle in Blätterdach.' },
   { flag: 'zeichen_kraft', wer: 'Berta Baumstark', look: 'baeuerin', ort: 'Wurzelheim', karte: 'wurzelheim', vers: 'drei haben zusammen das Feuer bewacht.', wo: 'Berta Baumstark hat in Wurzelheim ihre Ringstube aufgeschlossen, im Süden des Dorfs. Sie lehrt den Wuchtstoß.' },
-  { flag: 'zeichen_flut', wer: 'Rohrbert', look: 'koch', ort: 'Lianenfurt', karte: 'lianenfurt', vers: 'Der Erste trug Wurzeln, der Zweite trug Stein,', wo: 'In Lianenfurt, unten rechts, tropft es bei Rohrbert in der Werkstatt der hundert Rohre. Er lehrt den Schwimmritt.' },
+  { flag: 'zeichen_flut', wer: 'Rohrbert', look: 'koch', ort: 'Lianenfurt', karte: 'lianenfurt', vers: 'Der Erste trug Wurzeln, der Zweite trug Stein,', wo: 'In Lianenfurt, unten rechts, tropft es aus hundert Rohren. Dort lehrt Rohrbert den Schwimmritt.' },
   { name: 'Kerzenzeichen', biotop: 'Nebelmoor', bild: 3, wer: 'Grautvornix', look: 'opa', ort: 'Stelzenried', karte: 'stelzenried', vers: 'der Dritte, der trug allen Atem allein.', wo: 'In Stelzenried sitzt Grautvornix in seiner Halle im Dunkeln. Jemand müsste Licht machen.' },
-  { name: 'Standzeichen', biotop: 'Stufenland', bild: 4, wer: 'Granita', look: 'dame', ort: 'Gipfeldorf', karte: 'gipfel', vers: 'Sie trugen es lange, sie trugen es weit', wo: 'Granita wartet in der Halle des Gipfels, hoch oben im Stufenland.' },
-  { name: 'Echozeichen', biotop: 'Tieflicht', bild: 5, wer: 'Resa Nanz', look: 'frau', ort: 'Pilzgarten', karte: 'pilzgarten', vers: 'und wurden sehr müde nach sehr langer Zeit.', wo: 'Resa Nanz lauscht in der Halle des Nachhalls, im Pilzgarten unter der Erde.' },
+  { name: 'Standzeichen', biotop: 'Stufenland', bild: 4, wer: 'Granita', look: 'dame', ort: 'Gipfeldorf', karte: 'gipfel', vers: 'Sie trugen es lange, sie trugen es weit', wo: 'Granita wartet in ihrer Halle im Gipfeldorf, hoch oben im Stufenland.' },
+  { name: 'Echozeichen', biotop: 'Tieflicht', bild: 5, wer: 'Resa Nanz', look: 'frau', ort: 'Pilzgarten', karte: 'pilzgarten', vers: 'und wurden sehr müde nach sehr langer Zeit.', wo: 'Resa Nanz lauscht in ihrer Halle, im Pilzgarten unter der Erde.' },
   { flag: 'zeichen_fund', wer: 'Vera Gessen', look: 'oma', ort: 'Fundhafen', karte: 'fundhafen', vers: 'Wer findet, der frage. Wer fragt, der hör zu:', wo: 'In Fundhafen, am Hang über dem Steg, hütet Vera Gessen Dinge, die zurückwollen. Sie lehrt den Tauchgang.' },
   { flag: 'zeichen_still', wer: 'Säusel', look: 'saeusel', ort: 'Die Stille', karte: 'stille', vers: 'Der Vierte im Kreis, der sie weckt, das bist du.', wo: 'Säusel lehrt den Kletterzug, aber erst, wenn du alle Zeichen hast und die Geschichte zu Ende erzählt ist. Such sie in der Stille.' },
 ];

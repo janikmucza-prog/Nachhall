@@ -129,7 +129,7 @@ const HOLZ = { hell: P3('#5c3d28', '#84603c', '#a98152', '#c8a26c', '#e2c48c', '
   };
 }
 
-// ---------- Haus aus einem Boot: der ganze Raum ist ein Rumpf, vorn der Bug, in der Mitte der Mast ----------
+// ---------- Bootshaus: der ganze Raum ist ein Rumpf, vorn der Bug, in der Mitte der Mast ----------
 {
   const H = P3('#3c2620', '#5e3c2a', '#86583a', '#b07c50', '#d2a870', '#efd6a2'), BL = P3('#12263c', '#1c4460', '#2c6c88', '#4c9cac', '#8accc8', '#d8f4e8'), ROT = P3('#481824', '#7c2430', '#b43c3c', '#dc6a50', '#f4a478', '#ffe0c0'), TUCH = P3('#6a6a7c', '#9a96a0', '#c6beb8', '#e4dccc', '#f6f0e0', '#fffdf4'), SA = P3('#4a4440', '#6e6250', '#988660', '#bca678', '#d8c698', '#eee2bc'), MES = P3('#5a3a10', '#94641c', '#cc982c', '#f0c850', '#fff0a0', '#fffde0');
   const C = 176, halb = (y) => { const t = klemm((y - 20) / 230, 0, 1); return y < 20 ? 0 : 152 * Math.pow(Math.sin(Math.min(1, t * 1.02) * Math.PI / 2), 0.72) * (y > 300 ? 1 - Math.pow((y - 300) / 95, 2) * 0.42 : 1); }, Li = licht([[C, 210, 90, 0.2], [C, 70, 46, 0.14], [70, 190, 50, 0.06], [300, 250, 46, 0.16]]);
@@ -285,7 +285,7 @@ const HOLZ = { hell: P3('#5c3d28', '#84603c', '#a98152', '#c8a26c', '#e2c48c', '
   };
 }
 
-// ---------- Haus der Schneeforscher: links echter Schnee unter Glas, rechts die warme Schreibstube, dazwischen ein Massband ----------
+// ---------- Schneeforscher: links echter Schnee unter Glas, rechts die warme Schreibstube, dazwischen ein Massband ----------
 {
   const S = P3('#5a7cac', '#84a8d0', '#aecce8', '#d0e6f6', '#eaf6fc', '#ffffff'), EIS = P3('#1c3660', '#2c5c90', '#4c8cbc', '#80bcdc', '#b8e4f0', '#f0fcff'), H = HOLZ.warm, RO = P3('#50181c', '#842c2c', '#b84838', '#dc7850', '#f4b080', '#ffe4c0'), GE = P3('#6a4410', '#a87420', '#e0a834', '#f8d45c', '#fff0a8', '#fffde0'), TU = P3('#5c3c3c', '#8a605a', '#b88a78', '#dab498', '#f0d8bc', '#fdf2de');
   const Li = licht([[456, 60, 70, 0.3], [400, 150, 90, 0.12]]);
@@ -332,7 +332,7 @@ const HOLZ = { hell: P3('#5c3d28', '#84603c', '#a98152', '#c8a26c', '#e2c48c', '
   };
 }
 
-// ---------- Haus mit Aussicht: ein halbes Rund, vorn nur Glas, dahinter Berge und Wolken ----------
+// ---------- Schöne Aussicht: ein halbes Rund, vorn nur Glas, dahinter Berge und Wolken ----------
 {
   const H = P3('#4c2c30', '#744644', '#a06a58', '#c89478', '#e6bc9c', '#fce4cc'), HI = P3('#5478b8', '#74a0d8', '#98c4ec', '#c0e0f6', '#f8e4d8', '#ffd4b0'), BG = P3('#3c4c80', '#5870a4', '#7c98c4', '#a4bcdc', '#d8e6f4', '#ffffff'), WE = P3('#7c7c9c', '#a8a8c0', '#d0ccd8', '#ece4e4', '#fcf6ee', '#ffffff'), BL = P3('#1c3c5c', '#2c6080', '#4c90a4', '#80bcc0', '#b8e0d8', '#ecfcf4'), KO = P3('#602830', '#9c4044', '#d0685c', '#f0987c', '#fcc8a4', '#fff0dc'), GR = P3('#1c3c2c', '#2c603c', '#4c8c4c', '#7cb464', '#b4d890', '#ecf8cc');
   const C = 240, Y = 262, RX = 214, RY = 196, Li = licht([[240, 100, 150, 0.22]]);
@@ -368,7 +368,7 @@ const HOLZ = { hell: P3('#5c3d28', '#84603c', '#a98152', '#c8a26c', '#e2c48c', '
   };
 }
 
-// ---------- Haus mit elf Etagen: drei sind da, duenn uebereinander, dazwischen nur Treppen und Abendhimmel ----------
+// ---------- Elf Etagen: drei sind da, duenn uebereinander, dazwischen nur Treppen und Abendhimmel ----------
 {
   const H = HOLZ.warm, ZI = P3('#5c2c2c', '#8c4438', '#bc6448', '#dc8c64', '#f0b48c', '#fcdcb8'), PU = P3('#8c6c74', '#b48c88', '#d8b09c', '#f0d0b4', '#fce8d0', '#fffaf0'), GE = P3('#744810', '#b07820', '#e4ac38', '#fcd864', '#fff2b0', '#fffee4'), BL = P3('#1c3450', '#2c5478', '#4c80a0', '#7cb0c0', '#b8dce0', '#eefaf8'), GR = P3('#1c402c', '#2c6440', '#4c8c54', '#80b46c', '#bcd890', '#f0f8cc'), HIM = P3('#4c4c8c', '#7c64a4', '#b07cac', '#dc94a4', '#f4b498', '#fcd49c', '#fff0c0');
   const himmel = (x, y) => { const w = rausch2(x / 2.2, y, 24, 5) + (rausch2(x / 2, y, 8, 6) - 0.5) * 0.4, v = 0.06 + y / 480 * 0.86; if (w > 0.66) return tonVon(HIM, v + 0.2 + (w - 0.66) * 0.5 - (rausch2(x / 2.2, y - 5, 24, 5) > w ? 0.12 : 0), x, y, 0.5); return tonVon(HIM, v, x, y, 0.7); };
@@ -474,7 +474,7 @@ const schlaefer = (X, kx, ky, name, mx, fuss, g, reihe, atem, bis, blau) => ({ y
 // der Blick wandert zum Schlaefer hinauf, sobald man vor ihm steht: oben = gewuenschte Oberkante im Bild
 const blick = (k, nah, oben) => { const s = W.s, bh = k.h * 32, basis = Math.max(0, Math.min(bh - 320, s.py * 2 - 144)), soll = nah ? Math.max(0, basis - oben) : 0; W.blickY = W.blickY === undefined ? soll : W.blickY + (soll - W.blickY) * 0.07; k.kamera = Math.round(W.blickY); };
 const felder = (z, n, x0, x1) => Object.fromEntries(Array.from({ length: x1 - x0 + 1 }, (_, i) => [(x0 + i) + ',' + z, n]));
-{ // Das Ohr des Berges: der Gang windet sich wie in einer Ohrmuschel, alles ist Schuppe
+{ // Ohr des Berges: der Gang windet sich wie in einer Ohrmuschel, alles ist Schuppe
   const GO = P3('#4a2c1c', '#80502a', '#b88040', '#e0b058', '#f6d888', '#fff4c8'), CR = P3('#6a5444', '#96785c', '#c4a47c', '#e2caa0', '#f6e8c8', '#fffcee'), GR = P3('#24482c', '#3a6c38', '#5c9448', '#8cbc60', '#c4dc8c', '#f0fac8'), TK = P3('#0c4450', '#107c84', '#20bcbc', '#6ce4d8', '#c0fcf0', '#f4fffc');
   const schuppe = (x, y, g, P, v) => { const r = Math.floor(y / (g * 0.62)), s = x + (r & 1) * g / 2, n = Math.floor(s / g), a = (s - n * g) / g * 2 - 1, c = (y - r * g * 0.62) / (g * 0.62); const k = a * a * 0.55 + (1 - c) * 0; let b = 1 - a * a * 0.8; const drunter = c > b; let w = v + (hashI(n + (drunter ? (a > 0 ? 1 : 0) : 0), r + (drunter ? 1 : 0), 5) - 0.5) * 0.2; if (drunter) { if (c - b < 0.1) w -= 0.3; else w += 0.14; } else { w += 0.02 - c * 0.16 - a * 0.08 + (b - c < 0.13 ? 0.2 : 0); } return tonVon(P, w + (rausch2(x, y, 5, 4) - 0.5) * 0.12, x, y, 0.5); };
   const Li = licht([[300, 330, 100, 0.2], [400, 100, 60, 0.18], [90, 260, 90, 0.08]]);
@@ -603,7 +603,7 @@ const felder = (z, n, x0, x1) => Object.fromEntries(Array.from({ length: x1 - x0
   };
 }
 
-// ---------- Halle des Gipfels: eine Kluft im Berg, von Sims zu Sims ueber frei stehende Trittsteine ----------
+// ---------- Granitas Halle: eine Kluft im Berg, von Sims zu Sims ueber frei stehende Trittsteine ----------
 // Trittsteine mit Hufspur halten, die anderen kippen. Wer faellt, landet weich auf dem Sims darunter. h = blank gerutschter Fels, eine Abkuerzung nach unten.
 {
   const FE = P3('#241e34', '#40364e', '#64566a', '#8e7c82', '#bba89c', '#e8d8c0'), WA = P3('#2a2236', '#46384c', '#6c5660', '#967870', '#c09c80', '#ecd0a0'), TI = P3('#0c1024', '#141c38', '#20304e', '#345068', '#587c8c', '#a0c4c8'), SN = P3('#6078b0', '#90acd4', '#bcd4ec', '#dceaf8', '#f4faff', '#ffffff'), GE = P3('#6c4414', '#a87424', '#e0aa3c', '#fad46c', '#fff0ac', '#fffee4'), H = HOLZ.warm, RO = P3('#581c24', '#8c2c30', '#c44c40', '#ec7c54', '#fcb488', '#ffe8cc'), HE = P3('#6c5420', '#a08434', '#d0b04c', '#ecd474', '#faeca8', '#fffce0'), MO = P3('#28401c', '#446428', '#6c8c38', '#98b050', '#c8d484', '#f0f4c0');
@@ -676,7 +676,7 @@ const felder = (z, n, x0, x1) => Object.fromEntries(Array.from({ length: x1 - x0
   }; }
 }
 
-// ---------- Halle des Nachhalls: Pilzhuete ueber einer dunklen Tiefe, der Schall traegt einen hinueber ----------
+// ---------- Resas Halle: Pilzhuete ueber einer dunklen Tiefe, der Schall traegt einen hinueber ----------
 // h = Trommelpilz: wer von ihm aus ins Leere geht, wird geworfen, bei tiefem Ton drei Felder, bei hohem fuenf. Die Hornpilze (e) wechseln die Tonlage.
 {
   const TF = P3('#080818', '#100e2c', '#1a1848', '#2a2c6c', '#44589c', '#80b0d8'), RI = P3('#1c1430', '#30204c', '#4c3470', '#705098', '#a07cc4', '#dcc0f0'), HUT = [['#2c1c60', '#48309c', '#6c50cc', '#967ce8', '#c8b4fc', '#f0e8ff'], ['#0c3c4c', '#146878', '#22a098', '#58ccac', '#a4f0cc', '#e8fff0'], ['#5c2c10', '#9c5018', '#dc8428', '#fcb854', '#ffe098', '#fffae0'], ['#501848', '#8c2c70', '#cc4c90', '#f07cac', '#fcb8cc', '#fff0f0'], ['#183c70', '#2864ac', '#4494dc', '#80c4f4', '#c0e8fc', '#f4ffff'], ['#5c1c2c', '#9c3038', '#dc5848', '#fc9068', '#ffc8a0', '#fff4e0']].map(p => p.map(farbe3)), LA = P3('#8c7090', '#b89cb0', '#e0c8cc', '#f8e8e0', '#fffaf0', '#ffffff');

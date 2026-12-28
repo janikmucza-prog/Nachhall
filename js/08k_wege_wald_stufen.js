@@ -122,7 +122,7 @@ Object.assign(EREIGNIS, {
     SP.flags['riese_' + n] = 1; await sag(hab); await sag('„' + q.name + '“: ' + riesenZahl() + ' von 3.' + (riesenZahl() === 3 ? ' Zusammen ergibt das einen Baum. Förster Korbinian wartet.' : ''));
   },
 });
-AUFGABEN.push({ id: 'riese', name: 'Sieben Jahre zu spät', geber: ['liegeriese', 'g:liegeriese2'], ab: () => true, ort: () => 'liegeriese',
+AUFGABEN.push({ id: 'riese', name: '7 Jahre zu spät', geber: ['liegeriese', 'g:liegeriese2'], ab: () => true, ort: () => 'liegeriese',
   start: ['Dreißig Jahre habe ich diesen Baum beobachtet. Jeden Tag. Ich wusste, irgendwann fällt er um, und dann bin ICH dabei.', 'Und dann war ich EINMAL Brötchen holen.', 'Keiner hat gehört, wie es klang. Aber ein Klang, den keiner hört, geht nicht weg. Er steckt noch drin. Schaust du mal in die Löcher?'],
   text: () => 'Finde die drei Klänge im Liegenden Riesen. ' + (fl('riese_knack') ? '' : 'Das Knacken: oben, bei der Wurzel. ') + (fl('riese_rausch') ? '' : 'Das Rauschen: in der Krone. ') + (fl('riese_rums') ? '' : 'Der Rums: tief unter dem Stamm. ') + 'Bisher ' + riesenZahl() + ' von 3.',
   fertig: () => riesenZahl() === 3, ende: ['Also DOCH ein Geräusch! Ich schreibe es ins Forstbuch. „Dienstag. Rums. Sieben Jahre zu spät.“', 'Hier, das hast du dir verdient. Und ein Brötchen. Es ist allerdings von damals.'], geld: 450, lohn: [['silbersiegel', 2], ['heiltee', 2]],
@@ -198,7 +198,7 @@ Object.assign(EREIGNIS, {
   async mooswegweiser() { await sag('Sieben Schilder an einem Pfahl, mitten im Wasser. „Stelzenried, 2 Stunden.“ „Stelzenried, 3 Stunden.“ „Stelzenried, gestern noch hier.“'); await sag('Das unterste ist durchgestrichen. Oben sitzt ein Vogel und schaut in eine achte Richtung.'); },
   async mittagstisch() { return sag(SP.flags.q_mittag === 2 ? 'Zwei Teller. Neben dem einen liegt ein Löffel. Neben dem anderen auch. Sie hofft noch.' : 'Gedeckt für zwei. Auf dem einen Teller sitzt ein Frosch. Er wartet schon länger.'); },
 });
-AUFGABEN.push({ id: 'mittag', name: 'Nur kurz die Wiese mähen', geber: ['treibwiese', 'g:treibwiese6'], an: ['treibwiese', 'g:treibwiese3'], ab: () => true, ort: () => 'treibwiese',
+AUFGABEN.push({ id: 'mittag', name: 'Nur kurz mähen', geber: ['treibwiese', 'g:treibwiese6'], an: ['treibwiese', 'g:treibwiese3'], ab: () => true, ort: () => 'treibwiese',
   start: ['Mein Mann ist nur kurz die Wiese mähen gegangen. Am Dienstag.', 'Als ich ihn zum Essen rufen wollte, war die Wiese weg. Und er drauf. Er mäht ja noch.', 'Bringst du ihm seine Suppe? Und halt den Topf gerade. Er merkt so was.'],
   text: 'Bring Wendelin seine Suppe. Er mäht die Treibwiese. Sie liegt da, wo du zuletzt ausgestiegen bist.', fertig: () => true,
   ende: ['Suppe! Dann ist es ja erst Mittag. Ich dachte schon, es wäre spät geworden.', 'Sag ihr, ich komme, sobald ich fertig bin. Es wächst nur hinter mir immer gleich nach.'], geld: 900, lohn: [['starksud', 1], ['silbersiegel', 2]],
@@ -268,7 +268,7 @@ SEITENWEG.zungengrat = { still: 1, wolkenrand: 1,
 
 // ---------- Aufgabe ----------
 Object.assign(EREIGNIS, { async zungengesicht() { ton(33, 0.5, 'sawtooth', 0.05); return sag(['Der Berg streckt allen die Zunge heraus. Er meint es nicht persönlich.', 'Du klopfst an die Lippe. Von ganz tief drinnen kommt ein „Aaah“.', 'Zwischen zwei Zähnen steckt ein Wanderstock. Vermutlich von jemandem, der „nur mal gucken“ wollte.'][zufall(3)]); } });
-AUFGABEN.push({ id: 'anlauf', name: 'Ein Gedicht mit Anlauf', geber: ['zungengrat', 'g:zungengrat5'], an: ['windgrat', 'g:windgratζ'], ab: () => true, ort: () => 'windgrat',
+AUFGABEN.push({ id: 'anlauf', name: 'Gedicht mit Anlauf', geber: ['zungengrat', 'g:zungengrat5'], an: ['windgrat', 'g:windgratζ'], ab: () => true, ort: () => 'windgrat',
   start: ['Ich bin vor acht Tagen hier gelandet. Zurück braucht man zwei Schritte Anlauf. ZWEI!', 'Aber nach dem ersten fällt mir jedes Mal eine Zeile ein. Und dann muss ich stehen bleiben.', 'Bring dieses Gedicht zu Wetterfrau Isobel am Windgrat. Es ist acht Tage lang und hat noch keinen Schluss.'],
   text: 'Bring Anselms Gedicht zu Wetterfrau Isobel. Sie steht oben am Windgrat.', fertig: () => true,
   ende: ['„Du kommst in Schüben. Und wenn du gehst, geht mir der Hut.“ Schön. Das ist über den Wind, oder?', '...', 'Es ist nicht über den Wind. Ach du liebes bisschen. Hier, nimm das. Ich muss mich unter einen Felsen setzen.'], geld: 1100, lohn: [['starksud', 2], ['silbersiegel', 2]],

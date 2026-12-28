@@ -41,7 +41,7 @@ Lauerblatt,Sensenblum|schwarm/ranke|mantis|m|x=sense
 Piekknirps,Stachelturm|ranke|kaktus|c
 Knollrich,Wurzelgnom|ranke/fels|pflanze,gnom|c|x=rumpfhell
 Happs,Fangmaul|ranke/moder|fangmaul|m|x=glatt
-Tauknosp,Florabell,Blütenfee|ranke/licht|blume,blume,geist|m|x3=fl:fee|16,I:Lichtsplitter
+Tauknosp,Florabell,Blütenfee|ranke/licht|blume,blume,geist|m|x3=fl:fee|16,I:Lichtkiesel
 Tröt,Rüsselhorn,Mammutan|schall/kraft|vier|m|o=gross;s=quaste;k=breit;c=1;x=ruessel+flach+dick;x3=hauer
 Schuppmaul,Reißkiefer|flut/kraft|echse|m|o=none;x=stacheln
 Emsig,Brandemse|schwarm/glut|ameise|c||18
@@ -100,7 +100,7 @@ Glitz,Blendwerk,Prismar|licht/erz|kristall|m|kt=schweb
 Wachkatz,Sphinxa|fels/traum|vier|r|o=spitz;s=duenn;x=flach;x2=maehne
 Noviz,Altmeister|kraft/licht|zwei|r|o=gross;s=ringel;k=birne;zb=kette;x=band|V
 Züngel,Haubenzahn|moder|schlange|m|x=haube
-Eitel,Prunkrad|sturm/licht|vogel|r|x=kamm;st=rad|I:Lichtsplitter
+Eitel,Prunkrad|sturm/licht|vogel|r|x=kamm;st=rad|I:Lichtkiesel
 Trippel,Wirbelfuß|kraft/sturm|stelz|m|x=kurzschnabel
 Glimm,Leuchtan,Sonnenmähn|licht|kugel,zwei,vier|m|x3=maehne
 Funkelkorn,Aurelia|licht|stern|m|x=acht|T30
@@ -129,11 +129,11 @@ Zunder,Magmawurm|glut/fels|raupe,schlange|m
 Rostfleck,Kettgeist,Rüstspuk|erz/schatten|kugel,geist,ritter|r|a=glow;x3=geisterhaft
 Sandzwick,Dünenstich|moder/fels|krebs|m|x=schwanz
 Frostel,Eiszapf,Gletschor|frost|kugel,kristall,golem|m|x=kristall;kt=saeule
-Flöckchen,Firnella,Winterra|frost/traum|geist|r|x3=hut|26,I:Frostkristall
+Flöckchen,Firnella,Winterra|frost/traum|geist|r|x3=hut|26,I:Eiskristall
 Watschel,Rutschwin,Eisfrack|frost/flut|pinguin|m
 Bibber,Polartatz|frost|zwei|m|o=rund;s=puschel;x=schnauze
 Heuler,Walrox|frost/flut|robbe|m|x2=hauer
-Schneenas,Polarfux|frost/licht|vier|r|o=spitz;s=busch;x=schnauze|I:Frostkristall
+Schneenas,Polarfux|frost/licht|vier|r|o=spitz;s=busch;x=schnauze|I:Eiskristall
 Zottel,Firnriese|frost/kraft|zwei|m|o=none;s=none;k=hoch;z=none;zb=schal;x=faust+armlang
 Eisblum,Frostkern|frost/licht|stern|m|x=flocke
 Frosthauch,Eisschemen|schatten/frost|geist|r

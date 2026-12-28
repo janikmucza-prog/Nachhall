@@ -17,7 +17,7 @@ Object.assign(LOOK, {
 });
 Object.assign(INNEN_MEHR, {
   // ---------- Großwinden ----------
-  gw_haus_a: { titel: 'Hutmacherei Krempe', innen: true, musik: 'dorf', z: [
+  gw_haus_a: { titel: 'Hutmacherei', innen: true, musik: 'dorf', z: [
     '|||||||||||||||', '|||||||||||||||', '|||g_n___i_n|||', '||||_______||||', '|||||||_|||||||', '|n___________n|', '|_____________|', '||________t__||', '||________t__||', '||O_________O||', '|||_________|||', '|||||||m|||||||'],
     figuren: [{ id: 'gw_filza', x: 9, y: 7, look: 'hi_filza', dir: 3, name: 'Filza Krempe', text: ['Guten Tag, Hut. Ein gutes Rot. Und wen hast du da heute unter dir?', 'In jeden Hut nähe ich einen Kieselstein. Der Wind nimmt gern, was schön ist. Was schwer ist, lässt er liegen.', 'Meine Schwester Filippa macht Hüte, die gefallen. Meine bleiben.'] }] },
   gw_haus_b: { titel: 'Drehstube', innen: true, musik: 'dorf', z: [
@@ -32,56 +32,56 @@ Object.assign(INNEN_MEHR, {
     figuren: [{ id: 'gw_lothar', x: 4, y: 3, look: 'hi_lothar', dir: 0, name: 'Lothar Lot', text: ['Die Leute sagen, mein Haus sei schief. Die Leute stehen auf einer schiefen Straße.', 'Ich habe alles nachgemessen. Mit mir als Nullpunkt stimmt es ganz genau.', 'Steh bitte kurz gerade. Hm. Na ja. An Besuch muss man sich erst wieder gewöhnen.'] }] },
   gw_haus_d: { titel: 'Mühlenschule', innen: true, musik: 'dorf', z: [
     '|||||||||||||', '|||||||||||||', '|||||___|||||', '||||___u_||||', '||||_____||||', '||||||a||||||', '||pp__a__g_||', '||_________||', '||_tt_O_tt_||', '||_________||', '|__nn___nn__|', '||i_______e||', '||||||m||||||'],
-    figuren: [{ id: 'gw_thekla', x: 5, y: 7, look: 'hi_thekla', dir: 0, name: 'Thekla Zirkel', text: ['Setz dich. Wir haben gerade Rechnen. Danach haben wir Rechnen.', 'Erdkunde fällt aus. Wir stehen auf keiner Karte mehr, und ich unterrichte nichts, was es nicht gibt.', 'Die Kinder fragen manchmal, wo wir hier eigentlich sind. Ich sage dann: in der zweiten Reihe.'] },
+    figuren: [{ id: 'gw_thekla', x: 5, y: 7, look: 'hi_thekla', dir: 0, name: 'Thekla', text: ['Setz dich. Wir haben gerade Rechnen. Danach haben wir Rechnen.', 'Erdkunde fällt aus. Wir stehen auf keiner Karte mehr, und ich unterrichte nichts, was es nicht gibt.', 'Die Kinder fragen manchmal, wo wir hier eigentlich sind. Ich sage dann: in der zweiten Reihe.'] },
       { id: 'gw_piet', x: 3, y: 9, look: 'junge', dir: 1, name: 'Piet', text: ['Ich werde Briefträger. Ich habe Frieda schon vier Briefe gebracht.', 'Sie sitzt neben mir. Aber ich gehe jedes Mal außen herum.'] },
       { id: 'gw_frieda', x: 9, y: 9, look: 'maedchen', dir: 1, name: 'Frieda', text: ['Ich habe unsere Stadt heimlich an den Rand vom Rechenheft gemalt.', 'Nicht verraten. Es ist ein sehr kleines Großwinden.'] }] },
   gw_haus_e: { titel: 'Backhaus Krume', innen: true, musik: 'dorf', z: [
     '||||||||||||||||', '|||__gggg__i_|||', '|______________|', '|e____________O|', '|___ttt__ttt___|', '|______________|', '||n__________u||', '|||||||m||||||||'],
-    figuren: [{ id: 'gw_bertram', x: 7, y: 3, look: 'hi_bertram', dir: 0, name: 'Bertram Krume', text: ['Ich backe jeden Tag ein Brot zu viel. Für den Besuch.', 'Wenn keiner kommt, esse ich es selbst. Man sieht mir an, wie lange das schon so geht.', 'Heute wollte ich es fast weglassen. Dann hatte ich so ein Gefühl. Mehl irrt sich nicht.'] }] },
+    figuren: [{ id: 'gw_bertram', x: 7, y: 3, look: 'hi_bertram', dir: 0, name: 'Bertram', text: ['Ich backe jeden Tag ein Brot zu viel. Für den Besuch.', 'Wenn keiner kommt, esse ich es selbst. Man sieht mir an, wie lange das schon so geht.', 'Heute wollte ich es fast weglassen. Dann hatte ich so ein Gefühl. Mehl irrt sich nicht.'] }] },
   gw_haus_f: { titel: 'Taubenpost', innen: true, musik: 'dorf', z: [
     '|||||||||||||||||', '|||||||||||||||||', '|||||ii_ii_ii||||', '|||___________|||', '||_g___________||', '||_____ccc_____||', '||_____________||', '||__t_______t__||', '||_____________||', '||_e_________n_||', '||||_________||||', '||||||_____||||||', '||||||||m||||||||'],
     treppen: [[13, 4, 'gw_haus_f_oben', 5, 7]],
-    figuren: [{ id: 'gw_gurdrun', x: 8, y: 4, look: 'hi_gurdrun', dir: 0, name: 'Gurdrun Schlag', text: ['Name? Ach, egal. Du kommst sowieso zurück. Hier kommt alles zurück.', 'Jeden Morgen schicke ich die Tauben los. Jeden Abend sitzen sie wieder da, mit allen Briefen. „Ort unbekannt.“', 'Halt mal still. So. Jetzt bist du gestempelt. Falls dich jemand vermisst, geht das schneller.'] }] },
+    figuren: [{ id: 'gw_gurdrun', x: 8, y: 4, look: 'hi_gurdrun', dir: 0, name: 'Gurdrun', text: ['Name? Ach, egal. Du kommst sowieso zurück. Hier kommt alles zurück.', 'Jeden Morgen schicke ich die Tauben los. Jeden Abend sitzen sie wieder da, mit allen Briefen. „Ort unbekannt.“', 'Halt mal still. So. Jetzt bist du gestempelt. Falls dich jemand vermisst, geht das schneller.'] }] },
   gw_haus_f_oben: { titel: 'Taubenschlag', innen: true, musik: 'dorf', z: [
     '|||||||||||||', '|||||||||||||', '|||_i_i_i_|||', '||_________||', '||__OOOOO__||', '||n_OOOOO_e||', '||__OOOOO__||', '||_________||', '||||_a___||||', '|||||||||||||'],
     treppen: [[5, 8, 'gw_haus_f', 12, 4]],
-    figuren: [{ id: 'gw_enno', x: 2, y: 4, look: 'junge', dir: 3, name: 'Taubenjunge Enno', text: ['Das da ist Nummer sieben. Sie fliegt jeden Tag bis an den Rand vom Land, setzt sich hin und wartet kurz.', 'Dann kommt sie heim. Ich glaube, sie übt.'] }] },
+    figuren: [{ id: 'gw_enno', x: 2, y: 4, look: 'junge', dir: 3, name: 'Enno', text: ['Das da ist Nummer sieben. Sie fliegt jeden Tag bis an den Rand vom Land, setzt sich hin und wartet kurz.', 'Dann kommt sie heim. Ich glaube, sie übt.'] }] },
   gw_haus_g: { titel: 'Wabenhaus', innen: true, musik: 'dorf', z: [
     '||||||||||||||||||||', '||||||||||||||||||||', '||||||||||||||||||||', '|__u_____u_______u_|', '|__________________|', '|__________________|', '||________________||', '|||_e___||||___u_|||', '|||____n||||_____|||', '|||_____||||_____|||', '||||___||||||___||||', '|||||m||||||||||||||'],
     figuren: [{ id: 'gw_melisse', x: 7, y: 5, look: 'hi_melisse', dir: 0, name: 'Melisse', text: ['Psst. Zweitausendvierhundertzehn, zweitausendvierhundertelf… Danke. Jetzt fange ich wieder vorn an.', 'Ich zähle sie jeden Abend durch, mit Namen. Eine fehlt immer. Es ist immer Irmgard.', 'Hüterin Imme ist meine Nichte. Sie zählt auch. Das liegt bei uns: Wir merken, wenn jemand fehlt.'] }] },
-  gw_haus_h: { titel: 'Wassermühle Trüb', innen: true, musik: 'dorf', z: [
+  gw_haus_h: { titel: 'Wassermühle', innen: true, musik: 'dorf', z: [
     '|||||||||||||||', '|||||||||||||||', '||e_nn_||||||||', '||______|||||||', '||______|||||||', '|~~~B~~~~~~~~~|', '||_______g_OO_|', '||____________|', '||i____tt_____|', '||__________e||', '||||||m||||||||'],
     figuren: [{ id: 'gw_jelle', x: 6, y: 7, look: 'hi_jelle', dir: 2, name: 'Jelle Trüb', text: ['Wind! Das ist bloß Luft, die es eilig hat. Eine Mode ist das. In zweihundert Jahren redet da keiner mehr drüber.', 'Koste mal. Linkes Ufer, spätes Frühjahr, leicht kieselig im Abgang.', 'Wasser kommt auch nicht wieder. Aber es hat es wenigstens nie versprochen.'] }] },
-  gw_haus_j: { titel: 'Museum für alles, was noch da ist', innen: true, musik: 'dorf', z: [
+  gw_haus_j: { titel: 'Museum', innen: true, musik: 'dorf', z: [
     '||||||||||||||||||||', '||||||||||||||||||||', '||||||||||||||____||', '|i_g_e_p_u|||______|', '|_________|||______|', '|_____________O____|', '|_p__O__i________t_|', '|_________|||______|', '|n___e___g||||____||', '|||m||||||||||||||||'],
-    figuren: [{ id: 'gw_valentin', x: 7, y: 4, look: 'hi_valentin', dir: 0, name: 'Valentin Staub', text: ['Willkommen im Museum für alles, was noch da ist. Der Eintritt ist frei, der Austritt leider auch.', 'Früher haben wir Altes gesammelt. Seit wir nicht mehr drin sind in den Karten, bin ich mit „noch da“ sehr zufrieden.', 'Bleib bitte nicht zu lange an einer Stelle stehen. Sonst muss ich ein Schild machen.'] }] },
-  gw_haus_k: { titel: 'Probenhaus der Windkapelle', innen: true, musik: 'dorf', z: [
+    figuren: [{ id: 'gw_valentin', x: 7, y: 4, look: 'hi_valentin', dir: 0, name: 'Valentin', text: ['Willkommen im Museum für alles, was noch da ist. Der Eintritt ist frei, der Austritt leider auch.', 'Früher haben wir Altes gesammelt. Seit wir nicht mehr drin sind in den Karten, bin ich mit „noch da“ sehr zufrieden.', 'Bleib bitte nicht zu lange an einer Stelle stehen. Sonst muss ich ein Schild machen.'] }] },
+  gw_haus_k: { titel: 'Probenhaus', innen: true, musik: 'dorf', z: [
     '|||||||||||||||||', '|||||||||||||||||', '|_O__g_____i__n_|', '|_______________|', '||_p_________e_||', '|||____t_t____|||', '||||_________||||', '|||||_______|||||', '||||||_____||||||', '|||n______|||||||', '|||_______|||||||', '||||||||m||||||||'],
-    figuren: [{ id: 'gw_fidelius', x: 8, y: 4, look: 'hi_fidelius', dir: 0, name: 'Fidelius Bass', text: ['Und eins, und zwei, und… Moment. Du bist ja Publikum. Das haben wir gar nicht geübt.', 'Wir spielen immer dasselbe Stück. Am Anfang saß es. Inzwischen liegt es schon.', 'Den Schluss lassen wir weg, bis jemand zuhört. Sonst wäre es ja vorbei.'] },
-      { id: 'gw_grete', x: 3, y: 2, look: 'baeuerin', dir: 3, name: 'Tubistin Grete', text: ['Ich habe in diesem Stück genau einen Ton. Er kommt am Schluss.'] },
-      { id: 'gw_henner', x: 12, y: 2, look: 'alt', dir: 2, name: 'Flötist Henner', text: ['Ich spiele den Wind. Wenn ich krank bin, springt er selbst für mich ein.'] }] },
-  gw_haus_l: { titel: 'Segelnäherei Tuch', innen: true, musik: 'dorf', z: [
+    figuren: [{ id: 'gw_fidelius', x: 8, y: 4, look: 'hi_fidelius', dir: 0, name: 'Fidelius', text: ['Und eins, und zwei, und… Moment. Du bist ja Publikum. Das haben wir gar nicht geübt.', 'Wir spielen immer dasselbe Stück. Am Anfang saß es. Inzwischen liegt es schon.', 'Den Schluss lassen wir weg, bis jemand zuhört. Sonst wäre es ja vorbei.'] },
+      { id: 'gw_grete', x: 3, y: 2, look: 'baeuerin', dir: 3, name: 'Grete', text: ['Ich habe in diesem Stück genau einen Ton. Er kommt am Schluss.'] },
+      { id: 'gw_henner', x: 12, y: 2, look: 'alt', dir: 2, name: 'Henner', text: ['Ich spiele den Wind. Wenn ich krank bin, springt er selbst für mich ein.'] }] },
+  gw_haus_l: { titel: 'Segelnäherei', innen: true, musik: 'dorf', z: [
     '|||||||||||||||||||', '|||i_e|||||||||||||', '|_______p__g___n__|', '|________________O|', '|_________________|', '|_u____ttt______i_|', '|_______________|||', '|||___|||||||||||||', '||||m||||||||||||||'],
     figuren: [{ id: 'gw_renke', x: 8, y: 4, look: 'hi_renke', dir: 0, name: 'Renke Tuch', text: ['Arme hoch. Zwei Schals und eine Franse. Du wächst noch, oder du hast dicke Socken.', 'Ich nähe die Flügel für die ganze Stadt. Mit müdem Tuch redet eine Mühle nur Unsinn.', 'Freude ist, wenn der Flügel kurz VOR ganz oben hält. Er kommt ja noch. Trauer ist kurz danach.'] }] },
   gw_haus_m: { titel: 'Im Fass', innen: true, musik: 'dorf', z: [
     '|||||||||||||||', '|||_O_O_O_O_|||', '|_____________|', '|n__________e_|', '|______t______|', '|||_________|||', '|||||||m|||||||'],
-    figuren: [{ id: 'gw_eichbert', x: 5, y: 3, look: 'hi_eichbert', dir: 0, name: 'Eichbert Reif', text: ['Vorsicht, Stufe. Nein, das ist der Boden. In einem Fass ist alles Stufe.', 'Das ist das größte, das ich je gebaut habe. Es war schon verkauft. Dann habe ich von innen zugemacht.', 'Eine Fuge pfeift nachts. Ich suche sie nicht mehr. Es klingt, als wäre noch jemand da.'] }] },
-  rathaus: { titel: 'Rathaus von Großwinden', innen: true, musik: 'dorf', z: [
+    figuren: [{ id: 'gw_eichbert', x: 5, y: 3, look: 'hi_eichbert', dir: 0, name: 'Eichbert', text: ['Vorsicht, Stufe. Nein, das ist der Boden. In einem Fass ist alles Stufe.', 'Das ist das größte, das ich je gebaut habe. Es war schon verkauft. Dann habe ich von innen zugemacht.', 'Eine Fuge pfeift nachts. Ich suche sie nicht mehr. Es klingt, als wäre noch jemand da.'] }] },
+  rathaus: { titel: 'Rathaus', innen: true, musik: 'dorf', z: [
     '|||||||||||||||||||', '|||||||||||||||||||', '|||||||i_g_i|||||||', '||||||_______||||||', '||||||_ccccc_||||||', '|i_i___________p_u|', '|_________________|', '|e___nn__t__nn___n|', '|_________________|', '|i_u___nn_nn___i_O|', '||||||_______||||||', '||||||u_____u||||||', '|||||||||m|||||||||'],
     figuren: [{ id: 'gw_theodora', x: 9, y: 3, look: 'hi_theodora', dir: 0, name: 'Theodora Amt', text: ['Willkommen in Großwinden. Amtlich bist du gerade nirgends. Geh bitte leise hinaus, sonst fällt es auf.', 'Unser Antrag auf Vorhandensein läuft. Ich habe ihn selbst geprüft und abgelehnt. Im Feld „Ort“ stand nichts.', 'Ich hätte gern ein Auge zugedrückt. Aber wenn man schon nicht da ist, dann wenigstens ordentlich.'] },
-      { id: 'gw_klecks', x: 2, y: 5, look: 'schueler', dir: 3, name: 'Schreiber Klecks', text: ['Ich führe das Protokoll. „Nichts Neues.“ Das schreibe ich jeden Tag neu.', 'Heute muss ich nachdenken. Wie schreibt man „Besuch“?'] }] },
+      { id: 'gw_klecks', x: 2, y: 5, look: 'schueler', dir: 3, name: 'Klecks', text: ['Ich führe das Protokoll. „Nichts Neues.“ Das schreibe ich jeden Tag neu.', 'Heute muss ich nachdenken. Wie schreibt man „Besuch“?'] }] },
   gw_muehle: { titel: 'Riesenmühle', innen: true, musik: 'dorf', z: [
     '|||||||||||||||||', '|||||||||||||||||', '|||||||___|||||||', '||||||_____||||||', '||||||_____||||||', '||||||ggg__||||||', '|||||_______|||||', '|||||_______|||||', '|||||__ggggg|||||', '||||_________||||', '||||___O_____||||', '||||_________||||', '||||ggggggg__||||', '|||___________|||', '|||____e___u__|||', '|||___________|||', '|||__ggggggggg|||', '||_____________||', '||___OOO_____t_||', '||_____________||', '||i___________n||', '||||||||m||||||||'],
     treppen: [[8, 2, 'gw_muehle_oben', 7, 4]],
-    figuren: [{ id: 'gw_korbinian', x: 9, y: 19, look: 'hi_korbinian', dir: 0, name: 'Korbinian Grütze', text: ['Hör mal. Das war die Treppe. Und das eben war die Stadt. Sie schläft schlecht.', 'Gemahlen wird nichts mehr. Wohin denn damit? Aber geölt wird jeden Tag. Sie soll nicht denken, wir hätten sie vergessen.', 'Wer „Kommt wieder“ sagen will, braucht drei Zeichen: aufpassen, freuen, Arme auf.', 'Am Ende stehen die Flügel nämlich schräg, wie offene Arme. Oder wie eine Schere, je nachdem, wen man fragt.', 'Trau dich. Der Hebel ist draußen neben der Tür.'] }] },
-  gw_muehle_oben: { titel: 'Rundgang der Riesenmühle', innen: true, musik: 'dorf', z: [
+    figuren: [{ id: 'gw_korbinian', x: 9, y: 19, look: 'hi_korbinian', dir: 0, name: 'Korbinian', text: ['Hör mal. Das war die Treppe. Und das eben war die Stadt. Sie schläft schlecht.', 'Gemahlen wird nichts mehr. Wohin denn damit? Aber geölt wird jeden Tag. Sie soll nicht denken, wir hätten sie vergessen.', 'Wer „Kommt wieder“ sagen will, braucht drei Zeichen: aufpassen, freuen, Arme auf.', 'Am Ende stehen die Flügel nämlich schräg, wie offene Arme. Oder wie eine Schere, je nachdem, wen man fragt.', 'Trau dich. Der Hebel ist draußen neben der Tür.'] }] },
+  gw_muehle_oben: { titel: 'Mühlenrundgang', innen: true, musik: 'dorf', z: [
     '|||||||||||||||', '|||||||||||||||', '|||||||||||||||', '|___iii_iii___|', '|_____________|', '|p___________e|', '||__g_____O__||', '||||_______||||', '|||||||||||||||'],
     treppen: [[7, 3, 'gw_muehle', 8, 3]],
-    figuren: [{ id: 'gw_wiebke', x: 5, y: 5, look: 'bote', dir: 0, name: 'Ausguck Wiebke', text: ['Ich halte Ausschau nach Besuch. Bis jetzt: Wolken.', 'Dich habe ich übrigens nicht kommen sehen. Sag das bitte nicht weiter, ich mache das hauptberuflich.'] }] },
-  rasthaus_gw: { titel: 'Rasthaus Zum warmen Laib', innen: true, musik: 'dorf', z: [
+    figuren: [{ id: 'gw_wiebke', x: 5, y: 5, look: 'bote', dir: 0, name: 'Wiebke', text: ['Ich halte Ausschau nach Besuch. Bis jetzt: Wolken.', 'Dich habe ich übrigens nicht kommen sehen. Sag das bitte nicht weiter, ich mache das hauptberuflich.'] }] },
+  rasthaus_gw: { titel: 'Rasthaus Laib', innen: true, musik: 'dorf', z: [
     '|||||||||||||', '|||||||||||||', '||i_______u||', '|n__cccc___i|', '|___________|', '|_q__tt__q__|', '|___________|', '||e_______n||', '||||||m||||||'],
     figuren: [{ id: 'gw_wirtin', x: 5, y: 2, look: 'heilerin', dir: 0, name: 'Wirtin', fn: 'rasthaus' }, { id: 'gw_hubert', x: 7, y: 5, look: 'opa', dir: 2, name: 'Gast Hubert', text: ['Ich warte auf die Karte.', 'Nein, nicht auf die Speisekarte. Auf die, auf der wir wieder drauf sind. Aber eine Suppe nehme ich so lange.'] }] },
-  kraemer_gw: { titel: 'Krämer unterm Hut', innen: true, musik: 'dorf', z: [
+  kraemer_gw: { titel: 'Krämer Strohhut', innen: true, musik: 'dorf', z: [
     '|||||||||||||', '|||ii____i|||', '|e__cccc__u_|', '|___________|', '|p___tt____O|', '||_________||', '||||||m||||||'],
     figuren: [{ id: 'gw_kraemer', x: 5, y: 1, look: 'kraemer', dir: 0, name: 'Krämer', fn: 'laden', laden: ['siegel', 'silbersiegel', 'kraeutersud', 'klartee', 'weckwurz'], text: 'Tritt ein, unterm Hut ist es trocken. Wechselgeld gibt es in Körnern oder in Marken.' }] },
   // ---------- Strohweiler ----------
@@ -100,13 +100,13 @@ Object.assign(INNEN_MEHR, {
   sw_haus_e: { titel: 'Offene Scheune', innen: true, musik: 'dorf', z: [
     '|uuu_________ii_|', '|_______________|', '|___q___q___q___|', '|_______________|', '|_tt_________g__|', '|___q___q___q___|', '|_______________|', '||||||||m||||||||'],
     figuren: [{ id: 'sw_rieke', x: 10, y: 3, look: 'hi_rieke', dir: 2, name: 'Rieke', text: ['Nicht wackeln! Ach so, du stehst auf dem Boden. Ich ja auch. Trotzdem.', 'Ich decke jedes Dach in Strohweiler. Keins ist höher als mein Kinn. Die Leute halten das für Stil.', 'Einmal war ich auf der dritten Sprosse. Die Aussicht soll sehr schön gewesen sein. Ich hatte die Augen zu.'] }] },
-  sw_haus_f: { titel: 'Haus unter dem Garten', innen: true, musik: 'dorf', z: [
+  sw_haus_f: { titel: 'Gartendach', innen: true, musik: 'dorf', z: [
     '|||||||||||||||||||', '|||||||||||||||||||', '|||||||||||__e___||', '||||||||_________||', '||||||_u_________||', '||||____e___e____||', '|||_____________|||', '||____e________||||', '||____________|||||', '||e____u____|||||||', '|||______||||||||||', '|||||m|||||||||||||'],
     figuren: [{ id: 'sw_flora', x: 9, y: 6, look: 'hi_flora', dir: 2, name: 'Flora Halm', text: ['Ich gieße jeden Morgen mein Dach. Jeden Mittag regnet es in der Küche. Einen Zusammenhang hat noch keiner gefunden.', 'Einen Schirm brauchst du nicht. Stell dich einfach zwischen die Eimer.', 'Die klingen alle anders. Der blaue ist verstimmt. Er war aber auch schon so, als er noch heil war.'] }] },
-  rasthaus_sw: { titel: 'Rasthaus Zum Storch', innen: true, musik: 'dorf', z: [
+  rasthaus_sw: { titel: 'Rasthaus Storch', innen: true, musik: 'dorf', z: [
     '|||||||||||', '|i_______u|', '|__ccc__nn|', '|_________|', '|q__t____e|', '||_______||', '|||||m|||||'],
-    figuren: [{ id: 'sw_wirtin', x: 4, y: 1, look: 'heilerin', dir: 0, name: 'Wirtin', fn: 'rasthaus' }, { id: 'sw_gast', x: 6, y: 4, look: 'dame', dir: 0, name: 'Durchreisende', text: ['Der Storch auf dem Dach klappert die ganze Nacht. Gestern habe ich zurückgeklappert.', 'Jetzt sind wir verlobt, glaube ich.'] }] },
-  kraemer_sw: { titel: 'Krämer in der runden Kate', innen: true, musik: 'dorf', z: [
+    figuren: [{ id: 'sw_wirtin', x: 4, y: 1, look: 'heilerin', dir: 0, name: 'Wirtin', fn: 'rasthaus' }, { id: 'sw_gast', x: 6, y: 4, look: 'dame', dir: 0, name: 'Nachtgast', text: ['Der Storch auf dem Dach klappert die ganze Nacht. Gestern habe ich zurückgeklappert.', 'Jetzt sind wir verlobt, glaube ich.'] }] },
+  kraemer_sw: { titel: 'Krämer Kate', innen: true, musik: 'dorf', z: [
     '|||||||||', '||i____||', '|e_ccc_u|', '|_______|', '|O_____p|', '||_____||', '||||m||||'],
     figuren: [{ id: 'sw_kraemer', x: 3, y: 1, look: 'haendlerin', dir: 0, name: 'Krämerin', fn: 'laden', laden: ['kraeutersud', 'klartee', 'weckwurz', 'silbersiegel'], text: 'Vier Sachen habe ich. Fünf wären Auswahl, und das macht die Leute hier nervös.' }] },
 });

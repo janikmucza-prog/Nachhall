@@ -101,9 +101,9 @@ const ITEMS = {
   weckwurz: { name: 'Weckwurz', fach: 'heilung', preis: 900, weck: true, text: 'Holt eine besiegte Kreatur mit halben Kraftpunkten zurück.' },
   glutkern: { name: 'Glutkern', fach: 'besonderes', preis: 2100, text: 'Lässt manche Kreaturen sich erinnern.' },
   flutperle: { name: 'Flutperle', fach: 'besonderes', preis: 2100, text: 'Lässt manche Kreaturen sich erinnern.' },
-  lichtsplitter: { name: 'Lichtsplitter', fach: 'besonderes', preis: 2100, text: 'Lässt manche Kreaturen sich erinnern.' },
-  frostkristall: { name: 'Frostkristall', fach: 'besonderes', preis: 2100, text: 'Lässt manche Kreaturen sich erinnern.' },
-  brief: { name: 'Briefe von Ilva', fach: 'besonderes', preis: 0, text: 'Zerknitterte Briefe voller Kritzeleien.' },
+  lichtsplitter: { name: 'Lichtkiesel', fach: 'besonderes', preis: 2100, text: 'Lässt manche Kreaturen sich erinnern.' },
+  frostkristall: { name: 'Eiskristall', fach: 'besonderes', preis: 2100, text: 'Lässt manche Kreaturen sich erinnern.' },
+  brief: { name: 'Ilvas Briefe', fach: 'besonderes', preis: 0, text: 'Zerknitterte Briefe voller Kritzeleien.' },
 };
 
 // ---------- Rechnen ----------

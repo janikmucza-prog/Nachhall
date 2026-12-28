@@ -96,7 +96,7 @@ const raum = (id, leer, von, saum, fn) => { UMGEBUNG[id] = { darueber: true, ran
 }
 
 // ===================================================================
-// Die gefrorene Orgel: rundherum steht der Berg aus altem Eis. Darin stecken noch die Töne: Ringe, Bläschen und ein ganzes Orchester
+// Eisorgel: rundherum steht der Berg aus altem Eis. Darin stecken noch die Töne: Ringe, Bläschen und ein ganzes Orchester
 // ===================================================================
 {
   const EI = P3('#182c5e', '#1e3a72', '#264a88', '#32609e', '#4678b2', '#6494c4'), TI = P3('#142450', '#1a2e60', '#223c74', '#2c4a86');
@@ -115,7 +115,7 @@ const raum = (id, leer, von, saum, fn) => { UMGEBUNG[id] = { darueber: true, ran
 }
 
 // ===================================================================
-// Haus der falschen Türen: draußen im Sand geht es weiter. Überall stehen Türen, und keine gehört zu einem Haus
+// Falsche Türen: draußen im Sand geht es weiter. Überall stehen Türen, und keine gehört zu einem Haus
 // ===================================================================
 {
   const SA = P3('#4a3450', '#5e4258', '#765460', '#906a68', '#a88272', '#be9c82'), TF = [P3('#123c46', '#1c5a60', '#2c7876', '#4c9688'), P3('#4a1c2c', '#6c2c38', '#8c4244', '#aa6054'), P3('#26285a', '#3a3e7a', '#565c98', '#7a80b2'), P3('#5a3c1a', '#7c5626', '#a07638', '#bc9654'), P3('#24402c', '#36583a', '#4e744a', '#6e9260')], LI = [255, 208, 130];
@@ -264,7 +264,7 @@ const tang = (h, n) => klein(24, h + 4, null, (s) => { for (let i = 0; i < 4; i+
     const T = [tang(30, 4), tang(42, 5)]; for (const [x, y, h] of plaetze(b, U, 46, 40, 176, 9)) if (h < 0.4) stempel(b, T[(h * 90 | 0) & 1], x, y); blasen(b, U, 60, 177);
   });
 }
-// Versunkene Schule: der Pausenhof unter Wasser. Himmel und Hölle ist noch zu lesen, die Ranzen hat niemand geholt
+// Alte Schule: der Pausenhof unter Wasser. Himmel und Hölle ist noch zu lesen, die Ranzen hat niemand geholt
 {
   const PL = P3('#24545a', '#326a6c', '#46827e', '#629a90', '#88b4a4', '#b0ccb8'), MO = P3('#2c5230', '#40703a', '#5e8c46', '#86a85a', '#b0c67c'), RZ = P3('#6a3428', '#8e4a34', '#b06a48', '#cc9068'), r36 = kachel(36, 5), r5 = kachel(5, 4), r12 = kachel(12, 6), KR = [214, 232, 214, 0.7];
   const ranzen = klein(24, 24, DU, (s) => { s.kiste(2, 4, 19, 6, 11, 5, RZ, { v: 0.6 }); s.re(4, 13, 3, 5, PL[4]); s.re(16, 13, 3, 5, PL[4]); s.schlauch([[7, 4], [11, 1], [16, 4]], [1.2, 1.2], RZ, { rausch: 0 }); }), ball = klein(16, 16, DU, (s) => { s.kugel(8, 8, 6.4, 6.4, RZ, { v: 0.14, rausch: 0 }); s.form(1, 6, 15, 9, (x, y) => (x - 8) ** 2 + (y - 8) ** 2 < 36 ? PL[5] : null); }), bank = klein(48, 22, DU, (s) => { s.re(6, 11, 4, 10, PL[1]); s.re(38, 11, 4, 10, PL[1]); s.kiste(1, 3, 46, 8, 3, 2, RZ, { maser: 1 }); });

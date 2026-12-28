@@ -25,7 +25,7 @@ Object.assign(EREIGNIS, {
     if (einmal('fi_glocke')) await rede(['Ein einziger Ton rutscht aus dem Eis. Er ist alt und ganz klar.', 'Unten bleibt jemand stehen und sieht herauf. Dann auf die Uhr. Dann geht er weiter, ein bisschen langsamer.']); else await sag('Es kommt nur noch ein kleines Pling. Den Rest hebt sie auf.');
   },
   async fiDora() {
-    const w = 'Fassbinderin Dora Daube'; ton(41, 0.12, 'triangle', 0.08); await pause(6); ton(41, 0.12, 'triangle', 0.06);
+    const w = 'Dora Daube'; ton(41, 0.12, 'triangle', 0.08); await pause(6); ton(41, 0.12, 'triangle', 0.06);
     const L = wechselt('dora', [
       ['Nicht klopfen, bitte. Von innen ist das ein Konzert.', 'Ich probiere das Fass gerade aus. Passt. Hinein war leicht.'],
       ['Ich baue nur Fässer, in die ich selbst hineinpasse. Vom Rest verstehe ich nichts.', 'Einmal hat einer ein Schnapsfässchen bestellt. Ich habe drei Wochen nur Suppe gegessen.'],
@@ -73,11 +73,11 @@ Object.assign(EREIGNIS, {
     ['Grün und Grün passt immer nur auf dem Papier. Gestreift und gepunktet, das hält.', 'Mein Mann war auch gepunktet.'],
   ]), f.name); },
   async fiTraung() {
-    const w = 'Wäscherin Lore Lauge'; if (SP.flags.fi_socken) return sag('Auf dem Kissen liegt ein Sockenpaar, fest ineinandergerollt. Davor steht ein Schild: „Bitte nicht aufbügeln“.');
+    const w = 'Lore'; if (SP.flags.fi_socken) return sag('Auf dem Kissen liegt ein Sockenpaar, fest ineinandergerollt. Davor steht ein Schild: „Bitte nicht aufbügeln“.');
     await sag('Auf dem Kissen liegt eine graue Socke mit einem Loch am Zeh. Daneben ein Zettel: „Sucht.“'); await sag('Der Korb ist voll. Such ihr jemanden aus. Aber ehrlich.', { wer: w });
     const n = await wahl(['Rot gestreift, sehr laut', 'Blau, auch mit Loch', 'Eine einzelne Mütze', 'Lieber nicht'], { w: 142 }); if (n < 0 || n === 3) return sag('Muss man auch nicht. Sie hat Zeit. Wolle ist geduldig.', { wer: w });
     await sag(['Die eine redet, die andere hört zu. Wenn sie nicht zusammen eingehen, hält das.', 'Beide mit Loch. Dann zieht es wenigstens bei beiden. Angenommen.', 'Eine Mütze. Gut. Wo die Liebe hinfällt, da fällt sie eben ganz nach oben.'][n], { wer: w }); klaenge([60, 64, 67, 72, 67, 72, 76], 0.24, 'triangle', 9); await pause(40);
-    SP.flags.fi_socken = 1; W.karte.neu = true; await sag('(Trauzeuge Klammer wischt sich die Augen. Mit der Braut.)'); await schenkt('kraeutersud', 1);
+    SP.flags.fi_socken = 1; W.karte.neu = true; await sag('(Klammer, der Trauzeuge, wischt sich die Augen. Mit der Braut.)'); await schenkt('kraeutersud', 1);
   },
   async fiEmil(f) { await rede(wechselt('emil', [
     ['(flüstert) Pst. Die Hefe hat gerade erst die Augen zu.', 'Um vier wecke ich sie. Ich entschuldige mich dabei, jeden Morgen. Dann geht sie auf.'],
@@ -86,7 +86,7 @@ Object.assign(EREIGNIS, {
   ]), f.name); },
   async fiTeig() {
     if (WO.auf > bildNr) return sag('Alle sechs Decken heben und senken sich. Jetzt bloß nicht niesen.');
-    if (!await frage('Milchbrötchen, das kleinste. Es ist noch wach. Ihm leise etwas vorsummen?')) return; const L = [67, 64, 60, 64, 67, 67, 67, 0, 65, 62, 59, 62, 65, 64, 60]; for (const m of L) { if (m) ton(m, 0.34, 'sine', 0.06); await pause(11); } WO.auf = bildNr + 1800; await sag('Es gähnt. Dann gehen reihum alle Decken ein kleines Stück in die Höhe.'); if (einmal('fi_lied')) { await sag('(flüstert) Das hat noch nie einer für sie gemacht. Hier. Leise einstecken.', { wer: 'Bäcker Emil Gehteig' }); await schenkt('heiltee', 2); }
+    if (!await frage('Milchbrötchen, das kleinste. Es ist noch wach. Ihm leise etwas vorsummen?')) return; const L = [67, 64, 60, 64, 67, 67, 67, 0, 65, 62, 59, 62, 65, 64, 60]; for (const m of L) { if (m) ton(m, 0.34, 'sine', 0.06); await pause(11); } WO.auf = bildNr + 1800; await sag('Es gähnt. Dann gehen reihum alle Decken ein kleines Stück in die Höhe.'); if (einmal('fi_lied')) { await sag('(flüstert) Das hat noch nie einer für sie gemacht. Hier. Leise einstecken.', { wer: 'Emil' }); await schenkt('heiltee', 2); }
   },
   async fiJorma(f) { const L = [
     ['Nicht wundern, wenn du nachher hinausgehst und die Straße steht woanders.', 'Jedes Jahr rutscht das Haus ein Stück. Ich ziehe nicht um. Ich komme nur langsam an.'],
@@ -102,7 +102,7 @@ Object.assign(EREIGNIS, {
       ['Ein Kapitän ohne Schiff ist ein Mann mit lauter Stimme in einer Küche.', 'Man gewöhnt sich daran. Die Küche weniger.'],
     ]), f.name);
   },
-  async fiRad() { if (!await frage('Ein Steuerrad, mitten im Zimmer. Daran drehen?')) return; for (let i = 0; i < 5; i++) { ton(40 + i, 0.07, 'square', 0.04); await pause(5); } WO.kurs = ((WO.kurs || 0) + 1) % 3; WO.dreh = bildNr + 40; ruettle(18, 0.03); await sag('Das ganze Haus knarrt höflich.'); await sag('Alle Mann nach Backbord!', { wer: 'Kapitän a. D. Bengt Bug' }); await sag(['Neuer Kurs: Nord, Nordost, Küche.', 'Neuer Kurs: hart an der Hängematte vorbei.', 'Neuer Kurs: wieder der alte. Bengt nickt sehr zufrieden.'][WO.kurs]); },
+  async fiRad() { if (!await frage('Ein Steuerrad, mitten im Zimmer. Daran drehen?')) return; for (let i = 0; i < 5; i++) { ton(40 + i, 0.07, 'square', 0.04); await pause(5); } WO.kurs = ((WO.kurs || 0) + 1) % 3; WO.dreh = bildNr + 40; ruettle(18, 0.03); await sag('Das ganze Haus knarrt höflich.'); await sag('Alle Mann nach Backbord!', { wer: 'Bengt' }); await sag(['Neuer Kurs: Nord, Nordost, Küche.', 'Neuer Kurs: hart an der Hängematte vorbei.', 'Neuer Kurs: wieder der alte. Bengt nickt sehr zufrieden.'][WO.kurs]); },
   async fiIda(f) { if (N('hh_streit')) return rede(['Wir reden wieder. Seit heute früh. Ich bin schon ganz heiser.', 'Du wolltest etwas von mir? Warte kurz. Oda ist gleich fertig.'], f.name); await rede(wechselt('ida', [
     ['Sag meiner Schwester bitte, dass ich nicht mit ihr rede.', 'Und dass es auf ihrer Seite zieht. Von mir muss sie das ja nicht wissen.'],
     ['Worum es ging? Das weiß Oda ganz genau. Behauptet sie.', 'Sie hat es bestimmt vergessen. Ich ja auch.'],
@@ -117,12 +117,12 @@ Object.assign(EREIGNIS, {
       ['Abends drehe ich die Quelle warm, für die ganze Stadt. Das vergesse ich nie.', 'Morgens stehe ich vor dem Hahn und weiß nicht mehr, wozu. Dann lege ich die Hand darauf. Dann geht es.'],
       ['Rohrmund. Mein Bruder heißt Rohrbert. Unsere Eltern hatten sehr klare Vorstellungen.', 'Er dreht in Lianenfurt den Fluss auf, ich hier das Wasser warm. Getroffen haben wir uns nur einmal, lauwarm.'],
       ['Früher saßen hier abends welche, die kein Wort gesagt haben. Hüte auf, bis zum Kinn im Wasser.', 'Die einzigen Gäste, die mir nie erklärt haben, dass es zu heiß ist. Es war zu heiß.'],
-    ]), f.name); await baden('Und jetzt hinein mit euch. Rohrmund dreht sich so lange um.');
+    ]), f.name); await baden('Und jetzt hinein mit euch. Das letzte Grad kommt noch. Rohrmund dreht sich so lange um.');
   },
   async fiBaden() { await baden('Das Wasser ist genau richtig. Baden?'); },
   async fiKalt() { ton(88, 0.3, 'sine', 0.06); await sag(wechselt('kalt', ['Das kalte Becken. Du hältst einen Zeh hinein. Der Zeh kündigt.', 'Auf dem Rand steht: „Ganz herrlich, wenn man wieder draußen ist.“', 'Ganz unten liegt eine goldene Münze. Sie liegt da schon länger. Man versteht, warum.'])); },
-  async fiSud() { await sag(wechselt('sud', ['Ich wollte mich nur kurz aufwärmen. Am Montag.', 'Meine Finger sehen aus wie mein Großvater. Er hatte sehr gutmütige Finger.', 'Können Sie mir sagen, welcher Tag ist? Nein. Lassen Sie. Es ist gerade so schön.']), { wer: 'Badegast Herr Sud' }); },
-  async fiKalk() { await sag(wechselt('kalk', ['Das ist nicht meine Ente. Die war schon da. Ich glaube, ich bin ihr Mensch.', 'Herr Sud da drüben wird nicht wärmer. Er wird gar.', 'Zu Hause habe ich auch eine Wanne. Aber die fragt nie, wie mein Tag war. Hier fragt auch keiner. Aber sie nicken.']), { wer: 'Badegast Frau Kalk' }); },
+  async fiSud() { await sag(wechselt('sud', ['Ich wollte mich nur kurz aufwärmen. Am Montag.', 'Meine Finger sehen aus wie mein Großvater. Er hatte sehr gutmütige Finger.', 'Können Sie mir sagen, welcher Tag ist? Nein. Lassen Sie. Es ist gerade so schön.']), { wer: 'Herr Sud' }); },
+  async fiKalk() { await sag(wechselt('kalk', ['Das ist nicht meine Ente. Die war schon da. Ich glaube, ich bin ihr Mensch.', 'Herr Sud da drüben wird nicht wärmer. Er wird gar.', 'Zu Hause habe ich auch eine Wanne. Aber die fragt nie, wie mein Tag war. Hier fragt auch keiner. Aber sie nicken.']), { wer: 'Frau Kalk' }); },
   async fiPfundt(f) {
     await rede(wechselt('pfundt', [['Pfundt, Marktmeister. Ich wiege hier alles. Auch das Gesagte.', 'Sag etwas. Ich habe die Waage gerade geputzt.'], ['Noch einmal? Gern. Vorhin hat einer geflucht. Vier Kilo, mit Knochen.'], ['Bitte sehr. Frisch gesprochen ist es am leichtesten.']]), f.name);
     const n = await wahl(['Eine schöne Halle.', 'Guten Tag.', '(nichts sagen)', 'Ich muss weiter.'], { w: 118 }); if (n < 0) return; ton(72, 0.1, 'triangle', 0.08); await pause(12); ton(76, 0.1, 'triangle', 0.08);
@@ -134,7 +134,7 @@ Object.assign(EREIGNIS, {
     await rede(wechselt('gerlinde2', ['So. Alle warm. Die Flasche lass liegen, der Nächste wollte auch nur kurz fragen.', 'Gut geschlafen? Du hast im Schlaf „danke“ gesagt. Nicht zu mir, aber es zählt.']), f.name);
   },
   async fiFederike(f) {
-    await rede(wechselt('federike', [['Komm rein, leg dich hin. Hier schläft jeder, auch wer es gar nicht vorhatte.'], ['Morgens schüttle ich die Betten aus. Unten am Pass schneit es dann Daunen.', 'Die Leute sagen: „Früh dieses Jahr.“ Ich sage nichts.'], ['Noch fünf Minuten? Das Haus heißt so. Es waren schon drei Wochen.']]), f.name); await schlafen();
+    await rede(wechselt('federike', [['Komm rein, leg dich hin. Hier schläft jeder, auch wer es gar nicht vorhatte.'], ['Morgens schüttle ich die Betten aus. Unten am Pass schneit es dann Daunen.', 'Die Leute sagen: „Früh dieses Jahr.“ Ich sage nichts.'], ['Noch fünf Minuten? Das steht hier über jedem Bett. Es waren schon drei Wochen.']]), f.name); await schlafen();
     await rede(wechselt('federike2', ['Guten Morgen. Dein Kissen hat noch deine Form. Ich lasse es so, dann kennt es dich beim nächsten Mal.', 'Ausgeruht? Dann schnell hinaus, bevor du dich wieder hinsetzt.']), f.name);
   },
   async fiTrude(f) { await rede(wechselt('trude', [
@@ -146,7 +146,7 @@ Object.assign(EREIGNIS, {
   async fiFaden() { if (!await frage('Aus der Kommode hängt ein loser Faden. Ziehen?')) return; for (let i = 0; i < 6; i++) { ton(62 + i * 2, 0.05, 'triangle', 0.05); await pause(4); } await sag(wechselt('faden', ['Du ziehst. Irgendwo hinter dir sagt eine Mütze sehr leise „oh“.', 'Du ziehst weiter. In der Kommode wird es übersichtlich.'])); await sag('(Trude nimmt dir den Faden aus der Hand und strickt ihn wieder an. Drei Maschen, drei Blicke.)'); },
   async fiFach() {
     await sag('Ein Fach für jeden, der noch kommt: „Der mit den Ohren“, „Die zwei vom See“, „Einer, der nichts sagt“.'); if (SP.flags.fi_fach) return sag('Das Fach „Du“ ist leer. Es liegt aber schon neue Wolle darin.');
-    await sag('Auf einem steht „Du“. Darin liegt ein Päckchen.'); SP.flags.fi_fach = 1; await sag('Ach das. Das hatte ich ganz vergessen. Nimm es, bevor ich merke, dass du da bist.', { wer: 'Mützenmacherin Trude Bommel' }); await schenkt('weckwurz');
+    await sag('Auf einem steht „Du“. Darin liegt ein Päckchen.'); SP.flags.fi_fach = 1; await sag('Ach das. Das hatte ich ganz vergessen. Nimm es, bevor ich merke, dass du da bist.', { wer: 'Trude' }); await schenkt('weckwurz');
   },
   async fiKonrad(f) {
     if (SP.flags.fi_loch) return rede(wechselt('konrad', [
@@ -170,7 +170,7 @@ Object.assign(EREIGNIS, {
     await sag({ '2,2': 'Du hebst drei Schals an. Darunter steht ein Garderobenständer. Ihm ging es vorher auch gut.', '13,2': 'Etwas Rundes. Es tickt. Die Uhr geht vor, weil ihr so warm ist.', '3,8': 'Du hebst einen Zipfel an. Zwei Augen sehen dich an. Du legst den Zipfel wieder hin. Es schnurrt.', '12,8': 'Eine Kanne in vier Schals. Der Tee ist von vorgestern und immer noch zu heiß.', '9,10': 'Sieben Schals, ordentlich gefaltet. Sie sehen aus, als würde ihnen etwas fehlen.' }[p] || 'Ein Schal. Darunter ist noch ein Schal.');
   },
   async fiNick() {
-    const w = 'Kissenprüfer Nick Erchen', t = SP.team[0], n = SP.zeichen.length, nm = t ? (t.name || WESEN[t.nr].name) : 'niemand';
+    const w = 'Nick Erchen', t = SP.team[0], n = SP.zeichen.length, nm = t ? (t.name || WESEN[t.nr].name) : 'niemand';
     await sag(wechselt('nick', ['Zzz… ' + (SP.geld || 0) + ' Marken… zzz… in der linken Tasche… zzz… in der rechten ein Krümel…', 'Zzz… ' + nm + '… Stufe ' + (t ? t.lv : 0) + '… zzz… träumt auch gerade… von Suppe… zzz…', 'Zzz… ' + (n ? n + ' Zeichen… zzz… hinter dem nächsten steht jemand und übt schon seinen Satz…' : 'noch kein Zeichen… zzz… macht nichts… fängt ja erst an…') + ' zzz…', 'Zzz… mittleres Kissen… zu ehrlich… zzz… unteres… trägt viel… beschwert sich nie… zzz… befördern…']), { wer: w });
     if (einmal('fi_nick')) await sag('Er dreht sich um. Das stimmte alles. Bis auf den Krümel, und der stimmte leider auch.');
   },
@@ -183,7 +183,7 @@ Object.assign(EREIGNIS, {
   async fiEndeA() { if (SP.flags.fi_faden) return sag('Der Faden läuft jetzt glatt durch. Man findet die Stelle nur noch mit den Fingern.'); if (WO.faden) return sag('Du hältst das andere Ende schon in der Hand.'); if (await frage('Ein loses Ende. Festhalten und mitnehmen?')) { WO.faden = W.karte.id; ton(64, 0.1, 'triangle', 0.06); await sag('Du hältst den Faden fest. Er läuft hinter dir her und macht ein Geräusch wie ein zufriedenes Schaf.'); } },
   async fiEndeB() {
     if (SP.flags.fi_faden) return sag('Ein kleiner Knoten. Er sieht aus, als hätte er schon immer hierher gehört.'); if (WO.faden !== W.karte.id) return sag('Ein loses Ende. Es allein festzuhalten hilft keinem. Irgendwo hängt noch eins.');
-    WO.faden = 0; SP.flags.fi_faden = 1; W.karte.neu = true; klaenge([60, 64, 67, 71, 72], 0.16, 'triangle', 7); await sag('Du knotest beide Enden zusammen. Ein Ruck geht durch das Haus, dann seufzt die ganze Wolle.'); await rede(['Du hast… Dann hat es jetzt gar keinen Anfang mehr.', 'Weißt du, wie viele Jahre du mir gerade geschenkt hast? Hier. Das hier ist nur ein Sud.'], 'Strickerin Nadja Masch'); await schenkt('starksud');
+    WO.faden = 0; SP.flags.fi_faden = 1; W.karte.neu = true; klaenge([60, 64, 67, 71, 72], 0.16, 'triangle', 7); await sag('Du knotest beide Enden zusammen. Ein Ruck geht durch das Haus, dann seufzt die ganze Wolle.'); await rede(['Du hast… Dann hat es jetzt gar keinen Anfang mehr.', 'Weißt du, wie viele Jahre du mir gerade geschenkt hast? Hier. Das hier ist nur ein Sud.'], 'Nadja'); await schenkt('starksud');
   },
   async fiLeopold(f) { await rede(wechselt('leopold', [
     ['Hör mal.', '(Er macht drei Schritte. Du hörst nichts. Er strahlt.)'],
@@ -261,7 +261,7 @@ const einrichten = () => {
   const topf = (b, cx, y, r, h, P, o) => b.kiste(cx - r, y - h - r * 0.9, r * 2, r * 0.9, h, r * 0.45, P, Object.assign({ v: 0.62, u: 0.5 }, o));
   const ofen = (key, w, h, P, o) => ding(key, w, h, (b) => o.mal(b, P));
   const regal = (key, w, h, P, faecher, fuell, o) => ding(key, w, h, (b) => { o = o || {}; b.schatten(w / 2, h - 5, w / 2, 5); const oben = o.oben || 8; b.kiste(2, o.y0 || 2, w - 4, oben, h - oben - 7 - (o.y0 || 0), o.r || 5, P, { v: 0.7, u: 0.46, maser: 1 }); const y0 = oben + 5 + (o.y0 || 0), fh = (h - y0 - 9) / faecher; for (let i = 0; i < faecher; i++) { const a = y0 + i * fh; b.form(6, a, w - 6, a + fh - 3, (x, y) => tonVon(P, 0.12 + (y - a) / fh * 0.12, x, y, 0.3)); fuell(b, 7, a, w - 14, fh - 3, i); b.re(5, a + fh - 3, w - 10, 1, P[4]); } });
-  // ---------- Hohenfrost: Haus der Stundenruferin. Eine Zwiebel, der Boden dreht sich wie die Haube draußen ----------
+  // ---------- Hohenfrost: Stundenhaus. Eine Zwiebel, der Boden dreht sich wie die Haube draußen ----------
   {
     const G = P3('#b88a3c', '#d4a850', '#e8c46c', '#f4da90', '#fbecb8', '#fffae0'), HO = P3('#7a5434', '#a07448', '#c49a64', '#dcba84', '#eed4a4', '#faecc8'), MI = P3('#4a7a64', '#6c9c80', '#90ba9a', '#b2d2b2', '#d0e6cc', '#ecf8e4');
     const hw = profil([[44, 12], [60, 30], [80, 62], [110, 98], [140, 128], [200, 151], [240, 153], [272, 146], [300, 124], [322, 100], [340, 90], [368, 90], [390, 108], [410, 117], [446, 116], [450, 112]]), C = 208, Li = licht([[C, 90, 70, 0.14], [C, 230, 130, 0.08], [100, 170, 40, 0.1]]);
@@ -578,7 +578,7 @@ const einrichten = () => {
       const schrauf = (x, y) => { for (let i = 0; i < 90; i++) { const w = i / 90 * TAU * 1.7 + 3.0, r = 38 - i * 0.34; F.b.kugel(x - F.x0 + Math.cos(w) * r, y - F.y0 + Math.sin(w) * r, 8 - i * 0.045, 8 - i * 0.045, HW, { v: 0.02 + Math.sin(i / 2) * 0.03 }); } F.b.kugel(x - F.x0, y - F.y0, 7, 7, GO, { v: 0.05 }); }; F.b.schatten(152 - F.x0, 62 - F.y0, 40, 12, 0.24); schrauf(146, 24);
     }, { schatten: [70, 92, 150] });
   }
-  // ---------- Unter der letzten Welle: der Raum läuft in einem Haken um die gefrorene Woge herum ----------
+  // ---------- Letzte Welle: der Raum läuft in einem Haken um die gefrorene Woge herum ----------
   {
     const DK = P3('#4c5a68', '#667a88', '#8698a2', '#a8b8bc', '#ccd6d4', '#eef2ec'), F0 = {}, EW = P3('#2a5a94', '#4484ba', '#6eb0d6', '#a2d6ea', '#d2f0f6', '#fafffe'), CX = 236, CY = 226;
     raum('hh_haus_i', {
@@ -818,7 +818,7 @@ const einrichten = () => {
   }
   // Masche: ein kleines V, wie gestrickt. liefert Helligkeit dazu
   const masche = (x, y, b, h) => { const u = mod(x, b) / b, v = mod(y + (u < 0.5 ? 1 - u * 2 : u * 2 - 1) * -h * 0.8, h) / h, q = u < 0.5 ? u * 2 : 2 - u * 2; return -Math.abs(q - 0.5) * 0.3 + 0.12 - (v < 0.16 ? 0.16 : 0); };
-  // ---------- Unter der Bommelmütze: unten der Umschlag, oben die Bommel, und der Boden ist gestrickt ----------
+  // ---------- Bommelmütze: unten der Umschlag, oben die Bommel, und der Boden ist gestrickt ----------
   {
     const C = 240, ROT = P3('#8a3038', '#b44a4a', '#d66c62', '#ec9484', '#f8c0b0', '#fee4d8'), WE = P3('#a08a78', '#c4ae98', '#dcccb6', '#eee2d0', '#f9f3e6', '#fffefa'), F0 = {};
     raum('dd_haus_a', {
@@ -845,7 +845,7 @@ const einrichten = () => {
     });
     umfeld('dd_haus_a', (x, y) => { const g = 26, wi = Math.sin(x / 90) * 6, X = x + 600, Y = y + wi + 600, z = mod(X, 104), P = z > 40 && z < 64 ? 1 : 0; let v; if (P) { const w = Math.sin(Y / 17), a = (z - 52) / 12, s1 = Math.abs(a - w * 0.5), s2 = Math.abs(a + w * 0.5), vorn = Math.cos(Y / 17) > 0 ? s1 : s2, hint = Math.cos(Y / 17) > 0 ? s2 : s1; v = vorn < 0.42 ? 0.8 - vorn * 0.6 : hint < 0.42 ? 0.58 - hint * 0.5 : 0.36; } else { const r = mod(Math.floor(Y / g) + Math.floor(X / g), 2); v = 0.58 + masche(X, Y, 13, 13) * 1.1 + (z < 6 || z > 98 ? -0.12 : 0) + r * 0.03; } return mix(tonVon(BL, v + 0.1 + r2(x, y, 30, 4) * 0.08, x, y, 0.6), [214, 222, 238], 0.42); }, null, { schatten: [80, 88, 140] });      // draußen ist auch alles gestrickt: Zopfmuster in Hellblau, so weit das Auge reicht
   }
-  // ---------- Unter der Flickendecke: ein Viereck, das keiner nachgemessen hat. Jeder Flicken hat eine andere Farbe ----------
+  // ---------- Flickendecke: ein Viereck, das keiner nachgemessen hat. Jeder Flicken hat eine andere Farbe ----------
   {
     const F0 = {}, FL = [RO, BL, GO, GR, CR, LI, ROSA, HG], NR = {};
     const kern = (i, j) => [i * 44 + 22 + (hashI(i, j, 3) - 0.5) * 26, j * 40 + 20 + (hashI(i, j, 4) - 0.5) * 22];
@@ -894,7 +894,7 @@ const einrichten = () => {
     const mann = (r, P, Q) => klein(r * 2 + 10, r * 3 + 10, null, (s) => { const c = r + 5; s.kugel(c, r * 2 + 6, r, r * 0.92, SN, { v: 0.12, rausch: 0.06 }); s.kugel(c, r * 0.9 + 4, r * 0.7, r * 0.66, SN, { v: 0.16, rausch: 0.05 }); s.schlauch([[c - r * 0.6, r * 1.42 + 4], [c, r * 1.6 + 4], [c + r * 0.6, r * 1.42 + 4]], [r * 0.2, r * 0.2], P, { ringe: 14 }); s.schlauch([[c + r * 0.4, r * 1.6 + 4], [c + r * 0.6, r * 2.3 + 4]], [r * 0.2, r * 0.22], P, { ringe: 8 }); for (const q of [-1, 1]) s.re(c + q * r * 0.26 - 1, r * 0.8 + 4, 2, 2, HD[0]); s.kugel(c, r * 0.3 + 3, r * 0.5, r * 0.22, Q); });
     umfeld('dd_haus_c', (x, y) => { let v = 0.66 + Math.sin((y - x * 0.24 + r2(x, y, 90, 3) * 60) / 44) * 0.13 + r2(x, y, 24, 4) * 0.12; const w = mod(y - x * 0.3 + 900 + Math.sin(x / 50) * 12, 150); if (w < 15) { const l = x + 600; return mix(tonVon(mod(l, 60) < 30 ? VI : GB, 0.62 + Math.sin(w / 15 * Math.PI) * 0.18 - (mod(l + w, 5) < 1.4 ? 0.08 : 0), x, y, 0.4), [226, 222, 240], 0.5); } if (w > 15 && w < 22) v -= 0.16; return mix(tonVon(SN, v, x, y, 0.8), [226, 222, 240], 0.24); }, (F) => { const M = [mann(15, RO, GR), mann(12, GR, RO), mann(17, GO, VI), mann(10, BL, RO)], du = (c) => mix(c, [226, 222, 240], 0.14); for (const [x, y, n] of [[-6, 130, 0], [22, 330, 2], [330, 50, 1], [376, 74, 3], [440, 120, 2], [462, 390, 0], [110, 384, 1], [140, 392, 3], [230, 20, 3], [380, 400, 1], [60, 26, 1]]) { F.b.schatten(x - F.x0 + 5, y - F.y0 - 3, 18, 5, 0.18); F.s(M[n], x, y, du); } }, { schatten: [104, 88, 150] });      // auch draußen friert keiner: lange Schals quer über den Hang, darauf eine Versammlung von Schneemännern
   }
-  // ---------- Drei Kissen hoch: der Raum ist ein Kissen mit vier Zipfeln, mittendrin der Stapel mit dem Prüfer ----------
+  // ---------- Drei Kissen: der Raum ist ein Kissen mit vier Zipfeln, mittendrin der Stapel mit dem Prüfer ----------
   {
     const PG = P3('#a4704c', '#c89464', '#e2b684', '#f2d2a6', '#fbe8ca', '#fffaee'), C = 208, M = 200, F0 = {};
     const form = (x, y) => { const a = (x + 0.5 - C) / 186, c = (y + 0.5 - M) / 142; const e = Math.abs(a * c); return Math.pow(Math.abs(a), 3) * (1.22 - e * 0.9) + Math.pow(Math.abs(c), 3) * (1.24 - e * 0.9); };
@@ -956,7 +956,7 @@ const einrichten = () => {
     const kn = (r, P, w) => klein(r * 2 + 4, r * 2 + 4, null, (s) => s.form(0, 0, r * 2 + 4, r * 2 + 4, (x, y) => { const a = (x + 0.5 - r - 2) / r, c = (y + 0.5 - r - 2) / r, q = a * a + c * c; if (q > 1) return null; const t = Math.sqrt(1 - q), n = a * Math.cos(w) + c * Math.sin(w) > 0.1, u = n ? w : w + 1.4, v = mod((a * Math.sin(u) - c * Math.cos(u)) * r / 4.4 + t * 1.6, 1); return tonVon(P, 0.46 + t * 0.2 - a * 0.14 - c * 0.2 + Math.sin(v * Math.PI) * 0.14, x, y, 0.4); }));
     umfeld('dd_haus_e', (x, y) => { let c = tonVon(CR, 0.72 + r2(x, y, 60, 3) * 0.14, x, y, 0.7); const F = [[70, 24, 0.012, 34, LI], [170, 40, 0.017, -10, GO], [290, 30, 0.014, 60, ROSA], [30, 50, 0.01, 90, BL], [360, 26, 0.02, 20, GR]]; for (const [y0, a, f, p, P] of F) { const m = y0 + Math.sin((x + p) * f) * a + Math.sin((x + p) * f * 2.7) * a * 0.4, e = (y - m) / 5.4; if (Math.abs(e) < 1) c = tonVon(P, 0.62 + Math.sqrt(1 - e * e) * 0.2 - e * 0.14 - (mod(x + e * 6, 8) < 2 ? 0.12 : 0), x, y, 0.4); else if (e > 1 && e < 1.7) c = mix(c, [150, 130, 130], 0.24); } return mix(c, [240, 230, 226], 0.3); }, (F) => { const K = [kn(26, ROSA, 0.4), kn(20, BL, 1.2), kn(31, GO, 2.2), kn(17, GR, 0.9), kn(22, RO, 2.8)], du = (c) => mix(c, [240, 230, 226], 0.24); for (const [x, y, n] of [[20, 380, 2], [66, 390, 1], [440, 384, 0], [480, 372, 3], [230, 30, 3], [-2, 180, 4], [482, 200, 1], [300, 26, 4], [150, 20, 0], [390, 24, 1], [170, 404, 3], [330, 408, 1]]) { F.b.schatten(x - F.x0 + 4, y - F.y0 - 2, K[n].w * 0.56, 6, 0.24); F.s(K[n], x, y, du); } }, { schatten: [110, 88, 130] });      // der Tisch der Riesin, die man nie sieht: lose Fäden und liegen gebliebene Knäuel
   }
-  // ---------- Pantoffelwerkstatt: von der Ferse bis zu den Zehen. Vorn wird es niedrig und schummrig ----------
+  // ---------- Pantoffelei: von der Ferse bis zu den Zehen. Vorn wird es niedrig und schummrig ----------
   {
     const F0 = {}, FI = P3('#9a4c44', '#bc6c5e', '#d88e7c', '#ecb2a0', '#f8d2c4', '#feeee6'), FU2 = P3('#a8967e', '#cabaa2', '#e2d6c2', '#f2eadc', '#fbf7ee', '#ffffff');
     raum('dd_haus_f', {

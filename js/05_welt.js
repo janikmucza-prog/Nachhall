@@ -193,9 +193,9 @@ const KARTEN = {
     ranken: 'Dichte Ranken versperren den Weg. Dahinter geht es weiter. Dafür braucht es die Wegkunst Schneise.',
     wesen: { zahl: 8, arten: [['Piekel', 4, 6, 25], ['Grashupf', 4, 6, 25], ['Zirp', 4, 6, 20], ['Hangel', 5, 6, 12], ['Knollhut', 5, 6, 10], ['Plappel', 5, 6, 10], ['Fauch', 6, 7, 5, 'selten'], ['Glubsch', 4, 6, 12], ['Fädel', 5, 6, 20, 'nacht']] },
     figuren: [
-      { id: 'sammler1', x: 7, y: 7, look: 'sammler', dir: 3, sicht: 3, kampf: { name: 'Sammlerin Tilda', team: [['Tschilp', 5], ['Nagwitz', 5]], geld: 120, vor: 'Halt! Ich brauche noch einen Eintrag in meiner Chronik. Zeig mal, was du hast!', nach: 'Na gut. Du hast die schöneren Kreaturen.' } },
+      { id: 'sammler1', x: 7, y: 7, look: 'sammler', dir: 3, sicht: 3, kampf: { name: 'Tilda', team: [['Tschilp', 5], ['Nagwitz', 5]], geld: 120, vor: 'Halt! Ich brauche noch einen Eintrag in meiner Chronik. Zeig mal, was du hast!', nach: 'Na gut. Du hast die schöneren Kreaturen.' } },
       { id: 'leise1', x: 12, y: 13, look: 'leise', dir: 2, sicht: 4, kampf: { name: 'Ein Leiser', team: [['Mucks', 7]], geld: 200, vor: 'Pssst. Du trampelst. Du raschelst. Du SAMMELST. Das weckt nur, was schlafen soll.', nach: 'Auch gut. Aber geh auf Zehenspitzen. Bitte.' } },
-      { id: 'sammler2', x: 8, y: 19, look: 'sammler', dir: 3, sicht: 3, kampf: { name: 'Sammler Jorin', team: [['Raupert', 6], ['Grashupf', 6], ['Kerno', 6]], geld: 160, vor: 'Drei habe ich schon gebunden. Du wirst sehen!', nach: 'Drei reichen wohl nicht.' } },
+      { id: 'sammler2', x: 8, y: 19, look: 'sammler', dir: 3, sicht: 3, kampf: { name: 'Jorin', team: [['Raupert', 6], ['Grashupf', 6], ['Kerno', 6]], geld: 160, vor: 'Drei habe ich schon gebunden. Du wirst sehen!', nach: 'Drei reichen wohl nicht.' } },
     ],
   },
   blaetterdach: {
@@ -242,7 +242,7 @@ const KARTEN = {
   },
   rasthaus_b: { titel: 'Rasthaus', innen: true, stil: 'rast', musik: 'dorf', z: RAST_INNEN, tore: [[4, 6, 'blaetterdach', 5, 12]], figuren: [{ id: 'heil_b', x: 4, y: 1, look: 'heilerin', dir: 0, fn: 'rasthaus' }, { id: 'kram_b', x: 6, y: 3, look: 'kraemer', dir: 2, fn: 'kraemer' }] },
   halle1: {
-    titel: 'Halle von Blätterdach', innen: true, stil: 'halle', musik: 'halle',
+    titel: 'Immes Halle', innen: true, stil: 'halle', musik: 'halle',
     z: ['|||||||||||', '|p__aaa__p|', '|u__aaa__u|', '|KKKKKKKKK|', '|w_hhhhh_w|', '|_P__P__P_|', '|__hhhhh__|', '|__hhhhh__|', '|u_hhhhh_u|', '|w_hhhhh_w|', '|||||m|||||'],
     tore: [[5, 10, 'blaetterdach', 19, 6]],
     ranken: 'Die Ranken schlafen fest. Vielleicht weckt sie jemand, der den Reim kennt.',
@@ -281,7 +281,7 @@ const BRIEFORTE = { 1: ['farnpfad', 3, 14], 4: ['farnpfad', 16, 13], 5: ['farnpf
 (function setzeInhalte() {
   for (const id in ORTSFIGUREN) for (const [figur, x, y, look, dir] of ORTSFIGUREN[id]) {
     const d = INHALT.dialoge.find(e => e.ort === ORT_NAME[id] && e.figur === figur); if (!d) throw new Error('Dialog fehlt in inhalte/dialoge_gruenwirr.json: ' + ORT_NAME[id] + ' / ' + figur);
-    const k = KARTEN[id]; k.figuren = k.figuren || []; k.figuren.push({ id: 'd:' + figur, x, y, look, dir, text: d.text, name: figur });
+    const k = KARTEN[id]; k.figuren = k.figuren || []; k.figuren.push({ id: 'd:' + figur, x, y, look, dir, text: d.text, name: d.name || figur });
   }
   for (const b of INHALT.briefe) { const o = BRIEFORTE[b.nr]; if (!o) throw new Error('Brief ohne Ort: ' + b.nr); const k = KARTEN[o[0]]; k.briefe = k.briefe || []; k.briefe.push({ nr: b.nr, x: o[1], y: o[2], unter: k.z[o[2]][o[1]] }); }
 })();

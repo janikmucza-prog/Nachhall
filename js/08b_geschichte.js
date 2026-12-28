@@ -22,8 +22,8 @@ const ZIELE = [
   { name: 'Grünwirr', da: () => true, fertig: 'Der Erste schläft wieder ruhig. Hinter der Sackgasse auf dem Farnpfad ist etwas aufgegangen.', schritte: [
     { t: 'Hol dir bei Ilva deine erste Kreatur. Ihr Zelt steht im Osten von Wurzelheim.', ok: () => fl('starter'), ort: () => 'wurzelheim' },
     { t: 'Verdiene dir bei Imme in Blätterdach das Wimmelzeichen.', ok: () => fl('zeichen1'), ort: () => 'blaetterdach' },
-    { t: () => 'Der Boden bebt. Drei alte Horchsteine wissen, warum' + (nochOffen([[fl('horch_moosgarten'), 'am Moosgarten'], [fl('horch_flussaue'), 'an der Flussaue'], [fl('horch_verwachsen'), 'am Verwachsenen Pfad']]).replace('Noch', '. Noch') || ': am Moosgarten, an der Flussaue und am Verwachsenen Pfad.') + ' Es klingen ' + horchZahl() + ' von 3.', ok: () => horchZahl() === 3, ort: () => HORCH_ORTE.find(o => !fl('horch_' + o)) },
-    { t: 'Die Steine rufen den Tempel. Öffne dort die Kammer der Schläfer. Denk an den Kinderreim aus Blätterdach.', ok: () => fl('krypta'), ort: () => 'tempelhain' },
+    { t: () => 'Der Boden bebt. Drei alte Horchsteine wissen, warum' + (nochOffen([[fl('horch_moosgarten'), 'am Moosgarten'], [fl('horch_flussaue'), 'an der Flussaue'], [fl('horch_verwachsen'), 'am Rankenpfad']]).replace('Noch', '. Noch') || ': am Moosgarten, an der Flussaue und am Rankenpfad.') + ' Es klingen ' + horchZahl() + ' von 3.', ok: () => horchZahl() === 3, ort: () => HORCH_ORTE.find(o => !fl('horch_' + o)) },
+    { t: 'Die Steine rufen den Tempel. Öffne dort die Schläferkammer. Denk an den Kinderreim aus Blätterdach.', ok: () => fl('krypta'), ort: () => 'tempelhain' },
     { t: 'Unten im Tempel, auf der großen Tafel, fehlt der letzte Satz. Lies ihn.', ok: () => fl('seite_gruen'), ort: () => 'tempelhain' },
     { t: 'In Wurzelheim ist eine Tür in der Riesenwurzel. Finde heraus, was darunter atmet.', ok: () => fl('atem'), ort: () => 'wurzelheim' },
     { t: 'Sprich mit der alten Frau am Brunnen. Du entscheidest, was das Dorf erfährt.', ok: () => fl('dorf'), ort: () => 'wurzelheim' } ] },
@@ -32,7 +32,7 @@ const ZIELE = [
     { t: () => fl('kloeppel') ? 'Häng den Klöppel in die Glocke von Altried und läute sie.' : fl('glocke_tipp') ? 'Hol den Klöppel der Glocke zurück. Ein Leiser hat ihn in den Torfstich getragen.' : 'In Altried steht eine stumme Glocke. Frag den Glöckner Tamm.', ok: () => fl('ebbe_altried'), ort: () => fl('glocke_tipp') && !fl('kloeppel') ? 'torfstich' : 'altried' },
     { t: 'Steig im Glockenturm ganz nach unten. Dort soll eine Wand voller Namen stehen.', ok: () => fl('namenwand'), ort: () => 'altried' },
     { t: () => 'Drei Namen fehlen noch nicht lange an der Wand. ' + (nochOffen([[fl('name_gerold'), 'im Irrweg'], [fl('name_edda'), 'am Schilfsee'], [fl('name_linde'), 'im Torfstich']]) || 'Such sie im Irrweg, am Schilfsee und im Torfstich.') + ' Gefunden: ' + namenZahl() + ' von 3.', ok: () => namenZahl() === 3, ort: () => (NAMEN_ORTE.find(n => !fl(n[0])) || [])[1] },
-    { t: () => fl('moorsatz') ? 'Nenn am Lager der Leisen das Losungswort und stell dich Säusel. Es geht um eine Seite.' : 'Hinter dem Torfstich lagern die Leisen. Das Losungswort steht dort, wo Altrieds Kinder lernten.', ok: () => fl('versprechen1'), ort: () => fl('moorsatz') ? 'moorlager' : 'altried' },
+    { t: () => fl('moorsatz') ? 'Nenn am Leisenlager das Losungswort und stell dich Säusel. Es geht um eine Seite.' : 'Hinter dem Torfstich lagern die Leisen. Das Losungswort steht dort, wo Altrieds Kinder lernten.', ok: () => fl('versprechen1'), ort: () => fl('moorsatz') ? 'moorlager' : 'altried' },
     { t: 'Trag die Namen in der Kammer unter dem Glockenturm ein.', ok: () => fl('moor_fertig'), ort: () => 'altried' } ] },
 ];
 function schrittVon(z) { return z.schritte.find(s => !s.ok()); }
@@ -125,8 +125,8 @@ async function horchKlang(ort) {
 const MOOS_VERSTECK = [[4, 3], [14, 3], [16, 8], [5, 11], [13, 12], [16, 4]];
 Object.assign(EREIGNIS, {
   async moosGaertnerin() {
-    if (fl('horch_moosgarten')) return rede(['Er summt wieder! Seitdem wächst das Moos nach oben. Vorher wuchs es nur zur Seite.', 'Mein Mann sagt, das bilde ich mir ein. Mein Mann ist auch sehr moosig.'], 'Moosgärtnerin');
-    await rede(['Hier kommen Wesen trinken, die auf dem Farnpfad keiner sieht. Früher kamen mehr. Da hat der alte Stein noch gesungen.', 'Dann ist ihm sein Ton heruntergefallen. Lach nicht, der liegt hier irgendwo im Moos.', 'Halt dein Ohr an den Stein, dann weißt du, wie er klingt. Je näher du kommst, desto heller wird er.'], 'Moosgärtnerin');
+    if (fl('horch_moosgarten')) return rede(['Er summt wieder! Seitdem wächst das Moos nach oben. Vorher wuchs es nur zur Seite.', 'Mein Mann sagt, das bilde ich mir ein. Mein Mann ist auch sehr moosig.'], 'Moosfrau');
+    await rede(['Hier kommen Wesen trinken, die auf dem Farnpfad keiner sieht. Früher kamen mehr. Da hat der alte Stein noch gesungen.', 'Dann ist ihm sein Ton heruntergefallen. Lach nicht, der liegt hier irgendwo im Moos.', 'Halt dein Ohr an den Stein, dann weißt du, wie er klingt. Je näher du kommst, desto heller wird er.'], 'Moosfrau');
   },
   async horchMoos() {
     if (fl('horch_moosgarten')) return rede(HORCH_SPRUCH.moosgarten, 'Horchstein');
@@ -135,8 +135,8 @@ Object.assign(EREIGNIS, {
     await sag('Lauf los und hör zu. Die Balken über dir zeigen, wie nah du bist.');
   },
   async schleicherin() {
-    if (fl('horch_verwachsen')) return rede(['Du hast es geschafft. Ohne ein einziges Rascheln. Willst du nicht bei uns anfangen?', 'Nein? Schade. Du wärst sehr leise gewesen.'], 'Leise auf Zehenspitzen');
-    await rede(['Psst! Der Stein dort oben ist schreckhaft. Raschelst du im hohen Gras, stellt er sich taub.', 'Es gibt einen Weg, der kein einziges Blatt berührt. Er macht unterwegs einen Bogen nach rechts.', 'Wenn es doch raschelt: komm hierher zurück, atme aus, und noch einmal. Ich übe seit Dienstag.'], 'Leise auf Zehenspitzen');
+    if (fl('horch_verwachsen')) return rede(['Du hast es geschafft. Ohne ein einziges Rascheln. Willst du nicht bei uns anfangen?', 'Nein? Schade. Du wärst sehr leise gewesen.'], 'Schleicherin');
+    await rede(['Psst! Der Stein dort oben ist schreckhaft. Raschelst du im hohen Gras, stellt er sich taub.', 'Es gibt einen Weg, der kein einziges Blatt berührt. Er macht unterwegs einen Bogen nach rechts.', 'Wenn es doch raschelt: komm hierher zurück, atme aus, und noch einmal. Ich übe seit Dienstag.'], 'Schleicherin');
   },
   async horchStill() {
     if (fl('horch_verwachsen')) return rede(HORCH_SPRUCH.verwachsen, 'Horchstein');
@@ -152,10 +152,10 @@ Object.assign(EREIGNIS, {
     await horchKlang('flussaue');
   },
   async schuhMann() {
-    if (fl('schuh_ende') ) return rede(SP.flags.schuh_ende === 1 ? ['Barfuß merkt man viel mehr. Den Boden zum Beispiel. Der atmet, glaube ich.'] : ['Neue Schuhe. Beide rechts. Der Händler hatte nur noch rechte.'], 'Mann ohne linken Schuh');
-    await rede(['Du warst an der Flussaue? Und? Weißt du, wer meinen linken Schuh hat?'], 'Mann ohne linken Schuh'); const n = await wahl(['Ein Nagwitz und seine Jungen', 'Keine Ahnung'], { x: 60, y: 74, w: 172 });
-    if (n === 0) { SP.flags.schuh_ende = 1; await rede(['Junge? In MEINEM Schuh?', '...Schlafen sie gut darin?', 'Dann sollen sie ihn behalten. Hier, das wollte ich dem Finder geben. Du hast ja gefunden.'], 'Mann ohne linken Schuh'); gib('goldsiegel', 1); await sag('Du erhältst ein Goldsiegel.'); }
-    else { SP.flags.schuh_ende = 2; await rede(['Schade. Dann kaufe ich wieder ein Paar und werfe den linken gleich weg. Spart Zeit.'], 'Mann ohne linken Schuh'); }
+    if (fl('schuh_ende') ) return rede(SP.flags.schuh_ende === 1 ? ['Barfuß merkt man viel mehr. Den Boden zum Beispiel. Der atmet, glaube ich.'] : ['Neue Schuhe. Beide rechts. Der Händler hatte nur noch rechte.'], 'Schuhmann');
+    await rede(['Du warst an der Flussaue? Und? Weißt du, wer meinen linken Schuh hat?'], 'Schuhmann'); const n = await wahl(['Ein Nagwitz und seine Jungen', 'Keine Ahnung'], { x: 60, y: 74, w: 172 });
+    if (n === 0) { SP.flags.schuh_ende = 1; await rede(['Junge? In MEINEM Schuh?', '...Schlafen sie gut darin?', 'Dann sollen sie ihn behalten. Hier, das wollte ich dem Finder geben. Du hast ja gefunden.'], 'Schuhmann'); gib('goldsiegel', 1); await sag('Du erhältst ein Goldsiegel.'); }
+    else { SP.flags.schuh_ende = 2; await rede(['Schade. Dann kaufe ich wieder ein Paar und werfe den linken gleich weg. Spart Zeit.'], 'Schuhmann'); }
   },
   // ---------- Tempel, Riesenwurzel, Dorf ----------
   async oda(f) {
@@ -174,7 +174,7 @@ Object.assign(EREIGNIS, {
     await sag('Ein Auge geht auf. Es ist größer als deine Haustür. Es sieht dich an, lange und ohne Eile.'); await rede('„Schon wieder du.“', 'Urwurz'); W.auge = 0; await pause(30); await sag('Das Auge fällt zu. Du warst noch nie hier.');
   },
   async runhild(f) {
-    const R = 'Runhild am Brunnen';
+    const R = 'Runhild';
     if (fl('dorf')) return rede(SP.flags.dorf === 1 ? ['Alle laufen jetzt in Filzschuhen. Und nachts singt wieder jemand. Ich glaube, er mag es.', 'Wenn du uns einmal brauchst: Wir kommen. Leise, aber wir kommen.'] : ['Nur du und ich, hm? Manchmal stelle ich ihm einen Eimer Wasser an die Wurzel. Er ist morgens leer.', 'Ein Geheimnis wird nicht leichter, nur weil man es zu zweit trägt.'], R);
     if (!fl('atem')) return rede(['Du warst im Tempel, das sehe ich dir an. Du hast mich das alles schon einmal gefragt. Nein? Dann verwechsle ich dich.', 'Hier direkt neben dem Brunnen, in der Riesenwurzel, ist eine Tür. Wir reden nicht darüber. Geh hinein. Dann reden wir.'], R);
     await rede(['Du hast ihn gesehen. Dann weißt du jetzt, was ich seit sechzig Jahren weiß.', 'Meine Großmutter hat es mir gesagt und ich sollte schweigen. Aber ich bin alt, und das Beben haben alle gespürt.', 'Du hast ihn beruhigt. Du entscheidest. Soll das Dorf wissen, worauf es steht?'], R);
@@ -249,11 +249,11 @@ async function pruefeMoor() {
   await rede(SEITEN[0].text, 'Das Versprechen, Seite 1'); SP.flags.seite_gruen = 1; await sag('Du legst die Seite ins Tagebuch.'); await sag('Dahinter ist ein Hügel eingeritzt, mit einem Dorf obendrauf und einem Brunnen neben einer großen Wurzel. Du kennst diesen Brunnen.');
 }; }
 { const alt = EREIGNIS.gloeckner; EREIGNIS.gloeckner = async function (...a) {
-  if (fl('moor_fertig')) return rede(['Linde kommt jetzt jeden Abend ans Ufer. Sie ist so groß geworden! Sie hatte nur mich vergessen. Und ich sie, ehrlich gesagt.', 'Es ist wieder laut hier. Kinder, Hämmer, Streit um den Steg. Herrlich.'], 'Glöckner Tamm'); await alt(...a);
-  if (fl('name_linde')) await rede(['Was hast du da? Ein Halsband? ...Linde. Das war mein Kitz. Eines Tages stand es im Nebel, und mir fiel der Name nicht ein.', 'Ich habe gerufen. Aber ohne Namen ruft man nur ins Wasser. Bring ihn nach unten, zur Wand. Bitte.'], 'Glöckner Tamm');
+  if (fl('moor_fertig')) return rede(['Linde kommt jetzt jeden Abend ans Ufer. Sie ist so groß geworden! Sie hatte nur mich vergessen. Und ich sie, ehrlich gesagt.', 'Es ist wieder laut hier. Kinder, Hämmer, Streit um den Steg. Herrlich.'], 'Tamm'); await alt(...a);
+  if (fl('name_linde')) await rede(['Was hast du da? Ein Halsband? ...Linde. Das war mein Kitz. Eines Tages stand es im Nebel, und mir fiel der Name nicht ein.', 'Ich habe gerufen. Aber ohne Namen ruft man nur ins Wasser. Bring ihn nach unten, zur Wand. Bitte.'], 'Tamm');
 }; }
 { const alt = EREIGNIS.treppenWaechter; EREIGNIS.treppenWaechter = async function (...a) {
-  if (!fl('moor_fertig')) return alt(...a); await rede(['Fertig gezählt! 11.482 Stufen. Nein, warte. 11.483. Da ist über Nacht eine dazugekommen.', 'Und vorhin ist die ganze Treppe ein Stück nach links gerückt. Ich lasse da niemanden drauf, bis sie stillhält.'], 'Treppenwächter');
+  if (!fl('moor_fertig')) return alt(...a); await rede(['Fertig gezählt! 11.482 Stufen. Nein, warte. 11.483. Da ist über Nacht eine dazugekommen.', 'Und vorhin ist die ganze Treppe ein Stück nach links gerückt. Ich lasse da niemanden drauf, bis sie stillhält.'], 'Treppenwart');
 }; }
 
 // ---------- Kleine Spiele ----------
@@ -289,7 +289,7 @@ const DORF_SATZ = {
   1: { kind1: ['Wir spielen jetzt „Der Boden schläft“. Wer hüpft, hat verloren.'], 'd:Barfüßiger Junge': ['Ich war schon immer barfuß! Jetzt machen es alle nach.'], 'd:Schuster vor der Werkstatt': ['Filzsohlen. Alle wollen Filzsohlen. Ich habe drei Wochen nicht geschlafen, und das LEISE.'], 'd:Gärtnerin an den Wurzeln': ['Ich gieße die große Wurzel jetzt mit warmem Wasser. Man will ja nett sein.'], 'd:Bos ältere Schwester': ['Bo hat früher Löcher in den Hügel gebuddelt. Ich sage es ihm lieber nicht.'], 'd:Wäscherin mit Korb': ['Wenn er tief ausatmet, trocknet die Wäsche doppelt so schnell.'] },
   2: { kind1: ['Es bebt gar nicht mehr. Schade. Wir hatten ein Hüpfspiel dazu.'], 'd:Mürrischer Opa am Zaun': ['Das Beben? Der Wind! In meinem Alter kennt man den Wind.'], 'd:Prahlerischer Dorfjunge': ['Ich hatte überhaupt keine Angst! Ich war nur zufällig unter dem Bett.'], 'd:Schuster vor der Werkstatt': ['Runhild schaut in letzter Zeit so oft auf ihre Füße. Drücken die Schuhe?'], 'd:Gärtnerin an den Wurzeln': ['Komisch. Seit neuestem steht morgens immer ein leerer Eimer an der Wurzel.'] },
 };
-const BRUNNEN = { id: 'runhild', x: 13, y: 11, look: 'oma', dir: 0, name: 'Runhild am Brunnen', fn: 'runhild' };
+const BRUNNEN = { id: 'runhild', x: 13, y: 11, look: 'oma', dir: 0, name: 'Runhild', fn: 'runhild' };
 function dorfLeute() {
   if (W.karte.id !== 'wurzelheim') return; const S = DORF_SATZ[SP.flags.dorf]; if (!S) return;
   if (SP.flags.dorf === 1) W.fig = W.fig.filter(f => !['d:Mürrischer Opa am Zaun', 'd:Prahlerischer Dorfjunge'].includes(f.id)); for (const f of W.fig) if (S[f.id]) f.text = S[f.id];
@@ -307,14 +307,14 @@ function geschichteBetreten(id, k) {
   if (id === 'farnpfad') neuesExtra(k, 'bogen', 16, 6, 'bogen', 30, fl('gruen_fertig'));
   if (id === 'verwachsen') neuesExtra(k, 'tarnstein', 13, 1, 'tarnelo', 30, fl('gruen_fertig') && !SP.gebunden[wesenNr('Tarnelo')]);
   if (HORCH_ORTE.includes(id)) k.neu = true;
-  if (id === 'lianenfurt' && fl('horch_flussaue')) for (const f of W.fig) if (f.id === 'schuh') { f.fn = 'schuhMann'; f.name = 'Mann ohne linken Schuh'; }
+  if (id === 'lianenfurt' && fl('horch_flussaue')) for (const f of W.fig) if (f.id === 'schuh') { f.fn = 'schuhMann'; f.name = 'Schuhmann'; }
   const text = (fig, name, t) => { const f = W.fig.find(q => q.id === fig); if (f) { f.text = t; f.name = name; } };
-  if (id === 'stelzenried') { if (fl('moor_fertig')) { text('g:stelzenried3', 'Netzflickerin Ada', ['Ada! Mit A. Ich sticke es jetzt in jedes Netz.', 'Und der Boden ist seit gestern nicht umgezogen.']); text('g:stelzenried5', 'Irrlichtzählerin Wilma', ['Nur noch neun Lichter. Die anderen sind nach Hause gegangen, glaube ich.']); } else text('g:stelzenried3', 'Netzflickerin', ['Wir bauen auf Stelzen, weil der Boden hier manchmal umzieht.', 'Ich heiße übrigens... Moment. Es fängt mit einem Buchstaben an. Das passiert hier in letzter Zeit allen.']); }
+  if (id === 'stelzenried') { if (fl('moor_fertig')) { text('g:stelzenried3', 'Ada', ['Ada! Mit A. Ich sticke es jetzt in jedes Netz.', 'Und der Boden ist seit gestern nicht umgezogen.']); text('g:stelzenried5', 'Wilma', ['Nur noch neun Lichter. Die anderen sind nach Hause gegangen, glaube ich.']); } else text('g:stelzenried3', 'Netzfrau', ['Wir bauen auf Stelzen, weil der Boden hier manchmal umzieht.', 'Ich heiße übrigens... Moment. Es fängt mit einem Buchstaben an. Das passiert hier in letzter Zeit allen.']); }
   const eddaDa = (ort, x, y) => { if (id === ort) W.fig.push({ id: 'edda', x, y, px: x * TS, py: y * TS, hx: x, hy: y, t: 200, geht: 0, schritt: 0, look: 'frau', dir: 0, fn: 'eddaRedet' }); }; if (fl('moor_fertig')) { if (SP.flags.edda === 1) eddaDa('altried', 21, 12); else eddaDa('schilfsee', 14, 15); }
   if (id === 'altried' && fl('ein_linde') && fl('moor_fertig')) W.geweih = 150;
 }
 EREIGNIS.eddaRedet = async function () {
-  if (SP.flags.edda === 1) { await rede(['Du hast mich eingetragen. Obwohl ich dich gebeten hatte.', 'Ich war wütend. Zwei Tage. Dann hat mich ein Kind mit Namen gegrüßt, und ich habe geweint. Beides stimmt also.'], 'Edda'); if (!fl('edda_dank')) { SP.flags.edda_dank = 1; gib('frostkristall', 1); await sag('Edda gibt dir einen Frostkristall. „Für die Entscheidung. Nicht dafür, dass sie richtig war.“'); } return; }
+  if (SP.flags.edda === 1) { await rede(['Du hast mich eingetragen. Obwohl ich dich gebeten hatte.', 'Ich war wütend. Zwei Tage. Dann hat mich ein Kind mit Namen gegrüßt, und ich habe geweint. Beides stimmt also.'], 'Edda'); if (!fl('edda_dank')) { SP.flags.edda_dank = 1; gib('frostkristall', 1); await sag('Edda gibt dir einen Eiskristall. „Für die Entscheidung. Nicht dafür, dass sie richtig war.“'); } return; }
   await rede(['Kennen wir uns? Nein? Gut.', 'Ich weiß nicht mehr, wie ich heiße, und es ist sehr ruhig in mir. Falls du etwas damit zu tun hast: Danke.'], 'Frau am See'); if (!fl('edda_dank')) { SP.flags.edda_dank = 1; gib('flutperle', 1); await sag('Sie legt dir eine Flutperle in die Hand und schaut wieder aufs Wasser.'); }
 };
 { const alt = betreten; betreten = function (id, k) { alt(id, k); geschichteBetreten(id, k); }; }

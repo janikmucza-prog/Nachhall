@@ -72,7 +72,7 @@ function mengenWahl(titel, max, preis, was) {
     taste(k) { if (k === 'up') dazu(1); else if (k === 'down') dazu(-1); else if (k === 'right') dazu(10); else if (k === 'left') dazu(-10); else if (k === 'a') { klick(); this.fertig(n); } else if (k === 'b') this.fertig(0); } });
 }
 EREIGNIS.kraemer = async function () {
-  await rede('Siegel, Tee und Sud. Was darf es sein?', 'Krämer'); const info = (id, n) => { kasten(0, 116, 240, 44); umbruch(ITEMS[id].text, 222).slice(0, 2).forEach((z, q) => tx(z, 9, 121 + q * 11)); tx('Im Beutel: ' + (SP.beutel[id] || 0), 9, 146, { g: 7, c: '#6a5a4a' }); };
+  await rede(HAUSGRUSS[W.karte.id] || 'Siegel, Tee und Sud. Was darf es sein?', 'Krämer'); const info = (id, n) => { kasten(0, 116, 240, 44); umbruch(ITEMS[id].text, 222).slice(0, 2).forEach((z, q) => tx(z, 9, 121 + q * 11)); tx('Im Beutel: ' + (SP.beutel[id] || 0), 9, 146, { g: 7, c: '#6a5a4a' }); };
   for (let was = 0; ;) {
     was = await wahl(['Kaufen', 'Verkaufen', 'Auf Wiedersehen'], { x: 126, y: 60, w: 110, zh: 14, start: was, titel: 'Geld: ' + SP.geld + ' M' }); if (was < 0 || was > 1) break;
     for (let i = 0; ;) {

@@ -16,7 +16,7 @@ Object.assign(LOOK, {
 });
 Object.assign(INNEN_MEHR, {
   // ---------- HOHENFROST ----------
-  hh_haus_a: { titel: 'Haus der Stundenruferin', region: 'frost', innen: true, musik: 'dorf', treppen: [[9, 6, 'hh_haus_a_oben', 3, 4]], z: [
+  hh_haus_a: { titel: 'Stundenhaus', region: 'frost', innen: true, musik: 'dorf', treppen: [[9, 6, 'hh_haus_a_oben', 3, 4]], z: [
     '|||||||||||||',
     '||||||i||||||',
     '|||||___|||||',
@@ -31,8 +31,8 @@ Object.assign(INNEN_MEHR, {
     '||||_____||||',
     '|||_______|||',
     '|||o______|||',
-    '||||||m||||||'], figuren: [{ id: 'hh_adele', x: 7, y: 3, look: 'hh_adele', dir: 1, name: 'Stundenruferin Adele Viertelnach', fn: 'fiAdele' }] },
-  hh_haus_a_oben: { titel: 'Turmstube unter der Zwiebel', region: 'frost', innen: true, musik: 'dorf', treppen: [[2, 4, 'hh_haus_a', 8, 6]], z: [
+    '||||||m||||||'], figuren: [{ id: 'hh_adele', x: 7, y: 3, look: 'hh_adele', dir: 1, name: 'Adele', fn: 'fiAdele' }] },
+  hh_haus_a_oben: { titel: 'Zwiebelstube', region: 'frost', innen: true, musik: 'dorf', treppen: [[2, 4, 'hh_haus_a', 8, 6]], z: [
     '|||||||||||',
     '||||_||||||',
     '||f___|||||',
@@ -40,8 +40,8 @@ Object.assign(INNEN_MEHR, {
     '||_________',
     '||____g||||',
     '|||_q_|||||',
-    '|||||||||||'], figuren: [{ id: 'hh_punkt', x: 7, y: 3, look: 'hh_punkt', dir: 2, name: 'Lehrling Punkt', fn: 'fiRede', reden: [['Ich höre Adele unten losgehen, dann rufe ich: „Gleich!“ Das nennt man Vorwarnung.', 'Von hier zähle ich die Schornsteine. Einer raucht nie. Da wohnt der, der immer sagt, ihm sei nicht kalt.'], ['Einmal habe ich statt Adele gerufen. „Viertel vor!“ Die Leute sind gerannt.', 'Seitdem darf ich nur noch „Gleich“.']] }] },
-  hh_haus_b: { titel: 'Im Fass der Fassbinderin', region: 'frost', innen: true, musik: 'dorf', z: [
+    '|||||||||||'], figuren: [{ id: 'hh_punkt', x: 7, y: 3, look: 'hh_punkt', dir: 2, name: 'Punkt', fn: 'fiRede', reden: [['Ich höre Adele unten losgehen, dann rufe ich: „Gleich!“ Das nennt man Vorwarnung.', 'Von hier zähle ich die Schornsteine. Einer raucht nie. Da wohnt der, der immer sagt, ihm sei nicht kalt.'], ['Einmal habe ich statt Adele gerufen. „Viertel vor!“ Die Leute sind gerannt.', 'Seitdem darf ich nur noch „Gleich“.']] }] },
+  hh_haus_b: { titel: 'Fassbinderei', region: 'frost', innen: true, musik: 'dorf', z: [
     '||||||||||||||||',
     '|||||___||||||||',
     '|||x____o_||||||',
@@ -53,8 +53,8 @@ Object.assign(INNEN_MEHR, {
     '||_o_______|||||',
     '|||____tt_||||||',
     '||||_____|||||||',
-    '||||||m|||||||||'], figuren: [{ id: 'hh_spund', x: 8, y: 5, look: 'hh_spund', dir: 2, name: 'Lehrling Spund', fn: 'fiRede', reden: [['Sie sitzt da drin. Ich bringe ihr das Essen durchs Spundloch. Heute gibt es Spaghetti.', 'Gestern gab es Knödel. Das war ein langer Mittag.'], ['Hier drin waren vierzig Jahre lang Preiselbeeren. Für die ganze Stadt.', 'Alle meine Socken sind rosa. Angefangen habe ich mit weißen.']] }] },
-  hh_haus_c: { titel: 'Kaltverwahrung Kühl', region: 'frost', innen: true, musik: 'dorf', z: [
+    '||||||m|||||||||'], figuren: [{ id: 'hh_spund', x: 8, y: 5, look: 'hh_spund', dir: 2, name: 'Spund', fn: 'fiRede', reden: [['Sie sitzt da drin. Ich bringe ihr das Essen durchs Spundloch. Heute gibt es Spaghetti.', 'Gestern gab es Knödel. Das war ein langer Mittag.'], ['Hier drin waren vierzig Jahre lang Preiselbeeren. Für die ganze Stadt.', 'Alle meine Socken sind rosa. Angefangen habe ich mit weißen.']] }] },
+  hh_haus_c: { titel: 'Kaltverwahrung', region: 'frost', innen: true, musik: 'dorf', z: [
     '|||||||||||||||||',
     '|||||||||kkk|||||',
     '|||||||kk___kk|||',
@@ -68,7 +68,7 @@ Object.assign(INNEN_MEHR, {
     '||_______||||||||',
     '||f______||||||||',
     '|||____||||||||||',
-    '||||m||||||||||||'], figuren: [{ id: 'hh_magnus', x: 12, y: 5, look: 'hh_magnus', dir: 0, name: 'Kaltverwahrer Magnus Kühl', fn: 'fiMagnus' }] },
+    '||||m||||||||||||'], figuren: [{ id: 'hh_magnus', x: 12, y: 5, look: 'hh_magnus', dir: 0, name: 'Magnus', fn: 'fiMagnus' }] },
   hh_haus_d: { titel: 'In der Laterne', region: 'frost', innen: true, musik: 'dorf', z: [
     '|||||||||',
     '|||||||||',
@@ -79,8 +79,8 @@ Object.assign(INNEN_MEHR, {
     '||_____||',
     '||l___l||',
     '|||___|||',
-    '||||m||||'], figuren: [{ id: 'hh_wilma', x: 5, y: 3, look: 'hh_wilma', dir: 0, name: 'Lampenwärterin Wilma Docht', fn: 'fiWilma' }] },
-  hh_haus_e: { titel: 'Ofenpraxis Doktor Rußmann', region: 'frost', innen: true, musik: 'dorf', z: [
+    '||||m||||'], figuren: [{ id: 'hh_wilma', x: 5, y: 3, look: 'hh_wilma', dir: 0, name: 'Wilma', fn: 'fiWilma' }] },
+  hh_haus_e: { titel: 'Ofenpraxis', region: 'frost', innen: true, musik: 'dorf', z: [
     '|||||||||||||||||',
     '|||||||||||||||||',
     '||||||kk_xf||||||',
@@ -92,7 +92,7 @@ Object.assign(INNEN_MEHR, {
     '|kk_____________|',
     '|______________o|',
     '|q_q__________oo|',
-    '||||||||m||||||||'], figuren: [{ id: 'hh_balduin', x: 8, y: 5, look: 'hh_balduin', dir: 0, name: 'Ofendoktor Balduin Rußmann', fn: 'fiBalduin' }, { id: 'hh_pfanne', x: 4, y: 9, look: 'hh_pfanne', dir: 3, name: 'Frau Pfannenstiel', fn: 'fiRede', reden: [['Wir haben keinen Termin. Meiner raucht wieder. Dabei hatte er es mir versprochen.'], ['Der Doktor hat ihm auf die Klappe geklopft, da hat er „Ah“ gesagt. Bei mir sagt er das nie.', 'Ich bleibe hier sitzen. Er soll sehen, dass jemand wartet.']] }] },
+    '||||||||m||||||||'], figuren: [{ id: 'hh_balduin', x: 8, y: 5, look: 'hh_balduin', dir: 0, name: 'Balduin', fn: 'fiBalduin' }, { id: 'hh_pfanne', x: 4, y: 9, look: 'hh_pfanne', dir: 3, name: 'Pfannenstiel', fn: 'fiRede', reden: [['Wir haben keinen Termin. Meiner raucht wieder. Dabei hatte er es mir versprochen.'], ['Der Doktor hat ihm auf die Klappe geklopft, da hat er „Ah“ gesagt. Bei mir sagt er das nie.', 'Ich bleibe hier sitzen. Er soll sehen, dass jemand wartet.']] }] },
   hh_haus_f: { titel: 'Wäscherei Lauge', region: 'frost', innen: true, musik: 'dorf', z: [
     '|||||||||||||||||',
     '|||||||||||||||||',
@@ -105,8 +105,8 @@ Object.assign(INNEN_MEHR, {
     '||___~~~__~~___||',
     '|||___________|||',
     '|||||_____nq|||||',
-    '|||||||m|||||||||'], figuren: [{ id: 'hh_lore', x: 7, y: 2, look: 'hh_lore', dir: 0, name: 'Wäscherin Lore Lauge', fn: 'fiLore' }, { id: 'hh_klammer', x: 10, y: 3, look: 'hh_klammer', dir: 2, name: 'Trauzeuge Klammer', fn: 'fiRede', reden: [['Ich bin der Trauzeuge. Ich halte die beiden zusammen. Beruflich.', 'Bei der letzten Hochzeit hat eine rote Socke geweint. Danach waren alle Gäste rosa.'], ['Ich selbst bin ja ledig. Aber ich habe schon viel gehalten.']] }] },
-  hh_haus_g: { titel: 'Backstube Gehteig', region: 'frost', innen: true, musik: 'dorf', z: [
+    '|||||||m|||||||||'], figuren: [{ id: 'hh_lore', x: 7, y: 2, look: 'hh_lore', dir: 0, name: 'Lore', fn: 'fiLore' }, { id: 'hh_klammer', x: 10, y: 3, look: 'hh_klammer', dir: 2, name: 'Klammer', fn: 'fiRede', reden: [['Ich bin der Trauzeuge. Ich halte die beiden zusammen. Beruflich.', 'Bei der letzten Hochzeit hat eine rote Socke geweint. Danach waren alle Gäste rosa.'], ['Ich selbst bin ja ledig. Aber ich habe schon viel gehalten.']] }] },
+  hh_haus_g: { titel: 'Gehteigs Ofen', region: 'frost', innen: true, musik: 'dorf', z: [
     '||||||||||||||||',
     '||||||||||||||||',
     '|||OOO____kkk|||',
@@ -116,7 +116,7 @@ Object.assign(INNEN_MEHR, {
     '|_________tt___|',
     '|__b_b_b_______|',
     '||____________s|',
-    '|||||||||||m||||'], figuren: [{ id: 'hh_emil', x: 7, y: 4, look: 'hh_emil', dir: 0, name: 'Bäcker Emil Gehteig', fn: 'fiEmil' }, { id: 'hh_kruemel', x: 12, y: 6, look: 'hh_kruemel', dir: 2, name: 'Lehrling Krümel', fn: 'fiRede', reden: [['Ich darf hier nur auf Zehenspitzen gehen. Meine Fersen sind noch wie neu.', 'Einmal habe ich geniest. Aus dem Rosinenbrot ist dann Fladenbrot geworden.'], ['Das Mehl darf ich schon allein sieben. Siebenmal, dann schläft es am tiefsten.', 'Der Chef sagt, nächstes Jahr darf ich flüstern.']] }] },
+    '|||||||||||m||||'], figuren: [{ id: 'hh_emil', x: 7, y: 4, look: 'hh_emil', dir: 0, name: 'Emil', fn: 'fiEmil' }, { id: 'hh_kruemel', x: 12, y: 6, look: 'hh_kruemel', dir: 2, name: 'Krümel', fn: 'fiRede', reden: [['Ich darf hier nur auf Zehenspitzen gehen. Meine Fersen sind noch wie neu.', 'Einmal habe ich geniest. Aus dem Rosinenbrot ist dann Fladenbrot geworden.'], ['Das Mehl darf ich schon allein sieben. Siebenmal, dann schläft es am tiefsten.', 'Der Chef sagt, nächstes Jahr darf ich flüstern.']] }] },
   hh_haus_h: { titel: 'Haus auf Kufen', region: 'frost', innen: true, musik: 'dorf', z: [
     '|||||||||||||||||||||',
     '|||||||||||||||||||||',
@@ -126,8 +126,8 @@ Object.assign(INNEN_MEHR, {
     '||_________________b|',
     '||____xxx_______o___|',
     '|||________________||',
-    '||||||||||||||m||||||'], figuren: [{ id: 'hh_jorma', x: 10, y: 5, look: 'hh_jorma', dir: 2, name: 'Schlittenbauer Jorma Kufe', fn: 'fiJorma' }] },
-  hh_haus_i: { titel: 'Unter der letzten Welle', region: 'frost', innen: true, musik: 'dorf', z: [
+    '||||||||||||||m||||||'], figuren: [{ id: 'hh_jorma', x: 10, y: 5, look: 'hh_jorma', dir: 2, name: 'Jorma', fn: 'fiJorma' }] },
+  hh_haus_i: { titel: 'Letzte Welle', region: 'frost', innen: true, musik: 'dorf', z: [
     '||||||||||||||||',
     '||||||||||||||||',
     '|||||__x____||||',
@@ -140,8 +140,8 @@ Object.assign(INNEN_MEHR, {
     '|____|||||||||||',
     '|b_______t__l|||',
     '||b_________||||',
-    '|||||||||m||||||'], figuren: [{ id: 'hh_bengt', x: 11, y: 7, look: 'hh_bengt', dir: 2, name: 'Kapitän a. D. Bengt Bug', fn: 'fiBengt' }] },
-  hh_haus_j: { titel: 'Zwei halbe Kugeln', region: 'frost', innen: true, musik: 'dorf', z: [
+    '|||||||||m||||||'], figuren: [{ id: 'hh_bengt', x: 11, y: 7, look: 'hh_bengt', dir: 2, name: 'Bengt', fn: 'fiBengt' }] },
+  hh_haus_j: { titel: 'Zwei Kugeln', region: 'frost', innen: true, musik: 'dorf', z: [
     '|||||||||||||||||||',
     '|||kkk|||||||||||||',
     '||_____||||||||||||',
@@ -153,7 +153,7 @@ Object.assign(INNEN_MEHR, {
     '||______|________b|',
     '|||____||_x_____b||',
     '||||m||||||||||||||'], figuren: [{ id: 'hh_ida', x: 5, y: 4, look: 'hh_ida', dir: 3, name: 'Ida Flock', fn: 'fiIda' }, { id: 'hh_oda', x: 13, y: 7, look: 'hh_oda', dir: 2, name: 'Oda Flock', fn: 'fiOda' }] },
-  hh_bad: { titel: 'Badehaus „Zum letzten Grad“', region: 'frost', innen: true, musik: 'dorf', z: [
+  hh_bad: { titel: 'Badehaus', region: 'frost', innen: true, musik: 'dorf', z: [
     '|||||||||||||||||||',
     '|||||||||||||||||||',
     '||||||||__p__||||||',
@@ -166,8 +166,8 @@ Object.assign(INNEN_MEHR, {
     '||_____~~~____~~~~|',
     '|||_b_________~~~||',
     '||||__q______||||||',
-    '|||||||||m|||||||||'], figuren: [{ id: 'hh_rohrmund', x: 11, y: 3, look: 'hh_rohrmund', dir: 0, name: 'Quellwart Rohrmund', fn: 'fiRohrmund' }] },
-  hh_markthalle: { titel: 'Markthalle am Großen Ofen', region: 'frost', innen: true, musik: 'stadt', z: [
+    '|||||||||m|||||||||'], figuren: [{ id: 'hh_rohrmund', x: 11, y: 3, look: 'hh_rohrmund', dir: 0, name: 'Rohrmund', fn: 'fiRohrmund' }] },
+  hh_markthalle: { titel: 'Markthalle', region: 'frost', innen: true, musik: 'stadt', z: [
     '||||||||||||||||||||||||',
     '||||||||||||||||||||||||',
     '||||||||||||||xx____x|||',
@@ -186,12 +186,12 @@ Object.assign(INNEN_MEHR, {
     '||____________________||',
     '|||___________________||',
     '||||||||||||m|||||||||||'], figuren: [
-      { id: 'hh_pfundt', x: 15, y: 14, look: 'hh_pfundt', dir: 2, name: 'Marktmeister Pfundt', fn: 'fiPfundt' },
-      { id: 'hh_graete', x: 16, y: 2, look: 'hh_graete', dir: 0, name: 'Fischfrau Gräte', fn: 'fiLaden', tschuess: 'Lass es langsam auftauen. Sonst erschrickt es.', laden: ['kraeutersud', 'starksud', 'frostkristall'], text: 'Alles frisch! Also gefroren. Also frisch gefroren. Der hier zwinkert noch.' },
-      { id: 'hh_gerda', x: 9, y: 7, look: 'hh_gerda', dir: 0, name: 'Einmacherin Gerda Glas', fn: 'fiLaden', tschuess: 'Nicht vor Januar öffnen. Der Sommer merkt sich, wenn man ihn gar nicht nötig hatte.', laden: ['klartee', 'weckwurz', 'heiltee'], text: 'Das ist Juli. Das ist August. Und das da ist ein Dienstag mit viel Sonne. Zwei Löffel reichen durch den Februar.' },
-      { id: 'hh_knut', x: 5, y: 13, look: 'hh_knut', dir: 0, name: 'Wollhändler Vinzent', fn: 'fiLaden', tschuess: 'Wenn es kratzt, denkt es an dich.', laden: ['silbersiegel', 'goldsiegel'], text: 'Die Wolle links kratzt und wärmt. Die rechts kratzt nicht und wärmt nicht. Mehr Auswahl hat man im Leben selten.' }] },
-  rasthaus_hh: { titel: 'Rasthaus „Zur warmen Flasche“', region: 'frost', innen: true, musik: 'dorf', stil: 'rast', z: RAST_INNEN, figuren: [{ id: 'hh_gerlinde', x: 4, y: 1, look: 'hh_gerlinde', dir: 0, name: 'Wirtin Gerlinde Wärmflasch', fn: 'fiGerlinde' }] },
-  kraemer_hh: { titel: 'Krämer „Zweite Tasse“', region: 'frost', innen: true, musik: 'dorf', stil: 'kram', z: [
+      { id: 'hh_pfundt', x: 15, y: 14, look: 'hh_pfundt', dir: 2, name: 'Pfundt', fn: 'fiPfundt' },
+      { id: 'hh_graete', x: 16, y: 2, look: 'hh_graete', dir: 0, name: 'Gräte', fn: 'fiLaden', tschuess: 'Lass es langsam auftauen. Sonst erschrickt es.', laden: ['kraeutersud', 'starksud', 'frostkristall'], text: 'Alles frisch! Also gefroren. Also frisch gefroren. Der hier zwinkert noch.' },
+      { id: 'hh_gerda', x: 9, y: 7, look: 'hh_gerda', dir: 0, name: 'Gerda', fn: 'fiLaden', tschuess: 'Nicht vor Januar öffnen. Der Sommer merkt sich, wenn man ihn gar nicht nötig hatte.', laden: ['klartee', 'weckwurz', 'heiltee'], text: 'Das ist Juli. Das ist August. Und das da ist ein Dienstag mit viel Sonne. Zwei Löffel reichen durch den Februar.' },
+      { id: 'hh_knut', x: 5, y: 13, look: 'hh_knut', dir: 0, name: 'Vinzent', fn: 'fiLaden', tschuess: 'Wenn es kratzt, denkt es an dich.', laden: ['silbersiegel', 'goldsiegel'], text: 'Die Wolle links kratzt und wärmt. Die rechts kratzt nicht und wärmt nicht. Mehr Auswahl hat man im Leben selten.' }] },
+  rasthaus_hh: { titel: 'Rasthaus Wärme', region: 'frost', innen: true, musik: 'dorf', stil: 'rast', z: RAST_INNEN, figuren: [{ id: 'hh_gerlinde', x: 4, y: 1, look: 'hh_gerlinde', dir: 0, name: 'Gerlinde', fn: 'fiGerlinde' }] },
+  kraemer_hh: { titel: 'Krämer Tasse', region: 'frost', innen: true, musik: 'dorf', stil: 'kram', z: [
     '|||||||||',
     '|k_____k|',
     '|__ccc__|',
@@ -200,9 +200,9 @@ Object.assign(INNEN_MEHR, {
     '|k_____k|',
     '||_____||',
     '|||___|||',
-    '||||m||||'], figuren: [{ id: 'hh_samo', x: 4, y: 1, look: 'hh_samo', dir: 0, name: 'Krämer Samo War', fn: 'fiLaden', tschuess: 'Den Preis vergisst du wieder. Das Gespräch war umsonst.', laden: ['siegel', 'silbersiegel', 'goldsiegel', 'kraeutersud', 'starksud', 'klartee', 'weckwurz', 'frostkristall', 'glutkern'], text: 'Setz dich. Bei der ersten Tasse reden wir vom Wetter, bei der zweiten von Preisen. So. Das war die zweite.' }] },
+    '||||m||||'], figuren: [{ id: 'hh_samo', x: 4, y: 1, look: 'hh_samo', dir: 0, name: 'Samo War', fn: 'fiLaden', tschuess: 'Den Preis vergisst du wieder. Das Gespräch war umsonst.', laden: ['siegel', 'silbersiegel', 'goldsiegel', 'kraeutersud', 'starksud', 'klartee', 'weckwurz', 'frostkristall', 'glutkern'], text: 'Setz dich. Bei der ersten Tasse reden wir vom Wetter, bei der zweiten von Preisen. So. Das war die zweite.' }] },
   // ---------- DAUNENDORF ----------
-  dd_haus_a: { titel: 'Unter der Bommelmütze', region: 'frost', innen: true, musik: 'dorf', z: [
+  dd_haus_a: { titel: 'Bommelmütze', region: 'frost', innen: true, musik: 'dorf', z: [
     '|||||||||||||||||',
     '|||||||||||||||||',
     '|||||||______||||',
@@ -214,8 +214,8 @@ Object.assign(INNEN_MEHR, {
     '||___________||||',
     '|g____________|||',
     '|____________qq||',
-    '|||||||m|||||||||'], figuren: [{ id: 'dd_trude', x: 8, y: 7, look: 'dd_trude', dir: 2, name: 'Mützenmacherin Trude Bommel', fn: 'fiTrude' }] },
-  dd_haus_b: { titel: 'Unter der Flickendecke', region: 'frost', innen: true, musik: 'dorf', z: [
+    '|||||||m|||||||||'], figuren: [{ id: 'dd_trude', x: 8, y: 7, look: 'dd_trude', dir: 2, name: 'Trude', fn: 'fiTrude' }] },
+  dd_haus_b: { titel: 'Flickendecke', region: 'frost', innen: true, musik: 'dorf', z: [
     '|||||||||||||||',
     '|||||||||||||||',
     '|kk_tt_||||||||',
@@ -226,7 +226,7 @@ Object.assign(INNEN_MEHR, {
     '|_____o_____|||',
     '|x___________||',
     '||________q__x|',
-    '||||m||||||||||'], figuren: [{ id: 'dd_konrad', x: 4, y: 3, look: 'dd_konrad', dir: 0, name: 'Flickschneider Konrad Flicken', fn: 'fiKonrad' }, { id: 'dd_nahti', x: 9, y: 7, look: 'dd_nahti', dir: 2, name: 'Nichte Nahti', fn: 'fiRede', reden: [['Onkel Konrad hat mein Knie geflickt. Vorher musste ich ihm alles von dem Zaun erzählen.', 'Er meint, die Geschichte war zwei Stiche zu lang.'], ['Morgen falle ich noch mal hin. Ich habe mir schon eine kürzere Geschichte überlegt.']] }] },
+    '||||m||||||||||'], figuren: [{ id: 'dd_konrad', x: 4, y: 3, look: 'dd_konrad', dir: 0, name: 'Konrad', fn: 'fiKonrad' }, { id: 'dd_nahti', x: 9, y: 7, look: 'dd_nahti', dir: 2, name: 'Nichte Nahti', fn: 'fiRede', reden: [['Onkel Konrad hat mein Knie geflickt. Vorher musste ich ihm alles von dem Zaun erzählen.', 'Er meint, die Geschichte war zwei Stiche zu lang.'], ['Morgen falle ich noch mal hin. Ich habe mir schon eine kürzere Geschichte überlegt.']] }] },
   dd_haus_c: { titel: 'Bei Oma Wickel', region: 'frost', innen: true, musik: 'dorf', z: [
     '||||||||||||||||',
     '||||||||||||||||',
@@ -240,7 +240,7 @@ Object.assign(INNEN_MEHR, {
     '||||________||||',
     '||||||___x||||||',
     '|||||||m||||||||'], figuren: [{ id: 'dd_wickel', x: 7, y: 4, look: 'dd_wickel', dir: 0, name: 'Oma Wickel', fn: 'fiWickel' }] },
-  dd_haus_d: { titel: 'Drei Kissen hoch', region: 'frost', innen: true, musik: 'dorf', z: [
+  dd_haus_d: { titel: 'Drei Kissen', region: 'frost', innen: true, musik: 'dorf', z: [
     '|||||||||||||',
     '|||||||||||||',
     '|__|||||||x_|',
@@ -251,7 +251,7 @@ Object.assign(INNEN_MEHR, {
     '||_________||',
     '|___________|',
     '|q__|___|__o|',
-    '||||||m||||||'], figuren: [{ id: 'dd_flaumi', x: 9, y: 6, look: 'dd_flaumi', dir: 2, name: 'Aufschüttlerin Flaumi', fn: 'fiRede', reden: [['Pst, er prüft. Weck ihn bloß nicht, sonst fängt er wieder bei null an.', 'Was er im Schlaf sagt, stimmt. Wach stimmt es meistens nicht. Deshalb hat er den Beruf gewechselt.'], ['Wenn er sich umdreht, schüttle ich das Kissen auf. Dafür habe ich vier Sekunden.', 'Einmal waren es drei. Seitdem ist mein Handschuh mit drin.']] }] },
+    '||||||m||||||'], figuren: [{ id: 'dd_flaumi', x: 9, y: 6, look: 'dd_flaumi', dir: 2, name: 'Flaumi', fn: 'fiRede', reden: [['Pst, er prüft. Weck ihn bloß nicht, sonst fängt er wieder bei null an.', 'Was er im Schlaf sagt, stimmt. Wach stimmt es meistens nicht. Deshalb hat er den Beruf gewechselt.'], ['Wenn er sich umdreht, schüttle ich das Kissen auf. Dafür habe ich vier Sekunden.', 'Einmal waren es drei. Seitdem ist mein Handschuh mit drin.']] }] },
   dd_haus_e: { titel: 'Im Wollknäuel', region: 'frost', innen: true, musik: 'dorf', z: [
     '|||||||||||||||||',
     '|||||||||||||||||',
@@ -265,8 +265,8 @@ Object.assign(INNEN_MEHR, {
     '||__ooo________||',
     '|||________t|__o|',
     '|||||_____|||||||',
-    '|||||||m|||||||||'], figuren: [{ id: 'dd_nadja', x: 7, y: 5, look: 'dd_nadja', dir: 0, name: 'Strickerin Nadja Masch', fn: 'fiNadja' }] },
-  dd_haus_f: { titel: 'Pantoffelwerkstatt', region: 'frost', innen: true, musik: 'dorf', z: [
+    '|||||||m|||||||||'], figuren: [{ id: 'dd_nadja', x: 7, y: 5, look: 'dd_nadja', dir: 0, name: 'Nadja', fn: 'fiNadja' }] },
+  dd_haus_f: { titel: 'Pantoffelei', region: 'frost', innen: true, musik: 'dorf', z: [
     '|||||||||||||||||',
     '|||||||||||||||||',
     '|||____||||kkkk||',
@@ -275,14 +275,14 @@ Object.assign(INNEN_MEHR, {
     '|_____x___tt____|',
     '|_______________|',
     '||_________q___o|',
-    '|||||||||||||m|||'], figuren: [{ id: 'dd_leopold', x: 11, y: 4, look: 'dd_leopold', dir: 0, name: 'Schuster Leopold Leisetritt', fn: 'fiLeopold' }, { id: 'dd_leiser', x: 14, y: 4, look: 'leise', dir: 1, name: 'Ein Leiser', fn: 'fiRede', reden: [['…', '(Er zeigt auf Größe 42. Dann auf seine Lippen. Dann, nach langem Zögern, einen Daumen nach oben.)'], ['(Er stellt die Pantoffeln zurück. Dann nimmt er sie wieder.)', '(Dann sieht er dich an, als hättest du etwas gesagt.)']] }] },
-  rasthaus_dd: { titel: 'Rasthaus „Noch fünf Minuten“', region: 'frost', innen: true, musik: 'dorf', stil: 'rast', z: RAST_INNEN, figuren: [{ id: 'dd_federike', x: 4, y: 1, look: 'dd_federike', dir: 0, name: 'Wirtin Federike Daune', fn: 'fiFederike' }] },
-  kraemer_dd: { titel: 'Krämerin „In der Kanne“', region: 'frost', innen: true, musik: 'dorf', stil: 'kram', z: [
+    '|||||||||||||m|||'], figuren: [{ id: 'dd_leopold', x: 11, y: 4, look: 'dd_leopold', dir: 0, name: 'Leopold', fn: 'fiLeopold' }, { id: 'dd_leiser', x: 14, y: 4, look: 'leise', dir: 1, name: 'Ein Leiser', fn: 'fiRede', reden: [['…', '(Er zeigt auf Größe 42. Dann auf seine Lippen. Dann, nach langem Zögern, einen Daumen nach oben.)'], ['(Er stellt die Pantoffeln zurück. Dann nimmt er sie wieder.)', '(Dann sieht er dich an, als hättest du etwas gesagt.)']] }] },
+  rasthaus_dd: { titel: 'Rasthaus Daune', region: 'frost', innen: true, musik: 'dorf', stil: 'rast', z: RAST_INNEN, figuren: [{ id: 'dd_federike', x: 4, y: 1, look: 'dd_federike', dir: 0, name: 'Federike', fn: 'fiFederike' }] },
+  kraemer_dd: { titel: 'Krämerei Kanne', region: 'frost', innen: true, musik: 'dorf', stil: 'kram', z: [
     '|||||||||||||',
     '|k_____k|||x|',
     '|__ccc__||__|',
     '|x_________||',
     '|k______x||||',
     '|||____||||||',
-    '||||m||||||||'], figuren: [{ id: 'dd_thea', x: 4, y: 1, look: 'dd_thea', dir: 0, name: 'Krämerin Thea Kanne', fn: 'fiLaden', tschuess: 'Halt, du hast noch gar nichts getrunken! Gut. Dann beim nächsten Mal zwei.', laden: ['siegel', 'silbersiegel', 'heiltee', 'kraeutersud', 'klartee', 'weckwurz'], text: 'Ich verkaufe nur, was in eine Kanne passt. Alles passt in eine Kanne. Man muss es nur wollen.' }] },
+    '||||m||||||||'], figuren: [{ id: 'dd_thea', x: 4, y: 1, look: 'dd_thea', dir: 0, name: 'Thea Kanne', fn: 'fiLaden', tschuess: 'Halt, du hast noch gar nichts getrunken! Gut. Dann beim nächsten Mal zwei.', laden: ['siegel', 'silbersiegel', 'heiltee', 'kraeutersud', 'klartee', 'weckwurz'], text: 'Ich verkaufe nur, was in eine Kanne passt. Alles passt in eine Kanne. Man muss es nur wollen.' }] },
 });

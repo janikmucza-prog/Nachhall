@@ -8,7 +8,7 @@
     const k = KARTEN[id]; Object.assign(k, { titel, z: z.map(r => r.split('')), h: z.length, w: z[0].length }); const [, , ort, ox, oy] = k.tore[0]; k.tore = [[tuer[0], tuer[1], ort, ox, oy]];
     for (const t of KARTEN[ort].tore) if (t[2] === id) { t[3] = tuer[0]; t[4] = tuer[1] - 1; } Object.assign(k.figuren[0], stand);
   };
-  neu('haus_l', 'Haus an der Liane', [
+  neu('haus_l', 'Lianenhaus', [
     '|||||||||||||||||',
     '|||||||||||||||||',
     '|||||||||||||||||',
@@ -22,7 +22,7 @@
     '||||||_||||||||||',
     '||||||_||||||||||',
     '||||||m||||||||||'], [6, 12], { x: 8, y: 6, dir: 3 });
-  neu('haus_b', 'Die Leseschnecke', [
+  neu('haus_b', 'Leseschnecke', [
     '||||||||||||||||||',
     '||||||||||||||||||',
     '||||||||||||||||||',
