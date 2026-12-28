@@ -56,7 +56,7 @@ async function gehegeMenue() {
     if (!r) return; if (r === 'neu') { i = 0; continue; } const kul = () => maleGehege(L, i), sage = (t) => mitKulisse(kul, () => sag(t));
     const j = await mitKulisse(kul, () => wahl(['Ins Team holen', 'Ansehen', 'Name geben', 'Freilassen', 'Zurück'], { x: 40, y: 40, w: 112, zh: 14 }));
     if (j === 0) {
-      if (SP.team.length < 6) { SP.gehege.splice(SP.gehege.indexOf(r), 1); SP.team.push(r); ton(79, 0.2, 'triangle', 0.07); await sage(wesenName(r) + ' ist jetzt in deinem Team.'); continue; }
+      if (SP.team.length < teamPlatz()) { SP.gehege.splice(SP.gehege.indexOf(r), 1); SP.team.push(r); ton(79, 0.2, 'triangle', 0.07); await sage(wesenName(r) + ' ist jetzt in deinem Team.'); continue; }
       const n = await teamListe({ titel: 'Gegen wen tauschen?' }); if (n < 0) continue; const weg = SP.team[n]; if (!bleibtFit(weg, r)) { await sage('Dann könnte niemand in deinem Team mehr kämpfen. Heil erst jemanden.'); continue; }
       SP.gehege[SP.gehege.indexOf(r)] = weg; SP.team[n] = r; ton(79, 0.2, 'triangle', 0.07); await sage(wesenName(r) + ' kommt mit. ' + wesenName(weg) + ' ruht sich im Gehege aus.');
     } else if (j === 1) await statusBild(r, 0, L); else if (j === 2) await mitKulisse(kul, () => umbenennen(r));

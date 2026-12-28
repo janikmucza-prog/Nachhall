@@ -148,6 +148,10 @@ function laden() {
   return lokal;
 }
 function gib(item, n) { SP.beutel[item] = (SP.beutel[item] || 0) + (n || 1); if (SP.beutel[item] <= 0) delete SP.beutel[item]; }
+// So viele Kreaturen passen ins Team. Wer etwas anderes mitträgt (ein Ei), umhüllt teamPlatz und zieht den Platz ab
+function teamPlatz() { return 6; }
+// Eine Kreatur kommt ohne Kampf dazu: ins Team, sonst ins Gehege. Sagt, wohin
+function nimmAuf(k) { SP.gesehen[k.nr] = 1; SP.gebunden[k.nr] = 1; if (SP.team.length < teamPlatz()) { SP.team.push(k); return 'team'; } SP.gehege.push(k); return 'gehege'; }
 function heileTeam() { for (const k of SP.team.concat(SP.gehege)) { k.rest = {}; k.kp = maxKP(k); k.zustand = null; for (const a of k.att) a.e = ATTACKEN[a.id] ? ATTACKEN[a.id].einsaetze : 10; } }
 function nacht() { const f = (SP.zeit % 2400) / 2400; return f >= 0.65 && f < 0.95; }
 function ersterFitter() { return SP.team.find(k => k.kp > 0); }

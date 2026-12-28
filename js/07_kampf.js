@@ -248,7 +248,7 @@ async function kampf(gegner, o) {
         await melde(wesenName(k) + ' ist gebunden. Das Versprechen gilt.');
         const neu = !SP.gebunden[k.nr]; SP.gebunden[k.nr] = 1; SP.gesehen[k.nr] = 1;
         if (neu) await melde('Die Chronik erhält einen neuen Eintrag: ' + WESEN[k.nr].name + '.');
-        if (SP.team.length < 6) SP.team.push(k); else { SP.gehege.push(k); await melde('Dein Team ist voll. ' + wesenName(k) + ' kommt ins Gehege. Du findest es im Menü unter Team.'); }
+        if (SP.team.length < teamPlatz()) SP.team.push(k); else { SP.gehege.push(k); await melde('Dein Team ist voll. ' + wesenName(k) + ' kommt ins Gehege. Du findest es im Menü unter Team.'); }
         ergebnis = 'gebunden'; break;
       }
       K.er.weg = false; K.fx = null; await melde(['Das Siegel hält nicht.', 'Fast! Es hat kurz gewackelt.', 'Beinahe gebunden!', 'So knapp!'][Math.min(3, wackel)]);
