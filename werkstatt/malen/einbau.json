@@ -1,29 +1,76 @@
 [
-  {
-    "name": "Zappel",
-    "vorn": "probe/z_1.png",
-    "hinten": null,
-    "hoehe": 76,
-    "farben": 15,
-    "augen": [[47, 80, 5, 5]],
-    "glanz": [{"von": [240, 350], "nach": 170}]
-  },
-  {
-    "name": "Wuselblitz",
-    "vorn": "probe/w_1.png",
-    "hinten": "probe/wh_1.png",
-    "hoehe": 96,
-    "farben": 15,
-    "augen": [[26.5, 64.7, 4, 3.3, 1.5]],
-    "glanz": [{"von": [240, 330], "nach": 170}]
-  },
-  {
-    "name": "Donnerpelz",
-    "vorn": "probe/d_1.png",
-    "hinten": null,
-    "hoehe": 112,
-    "farben": 15,
-    "augen": [[25, 64.5, 3.6, 3, 1]],
-    "glanz": [{"von": [240, 330], "nach": 170}]
-  }
+ {
+  "name": "Zappel",
+  "vorn": "bilder/099_v_5.png",
+  "hinten": "bilder/099_h_5.png",
+  "hoehe": 78,
+  "farben": 16,
+  "augen": [
+   [
+    45.5,
+    82.2,
+    3.9,
+    4.4
+   ]
+  ],
+  "glanz": [
+   {
+    "von": [
+     240,
+     350
+    ],
+    "nach": 170
+   }
+  ]
+ },
+ {
+  "name": "Wuselblitz",
+  "vorn": "bilder/100_v_2.png",
+  "hinten": null,
+  "hoehe": 96,
+  "farben": 16,
+  "augen": [
+   [
+    25.9,
+    63.2,
+    3.5,
+    3.4,
+    1.5
+   ]
+  ],
+  "glanz": [
+   {
+    "von": [
+     240,
+     350
+    ],
+    "nach": 170
+   }
+  ]
+ },
+ {
+  "name": "Donnerpelz",
+  "vorn": "bilder/101_v_5.png",
+  "hinten": "bilder/101_h_5.png",
+  "hoehe": 112,
+  "farben": 16,
+  "augen": [
+   [
+    25.4,
+    77.2,
+    3.8,
+    2.7,
+    1
+   ]
+  ],
+  "glanz": [
+   {
+    "von": [
+     240,
+     350
+    ],
+    "nach": 170
+   }
+  ]
+ }
 ]
