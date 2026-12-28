@@ -1,0 +1,596 @@
+[
+[
+{
+"nr": 64,
+"name": "Dösel",
+"typen": "Traum / Ranke",
+"gestalt": "Zweibeiner",
+"stufe": "1 von 2",
+"vorstufe": "",
+"selten": "häufig",
+"text": "Dösel hängt kopfüber an niedrigen Ästen und bewegt sich so träge, dass Moos an seinen Krallen ansetzt."
+},
+{
+"nr": 65,
+"name": "Trödelast",
+"typen": "Traum / Ranke",
+"gestalt": "Zweibeiner",
+"stufe": "2 von 2",
+"vorstufe": "Dösel",
+"selten": "häufig",
+"text": "Für den Wechsel auf den Nachbarast plant Trödelast einen ganzen Nachmittag ein. Unterwegs ruht es aus."
+}
+],
+[
+{
+"nr": 66,
+"name": "Fauch",
+"typen": "Kraft",
+"gestalt": "Vierbeiner",
+"stufe": "1 von 3",
+"vorstufe": "",
+"selten": "mittel",
+"text": "Fauch übt das Anschleichen an fallenden Blättern. Meist verrät es sich durch sein aufgeregtes Knurren."
+},
+{
+"nr": 67,
+"name": "Streifpelz",
+"typen": "Kraft",
+"gestalt": "Vierbeiner",
+"stufe": "2 von 3",
+"vorstufe": "Fauch",
+"selten": "mittel",
+"text": "Streifpelz gleitet durch hohes Unterholz, ohne dass auch nur ein einziges Farnblatt zittert."
+},
+{
+"nr": 68,
+"name": "Fangfürst",
+"typen": "Kraft",
+"gestalt": "Vierbeiner",
+"stufe": "3 von 3",
+"vorstufe": "Streifpelz",
+"selten": "mittel",
+"text": "Ruht hoch auf sonnenwarmen Felsen und blickt ins Tal. Niemand wagt es, Fangfürst zu scheuchen."
+}
+],
+[
+{
+"nr": 69,
+"name": "Taps",
+"typen": "Kraft / Schwarm",
+"gestalt": "Zweibeiner",
+"stufe": "1 von 3",
+"vorstufe": "",
+"selten": "mittel",
+"text": "Taps stolpert auf weichem Boden über die eigenen Pfoten. Empört brummt es danach den Waldweg an."
+},
+{
+"nr": 70,
+"name": "Honigtatz",
+"typen": "Kraft / Schwarm",
+"gestalt": "Zweibeiner",
+"stufe": "2 von 3",
+"vorstufe": "Taps",
+"selten": "mittel",
+"text": "Plündert hoch oben in alten Bäumen die Waben. Bienenstiche prallen an Honigtatzens Pelz einfach ab."
+},
+{
+"nr": 71,
+"name": "Brummgrizz",
+"typen": "Kraft / Schwarm",
+"gestalt": "Zweibeiner",
+"stufe": "3 von 3",
+"vorstufe": "Honigtatz",
+"selten": "mittel",
+"text": "Brummgrizz trägt ganze Schwärme im Fell mit sich. Satt klingt sein Brummen wie fernes Donnergrollen."
+}
+],
+[
+{
+"nr": 72,
+"name": "Träller",
+"typen": "Schall / Sturm",
+"gestalt": "vogelseite",
+"stufe": "1 von 2",
+"vorstufe": "",
+"selten": "häufig",
+"text": "Träller stimmt vor dem ersten Sonnenstrahl an. Es weckt das ganze Dorf, ob es ausgeschlafen hat oder nicht."
+},
+{
+"nr": 73,
+"name": "Liedrik",
+"typen": "Schall / Sturm",
+"gestalt": "Vogel",
+"stufe": "2 von 2",
+"vorstufe": "Träller",
+"selten": "häufig",
+"text": "Liedrik sammelt fremde Melodien wie Schätze. Oft pfeift es Lieder, die alle anderen längst vergaßen."
+}
+],
+[
+{
+"nr": 74,
+"name": "Sirrflug",
+"typen": "Sturm / Licht",
+"gestalt": "vogelseite",
+"stufe": "1 von 2",
+"vorstufe": "",
+"selten": "häufig",
+"text": "Steht wie ein schwirrender Lichtpunkt in der Luft. Es trinkt Nektar, ohne die Blüte je zu berühren."
+},
+{
+"nr": 75,
+"name": "Nektaria",
+"typen": "Sturm / Licht",
+"gestalt": "vogelflug",
+"stufe": "2 von 2",
+"vorstufe": "Sirrflug",
+"selten": "häufig",
+"text": "Nektaria kennt jede verborgene Waldlichtung. Wo sie morgens kreist, öffnen sich die Blüten besonders früh."
+}
+],
+[
+{
+"nr": 76,
+"name": "Lauerblatt",
+"typen": "Schwarm / Ranke",
+"gestalt": "Gottesanbeterin",
+"stufe": "1 von 2",
+"vorstufe": "",
+"selten": "mittel",
+"text": "Lauerblatt sieht aus wie eine unschuldige Knospe. Nähert sich eine Fliege, schnellen seine Fangbeine vor."
+},
+{
+"nr": 77,
+"name": "Sensenblum",
+"typen": "Schwarm / Ranke",
+"gestalt": "Gottesanbeterin",
+"stufe": "2 von 2",
+"vorstufe": "Lauerblatt",
+"selten": "mittel",
+"text": "Wiegt sich elegant im Wind wie ein Blütenstängel. Nur das leise Klicken seiner Sensen verrät die Jägerin."
+}
+],
+[
+{
+"nr": 78,
+"name": "Piekknirps",
+"typen": "Ranke",
+"gestalt": "Kaktus oder Koralle",
+"stufe": "1 von 2",
+"vorstufe": "",
+"selten": "häufig",
+"text": "Piekknirps speichert Regenwasser in seinem stacheligen Leib. Wer es tätscheln will, lernt schnell dazu."
+},
+{
+"nr": 79,
+"name": "Stachelturm",
+"typen": "Ranke",
+"gestalt": "Kaktus oder Koralle",
+"stufe": "2 von 2",
+"vorstufe": "Piekknirps",
+"selten": "häufig",
+"text": "Zwischen seinen harten Dornen blüht im Sommer eine einzelne Blüte. Stachelturm bewacht sie eifersüchtig."
+}
+],
+[
+{
+"nr": 80,
+"name": "Knollrich",
+"typen": "Ranke / Fels",
+"gestalt": "Knolle mit Blättern",
+"stufe": "1 von 2",
+"vorstufe": "",
+"selten": "häufig",
+"text": "Knollrich steckt halb in der Erde und schläft. Zieht man es am Kraut heraus, schmollt es den ganzen Tag."
+},
+{
+"nr": 81,
+"name": "Wurzelgnom",
+"typen": "Ranke / Fels",
+"gestalt": "Gnom",
+"stufe": "2 von 2",
+"vorstufe": "Knollrich",
+"selten": "häufig",
+"text": "Kennt jeden verborgenen Wurzelgang unter dem Wald. Alte Bauern legen Wurzelgnom oft Brot an den Feldrand."
+}
+],
+[
+{
+"nr": 82,
+"name": "Happs",
+"typen": "Ranke / Moder",
+"gestalt": "Fangpflanze",
+"stufe": "1 von 2",
+"vorstufe": "",
+"selten": "mittel",
+"text": "Happs schnappt nach Fliegen und fallenden Blättern. Gelegentlich erwischt es auch unvorsichtige Schnürsenkel."
+},
+{
+"nr": 83,
+"name": "Fangmaul",
+"typen": "Ranke / Moder",
+"gestalt": "Fangpflanze",
+"stufe": "2 von 2",
+"vorstufe": "Happs",
+"selten": "mittel",
+"text": "Verströmt einen süßen Duft nach reifen Pflaumen, um Beute direkt vor sein wartendes Maul zu locken."
+}
+],
+[
+{
+"nr": 84,
+"name": "Tauknosp",
+"typen": "Ranke / Licht",
+"gestalt": "Blume",
+"stufe": "1 von 3",
+"vorstufe": "",
+"selten": "mittel",
+"text": "Tauknosp dreht sein Gesicht unbeirrt zur Sonne, selbst wenn dichte Regenwolken den Himmel verdecken."
+},
+{
+"nr": 85,
+"name": "Florabell",
+"typen": "Ranke / Licht",
+"gestalt": "Blume",
+"stufe": "2 von 3",
+"vorstufe": "Tauknosp",
+"selten": "mittel",
+"text": "Wenn Florabell sich öffnet, duftet die ganze Wiese nach Sommer. Selbst mürrische Wanderer lächeln kurz."
+},
+{
+"nr": 86,
+"name": "Blütenfee",
+"typen": "Ranke / Licht",
+"gestalt": "Geist",
+"stufe": "3 von 3",
+"vorstufe": "Florabell",
+"selten": "mittel",
+"text": "Tanzt in der Abenddämmerung über stille Lichtungen. Zurück bleibt eine feine Spur leuchtenden Blütenstaubs."
+}
+],
+[
+{
+"nr": 87,
+"name": "Tröt",
+"typen": "Schall / Kraft",
+"gestalt": "Vierbeiner",
+"stufe": "1 von 3",
+"vorstufe": "",
+"selten": "mittel",
+"text": "Tröt spritzt aus Übermut Bachwasser auf alles, was trocken aussieht. Frisch gewaschene Wäsche liebt es sehr."
+},
+{
+"nr": 88,
+"name": "Rüsselhorn",
+"typen": "Schall / Kraft",
+"gestalt": "Vierbeiner",
+"stufe": "2 von 3",
+"vorstufe": "Tröt",
+"selten": "mittel",
+"text": "Sein Trompeten hallt meilenweit durch das Tal. Mal kündigt Rüsselhorn Regen an, mal nur sich selbst."
+},
+{
+"nr": 89,
+"name": "Mammutan",
+"typen": "Schall / Kraft",
+"gestalt": "Vierbeiner",
+"stufe": "3 von 3",
+"vorstufe": "Rüsselhorn",
+"selten": "mittel",
+"text": "Mammutan zieht jeden Herbst denselben Pfad entlang und erinnert sich an Wege, die der Wald längst verschlang."
+}
+],
+[
+{
+"nr": 90,
+"name": "Schuppmaul",
+"typen": "Flut / Kraft",
+"gestalt": "Echse",
+"stufe": "1 von 2",
+"vorstufe": "",
+"selten": "mittel",
+"text": "Liegt halb im Uferschlamm und schnappt nach Libellen. Meist erwischt Schuppmaul nur eine Portion Schlick."
+},
+{
+"nr": 91,
+"name": "Reißkiefer",
+"typen": "Flut / Kraft",
+"gestalt": "Raubsaurier",
+"stufe": "2 von 2",
+"vorstufe": "Schuppmaul",
+"selten": "mittel",
+"text": "Sein gewaltiger Kiefer flößt Respekt ein. Meistens liegt Reißkiefer jedoch einfach gähnend in der Sonne."
+}
+],
+[
+{
+"nr": 92,
+"name": "Emsig",
+"typen": "Schwarm / Glut",
+"gestalt": "Ameise oder Grille",
+"stufe": "1 von 2",
+"vorstufe": "",
+"selten": "häufig",
+"text": "Emsig wärmt sich an heißen Steinen und trägt winzige Glutkrümel unermüdlich in seinen Bau."
+},
+{
+"nr": 93,
+"name": "Brandemse",
+"typen": "Schwarm / Glut",
+"gestalt": "Käfer oder Spinne",
+"stufe": "2 von 2",
+"vorstufe": "Emsig",
+"selten": "häufig",
+"text": "Die Hügel von Brandemse dampfen nach jedem Schauer. Im Winter suchen frierende Tiere gern ihre Nähe."
+}
+],
+[
+{
+"nr": 94,
+"name": "Kuller",
+"typen": "Erz / Fels",
+"gestalt": "Schildkröte oder Gürteltier",
+"stufe": "1 von 2",
+"vorstufe": "",
+"selten": "häufig",
+"text": "Kuller rollt sich bei Gefahr zur metallisch glänzenden Kugel zusammen und liegt dann einfach im Weg."
+},
+{
+"nr": 95,
+"name": "Gürtelpanz",
+"typen": "Erz / Fels",
+"gestalt": "Schildkröte oder Gürteltier",
+"stufe": "2 von 2",
+"vorstufe": "Kuller",
+"selten": "häufig",
+"text": "Stürzt sich voller Freude steile Geröllhänge hinab. Unten rappelt Gürtelpanz sich auf und klettert erneut."
+}
+],
+[
+{
+"nr": 96,
+"name": "Flacker",
+"typen": "Funke",
+"gestalt": "Vierbeiner",
+"stufe": "1 von 3",
+"vorstufe": "",
+"selten": "mittel",
+"text": "Flackers Fell lädt sich beim Rennen auf. Wer es streichelt, bekommt eine knisternde kleine Überraschung."
+},
+{
+"nr": 97,
+"name": "Voltaro",
+"typen": "Funke",
+"gestalt": "Vierbeiner",
+"stufe": "2 von 3",
+"vorstufe": "Flacker",
+"selten": "mittel",
+"text": "Zieht bei vollem Lauf feine Funkenspuren durch trockenes Gras und überholt jeden jagenden Windstoß."
+},
+{
+"nr": 98,
+"name": "Donnerwolf",
+"typen": "Funke",
+"gestalt": "Vierbeiner",
+"stufe": "3 von 3",
+"vorstufe": "Voltaro",
+"selten": "mittel",
+"text": "Bei Gewitter leuchtet Donnerwolfs Pelz hell auf. Sein Heulen mischt sich kaum unterscheidbar ins Grollen."
+}
+],
+[
+{
+"nr": 99,
+"name": "Zappel",
+"typen": "Funke",
+"gestalt": "Vierbeiner",
+"stufe": "1 von 3",
+"vorstufe": "",
+"selten": "häufig",
+"text": "Zappel sitzt nicht einmal im Tiefschlaf still. Seine Ohren zucken im Takt ferner, unsichtbarer Blitze."
+},
+{
+"nr": 100,
+"name": "Wuselblitz",
+"typen": "Funke",
+"gestalt": "Vierbeiner",
+"stufe": "2 von 3",
+"vorstufe": "Zappel",
+"selten": "häufig",
+"text": "Wuselblitz flitzt so rasch über Lichtungen, dass Beobachter oft nur einen gelben Streifen sehen."
+},
+{
+"nr": 101,
+"name": "Donnerpelz",
+"typen": "Funke",
+"gestalt": "Vierbeiner",
+"stufe": "3 von 3",
+"vorstufe": "Wuselblitz",
+"selten": "häufig",
+"text": "Fällt Regen auf Donnerpelz, knistert sein dichtes Fell so laut, dass man es noch am nächsten Hügel hört."
+}
+],
+[
+{
+"nr": 102,
+"name": "Kullerkies",
+"typen": "Fels",
+"gestalt": "Golem",
+"stufe": "1 von 3",
+"vorstufe": "",
+"selten": "häufig",
+"text": "Liegt reglos zwischen echten Kieseln am Bachufer. Kullerkies hofft still, dass niemand es zum Werfen aufhebt."
+},
+{
+"nr": 103,
+"name": "Brockel",
+"typen": "Fels",
+"gestalt": "Golem",
+"stufe": "2 von 3",
+"vorstufe": "Kullerkies",
+"selten": "häufig",
+"text": "Brockel poltert gern Berghänge hinab. Unten bleibt es zufrieden liegen und wundert sich über die kleine Sicht."
+},
+{
+"nr": 104,
+"name": "Felsgrimm",
+"typen": "Fels",
+"gestalt": "Golem",
+"stufe": "3 von 3",
+"vorstufe": "Brockel",
+"selten": "häufig",
+"text": "Felsgrimm steht jahrelang an derselben Klippe. Vögel bauen Nester auf ihm und halten ihn für den Berg."
+}
+],
+[
+{
+"nr": 105,
+"name": "Buddel",
+"typen": "Fels",
+"gestalt": "Igel",
+"stufe": "1 von 3",
+"vorstufe": "",
+"selten": "häufig",
+"text": "Buddel wühlt nach Wurzeln und Käfern. Oft fördert es dabei vergessene Münzen alter Tage zutage."
+},
+{
+"nr": 106,
+"name": "Grabbax",
+"typen": "Fels",
+"gestalt": "Zweibeiner",
+"stufe": "2 von 3",
+"vorstufe": "Buddel",
+"selten": "häufig",
+"text": "Taucht mit Vorliebe genau dort aus der Erde auf, wo Wanderer gerade ihr Zelt aufschlagen wollen."
+},
+{
+"nr": 107,
+"name": "Stollenherr",
+"typen": "Fels",
+"gestalt": "Zweibeiner",
+"stufe": "3 von 3",
+"vorstufe": "Grabbax",
+"selten": "häufig",
+"text": "Stollenherr gräbt ganze Gewölbe unter Hügeln. Bergleute folgen seinen Gängen, weil sie niemals einstürzen."
+}
+],
+[
+{
+"nr": 108,
+"name": "Glitsch",
+"typen": "Flut",
+"gestalt": "Fisch",
+"stufe": "1 von 3",
+"vorstufe": "",
+"selten": "häufig",
+"text": "Glitsch schlüpft durch jede noch so enge Netzmasche und glitzert dabei kurz im flachen Uferwasser auf."
+},
+{
+"nr": 109,
+"name": "Schuppfin",
+"typen": "Flut",
+"gestalt": "Fisch",
+"stufe": "2 von 3",
+"vorstufe": "Glitsch",
+"selten": "häufig",
+"text": "Springt bei Morgensonne in hohem Bogen aus dem Fluss. Schuppfin will kurz nachsehen, wohin die Wolken ziehen."
+},
+{
+"nr": 110,
+"name": "Haifürst",
+"typen": "Flut",
+"gestalt": "Fisch",
+"stufe": "3 von 3",
+"vorstufe": "Schuppfin",
+"selten": "häufig",
+"text": "Haifürst zieht gemächlich seine Bahnen in tiefen Gumpen. Taucht seine Flosse auf, holen Fischer sofort ein."
+}
+],
+[
+{
+"nr": 111,
+"name": "Zwack",
+"typen": "Flut / Kraft",
+"gestalt": "Krebs oder Skorpion",
+"stufe": "1 von 3",
+"vorstufe": "",
+"selten": "häufig",
+"text": "Läuft grundsätzlich seitwärts über nassen Kies. Dass andere geradeaus gehen, wirkt auf Zwack seltsam."
+},
+{
+"nr": 112,
+"name": "Kneifzang",
+"typen": "Flut / Kraft",
+"gestalt": "Krebs oder Skorpion",
+"stufe": "2 von 3",
+"vorstufe": "Zwack",
+"selten": "häufig",
+"text": "Kneifzang verteidigt seinen bemoosten Uferstein so ernsthaft, als wäre er eine uneinnehmbare Burg."
+},
+{
+"nr": 113,
+"name": "Riffknack",
+"typen": "Flut / Kraft",
+"gestalt": "Krebs oder Skorpion",
+"stufe": "3 von 3",
+"vorstufe": "Kneifzang",
+"selten": "häufig",
+"text": "Knackt dicke Flussmuscheln mit einem Druck der Schere. Sein altes Haus schleppt es stolz durch die Brandung."
+}
+],
+[
+{
+"nr": 114,
+"name": "Wabbel",
+"typen": "Flut / Moder",
+"gestalt": "Qualle",
+"stufe": "1 von 3",
+"vorstufe": "",
+"selten": "häufig",
+"text": "Treibt durchsichtig durch stille Buchten. Erst bei Dämmerung verrät ein sanftes Glimmen, wo Wabbel schwebt."
+},
+{
+"nr": 115,
+"name": "Quallux",
+"typen": "Flut / Moder",
+"gestalt": "Qualle",
+"stufe": "2 von 3",
+"vorstufe": "Wabbel",
+"selten": "häufig",
+"text": "Lässt sich meilenweit von der Strömung tragen, während seine feinen Tentakel wie Fäden im Wasser tanzen."
+},
+{
+"nr": 116,
+"name": "Nesselkron",
+"typen": "Flut / Moder",
+"gestalt": "Qualle",
+"stufe": "3 von 3",
+"vorstufe": "Quallux",
+"selten": "häufig",
+"text": "In finsterer Tiefe schimmert Nesselkrons Krone wie eine Laterne und lockt unvorsichtige Schwärme an."
+}
+],
+[
+{
+"nr": 117,
+"name": "Gründel",
+"typen": "Flut / Sturm",
+"gestalt": "vogelseite",
+"stufe": "1 von 2",
+"vorstufe": "",
+"selten": "häufig",
+"text": "Gründel schnattert unermüdlich über Wetter, Strömung und jeden einzelnen Kiesel am Ufer."
+},
+{
+"nr": 118,
+"name": "Teichlord",
+"typen": "Flut / Sturm",
+"gestalt": "Stelzvogel",
+"stufe": "2 von 2",
+"vorstufe": "Gründel",
+"selten": "häufig",
+"text": "Schwimmt mit erhobenem Kopf vor dem ganzen Schwarm her. Teichlord duldet keine Unordnung auf seinem Teich."
+}
+]
+]

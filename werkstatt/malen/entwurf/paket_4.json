@@ -1,0 +1,578 @@
+[
+[
+{
+"nr": 173,
+"name": "Piesack",
+"typen": "Schwarm / Moder",
+"gestalt": "Falter oder Fluginsekt",
+"stufe": "1 von 2",
+"vorstufe": "",
+"selten": "häufig",
+"text": "Piesack umschwirrt mit feinem Sirren fremde Ohren. Sobald eine Hand hochzuckt, ist es längst verschwunden."
+},
+{
+"nr": 174,
+"name": "Stechsumm",
+"typen": "Schwarm / Moder",
+"gestalt": "Falter oder Fluginsekt",
+"stufe": "2 von 2",
+"vorstufe": "Piesack",
+"selten": "häufig",
+"text": "Klein, flink und außergewöhnlich nachtragend. Wer Stechsumm verscheucht, wird am nächsten Tag wiedererkannt."
+}
+],
+[
+{
+"nr": 175,
+"name": "Wabernis",
+"typen": "Traum / Sturm",
+"gestalt": "Geist",
+"stufe": "1 von 2",
+"vorstufe": "",
+"selten": "mittel",
+"text": "Wabernis gleitet wie ein Schleier durch Morgenluft und lässt sich selbst mit offenen Händen nicht fassen."
+},
+{
+"nr": 176,
+"name": "Nebelfrau",
+"typen": "Traum / Sturm",
+"gestalt": "Geist",
+"stufe": "2 von 2",
+"vorstufe": "Wabernis",
+"selten": "mittel",
+"text": "Singt im Morgennebel leise Bruchstücke vergessener Weisen, deren Worte niemand mehr zusammenbekommt."
+}
+],
+[
+{
+"nr": 177,
+"name": "Stakser",
+"typen": "Sturm / Flut",
+"gestalt": "Stelzvogel",
+"stufe": "1 von 2",
+"vorstufe": "",
+"selten": "mittel",
+"text": "Steht stundenlang unbeweglich auf einem Bein im flachen Wasser und starrt geduldig auf sein Spiegelbild."
+},
+{
+"nr": 178,
+"name": "Reihkönig",
+"typen": "Sturm / Flut",
+"gestalt": "Stelzvogel",
+"stufe": "2 von 2",
+"vorstufe": "Stakser",
+"selten": "mittel",
+"text": "Reihkönig schreitet so würdevoll durch überschwemmte Wiesen, als müsste das Schilf ihm Platz machen."
+}
+],
+[
+{
+"nr": 179,
+"name": "Teichnadel",
+"typen": "Schwarm / Sturm",
+"gestalt": "Falter oder Fluginsekt",
+"stufe": "1 von 2",
+"vorstufe": "",
+"selten": "häufig",
+"text": "Teichnadel schießt vorwärts, rückwärts und seitwärts über den Teich, schneller als das Auge folgen kann."
+},
+{
+"nr": 180,
+"name": "Glasflügel",
+"typen": "Schwarm / Sturm",
+"gestalt": "Falter oder Fluginsekt",
+"stufe": "2 von 2",
+"vorstufe": "Teichnadel",
+"selten": "häufig",
+"text": "Seine klaren Flügel brechen das Sonnenlicht in Blitze, während Glasflügel lautlos über dem Schilf jagt."
+}
+],
+[
+{
+"nr": 181,
+"name": "Buh",
+"typen": "Schatten",
+"gestalt": "Geist",
+"stufe": "1 von 3",
+"vorstufe": "",
+"selten": "mittel",
+"text": "Buh kriecht unter verwaiste Bettdecken. Sobald jemand vorsichtig nachsieht, kichert es vergnügt los."
+},
+{
+"nr": 182,
+"name": "Gruselin",
+"typen": "Schatten",
+"gestalt": "Geist",
+"stufe": "2 von 3",
+"vorstufe": "Buh",
+"selten": "mittel",
+"text": "Liebt knarrende Dielen und klappernde Läden. Gruselin sammelt echte Gänsehaut wie andere Leute Münzen."
+},
+{
+"nr": 183,
+"name": "Nachtmahr",
+"typen": "Schatten",
+"gestalt": "Geist",
+"stufe": "3 von 3",
+"vorstufe": "Gruselin",
+"selten": "mittel",
+"text": "Streift durch unruhige Träume, tut aber selten weh. Manchmal schubst Nachtmahr schlimme Sorgen einfach weg."
+}
+],
+[
+{
+"nr": 184,
+"name": "Munkel",
+"typen": "Schatten / Traum",
+"gestalt": "Vierbeiner",
+"stufe": "1 von 3",
+"vorstufe": "",
+"selten": "mittel",
+"text": "Munkel flüstert aus tiefen Schatten Geheimnisse, die niemand hören wollte und die überraschend oft stimmen."
+},
+{
+"nr": 185,
+"name": "Zwielicht",
+"typen": "Schatten / Traum",
+"gestalt": "Vierbeiner",
+"stufe": "2 von 3",
+"vorstufe": "Munkel",
+"selten": "mittel",
+"text": "Meidet das grelle Mittagslicht. Zwielicht erscheint erst, wenn Schatten länger sind als ihre Bäume."
+},
+{
+"nr": 186,
+"name": "Finsterfell",
+"typen": "Schatten / Traum",
+"gestalt": "Vierbeiner",
+"stufe": "3 von 3",
+"vorstufe": "Zwielicht",
+"selten": "mittel",
+"text": "Finsterfell wirkt finster und unnahbar. Hält ihm jemand furchtlos die Hand hin, schnurrt es leise."
+}
+],
+[
+{
+"nr": 187,
+"name": "Tränchen",
+"typen": "Traum / Flut",
+"gestalt": "Tropfenwesen",
+"stufe": "1 von 2",
+"vorstufe": "",
+"selten": "mittel",
+"text": "Schimmert früh am Morgen wie gewöhnlicher Tau, bis Tränchen leise seufzt und vom Halm schwebt."
+},
+{
+"nr": 188,
+"name": "Nixengeist",
+"typen": "Traum / Flut",
+"gestalt": "Geist",
+"stufe": "2 von 2",
+"vorstufe": "Tränchen",
+"selten": "mittel",
+"text": "Singt bei Vollmond an stillen Flussbiegungen. Wer Nixengeist lauscht, vergisst leicht die verstrichene Zeit."
+}
+],
+[
+{
+"nr": 189,
+"name": "Fratz",
+"typen": "Schatten",
+"gestalt": "Maske",
+"stufe": "1 von 2",
+"vorstufe": "",
+"selten": "mittel",
+"text": "Fratz schneidet vor jedem Spiegel neue Grimassen. Heimlich hofft es, dass irgendwann jemand darüber lacht."
+},
+{
+"nr": 190,
+"name": "Grimasso",
+"typen": "Schatten",
+"gestalt": "Maske",
+"stufe": "2 von 2",
+"vorstufe": "Fratz",
+"selten": "mittel",
+"text": "Verzieht das Gesicht immer wilder, je stiller das Publikum bleibt. Bei Gelächter wird Grimasso verlegen."
+}
+],
+[
+{
+"nr": 191,
+"name": "Mucks",
+"typen": "Schatten / Traum",
+"gestalt": "Geist",
+"stufe": "1 von 2",
+"vorstufe": "",
+"selten": "mittel",
+"text": "Mucks bewegt sich ohne jeden Laut. Es flüstert selbst dann noch, wenn es ganz allein im Wald sitzt."
+},
+{
+"nr": 192,
+"name": "Stillmar",
+"typen": "Schatten / Traum",
+"gestalt": "Geist",
+"stufe": "2 von 2",
+"vorstufe": "Mucks",
+"selten": "mittel",
+"text": "Wo Stillmar auftaucht, verhallt jeder Lärm. Selbst die Zunft der Leisen beneidet seine mühelose Ruhe."
+}
+],
+[
+{
+"nr": 193,
+"name": "Wimmer",
+"typen": "Schall / Schatten",
+"gestalt": "Geist",
+"stufe": "1 von 2",
+"vorstufe": "",
+"selten": "mittel",
+"text": "Quietscht wie eine ungeschmierte Scheunentür. Suchen Menschen die offene Tür, freut sich Wimmer diebisch."
+},
+{
+"nr": 194,
+"name": "Klageweib",
+"typen": "Schall / Schatten",
+"gestalt": "Geist",
+"stufe": "2 von 2",
+"vorstufe": "Wimmer",
+"selten": "mittel",
+"text": "Klageweibs hoher Ruf lässt alte Fensterscheiben klirren, obwohl es eigentlich nur nach Gesellschaft sucht."
+}
+],
+[
+{
+"nr": 195,
+"name": "Rassel",
+"typen": "Schall / Moder",
+"gestalt": "Schlange",
+"stufe": "1 von 2",
+"vorstufe": "",
+"selten": "mittel",
+"text": "Rassel schüttelt bei fremden Schritten warnend die Schwanzspitze. Danach zieht es sich rasch ins Gebüsch."
+},
+{
+"nr": 196,
+"name": "Klapperzahn",
+"typen": "Schall / Moder",
+"gestalt": "Schlange",
+"stufe": "2 von 2",
+"vorstufe": "Rassel",
+"selten": "mittel",
+"text": "Sein trockenes Klappern klingt wie ein ernster Rhythmus im Unterholz. Wanderer halten sofort inne."
+}
+],
+[
+{
+"nr": 197,
+"name": "Bimmel",
+"typen": "Schall / Erz",
+"gestalt": "Glocke",
+"stufe": "1 von 3",
+"vorstufe": "",
+"selten": "mittel",
+"text": "Läutet hell und metallisch, sobald jemand seinen Lieblingsast passiert. Selbst Eichhörnchen grüßt Bimmel."
+},
+{
+"nr": 198,
+"name": "Läutwerk",
+"typen": "Schall / Erz",
+"gestalt": "Glocke",
+"stufe": "2 von 3",
+"vorstufe": "Bimmel",
+"selten": "mittel",
+"text": "Läutwerk schlägt pünktlich zur Mittagsstunde an, ganz gleich, ob im Tal jemand nach der Zeit gefragt hat."
+},
+{
+"nr": 199,
+"name": "Glockenhall",
+"typen": "Schall / Erz",
+"gestalt": "Glocke",
+"stufe": "3 von 3",
+"vorstufe": "Läutwerk",
+"selten": "mittel",
+"text": "Glockenhalls tiefer Klang schwingt lange nach und erinnert Alte an längst vergangene Dorffeste."
+}
+],
+[
+{
+"nr": 200,
+"name": "Bumm",
+"typen": "Schall / Kraft",
+"gestalt": "Zweibeiner",
+"stufe": "1 von 3",
+"vorstufe": "",
+"selten": "mittel",
+"text": "Bumm klopft neugierig auf jeden Kochtopf und jeden hohlen Stamm, um den besten Klang im Dorf zu finden."
+},
+{
+"nr": 201,
+"name": "Schlagfell",
+"typen": "Schall / Kraft",
+"gestalt": "Zweibeiner",
+"stufe": "2 von 3",
+"vorstufe": "Bumm",
+"selten": "mittel",
+"text": "Schlagfell trommelt den Takt auf seinem straffen Bauch, sobald Musikanten spielen. Schleppen duldet es nie."
+},
+{
+"nr": 202,
+"name": "Paukenherr",
+"typen": "Schall / Kraft",
+"gestalt": "Zweibeiner",
+"stufe": "3 von 3",
+"vorstufe": "Schlagfell",
+"selten": "mittel",
+"text": "Wenn Paukenherr abends schlägt, zittern Kiesel auf den Wegen. Selbst faule Hunde heben respektvoll den Kopf."
+}
+],
+[
+{
+"nr": 203,
+"name": "Piep",
+"typen": "Schall / Sturm",
+"gestalt": "Vogel",
+"stufe": "1 von 3",
+"vorstufe": "",
+"selten": "mittel",
+"text": "Piep übt jeden Morgen neue Töne auf demselben Ast. Gerät einer schief, beginnt es sofort von vorn."
+},
+{
+"nr": 204,
+"name": "Flötan",
+"typen": "Schall / Sturm",
+"gestalt": "Vogel",
+"stufe": "2 von 3",
+"vorstufe": "Piep",
+"selten": "mittel",
+"text": "Seine klaren Flötenmelodien locken fremde Vögel an, bis der ganze Baum wie ein kleiner Chor klingt."
+},
+{
+"nr": 205,
+"name": "Orgelwind",
+"typen": "Schall / Sturm",
+"gestalt": "vogelflug",
+"stufe": "3 von 3",
+"vorstufe": "Flötan",
+"selten": "mittel",
+"text": "Streicht Wind durch Orgelwinds Federn, erklingen tiefe Akkorde. Es wirkt, als spiele der Himmel selbst."
+}
+],
+[
+{
+"nr": 206,
+"name": "Summ",
+"typen": "Schall / Schwarm",
+"gestalt": "Falter oder Fluginsekt",
+"stufe": "1 von 2",
+"vorstufe": "",
+"selten": "häufig",
+"text": "Summ schwirrt in gemächlichen Achten um blühende Hecken und trägt dabei eine feine Melodie vor sich her."
+},
+{
+"nr": 207,
+"name": "Brummbass",
+"typen": "Schall / Schwarm",
+"gestalt": "Falter oder Fluginsekt",
+"stufe": "2 von 2",
+"vorstufe": "Summ",
+"selten": "häufig",
+"text": "Brummbass begleitet abendliche Grillenchöre mit so tiefem Brummen, dass man es noch in den Sohlen spürt."
+}
+],
+[
+{
+"nr": 208,
+"name": "Winsel",
+"typen": "Schall",
+"gestalt": "Vierbeiner",
+"stufe": "1 von 2",
+"vorstufe": "",
+"selten": "mittel",
+"text": "Winsel übt bei aufgehendem Mond das Heulen. Vor lauter Eifer trifft es fast immer den schiefsten Ton."
+},
+{
+"nr": 209,
+"name": "Jaulwolf",
+"typen": "Schall",
+"gestalt": "Vierbeiner",
+"stufe": "2 von 2",
+"vorstufe": "Winsel",
+"selten": "mittel",
+"text": "Jaulwolf heult einsam über weite Lichtungen. Sobald jemand antwortet, wedelt es jedoch vergnügt wie ein Welpe."
+}
+],
+[
+{
+"nr": 210,
+"name": "Dong",
+"typen": "Schall / Erz",
+"gestalt": "gong",
+"stufe": "1 von 2",
+"vorstufe": "",
+"selten": "mittel",
+"text": "Tippt man den kleinen Gong sanft an, dröhnt Dong so überrascht los, dass es selbst zurückzuckt."
+},
+{
+"nr": 211,
+"name": "Tempelgong",
+"typen": "Schall / Erz",
+"gestalt": "gong",
+"stufe": "2 von 2",
+"vorstufe": "Dong",
+"selten": "mittel",
+"text": "Tempelgong hängt still in alten Pässen. Ein einziger Schlag weckt den Nachhall längst vergessener Täler."
+}
+],
+[
+{
+"nr": 212,
+"name": "Wumms",
+"typen": "Schall / Funke",
+"gestalt": "Zweibeiner",
+"stufe": "1 von 2",
+"vorstufe": "",
+"selten": "selten",
+"text": "Bei jedem Sprung von Wumms knallt ein Funke gegen den Boden und lässt trockenes Laub aufhüpfen."
+},
+{
+"nr": 213,
+"name": "Donnerpauk",
+"typen": "Schall / Funke",
+"gestalt": "Zweibeiner",
+"stufe": "2 von 2",
+"vorstufe": "Wumms",
+"selten": "selten",
+"text": "Donnerpauk schlägt Gewitter lange vor den ersten Wolken an. Bauern trauen ihm mehr als dem Himmel."
+}
+],
+[
+{
+"nr": 214,
+"name": "Sockel",
+"typen": "Fels / Licht",
+"gestalt": "Totem",
+"stufe": "1 von 3",
+"vorstufe": "",
+"selten": "mittel",
+"text": "Sockel steht reglos an vergessenen Kreuzungen. Es merkt sich genau, wer vorübergeht und wer nie zurückkehrt."
+},
+{
+"nr": 215,
+"name": "Treppan",
+"typen": "Fels / Licht",
+"gestalt": "Totem",
+"stufe": "2 von 3",
+"vorstufe": "Sockel",
+"selten": "mittel",
+"text": "An Treppans stufigen Flanken sitzen feine Kerben. Im Abendlicht leuchten sie wie eine alte Schrift."
+},
+{
+"nr": 216,
+"name": "Zikkuron",
+"typen": "Fels / Licht",
+"gestalt": "Totem",
+"stufe": "3 von 3",
+"vorstufe": "Treppan",
+"selten": "mittel",
+"text": "Zikkuron wacht über versunkene Ruinen und bewahrt Namen von Städten, an die sich niemand mehr erinnert."
+}
+],
+[
+{
+"nr": 217,
+"name": "Glitz",
+"typen": "Licht / Erz",
+"gestalt": "Kristall",
+"stufe": "1 von 3",
+"vorstufe": "",
+"selten": "mittel",
+"text": "Wer in Glitzens polierte Fläche blickt, sieht sein eigenes Gesicht stets etwas freundlicher als sonst."
+},
+{
+"nr": 218,
+"name": "Blendwerk",
+"typen": "Licht / Erz",
+"gestalt": "Kristall",
+"stufe": "2 von 3",
+"vorstufe": "Glitz",
+"selten": "mittel",
+"text": "Blendwerk dreht sich gezielt in die Mittagssonne. Kaum blinzelt ein Verfolger, ist es spurlos verschwunden."
+},
+{
+"nr": 219,
+"name": "Prismar",
+"typen": "Licht / Erz",
+"gestalt": "Kristall",
+"stufe": "3 von 3",
+"vorstufe": "Blendwerk",
+"selten": "mittel",
+"text": "Zerlegt selbst den schwächsten Lichtstrahl in satte Farben und malt Regenbögen an feuchte Höhlenwände."
+}
+],
+[
+{
+"nr": 220,
+"name": "Wachkatz",
+"typen": "Fels / Traum",
+"gestalt": "Vierbeiner",
+"stufe": "1 von 2",
+"vorstufe": "",
+"selten": "selten",
+"text": "Wachkatz sitzt vor alten Steintoren. Kein Wanderer kommt vorbei, ohne zuvor wenigstens freundlich zu nicken."
+},
+{
+"nr": 221,
+"name": "Sphinxa",
+"typen": "Fels / Traum",
+"gestalt": "Vierbeiner",
+"stufe": "2 von 2",
+"vorstufe": "Wachkatz",
+"selten": "selten",
+"text": "Sphinxa stellt Reisenden verspielte Rätsel über alte Zeiten. Selbst bei falscher Antwort schnurrt es mild."
+}
+],
+[
+{
+"nr": 222,
+"name": "Noviz",
+"typen": "Kraft / Licht",
+"gestalt": "Zweibeiner",
+"stufe": "1 von 2",
+"vorstufe": "",
+"selten": "selten",
+"text": "Noviz sitzt stundenlang reglos auf flachen Steinen, bis irgendwann doch eine Fliege auf seiner Nase landet."
+},
+{
+"nr": 223,
+"name": "Altmeister",
+"typen": "Kraft / Licht",
+"gestalt": "Zweibeiner",
+"stufe": "2 von 2",
+"vorstufe": "Noviz",
+"selten": "selten",
+"text": "Altmeister lehrt innere Ruhe durch bloßes Schweigen, auch wenn seine ungeduldigen Schüler dabei zappeln."
+}
+],
+[
+{
+"nr": 224,
+"name": "Züngel",
+"typen": "Moder",
+"gestalt": "Schlange",
+"stufe": "1 von 2",
+"vorstufe": "",
+"selten": "mittel",
+"text": "Züngel richtet sich neugierig aus dem Gras auf, um größer zu wirken. Manchmal kippt es dabei seitlich weg."
+},
+{
+"nr": 225,
+"name": "Haubenzahn",
+"typen": "Moder",
+"gestalt": "Drache",
+"stufe": "2 von 2",
+"vorstufe": "Züngel",
+"selten": "mittel",
+"text": "Faltet bei Gefahr seine breite Haube auf wie ein buntes Tuch. Meist reicht das, um Streit zu beenden."
+}
+]
+]

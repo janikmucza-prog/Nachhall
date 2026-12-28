@@ -1,0 +1,592 @@
+[
+[
+{
+"nr": 280,
+"name": "Tastfisch",
+"typen": "Flut / Licht",
+"gestalt": "Fisch",
+"stufe": "1 von 2",
+"vorstufe": "",
+"selten": "mittel",
+"text": "Tastfisch spürt selbst das leiseste Zittern einer Strömung und weicht allem aus, ohne die Augen zu öffnen."
+},
+{
+"nr": 281,
+"name": "Tiefglimm",
+"typen": "Flut / Licht",
+"gestalt": "Fisch",
+"stufe": "2 von 2",
+"vorstufe": "Tastfisch",
+"selten": "mittel",
+"text": "Sein sanftes Leuchten lockt Beute in tiefen Seen an. Das schwarze Wasser wirkt dann wie ein Sternenhimmel."
+}
+],
+[
+{
+"nr": 282,
+"name": "Zunder",
+"typen": "Glut / Fels",
+"gestalt": "Raupe",
+"stufe": "1 von 2",
+"vorstufe": "",
+"selten": "mittel",
+"text": "Zunder kriecht durch warme Felsspalten. Höhlenforscher nutzen sein verlässliches Glimmen gern als Wegzeichen."
+},
+{
+"nr": 283,
+"name": "Magmawurm",
+"typen": "Glut / Fels",
+"gestalt": "Schlange",
+"stufe": "2 von 2",
+"vorstufe": "Zunder",
+"selten": "mittel",
+"text": "Magmawurm frisst sich durch glühendes Gestein. Seine glatten Röhren geben noch Wochen später Wärme ab."
+}
+],
+[
+{
+"nr": 284,
+"name": "Rostfleck",
+"typen": "Erz / Schatten",
+"gestalt": "rundes Kerlchen",
+"stufe": "1 von 3",
+"vorstufe": "",
+"selten": "selten",
+"text": "Rostfleck klirrt beim Rollen wie lose Eisenringe. In leeren Fluren erschrickt es oft vor sich selbst."
+},
+{
+"nr": 285,
+"name": "Kettgeist",
+"typen": "Erz / Schatten",
+"gestalt": "Geist",
+"stufe": "2 von 3",
+"vorstufe": "Rostfleck",
+"selten": "selten",
+"text": "Schleift unsichtbare Ketten durch verfallene Türme. Wer genau hinhört, erkennt den müden Takt alter Wachen."
+},
+{
+"nr": 286,
+"name": "Rüstspuk",
+"typen": "Erz / Schatten",
+"gestalt": "Ritter",
+"stufe": "3 von 3",
+"vorstufe": "Kettgeist",
+"selten": "selten",
+"text": "Rüstspuk steht stramm in verlassenen Hallen. Es bewacht treu eine Kammer, deren Inhalt längst niemand kennt."
+}
+],
+[
+{
+"nr": 287,
+"name": "Sandzwick",
+"typen": "Moder / Fels",
+"gestalt": "Krebs oder Skorpion",
+"stufe": "1 von 2",
+"vorstufe": "",
+"selten": "mittel",
+"text": "Sandzwick gräbt sich bis zu den Augen im Sand ein. Wer barfuß darüberspaziert, merkt es sofort."
+},
+{
+"nr": 288,
+"name": "Dünenstich",
+"typen": "Moder / Fels",
+"gestalt": "Krebs oder Skorpion",
+"stufe": "2 von 2",
+"vorstufe": "Sandzwick",
+"selten": "mittel",
+"text": "Dünenstich schläft in der Mittagshitze tief unter dem Sand. Erst wenn die Wüste abkühlt, geht es auf Jagd."
+}
+],
+[
+{
+"nr": 289,
+"name": "Frostel",
+"typen": "Frost",
+"gestalt": "rundes Kerlchen",
+"stufe": "1 von 3",
+"vorstufe": "",
+"selten": "mittel",
+"text": "Frostel malt filigrane Eisblumen an Fensterscheiben, sobald es neugierig in warme Zimmer hineinblickt."
+},
+{
+"nr": 290,
+"name": "Eiszapf",
+"typen": "Frost",
+"gestalt": "Kristall",
+"stufe": "2 von 3",
+"vorstufe": "Frostel",
+"selten": "mittel",
+"text": "Hängt tagsüber zwischen echten Eiszapfen an der Traufe. Geht jemand darunter durch, kichert es leise."
+},
+{
+"nr": 291,
+"name": "Gletschor",
+"typen": "Frost",
+"gestalt": "Golem",
+"stufe": "3 von 3",
+"vorstufe": "Eiszapf",
+"selten": "mittel",
+"text": "Gletschor bewegt sich so träge wie echtes Eis. Sein Knirschen kündigt jeden Schritt schon im Nebental an."
+}
+],
+[
+{
+"nr": 292,
+"name": "Flöckchen",
+"typen": "Frost / Traum",
+"gestalt": "Geist",
+"stufe": "1 von 3",
+"vorstufe": "",
+"selten": "selten",
+"text": "Flöckchen tanzt im ersten Winterwind durch Gassen und schmilzt selbst auf einer warmen Mütze niemals."
+},
+{
+"nr": 293,
+"name": "Firnella",
+"typen": "Frost / Traum",
+"gestalt": "Geist",
+"stufe": "2 von 3",
+"vorstufe": "Flöckchen",
+"selten": "selten",
+"text": "Wo Firnella vorbeischwebt, fällt lautloser Neuschnee und deckt vergessene Fußspuren sanft wieder zu."
+},
+{
+"nr": 294,
+"name": "Winterra",
+"typen": "Frost / Traum",
+"gestalt": "Geist",
+"stufe": "3 von 3",
+"vorstufe": "Firnella",
+"selten": "selten",
+"text": "Winterra legt ganze Täler unter Schnee, damit der Boden darunter ungestört bis zum Frühling träumen kann."
+}
+],
+[
+{
+"nr": 295,
+"name": "Watschel",
+"typen": "Frost / Flut",
+"gestalt": "Pinguin",
+"stufe": "1 von 3",
+"vorstufe": "",
+"selten": "mittel",
+"text": "Watschel stolpert an Land über jeden Hügel. Kippt es auf den Bauch, schießt es plötzlich davon wie ein Pfeil."
+},
+{
+"nr": 296,
+"name": "Rutschwin",
+"typen": "Frost / Flut",
+"gestalt": "Pinguin",
+"stufe": "2 von 3",
+"vorstufe": "Watschel",
+"selten": "mittel",
+"text": "Rutschwin liefert sich auf Eis wilde Rennen und bremst grundsätzlich erst in der nächsten Schneewehe."
+},
+{
+"nr": 297,
+"name": "Eisfrack",
+"typen": "Frost / Flut",
+"gestalt": "Pinguin",
+"stufe": "3 von 3",
+"vorstufe": "Rutschwin",
+"selten": "mittel",
+"text": "Eisfrack verbeugt sich feierlich vor jedem Fremden, selbst vor Schneemännern, bevor es ins Eiswasser taucht."
+}
+],
+[
+{
+"nr": 298,
+"name": "Bibber",
+"typen": "Frost",
+"gestalt": "Zweibeiner",
+"stufe": "1 von 2",
+"vorstufe": "",
+"selten": "mittel",
+"text": "Bibber zittert sogar an sonnigen Wintertagen. Ohne Zögern kuschelt es sich an jeden warmen Wanderstiefel."
+},
+{
+"nr": 299,
+"name": "Polartatz",
+"typen": "Frost",
+"gestalt": "Zweibeiner",
+"stufe": "2 von 2",
+"vorstufe": "Bibber",
+"selten": "mittel",
+"text": "Polartatz fürchtet weder Schneesturm noch Packeis. Im Herzen liebt es jedoch weiterhin warme Sonnenflecken."
+}
+],
+[
+{
+"nr": 300,
+"name": "Heuler",
+"typen": "Frost / Flut",
+"gestalt": "Robbe oder Otter",
+"stufe": "1 von 2",
+"vorstufe": "",
+"selten": "mittel",
+"text": "Heuler klatscht begeistert mit den Flossen, sobald Zuschauer nahen, und lässt sich auf Schollen bewundern."
+},
+{
+"nr": 301,
+"name": "Walrox",
+"typen": "Frost / Flut",
+"gestalt": "Robbe oder Otter",
+"stufe": "2 von 2",
+"vorstufe": "Heuler",
+"selten": "mittel",
+"text": "Walrox sonnt sich gelassen auf treibenden Schollen. Störenfriede verscheucht es mit einem tiefen Schnauben."
+}
+],
+[
+{
+"nr": 302,
+"name": "Schneenas",
+"typen": "Frost / Licht",
+"gestalt": "Vierbeiner",
+"stufe": "1 von 2",
+"vorstufe": "",
+"selten": "selten",
+"text": "Schneenas schimmert im Pulverschnee wie ein schwacher Mondstrahl und steckt die Nase in jede Wehe."
+},
+{
+"nr": 303,
+"name": "Polarfux",
+"typen": "Frost / Licht",
+"gestalt": "Vierbeiner",
+"stufe": "2 von 2",
+"vorstufe": "Schneenas",
+"selten": "selten",
+"text": "Polarfux läuft so leicht über verharschten Schnee, dass nicht einmal die feinste Pfotenspur zurückbleibt."
+}
+],
+[
+{
+"nr": 304,
+"name": "Zottel",
+"typen": "Frost / Kraft",
+"gestalt": "Zweibeiner",
+"stufe": "1 von 2",
+"vorstufe": "",
+"selten": "mittel",
+"text": "Unter Zottels dichtem Pelz staut sich wohlige Wärme. Im Schneesturm suchen verirrte Vögel darin Zuflucht."
+},
+{
+"nr": 305,
+"name": "Firnriese",
+"typen": "Frost / Kraft",
+"gestalt": "Zweibeiner",
+"stufe": "2 von 2",
+"vorstufe": "Zottel",
+"selten": "mittel",
+"text": "Firnriese stapft gemächlich durch hohe Schneewehen. Wanderer folgen dankbar seinen breiten Schneisen."
+}
+],
+[
+{
+"nr": 306,
+"name": "Eisblum",
+"typen": "Frost / Licht",
+"gestalt": "Stern",
+"stufe": "1 von 2",
+"vorstufe": "",
+"selten": "mittel",
+"text": "Eisblum funkelt wie frischer Raureif an kalten Morgen. Bei Berührung erklingt ein leises, helles Klirren."
+},
+{
+"nr": 307,
+"name": "Frostkern",
+"typen": "Frost / Licht",
+"gestalt": "Stern",
+"stufe": "2 von 2",
+"vorstufe": "Eisblum",
+"selten": "mittel",
+"text": "Frostkern kühlt selbst heiße Sommerluft rundum spürbar ab. Händler sehen es an Markttagen sehr gern."
+}
+],
+[
+{
+"nr": 308,
+"name": "Frosthauch",
+"typen": "Schatten / Frost",
+"gestalt": "Geist",
+"stufe": "1 von 2",
+"vorstufe": "",
+"selten": "selten",
+"text": "Frosthauch erscheint immer zwischen Sonnenuntergang und erstem Stern, genau wenn der Atem sichtbar wird."
+},
+{
+"nr": 309,
+"name": "Eisschemen",
+"typen": "Schatten / Frost",
+"gestalt": "Geist",
+"stufe": "2 von 2",
+"vorstufe": "Frosthauch",
+"selten": "selten",
+"text": "Eisschemen gleitet lautlos durch Winternächte. Streift man seinen Schatten, erinnert man sich an alte Winter."
+}
+],
+[
+{
+"nr": 310,
+"name": "Pirsch",
+"typen": "Schatten",
+"gestalt": "Vierbeiner",
+"stufe": "1 von 2",
+"vorstufe": "",
+"selten": "mittel",
+"text": "Pirsch streift lautlos an Hauswänden entlang und verschwindet, noch bevor die Laterne aufflackert."
+},
+{
+"nr": 311,
+"name": "Mondluchs",
+"typen": "Schatten",
+"gestalt": "Vierbeiner",
+"stufe": "2 von 2",
+"vorstufe": "Pirsch",
+"selten": "mittel",
+"text": "Mondluchs jagt ausschließlich im silbrigen Mondlicht. Seine Augen glühen wie schmale Spalten in der Nacht."
+}
+],
+[
+{
+"nr": 312,
+"name": "Grauwelp",
+"typen": "Schatten",
+"gestalt": "Vierbeiner",
+"stufe": "1 von 2",
+"vorstufe": "",
+"selten": "mittel",
+"text": "Grauwelp duckt sich tief in den Morgennebel. Nur wenn niemand zusieht, wagt es ein leises Bellen."
+},
+{
+"nr": 313,
+"name": "Schattwolf",
+"typen": "Schatten",
+"gestalt": "Vierbeiner",
+"stufe": "2 von 2",
+"vorstufe": "Grauwelp",
+"selten": "mittel",
+"text": "Schattwolf läuft im Gleichschritt mit den Abenddämmerungen und lässt sich von keinem Zaun aufhalten."
+}
+],
+[
+{
+"nr": 314,
+"name": "Schlüpf",
+"typen": "Flut / Funke",
+"gestalt": "Schlange",
+"stufe": "1 von 2",
+"vorstufe": "",
+"selten": "mittel",
+"text": "Schlüpf wühlt sich im flachen Uferschlamm ein und kribbelt jedem barfüßigen Kind sanft an den Zehen."
+},
+{
+"nr": 315,
+"name": "Zuckaal",
+"typen": "Flut / Funke",
+"gestalt": "Schlange",
+"stufe": "2 von 2",
+"vorstufe": "Schlüpf",
+"selten": "mittel",
+"text": "Zuckaal entlädt im trüben Wasser kurze Stromstöße. Kleine Fische bleiben vor Verblüffung kurz stehen."
+}
+],
+[
+{
+"nr": 316,
+"name": "Klappschal",
+"typen": "Flut / Licht",
+"gestalt": "Schnecke oder Muschel",
+"stufe": "1 von 2",
+"vorstufe": "",
+"selten": "mittel",
+"text": "Klappschal öffnet seine Schale nur bei Vollmond. Fällt ein fremder Schatten darauf, schnappt es beleidigt zu."
+},
+{
+"nr": 317,
+"name": "Perlmuta",
+"typen": "Flut / Licht",
+"gestalt": "Schnecke oder Muschel",
+"stufe": "2 von 2",
+"vorstufe": "Klappschal",
+"selten": "mittel",
+"text": "In Perlmuta ruht ein sanft leuchtender Kern, in dem sich das Licht längst vergangener Sommer fängt."
+}
+],
+[
+{
+"nr": 318,
+"name": "Paddel",
+"typen": "Flut / Fels",
+"gestalt": "Schildkröte oder Gürteltier",
+"stufe": "1 von 2",
+"vorstufe": "",
+"selten": "mittel",
+"text": "Paddel rudert unbeirrt gegen jede Küstenwelle an. Selbst starke Brandung bringt es nicht vom Kurs ab."
+},
+{
+"nr": 319,
+"name": "Tortugar",
+"typen": "Flut / Fels",
+"gestalt": "Schildkröte oder Gürteltier",
+"stufe": "2 von 2",
+"vorstufe": "Paddel",
+"selten": "mittel",
+"text": "Sein steinharter Panzer trägt ganze Kolonien von Seepocken. Tortugar quert Meere mit der Ruhe eines Felsens."
+}
+],
+[
+{
+"nr": 320,
+"name": "Krakeel",
+"typen": "Sturm / Flut",
+"gestalt": "vogelseite",
+"stufe": "1 von 2",
+"vorstufe": "",
+"selten": "häufig",
+"text": "Krakeel schreit vom Hafenpfahl über jedes Boot und klaut Fischern mit erstaunlicher Frechheit das Brot."
+},
+{
+"nr": 321,
+"name": "Sturmmöw",
+"typen": "Sturm / Flut",
+"gestalt": "vogelflug",
+"stufe": "2 von 2",
+"vorstufe": "Krakeel",
+"selten": "häufig",
+"text": "Sturmmöw wirft sich lachend gegen den schwersten Sturm und segelt noch dort, wo jedes Segel gerefft ist."
+}
+],
+[
+{
+"nr": 322,
+"name": "Sandstern",
+"typen": "Flut / Licht",
+"gestalt": "Stern",
+"stufe": "1 von 2",
+"vorstufe": "",
+"selten": "häufig",
+"text": "Sandstern krabbelt bei Ebbe über nasse Bänke. Die nächste Flut trägt es einfach gemütlich wieder heim."
+},
+{
+"nr": 323,
+"name": "Fünfarm",
+"typen": "Flut / Licht",
+"gestalt": "Stern",
+"stufe": "2 von 2",
+"vorstufe": "Sandstern",
+"selten": "häufig",
+"text": "Fünfarm spreizt seine schimmernden Arme in flachen Buchten aus und leuchtet nachts wie ein versunkener Stern."
+}
+],
+[
+{
+"nr": 324,
+"name": "Tintling",
+"typen": "Flut / Kraft",
+"gestalt": "Krake",
+"stufe": "1 von 2",
+"vorstufe": "",
+"selten": "mittel",
+"text": "Tintling klebt sich neugierig an Bootsrümpfe. Oft reist es meilenweit mit, bevor es wieder abspringt."
+},
+{
+"nr": 325,
+"name": "Krakonos",
+"typen": "Flut / Kraft",
+"gestalt": "Krake",
+"stufe": "2 von 2",
+"vorstufe": "Tintling",
+"selten": "mittel",
+"text": "Krakonos verbirgt sich in dunklen Riffspalten. Selbst fest verschlossene Kisten öffnet es im Handumdrehen."
+}
+],
+[
+{
+"nr": 326,
+"name": "Klabaut",
+"typen": "Schatten / Flut",
+"gestalt": "Geist",
+"stufe": "1 von 2",
+"vorstufe": "",
+"selten": "mittel",
+"text": "Klabaut knarzt nachts wie feuchtes Schiffsholz. Mit leisem Klopfen warnt es Seeleute vor Untiefen."
+},
+{
+"nr": 327,
+"name": "Wrackspuk",
+"typen": "Schatten / Flut",
+"gestalt": "Geist",
+"stufe": "2 von 2",
+"vorstufe": "Klabaut",
+"selten": "mittel",
+"text": "Wrackspuk wandert durch gesunkene Schiffe am Grund und richtet dort geduldig umgekippte Laternen wieder auf."
+}
+],
+[
+{
+"nr": 328,
+"name": "Riffast",
+"typen": "Flut / Fels",
+"gestalt": "Kaktus oder Koralle",
+"stufe": "1 von 2",
+"vorstufe": "",
+"selten": "häufig",
+"text": "Riffast wächst Jahr um Jahr im warmen Küstenwasser und bietet winzigen Fischen ein sicheres Versteck."
+},
+{
+"nr": 329,
+"name": "Korallkron",
+"typen": "Flut / Fels",
+"gestalt": "Kaktus oder Koralle",
+"stufe": "2 von 2",
+"vorstufe": "Riffast",
+"selten": "häufig",
+"text": "Korallkrons Äste bilden ganze Unterwassergärten. Vor Stürmen suchen bunte Schwärme dort gemeinsam Schutz."
+}
+],
+[
+{
+"nr": 330,
+"name": "Ködrich",
+"typen": "Flut / Schatten",
+"gestalt": "Fisch",
+"stufe": "1 von 2",
+"vorstufe": "",
+"selten": "mittel",
+"text": "Ködrich schwenkt sein kleines Licht geduldig im Dunkel und wartet, bis die Neugier seiner Beute siegt."
+},
+{
+"nr": 331,
+"name": "Tiefenlock",
+"typen": "Flut / Schatten",
+"gestalt": "Fisch",
+"stufe": "2 von 2",
+"vorstufe": "Ködrich",
+"selten": "mittel",
+"text": "In lichtlosen Tiefen schwebt Tiefenlock fast reglos. Nur sein sanfter Schein verrät den uralten Jäger."
+}
+],
+[
+{
+"nr": 332,
+"name": "Gleitwog",
+"typen": "Flut / Sturm",
+"gestalt": "Rochen",
+"stufe": "1 von 2",
+"vorstufe": "",
+"selten": "selten",
+"text": "Gleitwog schwebt dicht über dem sandigen Grund und wirbelt bei jedem Schlag feine Schlickwolken auf."
+},
+{
+"nr": 333,
+"name": "Brandungar",
+"typen": "Flut / Sturm",
+"gestalt": "Rochen",
+"stufe": "2 von 2",
+"vorstufe": "Gleitwog",
+"selten": "selten",
+"text": "Brandungar zieht als Schatten durch die Welle. In seinem Gleiten klingt der Nachhall uralter Meere."
+}
+]
+]

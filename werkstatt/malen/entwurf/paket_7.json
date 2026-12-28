@@ -1,0 +1,600 @@
+[
+[
+{
+"nr": 334,
+"name": "Eizahn",
+"typen": "Erz / Sturm",
+"gestalt": "Echse",
+"stufe": "1 von 3",
+"vorstufe": "",
+"selten": "selten",
+"text": "Eizahn knackt mit harter Schnauze mühelos Kiesel auf und blickt so neugierig drein, als sei jeder Tag neu."
+},
+{
+"nr": 335,
+"name": "Schuppan",
+"typen": "Erz / Sturm",
+"gestalt": "Drache",
+"stufe": "2 von 3",
+"vorstufe": "Eizahn",
+"selten": "selten",
+"text": "Auf Schuppans metallischen Platten ziehen sich feine Linien wie Narben aus Zeiten, die kein Buch kennt."
+},
+{
+"nr": 336,
+"name": "Drakonos",
+"typen": "Erz / Sturm",
+"gestalt": "Drache",
+"stufe": "3 von 3",
+"vorstufe": "Schuppan",
+"selten": "selten",
+"text": "Drakonos ruht jahrzehntelang in hohen Bergspalten. Dort träumt es von Wäldern, die längst zu Stein wurden."
+}
+],
+[
+{
+"nr": 337,
+"name": "Knack",
+"typen": "Fels / Kraft",
+"gestalt": "Raubsaurier",
+"stufe": "1 von 3",
+"vorstufe": "",
+"selten": "selten",
+"text": "Knack erwachte aus altem Gestein und beißt seither voller Tatendrang in alles, was fester ist als ein Zweig."
+},
+{
+"nr": 338,
+"name": "Knochur",
+"typen": "Fels / Kraft",
+"gestalt": "Raubsaurier",
+"stufe": "2 von 3",
+"vorstufe": "Knack",
+"selten": "selten",
+"text": "Trotz massiver Knochenplatten spielt Knochur mit Felsbrocken, als wären es leichte Holzklötze."
+},
+{
+"nr": 339,
+"name": "Urtyrann",
+"typen": "Fels / Kraft",
+"gestalt": "Raubsaurier",
+"stufe": "3 von 3",
+"vorstufe": "Knochur",
+"selten": "selten",
+"text": "Brüllt Urtyrann tief aus der Brust, erzittert der Fels. Selbst älteste Bäume erinnern sich an jene Urzeit."
+}
+],
+[
+{
+"nr": 340,
+"name": "Kerb",
+"typen": "Traum / Fels",
+"gestalt": "Golem",
+"stufe": "1 von 3",
+"vorstufe": "",
+"selten": "selten",
+"text": "Kerb trägt flache Zeichen im rauen Stein. Niemand deutet sie, doch sie wirken vertraut wie alte Handschrift."
+},
+{
+"nr": 341,
+"name": "Runwächter",
+"typen": "Traum / Fels",
+"gestalt": "Golem",
+"stufe": "2 von 3",
+"vorstufe": "Kerb",
+"selten": "selten",
+"text": "Runwächter bewahrt eingeritzte Geschichten in seinen Flanken. Wer mit böser Absicht naht, kommt nicht vorbei."
+},
+{
+"nr": 342,
+"name": "Altvordern",
+"typen": "Traum / Fels",
+"gestalt": "Golem",
+"stufe": "3 von 3",
+"vorstufe": "Runwächter",
+"selten": "selten",
+"text": "Altvordern steht seit Menschengedenken an vergessenen Grenzen. Still erinnert es sich an verschollene Namen."
+}
+],
+[
+{
+"nr": 343,
+"name": "Merk",
+"typen": "Traum / Licht",
+"gestalt": "Kugelgestirn",
+"stufe": "1 von 3",
+"vorstufe": "",
+"selten": "selten",
+"text": "Merk leuchtet warm auf, sobald jemand in seiner Nähe an eine fast vergessene Kindheitsszene denkt."
+},
+{
+"nr": 344,
+"name": "Sinnbild",
+"typen": "Traum / Licht",
+"gestalt": "Kugelgestirn",
+"stufe": "2 von 3",
+"vorstufe": "Merk",
+"selten": "selten",
+"text": "Sinnbild spiegelt stille Gefühle im Licht. Oft bleibt es wortlos bei jenen, die etwas Kostbares verloren."
+},
+{
+"nr": 345,
+"name": "Angedenk",
+"typen": "Traum / Licht",
+"gestalt": "Geist",
+"stufe": "3 von 3",
+"vorstufe": "Sinnbild",
+"selten": "selten",
+"text": "Angedenk bewahrt Namen und Stimmen vergangener Zeiten als leise Echos, damit nichts spurlos verschwindet."
+}
+],
+[
+{
+"nr": 346,
+"name": "Farnwedel",
+"typen": "Ranke / Fels",
+"gestalt": "Langhals",
+"stufe": "1 von 3",
+"vorstufe": "",
+"selten": "selten",
+"text": "Farnwedel knabbert gemächlich an jungen Farnspitzen. Bei jedem fremden Geräusch hebt es erstaunt den Hals."
+},
+{
+"nr": 347,
+"name": "Farnosaur",
+"typen": "Ranke / Fels",
+"gestalt": "Langhals",
+"stufe": "2 von 3",
+"vorstufe": "Farnwedel",
+"selten": "selten",
+"text": "Farnosaur reicht bis in die höchsten Kronen hinauf und schüttelt beim Fressen ganze Tauschauer herab."
+},
+{
+"nr": 348,
+"name": "Urwaldahn",
+"typen": "Ranke / Fels",
+"gestalt": "Langhals",
+"stufe": "3 von 3",
+"vorstufe": "Farnosaur",
+"selten": "selten",
+"text": "Wo Urwaldahn bedächtig durch alte Täler schreitet, sprießen in seinen Spuren noch am selben Tag Farne."
+}
+],
+[
+{
+"nr": 349,
+"name": "Harzperl",
+"typen": "Schwarm / Fels",
+"gestalt": "Käfer oder Spinne",
+"stufe": "1 von 3",
+"vorstufe": "",
+"selten": "selten",
+"text": "Harzperl schimmert goldgelb in der Sonne. Eingeschlossen in altem Harz und doch lebendig, summt es leise."
+},
+{
+"nr": 350,
+"name": "Bernbrumm",
+"typen": "Schwarm / Fels",
+"gestalt": "Käfer oder Spinne",
+"stufe": "2 von 3",
+"vorstufe": "Harzperl",
+"selten": "selten",
+"text": "Bernbrumm klebt mit harzigen Füßen an fast jedem Ast fest. Die kleine Verzögerung nimmt es gelassen hin."
+},
+{
+"nr": 351,
+"name": "Ambrakäf",
+"typen": "Schwarm / Fels",
+"gestalt": "Käfer oder Spinne",
+"stufe": "3 von 3",
+"vorstufe": "Bernbrumm",
+"selten": "selten",
+"text": "In Ambrakäfs bernsteinfarbenem Panzer leuchtet das goldene Licht eines Urwalds aus vergessenen Tagen."
+}
+],
+[
+{
+"nr": 352,
+"name": "Kiemling",
+"typen": "Flut / Schatten",
+"gestalt": "Echse",
+"stufe": "1 von 3",
+"vorstufe": "",
+"selten": "selten",
+"text": "Kiemling kriecht vorsichtig ans schlammige Ufer und betrachtet trockene Grashalme mit ehrfürchtigem Staunen."
+},
+{
+"nr": 353,
+"name": "Lagunix",
+"typen": "Flut / Schatten",
+"gestalt": "Schlange",
+"stufe": "2 von 3",
+"vorstufe": "Kiemling",
+"selten": "selten",
+"text": "Lagunix gleitet unsichtbar durch dunkle Lagunen. Es taucht nur auf, wo Wasser still wie ein Spiegel liegt."
+},
+{
+"nr": 354,
+"name": "Tiefenahn",
+"typen": "Flut / Schatten",
+"gestalt": "Drache",
+"stufe": "3 von 3",
+"vorstufe": "Lagunix",
+"selten": "selten",
+"text": "Tiefenahn bewohnt dunkle Gräben ohne Licht. Dort bewahrt es die Erinnerung an Meere vor unserer Zeit."
+}
+],
+[
+{
+"nr": 355,
+"name": "Urschwing",
+"typen": "Sturm / Fels",
+"gestalt": "vogelflug",
+"stufe": "1 von 2",
+"vorstufe": "",
+"selten": "selten",
+"text": "Urschwing lässt sich von hohen Klippen fallen und segelt mit weiten Schwingen lautlos über steinerne Täler."
+},
+{
+"nr": 356,
+"name": "Gleitzahn",
+"typen": "Sturm / Fels",
+"gestalt": "vogelflug",
+"stufe": "2 von 2",
+"vorstufe": "Urschwing",
+"selten": "selten",
+"text": "Gleitzahn kreist hoch über schroffen Graten. Sein scharfer Blick erspäht selbst kleinste Regungen im Geröll."
+}
+],
+[
+{
+"nr": 357,
+"name": "Runzel",
+"typen": "Traum",
+"gestalt": "Gnom",
+"stufe": "1 von 2",
+"vorstufe": "",
+"selten": "selten",
+"text": "Runzel wirkt mit seinem zerfurchten Gesicht älter als jedes Dorf und murmelt beim Wandern kluge halbe Sätze."
+},
+{
+"nr": 358,
+"name": "Uraltus",
+"typen": "Traum",
+"gestalt": "Gnom",
+"stufe": "2 von 2",
+"vorstufe": "Runzel",
+"selten": "selten",
+"text": "Uraltus kennt Märchen aus Zeiten, die selbst die Ältesten fast vergaßen. Wer Zeit hat, bekommt sie erzählt."
+}
+],
+[
+{
+"nr": 359,
+"name": "Krüglein",
+"typen": "Fels / Schatten",
+"gestalt": "Urne",
+"stufe": "1 von 2",
+"vorstufe": "",
+"selten": "selten",
+"text": "Krüglein klappert leise im Abendwind. Hält man es für eine alte Scherbe, rückt es sich empört wieder gerade."
+},
+{
+"nr": 360,
+"name": "Urnengeist",
+"typen": "Fels / Schatten",
+"gestalt": "Urne",
+"stufe": "2 von 2",
+"vorstufe": "Krüglein",
+"selten": "selten",
+"text": "Urnengeist hütet mit zarter Sorgfalt das letzte Flüstern vergessener Namen, die einst in ihm ruhten."
+}
+],
+[
+{
+"nr": 361,
+"name": "Flechtling",
+"typen": "Ranke / Fels",
+"gestalt": "Golem",
+"stufe": "1 von 2",
+"vorstufe": "",
+"selten": "mittel",
+"text": "Flechtling riecht nach nassem Waldboden. Im Schatten schläft es so still, dass Wanderer es für Moos halten."
+},
+{
+"nr": 362,
+"name": "Altmoos",
+"typen": "Ranke / Fels",
+"gestalt": "Golem",
+"stufe": "2 von 2",
+"vorstufe": "Flechtling",
+"selten": "mittel",
+"text": "Altmoos rührt sich oft jahrelang nicht vom Fleck, bis junge Birken auf seinen Schultern Wurzeln schlagen."
+}
+],
+[
+{
+"nr": 363,
+"name": "Ritzstein",
+"typen": "Fels / Licht",
+"gestalt": "Steintafel",
+"stufe": "1 von 2",
+"vorstufe": "",
+"selten": "selten",
+"text": "Ritzstein lehnt geduldig an alten Wegmauern. Gern lässt es Wanderer über seine gemeißelten Zeichen streichen."
+},
+{
+"nr": 364,
+"name": "Schriftwart",
+"typen": "Fels / Licht",
+"gestalt": "Steintafel",
+"stufe": "2 von 2",
+"vorstufe": "Ritzstein",
+"selten": "selten",
+"text": "Schriftwart bewahrt uralte Worte, die niemand spricht. Deutet jemand sie richtig, leuchtet der Stein kurz auf."
+}
+],
+[
+{
+"nr": 365,
+"name": "Gähnor",
+"typen": "Traum",
+"gestalt": "Vierbeiner",
+"stufe": "1 von 1",
+"vorstufe": "",
+"selten": "Einzelgänger",
+"text": "Gähnor gähnt so ansteckend und tief, dass binnen Augenblicken selbst wachsame Reisende müde blinzeln."
+}
+],
+[
+{
+"nr": 366,
+"name": "Tarnelo",
+"typen": "Ranke / Schatten",
+"gestalt": "Echse",
+"stufe": "1 von 1",
+"vorstufe": "",
+"selten": "Einzelgänger",
+"text": "Tarnelo nimmt binnen eines Wimpernschlags Farbe und Maserung jedes Blattes an und verschwindet im Laub."
+}
+],
+[
+{
+"nr": 367,
+"name": "Tiefenwal",
+"typen": "Flut",
+"gestalt": "Wal",
+"stufe": "1 von 1",
+"vorstufe": "",
+"selten": "Einzelgänger",
+"text": "Tiefenwals dunkle Gesänge tragen durch Ozeane. Seeleute glauben, er rufe damit vergessene Schiffe beim Namen."
+}
+],
+[
+{
+"nr": 368,
+"name": "Truhgrimm",
+"typen": "Schatten / Erz",
+"gestalt": "Golem",
+"stufe": "1 von 1",
+"vorstufe": "",
+"selten": "Einzelgänger",
+"text": "Truhgrimm sieht aus wie eine eisenbeschlagene Truhe. Rütteln gierige Finger am Schloss, schnappt es zu."
+}
+],
+[
+{
+"nr": 369,
+"name": "Gipfelhüne",
+"typen": "Fels / Kraft",
+"gestalt": "Golem",
+"stufe": "1 von 1",
+"vorstufe": "",
+"selten": "Einzelgänger",
+"text": "Gipfelhüne ragt über Wolken auf wie ein lebendiger Berg und schützt einsame Pässe vor stürzenden Lawinen."
+}
+],
+[
+{
+"nr": 370,
+"name": "Polarhorn",
+"typen": "Frost / Licht",
+"gestalt": "Langhals",
+"stufe": "1 von 1",
+"vorstufe": "",
+"selten": "Einzelgänger",
+"text": "Polarhorns kristallenes Horn bricht das Nordlicht in sanfte Schleier, wenn es über vereiste Ebenen zieht."
+}
+],
+[
+{
+"nr": 371,
+"name": "Wabenbrumm",
+"typen": "Schwarm / Ranke",
+"gestalt": "Käfer oder Spinne",
+"stufe": "1 von 1",
+"vorstufe": "",
+"selten": "Einzelgänger",
+"text": "Wabenbrumm baut kunstvolle Nester aus duftendem Wachs und Blütenblättern. Dabei summt es ohne Unterlass."
+}
+],
+[
+{
+"nr": 372,
+"name": "Kammerton",
+"typen": "Schall / Licht",
+"gestalt": "gabel",
+"stufe": "1 von 1",
+"vorstufe": "",
+"selten": "Einzelgänger",
+"text": "Kammertons schlanke Gabel schwingt in völlig reinem Ton. Selbst verstimmte Instrumente nehmen daran Maß."
+}
+],
+[
+{
+"nr": 373,
+"name": "Äonechs",
+"typen": "Traum / Fels",
+"gestalt": "Echse",
+"stufe": "1 von 1",
+"vorstufe": "",
+"selten": "Einzelgänger",
+"text": "Äonechs trägt Spuren vergangener Zeitalter wie Risse im Stein und blinzelt kaum, wenn Jahrhunderte ziehen."
+}
+],
+[
+{
+"nr": 374,
+"name": "Totemur",
+"typen": "Traum / Kraft",
+"gestalt": "Totem",
+"stufe": "1 von 1",
+"vorstufe": "",
+"selten": "Einzelgänger",
+"text": "Totemur erhebt sich schweigend über heilige Lichtungen. Wer seinen Blick kreuzt, spürt die Schwere alter Eide."
+}
+],
+[
+{
+"nr": 375,
+"name": "Moorgeweih",
+"typen": "Traum / Ranke",
+"gestalt": "Vierbeiner",
+"stufe": "1 von 1",
+"vorstufe": "",
+"selten": "Einzelgänger",
+"text": "Moorgeweih schreitet lautlos durch neblige Sümpfe. In seinem Geweih verfangen sich Ranken und Traumlicht."
+}
+],
+[
+{
+"nr": 376,
+"name": "Donnerkeil",
+"typen": "Funke / Erz",
+"gestalt": "Kristall",
+"stufe": "1 von 1",
+"vorstufe": "",
+"selten": "Einzelgänger",
+"text": "Im metallischen Kern von Donnerkeil knistert ein Blitz. Bei nahendem Sturm singt sein Kristall wie Stahl."
+}
+],
+[
+{
+"nr": 377,
+"name": "Aschaar",
+"typen": "Glut / Schatten",
+"gestalt": "vogelflug",
+"stufe": "1 von 1",
+"vorstufe": "",
+"selten": "Einzelgänger",
+"text": "Aschaar erhebt sich aus verlöschender Glut und trägt warme Asche wie stille Erinnerungen in die Nacht."
+}
+],
+[
+{
+"nr": 378,
+"name": "Trugbild",
+"typen": "Traum / Schatten",
+"gestalt": "Maske",
+"stufe": "1 von 1",
+"vorstufe": "",
+"selten": "Einzelgänger",
+"text": "Trugbilds Maske zeigt jedem Betrachter genau das Gesicht, das er am meisten fürchtet oder vermisst."
+}
+],
+[
+{
+"nr": 379,
+"name": "Lohgreif",
+"typen": "Glut / Licht",
+"gestalt": "Vogel",
+"stufe": "1 von 1",
+"vorstufe": "",
+"selten": "Legende",
+"text": "Lohgreif zieht hoch über brennenden Abendhimmeln Kreise. Wo eine Feder fällt, soll der Winter niemals siegen."
+}
+],
+[
+{
+"nr": 380,
+"name": "Mondwyrm",
+"typen": "Traum / Frost",
+"gestalt": "Schlange",
+"stufe": "1 von 1",
+"vorstufe": "",
+"selten": "Legende",
+"text": "Mondwyrm windet sich aus Frost und Traumlicht durch Winternächte und webt dünnen Reif über schlafende Dächer."
+}
+],
+[
+{
+"nr": 381,
+"name": "Sturmaar",
+"typen": "Sturm / Funke",
+"gestalt": "vogelflug",
+"stufe": "1 von 1",
+"vorstufe": "",
+"selten": "Legende",
+"text": "Sturmaar jagt mitten durch tobende Gewitterfronten. Sein Schrei spaltet Wolken und ruft grelle Blitze herab."
+}
+],
+[
+{
+"nr": 382,
+"name": "Tiefenkron",
+"typen": "Flut / Erz",
+"gestalt": "Drache",
+"stufe": "1 von 1",
+"vorstufe": "",
+"selten": "Legende",
+"text": "Tiefenkron herrscht über versunkene Abgründe. Seine eiserne Krone schimmert wie ein vergessener Thron."
+}
+],
+[
+{
+"nr": 383,
+"name": "Urwurz",
+"typen": "Ranke / Fels",
+"gestalt": "Schildkröte oder Gürteltier",
+"stufe": "1 von 1",
+"vorstufe": "",
+"selten": "Legende",
+"text": "Urwurz schläft tief unter Grünwirr. Ein ganzer Wald wurzelt auf seinem Panzer und rauscht mit seinem Atem."
+}
+],
+[
+{
+"nr": 384,
+"name": "Gebirgon",
+"typen": "Licht / Fels",
+"gestalt": "Schlange",
+"stufe": "1 von 1",
+"vorstufe": "",
+"selten": "Legende",
+"text": "Gebirgon ruht als steinerne Schlange im Stufenland. Im Morgenlicht glänzen seine Schuppen wie alte Stufen."
+}
+],
+[
+{
+"nr": 385,
+"name": "Tiefatem",
+"typen": "Schall / Traum",
+"gestalt": "Wal",
+"stufe": "1 von 1",
+"vorstufe": "",
+"selten": "Legende",
+"text": "Tiefatem singt im Tieflicht so tief, dass selbst das Wasser sich an längst vergangene Zeiten erinnert."
+}
+],
+[
+{
+"nr": 386,
+"name": "Animara",
+"typen": "Licht / Traum",
+"gestalt": "Geist",
+"stufe": "1 von 1",
+"vorstufe": "",
+"selten": "Mythos",
+"text": "Animara ist der zarte Nachhall aller Geschichten. Wo Licht und Erinnerung sich treffen, flackert es kurz auf."
+}
+]
+]

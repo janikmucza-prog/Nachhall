@@ -1,0 +1,582 @@
+[
+[
+{
+"nr": 10,
+"name": "Tschilp",
+"typen": "Sturm",
+"gestalt": "vogelseite",
+"stufe": "1 von 3",
+"vorstufe": "",
+"selten": "häufig",
+"text": "Tschilp landet selten dort, wohin es blickte. Danach schüttelt es sich, als wäre alles geplant gewesen."
+},
+{
+"nr": 11,
+"name": "Federik",
+"typen": "Sturm",
+"gestalt": "Vogel",
+"stufe": "2 von 3",
+"vorstufe": "Tschilp",
+"selten": "häufig",
+"text": "Nutzt warme Aufwinde über Waldlichtungen. Stundenlang kreist Federik dort ohne einen Flügelschlag."
+},
+{
+"nr": 12,
+"name": "Böenfalk",
+"typen": "Sturm",
+"gestalt": "vogelflug",
+"stufe": "3 von 3",
+"vorstufe": "Federik",
+"selten": "häufig",
+"text": "Stürzt aus Sturmwolken herab, wenn andere Vögel längst im Geäst klammern. Sein Ruf kündigt Böen an."
+}
+],
+[
+{
+"nr": 13,
+"name": "Raupert",
+"typen": "Schwarm",
+"gestalt": "Raupe",
+"stufe": "1 von 3",
+"vorstufe": "",
+"selten": "häufig",
+"text": "Raupert frisst sich quer durch Farnblätter. Die Löcher wirken oft wie kleine Landkarten."
+},
+{
+"nr": 14,
+"name": "Wickelruh",
+"typen": "Schwarm",
+"gestalt": "Kokon",
+"stufe": "2 von 3",
+"vorstufe": "Raupert",
+"selten": "häufig",
+"text": "Hängt reglos am Zweig und erinnert sich im Stillen an jedes Blatt, das es als Raupert gekostet hat."
+},
+{
+"nr": 15,
+"name": "Falterra",
+"typen": "Schwarm / Sturm",
+"gestalt": "Falter oder Fluginsekt",
+"stufe": "3 von 3",
+"vorstufe": "Wickelruh",
+"selten": "häufig",
+"text": "Beim Schlüpfen wirft Falterra schillernden Staub ab. Sein Flügelschlag klingt wie leises Umblättern."
+}
+],
+[
+{
+"nr": 16,
+"name": "Piekel",
+"typen": "Schwarm / Moder",
+"gestalt": "Ameise oder Grille",
+"stufe": "1 von 3",
+"vorstufe": "",
+"selten": "häufig",
+"text": "Piekel zwickt jeden Stiefel nahe seinem Bau. An seine gewaltige Größe glaubt es felsenfest."
+},
+{
+"nr": 17,
+"name": "Dornwacht",
+"typen": "Schwarm / Moder",
+"gestalt": "Käfer oder Spinne",
+"stufe": "2 von 3",
+"vorstufe": "Piekel",
+"selten": "häufig",
+"text": "Steht reglos am Eingang des Schwarms. Sein Stachel riecht nach bitterem Harz und warnt früh."
+},
+{
+"nr": 18,
+"name": "Hornissa",
+"typen": "Schwarm / Moder",
+"gestalt": "Falter oder Fluginsekt",
+"stufe": "3 von 3",
+"vorstufe": "Dornwacht",
+"selten": "häufig",
+"text": "Sucht Streit in den Wipfeln und findet ihn zuverlässig. Selbst größere Vögel räumen ihren Ast freiwillig."
+}
+],
+[
+{
+"nr": 19,
+"name": "Nagwitz",
+"typen": "Schwarm",
+"gestalt": "Zweibeiner",
+"stufe": "1 von 2",
+"vorstufe": "",
+"selten": "häufig",
+"text": "Versteckt Nüsse in Baumritzen und vergisst sie bis zum Frühjahr. So pflanzt Nagwitz ganze Haine."
+},
+{
+"nr": 20,
+"name": "Nagbold",
+"typen": "Schwarm",
+"gestalt": "Zweibeiner",
+"stufe": "2 von 2",
+"vorstufe": "Nagwitz",
+"selten": "häufig",
+"text": "Hortet Vorräte für den Winter und sicherheitshalber gleich noch für den übernächsten Sommer mit."
+}
+],
+[
+{
+"nr": 21,
+"name": "Kläff",
+"typen": "Kraft",
+"gestalt": "Vierbeiner",
+"stufe": "1 von 2",
+"vorstufe": "",
+"selten": "häufig",
+"text": "Kläff schnüffelt an jedem fremden Schuh. Es merkt sich genau, über welche Wiese dessen Besitzer lief."
+},
+{
+"nr": 22,
+"name": "Spürtreu",
+"typen": "Kraft",
+"gestalt": "Vierbeiner",
+"stufe": "2 von 2",
+"vorstufe": "Kläff",
+"selten": "häufig",
+"text": "Spürtreu wittert verlorene Knöpfe noch unter Laub. Es gibt erst Ruhe, wenn das Fundstück zurück ist."
+}
+],
+[
+{
+"nr": 23,
+"name": "Mümmel",
+"typen": "Sturm",
+"gestalt": "Zweibeiner",
+"stufe": "1 von 2",
+"vorstufe": "",
+"selten": "häufig",
+"text": "Mümmel hoppelt lieber querfeldein als geradeaus. Bei Schreck springt es senkrecht in die nächste Hecke."
+},
+{
+"nr": 24,
+"name": "Sprungohr",
+"typen": "Sturm",
+"gestalt": "Zweibeiner",
+"stufe": "2 von 2",
+"vorstufe": "Mümmel",
+"selten": "häufig",
+"text": "Überwindet Gartenzäune mit einem einzigen Satz. Gärtner pflanzen Kohl deshalb sicherheitshalber doppelt."
+}
+],
+[
+{
+"nr": 25,
+"name": "Hangel",
+"typen": "Ranke / Kraft",
+"gestalt": "Zweibeiner",
+"stufe": "1 von 3",
+"vorstufe": "",
+"selten": "mittel",
+"text": "Hangel klettert an allem hoch, was höher ist als es selbst. Auch geduldige Wanderer bleiben nicht verschont."
+},
+{
+"nr": 26,
+"name": "Schwingo",
+"typen": "Ranke / Kraft",
+"gestalt": "Zweibeiner",
+"stufe": "2 von 3",
+"vorstufe": "Hangel",
+"selten": "mittel",
+"text": "Schwingt sich lachend von Liane zu Liane. Dabei wirft Schwingo gezielt unreife Früchte herab."
+},
+{
+"nr": 27,
+"name": "Astkaiser",
+"typen": "Ranke / Kraft",
+"gestalt": "Zweibeiner",
+"stufe": "3 von 3",
+"vorstufe": "Schwingo",
+"selten": "mittel",
+"text": "Trommelt sich vor Sonnenaufgang auf die Brust. Im ganzen Kronendach schweigen daraufhin die Vögel."
+}
+],
+[
+{
+"nr": 28,
+"name": "Grashupf",
+"typen": "Schwarm / Ranke",
+"gestalt": "Ameise oder Grille",
+"stufe": "1 von 2",
+"vorstufe": "",
+"selten": "häufig",
+"text": "Kaum vom Grashalm zu unterscheiden. Plötzlich schnellt Grashupf ab und landet mitten auf einem Hut."
+},
+{
+"nr": 29,
+"name": "Weitsatz",
+"typen": "Schwarm / Ranke",
+"gestalt": "Gottesanbeterin",
+"stufe": "2 von 2",
+"vorstufe": "Grashupf",
+"selten": "häufig",
+"text": "Weitsatz überquert Bäche mit einem einzigen Sprung. Manchmal vergisst es dabei sein eigentliches Ziel."
+}
+],
+[
+{
+"nr": 30,
+"name": "Plappel",
+"typen": "Sturm / Schall",
+"gestalt": "Vogel",
+"stufe": "1 von 3",
+"vorstufe": "",
+"selten": "häufig",
+"text": "Plappel schnappt Gesprächsfetzen auf und ruft sie später aus dem Dickicht. Meist im unpassendsten Moment."
+},
+{
+"nr": 31,
+"name": "Echovogel",
+"typen": "Sturm / Schall",
+"gestalt": "Vogel",
+"stufe": "2 von 3",
+"vorstufe": "Plappel",
+"selten": "häufig",
+"text": "Echovogel bewahrt Stimmen wochenlang auf. Manche Wanderer hören ein Lachen, das sie längst vergaßen."
+},
+{
+"nr": 32,
+"name": "Prachtara",
+"typen": "Sturm / Schall",
+"gestalt": "vogelflug",
+"stufe": "3 von 3",
+"vorstufe": "Echovogel",
+"selten": "häufig",
+"text": "Stolz wie ein König im Geäst. Prachtara singt am liebsten dann, wenn wirklich alle zuhören müssen."
+}
+],
+[
+{
+"nr": 33,
+"name": "Kerno",
+"typen": "Ranke",
+"gestalt": "Knolle mit Blättern",
+"stufe": "1 von 3",
+"vorstufe": "",
+"selten": "mittel",
+"text": "Rollt gern steile Hänge hinab. Unten grübelt Kerno lange, wie es bloß wieder hinaufkommt."
+},
+{
+"nr": 34,
+"name": "Jungstamm",
+"typen": "Ranke",
+"gestalt": "Knolle mit Blättern",
+"stufe": "2 von 3",
+"vorstufe": "Kerno",
+"selten": "mittel",
+"text": "Wurzelt nachts kurz im Waldboden, um zu trinken. Im Morgengrauen wandert Jungstamm behäbig weiter."
+},
+{
+"nr": 35,
+"name": "Baumhüter",
+"typen": "Ranke",
+"gestalt": "Baum",
+"stufe": "3 von 3",
+"vorstufe": "Jungstamm",
+"selten": "mittel",
+"text": "Unter Baumhüters Krone schlafen selbst scheue Tiere tief und ohne Angst vor dem Morgen."
+}
+],
+[
+{
+"nr": 36,
+"name": "Knollhut",
+"typen": "Ranke / Moder",
+"gestalt": "Pilz",
+"stufe": "1 von 3",
+"vorstufe": "",
+"selten": "mittel",
+"text": "Knollhut wächst im feuchten Schatten. Tippt jemand gegen seinen Hut, kichert es dumpf."
+},
+{
+"nr": 37,
+"name": "Sporling",
+"typen": "Ranke / Moder",
+"gestalt": "Pilz",
+"stufe": "2 von 3",
+"vorstufe": "Knollhut",
+"selten": "mittel",
+"text": "Pustet beim Erschrecken eine Wolke feiner Sporen aus. Wer sie einatmet, muss minutenlang niesen."
+},
+{
+"nr": 38,
+"name": "Myzelord",
+"typen": "Ranke / Moder",
+"gestalt": "Pilz",
+"stufe": "3 von 3",
+"vorstufe": "Sporling",
+"selten": "mittel",
+"text": "Über feine Pilzfäden spürt Myzelord jeden Schritt im Wald, lange bevor der Wanderer erscheint."
+}
+],
+[
+{
+"nr": 39,
+"name": "Plansch",
+"typen": "Flut",
+"gestalt": "Robbe oder Otter",
+"stufe": "1 von 3",
+"vorstufe": "",
+"selten": "häufig",
+"text": "Plansch treibt auf dem Rücken flussabwärts. Auf dem Bauch trägt es stets seinen Lieblingskiesel."
+},
+{
+"nr": 40,
+"name": "Gleitpelz",
+"typen": "Flut",
+"gestalt": "Robbe oder Otter",
+"stufe": "2 von 3",
+"vorstufe": "Plansch",
+"selten": "häufig",
+"text": "Gleitpelz taucht bis zum Flussgrund hinab. Oft bringt es verlorene Löffel oder Münzen ans Ufer zurück."
+},
+{
+"nr": 41,
+"name": "Stromotter",
+"typen": "Flut",
+"gestalt": "Zweibeiner",
+"stufe": "3 von 3",
+"vorstufe": "Gleitpelz",
+"selten": "häufig",
+"text": "Selbst reißende Frühjahrsfluten bremsen Stromotter nicht. Es kennt jede Untiefe besser als die Fährmänner."
+}
+],
+[
+{
+"nr": 42,
+"name": "Zirp",
+"typen": "Schall / Schwarm",
+"gestalt": "Ameise oder Grille",
+"stufe": "1 von 3",
+"vorstufe": "",
+"selten": "häufig",
+"text": "Sobald der Abend fällt, stimmt Zirp sein kurzes Lied an. Schlaflose geben gern ihm die Schuld."
+},
+{
+"nr": 43,
+"name": "Fiedelbein",
+"typen": "Schall / Schwarm",
+"gestalt": "Ameise oder Grille",
+"stufe": "2 von 3",
+"vorstufe": "Zirp",
+"selten": "häufig",
+"text": "Reibt die Hinterbeine wie einen Geigenbogen. Die Melodie ist schief, aber voller ernster Hingabe."
+},
+{
+"nr": 44,
+"name": "Konzertan",
+"typen": "Schall / Schwarm",
+"gestalt": "Gottesanbeterin",
+"stufe": "3 von 3",
+"vorstufe": "Fiedelbein",
+"selten": "häufig",
+"text": "Dirigiert mit langen Fühlern ganze Wiesen voller Grillen. Bei einem falschen Ton bricht Konzertan ab."
+}
+],
+[
+{
+"nr": 45,
+"name": "Schnurr",
+"typen": "Schatten",
+"gestalt": "Vierbeiner",
+"stufe": "1 von 2",
+"vorstufe": "",
+"selten": "häufig",
+"text": "Schnurr liegt im Schatten und schnurrt erst, wenn man wegsieht. Blickt man zurück, tut es unbeteiligt."
+},
+{
+"nr": 46,
+"name": "Samtpfot",
+"typen": "Schatten",
+"gestalt": "Vierbeiner",
+"stufe": "2 von 2",
+"vorstufe": "Schnurr",
+"selten": "häufig",
+"text": "Schleicht so lautlos über morsches Holz, dass Horcher erst seine Augen im Dunkel bemerken."
+}
+],
+[
+{
+"nr": 47,
+"name": "Zissel",
+"typen": "Moder",
+"gestalt": "Schlange",
+"stufe": "1 von 3",
+"vorstufe": "",
+"selten": "mittel",
+"text": "Zissel zischt erschrocken, sobald ein Zweig knackt. Meist zieht es sich schneller zurück als sein Gegenüber."
+},
+{
+"nr": 48,
+"name": "Windung",
+"typen": "Moder",
+"gestalt": "Schlange",
+"stufe": "2 von 3",
+"vorstufe": "Zissel",
+"selten": "mittel",
+"text": "Schlingt sich eng um tiefe Äste und wartet dort stundenlang. Sein Muster tarnt es wie faulige Rinde."
+},
+{
+"nr": 49,
+"name": "Würgatan",
+"typen": "Moder",
+"gestalt": "Schlange",
+"stufe": "3 von 3",
+"vorstufe": "Windung",
+"selten": "mittel",
+"text": "Würgatan legt sich träge um ganze Baumstämme. Sein dumpfes Grollen klingt wilder, als seine Laune ist."
+}
+],
+[
+{
+"nr": 50,
+"name": "Funzel",
+"typen": "Schwarm / Licht",
+"gestalt": "Raupe",
+"stufe": "1 von 3",
+"vorstufe": "",
+"selten": "mittel",
+"text": "Funzels Hinterleib glimmt im Dunkeln wie eine Kerze. Es weist Wanderern den Weg, vergisst aber oft wohin."
+},
+{
+"nr": 51,
+"name": "Lampyr",
+"typen": "Schwarm / Licht",
+"gestalt": "Ameise oder Grille",
+"stufe": "2 von 3",
+"vorstufe": "Funzel",
+"selten": "mittel",
+"text": "Trägt sein warmes Licht über dunkle Pfade. Nachts lockt Lampyr verirrte Kinder zurück bis zum Dorfrand."
+},
+{
+"nr": 52,
+"name": "Lumiphor",
+"typen": "Schwarm / Licht",
+"gestalt": "Falter oder Fluginsekt",
+"stufe": "3 von 3",
+"vorstufe": "Lampyr",
+"selten": "mittel",
+"text": "Motten aus dem ganzen Tal versammeln sich um Lumiphor, sobald es in stillen Sommernächten aufsteigt."
+}
+],
+[
+{
+"nr": 53,
+"name": "Wühlmade",
+"typen": "Schwarm / Kraft",
+"gestalt": "Raupe",
+"stufe": "1 von 3",
+"vorstufe": "",
+"selten": "häufig",
+"text": "Kugelt sich satt durch weichen Waldboden. Nach einem Nickerchen frisst Wühlmade unbeirrt weiter."
+},
+{
+"nr": 54,
+"name": "Panzwurm",
+"typen": "Schwarm / Kraft",
+"gestalt": "Käfer oder Spinne",
+"stufe": "2 von 3",
+"vorstufe": "Wühlmade",
+"selten": "häufig",
+"text": "Panzwurm stemmt moosige Steine weg, als wären es Kiesel. Darunter sucht es nach zarten Wurzeln."
+},
+{
+"nr": 55,
+"name": "Brummhorn",
+"typen": "Schwarm / Kraft",
+"gestalt": "Käfer oder Spinne",
+"stufe": "3 von 3",
+"vorstufe": "Panzwurm",
+"selten": "häufig",
+"text": "Hebt mit seinem Horn umgestürzte Stämme an. Meist nur aus Neugier auf das, was darunter wohnt."
+}
+],
+[
+{
+"nr": 56,
+"name": "Fädel",
+"typen": "Schwarm / Schatten",
+"gestalt": "Käfer oder Spinne",
+"stufe": "1 von 3",
+"vorstufe": "",
+"selten": "mittel",
+"text": "Fädel spannt nachts feine Netze über schmale Pfade. Morgens hängen Tautropfen darin wie Glasperlen."
+},
+{
+"nr": 57,
+"name": "Spinnax",
+"typen": "Schwarm / Schatten",
+"gestalt": "Käfer oder Spinne",
+"stufe": "2 von 3",
+"vorstufe": "Fädel",
+"selten": "mittel",
+"text": "Lauert reglos in dunklen Dachstühlen. Spinnax erschreckt Menschen gern, ohne ihnen jemals etwas zu tun."
+},
+{
+"nr": 58,
+"name": "Netzwitwe",
+"typen": "Schwarm / Schatten",
+"gestalt": "Käfer oder Spinne",
+"stufe": "3 von 3",
+"vorstufe": "Spinnax",
+"selten": "mittel",
+"text": "In Netzwitwes Gewebe verfängt sich sogar Morgennebel. Sie sitzt still im Zentrum und zählt die Tropfen."
+}
+],
+[
+{
+"nr": 59,
+"name": "Glubsch",
+"typen": "Moder / Flut",
+"gestalt": "Frosch",
+"stufe": "1 von 3",
+"vorstufe": "",
+"selten": "häufig",
+"text": "Glubsch starrt reglos von Seerosenblättern aus ins Wasser, bis eine Fliege unvorsichtig wird."
+},
+{
+"nr": 60,
+"name": "Tupfquak",
+"typen": "Moder / Flut",
+"gestalt": "Frosch",
+"stufe": "2 von 3",
+"vorstufe": "Glubsch",
+"selten": "häufig",
+"text": "Seine grellen Tupfen warnen Raubtiere schon von weitem. Abends quakt Tupfquak den ganzen Teich wach."
+},
+{
+"nr": 61,
+"name": "Pfeilgift",
+"typen": "Moder / Flut",
+"gestalt": "Frosch",
+"stufe": "3 von 3",
+"vorstufe": "Tupfquak",
+"selten": "häufig",
+"text": "Trotz seiner giftigen Haut gilt Pfeilgift als friedlich, solange niemand seinen Stein besetzt."
+}
+],
+[
+{
+"nr": 62,
+"name": "Schnäbel",
+"typen": "Sturm / Ranke",
+"gestalt": "vogelseite",
+"stufe": "1 von 2",
+"vorstufe": "",
+"selten": "häufig",
+"text": "Klopft mit dem Schnabel gegen Baumfrüchte. Am dumpfen Klang hört Schnäbel, welche schon reif sind."
+},
+{
+"nr": 63,
+"name": "Bunthorn",
+"typen": "Sturm / Ranke",
+"gestalt": "Vogel",
+"stufe": "2 von 2",
+"vorstufe": "Schnäbel",
+"selten": "häufig",
+"text": "Bunthorn balanciert Beeren auf der Schnabelspitze. Erst wirft es sie hoch, dann schnappt es sie im Flug."
+}
+]
+]

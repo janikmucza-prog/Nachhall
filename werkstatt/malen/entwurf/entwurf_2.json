@@ -1,0 +1,882 @@
+[
+ {
+  "nr": 64,
+  "name": "Dösel",
+  "idee": "Ein kleines Faultier rollt sich zur schaukelnden Wiege und hält dabei seine eigenen Füße fest.",
+  "umriss": "runde Schale mit großem Kopf und langen Hakenkrallen",
+  "haltung": "auf dem Rücken liegend, wie eine Wiege gerollt",
+  "farben": [
+   "#A98BD6",
+   "#F6E8D2",
+   "#4FA86B",
+   "#F2B6CF"
+  ],
+  "vorn": "small round baby sloth creature lying on its curved back like a rocking cradle, facing left, oversized heart shaped cream face, very long arms bent forward so the long hooked claws hold its own feet, tufts of green moss growing on claws and elbows, fluffy lilac fur, tiny pink flower buds in the moss, sleepy half closed eyes, small contented smile, tiny round nose",
+  "hinten": "round lilac furry back curved like a bowl, long hooked claws reaching around the feet, green moss tufts on elbows and claws, tiny pink buds in the moss",
+  "hoehe": 60
+ },
+ {
+  "nr": 65,
+  "name": "Trödelast",
+  "idee": "Das Moos an seinen überlangen Armen ist zu schweren Vorhängen gewachsen, in denen kleine Traumblüten leuchten.",
+  "umriss": "kleiner Körper, riesige Arme mit hängenden Moosvorhängen",
+  "haltung": "in Zeitlupe schreitend, ein Arm weit nach vorn gestreckt",
+  "farben": [
+   "#8E72C4",
+   "#F6E8D2",
+   "#3F9A62",
+   "#F7A8C8"
+  ],
+  "vorn": "tall gaunt sloth beast with enormously long arms, twice as long as its body, stepping slowly to the left, one arm stretched far forward, the other hooked claw resting on the floor, thick curtains of green moss hanging down from both arms like wide sleeves, glowing pink star flowers in the moss, lilac shaggy fur, small cream heart shaped face on a long bent neck, heavy eyelids, dreamy crooked smile",
+  "hinten": "hunched lilac shaggy back, two enormously long arms spread to the sides, long green moss curtains hanging from them, glowing pink star flowers scattered in the moss",
+  "hoehe": 100
+ },
+ {
+  "nr": 66,
+  "name": "Fauch",
+  "idee": "Beim Lauern stehen die Schulterblätter der kleinen Raubkatze wie zwei freche Hügel hoch, und die Pfoten sind viel zu groß.",
+  "umriss": "aufgerichteter runder Kerl mit zwei Buckeln und erhobenen Riesenpfoten",
+  "haltung": "steht auf den Hinterbeinen, beide Pfoten zum Zuschnappen erhoben",
+  "farben": [
+   "#F08A62",
+   "#FBE6C8",
+   "#2E9C9A",
+   "#7A3550"
+  ],
+  "vorn": "chubby wildcat cub with two pointed furry humps standing up on its shoulders, rearing up on short hind legs to the left, both giant front paws raised high to pounce, oversized round head with short round ears, coral orange fur, cream muzzle and belly, bold teal stripes on the humps, thick stubby tail with teal tip, huge excited turquoise eyes, puffed cheeks, growling mouth with one tiny fang",
+  "hinten": "round coral orange back standing upright, two pointed furry shoulder humps with teal stripes, giant paws raised at both sides, round head with short round ears, thick stubby teal tipped tail",
+  "hoehe": 62
+ },
+ {
+  "nr": 67,
+  "name": "Streifpelz",
+  "idee": "Seine Schulterblätter ragen nun wie zwei Flossen aus dem hohen Gras, während der Körper fast am Boden gleitet.",
+  "umriss": "langer flacher Körper mit zwei hohen Schulterflossen",
+  "haltung": "flach und lang am Boden schleichend",
+  "farben": [
+   "#E9764F",
+   "#FBE6C8",
+   "#1F8F92",
+   "#6E2F4C"
+  ],
+  "vorn": "long slender panther creature with two tall fin shaped shoulder blades rising high above its back, slinking to the left with its belly almost on the floor, one front leg reaching far forward, lanky legs with big paws, coral orange fur, cream throat, flowing teal stripes like fern leaves along the sides, very long tail held low in a wave, small flat head, narrow turquoise eyes, sly smirk",
+  "hinten": "long low coral orange back with teal fern leaf stripes, two tall fin shaped shoulder blades rising in the middle, very long tail waving to the side",
+  "hoehe": 74
+ },
+ {
+  "nr": 68,
+  "name": "Fangfürst",
+  "idee": "Aus den Schulterblättern ist ein gewaltiger zackiger Fellkamm geworden, der wie ein eigenes Gebirge über ihm steht.",
+  "umriss": "liegende Katze unter zwei riesigen Bergspitzen aus Fell",
+  "haltung": "erhaben liegend, Vorderpfoten gekreuzt",
+  "farben": [
+   "#DE6243",
+   "#FFF0D6",
+   "#17848C",
+   "#F4B54A"
+  ],
+  "vorn": "majestic giant wildcat with two huge jagged mountain peaks of stiff fur growing from its shoulders, towering high above its head, lying proudly and facing left, heavy front paws crossed, chest lifted, coral red fur, teal striped peaks with cream tips like snow, long cream chin beard, golden claws, long thick tail curled around its body, broad scarred muzzle, calm half closed golden eyes, haughty look",
+  "hinten": "massive coral red back with two huge jagged fur peaks striped in teal and tipped in cream, thick striped tail curled around the resting body",
+  "hoehe": 102
+ },
+ {
+  "nr": 69,
+  "name": "Taps",
+  "idee": "Ein Bärenkind mit Hummelstreifen, dessen Pfoten viel zu groß für seine Beine sind.",
+  "umriss": "Kugel mit riesigen Pfoten, mitten im Purzeln",
+  "haltung": "nach vorn über die eigenen Pfoten stolpernd",
+  "farben": [
+   "#6C86DC",
+   "#FFC83D",
+   "#FFF1D0",
+   "#3E4A94"
+  ],
+  "vorn": "round fluffy bear cub with bumblebee bands and gigantic floppy paws, tripping forward to the left over its own front paws, one hind leg kicked up in the air, blueberry blue fur, wide honey yellow band around the belly, big cream muzzle, fuzzy round ears each with a small curled feeler, tiny round tail, wide surprised round eyes, offended pouting mouth",
+  "hinten": "round blueberry blue fluffy back with one wide honey yellow band, tiny round tail, one oversized cream paw pad kicked up, two ears with small curled feelers",
+  "hoehe": 66
+ },
+ {
+  "nr": 70,
+  "name": "Honigtatz",
+  "idee": "Seine langen Arme sind bis zum Ellbogen von goldenem Honig überzogen, auf den Schultern wachsen erste Waben im Fell.",
+  "umriss": "schlaksiger Bär auf Zehenspitzen mit tropfenden Riesenarmen",
+  "haltung": "auf Zehenspitzen gereckt, eine Tatze hoch oben",
+  "farben": [
+   "#5673D1",
+   "#FFB92E",
+   "#FFF1D0",
+   "#35418A"
+  ],
+  "vorn": "lanky teenage bear standing on tiptoe and stretching to the left, one very long arm reaching high up, both forearms covered to the elbow in thick shiny golden honey dripping in long drops, yellow hexagon honeycomb pattern growing in the fur of the shoulders, slim blueberry blue body, cream belly, messy tuft of hair between the ears, one eye squinting, cheeky grin with tongue licking the lips",
+  "hinten": "slim blueberry blue bear back on tiptoe, yellow hexagon honeycomb patches across the shoulders, long raised arm coated in dripping golden honey, short tail",
+  "hoehe": 92
+ },
+ {
+  "nr": 71,
+  "name": "Brummgrizz",
+  "idee": "Der Bär ist selbst zum Bienenstock geworden, denn sein Buckel besteht aus leuchtenden Waben.",
+  "umriss": "wuchtiger Bär mit hohem, kuppelförmigem Wabenbuckel",
+  "haltung": "auf allen Vieren vorgelehnt und tief brummend",
+  "farben": [
+   "#4766C8",
+   "#FFB21F",
+   "#FFE58A",
+   "#F7ECD2"
+  ],
+  "vorn": "colossal bear on all fours leaning forward to the left, its huge humped back is a dome of golden honeycomb with glowing hexagon cells growing out of the fur, honey running down between long shaggy strands, blueberry blue fur, massive cream forepaws planted wide apart, small head carried low under the hump, several tiny yellow bees sitting in the mane, deep set amber eyes, satisfied rumbling mouth",
+  "hinten": "towering dome shaped back of glowing golden honeycomb cells framed by long shaggy blueberry blue fur, honey running down, tiny yellow bees sitting on it, short tail",
+  "hoehe": 108
+ },
+ {
+  "nr": 72,
+  "name": "Träller",
+  "idee": "Dieses Küken besteht vor allem aus einem aufgeblasenen, geringelten Kehlsack.",
+  "umriss": "kleiner Vogel vor einem riesigen Kehlballon",
+  "haltung": "Kopf im Nacken, laut singend",
+  "farben": [
+   "#FF7F8E",
+   "#46B9A5",
+   "#FFE9A8",
+   "#C2405F"
+  ],
+  "vorn": "small round songbird chick with a gigantic inflated throat balloon bigger than its body, throwing its head back and singing to the left with the beak wide open, coral pink balloon with thin dark pink rings, fluffy mint teal feathers, tiny stubby wings pressed back, two thin legs braced wide, short curled tail feather, pale yellow beak, eyes squeezed shut in effort",
+  "hinten": "fluffy mint teal back of a round chick, edges of the ringed coral pink throat balloon bulging out on both sides, one short curled tail feather, tiny wings pressed back",
+  "hoehe": 60
+ },
+ {
+  "nr": 73,
+  "name": "Liedrik",
+  "idee": "Seine zwei großen Schwanzfedern schwingen sich wie eine Harfe über den Kopf, und jede gesammelte Melodie färbt eine Feder neu.",
+  "umriss": "zwei riesige geschwungene Federn bilden eine Leier",
+  "haltung": "stolzierend, Schwanz über den Kopf gebogen",
+  "farben": [
+   "#2FA796",
+   "#FF6F83",
+   "#FFD667",
+   "#FFF4DE"
+  ],
+  "vorn": "elegant bird strutting to the left on long thin legs, two gigantic curved tail feathers rising over its back and curling outward at the tips in the shape of a lyre, thin pale strands hanging between them, teal feathers, puffed coral pink throat with rings, wing feathers in yellow, pink and cream like patchwork, slim curved beak pursed and whistling, one leg lifted, clever sideways glance, thin feather eyebrows",
+  "hinten": "two gigantic curved teal tail feathers in the shape of a lyre with thin pale strands between them, patchwork wings in yellow, pink and cream below",
+  "hoehe": 102
+ },
+ {
+  "nr": 74,
+  "name": "Sirrflug",
+  "idee": "Vier Flügel schwirren so schnell, dass sie wie ein leuchtendes Kleeblatt um den winzigen Vogel stehen.",
+  "umriss": "winziger Tropfen mit vier Flügeln und langem Schnabel",
+  "haltung": "aufrecht in der Luft schwirrend",
+  "farben": [
+   "#18B7C9",
+   "#FF4F9A",
+   "#FFE36B",
+   "#FFFFFF"
+  ],
+  "vorn": "tiny hummingbird creature with four rounded translucent wings spread like a four leaf clover, hovering upright and facing left, extremely long thin curved beak, drop shaped turquoise body ending in a curled pointed tail, glowing golden throat patch, hot pink wing edges, tiny feet tucked in, big shiny black eyes with white spark, eager curious expression",
+  "hinten": "tiny turquoise drop shaped back between four rounded translucent wings with hot pink edges like a four leaf clover, curled pointed tail, soft golden glow at the neck",
+  "hoehe": 56
+ },
+ {
+  "nr": 75,
+  "name": "Nektaria",
+  "idee": "Beim Kreisen legen sich ihre vielen Flügelfedern wie die Blätter einer großen Lichtblüte auseinander.",
+  "umriss": "kreisrunde Blüte aus Flügeln mit zwei langen Bändern",
+  "haltung": "in enger Kurve durch die Luft schwingend",
+  "farben": [
+   "#0FA3BC",
+   "#FF3F8E",
+   "#FFD84A",
+   "#FFF7E8"
+  ],
+  "vorn": "graceful hummingbird queen banking to the left in flight, broad wings and fanned feathers spread into a round open flower of petal shaped feathers around her, petals hot pink outside and golden near the body, slender turquoise body, very long curved beak pointing left, glowing golden throat, two extremely long ribbon tail feathers sweeping in a loop, cream feather crest folded back, serene narrow eyes",
+  "hinten": "round open flower of petal shaped wing feathers, golden near the turquoise back and hot pink at the tips, two extremely long looping ribbon tail feathers",
+  "hoehe": 104
+ },
+ {
+  "nr": 76,
+  "name": "Lauerblatt",
+  "idee": "Der Hinterleib ist wie eine Knospe über den Kopf geklappt, nur zwei Augen schauen heraus.",
+  "umriss": "dicke spitze Knospe auf dünnen Beinchen",
+  "haltung": "zusammengekauert und eng eingerollt, lauernd",
+  "farben": [
+   "#5B7BEA",
+   "#8CCB3E",
+   "#F4F0FF",
+   "#F7C948"
+  ],
+  "vorn": "small insect creature disguised as a closed flower bud, crouching and facing left, fat pointed cornflower blue bud shell curled forward over its back and head like a hood, triangular lime green face peeking out below, two folded leaf shaped grabbing arms held tightly under the chin, four thin bent green legs, short yellow feelers, big oval yellow eyes glancing sideways, tiny innocent smile",
+  "hinten": "fat pointed cornflower blue flower bud with pale violet white petal seams, four thin bent green legs underneath, tips of two short yellow feelers",
+  "hoehe": 58
+ },
+ {
+  "nr": 77,
+  "name": "Sensenblum",
+  "idee": "Die Knospe ist aufgegangen und steht als blaue Schwertlilie hinter der wiegenden Jägerin.",
+  "umriss": "schlanke S Kurve mit offener Blüte hinten und zwei Blattsicheln",
+  "haltung": "sich wiegend zurückgelehnt, Sicheln versetzt erhoben",
+  "farben": [
+   "#4463DD",
+   "#7DBB35",
+   "#FFFFFF",
+   "#FFC93A"
+  ],
+  "vorn": "slender tall mantis creature swaying to the left in a long S curve, abdomen raised behind it as a big open blue iris flower with drooping petals and yellow center stripes, thin lime green stem body, two very long curved sickle arms shaped like sword grass leaves, one raised high and one held low, four thin stilt legs, small triangular head with long curled feelers, cool narrow white eyes",
+  "hinten": "big open blue iris flower with drooping petals and yellow stripes seen from behind, thin lime green stem body above, two long sickle leaf arms reaching out sideways",
+  "hoehe": 104
+ },
+ {
+  "nr": 78,
+  "name": "Piekknirps",
+  "idee": "Ein gerippter Wasserbauch, der sich nach jedem Regen dicker aufbläht als eine Ziehharmonika.",
+  "umriss": "praller Rippenball mit kurzem Schwanz und Knospe",
+  "haltung": "breitbeinig sitzend, Backen aufgeblasen",
+  "farben": [
+   "#1F9E8A",
+   "#F7F3DC",
+   "#F0479B",
+   "#8ADBC4"
+  ],
+  "vorn": "plump cactus grub creature sitting upright and facing left, swollen barrel body with deep accordion ribs, rows of short cream spines along every rib, two tiny stub arms resting on the big round belly, short curved tail ending in a closed hot pink flower bud, saturated teal green skin, lighter mint belly, cheeks puffed full of water, crossed grumpy round eyes, lips pressed tight",
+  "hinten": "swollen teal green barrel back with deep accordion ribs and rows of short cream spines, short curved tail with a closed hot pink flower bud",
+  "hoehe": 60
+ },
+ {
+  "nr": 79,
+  "name": "Stachelturm",
+  "idee": "Eine Schlange aus Kaktusgliedern türmt sich in Ringen auf und beschützt in der Mitte die Blüte an ihrer Schwanzspitze.",
+  "umriss": "gestapelte Ringe mit überhängendem Kopf, eine einzelne Blüte",
+  "haltung": "in Ringen aufgetürmt und drohend herabgebeugt",
+  "farben": [
+   "#14857A",
+   "#FFF6DA",
+   "#F23A93",
+   "#FFC94A"
+  ],
+  "vorn": "giant cactus serpent coiled into a tall tower of three thick ribbed rings, teal green skin with rows of long cream thorns, neck arching over the top and bending down to the left, one large open hot pink flower with yellow center blooming on the tail tip and hugged inside the coils, blunt head with a crown of thorns, jealous slanted yellow eyes, mouth hissing with small thorn teeth",
+  "hinten": "tall tower of three thick ribbed teal green coils with rows of long cream thorns, arched neck on top, one large hot pink flower peeking out between the coils",
+  "hoehe": 106
+ },
+ {
+  "nr": 80,
+  "name": "Knollrich",
+  "idee": "Eine beleidigte Rübe mit verschränkten Wurzelarmen und einem Blattschopf, der wie schlafwirres Haar absteht.",
+  "umriss": "runde Knolle mit wildem Blattschopf und spitzer Wurzel",
+  "haltung": "schmollend sitzend, Arme verschränkt",
+  "farben": [
+   "#D9568C",
+   "#FBEBCB",
+   "#4FA63C",
+   "#8D95A8"
+  ],
+  "vorn": "chubby turnip creature sitting and facing left, sulking with two short root arms crossed over its belly, round lumpy body magenta pink on top and cream white below, pointed root tail curling to the side, three big crumpled green leaves falling over one eye like messy hair, small grey pebbles embedded in the skin like freckles, swollen sleepy eyelids, huge pouting lower lip",
+  "hinten": "round lumpy turnip back, magenta pink on top and cream below, small grey pebbles in the skin, three big crumpled green leaves on top, pointed root tail curling sideways",
+  "hoehe": 62
+ },
+ {
+  "nr": 81,
+  "name": "Wurzelgnom",
+  "idee": "Der Wurzelbart des alten Knollenwesens ist so kräftig geworden, dass es darauf läuft wie eine Krake.",
+  "umriss": "spitzer Blattkegel über einem Kranz aus laufenden Wurzeln",
+  "haltung": "auf vielen Bartwurzeln vorwärts tastend",
+  "farben": [
+   "#C2447A",
+   "#FCE9C4",
+   "#3F9438",
+   "#7F8AA3"
+  ],
+  "vorn": "old turnip creature walking to the left on its own beard, the beard is a wide bundle of thick cream roots spreading like octopus arms, small round magenta pink body carried high above the floor, tall pointed hood of overlapping green leaves growing from its head and bending backwards, grey stone knobs at the root tips, big bulbous nose, bushy root eyebrows, one eye open wide, wise friendly grin",
+  "hinten": "tall pointed hood of overlapping green leaves bending backwards, a bit of round magenta body below, wide ring of thick cream walking roots with grey stone tips",
+  "hoehe": 94
+ },
+ {
+  "nr": 82,
+  "name": "Happs",
+  "idee": "Das ganze Tierchen ist eine hüpfende Klappfalle, die nach allem schnappt.",
+  "umriss": "aufgeklappte Muschel mit Wimpernzähnen auf Froschbeinen",
+  "haltung": "mitten im Sprung, Maul weit offen",
+  "farben": [
+   "#A9CF2F",
+   "#D92B62",
+   "#FFD9C2",
+   "#7A2148"
+  ],
+  "vorn": "small hopping flytrap creature leaping to the left, its whole round body is one big open clam shaped trap mouth, lime yellow outside and raspberry red inside, long soft cream bristles along the rim like eyelashes, two springy frog legs made of leaves stretched behind, short curly vine tail, two bulging eyes on top of the upper shell looking in different directions, joyful greedy expression",
+  "hinten": "round lime yellow clam shaped shell with raspberry red spots, cream bristles sticking out along the rim, two leafy frog legs stretched out, short curly vine tail",
+  "hoehe": 60
+ },
+ {
+  "nr": 83,
+  "name": "Fangmaul",
+  "idee": "Ein flach liegendes Riesenmaul, auf dessen Zunge eine duftende Pflaume wächst, während der Leib sich dahinter wie ein Skorpion aufbäumt.",
+  "umriss": "offene Falle am Boden, dahinter ein hoher Bogen aus Stängel",
+  "haltung": "flach lauernd, Hinterleib hoch über den Kopf gebogen",
+  "farben": [
+   "#C4245C",
+   "#9CC42C",
+   "#7B3FB0",
+   "#FFD3B8"
+  ],
+  "vorn": "large predatory plant beast lying in wait and facing left, enormous flat trap jaws resting open on the floor, raspberry red inside with long curved cream bristles, one shiny violet plum growing on the tip of its tongue, thick lime green stalk body arching high above the head like a scorpion tail and ending in a fan of leaves, four gripping root legs, small cunning yellow eyes on the jaw hinge",
+  "hinten": "high arch of thick lime green stalk ending in a fan of leaves, back of a wide raspberry red spotted jaw shell with cream bristles, four gripping root legs",
+  "hoehe": 98
+ },
+ {
+  "nr": 84,
+  "name": "Tauknosp",
+  "idee": "Ein Keimling mit einem dicken Tautropfen auf dem Kopf, der jeden Sonnenstrahl wie eine Lupe einfängt.",
+  "umriss": "runde Knospe mit großem Tropfen obenauf",
+  "haltung": "auf Zehen gereckt, Gesicht nach oben",
+  "farben": [
+   "#FFB05C",
+   "#6CBB45",
+   "#FFFFFF",
+   "#7FD6EE"
+  ],
+  "vorn": "small round flower bud creature stretching up on its toes toward the left, face tilted upward, one large shiny light blue dewdrop sitting on top of its head like a glass ball, peach orange petals closed around the head like a bonnet, chubby green body, two small round leaves as arms spread wide, tiny root feet, sparkling white star shaped highlights in the eyes, hopeful open smile",
+  "hinten": "closed peach orange petal bonnet from behind with one large shiny light blue dewdrop on top, chubby green body, two small round leaf arms spread wide",
+  "hoehe": 62
+ },
+ {
+  "nr": 85,
+  "name": "Florabell",
+  "idee": "Die Knospe ist zur weiten Glocke geworden, unter der ein langbeiniger Tänzer nur mit dem Mund hervorlugt.",
+  "umriss": "große schräge Blütenglocke auf einem einzigen langen Bein",
+  "haltung": "auf einem Bein wirbelnd, Glocke schwingt schräg",
+  "farben": [
+   "#FF9A4D",
+   "#FFE27A",
+   "#5DAE3E",
+   "#8ADDF0"
+  ],
+  "vorn": "lanky plant creature spinning on one long thin root leg and leaning left, huge peach orange bellflower swinging tilted on its head like a wide bell and covering its eyes, golden yellow bell rim curled upward with light blue dewdrops hanging from every tip, slim green stem body twisted like a spiral, two long leaf arms flung outward, only a broad cheeky grin visible under the bell",
+  "hinten": "huge tilted peach orange bellflower with curled golden rim and light blue dewdrops on the tips, slim twisted green stem body, long leaf arms flung out, one thin leg",
+  "hoehe": 88
+ },
+ {
+  "nr": 86,
+  "name": "Blütenfee",
+  "idee": "Die Glocke hat sich vom Boden gelöst und schwebt nun als Geist, dessen Leib nur noch eine lange Schleppe aus Blütenblättern ist.",
+  "umriss": "schwebende Haube mit langem geschwungenem Blütenschweif",
+  "haltung": "in einer weiten Spirale schwebend",
+  "farben": [
+   "#FF8F5A",
+   "#FFF3C4",
+   "#FFD23F",
+   "#67C07A"
+  ],
+  "vorn": "floating flower spirit creature gliding to the left, body is one long ribbon of overlapping peach orange petals curling in a wide spiral and thinning into a green tendril, head hidden in the deep shadow of a pale cream bellflower hood with two glowing golden oval eyes, four long leaf shaped wings like a dragonfly, chain of light blue dewdrops around the hood rim, golden pollen sparkling along the tail, gentle look",
+  "hinten": "pale cream bellflower hood from behind, four long green leaf wings, long spiral ribbon of overlapping peach orange petals trailing away, golden pollen sparkling along it",
+  "hoehe": 106
+ },
+ {
+  "nr": 87,
+  "name": "Tröt",
+  "idee": "Der Rüssel dieses Elefantenkindes ist länger als es selbst und kringelt sich wie eine Schnecke.",
+  "umriss": "Sitzkugel mit riesigem eingerolltem Rüssel",
+  "haltung": "auf dem Po sitzend, Rüssel eingerollt erhoben",
+  "farben": [
+   "#F5A878",
+   "#FFF0D9",
+   "#C93A55",
+   "#6FC7E8"
+  ],
+  "vorn": "chubby baby elephant creature sitting on its bottom and facing left, trunk longer than its whole body rolled up into a big spiral in front of the face, crimson red rings along the trunk, water squirting from the trunk tip, peach orange skin, small folded ears like crinkled leaves, tuft of cream hair on the head, short legs stretched forward, mischievous squinting eyes, laughing mouth",
+  "hinten": "round peach orange back of a sitting baby elephant, small crinkled ears, tuft of cream hair, thin tail with crimson tip, big spiral trunk with crimson rings showing at the side",
+  "hoehe": 66
+ },
+ {
+  "nr": 88,
+  "name": "Rüsselhorn",
+  "idee": "Der Rüssel öffnet sich vorn zu einem weiten Trichter aus Haut, mit dem es angeberisch durchs Tal ruft.",
+  "umriss": "hochbeiniger Elefant mit erhobenem Trichterrüssel",
+  "haltung": "mit hochgeworfenem Kopf stolzierend",
+  "farben": [
+   "#F08E58",
+   "#FFF0D9",
+   "#B92F4C",
+   "#FFD061"
+  ],
+  "vorn": "slim long legged young elephant creature strutting to the left with one front leg lifted high, head thrown back, very long trunk raised in an S curve and widening at the end into a big flared funnel of skin, golden inside the funnel, crimson red rings along the trunk, peach orange skin, spiky crimson mohawk of hair down the neck, two short cream tusks, chest pushed out, cocky closed eye smile",
+  "hinten": "slim peach orange back on long legs, spiky crimson mohawk running down the neck, raised S shaped trunk with crimson rings and flared golden funnel above, thin tufted tail",
+  "hoehe": 92
+ },
+ {
+  "nr": 89,
+  "name": "Mammutan",
+  "idee": "Sein langes herbstrotes Haar fällt bis zum Boden, und die Stoßzähne rollen sich wie einst der Rüssel zu großen Spiralen.",
+  "umriss": "wandernder Haarberg mit zwei Spiralen vorn",
+  "haltung": "schwer voranschreitend, Kopf gesenkt",
+  "farben": [
+   "#C4384A",
+   "#F29A5E",
+   "#FFF0D9",
+   "#FFC24D"
+  ],
+  "vorn": "ancient giant mammoth walking heavily to the left with lowered head, two enormous cream tusks rolled into big spirals in front of its face, long crimson hair falling from its high domed back to the floor in thick strands that turn orange and golden at the tips, long ringed trunk sweeping the floor and ending in a flared funnel, peach orange face, small ears hidden in hair, tired kind eyes under heavy brows",
+  "hinten": "high domed back covered in long crimson hair falling to the floor, strands turning orange and golden at the tips, curves of enormous cream spiral tusks visible at the side",
+  "hoehe": 110
+ },
+ {
+  "nr": 90,
+  "name": "Schuppmaul",
+  "idee": "Sein breiter Unterkiefer ist eine Schaufel, mit der es Schlamm löffelt.",
+  "umriss": "flacher Körper mit viel zu großem Schaufelkinn",
+  "haltung": "platt auf dem Bauch, Kinn vorgeschoben",
+  "farben": [
+   "#F2C23E",
+   "#1D93A6",
+   "#FF7F6B",
+   "#FFF1C9"
+  ],
+  "vorn": "small flat baby reptile lying on its belly and facing left, huge wide shovel shaped lower jaw sticking out far beyond the short upper snout, like a scoop, mustard yellow bumpy skin, teal bands across the back, coral pink mouth, two little square teeth, four short legs splayed out sideways, short paddle tail raised, bulging eyes on top of the head staring upward, puzzled look",
+  "hinten": "flat mustard yellow bumpy back with teal bands, four short legs splayed sideways, short raised paddle tail, two bulging eyes on top, edges of a wide shovel jaw",
+  "hoehe": 46
+ },
+ {
+  "nr": 91,
+  "name": "Reißkiefer",
+  "idee": "Der gewaltige Schaufelkiefer ist so schwer, dass der Saurier sich gemütlich auf seinen Schwanz zurücklehnen muss.",
+  "umriss": "sitzender Saurier mit riesigem aufgerissenem Löffelkiefer",
+  "haltung": "auf dem Schwanz zurückgelehnt, herzhaft gähnend",
+  "farben": [
+   "#E9AE24",
+   "#137F96",
+   "#FF6F5E",
+   "#FFF1C9"
+  ],
+  "vorn": "huge lazy dinosaur sitting back on its thick tail like on a chair, facing left, gigantic scoop shaped lower jaw hanging wide open in a yawn, rows of blunt cream teeth, coral pink throat, small upper head, mustard yellow scales, teal bands and rounded teal back plates, round cream belly, short arms resting on the belly, big hind feet stretched forward, eyes squeezed shut with a sleepy tear",
+  "hinten": "broad mustard yellow back leaning on a very thick tail, teal bands and one row of rounded teal back plates, sides of a gigantic scoop jaw sticking out",
+  "hoehe": 104
+ },
+ {
+  "nr": 92,
+  "name": "Emsig",
+  "idee": "Eine kleine Ameise, deren Hinterleib wie ein glühendes Kohlestück leuchtet und über dem Kopf wippt.",
+  "umriss": "winziger Läufer mit großer Kugel über dem Kopf",
+  "haltung": "eilig trabend, Hinterleib hochgereckt",
+  "farben": [
+   "#D8402F",
+   "#FF9A2B",
+   "#FFE27A",
+   "#5C2A3A"
+  ],
+  "vorn": "small ant creature trotting quickly to the left, large round glowing abdomen raised up and forward over its head, abdomen translucent orange with bright yellow light inside and deep red cracks, shiny red body, big round head, short curved feelers with glowing tips, six short legs in stockings of dark plum, large friendly oval eyes, determined little mouth, sweat drop on the forehead",
+  "hinten": "large round glowing orange abdomen with bright yellow light and deep red cracks raised high, small shiny red body below, six short plum coloured legs",
+  "hoehe": 56
+ },
+ {
+  "nr": 93,
+  "name": "Brandemse",
+  "idee": "Der glühende Hinterleib ist zu einem dampfenden Ameisenhügel gewachsen, den sie selbst als Körper trägt.",
+  "umriss": "breiter Hügel mit Schloten auf sechs gespreizten Beinen",
+  "haltung": "breit und tief gespreizt, Zangen offen",
+  "farben": [
+   "#C8322B",
+   "#FF8A1F",
+   "#FFD95C",
+   "#FFE9CF"
+  ],
+  "vorn": "giant ant queen crouching wide and facing left, enormous cone shaped abdomen rising from her back like a small volcano hill, red crusty layers with glowing orange cracks and round vent holes puffing white steam, six long bent legs spread far apart, shiny scarlet armor, cream fur collar around the neck, long elbowed feelers, big curved golden pincers open, calm motherly teal eyes",
+  "hinten": "enormous cone shaped red crusty abdomen like a small volcano hill, glowing orange cracks, round vent holes puffing white steam, six long bent scarlet legs spread wide",
+  "hoehe": 98
+ },
+ {
+  "nr": 94,
+  "name": "Kuller",
+  "idee": "Eine blanke Metallkugel, aus der nur eine Schnauze und ein vergessenes Bein herausschauen.",
+  "umriss": "fast perfekte Kugel mit einem abstehenden Fuß",
+  "haltung": "eingerollt auf der Seite liegend",
+  "farben": [
+   "#8FC3E6",
+   "#E8834A",
+   "#FFFFFF",
+   "#4A6FA5"
+  ],
+  "vorn": "small armadillo creature rolled up into an almost perfect shiny metal ball, facing left, overlapping polished light blue steel bands with white reflections and copper orange edges, a narrow gap in front showing a long pink snout and one shy eye peeking out, one little clawed foot forgotten outside the ball and sticking up, thin segmented tail tip poking out below",
+  "hinten": "shiny ball of overlapping polished light blue steel bands with copper orange edges and white reflections, one little clawed foot and thin segmented tail tip sticking out",
+  "hoehe": 56
+ },
+ {
+  "nr": 95,
+  "name": "Gürtelpanz",
+  "idee": "Es beißt sich in den eigenen Schwanz und wird so zu einem rollenden Reifen aus Metall.",
+  "umriss": "offener Ring mit Zacken am äußeren Rand",
+  "haltung": "als Reifen rollend, Schwanz im Maul",
+  "farben": [
+   "#6FAFDD",
+   "#E0702F",
+   "#FFF0D2",
+   "#3C5F9C"
+  ],
+  "vorn": "armored lizard armadillo rolling to the left as a big open hoop, long body bent into a full circle with an empty hole in the middle, biting the end of its own tail, polished blue steel plates around the outside with short copper orange studs all around, cream belly on the inside of the ring, four clawed legs tucked against the belly, long flat ears flying back, wild laughing eyes",
+  "hinten": "big hoop of polished blue steel plates with short copper orange studs on the outside seen at an angle, hole in the middle, clawed feet tucked inside",
+  "hoehe": 92
+ },
+ {
+  "nr": 96,
+  "name": "Flacker",
+  "idee": "Das Fell des Welpen steht von der Aufladung so ab, dass er wie ein kleines Gewitterwölkchen aussieht.",
+  "umriss": "Wattewolke mit Schnauze und Schlappohr",
+  "haltung": "erschrocken in die Luft hüpfend, alle Beine steif",
+  "farben": [
+   "#FFF6EA",
+   "#3EC3CF",
+   "#F0418C",
+   "#FFD0B0"
+  ],
+  "vorn": "puppy creature shaped like a small round thunder cloud, hopping up with all four stubby legs stiff, facing left, huge billowing turquoise cloud fur around head and body standing on end, short cream muzzle and cream legs, two long floppy ears lifted by static, hot pink zigzag mark on the forehead, tiny pink sparks at the fur tips, startled round pink eyes, tongue poking out",
+  "hinten": "round billowing turquoise cloud fur standing on end, two long floppy ears lifted in the air, cream stubby legs, tiny hot pink sparks at the fur tips, small puffy tail",
+  "hoehe": 62
+ },
+ {
+  "nr": 97,
+  "name": "Voltaro",
+  "idee": "Die Wolke ist im Rennen zu zwei langen Fellbändern ausgezogen, die wie Rauchfahnen hinter ihm herwehen.",
+  "umriss": "windhundschlank mit zwei langen wehenden Bändern",
+  "haltung": "voll gestreckt im Galopp",
+  "farben": [
+   "#FFF6EA",
+   "#22AFC0",
+   "#EC2F80",
+   "#FFCBA6"
+  ],
+  "vorn": "extremely slim racing hound creature in full gallop to the left, body stretched long and all four legs reaching far apart, two very long turquoise cloud fur streamers flowing backward from the shoulders like smoke trails, cream white short coat, hot pink zigzag stripe from nose to tail, long needle thin snout, ears folded flat, thin whip tail with pink spark, focused narrow pink eyes, cocky grin",
+  "hinten": "extremely slim cream white back with hot pink zigzag stripe, two very long turquoise cloud fur streamers flowing out from the shoulders, long hind legs stretched, thin whip tail",
+  "hoehe": 84
+ },
+ {
+  "nr": 98,
+  "name": "Donnerwolf",
+  "idee": "Über seinem Rücken türmt sich die Mähne zu einer echten Gewitterwolke, in der es rosa blitzt.",
+  "umriss": "heulender Wolf unter einer hohen Ambosswolke",
+  "haltung": "Kopf im Nacken, heulend, Vorderbeine gestemmt",
+  "farben": [
+   "#FFF8EE",
+   "#1C9DB4",
+   "#EC2F80",
+   "#A6E6EA"
+  ],
+  "vorn": "mighty long legged storm beast with a gigantic piled up thunder cloud growing from its neck and back as a mane, twice as tall as its head, turquoise cloud with light mint edges and hot pink lightning bolts glowing inside, facing left, long snout lifted high and howling, front legs braced, cream white body, hot pink zigzag stripes on the legs, tail like a trailing strip of cloud, glowing pink eyes",
+  "hinten": "gigantic piled up turquoise thunder cloud mane with light mint edges and hot pink lightning bolts, cream white hind legs with pink zigzag stripes, tail like a trailing strip of cloud",
+  "hoehe": 110
+ },
+ {
+  "nr": 99,
+  "name": "Zappel",
+  "idee": "Ein winziger Donnermarder, dessen riesige Ohren bei jedem fernen Blitz zucken und dessen kurzer Schwanz schon in zwei Blitzspitzen endet.",
+  "umriss": "runder Kopf mit sehr langen spitzen Ohren und kleinem Blitzschwanz",
+  "haltung": "sitzt zappelnd auf dem Po, eine Pfote in der Luft",
+  "farben": [
+   "#8B5BE8",
+   "#C9B0FF",
+   "#FFD23F",
+   "#FFF1D6"
+  ],
+  "vorn": "a tiny baby storm marten with enormous very long pointed ears, each ear longer than its body, golden zigzag tips on the ears. Its short fluffy tail splits into two golden lightning bolt tips. It sits on its bottom facing left, one front paw twitching in the air. Bright violet fur, lavender belly and cheeks, bold golden zigzag lightning markings on back and legs, big round head, huge shiny amber eyes, tiny wobbly smile.",
+  "hinten": "small round bright violet back with one bold golden zigzag lightning stripe, two enormous very long pointed ears with golden tips, short fluffy tail split into two golden lightning bolt tips",
+  "hoehe": 76
+ },
+ {
+  "nr": 100,
+  "name": "Wuselblitz",
+  "idee": "Der schlaksige Marder springt so schnell, dass sein geteilter Blitzschwanz wie ein goldener Streifen hinter ihm herzieht.",
+  "umriss": "lange S-Kurve, zurückgelegte Riesenohren, gegabelter Blitzschwanz",
+  "haltung": "weiter Sprung nach vorn, Körper als gestreckte S-Kurve",
+  "farben": [
+   "#7F4FE0",
+   "#C9B0FF",
+   "#FFD02E",
+   "#FFF1D6"
+  ],
+  "vorn": "a long slender storm marten leaping far to the left, its thin flexible body stretched in a flowing S curve. Two very long pointed ears swept back like wings, golden zigzag inside. Its very long tail splits into two large golden lightning bolt tips that trail behind. Bright violet fur, lavender belly, one bold golden zigzag lightning stripe from the forehead along the back into the tail, narrow amber eyes, cocky grin with one fang.",
+  "hinten": "long slender bright violet back in an S curve, one bold golden zigzag lightning stripe down the spine, two very long pointed ears swept back, very long tail splitting into two large golden lightning bolt tips",
+  "hoehe": 96
+ },
+ {
+  "nr": 101,
+  "name": "Donnerpelz",
+  "idee": "Das Fell ist zu violetten Blitzzacken aufgeladen und die beiden Schwanzhälften stehen wie zwei riesige goldene Blitze über ihm.",
+  "umriss": "wuchtiger gezackter Rücken, lange Ohren, zwei hohe Blitze als Schwanz",
+  "haltung": "breit und tief aufgestellt, Schwanz drohend hoch",
+  "farben": [
+   "#7343D6",
+   "#BFA2FF",
+   "#FFC926",
+   "#FFF1D6"
+  ],
+  "vorn": "a mighty broad storm marten beast in a low wide stance facing left, heavy shoulders, thick violet and lavender fur standing on end in big jagged lightning shaped spikes. Two very long pointed ears swept back with golden edges. Its enormous tail splits into two giant golden lightning bolts towering high above its back. Bright violet fur, lavender chest mane, bold golden zigzag lightning markings from forehead to legs, blunt marten snout, glowing amber eyes, proud fierce grin.",
+  "hinten": "broad bright violet back with jagged lightning shaped fur spikes, lavender tips and a bold golden zigzag stripe, two very long pointed ears, enormous tail split into two giant golden lightning bolts rising high",
+  "hoehe": 112
+ },
+ {
+  "nr": 102,
+  "name": "Kullerkies",
+  "idee": "Ein flacher Bachkiesel, der die Luft anhält und so tut, als wäre er keiner von den Lebendigen.",
+  "umriss": "glattes flaches Oval mit zwei Füßchen",
+  "haltung": "reglos hingekauert, ein Auge blinzelt",
+  "farben": [
+   "#8FB2DA",
+   "#FFFFFF",
+   "#F2935C",
+   "#5E7FB0"
+  ],
+  "vorn": "small smooth flat oval river pebble creature sitting very still and facing left, polished sky blue stone body, one bright white quartz band running around it like a ribbon, orange lichen spots like freckles, two tiny stone feet peeking out below, two short stone hands pressed over its mouth, one eye squeezed shut and one round eye peeking nervously, held breath cheeks",
+  "hinten": "smooth flat oval sky blue pebble with one bright white quartz band running around it, a few orange lichen spots, two tiny stone feet below",
+  "hoehe": 42
+ },
+ {
+  "nr": 103,
+  "name": "Brockel",
+  "idee": "Ein wackeliges Steinmännchen, bei dem jeder Stein in eine andere Richtung will.",
+  "umriss": "schiefer Steinstapel mit rudernden Armen",
+  "haltung": "kippend, auf einem Fuß balancierend",
+  "farben": [
+   "#7C9FCC",
+   "#FFFFFF",
+   "#EE8448",
+   "#A9BF5A"
+  ],
+  "vorn": "wobbly creature made of five smooth round stones stacked on top of each other like a leaning cairn, tipping over to the left on one short leg, other leg swinging out, long arms of chained pebbles flailing in the air, sky blue stones, white quartz band around every stone forming one spiral, orange lichen spots, wide flat top stone as head, crossed dizzy eyes, big open laughing mouth",
+  "hinten": "leaning stack of five smooth sky blue stones, white quartz bands forming one spiral around them, orange lichen spots, long pebble chain arms flailing outward",
+  "hoehe": 86
+ },
+ {
+  "nr": 104,
+  "name": "Felsgrimm",
+  "idee": "Er hat sich so lange über die Klippe gebeugt, dass sein Leib zu einem Felsentor geworden ist, durch das man hindurchsehen kann.",
+  "umriss": "großes Felsentor mit Kopf am vorderen Ende",
+  "haltung": "vornübergebeugt, auf den Fäusten ruhend",
+  "farben": [
+   "#6A8FC2",
+   "#FFFFFF",
+   "#E8763A",
+   "#93B848"
+  ],
+  "vorn": "colossal stone giant bent forward to the left so that its long back and arms form a tall natural rock arch with an open gap beneath, resting on two pillar fists, layered sky blue cliff rock, thick white quartz vein flowing over the back like a waterfall, mossy green shoulders with two small bird nests, orange lichen beard, long heavy cliff face with deep brow, small gentle white eyes",
+  "hinten": "tall natural arch of layered sky blue cliff rock, thick white quartz vein flowing down the back like a waterfall, mossy green shoulders with two small bird nests",
+  "hoehe": 110
+ },
+ {
+  "nr": 105,
+  "name": "Buddel",
+  "idee": "Ein Igel mit Kieseln statt Stacheln und einer Nase wie ein kleiner rosa Stern.",
+  "umriss": "Kieselkuppel mit sternförmiger Nase",
+  "haltung": "mit der Nase am Boden wühlend, Hände schaufeln",
+  "farben": [
+   "#D98A4E",
+   "#FF8FB0",
+   "#FFE3A6",
+   "#A4553B"
+  ],
+  "vorn": "small round hedgehog creature with a big pink star shaped nose of soft fingers, digging to the left with its nose close to the floor, back covered with rows of rounded sand yellow pebbles, two oversized pink shovel hands scooping, warm terracotta brown fur, tiny stub tail, very small bead eyes, happy closed mouth smile, dusty round cheeks",
+  "hinten": "dome shaped back covered with rounded sand yellow pebbles in rows, warm terracotta brown fur around the edge, tiny stub tail, pink shovel hands at the sides",
+  "hoehe": 60
+ },
+ {
+  "nr": 106,
+  "name": "Grabbax",
+  "idee": "Ein langer dünner Wühler, der mit hochgerissenen Schaufelhänden aus dem Boden schießt.",
+  "umriss": "senkrechter Pfeil mit zwei riesigen Händen oben",
+  "haltung": "senkrecht emporschnellend, Arme hoch",
+  "farben": [
+   "#C9713C",
+   "#FF7CA3",
+   "#FFDB8C",
+   "#8C3F35"
+  ],
+  "vorn": "lanky mole creature shooting straight up like a rocket, turned to the left, thin stretched body, both arms thrown high above the head with gigantic flat pink shovel hands, large pink star shaped nose of wiggling fingers, crest of pointed sand yellow stones running down its back, terracotta orange fur, short legs dangling, dust collar of loose pebbles around the waist, tiny squinting eyes, triumphant wide grin with two buck teeth",
+  "hinten": "thin stretched terracotta orange back with a crest of pointed sand yellow stones, gigantic flat pink shovel hands raised high above the head, short dangling legs",
+  "hoehe": 88
+ },
+ {
+  "nr": 107,
+  "name": "Stollenherr",
+  "idee": "Seine Rückensteine haben sich zu einem Gewölbe gefügt, unter dem er wie unter einem Mantel thront.",
+  "umriss": "breite Kuppel aus Steinbögen, vorn zwei gewaltige Hände",
+  "haltung": "thronend, Hände wie Säulen aufgestützt",
+  "farben": [
+   "#B95A36",
+   "#FF6F9A",
+   "#FFD47A",
+   "#FFF0CF"
+  ],
+  "vorn": "massive old mole king sitting broad and heavy, facing left, back and shoulders covered by a high dome of fitted sand yellow stone arches like a vaulted ceiling, two colossal pink shovel hands planted in front like pillars, huge pink star shaped nose spreading like a sunburst, long cream moustache whiskers, terracotta red fur, eyes hidden under heavy folds, dignified calm mouth",
+  "hinten": "high dome of fitted sand yellow stone arches like a vaulted ceiling covering the whole back, terracotta red fur at the rim, edges of two colossal pink hands",
+  "hoehe": 104
+ },
+ {
+  "nr": 108,
+  "name": "Glitsch",
+  "idee": "Ein hauchdünner Fisch, der sich wie ein Band durch jede Lücke windet.",
+  "umriss": "schmales gewelltes Band mit großem Auge",
+  "haltung": "sich in einer S Kurve windend",
+  "farben": [
+   "#7FD8EA",
+   "#FFFFFF",
+   "#FF9340",
+   "#3B7FC4"
+  ],
+  "vorn": "tiny ribbon thin fish creature wriggling to the left in a tight S curve, one enormous round eye taking up most of the small head, shiny aqua and white scales with bright glints, single tangerine orange stripe along the side, small see through orange sail fin on the back, forked tail like a little bow, blue lips pursed in surprise, slippery wet gloss",
+  "hinten": "ribbon thin aqua and white body in a tight S curve, tangerine orange stripe, small see through orange sail fin on the back, forked tail like a little bow",
+  "hoehe": 46
+ },
+ {
+  "nr": 109,
+  "name": "Schuppfin",
+  "idee": "Die kleine Flosse ist zu großen Segeln geworden, mit denen er neugierig über das Wasser fliegt.",
+  "umriss": "hoher Bogen mit weit gespreizten Segelflossen",
+  "haltung": "im Bogen springend, Kopf schon abwärts",
+  "farben": [
+   "#4DB9DE",
+   "#FFFFFF",
+   "#FF7F2A",
+   "#2B67B5"
+  ],
+  "vorn": "slim flying fish creature leaping to the left in a high rainbow shaped arc, two very large fan shaped side fins spread like glider wings, tall tangerine orange sail fin along the whole back with thin blue rays, aqua blue scales, white belly, long forked tail trailing drops of water, long pointed snout with small chin whiskers, curious eyes looking upward, daring open smile",
+  "hinten": "aqua blue back bent in a high arc, tall tangerine orange sail fin with thin blue rays, two very large fan shaped side fins spread like glider wings, forked tail",
+  "hoehe": 86
+ },
+ {
+  "nr": 110,
+  "name": "Haifürst",
+  "idee": "Ein ruhiger Hai, dessen Schwanzflosse als riesige Sichel doppelt so lang ist wie er selbst.",
+  "umriss": "schlanker Hai mit endloser Sichelflosse",
+  "haltung": "majestätisch gleitend, Schwanz weit nach oben geschwungen",
+  "farben": [
+   "#2F93CF",
+   "#F4FBFF",
+   "#FF6A1F",
+   "#8FE0EE"
+  ],
+  "vorn": "majestic slender shark gliding to the left, tail fin stretched into one gigantic curved sickle twice as long as its body and sweeping up over its back, tall back fin with ragged tangerine orange edge like a torn sail, wide wing shaped side fins, deep aqua blue back with light blue ripple pattern, white belly, broad blunt head with trailing chin whiskers, calm small golden eyes, closed stern mouth",
+  "hinten": "slender aqua blue back with light blue ripple pattern, tall back fin with ragged tangerine edge, gigantic curved sickle tail fin sweeping high above, wide wing shaped side fins",
+  "hoehe": 102
+ },
+ {
+  "nr": 111,
+  "name": "Zwack",
+  "idee": "Ein Krabbenkind, das auf Zehenspitzen seitwärts trippelt und seine ungleichen Scheren noch gar nicht im Griff hat.",
+  "umriss": "runde Bohne mit Stielaugen und zwei ungleichen Scheren",
+  "haltung": "seitwärts trippelnd auf den Beinspitzen",
+  "farben": [
+   "#1FA8A0",
+   "#FF7E86",
+   "#FFF0D5",
+   "#0F6E7A"
+  ],
+  "vorn": "small round crab creature tiptoeing sideways to the left on six pointed legs, bean shaped teal shell with cream speckles, one tiny claw and one coral pink claw that is a bit too big and drags its arm down, two long eye stalks bending in different directions, cream belly, bubbles at the mouth, baffled raised eyebrow look, small crooked mouth",
+  "hinten": "bean shaped teal shell with cream speckles from behind, two long eye stalks bending apart, one oversized coral pink claw hanging at the side, six pointed legs on tiptoe",
+  "hoehe": 58
+ },
+ {
+  "nr": 112,
+  "name": "Kneifzang",
+  "idee": "Die große Schere ist nun breiter als die Krabbe selbst und wird wie ein Schild vor den Körper gehalten.",
+  "umriss": "schmale Krabbe hinter einer riesigen Schildschere",
+  "haltung": "seitlich gestellt wie ein Fechter, Schild vorn",
+  "farben": [
+   "#168F8E",
+   "#FF6672",
+   "#FFF0D5",
+   "#8DBB3C"
+  ],
+  "vorn": "lean crab creature in a fencing stance facing left, one gigantic flat coral pink claw as wide as its whole body raised upright in front of its body, other claw very thin and long stretched back, triangular teal shell with ragged green moss growing along the edges, four long bent legs, knees high, eye stalks peering over the big claw, fierce narrowed yellow eyes",
+  "hinten": "triangular teal shell with ragged green moss along the edges, long thin claw stretched back, gigantic coral pink claw visible in front, four long bent legs",
+  "hoehe": 82
+ },
+ {
+  "nr": 113,
+  "name": "Riffknack",
+  "idee": "Der alte Einsiedler ist mit seinem gewundenen Haus verwachsen, und seine Schere ist groß wie ein Nussknacker.",
+  "umriss": "lange liegende Spiralmuschel hinter einer gewaltigen Schere",
+  "haltung": "vorwärts stemmend, Haus hinter sich herziehend",
+  "farben": [
+   "#127D82",
+   "#FF5566",
+   "#FFE3B8",
+   "#F7A93B"
+  ],
+  "vorn": "giant old hermit crab pushing forward to the left, colossal coral pink claw with thick blunt crushing teeth stretched out low in front, long twisted cone shell growing from its back and pointing backward and up, shell with cream and amber spiral bands and small pink coral branches, teal armored legs digging in, long feelers streaming back, thick bristle moustache, stubborn proud eyes on short stalks",
+  "hinten": "long twisted cone shell with cream and amber spiral bands and small pink coral branches filling the view, teal armored legs below, tip of a colossal coral pink claw",
+  "hoehe": 104
+ },
+ {
+  "nr": 114,
+  "name": "Wabbel",
+  "idee": "Ein durchsichtiger Pudding mit einem kleinen Lichtkern, der wie ein Herzschlag glimmt.",
+  "umriss": "wackelige Halbkugel mit kurzen Zipfeln",
+  "haltung": "schräg dahintreibend, seitlich eingedellt",
+  "farben": [
+   "#D7A3F0",
+   "#C9F24E",
+   "#FFFFFF",
+   "#A24FCB"
+  ],
+  "vorn": "small jellyfish creature like a wobbling see through pudding, floating tilted to the left, thick dome dented on one side, translucent light violet jelly with white gloss, one round lime yellow glowing light in the center of the belly, five short plump tentacles like toes, frilly lower rim, wide spaced small dot eyes, tiny dreamy round mouth, soft pink cheeks",
+  "hinten": "translucent light violet jelly dome tilted and dented on one side, round lime yellow light glowing through from the center, frilly rim, five short plump tentacles",
+  "hoehe": 58
+ },
+ {
+  "nr": 115,
+  "name": "Quallux",
+  "idee": "Der Lichtkern ist in die endlos langen Fäden gewandert, die wie Leuchtschnüre hinter dem kleinen Schirm tanzen.",
+  "umriss": "kleiner Schirm mit sehr langen geschwungenen Fäden",
+  "haltung": "waagerecht in der Strömung treibend",
+  "farben": [
+   "#C07AE6",
+   "#BFEF3A",
+   "#FFFFFF",
+   "#8636B8"
+  ],
+  "vorn": "slim jellyfish creature drifting sideways to the left, bell tilted forward and stretched long like a pointed cap, translucent violet with white frilled rim, eight extremely long thin tentacles streaming to the right in dancing loops, small lime yellow lights strung along every tentacle like beads, two twisted white ribbon arms, sleepy slanted eyes low on the bell, playful smirk",
+  "hinten": "pointed translucent violet bell with white frilled rim, eight extremely long thin tentacles in dancing loops with small lime yellow lights strung along them like beads",
+  "hoehe": 90
+ },
+ {
+  "nr": 116,
+  "name": "Nesselkron",
+  "idee": "Der Schirm hat sich nach oben umgestülpt und trägt nun auf jeder Spitze ein eigenes Licht.",
+  "umriss": "hohe Zackenkrone über einer langen Säule aus Schleiern",
+  "haltung": "senkrecht schwebend, zwei Fangarme lockend erhoben",
+  "farben": [
+   "#A652DA",
+   "#C6F53C",
+   "#FFE9FF",
+   "#EE5BB5"
+  ],
+  "vorn": "imposing deep sea jellyfish creature floating upright, turned to the left, bell turned upward into a tall open crown of seven long curved points, each point ending in a round glowing lime yellow lamp, translucent bright violet flesh with magenta veins, thick column of pale pink ruffled veils falling below, two long tentacles raised and beckoning, one single large lime eye in the center, hypnotic stare",
+  "hinten": "tall open crown of seven long curved violet points each ending in a round glowing lime yellow lamp, magenta veins, thick column of pale pink ruffled veils falling below",
+  "hoehe": 110
+ },
+ {
+  "nr": 117,
+  "name": "Gründel",
+  "idee": "Ein Entenkind, dessen Flaum sich überall wie kleine Wellen kringelt, während der Schnabel nie stillsteht.",
+  "umriss": "runder Wasservogel mit langem offenem Löffelschnabel und Kringeln",
+  "haltung": "weit vorgelehnt schnatternd, Flügel rudern",
+  "farben": [
+   "#E8793A",
+   "#FFFFFF",
+   "#4FB4EA",
+   "#FFD9A0"
+  ],
+  "vorn": "round duckling creature leaning far forward to the left and chattering, very long wide sky blue spoon beak open with the tongue showing, russet orange downy feathers, white curls like little sea waves on head, wing tips and tail, stubby wings waving backward, big sky blue webbed feet flapping, pale sand belly, eyes wide and staring, one eyebrow raised like a know it all",
+  "hinten": "round russet orange downy back, white curls like little sea waves on head, wing tips and upturned tail, stubby wings waving, big sky blue webbed feet",
+  "hoehe": 62
+ },
+ {
+  "nr": 118,
+  "name": "Teichlord",
+  "idee": "Seine Flügel stehen wie eine brechende Welle über dem Rücken, die jeden Augenblick zuschlagen könnte.",
+  "umriss": "langer S Hals vor einer überschlagenden Welle aus Federn",
+  "haltung": "aufrecht gleitend, Flügel als Welle hochgebogen",
+  "farben": [
+   "#D9612B",
+   "#FFFFFF",
+   "#2F9FE0",
+   "#FFD08A"
+  ],
+  "vorn": "stately water bird gliding to the left with a very long neck in a high S curve, both wings raised and curled forward over its back like a huge breaking ocean wave, russet orange feathers turning sky blue toward the wing edges with white foam shaped feather curls on top, long flat sky blue beak held high, curled white moustache feathers, body resting low, webbed feet folded, strict half closed eyes looking down",
+  "hinten": "two raised wings curled like a huge breaking ocean wave, russet orange turning sky blue with white foam shaped curls on top, long S curved neck above, fanned short tail",
+  "hoehe": 104
+ }
+]

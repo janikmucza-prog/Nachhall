@@ -1,0 +1,29 @@
+[
+  {
+    "name": "Zappel",
+    "vorn": "probe/z_1.png",
+    "hinten": null,
+    "hoehe": 76,
+    "farben": 15,
+    "augen": [[47, 80, 5, 5]],
+    "glanz": [{"von": [240, 350], "nach": 170}]
+  },
+  {
+    "name": "Wuselblitz",
+    "vorn": "probe/w_1.png",
+    "hinten": "probe/wh_1.png",
+    "hoehe": 96,
+    "farben": 15,
+    "augen": [[26.5, 64.7, 4, 3.3, 1.5]],
+    "glanz": [{"von": [240, 330], "nach": 170}]
+  },
+  {
+    "name": "Donnerpelz",
+    "vorn": "probe/d_1.png",
+    "hinten": null,
+    "hoehe": 112,
+    "farben": 15,
+    "augen": [[25, 64.5, 3.6, 3, 1]],
+    "glanz": [{"von": [240, 330], "nach": 170}]
+  }
+]

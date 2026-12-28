@@ -1,0 +1,588 @@
+[
+[
+{
+"nr": 119,
+"name": "Holzzahn",
+"typen": "Flut / Ranke",
+"gestalt": "Zweibeiner",
+"stufe": "1 von 2",
+"vorstufe": "",
+"selten": "häufig",
+"text": "Holzzahn sammelt herabgefallene Zweige und ordnet sie am Ufer fein säuberlich nach Länge und Dicke."
+},
+{
+"nr": 120,
+"name": "Dammwerk",
+"typen": "Flut / Ranke",
+"gestalt": "Zweibeiner",
+"stufe": "2 von 2",
+"vorstufe": "Holzzahn",
+"selten": "häufig",
+"text": "Prüft jeden Ast streng, bevor er ihn in seinen Damm flicht. Keine Frühjahrsflut bringt Dammwerks Bau zu Fall."
+}
+],
+[
+{
+"nr": 121,
+"name": "Teichkeim",
+"typen": "Ranke / Flut",
+"gestalt": "Blume",
+"stufe": "1 von 2",
+"vorstufe": "",
+"selten": "mittel",
+"text": "Öffnet seine Blütenblätter nur im ersten Morgenlicht. Bei der kleinsten Wolke klappt Teichkeim beleidigt zu."
+},
+{
+"nr": 122,
+"name": "Lotosia",
+"typen": "Ranke / Flut",
+"gestalt": "Blume",
+"stufe": "2 von 2",
+"vorstufe": "Teichkeim",
+"selten": "mittel",
+"text": "Lotosias süßer Duft liegt schwer über stillen Teichen. Frösche schlafen mitten im Quaken darauf ein."
+}
+],
+[
+{
+"nr": 123,
+"name": "Husch",
+"typen": "Sturm / Schatten",
+"gestalt": "Vogel",
+"stufe": "1 von 3",
+"vorstufe": "",
+"selten": "häufig",
+"text": "Husch gleitet lautlos zwischen Schatten hindurch. Manchmal erschrickt es vor seinem eigenen Umriss."
+},
+{
+"nr": 124,
+"name": "Flattrix",
+"typen": "Sturm / Schatten",
+"gestalt": "Vogel",
+"stufe": "2 von 3",
+"vorstufe": "Husch",
+"selten": "häufig",
+"text": "Flattert gern durch verlassene Scheunen und genießt es sichtlich, wenn späte Wanderer zusammenzucken."
+},
+{
+"nr": 125,
+"name": "Nachtsegler",
+"typen": "Sturm / Schatten",
+"gestalt": "vogelflug",
+"stufe": "3 von 3",
+"vorstufe": "Flattrix",
+"selten": "häufig",
+"text": "Hängt tagsüber kopfüber in tiefen Felsspalten. Nachtsegler erwacht erst, wenn die letzten Vögel schweigen."
+}
+],
+[
+{
+"nr": 126,
+"name": "Krah",
+"typen": "Sturm / Schatten",
+"gestalt": "vogelseite",
+"stufe": "1 von 2",
+"vorstufe": "",
+"selten": "häufig",
+"text": "Krah krächzt begeistert bei allem, was blinkt. Gestohlene Knöpfe tauscht es manchmal gegen Kiesel ein."
+},
+{
+"nr": 127,
+"name": "Rabenschalk",
+"typen": "Sturm / Schatten",
+"gestalt": "Vogel",
+"stufe": "2 von 2",
+"vorstufe": "Krah",
+"selten": "häufig",
+"text": "Rabenschalk merkt sich jedes Gesicht über Jahre hinweg. Besonders jene, die im Winter Brot streuten."
+}
+],
+[
+{
+"nr": 128,
+"name": "Schuhu",
+"typen": "Sturm / Licht",
+"gestalt": "Eule",
+"stufe": "1 von 2",
+"vorstufe": "",
+"selten": "häufig",
+"text": "Dreht den Kopf fast ganz herum und blinzelt jeden an, als sähe Schuhu zum ersten Mal einen Menschen."
+},
+{
+"nr": 129,
+"name": "Uhubert",
+"typen": "Sturm / Licht",
+"gestalt": "Eule",
+"stufe": "2 von 2",
+"vorstufe": "Schuhu",
+"selten": "häufig",
+"text": "Uhubert beobachtet nächtelang die Sterne und murmelt leise von Geschichten, die das Tal fast vergaß."
+}
+],
+[
+{
+"nr": 130,
+"name": "Fuchsfunk",
+"typen": "Glut",
+"gestalt": "Vierbeiner",
+"stufe": "1 von 2",
+"vorstufe": "",
+"selten": "mittel",
+"text": "Steckt die Schnauze in jeden hohlen Stamm. Ein Funke aus Fuchsfunks Fell weckt dort regelmäßig die Spinnen."
+},
+{
+"nr": 131,
+"name": "Glutrute",
+"typen": "Glut",
+"gestalt": "Vierbeiner",
+"stufe": "2 von 2",
+"vorstufe": "Fuchsfunk",
+"selten": "mittel",
+"text": "In klaren Winternächten rollt sich Glutrute unter seinem glimmenden Schweif zusammen und schläft wie am Kamin."
+}
+],
+[
+{
+"nr": 132,
+"name": "Rußkäfer",
+"typen": "Glut / Schwarm",
+"gestalt": "Käfer oder Spinne",
+"stufe": "1 von 2",
+"vorstufe": "",
+"selten": "häufig",
+"text": "Rußkäfer wühlt in warmer Lagerfeuerasche und schimmert im Dunkeln wie ein vergessenes Stück Glut."
+},
+{
+"nr": 133,
+"name": "Schmelzpanz",
+"typen": "Glut / Schwarm",
+"gestalt": "Käfer oder Spinne",
+"stufe": "2 von 2",
+"vorstufe": "Rußkäfer",
+"selten": "häufig",
+"text": "Wo Schmelzpanz über Schiefer kriecht, bleiben glasige Spuren zurück. Noch Stunden später sind sie warm."
+}
+],
+[
+{
+"nr": 134,
+"name": "Trotzflamm",
+"typen": "Glut / Kraft",
+"gestalt": "Flammenwesen",
+"stufe": "1 von 2",
+"vorstufe": "",
+"selten": "mittel",
+"text": "Flackert bei jedem Lob so aufgeregt auf, dass sein ganzer Leib hellrot leuchtet und Funken stieben."
+},
+{
+"nr": 135,
+"name": "Wutglut",
+"typen": "Glut / Kraft",
+"gestalt": "Zweibeiner",
+"stufe": "2 von 2",
+"vorstufe": "Trotzflamm",
+"selten": "mittel",
+"text": "Stampft wütend auf, sobald etwas nicht nach seinem Kopf geht. Dabei versengt Wutglut oft das eigene Gras."
+}
+],
+[
+{
+"nr": 136,
+"name": "Asching",
+"typen": "Glut / Moder",
+"gestalt": "Echse",
+"stufe": "1 von 2",
+"vorstufe": "",
+"selten": "mittel",
+"text": "Asching döst stundenlang auf heißen Steinen. Seine giftige Haut hält Störenfriede fern und sichert die Ruhe."
+},
+{
+"nr": 137,
+"name": "Glutmolch",
+"typen": "Glut / Moder",
+"gestalt": "Drache",
+"stufe": "2 von 2",
+"vorstufe": "Asching",
+"selten": "mittel",
+"text": "Badet am liebsten in warmen Pfützen alter Feuerstellen. Unter Glutmolch beginnt das Wasser leise zu brodeln."
+}
+],
+[
+{
+"nr": 138,
+"name": "Glimmspatz",
+"typen": "Glut / Sturm",
+"gestalt": "vogelseite",
+"stufe": "1 von 3",
+"vorstufe": "",
+"selten": "selten",
+"text": "Glimmspatz huscht nachts wie ein verirrter Funken durch das Geäst und erinnert Wanderer an Lagerfeuer."
+},
+{
+"nr": 139,
+"name": "Lodrian",
+"typen": "Glut / Sturm",
+"gestalt": "Vogel",
+"stufe": "2 von 3",
+"vorstufe": "Glimmspatz",
+"selten": "selten",
+"text": "Zieht feurige Bögen über den Nachthimmel. Wer Lodrian sieht, darf laut alter Sage auf gutes Wetter hoffen."
+},
+{
+"nr": 140,
+"name": "Phönax",
+"typen": "Glut / Sturm",
+"gestalt": "vogelflug",
+"stufe": "3 von 3",
+"vorstufe": "Lodrian",
+"selten": "selten",
+"text": "Steigt nach langer Zeit aus eigener Asche wieder empor. Keinen Ort, den Phönax überflog, vergisst es je."
+}
+],
+[
+{
+"nr": 141,
+"name": "Glutklecks",
+"typen": "Glut / Fels",
+"gestalt": "Tropfenwesen",
+"stufe": "1 von 3",
+"vorstufe": "",
+"selten": "mittel",
+"text": "Glutklecks kullert träge über kühlen Fels. Auf seiner warmen Spur schlafen nachts gern kleine Eidechsen."
+},
+{
+"nr": 142,
+"name": "Lavamol",
+"typen": "Glut / Fels",
+"gestalt": "Golem",
+"stufe": "2 von 3",
+"vorstufe": "Glutklecks",
+"selten": "mittel",
+"text": "Bewegt sich gemächlich wie zähe Lava, doch kein herabstürzender Felsblock bringt Lavamol aus dem Tritt."
+},
+{
+"nr": 143,
+"name": "Kratergroll",
+"typen": "Glut / Fels",
+"gestalt": "Golem",
+"stufe": "3 von 3",
+"vorstufe": "Lavamol",
+"selten": "mittel",
+"text": "Tief in Kratergrolls Brust brodelt ewige Hitze. Schnarcht es im Schlaf, zittern die Tassen im nächsten Tal."
+}
+],
+[
+{
+"nr": 144,
+"name": "Knuff",
+"typen": "Kraft",
+"gestalt": "Zweibeiner",
+"stufe": "1 von 3",
+"vorstufe": "",
+"selten": "mittel",
+"text": "Knuff begrüßt Freunde mit einem Stoß gegen die Schulter und wundert sich, warum manche danach taumeln."
+},
+{
+"nr": 145,
+"name": "Boxerik",
+"typen": "Kraft",
+"gestalt": "Zweibeiner",
+"stufe": "2 von 3",
+"vorstufe": "Knuff",
+"selten": "mittel",
+"text": "Trainiert jeden Morgen an alten Baumstämmen. Danach verbeugt sich Boxerik stets höflich vor der Rinde."
+},
+{
+"nr": 146,
+"name": "Faustram",
+"typen": "Kraft",
+"gestalt": "Zweibeiner",
+"stufe": "3 von 3",
+"vorstufe": "Boxerik",
+"selten": "mittel",
+"text": "Spaltet Findlinge mit bloßer Faust, trägt aber verletzte Jungvögel so behutsam wie zerbrechliches Glas."
+}
+],
+[
+{
+"nr": 147,
+"name": "Klopf",
+"typen": "Kraft / Erz",
+"gestalt": "Zweibeiner",
+"stufe": "1 von 3",
+"vorstufe": "",
+"selten": "mittel",
+"text": "Klopf prüft jeden Stein am Wegesrand mit einem dumpfen Schlag, um gutes Erz darin aufzuspüren."
+},
+{
+"nr": 148,
+"name": "Hammerarm",
+"typen": "Kraft / Erz",
+"gestalt": "Golem",
+"stufe": "2 von 3",
+"vorstufe": "Klopf",
+"selten": "mittel",
+"text": "Schlägt Zaunpfähle schneller ein als jeder Zimmermann. Als Lohn verlangt Hammerarm bloß einen sauren Apfel."
+},
+{
+"nr": 149,
+"name": "Ambossar",
+"typen": "Kraft / Erz",
+"gestalt": "Golem",
+"stufe": "3 von 3",
+"vorstufe": "Hammerarm",
+"selten": "mittel",
+"text": "Ambossar formt nachts im Mondlicht Metall auf den eigenen Armen. Der helle Klang trägt meilenweit."
+}
+],
+[
+{
+"nr": 150,
+"name": "Wuschel",
+"typen": "Traum",
+"gestalt": "Vierbeiner",
+"stufe": "1 von 2",
+"vorstufe": "",
+"selten": "häufig",
+"text": "Wuschel verheddert sich dauernd in Brombeerhecken. Dann blökt es empört, als hätte der Busch angefangen."
+},
+{
+"nr": 151,
+"name": "Wollwidder",
+"typen": "Traum",
+"gestalt": "Vierbeiner",
+"stufe": "2 von 2",
+"vorstufe": "Wuschel",
+"selten": "häufig",
+"text": "Wollwidder testet seine Hörner an jedem Stamm im Umkreis. Wer seinen Traum stört, landet unsanft im Gras."
+}
+],
+[
+{
+"nr": 152,
+"name": "Grunzel",
+"typen": "Kraft / Fels",
+"gestalt": "Vierbeiner",
+"stufe": "1 von 2",
+"vorstufe": "",
+"selten": "häufig",
+"text": "Wühlt mit Begeisterung im tiefsten Schlamm. Danach sieht Grunzel aus wie ein zufriedener Lehmklumpen."
+},
+{
+"nr": 153,
+"name": "Keilrich",
+"typen": "Kraft / Fels",
+"gestalt": "Vierbeiner",
+"stufe": "2 von 2",
+"vorstufe": "Grunzel",
+"selten": "häufig",
+"text": "Keilrich erschnüffelt seltene Knollen selbst unter gefrorenem Boden und gibt sie nur ungern wieder her."
+}
+],
+[
+{
+"nr": 154,
+"name": "Tupfkitz",
+"typen": "Ranke",
+"gestalt": "Vierbeiner",
+"stufe": "1 von 2",
+"vorstufe": "",
+"selten": "mittel",
+"text": "Tupfkitz duckt sich bei jedem Rascheln ins hohe Gras. Seine Flecken wirken dort wie tanzendes Sonnenlicht."
+},
+{
+"nr": 155,
+"name": "Zwölfender",
+"typen": "Ranke",
+"gestalt": "Vierbeiner",
+"stufe": "2 von 2",
+"vorstufe": "Tupfkitz",
+"selten": "mittel",
+"text": "Zwölfender schmückt sein prächtiges Geweih jeden Frühling neu mit wilden Ranken und frischem Moos."
+}
+],
+[
+{
+"nr": 156,
+"name": "Stups",
+"typen": "Erz",
+"gestalt": "Igel",
+"stufe": "1 von 2",
+"vorstufe": "",
+"selten": "häufig",
+"text": "Stups schnuppert vorsichtig an fremden Stiefeln und rollt sich sofort ein, falls jemand zurückstupst."
+},
+{
+"nr": 157,
+"name": "Nadelrund",
+"typen": "Erz",
+"gestalt": "Igel",
+"stufe": "2 von 2",
+"vorstufe": "Stups",
+"selten": "häufig",
+"text": "Seine metallharten Stacheln klirren leise beim Laufen. Selbst hungrige Räuber meiden Nadelrund weiträumig."
+}
+],
+[
+{
+"nr": 158,
+"name": "Müffel",
+"typen": "Moder",
+"gestalt": "Vierbeiner",
+"stufe": "1 von 2",
+"vorstufe": "",
+"selten": "häufig",
+"text": "Eigentlich ausgesprochen gesellig. Beim kleinsten Schreck jedoch füllt Müffel die ganze Lichtung mit Gestank."
+},
+{
+"nr": 159,
+"name": "Stinkfell",
+"typen": "Moder",
+"gestalt": "Vierbeiner",
+"stufe": "2 von 2",
+"vorstufe": "Müffel",
+"selten": "häufig",
+"text": "Stinkfell wird selten zum Spielen eingeladen. Seither unternimmt es in aller Ruhe einsame Spaziergänge."
+}
+],
+[
+{
+"nr": 160,
+"name": "Kriechhaus",
+"typen": "Schwarm / Flut",
+"gestalt": "Schnecke oder Muschel",
+"stufe": "1 von 2",
+"vorstufe": "",
+"selten": "häufig",
+"text": "Zieht eine silbrige Spur über feuchte Blätter. Für einen Baumstamm braucht Kriechhaus den halben Vormittag."
+},
+{
+"nr": 161,
+"name": "Spiralon",
+"typen": "Schwarm / Flut",
+"gestalt": "Schnecke oder Muschel",
+"stufe": "2 von 2",
+"vorstufe": "Kriechhaus",
+"selten": "häufig",
+"text": "Legt man das Ohr an Spiralons Gehäuse, hallt darin das Rauschen einer Küste nach, die es nie sah."
+}
+],
+[
+{
+"nr": 162,
+"name": "Matsch",
+"typen": "Flut / Moder",
+"gestalt": "Tropfenwesen",
+"stufe": "1 von 3",
+"vorstufe": "",
+"selten": "mittel",
+"text": "Matsch blubbert behaglich im Ufermoor vor sich hin und grüßt Vorbeiziehende mit einer schiefen Blase."
+},
+{
+"nr": 163,
+"name": "Moorwatz",
+"typen": "Flut / Moder",
+"gestalt": "Zweibeiner",
+"stufe": "2 von 3",
+"vorstufe": "Matsch",
+"selten": "mittel",
+"text": "Stapft laut lachend durch knietiefen Morast. Stecken trockene Stiefel fest, freut sich Moorwatz diebisch."
+},
+{
+"nr": 164,
+"name": "Sumpfgroll",
+"typen": "Flut / Moder",
+"gestalt": "Golem",
+"stufe": "3 von 3",
+"vorstufe": "Moorwatz",
+"selten": "mittel",
+"text": "Sumpfgroll wirkt ewig mürrisch. Verirrten Reisenden zeigt es mit knappem Wink dennoch stets festen Boden."
+}
+],
+[
+{
+"nr": 165,
+"name": "Schwel",
+"typen": "Moder",
+"gestalt": "Wolke",
+"stufe": "1 von 3",
+"vorstufe": "",
+"selten": "mittel",
+"text": "Schwebt wie ein verirrter Rauchkringel über feuchte Wiesen und versteckt sich bei Wind sofort im Schilf."
+},
+{
+"nr": 166,
+"name": "Schwadem",
+"typen": "Moder",
+"gestalt": "Geist",
+"stufe": "2 von 3",
+"vorstufe": "Schwel",
+"selten": "mittel",
+"text": "Schwadem legt sich morgens schwer über stille Senken. Es riecht nach nassem Laub und vergessenen Kellern."
+},
+{
+"nr": 167,
+"name": "Miasmor",
+"typen": "Moder",
+"gestalt": "Wolke",
+"stufe": "3 von 3",
+"vorstufe": "Schwadem",
+"selten": "mittel",
+"text": "Meidet belebte Dörfer, weil Miasmor das laute Lachen der Menschen ausgesprochen anstrengend findet."
+}
+],
+[
+{
+"nr": 168,
+"name": "Flämmlein",
+"typen": "Schatten / Glut",
+"gestalt": "Flammenwesen",
+"stufe": "1 von 3",
+"vorstufe": "",
+"selten": "mittel",
+"text": "Flämmlein tanzt nachts über dunkle Moore. Angeblich lockt es Wanderer, meist führt es sie bis zur Brücke."
+},
+{
+"nr": 169,
+"name": "Irrwisch",
+"typen": "Schatten / Glut",
+"gestalt": "Flammenwesen",
+"stufe": "2 von 3",
+"vorstufe": "Flämmlein",
+"selten": "mittel",
+"text": "Flackert ruhelos durch den Herbstnebel und spielt Verstecken mit jedem, der seinem Schein folgt."
+},
+{
+"nr": 170,
+"name": "Laternix",
+"typen": "Schatten / Glut",
+"gestalt": "Geist",
+"stufe": "3 von 3",
+"vorstufe": "Irrwisch",
+"selten": "mittel",
+"text": "Trägt ein stilles Licht durch die Finsternis. Laternix erinnert Verirrte leise daran, wo ihr Zuhause liegt."
+}
+],
+[
+{
+"nr": 171,
+"name": "Glucks",
+"typen": "Moder / Schall",
+"gestalt": "Frosch",
+"stufe": "1 von 2",
+"vorstufe": "",
+"selten": "häufig",
+"text": "Glucks unkt so tief und schwermütig, dass man es für traurig hält. Dabei ist es einfach nur rundum satt."
+},
+{
+"nr": 172,
+"name": "Moorunke",
+"typen": "Moder / Schall",
+"gestalt": "Frosch",
+"stufe": "2 von 2",
+"vorstufe": "Glucks",
+"selten": "häufig",
+"text": "In schwülen Nächten stimmt Moorunke im Chor an. Der tiefe Gesang lässt das ganze Tal leise vibrieren."
+}
+]
+]

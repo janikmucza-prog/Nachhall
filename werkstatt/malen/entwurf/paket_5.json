@@ -1,0 +1,590 @@
+[
+[
+{
+"nr": 226,
+"name": "Eitel",
+"typen": "Sturm / Licht",
+"gestalt": "Vogel",
+"stufe": "1 von 2",
+"vorstufe": "",
+"selten": "selten",
+"text": "Eitel übt jeden Morgen vor stillen Pfützen, sein Federkleid aufzufächern, und verheddert sich regelmäßig."
+},
+{
+"nr": 227,
+"name": "Prunkrad",
+"typen": "Sturm / Licht",
+"gestalt": "Vogel",
+"stufe": "2 von 2",
+"vorstufe": "Eitel",
+"selten": "selten",
+"text": "Prunkrad schlägt sein schillerndes Rad so feierlich auf, dass selbst Vorbeiziehende unwillkürlich klatschen."
+}
+],
+[
+{
+"nr": 228,
+"name": "Trippel",
+"typen": "Kraft / Sturm",
+"gestalt": "Stelzvogel",
+"stufe": "1 von 2",
+"vorstufe": "",
+"selten": "mittel",
+"text": "Trippel läuft selbst im Stehen auf der Stelle weiter, als könnte der Boden unter ihm jeden Moment heiß werden."
+},
+{
+"nr": 229,
+"name": "Wirbelfuß",
+"typen": "Kraft / Sturm",
+"gestalt": "Stelzvogel",
+"stufe": "2 von 2",
+"vorstufe": "Trippel",
+"selten": "mittel",
+"text": "Wirbelfuß dreht sich beim Tanz so rasant auf den Zehen, dass kleine Staubwolken über dem Feld aufsteigen."
+}
+],
+[
+{
+"nr": 230,
+"name": "Glimm",
+"typen": "Licht",
+"gestalt": "Zweibeiner",
+"stufe": "1 von 3",
+"vorstufe": "",
+"selten": "mittel",
+"text": "Glimm schmiegt sich nachts an kalte Hände. Sein Licht reicht genau aus, um noch eine Karte zu lesen."
+},
+{
+"nr": 231,
+"name": "Leuchtan",
+"typen": "Licht",
+"gestalt": "Zweibeiner",
+"stufe": "2 von 3",
+"vorstufe": "Glimm",
+"selten": "mittel",
+"text": "Leuchtan schreitet Verirrten im Nebel voraus. Sobald die ersten Dorflampen auftauchen, verschwindet es still."
+},
+{
+"nr": 232,
+"name": "Sonnenmähn",
+"typen": "Licht",
+"gestalt": "Vierbeiner",
+"stufe": "3 von 3",
+"vorstufe": "Leuchtan",
+"selten": "mittel",
+"text": "Wo Sonnenmähn durch dunkle Nächte trabt, öffnen nachtblinde Blumen noch einmal kurz ihre Kelche."
+}
+],
+[
+{
+"nr": 233,
+"name": "Funkelkorn",
+"typen": "Licht",
+"gestalt": "Stern",
+"stufe": "1 von 2",
+"vorstufe": "",
+"selten": "mittel",
+"text": "Funkelkorn schwebt wie ein winziger Stern über taufeuchten Wiesen und blinkt im Takt ferner Himmelslichter."
+},
+{
+"nr": 234,
+"name": "Aurelia",
+"typen": "Licht",
+"gestalt": "Stern",
+"stufe": "2 von 2",
+"vorstufe": "Funkelkorn",
+"selten": "mittel",
+"text": "Aurelia zieht nachts langsame Bahnen über stille Seen. Darunter schimmert das Wasser wie flüssiges Gold."
+}
+],
+[
+{
+"nr": 235,
+"name": "Schildbub",
+"typen": "Licht / Erz",
+"gestalt": "Zweibeiner",
+"stufe": "1 von 2",
+"vorstufe": "",
+"selten": "selten",
+"text": "Schildbub schleppt voller Eifer Ausrüstung, die doppelt so groß ist wie es selbst. Hilfe lehnt es stolz ab."
+},
+{
+"nr": 236,
+"name": "Glanzritt",
+"typen": "Licht / Erz",
+"gestalt": "Ritter",
+"stufe": "2 von 2",
+"vorstufe": "Schildbub",
+"selten": "selten",
+"text": "Beschützt schwächere Wesen ohne Zögern. Danach poliert Glanzritt gründlich jeden Kratzer aus seiner Rüstung."
+}
+],
+[
+{
+"nr": 237,
+"name": "Frühglanz",
+"typen": "Licht / Glut",
+"gestalt": "Stern",
+"stufe": "1 von 2",
+"vorstufe": "",
+"selten": "selten",
+"text": "Frühglanz erscheint kurz vor Sonnenaufgang und zwinkert verschlafenen Vögeln zu, bis das erste Lied ertönt."
+},
+{
+"nr": 238,
+"name": "Solarion",
+"typen": "Licht / Glut",
+"gestalt": "Stern",
+"stufe": "2 von 2",
+"vorstufe": "Frühglanz",
+"selten": "selten",
+"text": "Solarion strahlt milde, beständige Wärme aus. In seiner Nähe schmilzt selbst hartnäckiger Spätfrost rasch."
+}
+],
+[
+{
+"nr": 239,
+"name": "Schnuppe",
+"typen": "Licht",
+"gestalt": "Stern",
+"stufe": "1 von 3",
+"vorstufe": "",
+"selten": "selten",
+"text": "Schnuppe wirkt wie ein herabgefallener Funken. Neugierig schwebt es durch Gärten und sucht den Rückweg."
+},
+{
+"nr": 240,
+"name": "Kometin",
+"typen": "Licht",
+"gestalt": "Stern",
+"stufe": "2 von 3",
+"vorstufe": "Schnuppe",
+"selten": "selten",
+"text": "Zieht einen feinen Schweif durch die Nachtluft. Kometin trägt Staub aus Gegenden, die keine Karte kennt."
+},
+{
+"nr": 241,
+"name": "Sternenmeer",
+"typen": "Licht",
+"gestalt": "Stern",
+"stufe": "3 von 3",
+"vorstufe": "Kometin",
+"selten": "selten",
+"text": "Im Inneren von Sternenmeer kreisen zahllose Lichter wie ein langsamer Nachhall des gesamten Nachthimmels."
+}
+],
+[
+{
+"nr": 242,
+"name": "Lüftchen",
+"typen": "Sturm / Licht",
+"gestalt": "Geist",
+"stufe": "1 von 3",
+"vorstufe": "",
+"selten": "selten",
+"text": "Lüftchen streicht so sanft um die Ohren, dass Wanderer erst am Wiesenduft merken, wer da war."
+},
+{
+"nr": 243,
+"name": "Brisella",
+"typen": "Sturm / Licht",
+"gestalt": "Geist",
+"stufe": "2 von 3",
+"vorstufe": "Lüftchen",
+"selten": "selten",
+"text": "Brisella trägt Blütenblätter über weite Täler und macht heiße Nachmittage wieder angenehm kühl."
+},
+{
+"nr": 244,
+"name": "Zephyra",
+"typen": "Sturm / Licht",
+"gestalt": "Geist",
+"stufe": "3 von 3",
+"vorstufe": "Brisella",
+"selten": "selten",
+"text": "Zephyra trägt den Duft ferner Küsten heran. Wer tief atmet, erinnert sich plötzlich an alte Sommer."
+}
+],
+[
+{
+"nr": 245,
+"name": "Wusch",
+"typen": "Sturm",
+"gestalt": "Wirbelwind",
+"stufe": "1 von 2",
+"vorstufe": "",
+"selten": "häufig",
+"text": "Wusch dreht sich jauchzend im Kreis, bis alles Herbstlaub rundum zu einem kleinen Tanz aufsteigt."
+},
+{
+"nr": 246,
+"name": "Wirbelon",
+"typen": "Sturm",
+"gestalt": "Wirbelwind",
+"stufe": "2 von 2",
+"vorstufe": "Wusch",
+"selten": "häufig",
+"text": "Wirbelon schnappt sich im Vorbeiziehen lose Hüte. Einige Straßen weiter setzt es sie ordentlich wieder ab."
+}
+],
+[
+{
+"nr": 247,
+"name": "Flausch",
+"typen": "Sturm / Funke",
+"gestalt": "Wolke",
+"stufe": "1 von 3",
+"vorstufe": "",
+"selten": "mittel",
+"text": "Flausch schwebt neugierig hinter Wanderern her und knistert leise, sobald jemand nach ihm greift."
+},
+{
+"nr": 248,
+"name": "Grauschwad",
+"typen": "Sturm / Funke",
+"gestalt": "Geist",
+"stufe": "2 von 3",
+"vorstufe": "Flausch",
+"selten": "mittel",
+"text": "Grauschwad zieht mit Vorliebe genau dann über Dörfer, wenn frisch gewaschene Wäsche auf der Leine hängt."
+},
+{
+"nr": 249,
+"name": "Gewittrax",
+"typen": "Sturm / Funke",
+"gestalt": "Wolke",
+"stufe": "3 von 3",
+"vorstufe": "Grauschwad",
+"selten": "mittel",
+"text": "Grollt laut mit blauen Blitzen über den Gipfeln. Nachtragend ist Gewittrax nie, danach schenkt es klare Luft."
+}
+],
+[
+{
+"nr": 250,
+"name": "Pusteblum",
+"typen": "Sturm / Ranke",
+"gestalt": "Blume",
+"stufe": "1 von 2",
+"vorstufe": "",
+"selten": "häufig",
+"text": "Pusteblum lässt sich ziellos vom Wind tragen. Wo ihm die Aussicht gefällt, schlägt es einfach Wurzeln."
+},
+{
+"nr": 251,
+"name": "Schirmflug",
+"typen": "Sturm / Ranke",
+"gestalt": "Blume",
+"stufe": "2 von 2",
+"vorstufe": "Pusteblum",
+"selten": "häufig",
+"text": "Segelt an seinem weißen Schirm über weite Wiesen und grüßt unterwegs jeden Vogel, der langsamer fliegt."
+}
+],
+[
+{
+"nr": 252,
+"name": "Funkspatz",
+"typen": "Funke / Sturm",
+"gestalt": "vogelseite",
+"stufe": "1 von 2",
+"vorstufe": "",
+"selten": "häufig",
+"text": "Funkspatz zwitschert in kurzen, knisternden Tönen. Beim Landen lädt es manchmal ganze Wäscheleinen auf."
+},
+{
+"nr": 253,
+"name": "Donnerfink",
+"typen": "Funke / Sturm",
+"gestalt": "vogelflug",
+"stufe": "2 von 2",
+"vorstufe": "Funkspatz",
+"selten": "häufig",
+"text": "Donnerfink singt am lautesten mitten im Gewitter, wenn alle anderen Vögel längst unter Dächern kauern."
+}
+],
+[
+{
+"nr": 254,
+"name": "Knister",
+"typen": "Funke / Schwarm",
+"gestalt": "Ameise oder Grille",
+"stufe": "1 von 2",
+"vorstufe": "",
+"selten": "häufig",
+"text": "Knister reibt die Beine so rasch aneinander, dass winzige Funken wie am Lagerfeuer ins Gras springen."
+},
+{
+"nr": 255,
+"name": "Voltgrille",
+"typen": "Funke / Schwarm",
+"gestalt": "Gottesanbeterin",
+"stufe": "2 von 2",
+"vorstufe": "Knister",
+"selten": "häufig",
+"text": "In warmen Nächten schimmert Voltgrilles Zirpen bläulich zwischen Halmen und klingt wie feines Metall."
+}
+],
+[
+{
+"nr": 256,
+"name": "Flimmer",
+"typen": "Funke / Schatten",
+"gestalt": "Kugelgestirn",
+"stufe": "1 von 2",
+"vorstufe": "",
+"selten": "selten",
+"text": "Flimmer taucht im Augenwinkel auf. Dreht man den Kopf, um genau hinzusehen, ist es längst verschwunden."
+},
+{
+"nr": 257,
+"name": "Störgeist",
+"typen": "Funke / Schatten",
+"gestalt": "Geist",
+"stufe": "2 von 2",
+"vorstufe": "Flimmer",
+"selten": "selten",
+"text": "Störgeist lässt Kerzen und Laternen im Takt flackern. Die verwirrten Gesichter beobachtet es voller Genuss."
+}
+],
+[
+{
+"nr": 258,
+"name": "Scharte",
+"typen": "Sturm / Erz",
+"gestalt": "vogelseite",
+"stufe": "1 von 2",
+"vorstufe": "",
+"selten": "mittel",
+"text": "Schartes harte Federn klirren beim Landen wie Münzen. Schmiede sammeln abgeworfene Exemplare gern auf."
+},
+{
+"nr": 259,
+"name": "Messeraar",
+"typen": "Sturm / Erz",
+"gestalt": "vogelflug",
+"stufe": "2 von 2",
+"vorstufe": "Scharte",
+"selten": "mittel",
+"text": "Schneidet im Sturzflug mühelos dicke Zweige entzwei. Messeraar schärft seine Schwingen an steilen Felsen."
+}
+],
+[
+{
+"nr": 260,
+"name": "Meck",
+"typen": "Fels",
+"gestalt": "Vierbeiner",
+"stufe": "1 von 3",
+"vorstufe": "",
+"selten": "mittel",
+"text": "Meck springt furchtlos von Vorsprung zu Vorsprung. Sieht niemand zu, meckert es hörbar empört."
+},
+{
+"nr": 261,
+"name": "Bockhorn",
+"typen": "Fels",
+"gestalt": "Vierbeiner",
+"stufe": "2 von 3",
+"vorstufe": "Meck",
+"selten": "mittel",
+"text": "Bockhorn prüft seine Kraft an jedem Felsblock am Hang, bis der ganze Pfad dumpf widerhallt."
+},
+{
+"nr": 262,
+"name": "Gipfelram",
+"typen": "Fels",
+"gestalt": "Vierbeiner",
+"stufe": "3 von 3",
+"vorstufe": "Bockhorn",
+"selten": "mittel",
+"text": "Wo andere auf Geröll abrutschen, steht Gipfelram gelassen auf schmalstem Grat und blickt auf Wolken hinab."
+}
+],
+[
+{
+"nr": 263,
+"name": "Stößel",
+"typen": "Fels / Kraft",
+"gestalt": "Vierbeiner",
+"stufe": "1 von 2",
+"vorstufe": "",
+"selten": "mittel",
+"text": "Stößel stupst alles mit steinernen Hörnern an, um zu prüfen, ob es nachgibt oder ein guter Gegner ist."
+},
+{
+"nr": 264,
+"name": "Rammhorn",
+"typen": "Fels / Kraft",
+"gestalt": "Vierbeiner",
+"stufe": "2 von 2",
+"vorstufe": "Stößel",
+"selten": "mittel",
+"text": "Rammhorn bricht mit einem Anlauf ganze Felsriegel auf. So entstehen immer wieder neue Pfade durch Schluchten."
+}
+],
+[
+{
+"nr": 265,
+"name": "Batz",
+"typen": "Fels",
+"gestalt": "Golem",
+"stufe": "1 von 2",
+"vorstufe": "",
+"selten": "häufig",
+"text": "Batz lässt sich im Flussbett zu lustigen Formen drücken. Kurz darauf springt es in seine alte Gestalt zurück."
+},
+{
+"nr": 266,
+"name": "Tonkoloss",
+"typen": "Fels",
+"gestalt": "Golem",
+"stufe": "2 von 2",
+"vorstufe": "Batz",
+"selten": "häufig",
+"text": "In der Mittagssonne backt Tonkoloss hart wie Ziegel. Bei Regen sucht es schleunigst ein trockenes Dach."
+}
+],
+[
+{
+"nr": 267,
+"name": "Splitter",
+"typen": "Fels / Licht",
+"gestalt": "Kristall",
+"stufe": "1 von 2",
+"vorstufe": "",
+"selten": "mittel",
+"text": "Splitter bricht schmales Höhlenlicht in scharfe Funken. Zwischen Quarzadern bleibt es fast unsichtbar."
+},
+{
+"nr": 268,
+"name": "Kristallon",
+"typen": "Fels / Licht",
+"gestalt": "Kristall",
+"stufe": "2 von 2",
+"vorstufe": "Splitter",
+"selten": "mittel",
+"text": "Kristallon wächst über Jahrzehnte in tiefen Grotten. Sein Glanz erinnert an jede Fackel, die vorbeikam."
+}
+],
+[
+{
+"nr": 269,
+"name": "Plopp",
+"typen": "Fels / Flut",
+"gestalt": "Tropfenwesen",
+"stufe": "1 von 2",
+"vorstufe": "",
+"selten": "häufig",
+"text": "Plopp tropft gemächlich von feuchten Höhlendecken und verhärtet dabei Schicht um Schicht zu glänzendem Stein."
+},
+{
+"nr": 270,
+"name": "Zapfenzahn",
+"typen": "Fels / Flut",
+"gestalt": "Kristall",
+"stufe": "2 von 2",
+"vorstufe": "Plopp",
+"selten": "häufig",
+"text": "Zapfenzahn hängt jahrzehntelang kopfüber in stillen Grotten. Die Zeit zählt es allein am Fall der Tropfen."
+}
+],
+[
+{
+"nr": 271,
+"name": "Dunkelkrab",
+"typen": "Schwarm / Fels",
+"gestalt": "Krebs oder Skorpion",
+"stufe": "1 von 2",
+"vorstufe": "",
+"selten": "häufig",
+"text": "Dunkelkrab verkriecht sich tagsüber unter Steinen. Fällt Licht hinein, klackt es warnend mit den Scheren."
+},
+{
+"nr": 272,
+"name": "Grottzang",
+"typen": "Schwarm / Fels",
+"gestalt": "Krebs oder Skorpion",
+"stufe": "2 von 2",
+"vorstufe": "Dunkelkrab",
+"selten": "häufig",
+"text": "Bewacht seinen Höhleneingang mit grimmigem Ernst. Bei Unwetter teilt Grottzang ihn dennoch mit Frierenden."
+}
+],
+[
+{
+"nr": 273,
+"name": "Dämmerpilz",
+"typen": "Ranke / Licht",
+"gestalt": "Pilz",
+"stufe": "1 von 2",
+"vorstufe": "",
+"selten": "häufig",
+"text": "Dämmerpilz wächst an modrigen Wurzeln. Sein mildes Licht reicht genau für eine einzige Schrittlänge."
+},
+{
+"nr": 274,
+"name": "Glimmhut",
+"typen": "Ranke / Licht",
+"gestalt": "Pilz",
+"stufe": "2 von 2",
+"vorstufe": "Dämmerpilz",
+"selten": "häufig",
+"text": "Glimmhuts Schirm weist Nachtwanderern verlässlich den Weg, solange niemand seinen Stiel streift."
+}
+],
+[
+{
+"nr": 275,
+"name": "Rufel",
+"typen": "Schall / Fels",
+"gestalt": "Golem",
+"stufe": "1 von 3",
+"vorstufe": "",
+"selten": "mittel",
+"text": "Rufel wirft jedes geflüsterte Wort unverändert zurück. Meist klingt es dabei allerdings deutlich frecher."
+},
+{
+"nr": 276,
+"name": "Widerhall",
+"typen": "Schall / Fels",
+"gestalt": "Golem",
+"stufe": "2 von 3",
+"vorstufe": "Rufel",
+"selten": "mittel",
+"text": "In Widerhalls hohler Brust hallen alte Stimmen noch lange nach, selbst wenn die Höhle leer steht."
+},
+{
+"nr": 277,
+"name": "Grottenchor",
+"typen": "Schall / Fels",
+"gestalt": "Golem",
+"stufe": "3 von 3",
+"vorstufe": "Widerhall",
+"selten": "mittel",
+"text": "Grottenchor sammelt Lieder und Tropfenklänge aus Stollen. Abends gibt es sie als mehrstimmigen Hall zurück."
+}
+],
+[
+{
+"nr": 278,
+"name": "Fahl",
+"typen": "Flut / Traum",
+"gestalt": "Echse",
+"stufe": "1 von 2",
+"vorstufe": "",
+"selten": "mittel",
+"text": "Fahl lebt in finsteren Höhlenbächen ohne Licht und findet sicherer heim als mancher mit brennender Laterne."
+},
+{
+"nr": 279,
+"name": "Bleicholm",
+"typen": "Flut / Traum",
+"gestalt": "Schlange",
+"stufe": "2 von 2",
+"vorstufe": "Fahl",
+"selten": "mittel",
+"text": "Bleicholm treibt reglos in unterirdischen Quellen. Alte Sagen meinen, es träume vergessene Gedanken der Welt."
+}
+]
+]
