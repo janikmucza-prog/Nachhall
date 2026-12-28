@@ -450,8 +450,8 @@ function zeichneWelt() {
     figur(LOOK.spieler, s.dir, fr, x, y + hop); ctx.globalAlpha = 1;
     if (!geist && !hop) { grasVorn(s.x, s.y); if (s.geht > 0) grasVorn(s.x - DX[s.dir], s.y - DY[s.dir]); }
   };
-  bew.push({ y: s.py * 2 + 1, z() { spieler(false); } });
   bew.push({ y: -9997, z() { kielwasser(ctx, kx, ky); maleRing(ctx, kx, ky); maleTritte(ctx, kx, ky); } }); if (W.sprungW) bew.push({ y: s.py * 2 + (s.dir === 1 ? 0 : 2), z() { maleSprung(ctx, kx, ky); } }); if ((W.gischt || []).length) bew.push({ y: s.py * 2 + 40, z() { maleGischt(ctx, kx, ky); } });
+  bew.push({ y: s.py * 2 + 1, z() { spieler(false); } });      // die eigene Figur bleibt der letzte Eintrag, darauf verlässt sich tools/sichttest.py
   const f = (SP.zeit % 2400) / 2400, dunkel = k.innen ? 0 : f >= 0.65 && f < 0.95 ? 1 : f >= 0.58 && f < 0.65 ? (f - 0.58) / 0.07 : f >= 0.95 ? (1 - f) / 0.05 : 0;
   zeichneKarte(ctx, k, kx, ky, 480, 320, bildNr, bew, dunkel, () => spieler(true));     // der blasse zweite Abdruck haelt die Figur hinter Kronen und Daechern sichtbar
   if (!k.innen) {
