@@ -12,7 +12,7 @@
    "#A84B2A"
   ],
   "vorn": "A tiny baby dragon standing upright on short hind legs, leaning forward curiously to the left, head tilted, little arms held at its chest. A thick collar of overlapping copper scales stands around its neck like an open pine cone. Huge round head with a blunt wide snout and one small white bump tooth on the nose tip. Smooth copper orange skin, cream belly, turquoise scale edges, short stubby tail. Very big turquoise eyes, curious open smile.",
-  "hinten": "Round copper orange back standing upright, the ring of overlapping copper scales with turquoise edges hiding most of the back of the big round head, short stubby tail in front.",
+  "hinten": "Round copper orange back standing upright on two short legs, collar of overlapping copper scales, big round head with small horn bumps and two pointed ears, short curved tail with turquoise patches.",
   "hoehe": 64
  },
  {
@@ -28,7 +28,7 @@
    "#8F3F2A"
   ],
   "vorn": "A lanky young dragon facing left, sprinting on two long thin legs, body leaning far forward. Long blade shaped copper scales grow from neck and shoulders and stream backwards like a ragged feather cape. Narrow head with a blunt snout and one short white nose horn. Copper orange skin, turquoise scale tips with fine pale scratch lines, cream belly, long whip tail stretched straight back. Narrow turquoise eyes, cocky toothy grin.",
-  "hinten": "Cape of long blade shaped copper scales with turquoise tips and pale scratch lines spread over the back, long straight tail, thin running legs.",
+  "hinten": "Lean copper orange dragon back running on four long legs, two ragged orange bat wings with turquoise flecks at the roots, two short white horns, long raised tail with turquoise stripes.",
   "hoehe": 86
  },
  {
@@ -44,39 +44,39 @@
    "#7A3A34"
   ],
   "vorn": "A majestic huge dragon facing left, resting with its front legs folded, long neck curved in a proud swan arc. Its enormous wings are built from rows of overlapping copper metal plates, one wing raised high like a tall fan, the other wrapped around the body like a cloak. One long curved white nose horn. Copper orange body, turquoise patina on the plate edges, cream throat. Calm half closed turquoise eyes, wise expression.",
-  "hinten": "Two enormous wings of overlapping copper plates with turquoise edges cover the whole back like a cloak, one raised high, long plated tail curling around on the ground.",
+  "hinten": "Huge copper orange dragon back lying down, one tall fan shaped wing with turquoise ribs raised high, the other scaled wing folded along the side, long neck, curved white horns, thick orange tail.",
   "hoehe": 110
  },
  {
   "nr": 337,
   "name": "Knack",
-  "idee": "Ein kleiner Urzeitjäger beißt voller Eifer in die Steinkeule an seinem eigenen Schwanz.",
-  "umriss": "runder Körper, der sich zur dicken Schwanzkeule biegt",
-  "haltung": "dreht sich im Kreis und knabbert am eigenen Schwanz",
+  "idee": "Ein kleiner Urzeitjäger rollt sich zum Ring und knabbert voller Eifer an der dicken Steinkeule, zu der sein eigener Schwanz herangewachsen ist.",
+  "umriss": "runder Körper im Ring aus eigenem Schwanz mit Steinkeule",
+  "haltung": "sitzt und knabbert an der eigenen Schwanzkeule",
   "farben": [
    "#E0506E",
    "#FFF1D2",
    "#3E9FB0",
    "#FFB347"
   ],
-  "vorn": "A baby dinosaur whose thick tail ends in one enormous round knobbly cream stone club, bigger than its head. Facing left, sitting with the tail curled forward around its body, biting happily into its own stone club with two square teeth. Round raspberry red body, teal stripes on the back, big head, tiny arms hugging the club, chubby feet. Big round golden eyes, eager stubborn look.",
-  "hinten": "Round raspberry red back with teal stripes, thick tail curling around to the left and ending in one enormous round knobbly cream stone club, big head bent over it.",
+  "vorn": "A chubby round baby dinosaur with a very thick raspberry red tail that swings forward around its feet and swells at the tip into one enormous knobbly cream stone club growing out of the skin. The dinosaur sits facing left and nibbles at the club on its own tail with two small square teeth. Big round head, short arms, chubby feet, teal stripes along back and tail. Big round golden eyes, eager stubborn look.",
+  "hinten": "Round raspberry red dinosaur back with teal stripes sitting on the ground, very thick striped tail sweeping around to the left and ending in one enormous knobbly cream stone club.",
   "hoehe": 62
  },
  {
   "nr": 338,
   "name": "Knochur",
-  "idee": "Der freche Halbstarke steht auf seiner Schwanzkeule wie auf einem Hocker und kickt mit beiden Beinen.",
-  "umriss": "schräger Körper, der auf einer Steinkugel balanciert, beide Beine voraus",
-  "haltung": "balanciert auf der Schwanzkeule und kickt",
+  "idee": "Der freche Halbstarke trägt seine Schwanzkeule hoch erhoben hinter sich und stolziert damit herum.",
+  "umriss": "schlanker Läufer mit hoch erhobener Schwanzkeule",
+  "haltung": "stolziert auf zwei Beinen, Schwanz im S-Bogen erhoben",
   "farben": [
    "#E0506E",
    "#FFF1D2",
    "#3E9FB0",
    "#FFB347"
   ],
-  "vorn": "A lanky young dinosaur balancing on its own tail, the long strong tail pressed to the ground with a huge spiky cream stone club at its end. Facing left, body leaning far back, both long muscular legs kicking forward in the air. Raspberry red skin, teal stripes on tail and thighs, cream bone plates on shoulders and shins, short clawed arms spread for balance. Narrow golden eyes, mischievous toothy grin.",
-  "hinten": "Raspberry red back with teal stripes leaning toward the viewer, cream bone plates on both shoulders, long strong tail standing on a huge spiky cream stone club, legs kicking away.",
+  "vorn": "A lanky young dinosaur strutting to the left on two strong legs, its long thick tail lifted in a high S curve behind its back. The tail tip grows into a huge round cream stone club covered with blunt bone knobs, as big as its body. Raspberry red skin, bold teal stripes on tail and thighs, small cream bone plates along neck and shoulders, short arms. Narrow golden eyes, one brow raised, mischievous grin.",
+  "hinten": "Raspberry red dinosaur back on two strong legs, bold teal stripes, cream bone plates along the neck, long thick tail lifted in an S curve with a huge knobbly cream stone club.",
   "hoehe": 86
  },
  {
@@ -92,7 +92,7 @@
    "#FFA53A"
   ],
   "vorn": "A gigantic tyrant dinosaur in a low wide stance facing left, roaring with its mouth open. Its colossal muscular tail arches high over its back and holds a giant jagged cream boulder club above its own head. A ridge of broken cream bone plates runs from forehead to tail. Raspberry red skin, bold teal stripes, glowing orange throat. Small fierce golden eyes under heavy bone brows, short arms.",
-  "hinten": "Massive raspberry red back with a ridge of broken cream bone plates and bold teal stripes, colossal tail rising in the middle and arching over the head with a giant jagged cream boulder club.",
+  "hinten": "Raspberry red dinosaur back with bold teal stripes on two strong legs, ridge of broken cream bone plates along the spine, thick striped tail arching over the head with a giant cream boulder club.",
   "hoehe": 106
  },
  {
@@ -108,39 +108,39 @@
    "#8A6FD0"
   ],
   "vorn": "A small round pebble creature facing left, tiptoeing on four very short stubby stone legs, body tilted to one side. Smooth lavender stone body like a ball, one large carved spiral groove glowing golden yellow on its side. The face sits directly on the front of the stone: two wide apart oval golden eyes and a tiny shy mouth. A cream patch on top, small chipped edges.",
-  "hinten": "Round lavender stone ball from behind on four stubby legs, one large glowing golden spiral groove carved in the middle of the back, cream patch on top.",
+  "hinten": "Smooth lavender stone ball seen from behind, wavy cream sandstone cap on top, a large glowing golden double ring marking on the side, short thick lavender stone legs with grey toes.",
   "hoehe": 60
  },
  {
   "nr": 341,
   "name": "Runwächter",
-  "idee": "Der Stein hat lange Arme bekommen und macht sich breit wie eine Mauer.",
-  "umriss": "breite Mauer aus zwei Riesenarmen, winziger Kopf dazwischen",
-  "haltung": "stemmt beide Arme quer und versperrt den Weg",
+  "idee": "Dem Stein sind zwei gewaltige Vorderbeine gewachsen, die nebeneinander stehen wie eine Mauer.",
+  "umriss": "breite Mauer aus zwei riesigen Vorderbeinen, kleiner Kopf dazwischen",
+  "haltung": "steht auf vier Beinen und versperrt den Weg",
   "farben": [
    "#A88EEA",
    "#FFC42E",
    "#FFF0D2",
    "#7A5CC4"
   ],
-  "vorn": "A broad stone guardian facing left, blocking the way with two gigantic slab shaped forearms set side by side in front like a wall, small flat head peeking over the top. Lavender stone body, short bent legs. One large carved spiral glows golden yellow on each forearm, golden wave grooves run up to the shoulders. Cream stone knuckles. Glowing golden eyes, stern watchful look, straight closed mouth.",
-  "hinten": "High rounded lavender stone back covered with three large glowing golden spirals joined by wave grooves, edges of two gigantic slab shaped forearms at both sides, short legs.",
+  "vorn": "A broad four legged stone beast shaped like a heavy boulder tortoise, facing left. Its two gigantic front legs are wide flat stone slabs standing side by side like a wall, much bigger than the short hind legs. One large carved spiral glows golden yellow on each slab leg. Smooth lavender stone body, wavy cream sandstone patch on the back, small blunt animal head with wide mouth between the slabs. Two round glowing golden eyes, calm watchful look.",
+  "hinten": "High rounded lavender stone back with a wavy cream sandstone cap, one large glowing golden spiral on each side, two gigantic slab shaped front legs in front, two short thick hind legs.",
   "hoehe": 84
  },
  {
   "nr": 342,
   "name": "Altvordern",
-  "idee": "Der uralte Wächter ist selbst zur Spirale geworden: Nacken und Rücken rollen sich wie eine riesige Steinschnecke auf.",
-  "umriss": "riesige Steinspirale auf zwei Säulenarmen mit hängendem Kopf",
-  "haltung": "ruht auf den Fäusten, der Kopf hängt sanft nach vorn",
+  "idee": "Der uralte Wächter ist selbst zur Spirale geworden: Sein Rücken rollt sich auf wie eine riesige Steinschnecke.",
+  "umriss": "riesiges aufrechtes Spiralgehäuse auf vier Säulenbeinen",
+  "haltung": "steht ruhig, der Kopf hängt sanft nach vorn",
   "farben": [
    "#9C80E2",
    "#FFBE2A",
    "#FFEFD0",
    "#6B4DB8"
   ],
-  "vorn": "A colossal ancient stone creature facing left whose huge neck and back roll up into one gigantic upright spiral, taller than everything else, like an enormous stone snail shell with a glowing golden groove. A long solemn face hangs down at the front with a cream beard of hanging stone ledges. Two thick pillar arms rest on the ground. Lavender stone blocks. Gentle glowing golden eyes, calm expression.",
-  "hinten": "One gigantic upright lavender stone spiral with a glowing golden groove filling the back, stepped stone blocks along the rim, two thick pillar arms at the sides, short legs below.",
+  "vorn": "A colossal ancient stone beast facing left, like a giant tortoise carrying one gigantic upright spiral shell of lavender stone, taller than everything else, with a broad glowing golden groove winding to its center. Long gentle animal head with a blunt beak like muzzle hanging low on a thick neck, short cream sandstone ledges under the chin. Four thick pillar legs of stacked lavender blocks, wavy cream stone cap on top of the shell. Glowing golden eyes, wise peaceful expression.",
+  "hinten": "One gigantic upright lavender stone spiral shell with a glowing golden groove and a wavy cream cap, four thick pillar legs of stacked blocks below, short stone tail.",
   "hoehe": 108
  },
  {
@@ -156,39 +156,39 @@
    "#FFF6DC"
   ],
   "vorn": "A small floating fluffy ball creature facing left, bouncing in the air. Round body of soft golden yellow fuzz like a dandelion, two tiny peach feet dangling. Three long thin curved feelers grow from the top of its head, each ending in a round glowing lilac drop. Large sparkling lilac eyes, peach cheeks, happy surprised small mouth.",
-  "hinten": "Golden yellow fluffy ball from behind, three long curved feelers with glowing lilac drops on top, a peach swirl in the fuzz, two tiny dangling feet.",
-  "hoehe": 58
+  "hinten": "Floating round ball of golden yellow fuzz with a dark spiky edge, two long yellow feelers on top each ending in a round glossy lilac ball, two tiny peach feet dangling below.",
+  "hoehe": 66
  },
  {
   "nr": 344,
   "name": "Sinnbild",
-  "idee": "Das Wesen rollt sich wie eine Mondsichel um sein eigenes leuchtendes Herz und tröstet damit andere.",
-  "umriss": "Sichel mit leuchtender Kugel in der Mitte",
-  "haltung": "schwebt eingerollt und umarmt sein Licht",
+  "idee": "Das Wesen rollt sich wie eine Mondsichel um das Licht in seiner eigenen Brust und tröstet damit andere.",
+  "umriss": "Mondsichel mit leuchtender Brust",
+  "haltung": "schwebt eingerollt, Pfoten auf dem Licht in der Brust",
   "farben": [
    "#F7B84A",
    "#FF9F7A",
    "#A67BDB",
    "#FFF6DC"
   ],
-  "vorn": "A slender floating spirit animal facing left, its long body curled into a crescent shape around a bright glowing cream orb that is part of its chest. Small smooth head bowed over the light, two thin soft arms hugging it. Golden yellow body fading to lilac at the pointed tail. Many long thin feelers with glowing lilac drops stream back from its head. Large tender lilac eyes, quiet gentle smile.",
-  "hinten": "Curved golden yellow back in a crescent shape fading to a lilac pointed tail, long thin feelers with glowing drops flowing down over it, soft cream glow at the edges.",
+  "vorn": "A slender floating spirit animal with a long otter like body curled into a bold crescent, facing left. Its round chest glows bright cream like a small sun shining through the fur, two short front paws rest on it. Soft golden yellow fur fading to lilac at the thick pointed tail. Small smooth animal head bowed toward the light, three thick curved golden feelers each ending in a round lilac drop. Large tender lilac eyes, quiet gentle smile.",
+  "hinten": "Curved golden yellow furry back in a bold floating crescent, fading to lilac at the thick pointed tail, three thick golden feelers with round lilac drops on the head, cream glow at the edges.",
   "hoehe": 82
  },
  {
   "nr": 345,
   "name": "Angedenk",
-  "idee": "Aus den Lichtfäden ist ein langer Schleier geworden, der wie eine Trauerweide voller kleiner Lichter hängt.",
-  "umriss": "langer Hals und Weidenschleier voller Lichttropfen",
-  "haltung": "schwebt hoch aufgerichtet, Kopf sanft geneigt",
+  "idee": "Aus den Lichtfäden ist ein weites Kleid geworden, das wie eine Trauerweide voller kleiner Lichter um das große Wesen hängt.",
+  "umriss": "breite Weidenkuppel aus Lichtfäden mit gebogenem Hals",
+  "haltung": "schwebt ruhig, Kopf sanft geneigt",
   "farben": [
    "#F9C65A",
    "#9C70D6",
    "#FFF6DC",
    "#FF9F7A"
   ],
-  "vorn": "A tall elegant floating spirit creature facing left with a very long slim curved neck and a small smooth oval head, gently bowed. Hundreds of long hanging light threads grow from its head and back and fall like the branches of a weeping willow, each tipped with a glowing drop. Cream and golden body, lilac threads, peach glowing chest, lower body ending in one thin wisp. Large kind lilac eyes with long lashes.",
-  "hinten": "Tall curtain of long lilac threads falling like a weeping willow with glowing golden drops at the tips, slim cream neck rising above it.",
+  "vorn": "A large majestic floating spirit beast facing left whose whole broad body is a wide dome of hanging golden and lilac light strands, like a glowing weeping willow tree with round lilac drops at the tips. A thick curved cream neck rises from the dome and carries a smooth otter like animal head with two long golden feelers. Bright cream light shines from its chest. A thick lilac tail curls out behind. Large kind lilac eyes, peaceful smile.",
+  "hinten": "Wide dome of long hanging golden and lilac light strands with round glowing lilac drops at the tips, smooth cream neck and head with two golden feelers rising above, thick curled lilac tail.",
   "hoehe": 108
  },
  {
@@ -204,7 +204,7 @@
    "#8E4630"
   ],
   "vorn": "A chubby baby long necked dinosaur facing left, sitting on its bottom with front feet lifted off the ground, neck stretched up in surprise. Its thick tail is a huge tightly curled green fern spiral, bigger than its head, rising behind the back. Terracotta orange skin, cream belly, round big head, small green freckles. Wide round dark green eyes, tiny open mouth, astonished look.",
-  "hinten": "Chubby terracotta orange back with green freckles, the huge tightly curled green fern spiral tail standing upright in the middle.",
+  "hinten": "Chubby terracotta orange dinosaur back sitting on the ground, a huge bushy green fern spiral covering most of the back, small green freckles, round smooth head, thick orange tail curled around the spiral.",
   "hoehe": 66
  },
  {
@@ -220,7 +220,7 @@
    "#844030"
   ],
   "vorn": "A slim long necked dinosaur facing left, rearing up on its hind legs with an extremely long thin neck stretched diagonally upward, front legs dangling. Its long tail is a half unrolled green fern frond with leaflets on both sides and a curled spiral tip. A row of small curled fern shoots grows along the neck. Terracotta orange skin, cream belly and throat. Small head, cheeky dark green eyes, chewing happy mouth.",
-  "hinten": "Slim terracotta orange back standing upright, line of small curled green fern shoots up the long neck, half unrolled fern frond tail with spiral tip spreading on the ground.",
+  "hinten": "Slim terracotta orange dinosaur back standing on two legs, a row of small curled green fern shoots down the long neck, long tail ending in a green fern frond with a curled tip.",
   "hoehe": 96
  },
  {
@@ -236,7 +236,7 @@
    "#8C8FA3"
   ],
   "vorn": "A gigantic long necked dinosaur facing left, striding slowly on four thick pillar legs, very long neck swinging in a deep S curve. Huge green fern fronds grow in a row like a feathery mane from head to tail tip, arching high over the back. Terracotta orange skin, cream belly, blue grey stone plates around the feet. Fern tail fully unrolled in a wide sweep. Small wise dark green eyes, peaceful smile.",
-  "hinten": "Broad terracotta orange back almost covered by huge arching green fern fronds in a central row, long sweeping fern tail in front, stone plated pillar legs.",
+  "hinten": "Terracotta orange long necked dinosaur back on four thick legs with grey claws, big mane of large green fern fronds from head to shoulders, long plain orange tail curled at the tip.",
   "hoehe": 110
  },
  {
@@ -252,7 +252,7 @@
    "#C96A1B"
   ],
   "vorn": "A tiny round beetle facing left, climbing upward at a slant on six short teal legs. Its whole back is one big smooth shiny drop of translucent golden amber with a pointed tip, small air bubbles and a bright glow inside. Round teal head with short stubby feelers. Big glossy cream eyes, sweet little smile. Honey yellow highlights, orange amber edge.",
-  "hinten": "One big smooth shiny drop of translucent golden amber with small bubbles and a bright glowing middle, tiny teal legs sticking out at both sides.",
+  "hinten": "One big smooth shiny golden amber drop with a pointed tip and small air bubbles covers the whole back, small round teal head with two knobbed feelers, six short teal legs.",
   "hoehe": 56
  },
  {
@@ -268,7 +268,7 @@
    "#B85A18"
   ],
   "vorn": "A lanky standing insect facing left on four very long thin teal legs with thick blobs of golden sticky resin as feet, pulling one leg high with stretchy golden strings. Slim teal chest, big pear shaped translucent amber abdomen raised behind with bubbles inside. Two short clear honey yellow wings. Small triangular head, long bent feelers, large half closed cream eyes, relaxed lazy grin.",
-  "hinten": "Pear shaped translucent amber abdomen with bubbles in the center, two short honey yellow wings above, very long thin teal legs with sticky golden blob feet.",
+  "hinten": "Slim teal insect back, two clear honey yellow wings, big glossy golden amber abdomen with bubbles, long thin teal legs standing in blobs of golden resin, two feelers with golden knobs.",
   "hoehe": 82
  },
  {
@@ -284,7 +284,7 @@
    "#A84E14"
   ],
   "vorn": "A majestic large beetle facing left, front body raised, two strong front legs spread wide. Its two huge wing covers stand upright and open like tall sails of translucent golden amber, with dark fern leaf shapes visible inside the glowing amber. Sturdy teal armored body, broad shield shaped head with a short wide double pointed crest. Glowing honey yellow eyes, proud calm expression, six thick teal legs.",
-  "hinten": "Two huge upright amber wing covers seen from behind like glowing windows, dark fern leaf shapes inside, thin honey yellow wings folded between them, teal body below.",
+  "hinten": "Sturdy teal beetle back on six legs, two huge upright golden amber wing covers with dark fern leaf shapes inside standing open like sails, short forked horn on the head.",
   "hoehe": 102
  },
  {
@@ -299,7 +299,7 @@
    "#FFF07A"
   ],
   "vorn": "A small chubby tadpole creature facing left, pushing itself up on two short flipper arms, thick finned tail dragging behind. Two bulging round eyes sit on top of its wide flat head like a frog. Three long leaf shaped mint turquoise gill plumes stick out on each side of the head. Bright orchid pink smooth skin, pale yellow belly and glowing dots. Amazed open mouth.",
-  "hinten": "Smooth bright orchid pink back with two rows of pale yellow glowing dots, mint turquoise gill plumes fanning out on both sides of the wide head, finned tail in front.",
+  "hinten": "Smooth orchid pink back sitting on short legs, two large mint turquoise leaf shaped gills standing up behind the head, two round eye bumps on top, thick pointed pink tail with tiny pale dots.",
   "hoehe": 60
  },
  {
@@ -314,7 +314,7 @@
    "#FFF07A"
   ],
   "vorn": "A long slender water serpent facing left, gliding in low horizontal waves, body forming three flat curves. Wide flat head with a sly smile and two raised round eyes on top. Six very long mint turquoise ribbon gills stream backwards from the head above the whole body. Bright orchid pink skin, pale yellow belly, a line of pale yellow glowing dots along the side, two small flippers. Sleepy narrow yellow eyes.",
-  "hinten": "Bright orchid pink snake body in flat waves leading away, two rows of pale yellow glowing dots, long mint turquoise ribbon gills trailing across the back.",
+  "hinten": "Long orchid pink serpent back floating in a flat S curve, six long mint turquoise ribbon gills streaming from the head, small round fin on the back, pale yellow dots, blunt fin tail.",
   "hoehe": 74
  },
  {
@@ -330,7 +330,7 @@
    "#FFB3DD"
   ],
   "vorn": "A huge deep sea dragon diving head first toward the lower left, its long body rising behind in a big curve with the tail fin at the top. Giant mint turquoise gill plumes spread from its neck like two feathery fan wings. Broad flat ancient head with two raised round eyes and long chin barbels. Bright orchid pink skin, pale yellow belly, rows of big pale yellow glowing spots. Calm mysterious expression.",
-  "hinten": "Long bright orchid pink body curving upward with two rows of big pale yellow glowing spots, giant mint turquoise feathery gill fans spread left and right, broad tail fin on top.",
+  "hinten": "Orchid pink sea dragon back with rows of pale yellow glowing spots, four short clawed legs, two big mint turquoise fan fins at the neck, long tail curving high up with a wide magenta fin.",
   "hoehe": 110
  },
  {
@@ -346,7 +346,7 @@
    "#B06A2C"
   ],
   "vorn": "A small gliding reptile facing left, caught in mid air with all four short legs stretched out wide. A square stretchy skin sail connects front and hind legs like a flying squirrel, striped with layered bands of teal, cream and ochre like rock layers. Big round mustard yellow head with a short hooked beak, one tiny tooth, thin tail. Huge excited teal eyes, laughing open beak.",
-  "hinten": "Square skin sail stretched between four legs with curved bands of teal, cream and ochre like rock layers, mustard yellow spine stripe, thin tail.",
+  "hinten": "Small mustard yellow lizard back flying, two pointed wings striped in teal, cream and ochre bands raised upward, round smooth yellow head with a tiny crest, four short legs, long thin curled tail.",
   "hoehe": 68
  },
  {
@@ -362,7 +362,7 @@
    "#9A5524"
   ],
   "vorn": "A large flying reptile facing left, banking steeply, with two extremely long narrow pointed wings forming one diagonal line. The front edges of the wings are jagged like broken rock, the wing skin shows layered bands of teal, cream and ochre. Slim mustard yellow body, long thin beak with saw teeth, swept back flat crest, long tail with a diamond tip. Sharp teal hunter eyes, focused look.",
-  "hinten": "Two extremely long narrow wings with bands of teal, cream and ochre and jagged rocky front edges, slim mustard yellow back, long tail with diamond tip.",
+  "hinten": "Slim mustard yellow flying reptile back, two extremely long pointed wings with ragged edges and layered teal, cream and ochre bands raised in a V, two hanging legs, thin tail with a diamond tip.",
   "hoehe": 104
  },
  {
@@ -378,23 +378,23 @@
    "#8A5A3C"
   ],
   "vorn": "A tiny round walnut gnome creature facing left, waddling bent forward with little hands clasped behind its back. Its whole body is one hard tan walnut shell with deep curved wrinkles, the wrinkled face looks out at the front. Two extremely long fluffy lilac eyebrows hang down to the ground like ribbons. Big round nose, short stubby root feet, pointed drooping ears. Small bright blue eyes, mumbling crooked smile.",
-  "hinten": "Round tan walnut shell body with deep curved wrinkles, small hands clasped on the back, drooping pointed ears and the ends of long lilac eyebrows hanging at both sides.",
+  "hinten": "One big round tan walnut shell with deep curved wrinkles, two small knobbly hands clasped together on the back, ends of long lilac eyebrows hanging down at both sides, two short bare feet.",
   "hoehe": 62
  },
  {
   "nr": 358,
   "name": "Uraltus",
-  "idee": "Bart und Brauen sind so lang geworden, dass der Alte wie in einem Sessel darin sitzt und erzählt.",
-  "umriss": "riesiger Haarwirbel mit kleinem Runzelgesicht in der Mitte",
-  "haltung": "sitzt tief eingesunken, eine Hand erzählend erhoben",
+  "idee": "Bart und Brauen sind so lang geworden, dass die alte Walnuss darin ruht wie in einem Nest und Geschichten erzählt.",
+  "umriss": "große Walnuss im Nest aus Bart, Brauen wie Flügel",
+  "haltung": "ruht im eigenen Bart und erzählt",
   "farben": [
    "#B093E8",
    "#DFA067",
    "#FFF2DC",
    "#6D7FD6"
   ],
-  "vorn": "An ancient walnut gnome creature facing left, sitting deep inside its own gigantic lilac beard, which covers its whole body and curls around it in thick swirls like a big soft armchair. Only a wrinkled tan walnut face, long drooping pointed ears and one raised knobbly hand stick out. Extremely long eyebrows curl upward like wings with cream tips. Big round nose, twinkling blue eyes, warm storytelling smile.",
-  "hinten": "Giant swirl of lilac hair shaped like the back of an armchair with cream curled tips, long pointed tan ears and curled eyebrows sticking out above.",
+  "vorn": "A huge ancient walnut creature facing left, its whole round body one hard tan nutshell with deep curved wrinkles and a split seam on top. The face sits directly on the shell: big round nut nose, small bright blue eyes, warm crooked smile. Enormous fluffy lilac eyebrows sweep upward like two wings with cream tips, and a gigantic lilac beard flows down and curls around the body in thick swirls like a nest. Two stubby root feet peek out.",
+  "hinten": "One huge round tan walnut shell with deep curved wrinkles and a split seam, resting in a thick nest of swirling lilac beard hair, two fluffy lilac eyebrows sticking up like wings.",
   "hoehe": 92
  },
  {
@@ -410,23 +410,23 @@
    "#FFE8C8"
   ],
   "vorn": "A small living clay jug creature facing left, tilted to one side on two short clay legs. Round terracotta orange pot belly, the open rim on top like a crown, two curved handles as ears, a short spout sticking out like a pouting mouth. One turquoise glazed wave band around the belly, a crack with pale lilac light shining out. Big indignant pale lilac eyes under angry clay brows.",
-  "hinten": "Round terracotta orange pot from behind with a turquoise wave band, two curved handles like ears, a small zigzag crack with pale lilac light, two short legs.",
+  "hinten": "Round terracotta orange clay pot back with a wavy open rim on top, two curved handles at the sides, one turquoise glazed wave band around the belly, two short clay legs.",
   "hoehe": 62
  },
  {
   "nr": 360,
   "name": "Urnengeist",
-  "idee": "Die große Urne ist in Scherben zersprungen, die von einem sanften Lichtgeist zusammengehalten werden.",
-  "umriss": "hohe Vase aus schwebenden Scherben mit Schwanenhals",
-  "haltung": "neigt den Hals und umarmt den eigenen Bauch",
+  "idee": "Aus dem schmollenden Krug ist eine große, gütige Urne geworden, deren Risse von einem sanften Licht zusammengehalten werden.",
+  "umriss": "bauchige Urne mit zwei Henkeln und Lichtfahne",
+  "haltung": "steht auf zwei kurzen Beinen und schaut gütig",
   "farben": [
    "#D86C40",
    "#C9B2F5",
    "#2FA7A6",
    "#FFE8C8"
   ],
-  "vorn": "A tall living urn spirit facing left, made of large curved terracotta orange shards floating slightly apart, with bright pale lilac ghost light glowing in the gaps. A very long swan like clay neck bends down gently, ending in a small vase mouth head. Two long handle arms hug its own round belly. Turquoise wave bands on the shards, one curling pale lilac mist tail at the bottom. Soft glowing cream eyes, caring expression.",
-  "hinten": "Tall urn of floating terracotta orange shards with turquoise wave bands, bright pale lilac light in the gaps, long bent clay neck, mist tail below.",
+  "vorn": "A tall big bellied living clay urn creature facing left, standing on two short thick clay legs. Its friendly face sits on the front of the pot: two large glowing cream eyes and a short spout snout. Wavy open rim on top like a crown with a plume of pale lilac light curling out like a flame. Two curved handles as ears. Terracotta orange clay with wide cracks glowing pale lilac, two turquoise wave bands around the belly. Caring expression.",
+  "hinten": "Tall round bellied terracotta orange urn back with wide cracks glowing pale lilac, two turquoise wave bands, two curved handles, wavy rim with a curling plume of lilac light, two short clay legs.",
   "hoehe": 102
  },
  {
@@ -442,55 +442,55 @@
    "#8A7FC0"
   ],
   "vorn": "A small sleepy stone animal facing left, curled up flat on its belly like a dozing dormouse, chin resting on tiny paws. Smooth ivory cream pebble skin. Ruffled round patches of bright turquoise lichen grow over its back like a frilly blanket, a few small coral orange cup shaped mushrooms among them. Short thick tail wrapped around the body. One eye closed, one violet eye half open, dreamy smile.",
-  "hinten": "Low round ivory cream stone hump covered with ruffled bright turquoise lichen patches and small coral orange cups, short thick tail wrapped around.",
+  "hinten": "Small ivory cream dormouse back lying flat, frilly bright turquoise lichen rosettes covering the back like a blanket, a few small coral mushrooms between them, two round ears, long smooth tail curled forward.",
   "hoehe": 50
  },
  {
   "nr": 362,
   "name": "Altmoos",
-  "idee": "Der Riese saß so lange still, dass sein Flechtenbart den Boden berührt und Birken aus seinen Schultern wachsen.",
-  "umriss": "sitzender Riese mit Bäumchen auf den Schultern",
-  "haltung": "sitzt da, Kinn auf die Hand gestützt, döst",
+  "idee": "Das Tier saß so lange still, dass seine Flechtenmähne den Boden berührt und Birken auf seinem Rücken wachsen.",
+  "umriss": "runder Felsblock mit Mähne und drei Bäumchen",
+  "haltung": "sitzt da und döst",
   "farben": [
    "#EBD8B6",
    "#2FB3A3",
    "#FF9A3D",
    "#FFFFFF"
   ],
-  "vorn": "A huge gentle stone giant facing left, sitting on the ground with knees up, chin resting on one big hand, dozing. Ivory cream rounded boulder body with sloth like long arms. A very long shaggy bright turquoise lichen beard flows from face to feet. Three slender white birch trees with small orange leaves grow directly out of its shoulders. Thick turquoise moss on the back. Sleepy half closed violet eyes, soft smile.",
-  "hinten": "Broad rounded ivory cream stone back covered with turquoise moss and turquoise lichen ruffles, three slender white birch trees with orange leaves growing from the shoulders.",
+  "vorn": "A giant sleepy dormouse beast of smooth ivory cream stone, sitting facing left, round and heavy like a boulder. A thick shaggy mane of bright turquoise lichen flows from its cheeks and neck down to the ground. Three small birch trees with white trunks and round orange leaf crowns grow from its mossy back. Round stone ears, broad soft muzzle, short paws resting on its belly, thick curled tail. Half closed violet eyes, dreamy smile.",
+  "hinten": "Huge round ivory cream stone back covered with turquoise moss and frilly lichen, three small birch trees with white trunks and round orange crowns growing on it, two round stone ears, thick curled tail.",
   "hoehe": 106
  },
  {
   "nr": 363,
   "name": "Ritzstein",
-  "idee": "Ein Steinküken hat als Schwanz eine einzige Schiefertafel, an die es sich gemütlich anlehnt.",
-  "umriss": "Küken mit aufrechter Tafel als Rückenlehne",
-  "haltung": "lehnt lässig zurück, Beine überkreuzt",
+  "idee": "Ein Steinvögelchen hat als Schwanz eine einzige Schiefertafel, auf der goldene Muster leuchten.",
+  "umriss": "runder Vogel vor hoher Tafel",
+  "haltung": "sitzt gemütlich auf dem Boden",
   "farben": [
    "#6E8FC4",
    "#FFD24D",
    "#FFF4DC",
    "#44598C"
   ],
-  "vorn": "A small plump stone chick creature facing left, leaning back lazily against its own tail, legs crossed. The tail is one tall upright flat slate slab with rounded top, carved with simple glowing golden lines and circles. Slate blue round body, cream stone belly, tiny stub wings, short wide cream beak. Large patient golden eyes, friendly easygoing smile.",
-  "hinten": "One tall upright slate blue slab with rounded top covering most of the body, carved with simple glowing golden lines and circles, tiny stub wings and feet below.",
+  "vorn": "A small round baby bird made of smooth slate blue stone, sitting on the ground and facing left. Its tail is one tall upright slate slab with a rounded top, taller than its head, decorated with simple glowing golden circles and wavy lines. Cream stone belly, tiny stub wings, short wide cream beak, two chubby cream feet, small pebble tuft on the head. Large round golden eyes, cheerful patient smile.",
+  "hinten": "One tall upright slate blue slab with a rounded top, decorated with glowing golden circles and wavy lines, growing from a small round stone bird body with tiny stub wings and cream feet.",
   "hoehe": 62
  },
  {
   "nr": 364,
   "name": "Schriftwart",
-  "idee": "Aus der einen Tafel ist ein ganzes Pfauenrad aus leuchtenden Steintafeln geworden.",
-  "umriss": "großes Rad aus Steintafeln hinter schlankem Hals",
-  "haltung": "stolziert mit aufgeschlagenem Rad",
+  "idee": "Aus der einen Tafel ist ein ganzes Pfauenrad aus leuchtenden Schiefertafeln geworden.",
+  "umriss": "großes Rad aus Tafeln hinter gebogenem Hals",
+  "haltung": "steht ruhig mit aufgeschlagenem Rad",
   "farben": [
    "#5F82BE",
    "#FFD24D",
    "#FFF4DC",
    "#3C4F86"
   ],
-  "vorn": "A proud stone bird creature facing left, strutting with one leg lifted. Behind it opens a giant peacock wheel made of nine long flat slate slabs with rounded tops, each carved with simple glowing golden lines and circles. Slim curved slate blue neck, small head with a short cream beak and a flat three pointed stone crest. Cream stone chest. Serious wise golden eyes, chin raised.",
-  "hinten": "Giant fan of nine long slate blue stone slabs seen from the back, each carved with glowing golden lines and circles, cream stone tail feathers and two thin legs below.",
+  "vorn": "A large elegant peacock made of smooth slate blue stone, standing calmly on two sturdy cream legs and facing left. Behind its body opens a wide round fan of seven broad slate slabs with rounded tops, every slab decorated with one big glowing golden circle and wavy golden lines. Curved thick neck, cream stone chest, small round head with a short wide cream beak and a crest of three flat pebbles. Bright golden eyes, proud kind look.",
+  "hinten": "Wide round fan of seven broad slate blue stone slabs with rounded tops, each decorated with a big glowing golden circle, thick curved neck and pebble crest above, two sturdy cream legs below.",
   "hoehe": 108
  },
  {
@@ -506,7 +506,7 @@
    "#5E63B8"
   ],
   "vorn": "A long low four legged animal facing left, stretching with front paws far forward and rump high, giving a gigantic yawn. Hippo wide jaws open enormously, showing a peach pink mouth, round tongue and four blunt teeth. Very long heavy ears folded across its eyes like a sleeping mask. Smooth lavender blue skin with saggy folds, cream belly, short thick legs, tail curled like a pillow.",
-  "hinten": "High round lavender blue rump with saggy folds, thick tail curled like a pillow, long body sloping down, the tips of very long ears lying on both sides.",
+  "hinten": "Lavender blue hippo like back with saggy skin folds, rising on two hind legs with front paws stretched forward, two large pointed ears and two small head knobs, short curled tail.",
   "hoehe": 72
  },
  {
@@ -522,7 +522,7 @@
    "#FFF0C4"
   ],
   "vorn": "A sneaky flat gecko creature facing left, creeping with one front foot raised in mid step. Its body is shaped like a big leaf with jagged edges, berry magenta at the front changing to lime yellow at the back, with bright cream leaf veins on the skin. A broad leaf shaped tail arches forward over the back. Thin legs with round toe pads. One huge round orange eye, tricky smile.",
-  "hinten": "Leaf shaped flat back with jagged edges and cream leaf veins, lime yellow blending into berry magenta, broad leaf shaped tail arching up in front.",
+  "hinten": "Magenta pink lizard back with bright cream leaf vein lines and jagged edges, four thin legs with round toes, large tail curving upward from orange to a lime green leaf shaped tip with cream veins.",
   "hoehe": 78
  },
  {
@@ -530,15 +530,15 @@
   "name": "Tiefenwal",
   "idee": "Der Wal ist gebaut wie ein umgedrehter Schiffsrumpf und trägt leuchtende Punkte wie Bullaugen.",
   "umriss": "schwerer Rumpf mit Kielkante und erhobener Fluke",
-  "haltung": "schwebt gewölbt, Kehle gebläht, singt",
+  "haltung": "schwebt waagerecht, Kehle gebläht, singt",
   "farben": [
    "#2F8FB8",
    "#FFF1CF",
    "#FFB547",
    "#1F5C8A"
   ],
-  "vorn": "A massive heavy whale facing left, body arched with head slightly raised and tail fluke lifted, singing with its mouth a little open. The body is shaped like a ship hull with a sharp keel ridge along the back. Round glowing amber spots run in a line along its side like portholes. Ocean blue skin, big cream throat puffed up with deep grooves, short broad flippers. Small gentle amber eye, melancholic look.",
-  "hinten": "Broad ocean blue back with a sharp keel ridge in the middle, a line of round glowing amber spots on each side, wide tail fluke raised in front.",
+  "vorn": "One complete heavy whale floating level and facing left, its thick body tapering smoothly to a broad raised tail fluke on the right. A sharp ridge runs along the top of the back like the keel of a ship turned upside down. One straight row of six large round glowing amber spots along the side like portholes. Ocean blue skin, big puffed cream throat with deep grooves, one short broad flipper. Gentle amber eye, mouth slightly open, singing.",
+  "hinten": "Broad ocean blue whale back floating level with a sharp keel ridge along the middle, a row of large round glowing amber spots on the side, short broad flippers, wide raised tail fluke.",
   "hoehe": 94
  },
  {
@@ -554,23 +554,23 @@
    "#8E5BD0"
   ],
   "vorn": "A squat toad shaped monster facing left, crouching low, ready to snap. Its huge head is a rounded wooden treasure chest lid that opens as a very wide mouth with blunt iron teeth. Warm chestnut brown wooden body, blue grey iron bands with rivets like thick brows and lips, an iron lock plate as its nose. Bent wooden frog legs with iron claws. Violet glow inside the mouth, golden greedy eyes peeking under the lid.",
-  "hinten": "Rounded chestnut brown wooden lid back with three blue grey iron bands and rivets, two iron hinges in the middle, bent wooden frog legs at both sides.",
+  "hinten": "Rounded chestnut brown wooden barrel back like a treasure chest lid, blue grey iron bands with rivets crossing over it, squat toad body, four bent wooden legs with iron claws.",
   "hoehe": 74
  },
  {
   "nr": 369,
   "name": "Gipfelhüne",
-  "idee": "Der Bergriese stemmt sich mit einer gewaltigen Handfläche gegen die Lawine.",
-  "umriss": "Bergdreieck mit einer riesigen vorgestreckten Hand",
-  "haltung": "tiefer Ausfallschritt, Hand als Schild nach vorn",
+  "idee": "Das Bergtier trägt einen verschneiten Gipfel auf dem Rücken und hebt seine riesige Steintatze gegen die Lawine.",
+  "umriss": "dreieckiger Schneegipfel auf vier Säulenbeinen",
+  "haltung": "hebt eine riesige Tatze nach vorn",
   "farben": [
    "#E5744E",
    "#FFFFFF",
    "#FFC94A",
    "#7C86D6"
   ],
-  "vorn": "An enormous mountain giant facing left in a deep wide stance, pushing one gigantic open stone palm forward. The body is a steep triangular mountain, the pointed peak is its head, covered with a thick white snow cap that hangs like hair and beard. Warm terracotta red rock with angular facets, golden rock layers on arms and chest, short pillar legs. Brave glowing golden eyes, determined mouth.",
-  "hinten": "Steep triangular terracotta red mountain back with thick white snow running down from the peak, golden rock layers on the shoulders, one huge arm stretched to the side.",
+  "vorn": "A colossal bear like mountain beast of terracotta red rock facing left, its shoulders and back rising into one steep triangular peak with a thick white snow cap. Angular rock facets all over, golden rock layers across chest and legs like stripes. It stands on three short pillar legs and raises one gigantic broad stone paw forward. Heavy rocky animal muzzle, snowy brows, small round ears. Glowing golden eyes, brave determined look.",
+  "hinten": "Steep triangular terracotta red rock back rising into one peak with a thick white snow cap, angular facets, golden rock layers like stripes, short pillar legs, one gigantic stone paw raised in front.",
   "hoehe": 112
  },
  {
@@ -586,7 +586,7 @@
    "#5E78C8"
   ],
   "vorn": "A large shaggy long necked animal facing left, like a camel with musk ox fur, plodding against the wind with neck stretched forward and head low. One huge thick faceted crystal horn curves forward from its forehead, glowing turquoise and violet. Snow white floor length fur, the lower fringe coloured in flowing bands of turquoise and violet, blown backwards. Blue face and hooves. Calm deep blue eyes.",
-  "hinten": "Snow white shaggy back with long fur falling to the ground, the fringe in flowing bands of turquoise and violet, tip of the big crystal horn visible above.",
+  "hinten": "Shaggy white camel like back with one beige hump, long fur fringe coloured turquoise and violet at the bottom, two tall turquoise and violet horns, four white legs with blue hooves, fluffy violet tail.",
   "hoehe": 104
  },
  {
@@ -602,23 +602,23 @@
    "#FFF4DC"
   ],
   "vorn": "A plump fuzzy bee creature facing left, hovering upright, rubbing its two front paws together busily. Its big round abdomen is a rose bud of overlapping pink petals, with golden honeycomb cells peeking out between the petals. Fluffy golden yellow collar and head, violet face and legs, two pairs of short rounded cream wings, curled feelers. Large shiny violet eyes with hexagon highlights, cheerful humming smile.",
-  "hinten": "Big rose bud of overlapping pink petals with golden honeycomb cells between them, fluffy golden yellow collar above, four short rounded cream wings spread.",
+  "hinten": "Plump bee back standing on two short violet legs, fluffy golden yellow head and collar, round body of overlapping pink petals with a golden striped end, cream wings, two curled violet feelers, small violet sting.",
   "hoehe": 76
  },
  {
   "nr": 372,
   "name": "Kammerton",
-  "idee": "Das schlanke Tänzerwesen ist selbst eine Stimmgabel und dreht sich auf einem einzigen spitzen Bein.",
-  "umriss": "hohes U auf einer Spitze",
-  "haltung": "balanciert schräg auf einer Beinspitze",
+  "idee": "Das Wesen ist selbst eine lebendige Stimmgabel und wippt wie ein Vogel auf einem einzigen kräftigen Bein.",
+  "umriss": "hohes U auf Tropfenkörper mit einem Bein",
+  "haltung": "balanciert auf einem Bein und singt",
   "farben": [
    "#A9C4EE",
    "#FFD35C",
    "#FFFFFF",
    "#5B7FD0"
   ],
-  "vorn": "A slender living tuning fork creature facing left, balancing tilted on a single long pointed leg like a dancer. Two very long straight parallel silver blue horns rise from its shoulders in a tall U shape. Small smooth oval face between them at the bottom of the U. Two thin flowing golden fin arms stretched out gracefully. Polished silver blue metal skin, golden rings at the waist. Closed peaceful eyes, tiny singing mouth.",
-  "hinten": "Tall silver blue U shape of two long parallel horns, smooth narrow back with golden rings at the waist, thin golden fin arms, a single pointed leg.",
+  "vorn": "A living tuning fork creature with a bird like teardrop body of polished silver blue metal, facing left. From the top of its round head rise two very long thick parallel metal prongs, forming a tall U shape twice as high as the body. It balances on one single strong tapered leg with a round golden foot. Two short golden fin wings, golden rings around the body, small golden beak open in song. Closed happy eyes with curved lids.",
+  "hinten": "Polished silver blue teardrop body seen from behind, two very long thick metal prongs rising in a tall U shape, golden rings, two short golden fin wings, one tapered leg with golden foot.",
   "hoehe": 100
  },
  {
@@ -634,39 +634,39 @@
    "#A98BE0"
   ],
   "vorn": "A very old giant lizard facing left, lying flat with chin resting on its crossed front feet, long thick tail stretched out behind. Its broad back is a flat topped canyon mesa of stacked stone layers in rose, cream and turquoise stripes with stepped edges. Thin cracks glow soft lilac. Rose sandstone skin, wide blunt head with heavy wrinkled eyelids. Half closed lilac eyes, patient faint smile.",
-  "hinten": "Flat topped mesa back of stacked rose, cream and turquoise stone layers with stepped edges, thin glowing lilac cracks, long thick tail lying in front.",
+  "hinten": "Rose sandstone lizard back lying flat on four short legs, high stepped mesa of stacked stone layers in rose, cream and turquoise on top, fine glowing lilac cracks, thick curled tail.",
   "hoehe": 66
  },
  {
   "nr": 374,
   "name": "Totemur",
-  "idee": "Der hölzerne Wächter ist gewachsen wie ein Pfahl und jeder Ring seines Körpers hat ein eigenes Augenpaar.",
-  "umriss": "hohe Säule mit breiten Brettschultern",
-  "haltung": "ragt kerzengerade auf, Arme verschränkt",
+  "idee": "Ein uralter Baum hat Wurzeln wie Pranken bekommen und ist aufgestanden. Seine Jahresringe leuchten, wenn jemand einen Eid spricht.",
+  "umriss": "mächtiger Bär aus Holz mit runder Blätterkuppel auf dem Rücken",
+  "haltung": "steht breit auf vier Wurzelpranken, Kopf gesenkt",
   "farben": [
    "#D9583B",
    "#33B0AE",
    "#FFF0CF",
    "#F6B93B"
   ],
-  "vorn": "A towering upright wooden guardian beast facing left in three quarter view, body like a thick straight tree trunk pillar, two strong arms crossed over the chest. Broad flat plank shaped shoulders stick out far on both sides. The trunk has three stacked ring sections, each with its own pair of closed round eyes. Cedar red wood, turquoise and cream stripes. Heavy square head with short bear ears, open stern golden eyes.",
-  "hinten": "Straight cedar red trunk pillar with three stacked ring sections striped turquoise and cream, broad flat plank shoulders far to both sides, square head with short bear ears.",
+  "vorn": "Massive guardian bear beast made of living cedar red wood, standing on four thick tree trunk legs that end in broad root paws, facing left. Its shoulder shows one huge round slice of tree rings glowing turquoise. A dense round canopy of turquoise and golden leaves grows like a dome on its back. Heavy square head, short round ears, cream colored bark stripes on the muzzle, short branch horns. Calm stern golden eyes.",
+  "hinten": "Massive bear beast made of cedar red wood on four thick tree trunk legs with broad root paws, dense round dome of turquoise and golden leaves covering its back, glowing turquoise tree ring slice on the hip, short branch horns.",
   "hoehe": 108
  },
  {
   "nr": 375,
   "name": "Moorgeweih",
   "idee": "Das Geweih wächst nicht nach oben, sondern hängt wie Weidenzweige voller Lichter bis zum Sumpf herab.",
-  "umriss": "kleiner Körper auf Stelzenbeinen, Geweih als hängender Vorhang",
-  "haltung": "watet mit tief gesenktem Kopf",
+  "umriss": "schlankes Reh mit herabhängendem Weidengeweih",
+  "haltung": "steht mit leicht gesenktem Kopf",
   "farben": [
    "#6FAEEA",
    "#FFF3DC",
    "#5FB54A",
    "#FF8FC0"
   ],
-  "vorn": "A dreamlike marsh deer creature facing left, wading on four extremely long thin stilt legs like a heron, head bowed low. Its wide cream antlers bend downward and hang almost to the ground like weeping willow branches, with green vines and round glowing pink buds. Small slim sky blue body with pale cream spots, deep blue lower legs, mossy green neck fur. Large quiet cream eyes, gentle expression.",
-  "hinten": "Small slim sky blue body with pale cream spots high on four extremely long stilt legs, drooping cream antlers with green vines and glowing pink buds hanging on both sides.",
+  "vorn": "A graceful marsh deer creature facing left, standing on four long sturdy deep blue legs, all four clearly visible. Its wide cream antlers arch outward and bend down like the branches of a weeping willow, covered with green moss and big round glowing pink buds that hang beside its cheeks. Straight slim sky blue back with pale cream spots, bushy moss green neck fur, short green tail. Head slightly bowed, large quiet cream eyes, gentle expression.",
+  "hinten": "Slim sky blue deer back with pale cream spots on four long deep blue legs, moss green neck fur and short green tail, cream antlers bending down with green moss and glowing pink buds.",
   "hoehe": 104
  },
  {
@@ -682,7 +682,7 @@
    "#E45FA8"
   ],
   "vorn": "A floating squid like creature facing left, tilted diagonally as if shooting through the air. Long smooth pointed cone body of polished steel blue metal like a bullet, with a transparent crystal window in the middle where a yellow lightning bolt glows. Six zigzag shaped yellow crystal tentacles trail below its face. Two small triangular metal fins. Large magenta eyes with white sparks, bold energetic grin.",
-  "hinten": "Long pointed cone body of polished steel blue metal, a crystal stripe with glowing yellow lightning down the middle, two triangular fins, zigzag yellow crystal tentacles spreading below.",
+  "hinten": "Long pointed cone body of polished blue metal floating tilted, two silver crystal fins on top, golden glowing window at the side, four zigzag golden crystal tentacles hanging below.",
   "hoehe": 88
  },
  {
@@ -698,23 +698,23 @@
    "#7B6A9C"
   ],
   "vorn": "A ghostly ash bird facing left, rising straight up with both wide wings lifted high above its head, almost touching, forming the outline of a flame. Pale lilac grey feathers that break into soft ash flakes at the wing tips. Round barn owl shaped face, short beak, glowing ember orange chest with cracks like hot coal, long trailing smoke tail. Large warm yellow eyes, calm wistful look.",
-  "hinten": "Two wide pale lilac grey wings lifted high in a flame outline, glowing ember orange cracks between the shoulders, long smoke tail with ash flakes.",
+  "hinten": "Pale lilac grey owl back in flight, both wide wings raised high with ragged ash coloured tips, round smooth head, small tail feathers and a long wavy smoke like tail streamer.",
   "hoehe": 98
  },
  {
   "nr": 378,
   "name": "Trugbild",
-  "idee": "Ein Schattenwesen verneigt sich wie ein Schauspieler und zeigt ein Gesicht, das halb lacht und halb weint.",
-  "umriss": "großes Oval mit weiten Ärmeln und Spiralschweif",
-  "haltung": "verbeugt sich theatralisch, ein Arm weit ausgestreckt",
+  "idee": "Ein Schattentier trägt sein Gesicht wie eine Bühne: Die eine Hälfte lacht, die andere ist traurig.",
+  "umriss": "runder Kopf mit langen Ohren über Rauchkörper und Spiralschweif",
+  "haltung": "schwebt mit weit ausgebreiteten Ärmeln",
   "farben": [
    "#9A6BE0",
    "#FFF3EA",
    "#F2559A",
    "#45C4C9"
   ],
-  "vorn": "A floating shadow spirit facing left in three quarter view, making a deep theatrical bow with one long sleeve arm swept wide. Its face is a very large smooth cream oval mask, split down the middle: the left half laughs with a turquoise eye, the right half cries with a magenta eye. Violet flowing ribbon like body made of soft smoke, magenta wavy edges, ending in a spiral curl.",
-  "hinten": "Violet flowing smoke body from behind with magenta wavy edges and a turquoise eye shaped marking, the cream mask rim visible above, spiral curl tail at the bottom.",
+  "vorn": "A floating shadow animal facing left with a round cat like head and two long wavy ears. Its broad cream face disc is split into two halves: one half has a laughing curved turquoise eye, the other half has a big round sad magenta eye. The mouth curls up on one side, down on the other. Violet body of soft thick smoke with two wide wing like sleeves and magenta wavy edges, ending in one big spiral tail. Playful mood.",
+  "hinten": "Violet floating smoke body with two wide wing like sleeves and magenta wavy edges, round violet head with two long wavy ears, one big spiral tail at the bottom.",
   "hoehe": 94
  },
  {
@@ -730,55 +730,55 @@
    "#FFF6E2"
   ],
   "vorn": "A legendary griffin facing left, swooping down with front talons stretched forward and strong hind legs trailing. Each huge open wing consists of only three giant curved flame shaped feathers, coral orange turning to hot pink tips. Eagle head with a golden beak and two long swept back feather horns. Coral orange body, fluffy cream chest, long swallow tail split in two. Radiant golden eyes, noble brave expression.",
-  "hinten": "Two huge open wings of three giant curved flame shaped feathers each, coral orange with hot pink tips, golden sun ring marking on the back, long split swallow tail.",
+  "hinten": "Coral orange griffin back in flight, two huge feathered wings raised with hot pink tips, shaggy cream neck ruff, two curved brown horns, four clawed legs, broad orange feather tail.",
   "hoehe": 112
  },
  {
   "nr": 380,
   "name": "Mondwyrm",
-  "idee": "Die pelzige Schlange biegt sich selbst zu einer Mondsichel und aus ihrem Fransensaum rieselt Reif.",
-  "umriss": "offener Ring wie eine Mondsichel mit Fransen",
-  "haltung": "schwebt als Sichel, Kopf oben, blickt herab",
+  "idee": "Die pelzige Schlange gleitet lautlos durch die Winternacht, und aus ihrem langen Fransensaum rieselt Reif.",
+  "umriss": "geschwungene Schlangenform mit breiter Fransenmähne",
+  "haltung": "schwebt in einer großen sanften Welle, Kopf stolz erhoben",
   "farben": [
    "#A8D4F7",
    "#C5A3EE",
    "#FFF3B8",
    "#6F8FD8"
   ],
-  "vorn": "A legendary long furry serpent facing left, floating with its body bent into one big open crescent moon shape, head at the top looking down, tail tip pointing up at the bottom. Silky pale blue fur, a long lilac fringe of icy threads hanging from its outer curve. Soft moth like head with two big feathery antennae. Pale yellow glowing belly. Large sleepy pale yellow eyes, dreamy gentle smile.",
-  "hinten": "Big open crescent of pale blue silky fur, a row of pale yellow moon spots along the back, long lilac icy thread fringe, two feathery antennae at the top.",
+  "vorn": "Legendary long furry dragon serpent floating to the left in one big elegant S shaped wave, head raised high on a thick fluffy neck, strong full body, tail ending in a wide silky fan. Silky pale blue fur, long lilac fringe like frozen silk hanging along its back, large glowing pale yellow crescent marks on its side. Soft moth like head with two big feathery antennae curving up. Large sleepy golden eyes, dreamy gentle smile.",
+  "hinten": "Legendary long furry dragon serpent floating in one big elegant S shaped wave, silky pale blue fur, long lilac fringe along its back, glowing pale yellow crescent marks on its side, tail ending in a wide silky fan, two big feathery antennae.",
   "hoehe": 108
  },
  {
   "nr": 381,
   "name": "Sturmaar",
-  "idee": "Der Sturmvogel hat vier schmale, wie Blitze geknickte Flügel und schießt steil durch die Wolken nach oben.",
-  "umriss": "großes X aus vier geknickten Flügeln mit zwei langen Schweifbändern",
-  "haltung": "schießt steil nach oben, Hals gestreckt",
+  "idee": "Der Sturmvogel hat vier wie Blitze geknickte Flügel und schießt steil durch die Wolken nach oben.",
+  "umriss": "großes X aus vier geknickten Flügeln mit zwei Schweifbändern",
+  "haltung": "fliegt schräg nach oben",
   "farben": [
    "#3F73E0",
    "#FFFFFF",
    "#C58BFF",
    "#FFC83D"
   ],
-  "vorn": "A legendary storm eagle facing left, shooting steeply upward toward the upper left, neck stretched, claws trailing. It has four long narrow wings, two big and two smaller, spread in an X shape and sharply bent like lightning bolts. Cobalt blue feathers with bright white zigzag stripes, white fluffy cloud like collar, small lilac sparks at the wing tips. Two very long thin tail streamers. Golden open beak screaming, fierce lilac eyes.",
-  "hinten": "Four long narrow cobalt blue wings bent like lightning bolts with white zigzag stripes, white cloud like collar, two very long thin tail streamers hanging down.",
+  "vorn": "A legendary storm bird with four wings, two big ones above and two smaller ones below, spread wide in an X shape, every wing sharply bent in a zigzag like a lightning bolt. Cobalt blue feathers, one broad white zigzag stripe on every wing, cobalt blue head with a tall swept back lilac crest and a short golden beak, thick white cloud ruff around the neck. Two broad ribbon tail feathers with lilac tips. Bright lilac eyes, bold look.",
+  "hinten": "Cobalt blue bird back in flight with four zigzag bent wings spread in an X shape, broad white zigzag stripe on each wing, white cloud ruff, lilac crest, two broad ribbon tail feathers.",
   "hoehe": 112
  },
  {
   "nr": 382,
   "name": "Tiefenkron",
   "idee": "Dem Meeresherrscher wächst ein Kranz aus Eisenhörnern aus dem Schädel und sein geringelter Schwanz ist sein Thron.",
-  "umriss": "Kronenkopf über geringeltem Schwanzthron",
-  "haltung": "thront aufrecht auf dem eigenen Schwanz, Kinn hoch",
+  "umriss": "Hörnerkranz über hohem Ringelstapel mit Flossenumhang",
+  "haltung": "thront aufrecht auf dem eigenen Schwanz",
   "farben": [
    "#2BA6A4",
    "#E07B45",
    "#BFF5EA",
    "#7F8CB5"
   ],
-  "vorn": "A legendary sea dragon ruler facing left, sitting upright on its own thick coiled tail like on a throne, chin raised. A ring of tall iron horns grows from its skull as a natural crown, blue grey with rust orange tips. Strong teal scaled chest with rust orange iron belly plates, two huge broad fins hanging from the shoulders like a royal cape. Pale aqua glowing eyes, long whiskers, commanding look.",
-  "hinten": "Two huge teal fins hanging like a royal cape with pale aqua glowing lines, ring of tall iron horns with rust orange tips above, thick coiled tail below.",
+  "vorn": "A legendary sea serpent facing left, its long thick teal body coiled into a high stack of rings with the neck rising proudly from the middle. A full ring of seven tall blue grey iron horns with rust orange tips grows around the top of its broad dragon head like a crown. Wide rust orange belly scales run down the neck. Two huge teal fins spread from the neck like a cape. Pale aqua eyes, calm commanding look.",
+  "hinten": "High stack of thick teal scaled coils, neck rising from the middle with two huge teal fins spread like a cape, ring of tall blue grey iron horns with rust orange tips on the head.",
   "hoehe": 112
  },
  {
@@ -794,7 +794,7 @@
    "#6FA53A"
   ],
   "vorn": "A legendary gigantic armadillo facing left, sleeping half rolled into a ball, long narrow snout resting on the ground. Its high domed armor consists of wide curved bands of reddish brown tree bark. A dense little forest of round golden orange autumn treetops grows from the top bands. Beard of pale thin roots, big root like digging claws, pale stone belly. Closed peaceful eyes, long soft ears, faint smile.",
-  "hinten": "High dome of wide curved reddish brown bark bands, dense round golden orange autumn treetops along the top, moss green seams, thick banded tail with pale roots.",
+  "hinten": "High domed armor of wide reddish brown bark bands, round golden orange treetops growing in a row along the top, four short scaly legs with claws, small pale head with two soft ears, short tail.",
   "hoehe": 100
  },
  {
@@ -810,23 +810,23 @@
    "#3BAFC0"
   ],
   "vorn": "A legendary stone serpent facing left, coiled into a wide stepped pyramid, each body ring smaller than the one below, flat topped and square edged like stairs. Smooth sandstone cream scales with shining golden edges, terracotta rose sides. Flat broad triangular head resting on top with two long flat horns swept backward and a golden sun disc shaped brow scale. Bright turquoise eyes, serene watchful expression, tail tip lying in front.",
-  "hinten": "Wide stepped pyramid of sandstone cream snake coils with shining golden edges and terracotta rose sides, back of the flat head with two long horns on top.",
+  "hinten": "Sandstone cream stepped pyramid of five square body rings with golden edges and terracotta shaded sides, long scaled serpent neck rising from the top, two long horns swept backward.",
   "hoehe": 104
  },
  {
   "nr": 385,
   "name": "Tiefatem",
-  "idee": "Im weit geschwungenen Maul des Traumwals spannen sich goldene Barten wie die Saiten einer Harfe.",
-  "umriss": "schlanker Bogen mit Harfenmaul und Schwingenflossen",
-  "haltung": "bäumt sich im Bogen nach oben, Maul offen",
+  "idee": "Im weit geschwungenen Maul des Traumwals leuchten goldene Barten wie die Saiten einer Harfe.",
+  "umriss": "sanfter Bogen mit Harfenmaul und Schwingenflossen",
+  "haltung": "schwebt im Bogen nach oben, Maul halb offen",
   "farben": [
    "#F58FA8",
    "#FFD66B",
    "#FFF1F4",
    "#45C3CF"
   ],
-  "vorn": "A legendary slender dream whale facing left, leaping upward with its long body bent backwards in a big arc. Its wide open curved mouth holds long golden strings from upper to lower jaw like a harp. Two very long wing shaped fins spread wide. Rose pink back, pearl white belly, turquoise curved wave lines along the flanks. Thin long tail ending in a double curled fluke. Closed blissful eyes, singing.",
-  "hinten": "Long rose pink back bent in an arc with turquoise curved wave lines like ripples, two very long wing shaped fins spread, thin tail with double curled fluke.",
+  "vorn": "A legendary slender dream whale floating in a gentle upward arc, facing left. Its large curved mouth is half open and filled with a neat row of short thick golden baleen plates between upper and lower jaw, like the strings of a harp. Rose pink back, pearl white belly, broad turquoise wave lines along the side. Two long wing shaped fins, rose pink fading to cream, and a double curled tail fluke. Closed blissful eye, singing.",
+  "hinten": "Rose pink whale back floating in a gentle arc, broad turquoise wave lines along the sides, two long wing shaped fins fading from pink to cream, double curled tail fluke.",
   "hoehe": 112
  },
  {
@@ -842,7 +842,7 @@
    "#FFD15C"
   ],
   "vorn": "A small delicate mythical spirit facing left, floating with its slim body curled like a question mark, knees tucked up. Two gigantic scalloped ears shaped like open seashell halves rise from its round head, bigger than the head itself, peach pink inside. Pearl white velvety body, thin long tail passing through three floating golden light rings. Small blue drop marking on the chest. Huge bright blue eyes, soft curious smile.",
-  "hinten": "Pearl white small back with a blue spiral marking, two gigantic seashell shaped ears with peach edges above, long thin tail with three golden light rings.",
+  "hinten": "Small sitting pearl white velvety back, two gigantic scalloped ears like seashell halves with white backs, long thin white tail curling upward, thin golden light rings looping behind the body.",
   "hoehe": 82
  }
 ]

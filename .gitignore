@@ -2,3 +2,5 @@ node_modules/
 .DS_Store
 shots/wesen_*.png
 shots/mini.png
+werkstatt/malen/zwischen/
+__pycache__/

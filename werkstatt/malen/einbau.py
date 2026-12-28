@@ -9,6 +9,10 @@
 # Nur wenn noetig: dicht (1 bei 384, 1 bei 512) so viele Punkte je Seite darf eine Luecke in der Aussenlinie haben, toleranz (28) wie weit der Hintergrund von Weiss abweichen darf, krumen (0.006) kleinster Anteil loser Teile,
 #   schwebt (0) Pixel ueber dem Boden, loch / kein_loch [[x,y]] in 128er Punkten: Hintergrund erzwingen oder verbieten
 #   (fuer die Rueckseite loch_hinten / kein_loch_hinten in 192er Punkten)
+#   weg : Bodenschatten, Spritzer, Funken im Gemaelde loeschen, in Punkten des Gemaeldes (512): [x,y,abstand] fuellt von diesem Punkt aus alles Aehnliche, [[x,y],[x,y],[x,y]...] loescht das Vieleck
+#   dick : [[x0,y0,x1,y1,punkte]] in Punkten des Gemaeldes: duenne dunkle Striche (geschlossene Augen, Fuehler) kraeftiger ziehen, damit sie klein sichtbar bleiben (weg_hinten / dick_hinten ebenso)
+#   duenn (0.5) und duenn_klein (0.42): ab welcher Deckung ein Punkt zaehlt, kleiner = duenne Fuehler reissen nicht ab
+#   schnitt [[[x,y],[x,y],[x,y]]]: Vielecke in 128er Punkten, die ganz weggeschnitten werden (Punkte im Bild VOR dem Schnitt ablesen, Augen und Loecher danach)
 import os
 os.environ.setdefault('OPENBLAS_NUM_THREADS', '1')
 import sys, json, time, zlib, colorsys
@@ -100,6 +104,11 @@ def freistellen(n, e, hoehe, seite, augen, meld):
     y0, y1, x0, x1 = ys.min(), ys.max() + 1, xs.min(), xs.max() + 1
     s = massstab(y1 - y0, x1 - x0, hoehe, seite)
     zu = lambda x, y: ((x - seite / 2) / s + (x0 + x1) / 2, (y - boden(e, seite)) / s + y1)
+    if e.get('schnitt' + ('_hinten' if seite == 192 else '')):    # Vielecke wegschneiden, danach Lage neu bestimmen
+        b = Image.new('1', (weg.shape[1], weg.shape[0])); d = ImageDraw.Draw(b)
+        for p in e['schnitt' + ('_hinten' if seite == 192 else '')]: d.polygon([zu(*q) for q in p], fill=1)
+        weg |= np.array(b); m = lose_teile(~weg, e, []); ys, xs = np.where(m)
+        y0, y1, x0, x1 = ys.min(), ys.max() + 1, xs.min(), xs.max() + 1; s = massstab(y1 - y0, x1 - x0, hoehe, seite)
     Y, X = np.mgrid[:m.shape[0], :m.shape[1]]
     auge = np.zeros(m.shape, bool)
     for a in augen:
@@ -264,7 +273,7 @@ def verkleinern(m, idx, anzahl, hoehe, seite, e, mini=False):
     b = boden(e, seite)
     Wy = gewichte(seite, m.shape[0], y1 - b / s, s); Wx = gewichte(seite, m.shape[1], (x0 + x1) / 2 - seite / 2 / s, s).T
     S = np.stack([Wy @ ((idx == k) & m).astype(float) @ Wx for k in range(anzahl)])
-    deck = S.sum(0) >= (.42 if mini else .5)
+    deck = S.sum(0) >= (e.get('duenn_klein', .42) if mini else e.get('duenn', .5))
     n = np.bincount(idx[m], minlength=anzahl) / m.sum()
     bonus = 1 + .25 * (n < .03)                       # seltene Farben setzen sich eher durch
     bonus[0] = .8 if mini else 1.4                    # klein: weniger Linien, sonst laeuft alles zu
@@ -375,7 +384,22 @@ def entpacken(t, w, h):
 
 # ---------- Eine Kreatur ----------
 def minihoehe(h): return min(43, 48 * (h / 128) ** .6)
-def laden(p): return np.array(Image.open(os.path.join(HIER, p)).convert('RGB')).astype(float)
+def laden(p, weg=(), dick=()):
+    n = np.array(Image.open(os.path.join(HIER, p)).convert('RGB')).astype(float); h, w = n.shape[:2]
+    rand = np.concatenate([n[0], n[-1], n[:, 0], n[:, -1]]); hell = rand[rand.min(1) > 200]; grund = np.median(hell, 0) if len(hell) else np.full(3, 255.)
+    fort = np.zeros((h, w), bool)
+    for q in weg or []:
+        if isinstance(q[0], (list, tuple)):
+            b = Image.new('1', (w, h)); ImageDraw.Draw(b).polygon([tuple(a) for a in q], fill=1); fort |= np.array(b)
+        else:
+            x, y, t = q; L, _ = flecken(np.abs(n - n[y, x]).max(-1) < t); f = L == L[y, x]
+            fort |= f | weiter(f, 2) & (n.mean(-1) > n[f].mean() - 12)      # samt hellem Saum, die dunkle Linie bleibt
+    n[fort] = grund
+    for x0, y0, x1, y1, t in dick or []:
+        for _ in range(t):
+            a = n[y0:y1, x0:x1]; g = np.stack([a] + [np.stack([schub(a[..., i], *d, 255) for i in range(3)], -1) for d in NACHBARN])
+            k = g.sum(-1).argmin(0); n[y0:y1, x0:x1] = np.take_along_axis(g, k[None, ..., None], 0)[0]
+    return n
 
 
 def kreatur(e, vorn, hinten):
@@ -394,7 +418,7 @@ def kreatur(e, vorn, hinten):
     ov, oh = augenmaske(mv, augen, hoehe, 128, e), augenmaske(mh, ah, hoehe * 1.5, 192, e)
     F, n = palette([vorn[mv], hinten[mh]], [ruhig(vorn, mv, ov)[mv], ruhig(hinten, mh, oh)[mh]], farben)
     iv, ih = zuordnen(vorn, F), zuordnen(hinten, F); F = linienfarbe(F, n)
-    k = len(F); hm = minihoehe(hoehe)
+    k = len(F); hm = min(minihoehe(hoehe), boden(e, 48) - 1)   # wer schwebt, darf oben nicht anstossen
     B = {}
     B['v'], sv = verkleinern(mv, iv, k, hoehe, 128, e)
     B['h'], sh = verkleinern(mh, ih, k, hoehe * 1.5, 192, e)
@@ -486,26 +510,41 @@ def probe():
     print('Selbstpruefung gut' if gut else 'Selbstpruefung NICHT bestanden'); return gut
 
 
+def satz_von(e):
+    """Eine Kreatur fertig verpackt: [Textzeile, Meldungen]"""
+    t = time.time()
+    F, G, B, Z, meld = kreatur(e, laden(e['vorn'], e.get('weg'), e.get('dick')), laden(e['hinten'], e.get('weg_hinten'), e.get('dick_hinten')) if e.get('hinten') else None)
+    for q, A in B.items(): assert (entpacken(packen(A), A.shape[1], A.shape[0]) == A).all(), 'Packfehler'
+    z = {q: [[x, y, w, packen(a)] for x, y, w, a in l] for q, l in Z.items() if l}
+    satz = dict(f=hexe(F), g=hexe(G), **{q: packen(A) for q, A in B.items()}, z=z)
+    text = json.dumps(e['name'], ensure_ascii=False) + ':{' + ','.join(f'{q}:' + json.dumps(w, separators=(',', ':')).replace('"', "'") for q, w in satz.items()) + '}'
+    text = text.replace('"', "'").replace("{'v':", '{v:'); teile = ' '.join(f'{q} {len(satz[q])}' for q in 'vhmn')
+    if '--raster' in sys.argv:
+        o = sys.argv[sys.argv.index('--raster') + 1]; os.makedirs(o, exist_ok=True)
+        raster(B['v'], F, os.path.join(o, e['name'] + '_vorn.png')); raster(B['h'], F, os.path.join(o, e['name'] + '_hinten.png'))
+    return [text, [f"{e['name']}: {len(text.encode())} Bytes ({teile}), gepackt {len(zlib.compress(text.encode(), 9))}, {len(F)} Farben, {round((time.time() - t) * 1000)} ms"] + ['   ' + m for m in meld]]
+
+
 def main():
+    """Vier Kreaturen gleichzeitig. Unveraenderte kommen aus dem Zwischenspeicher (zwischen/, nicht im Projekt), --frisch rechnet alles neu"""
+    import hashlib
+    from concurrent.futures import ProcessPoolExecutor
     if '--probe' in sys.argv: sys.exit(0 if probe() else 1)
-    ordner = sys.argv[sys.argv.index('--raster') + 1] if '--raster' in sys.argv else None
-    zeilen, ohne, summe = [], [], 0
-    for e in json.load(open(os.path.join(HIER, 'einbau.json'), encoding='utf-8')):
-        t = time.time()
-        F, G, B, Z, meld = kreatur(e, laden(e['vorn']), laden(e['hinten']) if e.get('hinten') else None)
-        for q, A in B.items(): assert (entpacken(packen(A), A.shape[1], A.shape[0]) == A).all(), 'Packfehler'
-        if not e.get('hinten'): ohne.append(e['name'])
-        z = {q: [[x, y, w, packen(a)] for x, y, w, a in l] for q, l in Z.items() if l}
-        satz = dict(f=hexe(F), g=hexe(G), **{q: packen(A) for q, A in B.items()}, z=z)
-        text = json.dumps(e['name'], ensure_ascii=False) + ':{' + ','.join(f'{q}:' + json.dumps(w, separators=(',', ':')).replace('"', "'") for q, w in satz.items()) + '}'
-        text = text.replace('"', "'").replace("{'v':", '{v:'); zeilen.append(text); summe += len(text.encode())
-        teile = ' '.join(f'{q} {len(satz[q])}' for q in 'vhmn')
-        print(f"{e['name']}: {len(text.encode())} Bytes ({teile}), gepackt {len(zlib.compress(text.encode(), 9))}, {len(F)} Farben, {round((time.time() - t) * 1000)} ms")
-        for m in meld: print('   ' + m)
-        if ordner:
-            os.makedirs(ordner, exist_ok=True); raster(B['v'], F, os.path.join(ordner, e['name'] + '_vorn.png')); raster(B['h'], F, os.path.join(ordner, e['name'] + '_hinten.png'))
+    E = json.load(open(os.path.join(HIER, 'einbau.json'), encoding='utf-8')); lager = os.path.join(HIER, 'zwischen'); os.makedirs(lager, exist_ok=True)
+    selbst = open(os.path.abspath(__file__), 'rb').read()
+    def marke(e):
+        h = hashlib.sha1(selbst + json.dumps(e, sort_keys=True).encode())
+        for q in ('vorn', 'hinten'):
+            if e.get(q): h.update(open(os.path.join(HIER, e[q]), 'rb').read())
+        return os.path.join(lager, h.hexdigest() + '.json')
+    M = [marke(e) for e in E]; offen = [i for i in range(len(E)) if '--frisch' in sys.argv or '--raster' in sys.argv or not os.path.exists(M[i])]
+    with ProcessPoolExecutor(4) as pool:
+        for i, r in zip(offen, pool.map(satz_von, [E[i] for i in offen])):
+            with open(M[i], 'w', encoding='utf-8') as d: json.dump(r, d)
+            print('\n'.join(r[1]))
+    zeilen = [json.load(open(m, encoding='utf-8'))[0] for m in M]; ohne = [e['name'] for e in E if not e.get('hinten')]
     with open(ZIEL, 'w', encoding='utf-8') as d: d.write(KOPF % (json.dumps(ohne, ensure_ascii=False).replace('"', "'"), ',\n'.join(zeilen)) + FUSS)
-    print(f'{len(zeilen)} Kreaturen, {summe} Bytes, js/02e_gemalt.js geschrieben')
+    print(f'{len(zeilen)} Kreaturen ({len(offen)} neu gerechnet), {sum(len(z.encode()) for z in zeilen)} Bytes, js/02e_gemalt.js geschrieben')
 
 
 if __name__ == '__main__': main()

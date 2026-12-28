@@ -1,6 +1,17 @@
-# Kreaturen malen lassen (kostenlos, ohne Konto)
+# Kreaturen malen und ins Spiel bringen
 
-Läuft auf dem Rechner selbst, ohne Grafikkarte. Gemessen mit 4 Kernen: Vorderansicht in 384 Pixeln etwa 4,5 Minuten, Rückansicht mit Vorlage etwa 7 Minuten.
+Alle Kreaturen außer den neun Startern werden gemalt und dann in kleine Spielbilder umgerechnet.
+
+1. **Entwurf:** `entwurf/entwurf_1..7.json`. Je Kreatur Idee, Farben, Höhe und die englische Beschreibung für vorn und hinten.
+2. **Malen:** `KOPFDATEI=datei python wolke.py KONTO vorn|hinten STARTZAHL [nr ...]`. Malt über Cloudflare Workers AI (FLUX.2 klein 4B, Apache 2.0), wenige Sekunden je Bild. Das Gratiskontingent reicht für etwa 380 Vorderseiten oder 310 Rückseiten am Tag und beginnt um 0 Uhr UTC neu. Der Schlüssel gehört nie ins Projekt.
+3. **Einbauen:** Eintrag in `einbau.json` (Augen für das Blinzeln, Glanzfarben, Höhe; alle Felder stehen oben in `einbau.py`), dann `python einbau.py`. Das schreibt `js/02e_gemalt.js`. Unveränderte Kreaturen kommen aus dem Ordner `zwischen/`.
+4. **Ansehen:** `node blick.js Name ... --raus bild.png` zeigt sie so, wie das Spiel sie zeichnet.
+
+Nur was in `einbau.json` steht, ist im Spiel. Für alle anderen gilt die ältere Zeichnung.
+
+## Ohne Konto auf dem eigenen Rechner
+
+Langsamer: ohne Grafikkarte, gemessen mit 4 Kernen: Vorderansicht in 384 Pixeln etwa 4,5 Minuten, Rückansicht mit Vorlage etwa 7 Minuten.
 
 1. Python-Umgebung mit `stable-diffusion-cpp-python` (0.4.7), `pillow`, `numpy`.
 2. Vier Dateien von huggingface.co in denselben Ordner laden (Lizenz laut Anbieterseite jeweils Apache 2.0):
@@ -11,4 +22,4 @@ Läuft auf dem Rechner selbst, ohne Grafikkarte. Gemessen mit 4 Kernen: Vorderan
 3. Ordner `aus` anlegen, dann `python reihe.py j1.json` (Aufträge: Name, Startzahl, Breite, Stärke, Beschreibung, Vorlagen).
 4. `python um.py aus/x.png aus/x_sp.png 100 14` macht daraus ein Spielbild (128 Pixel, freigestellt, wenige Farben).
 
-`probe/` enthält die ersten Bilder der Donnermarder. Im Spiel wird davon noch nichts benutzt.
+`probe/` enthält die ersten Versuche.

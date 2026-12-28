@@ -24,6 +24,7 @@ Die 330 Attacken, die Typentabelle, die Chroniktexte, die Dialoge und Ilvas Brie
 | `js/02_wesen_gfx.js` | Zeichnet alle Kreaturen aus Bauplänen (128 Punkte, im Kampf von hinten 192) |
 | `js/02b_formen.js`, `js/02c_wesen_neu.js` | Zeichenstift und die neun Starter in neuer Machart (vorn, hinten, Blinzeln, Glanzfarben), ersetzt für sie die Baupläne |
 | `js/02d_wesen_reihen.js` | Weitere Kreaturen in derselben Machart, aus benannten Teilen für vorn und hinten |
+| `js/02e_gemalt.js` | Gemalte Kreaturen als kleine Spielbilder, erzeugt von `werkstatt/malen/einbau.py`, nicht von Hand ändern |
 | `js/03_daten_wesen.js` | Die 386 Kreaturen: Namen, Typen, Baupläne, Werte |
 | `js/04_daten_kampf.js` | Typen, Zustände, Lernlisten, Gegenstände, Formeln |
 | `js/05_welt.js` | Karten, Figuren, Schilder des Anfangs |

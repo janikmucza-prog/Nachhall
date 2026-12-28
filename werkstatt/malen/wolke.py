@@ -10,18 +10,20 @@ STIL=' Original whimsical fantasy creature drawn as detailed pixel art with cris
 HINTEN='Show the same creature from behind, moving away from the viewer toward the upper right, same body plan and same number of legs, seen from diagonally behind. Back of the head visible, face hidden. Same colors, same markings, same pixel art style, plain white background, no shadow. '
 KOPF=dict([open(os.environ['KOPFDATEI']).read().strip().split(': ',1)]) if os.environ.get('KOPFDATEI') else {}
 os.makedirs(f'{HIER}/bilder',exist_ok=True);halt=threading.Event()
-def wahl(nr):  # von Hand gewaehlte Vorderansicht, sonst die erste
-    p=f'{HIER}/wahl.json';w=json.load(open(p)) if os.path.exists(p) else {}
-    return w.get(str(nr)) or next(iter(sorted(glob.glob(f'{HIER}/bilder/{nr:03d}_v_*.png'))),None)
+EIN={e['name']:e for e in json.load(open(f'{HIER}/einbau.json'))}
+def wahl(k):  # die Vorderansicht, die im Spiel steckt, schon ohne Schatten und Spritzer
+    from PIL import Image;import numpy as np,io,einbau
+    e=EIN.get(k['name'])
+    if not e: return None
+    b=io.BytesIO();Image.fromarray(einbau.laden(e['vorn'],e.get('weg'),e.get('dick')).round().clip(0,255).astype(np.uint8)).resize((500,500),0).save(b,'PNG');return b.getvalue()
 def mal(k):
     nr=k['nr'];ziel=f'{HIER}/bilder/{nr:03d}_{SEITE[0]}_{ZAHL}.png'
     if halt.is_set() or os.path.exists(ziel): return
     f={'prompt':(None,(k['vorn']+STIL) if SEITE=='vorn' else HINTEN+k['hinten']),'width':(None,'512'),'height':(None,'512'),'seed':(None,str(ZAHL*1000+nr))}
     if SEITE=='hinten':
-        v=wahl(nr)
+        v=wahl(k)
         if not v: return print(nr,'keine Vorderansicht')
-        from PIL import Image;import io
-        b=io.BytesIO();Image.open(v if os.path.isabs(v) else f'{HIER}/{v}').convert('RGB').resize((500,500),0).save(b,'PNG');f['input_image_0']=('v.png',b.getvalue(),'image/png')
+        f['input_image_0']=('v.png',v,'image/png')
     try:
         a=requests.post(URL,files=f,headers=KOPF,timeout=120)
         if a.status_code!=200:

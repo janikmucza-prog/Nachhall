@@ -11,7 +11,7 @@
    "#D93A6A"
   ],
   "vorn": "a round fluffy teal chick with a giant single tail feather rolled into a big snail spiral, bigger than its body. It has just crash landed and sits tilted back on its bottom facing left, one thin leg kicking up, stubby wings spread for balance. Big round head, cream belly, raspberry pink beak and feet, raspberry tip on the spiral feather, wide dizzy eyes looking in two directions, proud closed beak.",
-  "hinten": "teal fluffy back of a round chick, giant rolled spiral tail feather with raspberry tip in front of the body, small wings spread to both sides",
+  "hinten": "round fluffy teal back with small stubby wings, giant teal snail spiral tail rolled up in the foreground, bigger than the head, raspberry pink feet, sitting on its bottom",
   "hoehe": 62
  },
  {
@@ -27,7 +27,7 @@
    "#1D6B80"
   ],
   "vorn": "a slender teal soaring bird gliding to the left with very long narrow wings stretched wide, one wing up and one wing down. Two very long ribbon tail feathers trail behind and end in big rolled spirals with raspberry tips. Thin curved neck stretched forward, small smooth head, cream chest, cream undersides of the wings, short raspberry beak, half closed relaxed eyes, lazy smug smile, tiny feet tucked in.",
-  "hinten": "dark teal back with very long narrow wings stretched wide, cream feather edges, two long ribbon tail feathers ending in raspberry spirals trailing toward the viewer",
+  "hinten": "slim teal back, two long narrow teal wings raised in flight, four long thin raspberry tail ribbons with rolled spiral ends trailing in the foreground, small smooth teal head, flying",
   "hoehe": 84
  },
  {
@@ -43,13 +43,13 @@
    "#155566"
   ],
   "vorn": "a powerful teal storm raptor plunging head first diagonally down to the left. Its many long tail feathers are twisted together into a huge corkscrew funnel shape above it, striped teal and cream. Two sharp sickle shaped wings swept far back, broad cream chest, smooth arrow shaped head with a hooked raspberry beak, raspberry streak running from the eye to the neck, narrow piercing white eyes, talons pulled in tight.",
-  "hinten": "dark teal back with two sickle shaped wings, huge striped teal and cream corkscrew tail funnel twisting upward, raspberry streaks on the neck, head pointing away downward",
+  "hinten": "dark teal back with several pointed sickle wings folded back, thick curled tail raised high in the foreground, striped teal and cream, small feather horns on the head, two teal clawed legs, crouching",
   "hoehe": 106
  },
  {
   "nr": 13,
   "name": "Raupert",
-  "idee": "Eine pummelige Raupe, deren Hinterteil sich wie ein junger Farn zu einer großen Schnecke einrollt.",
+  "idee": "Eine pummelige Raupe, deren Schwanzende sich wie ein junger Farn zu einer großen violetten Schnecke einrollt.",
   "umriss": "dicke Bogenraupe mit großer Spirale hinten",
   "haltung": "richtet sich auf und knabbert in die Luft",
   "farben": [
@@ -57,8 +57,8 @@
    "#7A4FC0",
    "#FFF0D0"
   ],
-  "vorn": "a chubby apricot orange caterpillar whose rear end curls up into a huge tight violet spiral, as tall as its head. The front body rears up in an arch facing left, four stubby cream feet pawing the air. Very big round head with bulging munching cheeks, two short violet feelers with curled ends, soft round body segments, cream belly, large glossy violet eyes, small happy chewing mouth with one tiny tooth.",
-  "hinten": "apricot orange segmented back of a chubby caterpillar, huge violet spiral rear end in front, round head with two curled feelers seen from behind",
+  "vorn": "a chubby fuzzy caterpillar animal with a huge violet fern spiral as its tail end, rolled up high above its back and as big as its head. Soft apricot orange body in five round segments, cream belly, eight tiny cream stub feet, all standing on the ground. Very large round apricot head with puffy cheeks, two short violet feelers with curled tips, big shiny violet eyes, small cheerful smile, facing left.",
+  "hinten": "round apricot back in five fuzzy segments, huge violet fern spiral of the tail rolled up in the foreground, two short violet feelers behind it, tiny cream stub feet",
   "hoehe": 60
  },
  {
@@ -73,7 +73,7 @@
    "#FFF0D0"
   ],
   "vorn": "a hanging teardrop shaped cocoon creature, upside down, wrapped in many thin overlapping cream and apricot layers like a loosely rolled scroll. Its top end is a violet spiral hook it hangs from. A violet band winds diagonally around the whole body. A dark gap between two layers near the lower left shows a sleepy violet face peeking out to the left, one eye closed, one eye half open, small dreamy smile.",
-  "hinten": "hanging teardrop cocoon from behind, thin cream and apricot rolled layers with loose curled edges, violet band winding around, violet spiral hook on top",
+  "hinten": "teardrop shaped cocoon of overlapping cream and apricot layers, closed all around, two violet bands winding diagonally, violet hook at the top, hanging in the air",
   "hoehe": 72
  },
  {
@@ -89,7 +89,7 @@
    "#35B8C9"
   ],
   "vorn": "an elegant moth creature rising upward, seen from the side facing left, with ten thin rounded wings fanned out behind its back like the pages of an open book. Wings are apricot and cream with violet curved lines and turquoise edges. Slim violet furry body bent in a graceful arc, two long tail ribbons ending in spirals, tall curled feelers, calm long turquoise eyes, gentle wise smile, four thin folded legs.",
-  "hinten": "many thin apricot and cream wings fanned out like open book pages with violet lines and turquoise edges, slim violet back, two spiral tail ribbons hanging down",
+  "hinten": "violet furry back, five long rounded wings fanned out like book pages, apricot and cream with violet curls and turquoise edges, thin violet tail ending in a spiral, two curled feelers, floating",
   "hoehe": 104
  },
  {
@@ -103,29 +103,29 @@
    "#FFE9D2",
    "#3FC1C9"
   ],
-  "vorn": "a tiny raspberry red ant creature with an enormous round head and two huge cream curved pincers opened wide in front of its mouth. It rears up on its back legs facing left with its chest puffed out like a boxer. Very small round body, a single hooked turquoise thorn on its raised rear, four stubby arms on its hips, short bent feelers, angry big eyes with a cute frown.",
-  "hinten": "raspberry red round head and tiny body from behind, big cream pincer tips sticking out at both sides, small rear with one hooked turquoise thorn raised up",
+  "vorn": "a tiny round ant animal with two enormous smooth cream pincers curving forward like a crescent, wider than its whole body. Shiny raspberry red shell, very big ball shaped head, small round middle, plump round rear raised high with one short hooked turquoise thorn on top. Six short thick legs planted wide on the ground, two bent feelers, big round dark eyes with a proud funny pout, puffed up chest, facing left.",
+  "hinten": "plump raspberry red rear with one short hooked turquoise thorn in the foreground, round shiny head behind it, tips of the cream pincers visible on both sides, six short thick legs",
   "hoehe": 60
  },
  {
   "nr": 17,
   "name": "Dornwacht",
-  "idee": "Ein Wächterkäfer, der seine dornigen Panzerplatten vor sich schließt wie ein Tor.",
-  "umriss": "hoher schmaler Rhombus mit Zackenrand und Stachel oben",
-  "haltung": "steht kerzengerade und verschlossen",
+  "idee": "Ein Wächterkäfer, der seine dornigen Panzerplatten wie ein geschlossenes Tor vor sich hält.",
+  "umriss": "breites Tor aus zwei Platten, darüber ein Hakenschwanz",
+  "haltung": "steht geduckt und breitbeinig auf sechs Beinen",
   "farben": [
    "#A82350",
    "#FFE9D2",
    "#3FC1C9"
   ],
-  "vorn": "a tall narrow beetle guard standing perfectly upright and stiff, facing left in three quarter view. Its front is closed by two long raspberry red arm plates with jagged thorn edges, pressed together like a locked gate. A long tail curves up behind and over its head, ending in a big hooked turquoise stinger. Small cream face squeezed between the plates, folded cream pincers, one suspicious narrow eye staring sideways, thin legs.",
-  "hinten": "tall narrow raspberry red shell with jagged thorn edges and a cream line down the middle, long segmented tail rising in front with a hooked turquoise stinger",
+  "vorn": "a wide stocky beetle animal crouching low on six thick raspberry red legs, facing left. Two huge rounded raspberry shell plates with short blunt thorn edges close together in front of its body like a gate. A small round cream insect head peeks out above the plates with large turquoise eyes and short cream pincers, a watchful look. A thick segmented tail curves up over its back and ends in a big hooked turquoise thorn.",
+  "hinten": "domed raspberry red beetle back with short blunt thorns along the edges, thick segmented tail curving up in the foreground with a big hooked turquoise thorn, six thick legs",
   "hoehe": 82
  },
  {
   "nr": 18,
   "name": "Hornissa",
-  "idee": "Eine rauflustige Hornisse, deren ganzer Hinterleib ein einziger gebogener Riesendorn ist.",
+  "idee": "Eine Hornisse, deren ganzer Hinterleib ein einziger gebogener Riesendorn ist.",
   "umriss": "breite Schultern, Wespentaille, riesiger Hakendorn nach vorn",
   "haltung": "schwebt schräg nach vorn und fordert heraus",
   "farben": [
@@ -134,8 +134,8 @@
    "#3FC1C9",
    "#7A1E45"
   ],
-  "vorn": "a big muscular hornet creature hovering and leaning forward to the left, picking a fight. Its whole rear body is one gigantic hooked thorn, striped raspberry and cream with a turquoise point, curled forward beneath it. Extremely thin waist, very broad shoulders with a thick cream fur collar, two jagged turquoise wings raised high, thorny forearms spread wide, long curved pincers, slanted glowing white eyes, cocky crooked grin.",
-  "hinten": "broad raspberry back with thick cream fur collar, two jagged turquoise wings raised high, thin waist and gigantic striped hooked thorn hanging below",
+  "vorn": "a large hornet animal whose whole rear body is one gigantic curved thorn, striped raspberry red and cream, bending forward beneath it and ending in a turquoise point. It hovers in the air, facing left. Round fluffy cream fur collar, broad raspberry insect head with two thick feelers and curved cream jaws, large slanted turquoise eyes, bold cheeky look. Four wide jagged turquoise wings raised high, six sturdy folded raspberry legs.",
+  "hinten": "fluffy cream fur collar, four wide jagged turquoise wings raised, gigantic curved thorn shaped rear in raspberry and cream stripes with turquoise point, folded raspberry legs, hovering",
   "hoehe": 104
  },
  {
@@ -150,7 +150,7 @@
    "#FFF2DC"
   ],
   "vorn": "a small slate blue dormouse creature with two enormous bulging orange cheek pouches, each one bigger than its body. It sneaks to the left on tiptoe, leaning forward, tiny hands pressed against the overfull cheeks. Small round ears, thin dark blue stripes along the back, cream belly, thin tail with a fluffy round tuft, big guilty eyes glancing sideways, tightly closed tiny mouth with two teeth showing.",
-  "hinten": "slate blue back with thin dark blue stripes, two giant orange cheek pouches bulging out on both sides of the head, thin tail with fluffy round tuft",
+  "hinten": "round slate blue back with dark navy stripes, orange cheek pouches bulging out on both sides of the head, round pink ears, thin blue tail with cream ball tuft in the foreground, four small feet",
   "hoehe": 64
  },
  {
@@ -165,8 +165,8 @@
    "#FFF2DC",
    "#2F4680"
   ],
-  "vorn": "a huge pear shaped slate blue dormouse sitting wide and heavy, facing left in three quarter view. Its giant orange cheek pouches hang down like two overfilled sacks to the ground, lumpy with round shapes inside, and it hugs them greedily with both thick arms. Small flat head on top, tiny round ears, dark blue back stripes, cream belly, bushy round tail tuft, half closed satisfied eyes, smug wide smile with two big teeth.",
-  "hinten": "huge pear shaped slate blue back with bold dark blue stripes, orange cheek sacks sticking out left and right down to the ground, big round tail tuft",
+  "vorn": "a huge round dormouse animal sitting wide and heavy like a furry hill, with two gigantic orange cheek pouches that sag down from its face to the ground like soft pillows, lumpy from the nuts inside. Thick slate blue fur, dark navy stripes along the back, cream belly, small round pink ears, broad mouse snout with whiskers, two front teeth. Short furry paws rest on the pouches, long tail with a cream tuft, sleepy satisfied eyes, facing left.",
+  "hinten": "huge round slate blue furry back with dark navy stripes, small round pink ears, orange cheek pouches bulging out on both sides, long tail with cream tuft in the foreground, sitting",
   "hoehe": 98
  },
  {
@@ -181,13 +181,13 @@
    "#2D6FD2"
   ],
   "vorn": "a baby hound creature with a gigantic shiny blue ball nose, as large as half its head, pressed to the ground on the left. Front body flat on the floor, round bottom high in the air, short tail standing straight up. Terracotta orange short fur, very long cream ears lying spread flat on the ground like two fans, chubby legs, cream paws, small excited round eyes looking at its own nose, tongue tip out.",
-  "hinten": "terracotta orange round bottom raised high with a short upright tail, cream paws, two very long cream ears spread flat on the ground at both sides",
+  "hinten": "plump terracotta orange puppy back, short straight raised tail with cream tip in the foreground, floppy cream ears on both sides of the head, edge of the blue ball nose visible, four cream paws",
   "hoehe": 60
  },
  {
   "nr": 22,
   "name": "Spürtreu",
-  "idee": "Ein kräftiger Suchhund, dessen Ohren wie zwei breite Schaufeln das Laub nach Gerüchen umpflügen.",
+  "idee": "Ein langer Suchhund mit Kugelnase, dessen Ohren wie zwei breite Schaufeln das Laub nach Gerüchen umpflügen.",
   "umriss": "langer flacher Körper, gesenkter Kopf, Schaufelohren",
   "haltung": "schreitet mit tief gestrecktem Hals",
   "farben": [
@@ -196,8 +196,8 @@
    "#2D6FD2",
    "#8A3420"
   ],
-  "vorn": "a long low muscular hound creature striding to the left with its neck stretched deep down. Two enormous stiff cream ears shaped like wide shovels curve forward along the ground on both sides of its long snout. Big shiny blue nose, terracotta orange fur, deep skin folds running in waves along neck and shoulders, very thick front legs with big digging paws, long whip tail raised, serious focused small eyes, determined closed mouth.",
-  "hinten": "terracotta orange muscular back with wavy dark skin folds on the shoulders, cream hind paws, long whip tail raised high, wide cream shovel ears showing at both sides",
+  "vorn": "a very long low hound animal with a giant shiny blue ball nose and two enormous cream ears, broad and round like shovels, sweeping forward along the ground on both sides of its face. Plump terracotta orange body with soft wavy skin folds on the neck, short thick legs, oversized cream paws, long orange tail with a cream tip held high. It walks sniffing to the left, head lowered, kind focused dark eyes, bushy brows.",
+  "hinten": "long plump terracotta orange back with wavy skin folds at the neck, raised orange tail with cream tip in the foreground, two enormous cream ears spread to both sides, four short legs with cream paws",
   "hoehe": 88
  },
  {
@@ -212,7 +212,7 @@
    "#3558C9"
   ],
   "vorn": "a round ball shaped baby hare popping straight up into the air, facing left. Two very wide paddle shaped ears stick out horizontally left and right like a propeller, longer than its body, cobalt blue inside. Fluffy salmon pink fur, white belly, tiny front paws thrown up, long white hind feet dangling down, small white puff tail, hugely startled round eyes, small open mouth, fur standing up.",
-  "hinten": "salmon pink fluffy ball body from behind, two wide horizontal paddle ears with cobalt blue edges, white puff tail in the middle, long white feet dangling",
+  "hinten": "salmon pink hare back, round white puff tail in the foreground, two long upright ears, one bright blue inside, two long white hind feet dangling down, leaping in the air",
   "hoehe": 66
  },
  {
@@ -228,13 +228,13 @@
    "#1F3A92"
   ],
   "vorn": "a lean athletic hare creature in midair coming down to the left, hind legs stretched far forward for landing. Its two gigantic ears are spread wide like glider wings above its body, scalloped edges, cobalt blue on the inside with white streaks. Slim salmon pink body with a tightly curved back, white chest ruff, very long powerful white hind feet, short front paws tucked in, sharp bright eyes, daring one sided grin.",
-  "hinten": "slim salmon pink back, two gigantic wing shaped ears spread wide with cobalt blue scalloped edges, white tail puff, long white hind legs",
+  "hinten": "lean salmon pink back, white puff tail in the foreground, two gigantic ears spread like wings, cobalt blue with lilac and white streaks, long white feet, leaping",
   "hoehe": 100
  },
  {
   "nr": 25,
   "name": "Hangel",
-  "idee": "Ein kleines Äffchen, dessen Arme lange Ranken sind, die immer nach oben greifen.",
+  "idee": "Ein kleines Klettertier, dessen Arme lange Ranken sind, die immer nach oben greifen.",
   "umriss": "runder Kopf mit zwei hoch gereckten Rankenarmen",
   "haltung": "reckt sich auf Zehenspitzen nach oben",
   "farben": [
@@ -242,29 +242,29 @@
    "#9B5BD6",
    "#4F9A3B"
   ],
-  "vorn": "a baby monkey creature with two very long green twisted vine arms reaching high above its head and ending in small curled tendrils. It stands on tiptoe facing left, stretching upward as far as it can. Big round head, small chubby ivory furred body, a tuft of drooping violet flower petals as hair, short legs, curled green vine tail, big hopeful upward looking eyes, tongue stuck out in effort.",
-  "hinten": "ivory furry back of a small monkey, two long green vine arms reaching up, drooping violet petal hair on the back of the head, curled green vine tail",
+  "vorn": "a small lemur animal completely covered in shaggy ivory fur, both arms are thick green vines reaching straight up and ending in big curled spirals. Round furry head with a short dark snout, large round ears, a ruffled ring of violet blossom petals around its neck like a mane. It stretches upward on short furry hind legs with paws, thick green vine tail curled in a spiral, huge hopeful golden eyes, happy open mouth, facing left.",
+  "hinten": "shaggy ivory furry back, ring of violet blossom petals around the neck, two thick green vine arms reaching up with curled spiral ends, green spiral vine tail in the foreground, two short furry legs",
   "hoehe": 70
  },
  {
   "nr": 26,
   "name": "Schwingo",
-  "idee": "Ein schlaksiger Kletterer, der sich an einem einzigen meterlangen Rankenarm durch die Luft schleudert.",
-  "umriss": "ein sehr langer Arm nach oben, Körper im Bogen",
-  "haltung": "schwingt seitlich an einem Arm durch die Luft",
+  "idee": "Ein schlaksiger Kletterer, der sich an seinem langen Rankenschwanz durch die Luft schwingt.",
+  "umriss": "Haken aus Ranke oben, darunter ein geschwungener Pelzkörper",
+  "haltung": "hängt am Rankenschwanz und schwingt nach links",
   "farben": [
    "#FFF0D2",
    "#9B5BD6",
    "#4F9A3B"
   ],
-  "vorn": "a skinny lanky monkey creature swinging through the air to the left, its body flung out sideways in a curve. One extremely long green twisted vine arm stretches straight up to the top, the other vine arm swings loosely behind. Ivory fur, long flowing violet flower cluster hair blowing backward, legs kicking out, long green spiral tail, violet face stripe, narrow laughing eyes, huge toothy laugh.",
-  "hinten": "skinny ivory back in midair, one extremely long green vine arm stretched straight up, long violet flower cluster hair flying, green spiral tail",
+  "vorn": "a slender lemur animal with long shaggy ivory fur hanging from its own thick green vine tail, which rises above it and ends in a big open curl. The furry body swings forward to the left in a curve. Two long arms made of twisted green vines stretch ahead with leafy tips, furry hind legs tucked in. A long flowing mane of violet blossoms runs from the head down the back, dark pointed snout, wide laughing golden eyes.",
+  "hinten": "slender shaggy ivory furry body with a long mane of violet blossoms down the back, thick green vine tail rising in the foreground to a big open curl, twisted green vine arms ahead",
   "hoehe": 92
  },
  {
   "nr": 27,
   "name": "Astkaiser",
-  "idee": "Ein mächtiger Waldaffe mit Armen aus dicken geflochtenen Ranken und einer Mähne aus hängenden Blüten.",
+  "idee": "Ein mächtiger Waldaffe auf vier Beinen mit Armen aus geflochtenen Ranken und einer Mähne aus hängenden Blüten.",
   "umriss": "riesige Arme, Blütenmähne wie ein Vorhang, kleine Beine",
   "haltung": "stützt sich auf eine Faust, die andere auf der Brust",
   "farben": [
@@ -273,8 +273,8 @@
    "#3F8433",
    "#F4C542"
   ],
-  "vorn": "a towering heavy ape creature leaning forward to the left on one enormous fist, the other fist pressed against its broad chest. Both arms are gigantic braided green vines, thicker than its body. A long curtain mane of hanging violet flower clusters falls from its head and shoulders to its elbows. Ivory fur, short strong legs, violet bony brow, small golden eyes, dignified closed mouth with a strong chin.",
-  "hinten": "long curtain mane of hanging violet flower clusters covering the wide back, two gigantic braided green vine arms on both sides, ivory fur on the short legs",
+  "vorn": "a massive gorilla animal standing on all four limbs, fully covered in long shaggy ivory fur, with an enormous mane of hanging violet blossom clusters falling from its head and shoulders to the ground like a curtain. Its two front limbs are gigantic pillars of braided green vines, thicker than its head, ending in broad root shaped paws. Dark wrinkled ape snout, heavy violet brow, small calm golden eyes, short strong hind legs, facing left.",
+  "hinten": "broad shaggy ivory furry back covered by a hanging curtain mane of violet blossom clusters, two gigantic braided green vine front limbs, short strong furry hind legs, standing on all fours",
   "hoehe": 110
  },
  {
@@ -289,13 +289,13 @@
    "#F0603F"
   ],
   "vorn": "a tiny baby grasshopper creature crouching flat and tense, facing left. Its two folded hind legs are shaped like tall sharp grass blades, dark green, with pointed knees rising high above its head. Small straw yellow oval body, very big round head pressed low, two feathery grass seed feelers, coral red knees and cheeks, four tiny front feet, huge sparkling eyes, mischievous little smirk.",
-  "hinten": "straw yellow small back with a dark green stripe, two tall folded grass blade legs with coral red knees rising high on both sides, feathery feelers",
+  "hinten": "straw yellow round body with pointed ringed rear in the foreground, two tall dark green grass blades standing up from the back, coral red legs, four thin feelers with golden seed tips",
   "hoehe": 56
  },
  {
   "nr": 29,
   "name": "Weitsatz",
-  "idee": "Ein dürrer Springer, der beim Absprung ganz lang wird wie ein hochgeschossener Grashalm.",
+  "idee": "Ein Springer, dessen lange Hinterbeine beim Absprung wie hochgeschossene Grashalme aussehen.",
   "umriss": "lange schräge Linie mit gestreckten Beinen und Halmflügeln",
   "haltung": "schießt schräg nach oben davon",
   "farben": [
@@ -303,8 +303,8 @@
    "#2F7D46",
    "#F0603F"
   ],
-  "vorn": "an extremely slim long legged insect launching steeply up to the left, its whole body one stretched diagonal line. Two hind legs, three times longer than its body, are fully stretched down behind it, shaped like dark green grass blades with coral red knee joints. Straw yellow long body, four narrow leaf shaped wings swept back, long feathery seed feelers, thin arms reaching ahead, small pointed face, dreamy wide eyes, absent minded open smile.",
-  "hinten": "slim straw yellow back stretched diagonally, four narrow dark green leaf wings, two extremely long blade shaped legs with coral red joints pointing toward the viewer",
+  "vorn": "a sturdy grasshopper animal leaping up to the left, with two gigantic hind legs shaped like broad dark green grass blades, folded in a high zigzag above its back, coral red knees as big as its head. Plump straw yellow body with brown rings, round head with coral cheeks, two short thick feelers with seed tips, four broad green leaf shaped wings spread open, four short coral front legs, big dreamy eyes, open smile.",
+  "hinten": "plump straw yellow body with brown rings, two gigantic dark green grass blade hind legs in the foreground with coral red knees, four broad green leaf wings spread, short feelers with seed tips, leaping",
   "hoehe": 98
  },
  {
@@ -319,7 +319,7 @@
    "#27B5C6"
   ],
   "vorn": "a chubby hot pink parrot chick with a gigantic wide open yellow beak, leaning forward to the left and shouting. Around its face stands a round stiff collar of short yellow feathers, shaped like a funnel with one turquoise ring. Tiny round body, stubby wings pressed back, small turquoise feet stamping, one bent feather on the head, sparkling cheeky eyes, visible round tongue.",
-  "hinten": "hot pink round back, stiff yellow funnel collar with a turquoise ring standing up behind the head, stubby wings pressed back, short tail",
+  "hinten": "round hot pink back with folded stubby wings, small pink tail in the foreground, yellow feather collar at the neck, one bent pink feather on the head, two turquoise feet",
   "hoehe": 60
  },
  {
@@ -334,7 +334,7 @@
    "#27B5C6"
   ],
   "vorn": "a thin long legged pink bird bending forward to the left with a long crooked neck, head tilted sideways to listen. Two huge round feather discs stand on both sides of its head like giant ears, each with bold rings of pink, yellow and turquoise. Slim body, narrow drooping turquoise tail feathers, one long leg lifted, short curved yellow beak closed in a sly smile, one eye wide and one eye squinting.",
-  "hinten": "two huge round feather discs with pink, yellow and turquoise rings at the head, slim pink back, long drooping turquoise tail feathers, thin legs",
+  "hinten": "slim pink back with folded wings, long narrow turquoise tail feathers in the foreground, two huge round discs beside the head with pink and yellow rings and turquoise center, two long thin pink legs",
   "hoehe": 86
  },
  {
@@ -350,54 +350,54 @@
    "#FFF4E3"
   ],
   "vorn": "a majestic pink bird standing very upright facing left, chest pushed out, head raised high and singing. Behind its head and shoulders opens a gigantic circular feather wheel with bold wavy rings of yellow, turquoise and pink. A very long turquoise tail sweeps down and around its feet in a big curve. Cream chest, slim folded wings held like a cape, hooked yellow beak open, proud closed eyes with yellow lids.",
-  "hinten": "gigantic circular feather wheel with wavy yellow, turquoise and pink rings hiding the head, folded pink wings like a cape, very long turquoise tail sweeping in a curve",
+  "hinten": "gigantic round feather wheel seen from behind with turquoise, yellow and pink rings, pink folded wings, long turquoise tail sweeping around the feet in the foreground, two thin brown legs",
   "hoehe": 112
  },
  {
   "nr": 33,
   "name": "Kerno",
-  "idee": "Ein runder Pfirsichkern mit Beinchen, der beim Rollen den Halt verliert.",
-  "umriss": "runzlige Kugel mit einem Keimblatt und Füßchen",
-  "haltung": "kippt mitten im Purzelbaum nach vorn",
+  "idee": "Ein kleiner Ameisenbär, der in einem runzligen Pfirsichkern steckt und beim Rollen den Halt verliert.",
+  "umriss": "Kugel mit Rüsselnase und Keimblättern",
+  "haltung": "kugelt nach vorn, Hinterpfoten in der Luft",
   "farben": [
    "#F58A4E",
    "#FFD9A8",
    "#3E8E4E"
   ],
-  "vorn": "a round baby creature whose whole body is a wrinkled peach stone with deep curved grooves, warm orange. It tumbles forward in a somersault to the left, body tilted, two stubby feet in the air behind, two tiny hands touching the ground. One small dark green sprout with two leaves grows from its top. A smooth pale peach face fills the front, big worried round eyes, small wavy mouth.",
-  "hinten": "round orange peach stone back with deep curved wrinkle grooves, small dark green two leaf sprout on top, two stubby feet in the air",
+  "vorn": "a baby anteater animal whose round body is one big wrinkled orange peach stone shell with deep curved grooves. A short curved brown snout and a small furry brown head poke out at the front, four stubby brown root paws at the sides. It tips forward, head low, hind paws in the air. A sprout with two dark green leaves grows from the top of the shell, big worried round eyes, small round ears, facing left.",
+  "hinten": "round wrinkled orange peach stone shell with deep curved grooves, sprout with two dark green leaves on top, two stubby brown root paws lifted in the foreground, small round brown ears",
   "hoehe": 60
  },
  {
   "nr": 34,
   "name": "Jungstamm",
-  "idee": "Ein schlanker junger Baum auf langen Wurzelbeinen, der den aufgeplatzten Kern noch als Hut trägt.",
-  "umriss": "dünner Stamm auf langen Wurzelbeinen, geteilte Kernkappe",
-  "haltung": "schlendert mit weitem Schritt, Arme baumeln",
+  "idee": "Ein schlaksiger Ameisenbär aus jungem Holz, der den aufgeplatzten Kern als Rückenpanzer trägt.",
+  "umriss": "langer Rüssel, hoher Buckel, Zweigschwanz",
+  "haltung": "schlendert auf vier hohen Wurzelbeinen",
   "farben": [
    "#B8703F",
    "#F58A4E",
    "#3E8E4E",
    "#FF8FA3"
   ],
-  "vorn": "a lanky walking sapling creature strolling to the left with one very long bent root leg stepping far ahead. Slender smooth brown trunk body leaning back, long thin branch arms swinging loosely. Its head is a split open wrinkled orange peach stone, cracked open at the front, with a tuft of dark green leaves and three coral pink buds growing out. Sleepy pale face inside the crack, heavy eyelids, easygoing crooked smile.",
-  "hinten": "slender brown trunk back, split wrinkled orange peach stone head with dark green leaves and coral pink buds on top, long root legs in mid stride",
+  "vorn": "a lanky anteater animal made of smooth brown young wood, strolling to the left on four tall sturdy root legs. Very long gently curved snout, small round ears, half closed sleepy eyes, relaxed smile. On its back sits a wrinkled orange peach stone shell, cracked open along the middle, with a tuft of dark green leaves and three round coral pink buds growing out. Thick branch tail raised high, full of dark green leaves.",
+  "hinten": "brown wooden body on four tall root legs, cracked wrinkled orange peach stone shell on the back with leaves and three coral pink buds, thick raised branch tail full of green leaves in the foreground",
   "hoehe": 88
  },
  {
   "nr": 35,
   "name": "Baumhüter",
-  "idee": "Ein sanfter Baumriese, der sich hinkniet und seine blühende Krone wie ein Dach über alles neigt.",
-  "umriss": "kniender Riese unter tief hängendem Schirm",
-  "haltung": "kniet und beugt sich schützend vor",
+  "idee": "Ein riesiger sanfter Ameisenbär aus Holz, der seinen blühenden Schwanz wie ein Dach über alles hält.",
+  "umriss": "riesiger Blütenbogen über einem langen Rüsseltier",
+  "haltung": "steht ruhig, Schwanz als Schirm über dem ganzen Körper",
   "farben": [
    "#A8653B",
    "#FF8FA3",
    "#F58A4E",
    "#3E8E4E"
   ],
-  "vorn": "a gigantic gentle tree giant kneeling on one knee and bending protectively forward to the left. From its head grows a huge wide dome crown of coral pink blossoms, drooping down like an umbrella almost to the ground. Thick twisted brown trunk body, very long root arms curved like a sheltering arch in front, a glowing orange wrinkled peach stone in its chest, a broad bark face, soft closed smiling eyes.",
-  "hinten": "huge drooping dome crown of coral pink blossoms with some dark green leaves covering head and shoulders, broad twisted brown trunk back, thick roots below",
+  "vorn": "a gigantic gentle anteater animal made of thick twisted brown bark, with an enormous tail that rises behind it and arches forward over its whole body like a wide umbrella of coral pink blossoms. Long heavy drooping snout with moss beard, four massive root legs with broad paws, wrinkled orange peach stone plates glowing along its shoulders, small round ears, soft wise half closed eyes, calm smile, facing left.",
+  "hinten": "thick twisted brown bark body on four massive root legs, enormous tail of coral blossoms rising in the foreground and arching over the body like an umbrella, glowing orange peach stone plates on the shoulders",
   "hoehe": 112
  },
  {
@@ -412,38 +412,38 @@
    "#FF9142"
   ],
   "vorn": "a tiny mushroom creature under a far too large thick turquoise cap with big orange dots. It leans sideways to the left and pulls the cap rim down over its face with two stubby cream hands. Only two shining eyes and round blushing cheeks peek out below the rim. Short plump cream body like a small dumpling, two tiny feet, one foot lifted, shoulders raised in a giggle.",
-  "hinten": "large thick turquoise mushroom cap with big orange dots, tilted to one side, short plump cream body and two tiny feet below",
+  "hinten": "large slanted turquoise mushroom cap with big orange dots covering the head, short plump cream body below, two stubby cream arms holding the cap rim, two tiny feet",
   "hoehe": 58
  },
  {
   "nr": 37,
   "name": "Sporling",
-  "idee": "Ein dürrer Pilz, dem beim Niesen der Hut nach oben umklappt wie ein Schirm im Wind.",
-  "umriss": "dünner Stiel mit umgestülptem Trichterhut",
-  "haltung": "mitten im Niesen, vornüber gekrümmt",
+  "idee": "Ein langbeiniges Pilztier, dem beim Niesen der Hut nach oben umklappt wie ein Schirm im Wind.",
+  "umriss": "Schale auf einem runden Körper mit vier Beinen",
+  "haltung": "niest nach links, Beine gespreizt",
   "farben": [
    "#20A6B0",
    "#FFF3DC",
    "#FF9142"
   ],
-  "vorn": "a skinny lanky mushroom creature caught in the middle of a huge sneeze, bent forward to the left, arms flung back. Its wide turquoise cap is flipped inside out like an umbrella in the wind, showing many orange folds inside. A round cloud of orange spores bursts from the cap. Thin curved cream body, frilly cream collar, long thin legs braced apart, eyes squeezed shut, puffed cheeks, wide open round mouth.",
-  "hinten": "thin cream back, wide turquoise cap flipped upward with orange dots on its outer side, frilly cream collar, orange spore cloud above, long thin legs",
+  "vorn": "a round cream mushroom animal on four sturdy legs, caught in a giant sneeze. Its wide turquoise mushroom cap with orange dots is flipped upward like a big open bowl above its head, showing thick bright orange folds inside. Plump cream body with pink cheeks, frilly cream collar around the neck, short round snout, eyes squeezed shut, mouth wide open to the left, legs braced apart, small puffy tail.",
+  "hinten": "plump cream body on four sturdy legs, frilly cream collar, wide turquoise cap with orange dots flipped upward like a bowl, thick orange folds inside, small puffy cream tail in the foreground",
   "hoehe": 84
  },
  {
   "nr": 38,
   "name": "Myzelord",
-  "idee": "Ein uralter Pilzherr, der unter einem Netzkleid aus Pilzfäden auf vielen feinen Wurzeln über den Boden tastet.",
-  "umriss": "flacher Riesenhut, Glockennetz, Fäden wie viele Beine",
-  "haltung": "schwebt lauernd auf gespreizten Fäden",
+  "idee": "Ein uralter Pilzherr, der unter seinem riesigen Hut auf vielen dicken Wurzelarmen über den Boden tastet.",
+  "umriss": "sehr breiter Hut auf einem Kranz aus Wurzelarmen",
+  "haltung": "gleitet langsam auf acht Wurzelarmen nach links",
   "farben": [
    "#178C98",
    "#FFF3DC",
    "#FF9142",
    "#0E5B68"
   ],
-  "vorn": "a tall looming mushroom lord creature gliding to the left on many long spread cream root threads that feel along the ground like spider legs. A very wide flat turquoise cap with drooping wavy rim and orange dots covers its head. From the cap hangs a long bell shaped net veil of cream lace threads over a slim dark teal body. Under the rim glow two narrow orange eyes, two long thread hands raised.",
-  "hinten": "very wide flat turquoise cap with wavy rim and orange dots, long bell shaped cream net veil hanging down over the back, many spread root threads below",
+  "vorn": "a giant mushroom octopus animal gliding to the left on eight thick curling cream root tentacles. A very wide turquoise mushroom cap with wavy drooping rim and large orange dots covers its head like a roof, bright orange folds underneath. Below the rim sits a broad round cream face with two large glowing orange eyes, half closed and wise, and a long hanging moss beard. A short frilly cream collar surrounds the body.",
+  "hinten": "very wide turquoise mushroom cap with wavy rim and large orange dots covering most of the view, frilly cream collar below, eight thick curling cream root tentacles spread on the ground",
   "hoehe": 106
  },
  {
@@ -458,7 +458,7 @@
    "#FF9A8E"
   ],
   "vorn": "a chubby baby otter creature lying flat on its back like a floating bean, head on the left, webbed feet and flat paddle tail pointing up on the right. Jade green fur, big round coral pink belly with both small paws patting it. A crest of white foam like curls on its head, tiny ears, blissful happy eyes, whisker cheeks.",
-  "hinten": "jade green furry back of a round baby otter lying down, white foam curls on the head, flat paddle tail and webbed feet sticking up",
+  "hinten": "jade green otter floating on its back seen from the tail end, flat leaf shaped tail raised in the foreground, one webbed foot, round coral belly behind, white curly crest on the head",
   "hoehe": 56
  },
  {
@@ -473,7 +473,7 @@
    "#FF9A8E"
   ],
   "vorn": "a very long ribbon slim otter creature diving head first down to the left, its whole body bent in a big flowing S curve. A continuous white foam crest of curled fur runs along its back from forehead to tail like a breaking wave. Jade green sleek fur, narrow coral pink belly stripe, webbed front paws pressed to its sides, broad split fin tail high up, playful bright eyes, puffed cheeks.",
-  "hinten": "long sleek jade green back in a flowing S curve, white curled foam crest along the whole spine, broad split fin tail on top, webbed hind feet",
+  "hinten": "very long jade green otter body diving away, thick white curly foam crest along the whole spine, green tail with white tip in the foreground, webbed hind foot, coral pink belly edge",
   "hoehe": 88
  },
  {
@@ -489,53 +489,53 @@
    "#1B7F8C"
   ],
   "vorn": "a massive river otter beast bracing low against a strong current, facing left, thick front arms planted wide apart, shoulders forward. A huge white foam mane rises from its neck and back and curls forward above it like a breaking wave. Its enormous flat tail sweeps up behind in the same wave shape, jade green with white tips. Jade green sleek fur, coral pink chest, broad flat head, long whiskers, calm fearless eyes, slight grin.",
-  "hinten": "massive jade green back with a huge white foam mane curling up like a breaking wave, enormous flat jade green tail with white tips sweeping upward",
+  "hinten": "broad jade green back with dark green stripes, huge white curly mane around the neck, thick striped tail with white tip raised high in the foreground, four strong clawed legs",
   "hoehe": 106
  },
  {
   "nr": 42,
   "name": "Zirp",
   "idee": "Eine kleine Grille, deren Flügel zusammen wie ein runder Vollmond auf dem Rücken stehen.",
-  "umriss": "kleiner Körper vor großer runder Scheibe",
-  "haltung": "sitzt, wiegt sich und singt mit geschlossenen Augen",
+  "umriss": "kleiner Insektenkörper vor großer Mondscheibe",
+  "haltung": "steht auf sechs Beinen und zirpt",
   "farben": [
    "#3D5FD9",
    "#FFE98A",
    "#FF7D6B"
   ],
-  "vorn": "a small round cricket baby sitting on its bottom facing left, with one big perfectly round pale yellow wing disc standing upright on its back like a full moon. The disc has thin ripple rings. Royal blue plump body, very big head tilted back, two short curly feelers, folded coral hind legs, tiny hands held on its belly, closed blissful eyes, small round singing mouth, coral cheeks.",
-  "hinten": "big round pale yellow wing disc with ripple rings covering the back, royal blue round head with two short curly feelers above, coral hind legs at the sides",
+  "vorn": "a round baby cricket insect with one pair of big pale yellow wings raised upright on its back, together forming a perfect full moon disc with ripple rings. Plump royal blue body with ringed belly segments, large round insect head, two long curled feelers, four short blue front legs and two strong folded coral red hind legs, standing on the ground. Closed blissful eyes, coral cheeks, small round singing mouth, facing left.",
+  "hinten": "big round pale yellow wing disc with ripple rings like a full moon standing on the back, plump royal blue ringed belly in the foreground, two folded coral red hind legs, two long curled feelers",
   "hoehe": 60
  },
  {
   "nr": 43,
   "name": "Fiedelbein",
-  "idee": "Eine schlaksige Grille, die sich zurücklehnt und ihre gezackten Hinterbeine aneinander reibt.",
-  "umriss": "zwei gekreuzte Sägebeine hoch vor dem Körper",
-  "haltung": "sitzt zurückgelehnt, Beine gekreuzt in der Luft",
+  "idee": "Eine kräftige Grille, die ihre gezackten Hinterbeine über dem Rücken aneinander reibt.",
+  "umriss": "niedriger Körper unter zwei gekreuzten Sägebeinen",
+  "haltung": "Kopf unten, Hinterbeine hoch gekreuzt",
   "farben": [
    "#3D5FD9",
    "#FFE98A",
    "#FF7D6B"
   ],
-  "vorn": "a lanky royal blue cricket creature leaning far back on its thin arms, facing left, with its two very long coral hind legs raised and crossed high in front like an X. The legs have big saw teeth along the inner edges. Two half round pale yellow wings with ripple rings are spread behind its back. Long slim belly, long wavy feelers, one eye squeezed shut in concentration, clenched teeth, sweat drop on the forehead.",
-  "hinten": "two half round pale yellow wings with ripple rings, slim royal blue back leaning toward the viewer, long crossed coral saw toothed legs rising above the head",
+  "vorn": "a long cricket insect playing music with its two giant coral red hind legs, raised high and crossed above its back like an X, thick thighs with rounded saw teeth along the edges. Royal blue segmented body held low, four sturdy blue front legs on the ground, two pairs of round pale yellow wings with ripple rings spread to the sides. Large round head, long wavy feelers, one eye closed, happy concentrated smile, facing left.",
+  "hinten": "royal blue segmented insect body, two giant coral hind legs with saw teeth crossed high like an X in the foreground, round pale yellow wings with ripple rings spread to both sides, long wavy feelers",
   "hoehe": 84
  },
  {
   "nr": 44,
   "name": "Konzertan",
-  "idee": "Eine vornehme Fangschrecke, die mit meterlangen Fühlern in der Luft den Takt schwingt.",
-  "umriss": "zwei riesige Fühlerbögen, Mondflügel wie ein Umhang",
-  "haltung": "auf Zehenspitzen zurückgebogen, ein Arm erhoben",
+  "idee": "Eine vornehme Fangschrecke, die mit geschwungenen Fühlern den Takt schwingt.",
+  "umriss": "großer Mondmantel, zwei weite Fühlerbögen",
+  "haltung": "aufgerichteter Vorderkörper auf vier Beinen",
   "farben": [
    "#2F49B8",
    "#FFE98A",
    "#FF7D6B",
    "#FFF7E0"
   ],
-  "vorn": "a tall elegant mantis creature balancing on tiptoe facing left, its slim body bent backward in a graceful bow shape. Two extremely long feelers sweep through the air in wide S curves, longer than its whole body, with coral tips. Four round pale yellow wings with ripple rings overlap behind it like a flowing cape. Royal blue body, one thin folded arm raised high, small triangular head, stern raised brows, strict closed mouth.",
-  "hinten": "four overlapping round pale yellow wings with ripple rings like a cape, slim royal blue neck, two extremely long feelers sweeping in wide S curves with coral tips",
+  "vorn": "a majestic praying mantis insect standing on four strong royal blue legs, its long ringed body raised in front, two broad folded coral red front claws held close to the chest. Four huge round pale yellow wings with ripple rings overlap behind it like a glowing moon cape. Two thick feelers sweep up in wide S curves with coral tips. Triangular insect head, large pale yellow eyes, noble strict look, facing left.",
+  "hinten": "four huge round pale yellow wings with ripple rings overlapping like a moon cape in the foreground, long royal blue ringed body, four strong legs, two thick feelers in wide S curves with coral tips",
   "hoehe": 110
  },
  {
@@ -549,14 +549,14 @@
    "#FFB07A",
    "#FFF2B8"
   ],
-  "vorn": "a melted looking baby cat creature spilled flat over the ground like a soft bright dusk blue puddle, four round apricot paws sticking out at the edge. Big round head lifted on the left with the chin turned up snobbishly. Two long ears curl inward like snail shells. A pale yellow crescent moon mark on the forehead, thin tail curled in a loop, one eye closed, the other secretly peeking.",
-  "hinten": "flat bright dusk blue puddle shaped body, round head with two ears curled like snail shells, pale yellow crescent marks along the back, thin tail loop in front",
+  "vorn": "a baby cat animal melting flat over the ground, the lower half of its dusk blue furry body spreads out into a soft wavy puddle shape, four round apricot paws poke out at the edge. Big round head with fluffy cheeks turned up proudly, two long ears rolled up tightly like snail shells with apricot inside, three pale yellow round spots on the back, thin tail curled in a loop. One eye closed, one large yellow eye peeking, facing left.",
+  "hinten": "dusk blue furry back with three pale yellow spots, body melting into a flat wavy puddle, ears rolled like snail shells, thin tail curled in a loop in the foreground, apricot paws at the edge",
   "hoehe": 52
  },
  {
   "nr": 46,
   "name": "Samtpfot",
-  "idee": "Eine lange Schleichkatze, die auf riesigen Samtpfoten gleitet und deren Fell unten wie Schatten zerfließt.",
+  "idee": "Eine lange Schleichkatze, die auf riesigen Samtpfoten gleitet und deren Fell unten in weichen Wellen zerfließt.",
   "umriss": "sehr langer flacher Rücken, Kissenpfoten, Bogenschwanz",
   "haltung": "schleicht mit hohen Schultern und tiefem Kopf",
   "farben": [
@@ -565,8 +565,8 @@
    "#FFF2B8",
    "#9CC4EA"
   ],
-  "vorn": "a very long low shadow cat creature creeping to the left, sharp shoulder blades high, head held deep. Four oversized round apricot velvet paws like pillows on thin legs. Its bright dusk blue belly fur melts downward in flowing wavy drips like liquid shadow. Two very long ears curled backward like ram horns, a row of pale yellow crescent marks along the spine, a long tail arched over the back, big glowing pale yellow eyes, small secretive smile.",
-  "hinten": "long bright dusk blue back with a row of pale yellow crescent marks along the spine, high shoulder blades, wavy dripping fur edges, long arched tail, apricot paws",
+  "vorn": "a very long low cat animal sneaking to the left on four gigantic round apricot paws, soft as pillows. Bright dusk blue fur, the belly fur flows down in smooth wavy tongues like a curtain almost to the ground. Two large ears rolled up like snail shells beside a broad fluffy head, a row of glowing pale yellow round spots along the back, long thick tail arched high with a rolled tip, big pale yellow eyes, small secret smile.",
+  "hinten": "long low dusk blue furry back with a row of glowing pale yellow round spots, smooth wavy belly fur, thick arched tail with rolled tip in the foreground, four gigantic apricot paws, rolled ears",
   "hoehe": 82
  },
  {
@@ -581,7 +581,7 @@
    "#35BDB2"
   ],
   "vorn": "a small chubby baby snake shrinking back in fright, body bent like a question mark, facing left. Very large rounded head, short thick ochre yellow body with cinnamon brown bark bands. A row of small turquoise half round shelf mushrooms grows along its back like little plates. Tail tip trembling in the air, cream belly, huge frightened round eyes, tiny pupils, short wavy open mouth, thin forked tongue.",
-  "hinten": "ochre yellow snake back with cinnamon brown bark bands, a row of small turquoise half round shelf mushrooms down the spine, trembling raised tail tip",
+  "hinten": "ochre yellow back with cinnamon brown bands, row of turquoise mushrooms and half round plates down the spine, striped pointed tail raised in the foreground, large round head, two tiny feet",
   "hoehe": 60
  },
  {
@@ -597,7 +597,7 @@
    "#FFF0CF"
   ],
   "vorn": "a long thin snake hanging down vertically, its body twisted into a loose corkscrew spiral with open loops. The narrow pointed head at the bottom reaches out to the left. Rough ochre yellow skin with cinnamon brown bark stripes, a line of turquoise shelf mushrooms winding along the back like spiral stairs, cream belly, two short twig shaped horns, lazy half closed eyes with slit pupils, thin patient smile.",
-  "hinten": "vertical corkscrew snake body with cinnamon brown bark stripes on ochre, turquoise shelf mushrooms winding along the outside like spiral stairs, twig horns on the back of the head",
+  "hinten": "tall S shaped snake body, ochre yellow with cinnamon brown bands, many small turquoise mushrooms along the back, tail curled in a loop in the foreground, three brown twig horns on the head",
   "hoehe": 96
  },
  {
@@ -613,7 +613,7 @@
    "#FFF0CF"
   ],
   "vorn": "an enormous fat snake piled up in thick stacked coils like a wide tree stump. Its heavy broad head lies lazily on top and hangs over the left side. Wide turquoise shelf mushroom plates with cream edges stick out from the coils like small roofs. Ochre yellow skin with deep cinnamon brown cracked bark pattern, blunt wide jaw with moss colored chin beard, tiny sleepy grumpy eyes, one eyelid lower than the other.",
-  "hinten": "wide tower of thick stacked snake coils with cinnamon brown cracked bark pattern, large turquoise shelf mushroom plates sticking out on both sides, broad flat back of the head on top",
+  "hinten": "huge stacked snake coils like a tree stump, ochre and cinnamon brown cracked bark pattern, wide turquoise shelf mushrooms with cream edges sticking out, back of the heavy broad head on top",
   "hoehe": 106
  },
  {
@@ -628,13 +628,13 @@
    "#FFF3D0"
   ],
   "vorn": "a small plump grub creature crawling to the left, its body bent in a high arch so that its big glowing amber ball shaped rear hangs forward over its own head. Bright orchid purple soft ringed body, cream belly, six stubby legs, very big round cream face lit by the glow, two tiny drooping feelers, puzzled eyes looking up at the light, one eyebrow raised, small crooked mouth.",
-  "hinten": "bright orchid purple ringed back bent in a high arch, big glowing amber ball at the end of the tail above the head, stubby legs below",
+  "hinten": "lilac ringed grub body arched up high in a loop, seen from behind, big glowing amber ball at the end hanging forward over the head, two small feelers, four stubby legs",
   "hoehe": 60
  },
  {
   "nr": 51,
   "name": "Lampyr",
-  "idee": "Ein hagerer Leuchtkäfer mit durchsichtig geripptem Bauch, der von innen warm glüht.",
+  "idee": "Ein rundlicher Leuchtkäfer mit durchsichtig geripptem Bauch, der von innen warm glüht.",
   "umriss": "gebückter Läufer mit rundem Laternenbauch",
   "haltung": "geht gebeugt voran und winkt mit einer Hand",
   "farben": [
@@ -642,8 +642,8 @@
    "#FFC43D",
    "#FFF3D0"
   ],
-  "vorn": "a thin upright beetle creature walking to the left on two long legs, bent forward, one long arm waving someone to follow. Its big round lower belly hangs low and glows bright amber through thin ribs like a paper ball lamp. Bright orchid purple wing covers are lifted open like coat tails behind. Small round head with a wide shell brim, long drooping feelers, cream hands, kind sleepy eyes, warm friendly smile.",
-  "hinten": "two bright orchid purple wing covers lifted open like coat tails, big ribbed glowing amber belly visible between them, wide shell brim over the head, long thin legs",
+  "vorn": "a plump firefly beetle animal with a huge glowing amber belly, round and ribbed like a paper lamp, taking up half of its body. Two bright violet wing shells lifted open like wide leaves, pale lilac wings beneath. Round lilac insect head under a broad curved violet shell rim, fluffy cream neck fur, two feathery drooping feelers, six short sturdy lilac legs walking to the left, large kind sleepy eyes, warm smile, rosy cheeks.",
+  "hinten": "two bright violet wing shells lifted open, huge round glowing amber ribbed belly between them in the foreground, broad curved violet shell rim over the head, feathery drooping feelers, six short sturdy lilac legs",
   "hoehe": 86
  },
  {
@@ -659,7 +659,7 @@
    "#FF7A59"
   ],
   "vorn": "a radiant firefly moth rising straight up, three quarter view facing left. Its long slender body is a glowing amber column with thin ribs, bright from chest to tail, ending in a coral flame shaped tip. Four large bright orchid purple wings, notched like bat wings, are covered in round glowing amber window spots. Thick cream fur collar, two broad tall feathery feelers, arms opened in welcome, calm shining cream eyes.",
-  "hinten": "four large notched bright orchid purple wings with many round glowing amber window spots, cream fur collar, long glowing amber ribbed body with coral tip hanging below",
+  "hinten": "slender amber ringed body with coral flame shaped tail tip hanging down in the foreground, four bright violet wings with glowing yellow window spots spread wide, cream fur collar, two long cream feelers, flying",
   "hoehe": 108
  },
  {
@@ -674,22 +674,22 @@
    "#1D8F9A"
   ],
   "vorn": "a fat baby beetle grub curled up in a C shape, lying on its side, head on the left. Smooth shiny pale mint body with thick round rolls and a bulging full belly. Its big round head is a hard golden yellow helmet with one small blunt teal horn bump on the forehead. Six tiny yellow legs hold its own belly, sleepy drooping eyes, a satisfied smile.",
-  "hinten": "thick shiny pale mint body rolls curled in a C shape, golden yellow round helmet head from behind, small golden dots along the sides",
+  "hinten": "curled pale mint grub with thick round shiny body rolls, large round rear roll in the foreground, back of the golden yellow head with two small teal horns, lying on the ground",
   "hoehe": 54
  },
  {
   "nr": 54,
   "name": "Panzwurm",
-  "idee": "Ein gepanzerter Wurm, der sich aufbäumt und mit vielen kräftigen Ärmchen alles nach oben stemmt.",
-  "umriss": "aufgerichteter Panzerbogen mit Schaufelkopf und vielen Armen",
-  "haltung": "bäumt sich auf und stemmt mit allen Armen",
+  "idee": "Eine gepanzerte Larve, die sich aufbäumt und mit ihrem Schaufelhorn Erde beiseite schiebt.",
+  "umriss": "aufgebäumter Panzerbogen mit Schaufel an der Stirn",
+  "haltung": "Vorderkörper hoch, Hinterende fest am Boden",
   "farben": [
    "#FFC02E",
    "#BFF0D8",
    "#1D8F9A"
   ],
-  "vorn": "an armored worm creature rearing up tall to the left like a weightlifter, its front body upright and its thick tail planted on the ground. Six short very muscular pale mint arms push upward above its head, palms flat. Heavy overlapping golden yellow shell plates cover its back, pale mint ringed belly. Wide flat shovel shaped teal horn on the forehead, square jaw, gritted teeth, small eager eyes, strained proud face.",
-  "hinten": "heavy overlapping golden yellow shell plates down the back, muscular pale mint arms pushing up at both sides, teal shovel horn above the head, thick curved tail",
+  "vorn": "an armored beetle larva animal rearing up its thick front body to the left like a wave, rear end resting on the ground. Heavy overlapping golden yellow shell plates cover the back like tiles, pale mint ringed belly, eight short stubby yellow insect legs along the belly. A wide flat teal horn shaped like a shovel grows from the golden forehead of its round head, small determined dark eyes, puffed mint cheeks, proud closed smile.",
+  "hinten": "thick curved back covered in heavy overlapping golden yellow shell plates like tiles, pale mint skin between the plates, rear end on the ground in the foreground, wide teal shovel horn visible above the head",
   "hoehe": 84
  },
  {
@@ -705,7 +705,7 @@
    "#A85F1E"
   ],
   "vorn": "a massive domed beetle beast on six pillar legs, facing left, head lowered deep to the ground, rear raised. A gigantic teal horn grows from its forehead, first forward along the ground and then curving steeply up, splitting into four blunt branches like a tree root. Golden yellow high round shell with pale mint ridges, thick pale mint fur between the plates, broad flat face, big curious gentle eyes, friendly closed mouth.",
-  "hinten": "high round golden yellow shell with pale mint ridges and a split line in the middle, thick pale mint fur at the edges, branched teal horn rising beyond the shell",
+  "hinten": "high domed golden yellow shell with mint green seams, stubby golden tail in the foreground, pale mint fur below the shell, six golden pillar legs, long curved teal horn rising behind the head",
   "hoehe": 104
  },
  {
@@ -720,39 +720,39 @@
    "#56D3EE"
   ],
   "vorn": "a tiny fluffy ball spider hanging upside down from one short silver thread, facing left. Round lilac fur body with bright aqua dew drops at the tips of its long hairs, like glass beads. Eight short stubby silver white legs stretched out happily to all sides. Very large upside down face with two huge shiny eyes and four tiny eyes above, coral blush, tiny smile with two small fangs.",
-  "hinten": "fluffy lilac ball body hanging from a silver thread, many bright aqua dew drops on the hair tips, eight short silver white legs spread out",
+  "hinten": "round fluffy lilac ball body, darker violet at the lower edge, eight bent silver white legs spread to the sides with aqua dew drops at the tips, floating in the air",
   "hoehe": 56
  },
  {
   "nr": 57,
   "name": "Spinnax",
-  "idee": "Eine dürre Schreckspinne, die ihre langen Beine hochreißt und auf dem Bauch ein falsches Grinsegesicht zeigt.",
-  "umriss": "vier hoch erhobene Beine wie Krallen, schmaler Leib",
-  "haltung": "springt auf und ruft Buh",
+  "idee": "Eine Plüschspinne, die ihr Hinterteil hochreißt und darauf ein breites Grinsen aus hellem Fell zeigt.",
+  "umriss": "großer runder Hinterleib steil über kurzen dicken Beinen",
+  "haltung": "Vorderkörper unten, Hinterleib hoch wie beim Pfauentanz",
   "farben": [
    "#7A66C4",
    "#F4F2FF",
    "#56D3EE",
    "#FF7A6B"
   ],
-  "vorn": "a skinny long legged spider creature jumping up to scare someone, facing left. Four very long thin legs are thrown high above its head with bent ends like claws, four legs stand wide below. Its upright lilac belly shows a big silver white marking like a grinning mask. Aqua dew drops hang along the legs. Small head with a pointed fur hood, six round coral eyes, mouth wide open in playful laughter.",
-  "hinten": "skinny lilac back with a pointed fur hood, four long thin legs thrown high like claws, aqua dew drops along the legs, silver zigzag mark on the rear",
+  "vorn": "a fluffy lilac jumping spider animal lifting its giant round furry rear body high above its head, the fur there shows a big silver white crescent shaped smile and two silver dots like a funny mask. Eight short thick silver legs with lilac fur cuffs, each foot tipped with a round aqua dew drop, two front legs raised in greeting. Fuzzy round head with four large shiny black eyes, coral cheeks, playful grin, facing left.",
+  "hinten": "giant round fluffy lilac rear body raised high in the foreground with a big silver white crescent smile and two silver dots, eight short thick silver legs with aqua dew drops at the feet",
   "hoehe": 88
  },
  {
   "nr": 58,
   "name": "Netzwitwe",
-  "idee": "Eine stille Spinne, zwischen deren langen Beinen ein eigenes Netz wie ein großer Schirm aus Tau gespannt ist.",
-  "umriss": "großer achteckiger Stern mit Netz zwischen den Beinen",
-  "haltung": "sitzt reglos in der Mitte, Beine strahlenförmig",
+  "idee": "Eine stille große Spinne mit einem Mantel aus Nebelfell, an dem Tautropfen wie Perlen glitzern.",
+  "umriss": "hoher Pelzhügel auf acht dicken gebogenen Beinen",
+  "haltung": "sitzt ruhig, Beine wie ein Kranz aufgestellt",
   "farben": [
    "#6A56B8",
    "#F4F2FF",
    "#56D3EE",
    "#FF7A6B"
   ],
-  "vorn": "a large elegant spider creature sitting still in the center of its own legs, three quarter view facing left. Eight extremely long thin silver white legs spread out like a star, and a fine silver web skin is stretched between them like an open umbrella, full of round aqua dew drops. Small lilac fur body with a long mist like fur veil over its head, two calm coral eyes with four small ones, closed mouth.",
-  "hinten": "eight long silver white legs spread like a star with silver web skin between them, round aqua dew drops, lilac furry round rear with a pale spiral mark in the center",
+  "vorn": "a large majestic spider animal with a tall round lilac rear body, covered by a long flowing mantle of silver white misty fur that drapes over its back like a veil, sprinkled with big round aqua dew drops. Eight thick arched silver legs with lilac rings stand in a wide circle on the ground. Low furry insect head at the front with two large calm coral eyes and four small ones, short fluffy fangs, facing left.",
+  "hinten": "long flowing mantle of silver white misty fur draped over the tall round lilac rear body, sprinkled with big aqua dew drops, eight thick arched silver legs with lilac rings standing in a wide circle",
   "hoehe": 108
  },
  {
@@ -767,7 +767,7 @@
    "#FF5C93"
   ],
   "vorn": "a very flat baby frog lying on its belly like a pancake, facing left. Two gigantic ball eyes stand on short stalks above its head, each nearly as big as its body, staring in slightly different directions. Lemon yellow smooth skin, three hot pink round spots on the back, blue feet with fat round toes spread out, extremely wide straight mouth line, tiny tongue tip hanging out.",
-  "hinten": "flat lemon yellow frog back with three hot pink round spots, two gigantic ball eyes on stalks from behind, blue round toed feet spread to the sides",
+  "hinten": "flat lemon yellow frog back with several hot pink round spots, two big round eye bumps on top of the head, folded hind legs with bright blue feet in the foreground, lying low",
   "hoehe": 50
  },
  {
@@ -782,7 +782,7 @@
    "#FF5C93"
   ],
   "vorn": "a lanky frog creature facing left blowing up its throat into a gigantic round hot pink balloon, bigger than its whole body. It rides on top of the balloon with its belly, thin blue hind legs kicking in the air behind. Lemon yellow back covered in many large hot pink spots with blue rims, long blue arms hugging the balloon, high bulging eyes squeezed half shut, wide tight proud mouth.",
-  "hinten": "lemon yellow back with many large hot pink spots rimmed in blue, thin blue hind legs kicking toward the viewer, pink throat balloon showing at both sides",
+  "hinten": "lemon yellow back with hot pink spots ringed in blue, two thin blue hind legs, one kicked high in the foreground, giant pink throat ball bulging out in front, green head on top",
   "hoehe": 82
  },
  {
@@ -798,7 +798,7 @@
    "#FFFFFF"
   ],
   "vorn": "a slender large frog creature sitting tall and calm like a statue, facing left, chest raised high on two very long straight blue arms, blue hind legs folded up sharply beside it. A crest of round hot pink poison bulbs runs from forehead to lower back. Lemon yellow skin with big ring spots in white, pink and blue. Long fingers with round tips, narrow golden eyes half closed, peaceful thin smile.",
-  "hinten": "slender lemon yellow back with a crest of round hot pink bulbs down the middle, big white, pink and blue ring spots on both sides, folded blue hind legs",
+  "hinten": "lemon yellow back with white ringed pink and blue spots, thick crest of round hot pink bulbs from head to lower back in the foreground, long blue arms and folded blue legs, sitting tall",
   "hoehe": 98
  },
  {
@@ -814,7 +814,7 @@
    "#FF5E7A"
   ],
   "vorn": "a tiny cream white bird chick with a gigantic smooth beak shaped like a papaya fruit, twice as big as its body, orange fading into coral red at the tip. The heavy beak rests on the ground at the left and tips the bird forward, so its little legs dangle in the air. Small dark green wings like two round leaves flap wildly, short leaf tail, surprised wide eyes with blue rings.",
-  "hinten": "cream white round bottom tipped up with dangling legs, two dark green leaf shaped wings spread, short leaf tail, orange beak tip visible below",
+  "hinten": "round cream white chick back, one big dark green leaf wing standing up, small dark green leaf tail in the foreground, edge of the giant orange beak visible, two thin brown legs",
   "hoehe": 62
  },
  {
@@ -830,7 +830,7 @@
    "#FF5E7A"
   ],
   "vorn": "a tall slim bird dancing on one leg, facing left, neck bent back, its enormous curved beak pointing diagonally up like a balancing act. The beak is shaped like a ripe papaya, orange fading to coral red. A big dark green rolled leaf horn curls upward from the top of the beak. Cream white body, wings spread wide with long palm leaf feathers, other leg kicked out, sharp playful eyes with bright blue rings.",
-  "hinten": "cream white back, two spread wings of long dark green palm leaf feathers, palm leaf tail, rolled green leaf horn and orange beak tip rising above the head",
+  "hinten": "slim cream white bird back, one large wing raised high with beige inner feathers, long beige tail feathers in the foreground, curled dark green horn on the head, orange beak, standing on one leg",
   "hoehe": 100
  }
 ]
