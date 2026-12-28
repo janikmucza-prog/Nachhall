@@ -66,7 +66,7 @@ function schneckenLos() {
 }
 function stelleSchnecke(q) { const n = RUNDE.length, [x, y] = RUNDE[q.i], [u, v] = RUNDE[(q.i + 1) % n], t = q.t / TEMPO; q.dir = u > x ? 3 : u < x ? 2 : v > y ? 0 : 1; q.ding.px = (x + (u - x) * t) * TS; q.ding.py = (y + (v - y) * t) * TS; q.ding.hoch = -4; q.ding.tief = 1; q.feld = [x + ',' + y, q.t > 4 ? u + ',' + v : '']; }
 const schneckeAuf = (x, y) => (W.schnecken || []).find(q => q.feld.includes(x + ',' + y));
-{ const alt = frei; frei = function (x, y) { if (!hier('schneckenmoor') || !W.schnecken) return alt(x, y); if (schneckeAuf(x, y)) return false; return kachel(x, y) === '~' ? W.spur.get(x + ',' + y) > 0 : alt(x, y); }; }
+{ const alt = frei; frei = function (x, y) { if (!hier('schneckenmoor') || !W.schnecken) return alt(x, y); if (schneckeAuf(x, y)) return false; return kachel(x, y) === '~' && !W.ritt ? W.spur.get(x + ',' + y) > 0 : alt(x, y); }; }
 function moorSchritt() {
   if (!W.schnecken || sperre || UI.length || W.wechsel) return; const s = W.s, n = RUNDE.length;
   for (const [p, r] of W.spur) if (r <= 1) W.spur.delete(p); else W.spur.set(p, r - 1);
@@ -75,7 +75,7 @@ function moorSchritt() {
     if (im && q.t <= 4) { q.wart++; if (q.wart === 60) { ton(62, 0.3, 'triangle', 0.06); zeile(q.art === 'gross' ? 'Rakete wartet. Rakete hat Zeit.' : 'Husch stupst dich an. Ganz sanft.'); } continue; }
     q.wart = 0; if (++q.t >= TEMPO) { W.spur.set(RUNDE[q.i].join(), HALT); q.i = (q.i + 1) % n; q.t = 0; } stelleSchnecke(q);
   }
-  if (kachel(s.x, s.y) !== '~') W.festland = [s.x, s.y]; else if (s.geht <= 0 && !(W.spur.get(s.x + ',' + s.y) > 0) && !schneckeAuf(s.x, s.y)) ereignis(nasseFuesse);
+  if (kachel(s.x, s.y) !== '~') W.festland = [s.x, s.y]; else if (!W.ritt && s.geht <= 0 && !(W.spur.get(s.x + ',' + s.y) > 0) && !schneckeAuf(s.x, s.y)) ereignis(nasseFuesse);
 }
 async function nasseFuesse() {
   const s = W.s, [x, y] = W.festland || [11, 24]; ton(50, 0.25, 'sine', 0.1); ton(43, 0.3, 'triangle', 0.07); W.platsch = { x: s.x, y: s.y, t: 0 }; for (let i = 1; i < 12; i++) { W.fade = i; await pause(1); }
@@ -87,7 +87,7 @@ async function nasseFuesse() {
 // 3  Quallenbucht
 // ===================================================================
 const QUALLEN = KARTEN.quallenbucht.quallen, WEIT = [3, 5], qualleAuf = (x, y) => QUALLEN.find(q => q[0] === x && q[1] === y), PFEIFE = '20,12';
-{ const alt = frei; frei = function (x, y) { return hier('quallenbucht') && qualleAuf(x, y) ? !figurBei(x, y) : alt(x, y); }; }
+{ const alt = frei; frei = function (x, y) { return hier('quallenbucht') && (qualleAuf(x, y) || (W.ritt && KOENIGIN(x, y))) ? !W.ritt && !figurBei(x, y) : alt(x, y); }; }
 function quallenLos() {
   W.wabbel = {}; for (const [x, y, art] of QUALLEN) W.dinge.push({ x: -1, y: -1, px: x * TS, py: y * TS, tief: -20, hoch: -6, male(d) { const p = x + ',' + y, w = W.wabbel[p] || 0; if (w > 0) W.wabbel[p]--; d.hoch = -6 + Math.round(Math.sin(bildNr / 26 + x) * 1.5); return qualleBild(art, w > 12 ? 2 : w > 6 ? 0 : (W.s.x === x && W.s.y === y && !W.flug) ? 1 : 0, (bildNr >> 5) % 2); } });
   W.dinge.push({ x: -1, y: -1, px: 17.5 * TS, py: 17 * TS, tief: -34, hoch: 0, male(d) { d.hoch = Math.round(Math.sin(bildNr / 44) * 5); return koenigsqualle((bildNr >> 4) % 4); } });

@@ -106,6 +106,11 @@ async function kampf(gegner, o) {
       return k;
     }
   };
+  const tauschFrage = async (kommt) => {             // nach jedem besiegten Gegner eines Trainers: in Ruhe tauschen, ohne dafuer eine Runde zu verlieren. Wer nur A drueckt, bleibt
+    if (K.ich.k.kp <= 0 || !bank(K.ich).length) return;
+    const p = sag(o.name + ' schickt gleich ' + wesenName(kommt) + '. Möchtest du ' + name(K.ich) + ' tauschen?'); await pause(1); const f = UI[UI.length - 1]; f.taste = () => { }; const r = await wahl(['Bleiben', 'Tauschen'], { x: 170, y: 42, w: 68, ab: true }); f.fertig(); await p;
+    if (r !== 1) return; const k = await waehleNaechsten(false); if (k) { await melde(name(K.ich) + ', komm zurück!'); await einwechseln(true, k); }
+  };
   const zeigeAnim = async (a, von, ziel, selbst) => { K.fx = { art: 'anim', a, von, ziel: selbst ? von : ziel, selbst, t: 0, dauer: ANIM_DAUER(a), farbe: TYP_RGB[a.typ] || '#e8e0cc' }; await pause(K.fx.dauer); K.fx = null; };
 
   const fuehreAus = async (von, att, opt) => {
@@ -271,7 +276,7 @@ async function kampf(gegner, o) {
       K.er.weg = true; ton(40, 0.3, 'sawtooth', 0.07); await melde(name(K.er) + ' ist besiegt!');
       await erfahrung(K.er.k);
       const rest = gegner.filter(g => g.kp > 0);
-      if (!rest.length) ergebnis = 'sieg'; else await einwechseln(false, rest[0]);
+      if (!rest.length) ergebnis = 'sieg'; else { if (!o.wild) await tauschFrage(rest[0]); await einwechseln(false, rest[0]); }
     }
     while (!ergebnis && K.ich.k.kp <= 0) {
       K.ich.weg = true; K.ich.k.vertraut = Math.max(0, K.ich.k.vertraut - 1); ton(40, 0.3, 'sawtooth', 0.07); await melde(name(K.ich) + ' kann nicht mehr.');
@@ -295,23 +300,17 @@ async function kampf(gegner, o) {
   K = null; liedId = null; lied(altesLied || W.karte.musik);
   return ergebnis === 'sieg' || ergebnis === 'gebunden';
 
-  async function erfahrung(besiegt) {
-    const w = WESEN[besiegt.nr], fit = SP.team.filter(k => k.kp > 0);
-    const ueb = w.basis.indexOf(Math.max(...w.basis));
-    for (const k of fit) {
-      const dabei = teil.has(k), faktor = Math.min(1, Math.pow((2 * besiegt.lv + 10) / (besiegt.lv + k.lv + 10), 2.5));
-      const ep = Math.max(1, Math.floor(w.ep * besiegt.lv / 7 * (o.wild ? 1 : 1.5) * faktor * (dabei ? 1 : 0.5)));
-      if (dabei) { const sum = k.ueb.reduce((a, b) => a + b, 0); if (sum < 510 && k.ueb[ueb] < 252) k.ueb[ueb] += Math.min(w.k + 1, 510 - sum); }
-      if (k.lv >= 100) continue; k.ep += ep;
-      if (k === K.ich.k) await melde(wesenName(k) + ' erhält ' + ep + ' Erfahrung.');
-      while (k.lv < 100 && k.ep >= epFuerLevel(WESEN[k.nr].wachs, k.lv + 1)) {
-        const vor = maxKP(k), werte = [0, 1, 2, 3, 4, 5].map(i => wertVon(k, i)); k.lv++; k.kp += maxKP(k) - vor; k.vertraut = Math.min(255, k.vertraut + 3); if (k === K.ich.k) K.ich.zeig = k.kp;
-        ton(72, 0.1, 'square', 0.05); await pause(5); ton(79, 0.2, 'square', 0.05);
-        await melde(wesenName(k) + ' erreicht Level ' + k.lv + '!'); await zeigeAufstieg(k, werte);
-        for (const e of lernliste(WESEN[k.nr])) if (e[0] === k.lv) await lerneAttacke(k, e[1]);
-      }
+  async function erfahrung(besiegt) {                // nur wer gerade im Kampf steht, sammelt Erfahrung. Die anderen schauen zu
+    const w = WESEN[besiegt.nr], k = K.ich.k, ueb = w.basis.indexOf(Math.max(...w.basis)); if (k.kp <= 0) return;
+    const faktor = Math.min(1, Math.pow((2 * besiegt.lv + 10) / (besiegt.lv + k.lv + 10), 2.5)), ep = Math.max(1, Math.floor(w.ep * besiegt.lv / 7 * (o.wild ? 1 : 1.5) * faktor)), sum = k.ueb.reduce((a, b) => a + b, 0);
+    if (sum < 510 && k.ueb[ueb] < 252) k.ueb[ueb] += Math.min(w.k + 1, 510 - sum);
+    if (k.lv >= 100) return; k.ep += ep; await melde(wesenName(k) + ' erhält ' + ep + ' Erfahrung.');
+    while (k.lv < 100 && k.ep >= epFuerLevel(WESEN[k.nr].wachs, k.lv + 1)) {
+      const vor = maxKP(k), werte = [0, 1, 2, 3, 4, 5].map(i => wertVon(k, i)); k.lv++; k.kp += maxKP(k) - vor; k.vertraut = Math.min(255, k.vertraut + 3); K.ich.zeig = k.kp;
+      ton(72, 0.1, 'square', 0.05); await pause(5); ton(79, 0.2, 'square', 0.05);
+      await melde(wesenName(k) + ' erreicht Level ' + k.lv + '!'); await zeigeAufstieg(k, werte);
+      for (const e of lernliste(WESEN[k.nr])) if (e[0] === k.lv) await lerneAttacke(k, e[1]);
     }
-    if (fit.length > 1) await melde('Das ganze Team sammelt Erfahrung.');
   }
 }
 

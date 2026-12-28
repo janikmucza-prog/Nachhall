@@ -53,7 +53,7 @@ function wegStellen(k, e) {                           // die Felder, an denen es
   if (e.ding) return Object.keys(k.taten || {}).filter(p => k.taten[p] === e.ding).map(p => p.split(',').map(Number)); return (k.tore || []).concat(k.wasserTore || []).filter(t => t[2] === e.nach).map(t => [t[0], t[1]]);
 }
 function wegBoden() {                                 // alles, was von hier aus gerade zu Fuss zu erreichen ist
-  const k = W.karte, s = W.s, nass = W.ritt || ((k.schwimm || RITT[k.id]) && hatKunst('Schwimmritt') && werKann('Schwimmritt')), rollt = !k.innen && !WUCHT_NICHT.includes(k.id) && hatKunst('Wuchtstoß') && werKann('Wuchtstoß'), da = new Set([s.x + ',' + s.y]), offen = [[s.x, s.y]];
+  const k = W.karte, s = W.s, nass = W.ritt || (traegt(k) && hatKunst('Schwimmritt') && werKann('Schwimmritt')), rollt = !k.innen && !WUCHT_NICHT.includes(k.id) && hatKunst('Wuchtstoß') && werKann('Wuchtstoß'), da = new Set([s.x + ',' + s.y]), offen = [[s.x, s.y]];
   while (offen.length) { const [x, y] = offen.pop(); if ((x !== s.x || y !== s.y) && (k.tore || []).some(t => t[0] === x && t[1] === y)) continue; for (let d = 0; d < 4; d++) { const a = x + DX[d]; let b = y + DY[d], c = kachel(a, b); if (c === 'L') { if (d) continue; c = kachel(a, ++b); } if ((FEST.includes(c) && !(nass && c === '~') && !(rollt && c === '^')) || da.has(a + ',' + b)) continue; da.add(a + ',' + b); offen.push([a, b]); } } return da;
 }
 // Der kuerzeste Weg ueber die Karten. Zurueck kommt { pfad, fehlt, raetsel }: fehlt sagt, was unterwegs noch zu ist, raetsel ist die erste Karte, auf der man wieder etwas tun muss. Bekannte Orte gehen vor

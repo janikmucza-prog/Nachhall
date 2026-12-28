@@ -60,3 +60,5 @@ Hebt man etwas auf, setzt `kartenTeile` die Karte neu zusammen: Der Boden bleibt
 ## Begleiter und Ritt
 
 `js/06d_begleiter.js` malt beides. Der Begleiter hat kein eigenes Tempo: `partnerSchritt` teilt seinen Weg nach `W.s.geht` auf, darum bleibt er immer ein Feld dahinter. Neue Körperform? In `GANGARTEN` eintragen (`schweb`, `huepf`, `kriech`), sonst läuft sie. Wer den Begleiter versetzt, setzt `x, y, px, py`. Wer jemanden aufs Wasser setzt, setzt `W.ritt` auf die Kreatur, alles andere ergibt sich. Reiten ist so schnell wie Rennen. Prüfen: `python3 tools/schnelltest.py BG`.
+
+**Wo man schwimmt.** Überall draußen, wo echtes Wasser ist: nicht in Wolken, Lava, Trugbildern oder zwischen Eisschollen. Mit wilden Wesen im Wasser: Zeile in `RITT` (`js/08g_hallen.js`), ohne: Karte in `SCHWIMMT`. Steckt ein Rätsel im Wasser, kommt die Karte in `RITT_ZU`: ab wann es trägt und was das Wesen vorher dazu sagt. Liegt ein Schiff im Weg, `RITT_FEST`. Prüfen: `python3 tools/schnelltest.py BW`.
