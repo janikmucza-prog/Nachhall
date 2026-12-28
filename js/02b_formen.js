@@ -18,7 +18,7 @@ class Stift {
   pfad(F) { const x = this.x; x.beginPath(); for (const f of F) { const P = kurve(f, true); P.forEach((p, i) => i ? x.lineTo(p[0], p[1]) : x.moveTo(p[0], p[1])); x.closePath(); } }
   // Eine Gestalt aus mehreren Formen mit einer gemeinsamen Umrisslinie. o: schatten [dx, dy], ohne (keine Linie), flecken [[Form, Farbe, Linie]]
   gestalt(F, farbe, o) {
-    o = o || {}; F = Array.isArray(F) ? F : [F]; const x = this.x;
+    o = o || {}; F = !Array.isArray(F) || typeof F[0][0] === 'number' ? [F] : F; const x = this.x;
     if (!o.ohne) { x.strokeStyle = o.tinte || this.tinte; x.lineWidth = this.lw * 2; for (const f of F) { this.pfad([f]); x.stroke(); } }
     x.fillStyle = farbe; for (const f of F) { this.pfad([f]); x.fill(); }
     x.save(); const M = new Path2D(); for (const f of F) { const p = new Path2D(), P = kurve(f, true); P.forEach((q, i) => i ? p.lineTo(q[0], q[1]) : p.moveTo(q[0], q[1])); p.closePath(); M.addPath(p); } x.clip(M, 'nonzero');
