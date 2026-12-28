@@ -34,6 +34,7 @@ Das gemerkte Ziel ist `SP.wegziel`. Draußen zeigt ein roter Pfeil auf den näch
 
 Drei Listen muss kennen, wer Karten baut:
 
+- `KARTEN_HINWEIS`: Wie man hinkommt, solange der Ort unbekannt ist. Am besten unter 90 Zeichen. Was nicht passt, wird erst kleiner geschrieben (7, 6,5, 6), nicht abgeschnitten.
 - `WEG_TOR`: Satz für jedes Tor mit Bedingung, nach dem Ereignis des Tors. Höchstens fünf Zeilen auf der rechten Seite, also etwa 70 Zeichen.
 - `WEG_STEGE`: Übergänge ohne Tor, etwa Boote, Luken und Aufwinde: `[von, nach, ereignis, offen?, was fehlt]`.
 - `WEG_RIEGEL`: Karten, auf denen ein Rätsel Ausgänge trennt: `[Ausgänge, die jeder für sich auf einer eigenen Seite liegen, was man dort tut, Flagge, Satz solange sie fehlt]`. Alle nicht genannten Ausgänge gehören zusammen. Der Satz muss mit „Noch 88 Karten.“ davor in fünf Zeilen passen.
@@ -42,6 +43,6 @@ Ortsnamen stehen in allen gerechneten Sätzen ungebeugt nach einem Doppelpunkt (
 
 ## Prüfen
 
-`python3 tools/schnelltest.py MA X I`. `MA` rechnet `WEG_RIEGEL` an den Karten nach und sucht 485 Wege. Dann lädt es jede Karte an jeder Ankunftsstelle, fragt den Pfeil nach jedem Ziel und folgt ihm bis dorthin (gut 20000 Ketten an zwei Spielständen): keine Karte darf zweimal vorkommen, der Pfeil darf nicht verschwinden, und wo ein Ausgang nicht zu erreichen ist, muss ein Satz dazu dastehen. Außerdem tippt es jeden Ort an drei Spielständen an, misst jeden Satz, jede Seite „Was gibt es hier“ und jeden Aufgabentext gegen die Breite des Blatts, fliegt einmal und läuft einmal dem Pfeil nach bis zum Ziel. Keine Ortszeile unter einer Aufgabe darf abgeschnitten sein. Dazu kommen die Namen: keine zwei Leute mit gleichem Namen in einer Stadt, Empfänger heißen im Aufgabentext wie über ihrem Kopf.
+`python3 tools/schnelltest.py MA X I`. `MA` rechnet `WEG_RIEGEL` an den Karten nach und sucht 505 Wege. Dann lädt es jede Karte an jeder Ankunftsstelle, fragt den Pfeil nach jedem Ziel und folgt ihm bis dorthin (gut 20000 Ketten an zwei Spielständen): keine Karte darf zweimal vorkommen, der Pfeil darf nicht verschwinden, und wo ein Ausgang nicht zu erreichen ist, muss ein Satz dazu dastehen. Außerdem tippt es jeden Ort an drei Spielständen an, misst jeden Satz, jede Seite „Was gibt es hier“ und jeden Aufgabentext gegen die Breite des Blatts, fliegt einmal und läuft einmal dem Pfeil nach bis zum Ziel. Keine Ortszeile unter einer Aufgabe darf abgeschnitten sein. Dazu kommen die Namen: keine zwei Leute mit gleichem Namen in einer Stadt, Empfänger heißen im Aufgabentext wie über ihrem Kopf.
 
 `python3 tools/fingertest.py --karte` öffnet das Blatt in zehn Fenstergrößen mit und ohne Kreuz, sucht nach verdeckten Stellen und blättert, verfolgt und geht zurück mit echten Tipps. Ohne `--karte` läuft danach der übrige Fingertest.

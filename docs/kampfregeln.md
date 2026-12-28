@@ -74,7 +74,7 @@ Die Dokumente sagen nur „Feldeffekt für fünf Runden“. Das Spiel legt fest:
 
 ## Lernlisten
 
-Nach „Wer was lernt“: 14 Attacken je Art bis Level 60, die meisten aus den eigenen Typen, dazu eine aus einem Nebentyp, der gegen einen Schwächetyp stark ist. Keine Art lernt aus einem Typ, gegen den sie schwach ist. Bei jeder Entwicklung kommt eine Attacke dazu, die nicht auf der Lernliste steht. Signaturattacken stehen in `inhalte/signaturen.json`. `node tools/lerntest.js` prüft das für alle 386 Arten.
+Nach „Wer was lernt“: 14 Attacken je Art bis Level 60, die meisten aus den eigenen Typen, dazu eine aus einem Nebentyp, der gegen einen Schwächetyp stark ist. Keine Art lernt aus einem Typ, gegen den sie schwach ist. Bei jeder Entwicklung kommt eine Attacke dazu, die nicht auf der Lernliste steht. Signaturattacken stehen in `inhalte/signaturen.json`. `node tools/lerntest.js` prüft das für alle 390 Arten.
 
 ## Animationen
 

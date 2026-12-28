@@ -6,7 +6,7 @@
 function hallenStufe(basis) {                        // wer spaeter kommt, trifft auf staerkere Hueter
   const L = SP.team.map(k => k.lv).sort((a, b) => b - a).slice(0, 3); return Math.max(basis, Math.min(basis + 36, Math.floor(L.reduce((s, v) => s + v, 0) / Math.max(1, L.length)) - 1));
 }
-function reif(name, lv) { let nr = wesenNr(name); for (let n = 0; n < 3; n++) { const e = WESEN[nr].evo; if (!e || e.art !== 'level' || lv < e.lv) break; nr++; } return neueKreatur(nr, lv); }
+function reif(name, lv) { let nr = wesenNr(name); for (let n = 0; n < 3; n++) { const e = WESEN[nr].evo; if (!e || e.art !== 'level' || lv < e.lv) break; nr = e.zu; } return neueKreatur(nr, lv); }
 const hallenTeam = (basis, L) => { const s = hallenStufe(basis); return L.map(([n, d]) => reif(n, Math.max(2, s + d))); };
 const hatKunst = (name) => { const g = WEGKUENSTE.find(q => q.name === name); return !!g && kunstDa(g); };
 const werKann = (name) => { const g = WEGKUENSTE.find(q => q.name === name), L = SP.team.filter(q => g.kann(WESEN[q.nr])); return L.find(q => q.kp > 0) || L[0] || null; };

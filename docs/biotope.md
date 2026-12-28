@@ -9,7 +9,7 @@ Regel: Jedes Biotop bekommt sechs bis sieben Zonen und einen besonderen Ort mit 
 | Stufenland | Nebeltreppe, Terrassengärten, Spiegelhof, Windgrat, Drehscheibenhof, Leisenarchiv, Gipfeldorf | Tempel auf dem Rückgrat, drei Etagen aufwärts | Spiegel und Lichtstrahl, Wind, Drehscheibe, Trittsteine | Der Berg ist der zweite Schläfer und wartet seit tausend Jahren auf eine Pointe | gebaut |
 | Tieflicht | Tropfsteintor, Pilzgarten, Kristallhalle, Echogrotte, Unterfluss, Schwarzer See, Die Stille | Das Schlafzimmer, drei Räume | Melodie nachspielen, Echo als Licht, Strömung, Traumtüren | Der dritte Schläfer hält die Luft an, damit er nichts verrät | gebaut |
 | Splitterküste | Klippenweg, Fundhafen, Gezeitenbecken, Inselkette, Leuchtturmfels, Wrackbucht, Kritzklippe | Das Wrack der Zusage, drei Decks, danach der Leuchtturm | Ebbe und Flut, Spiegelsplitter, Schlagseite | Die letzte Seite ist in der eigenen Handschrift | gebaut |
-| Goldheide | Lerchenweg, Strohweiler, Mohnfelder, Windallee, Großwinden, Alter Kanal, Scheuchenfeld | Große Mühle, vier Stockwerke | Drei Wetterhähne, schläfriger Mohn, Windböen, Schleuse, Irrgarten im Korn | Seit das Land auf keiner Karte steht, bläst der Wind, ohne zu wissen, wohin | gebaut |
+| Goldheide | Lerchenweg, Strohweiler, Mohnfelder, Windallee, Großwinden, Alter Kanal, Scheuchenfeld, Nesthof (`docs/nebenbei.md`) | Große Mühle, vier Stockwerke | Drei Wetterhähne, schläfriger Mohn, Windböen, Schleuse, Irrgarten im Korn | Seit das Land auf keiner Karte steht, bläst der Wind, ohne zu wissen, wohin | gebaut |
 | Frostkamm | Schneepass, Daunendorf, Tannengrund, Eisspiegel, Hohenfrost, Lawinenhang, Gletschertor | Gletscher, vier Räume | Rutschen auf Eis, Lawinen, Rufen, Antworten auf eingefrorene Fragen | Hier friert ein, was nie eine Antwort bekommen hat | gebaut |
 | Flimmersand | Dünenweg, Siebenbrunn, Flimmerebene, Knochental, Tausendtor, Glaswüste, Treibsand | Die große Sanduhr, vier Räume | Luftspiegelungen, Rippen als Trommel, Spiegelbilder ohne Vorbild, Sanduhren umdrehen | Die Zeit steht kurz vor zwölf, und eine Karawane ist seit tausend Jahren gleich da | gebaut |
 | Aschenland | Aschenstrand, Rußheim, Schwefelweg, Lavafurt, Hammerglut, Obsidianfeld, Glutpass | Krater, vier Räume | Dampf, Lavasteine, Sonnenspiegel, Glutschalen und Säulen | Der Feuervogel ist nicht erloschen, ihm hat nur keiner Holz gebracht | gebaut |
@@ -67,6 +67,7 @@ Acht Umwege mit Belohnung, je einer am Rand eines alten Weges. Keiner führt an 
 | Liegender Riese | Flussaue | Ein Baum mit zwei Ebenen, oben drüber und unten durch |
 | Treibwiese | Torfstich | Die Wiese treibt dorthin, wo man sich gegen den Rand stemmt |
 | Zungengrat | Windgrat | Anlauf: so viele gerade Schritte, so weit der Sprung |
+| Schonung, Stillsee, Mooshang | Terrassengärten, durch das Torhaus | Locken statt kämpfen, siehe docs/nebenbei.md |
 | Wendelstein | Nebeltreppe | Eine Runde um den Turm ist ein Stockwerk |
 | Doppelschacht | Kristallhalle | Das Spiegelbild braucht auch ein freies Feld. Wo nur drüben etwas im Weg steht, schimmert es auf der eigenen Seite blau |
 | Schneckenmoor | Schwarzer See, später auch Tropfsteintreppe | Nur die Schneckenspur trägt |

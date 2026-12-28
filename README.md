@@ -12,7 +12,7 @@ Laufen mit Steuerkreuz, Pfeiltasten oder Ziehen auf dem Bild. Ein kurzer Druck a
 
 ## Stand
 
-Spielbar ist die ganze Geschichte: Grünwirr, Nebelmoor, Stufenland, Tieflicht und Splitterküste mit Finale und drei Enden, dazu vier vergessene Länder: Goldheide, Frostkamm, Flimmersand und Aschenland. Insgesamt neun Biotope, 386 Kreaturen, 274 Karten, davon 184 Innenräume, 80 Aufgaben, neun Hallen mit je einem Hüter, vier Meister, acht Wegkünste und der Rat der Hüter. Kämpfe, Binden mit Siegeln, Entwicklungen, Zustände, Rasthaus, Krämer, Chronik, Tagebuch, Tageszeit und Speichern laufen.
+Spielbar ist die ganze Geschichte: Grünwirr, Nebelmoor, Stufenland, Tieflicht und Splitterküste mit Finale und drei Enden, dazu vier vergessene Länder: Goldheide, Frostkamm, Flimmersand und Aschenland. Insgesamt neun Biotope, 390 Kreaturen (vier davon schlüpfen nur aus Eiern), 280 Karten, davon 186 Innenräume, 81 Aufgaben, neun Hallen mit je einem Hüter, vier Meister, acht Wegkünste und der Rat der Hüter. Kämpfe, Binden mit Siegeln, Entwicklungen, Zustände, Rasthaus, Krämer, Chronik, Tagebuch, Tageszeit und Speichern laufen.
 
 Die 330 Attacken, die Typentabelle, die Chroniktexte, die Dialoge und Ilvas Briefe liegen als JSON in `inhalte/`. Das Spiel liest sie über `js/00_inhalte.js`. **Nach jeder Änderung in `inhalte/` einmal `node tools/inhalte.js` ausführen**, sonst spielt das Spiel den alten Stand.
 
@@ -25,8 +25,9 @@ Die 330 Attacken, die Typentabelle, die Chroniktexte, die Dialoge und Ilvas Brie
 | `js/01_gfx.js` | Pixelraster, Farben, Formen |
 | `js/02_wesen_gfx.js` | Zeichnet alle Kreaturen aus Bauplänen (128 Punkte, im Kampf von hinten 192) |
 | `js/02b_formen.js`, `js/02c_wesen_neu.js` | Zeichenstift und die neun Starter in neuer Machart (vorn, hinten, Blinzeln, Glanzfarben), ersetzt für sie die Baupläne |
-| `js/03_daten_wesen.js` | Die 386 Kreaturen: Namen, Typen, Baupläne, Werte |
+| `js/03_daten_wesen.js` | Die Kreaturen 1 bis 386: Namen, Typen, Baupläne, Werte |
 | `js/04_daten_kampf.js` | Typen, Zustände, Lernlisten, Gegenstände, Formeln |
+| `js/04b_kueken.js`, `js/06e_kueken_bild.js` | Vier Vorstufen, die nur aus Eiern schlüpfen: Daten, Zeichnung und Gang, geprüft von `KU` |
 | `js/05_welt.js` | Karten, Figuren, Schilder des Anfangs |
 | `js/05a_…` bis `js/05j_…` | Alle weiteren Karten: Biotope, Seitenwege, Hallen, Städte und Dörfer, Innenräume. `js/05d_gebiete.js` baut sie zusammen |
 | `js/05b_bilder.js` | Bilder der Welt: weich geformter Boden, Wald aus großen Bäumen, Häuser, Zubehör, Figuren, Kampfhintergrund |

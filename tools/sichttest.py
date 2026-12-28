@@ -20,7 +20,7 @@ GRENZE = 0.5
 SELBST = 'das, was davor steht, ist das Ding selbst'
 ABSICHT = {
     'liegeriese 33,12': 'Das Rauschen: in der Krone. (Die Krone ist das Ding)',
-    'atem 13,7': SELBST, 'rueckgrat3 9,9': SELBST, 'haus_p 2,2': SELBST, 'haus_p 9,7': SELBST, 'hh_haus_i 1,10': SELBST, 'hh_haus_j 17,8': SELBST, 'hh_markthalle 11,7': SELBST, 'kaufhaus1 22,20': SELBST,
+    'atem 13,7': SELBST, 'nesthof 5,16': SELBST, 'nesthof 10,16': SELBST, 'nesthof 8,17': SELBST, 'rueckgrat3 9,9': SELBST, 'haus_p 2,2': SELBST, 'haus_p 9,7': SELBST, 'hh_haus_i 1,10': SELBST, 'hh_haus_j 17,8': SELBST, 'hh_markthalle 11,7': SELBST, 'kaufhaus1 22,20': SELBST,
     'atem 7,9': 'die Stufen sieht man, nur der Rand liegt davor', 'rueckgrat3 13,3': 'der Höhlenmund ist gemalt und offen', 'stille 14,19': 'das gemalte Tor ist selbst der Ausgang',
     'hg_haus_e 2,2': 'der Riese wird eigens gemalt und füllt das halbe Zimmer', 'hohenfrost 16,38': 'Fiene rennt ihre Runde durch das Tor und steht nur beim Betreten kurz darin',
     'knochental 7,5': 'liegt frei hinter dem Backenzahn, der Schädel darüber dunkelt es nur ab',
@@ -78,7 +78,7 @@ window.SICHT = (() => {
     const offen = P.slice(); while (offen.length) { const g = [offen.shift()]; for (let i = 0; i < g.length; i++) for (let j = offen.length - 1; j >= 0; j--) if (Math.abs(offen[j][0] - g[i][0]) + Math.abs(offen[j][1] - g[i][1]) === 1) g.push(...offen.splice(j, 1)); const m = g.map(p => p.join()).sort()[0]; g.sort((a, b) => b[1] - a[1] || a[0] - b[0]); const u = g.filter(p => p[1] === g[0][1]), [x, y] = u[u.length >> 1], T = g.length === 1 ? nah(x, y) : []; L.push({ art: art || 'Tat', name: tat, x, y, felder: g, teile: T, id: m }); }
   }
   function miss(o, k) {
-    const [sx, sy] = platz(k, o.x, o.y), s = W.s; Object.assign(s, { x: sx, y: sy, px: sx * TS, py: sy * TS, dir: 0, geht: 0 }); Object.assign(W.partner, { x: sx, y: sy, px: sx * TS, py: sy * TS });
+    const [sx, sy] = platz(k, o.x, o.y), s = W.s; Object.assign(s, { x: sx, y: sy, px: sx * TS, py: sy * TS, dir: 0, geht: 0 }); if (W.partner) Object.assign(W.partner, { x: sx, y: sy, px: sx * TS, py: sy * TS });
     const [kx, ky] = kamera(k), aus = { von: [sx, sy], anteil: {} }, wo = {}; let selbst = false, r;
     if (o.fig !== undefined) { wo.fig = o.fig; const f = W.fig[o.fig]; r = kasten2(f.px * 2 - 10, f.py * 2 - 26, 52, 60, kx, ky); selbst = true; } else if (o.ding !== undefined) { wo.ding = o.ding; r = [0, 0, B, H]; selbst = true; } else if (o.teile && o.teile.length) { wo.teile = o.teile; selbst = true; r = kasten2(Math.min(...o.teile.map(q => q.x)) - 2, Math.min(...o.teile.map(q => q.t)) - 2, Math.max(...o.teile.map(q => q.x + q.b.width)) - Math.min(...o.teile.map(q => q.x)) + 4, Math.max(...o.teile.map(q => q.t + q.b.height)) - Math.min(...o.teile.map(q => q.t)) + 4, kx, ky); }
     mal(); const zeiten = k.innen ? [['tag', 400]] : [['tag', 400], ['nacht', 1920]];
