@@ -74,8 +74,9 @@ let eier = null;
   function einSchritt() {
     const e = SP.eier; if (!e) return; const L = korb(), glut = L.length && glutDabei(); e.gang = (e.gang || 0) + 1;
     for (const q of L) {
-      const vor = stufeVon(q); q.s += 1 + (q.warm > 0 ? 1 : 0) + (glut && e.gang % 2 ? 1 : 0); if (q.warm > 0 && !--q.warm) q.kalt = 1;
+      const vor = stufeVon(q), unreif = q.s < q.soll; q.s += 1 + (q.warm > 0 ? 1 : 0) + (glut && e.gang % 2 ? 1 : 0); if (q.warm > 0 && !--q.warm) q.kalt = 1;
       const n = stufeVon(q); if (n > vor) { e.satz = 0; kurzmeldung(L.length > 1 ? WECHSEL[n].replace('Das Ei', 'Ein Ei') : WECHSEL[n]); klopfTon(n); } else if (q.kalt) { q.kalt = 0; kurzmeldung('Das Gericht ist kalt geworden. Das Ei nicht.'); }
+      if (unreif && q.s >= q.soll && W.karte.sgArten) kurzmeldung('Hier ist es dem Ei zu still. Es wartet.');
     }
     if (L.length && (e.satz = (e.satz || 0) + 1) > 140 && !zufall(60)) { const n = Math.max(...L.map(stufeVon)); e.satz = 0; kurzmeldung(SATZ[n][zufall(3)]); klopfTon(n); }
     const p = e.paar; if (p && p.ei && W.karte.id !== 'nesthof' && (p.wart = (p.wart || 0) + 1) === 400) kurzmeldung('Noch ein Zettel von Henna: „Es liegt immer noch da.“');      // ein einziges Mal, falls man den ersten verpasst hat
@@ -275,13 +276,14 @@ let eier = null;
 
   // ---------- Fenster: ein Ei ansehen ----------
   const ZUSTAND_SATZ = ['Es liegt da und denkt nach. Vielleicht auch nicht.', 'Es ist warm, und wenn du es ans Ohr hältst, ist jemand zu Hause.', 'Es wackelt. Nicht vor Kälte, eher vor Ungeduld.', 'Es klopft von innen. Zu spät, um es sich anders zu überlegen.'], HERKUNFT = { henna: 'Aus Ilvas Korb, von unter dem Tuch.', bo: 'Aus Bos Rucksack. Es hat ihn gedrückt.' };
-  const nochEtwa = (e) => { let n = 0; const g = glutDabei() ? 0.5 : 0; for (let r = e.soll - e.s, w = e.warm; r > 0; n++) r -= 1 + (w-- > 0 ? 1 : 0) + g;      // was wirklich noch zu gehen ist, Gericht und Glutkreatur eingerechnet
+  const wartet = (e) => e.s >= e.soll && !!W.karte.sgArten;
+  const nochEtwa = (e) => { if (wartet(e)) return 'Hier ist es ihm zu still. Es wartet bis zum Torhaus.'; let n = 0; const g = glutDabei() ? 0.5 : 0; for (let r = e.soll - e.s, w = e.warm; r > 0; n++) r -= 1 + (w-- > 0 ? 1 : 0) + g;      // was wirklich noch zu gehen ist, Gericht und Glutkreatur eingerechnet
     return n < 25 ? 'Gleich.' : 'Noch etwa ' + (n < 100 ? Math.ceil(n / 25) * 25 : Math.ceil(n / 50) * 50) + ' Schritte.'; };
   function ansehen(e) {
     return fenster({
       merk: 'eisehen', zeichne() {
         const n = stufeVon(e), g = glutDabei(); mb(holzGrund(3), 0, 0); mt('Ein Ei', 8, 3, { fett: true }); mb(pergament(180, 280, 62), 4, 17); mb(pergament(278, 280, 63), 97, 17); ctx.fillStyle = 'rgba(120,80,40,0.2)'; ctx.beginPath(); ctx.ellipse(49, 114, 30, 6, 0, 0, 7); ctx.fill(); eiMalen(e, 49, 117, 1); tx(ZUSTAND[n], 49, 125, { a: 'center', g: 8, fett: true, c: TINTE }); for (let q = 0; q < 4; q++) { ctx.fillStyle = q <= n ? '#d8743a' : 'rgba(112,70,40,0.25)'; ctx.beginPath(); ctx.ellipse(34 + q * 10, 142, 3, 3.8, 0, 0, 7); ctx.fill(); }
-        let y = 24; const Z = (t, o) => { for (const z of umbruch(t, 122, (o || {}).g || 7)) { tx(z, 105, y, Object.assign({ g: 7, c: TINTE }, o)); y += 9.4; } y += 3; }; Z(ZUSTAND_SATZ[n]); strich(105, y - 1, 122); y += 3; Z(nochEtwa(e), { fett: true }); Z(e.warm > 0 ? 'Das Gericht hält noch ' + e.warm + ' Schritte warm.' : 'Etwas Warmes daneben, und es geht schneller.', { c: TINTE2 }); if (g) Z(passend(wesenName(g), 50, 7) + ' wärmt mit. Jeder zweite Schritt zählt doppelt.', { c: '#a8402e' }); strich(105, y - 1, 122); y += 3; Z(e.von && e.von[0] === e.von[1] ? 'Beide Eltern sind ' + WESEN[e.von[0]].name + '.' : e.von ? 'Aus dem Nest von ' + WESEN[e.von[0]].name + ' und ' + WESEN[e.von[1]].name + '.' : HERKUNFT[e.art] || 'Aus einem Nest auf dem Hof.', { c: TINTE2 }); if (y < 138) Z(e.tipp ? 'Dein Tipp: ' + (SP.gesehen[e.tipp] ? WESEN[e.tipp].name : 'das ohne Namen') + '.' : 'Du hast noch nicht geraten.', { c: TINTE2 });
+        let y = 24; const Z = (t, o) => { for (const z of umbruch(t, 122, (o || {}).g || 7)) { tx(z, 105, y, Object.assign({ g: 7, c: TINTE }, o)); y += 9.4; } y += 3; }; Z(ZUSTAND_SATZ[n]); strich(105, y - 1, 122); y += 3; Z(nochEtwa(e), { fett: true }); if (!wartet(e)) Z(e.warm > 0 ? 'Das Gericht hält noch ' + e.warm + ' Schritte warm.' : 'Etwas Warmes daneben, und es geht schneller.', { c: TINTE2 }); if (g) Z(passend(wesenName(g), 50, 7) + ' wärmt mit. Jeder zweite Schritt zählt doppelt.', { c: '#a8402e' }); strich(105, y - 1, 122); y += 3; Z(e.von && e.von[0] === e.von[1] ? 'Beide Eltern sind ' + WESEN[e.von[0]].name + '.' : e.von ? 'Aus dem Nest von ' + WESEN[e.von[0]].name + ' und ' + WESEN[e.von[1]].name + '.' : HERKUNFT[e.art] || 'Aus einem Nest auf dem Hof.', { c: TINTE2 }); if (y < 138) Z(e.tipp ? 'Dein Tipp: ' + (SP.gesehen[e.tipp] ? WESEN[e.tipp].name : 'das ohne Namen') + '.' : 'Du hast noch nicht geraten.', { c: TINTE2 });
       }, tipp() { klick(); this.fertig(); }, taste(k) { if (k === 'a' || k === 'b') { klick(); this.fertig(); } },
     });
   }
