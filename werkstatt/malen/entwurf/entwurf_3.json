@@ -736,8 +736,8 @@
  {
   "nr": 165,
   "name": "Schwel",
-  "idee": "Ein Rauchkringel mit einem echten Loch in der Mitte und einem schüchternen Gesicht auf dem Rand.",
-  "umriss": "schwebender Ring mit Loch und Zipfelschwanz",
+  "idee": "Ein schüchternes Rauchwölkchen, das sich am liebsten hinter seinem eigenen Schweif versteckt.",
+  "umriss": "runde Wolke mit Flauschohren und langem Kringelschweif",
   "haltung": "schwebt schräg und zieht den Schweif ein",
   "farben": [
    "#F5A6A0",
@@ -745,8 +745,8 @@
    "#FFF5E8",
    "#2F9A9C"
   ],
-  "vorn": "Small floating creature shaped like a thick smoke ring with an open hole in the middle, like a fluffy donut. Facing left, tilted in the air, a shy face sits on the front of the ring and a wispy tail curls through the hole. Soft peach pink smoke with a mustard yellow rim, cream highlights, two tiny smoke paws held to its mouth. Big timid teal eyes glancing sideways.",
-  "hinten": "Smooth thick peach pink ring standing upright with one open round hole in the middle, golden yellow outer edge, soft cream highlights, one thin wispy cream smoke tail at the side.",
+  "vorn": "Small shy floating smoke cloud creature facing left, round fluffy peach pink body like a puffy cotton ball, two soft cloud tufts like ears, two tiny puffy paws pressed together under the chin. Broad mustard yellow fluffy smoke band around the neck like a scarf. A long soft smoky tail curls up behind the back, fading to cream at the tip. Chubby face with big timid teal eyes glancing sideways, small worried mouth.",
+  "hinten": "Small floating smoke cloud creature, round fluffy peach pink body like a puffy cotton ball, two soft cloud tufts like ears, mustard yellow fluffy smoke band around the neck, long soft smoky tail curling up, cream at the tip.",
   "hoehe": 56
  },
  {
@@ -768,8 +768,8 @@
  {
   "nr": 167,
   "name": "Miasmor",
-  "idee": "Der Rauchkringel ist zum Wolkenriesen gewachsen: ein stehender Ring mit großem Loch, der sich genervt die Ohren zuhält.",
-  "umriss": "riesiger Wolkenring mit freiem Loch und zwei Tatzen",
+  "idee": "Eine mürrische Wolke, so groß wie ein Haus. Wo sie sich niederlässt, wird es still und trüb.",
+  "umriss": "mächtiger Wolkenberg mit breiten Tatzen und hohem Rauchkamm",
   "haltung": "schwebt vorgebeugt, Tatzen an den Kopfseiten",
   "farben": [
    "#E07A86",
@@ -777,8 +777,8 @@
    "#FFF5E8",
    "#1F7F86"
   ],
-  "vorn": "Towering floating cloud creature shaped like one giant thick upright ring of billowing peach pink clouds, with a large open hole through its middle, the empty background visible inside, hole edged in mustard yellow. Facing left, a wide grumpy face sits on the upper left part of the ring, two big puffy cloud paws pressed against the sides of the face. Tall smoke swirl on top like a horn, curling wisp tail below. Annoyed teal eyes, wavy pressed mouth.",
-  "hinten": "Giant thick upright ring of billowing peach pink clouds with a large open hole in the middle, mustard yellow edge around the hole, tall smoke swirl on top, curling wisp tail below, floating.",
+  "vorn": "Towering floating cloud giant creature facing left, massive mountain shaped body of thick billowing peach pink clouds, darker rose at the bottom, no legs, fading into curling smoke swirls below. Two huge puffy cloud paws hanging heavy in front. Three broad mustard yellow smoke bands around neck and arms. Tall swept back smoke crest on the head like a wave, two thick drooping cream whiskers. Wide grumpy animal face with bright teal eyes and heavy brows.",
+  "hinten": "Towering floating cloud giant creature, massive mountain shaped body of thick billowing peach pink clouds, mustard yellow smoke bands around neck and arms, tall swept back smoke crest on the head, curling smoke swirls below.",
   "hoehe": 112
  },
  {

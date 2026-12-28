@@ -344,23 +344,23 @@
  {
   "nr": 302,
   "name": "Schneenas",
-  "idee": "Das Schneetierchen springt kopfüber in jede Wehe, während sein kleiner Mondschwanz oben leuchtet.",
-  "umriss": "hoher Bogen mit großen Ohren und Mondsichel als Schwanz",
+  "idee": "Eine kleine Schneespitzmaus, die vor Freude kopfüber in jede Schneewehe hüpft. Ihr buschiger Schweif leuchtet ihr den Weg.",
+  "umriss": "runder Hüpfer mit Riesenohren und hoch stehendem Buschschweif",
   "haltung": "Kopfsprung im hohen Bogen, Nase voran",
   "farben": [
    "#7F90EE",
    "#FFE36B",
    "#FF8FA8"
   ],
-  "vorn": "a small round snow shrew creature diving nose first in a high arc to the left, body curved like a rainbow, front paws tucked in, hind feet kicking up. Very big round leaf-shaped ears flying backward, one round glowing pink ball nose, short glowing yellow tail curved like a crescent moon at the highest point. Fluffy periwinkle blue fur, pale blue belly, eyes wide with joy, big excited smile.",
-  "hinten": "round periwinkle blue furry back with pale brush strokes, very long thick tail curling up into a big ring above the body, two big pointed ears, small paws, pale blue belly edge",
+  "vorn": "Small round snow shrew creature hopping happily to the left, all four little paws in the air. Chubby pear shaped body with fluffy periwinkle blue fur and pale blue belly, very big round leaf shaped ears with pink inside flying backward, short pointed muzzle with a small pink nose. Short thick bushy tail standing up behind, periwinkle blue at the root and glowing golden yellow at the tip. Big joyful dark eyes, excited open smile.",
+  "hinten": "Small round snow shrew creature hopping, chubby body with fluffy periwinkle blue fur, very big round leaf shaped ears, short thick bushy tail standing up, periwinkle blue at the root and glowing golden yellow at the tip.",
   "hoehe": 60
  },
  {
   "nr": 303,
   "name": "Polarfux",
   "idee": "Der lange Schwanz spannt sich jetzt als leuchtender Mondbogen von der Kruppe bis über den Kopf.",
-  "umriss": "Tier auf Stelzenbeinen unter großem Bogen",
+  "umriss": "schlanker Fuchs auf kräftigen Beinen, riesiger Leuchtschweif hoch erhoben",
   "haltung": "stolz stehend, eine Vorderpfote gehoben",
   "farben": [
    "#6C7FE6",
@@ -368,8 +368,8 @@
    "#FF8FA8",
    "#DCE6FF"
   ],
-  "vorn": "an elegant snow fox creature facing left, its own gigantic thick tail growing from the rump and arching forward over the whole back up to the head like a crescent moon, tail periwinkle blue at the root and glowing golden yellow toward the tip, periwinkle blue fur, pale blue belly, four long sturdy legs, one front paw lifted, two very tall leaf-shaped ears with pink inside, round pink nose, calm golden eyes, proud smile",
-  "hinten": "periwinkle blue fox back, gigantic thick tail rising from the rump and arching over the whole body like a crescent moon, glowing golden yellow toward the tip, two tall leaf-shaped ears, four sturdy legs",
+  "vorn": "Elegant snow fox creature standing proudly facing left on four long sturdy legs, all four clearly visible. Periwinkle blue fluffy fur, thick pale blue chest ruff, two very tall leaf shaped ears with pink inside, small pink nose. One gigantic bushy tail rises high behind it like a flowing curtain of northern lights, periwinkle blue at the root and glowing golden yellow toward the wide tip. Calm golden eyes, proud smile.",
+  "hinten": "Elegant snow fox creature on four long sturdy legs, periwinkle blue fluffy fur, two very tall leaf shaped ears, one gigantic bushy tail rising high like a flowing curtain, periwinkle blue at the root and glowing golden yellow toward the wide tip.",
   "hoehe": 106
  },
  {
@@ -453,7 +453,7 @@
   "nr": 309,
   "name": "Eisschemen",
   "idee": "Aus dem Atemwölkchen wird ein großer Schemen, dessen Schweif zu einer geschwungenen Eiskufe gefroren ist.",
-  "umriss": "Sichel mit großer Kopfspirale",
+  "umriss": "schwebender Geist mit Schneckenkopf und breitem Eisschweif",
   "haltung": "weit zurückgelehnt gleitend, Arme hinten",
   "farben": [
    "#4353BE",
@@ -461,8 +461,8 @@
    "#FFE86E",
    "#7F8FF0"
   ],
-  "vorn": "a large floating ghost creature facing left, smooth plump body curved like a crescent moon, big round indigo blue head with the back rolled into a large mint green spiral like a snail shell, lower body fading to pale mint and ending in one broad curved ice blade like a sled runner, two short pointed flipper arms swept back, wavy mint fin along the back, round pink cheeks, narrow glowing yellow eyes, mysterious smile",
-  "hinten": "smooth indigo blue crescent-shaped back with a wavy mint fin, big round head rolled into a large mint green spiral, two short pointed flipper arms, lower body fading into one curved mint ice blade, floating",
+  "vorn": "Large floating ghost creature facing left, smooth plump pear shaped body leaning forward, big round indigo blue head with the back rolled into a large mint green spiral like a snail shell. Lower body flows out behind into three wide pale mint ice ribbons with crystal edges. Two broad rounded flipper arms spread like wings, wavy mint fin along the back, round pink cheeks, glowing yellow eyes, mysterious smile.",
+  "hinten": "Large floating ghost creature, plump indigo blue body, back of the head rolled into a large mint green spiral like a snail shell, wavy mint fin along the back, lower body flowing out into three wide pale mint ice ribbons with crystal edges.",
   "hoehe": 104
  },
  {
