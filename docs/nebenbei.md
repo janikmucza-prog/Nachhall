@@ -293,3 +293,80 @@ Rechenspieler, je Art 50 bis 60 Läufe: alle fünf Arten nach 17 bis 18 (früh),
 
 ### Spielstand
 Alles in `SP.graben`, wird erst bei Bedarf angelegt, fehlende Felder gelten als leer. Prüfung: Abschnitt `GR` in `tools/schnelltest.py`.
+
+
+## Die Schonung (`js/05k_schonung.js`, `js/08o_schonung.js`)
+Drei große Karten, in denen niemand kämpft. Man lockt mit Beeren, wartet und bindet erst, wenn man willkommen ist. Alles freiwillig, ohne Uhr, ohne Rat der Hüter.
+
+### Weg und Besuch
+Terrassengärten, unterste Straße nach rechts: Torhaus (`sg_tor`), dahinter `schonung` (Bambuswald), rechts davon `stillwasser` (Moorsee, heißt im Spiel Stillsee, weil Stillwasser schon eine Attacke ist), nördlich `mooshang` (Hang mit Höhlen). Stillsee und Mooshang sind auch direkt verbunden. Der Weg in den Terrassengärten entsteht beim Laden in `05k`, die Karte selbst ist unverändert.
+
+Beim Wart Schlich kostet ein Besuch 300 Marken: 7 Gastsiegel und 6 Beeren im Korb. Beides gilt nur hier. Wer weniger hat, bekommt den kleinen Besuch umsonst: 3 Siegel, 3 Rubibeeren. Der Besuch endet, wenn man zu den Terrassen hinausgeht, wegfliegt oder ihn bei Schlich beendet. Im Torhaus und auf den drei Karten läuft er weiter, auch über Speichern und Laden. Wer mit übrigen Siegeln durch die Haustür geht, wird einmal gefragt. Eigene Beeren, die noch auf einem Stein liegen, wandern am Ende zurück in den Beutel. Ist das letzte Siegel weg, darf man bleiben und schauen. Der Begleiter wartet am Tor, geschwommen und gerufen wird hier nicht, Felsen bleiben liegen.
+
+### Locken
+A vor einem Lockstein (Zeichen `q`, Tat `sgStelle`): Beere wählen, aus dem Korb oder dem eigenen Beutel. Drei Schritte weg und still sein. Dann raschelt es im hohen Gras oder kräuselt sich das Wasser, und ein Gast geht zum Stein.
+
+| Was der Gast tut | Was man tut |
+|---|---|
+| frisst (etwa 3 bis 4,5 Sekunden am Stück) | näher gehen |
+| hebt den Kopf, zwei Töne, halbes Auge | noch einen halben Schritt lang Zeit |
+| schaut (gut 2 Sekunden), rotes Auge, Rand wird dunkel | stehen bleiben |
+| zuckt, Ausrufezeichen | abwarten. Beim zweiten Schreck läuft er weg. Drei ruhige Blicke hintereinander löschen den ersten |
+
+**Lärm** (`schrittLaut`): gehen 1, rennen 3, Wiese 0,8, hohes Gras 0,6, Moos am Hang 0,45. Er wird mit dem Abstand leiser und klingt beim Gast ab. Ab 2,2 schaut er sofort auf, ab 3,4 erschrickt er. Jeder Schritt malt einen Ring, so groß wie er laut ist. Wer kurz stehen bleibt, hockt sich von allein hin, dann wächst das Zutrauen schneller.
+
+| Karte | Eigene Regel |
+|---|---|
+| Schonung | Dürres Laub knackt (`laub`). Etwa alle 14 Sekunden klingelt der Klangbogen, danach deckt der Wind 5 Sekunden lang jeden Schritt zu, und niemand schaut auf |
+| Stillsee | Dunkle Bretter knarren (`bretter`). Über den langen Steg führt ein Weg nur über helle |
+| Mooshang | Steinstufen hallen: Der Hang sagt jeden Schritt noch einmal. Auf Moos nicht |
+
+**Eigenart** (`SCHLAG`, steht im Wartbuch, sobald der Gast einmal da war): Scheue fressen kürzer am Stück, Hellhörige hören jeden Schritt 1,6fach, Gemütliche fressen länger und hören schlechter, bei Neugierigen füllt sich der ganze Halm auch von weitem (bis 6,5 Felder), solange man hockt. Die sehr Seltenen fassen langsamer Zutrauen, bleiben dafür länger.
+
+**Der Halm** über dem Gast hat fünf Körner. Je näher man steht, desto mehr Körner sind möglich (direkt daneben alle fünf), und desto schneller füllen sie sich. Seine Lieblingsbeere hilft. Neben ihm A: Siegel hinhalten (5, 20, 40, 60, 80, 100 %, mit Lieblingsbeere 10 mehr, steht im Menü), aus der Hand füttern (ab drei Körnern), laufen lassen (voller Halm: ein kleines Geschenk, einmal je Art, und beim nächsten Mal fängt er mit zwei Körnern an), nur schauen.
+
+### Wer hier lebt
+Fett: läuft nirgends sonst wild herum. Herz: Lieblingsbeere. Stufe 20 bis 27, bei einem starken Team bis zu 10 mehr, nie über 36.
+
+| Karte | Art | Stufe | wann | Herz | frisst auch |
+|---|---|---|---|---|---|
+| Schonung | Tupfkitz | 20 bis 23 | am Tag | Wolbeere | Rubibeere, Mimbeere, Huibeere |
+| Schonung | **Schwingo** | 21 bis 24 | am Tag | Dunbeere | Brumbeere, Lumbeere |
+| Schonung | Eitel | 20 bis 23 | am Tag | Glubeere | Rubibeere, Fribeere, Glimbeere |
+| Schonung | **Bunthorn** | 22 bis 25 | am Tag, selten | Huibeere | Dunbeere, Glubeere |
+| Schonung | **Zwölfender** | 26 | immer, selten | Brumbeere | Wolbeere, Gambeere |
+| Schonung | Schuhu | 20 bis 21 | nachts | Lumbeere | Huibeere, Brumbeere, Fribeere |
+| Schonung | **Lampyr** | 20 bis 23 | nachts | Glimbeere | Rubibeere, Mimbeere, Glubeere |
+| Schonung | **Trödelast** | 24 bis 25 | nachts | Gambeere | Dunbeere, Lumbeere, Wolbeere |
+| Schonung | **Blütenfee** | 25 bis 26 | immer, sehr selten | Nixbeere | nichts |
+| Stillsee | Stakser | 20 bis 22 | am Tag | Lumbeere | Rubibeere, Huibeere |
+| Stillsee | Teichnadel | 20 bis 21 | am Tag | Mimbeere | Glimbeere, Glubeere, Wolbeere |
+| Stillsee | Teichkeim | 20 bis 23 | immer | Huibeere | Rubibeere, Wolbeere, Fribeere, Gambeere, Nixbeere |
+| Stillsee | Tupfquak | 20 bis 23 | immer | Fribeere | Mimbeere, Lumbeere, Brumbeere |
+| Stillsee | **Teichlord** | 23 bis 25 | am Tag, selten | Glubeere | Brumbeere |
+| Stillsee | **Quallux** | 21 bis 24 | immer, selten | Wolbeere | Huibeere, Gambeere, Dunbeere |
+| Stillsee | Fahl | 20 bis 23 | nachts | Gambeere | Glimbeere, Glubeere, Wolbeere |
+| Stillsee | **Stillmar** | 24 bis 26 | nachts | Glimbeere | Rubibeere, Nixbeere |
+| Stillsee | Nixengeist | 27 | immer, sehr selten | Dunbeere | nichts |
+| Mooshang | Flechtling | 20 bis 23 | immer | Wolbeere | Fribeere, Rubibeere |
+| Mooshang | Kriechhaus | 20 bis 21 | am Tag | Rubibeere | Huibeere, Mimbeere, Glubeere |
+| Mooshang | Dämmerpilz | 20 bis 22 | am Tag | Glimbeere | Gambeere, Lumbeere |
+| Mooshang | Runzel | 21 bis 24 | am Tag | Gambeere | Dunbeere, Mimbeere |
+| Mooshang | **Wurzelgnom** | 22 bis 25 | immer | Lumbeere | Brumbeere, Nixbeere |
+| Mooshang | **Altmoos** | 26 | immer, selten | Fribeere | Wolbeere, Dunbeere |
+| Mooshang | Munkel | 20 bis 22 | nachts | Mimbeere | Huibeere, Glubeere, Glimbeere |
+| Mooshang | **Glimmhut** | 24 bis 25 | nachts | Glubeere | Glimbeere, Gambeere |
+| Mooshang | **Uraltus** | 25 bis 26 | immer, sehr selten | Brumbeere | nichts |
+
+Arten, die es nur an der Angel gibt (`LAENDER` in `08l_angeln.js`), gehören nicht hierher: `AN` verlangt, dass jedes Land mindestens eine davon behält. Quallux beißt auch im Nebelmoor, dort bleiben Moorwatz und Moorunke.
+
+Zu jeder Beere kommt bei Tag und bei Nacht auf jeder Karte jemand. Einzige Ausnahme: Die Nixbeere lockt im Bambuswald nur die Blütenfee. Die sehr Seltenen kommen mit 14 %, nach jedem vergeblichen Warten mit 9 % mehr, höchstens 60 %.
+
+### Wartbuch, Ziele, Lohn
+Das Wartbuch (Beutel, Pult im Torhaus, Schlich) füllt sich mit allem, was man herausgefunden hat. Die Klappe im Ansitz und das Ohr am Hang verraten je Besuch eine Lieblingsbeere. Acht kleine Ziele zählen von allein mit, den Lohn gibt es bei Schlich: Ruhig, Hand, Wind, Steg, Hall, Nacht, Sechs, Frei. Nach vier Zielen die Filzsohlen (rennen ist so leise wie gehen), nach acht das Falterglas (draußen öffnen, nur zum Freuen).
+
+### Spielstand
+`SP.schonung = { besuch: { siegel, korb, da } oder null, liegt: [[Karte, x, y, Sorte, 1 wenn aus dem eigenen Beutel]], buch: { Art: { n, b, lieb, hand, freund, gebunden } }, ziele, lohn, hinweis, tipp, gruss, geduld, besuche, zuletzt }`, dazu `SP.flags.sg_gast` nur während eines Besuchs. Alles fehlt in alten Ständen und wird beim ersten Gebrauch ergänzt (`stand`). Gäste selbst stehen nur in `W.sg`, sie werden nicht gespeichert.
+
+### Prüfen
+`python3 tools/schnelltest.py SG` spielt einen ganzen Besuch mit Tasten: anmelden, locken, warten, binden, erschrecken, laden, Steg, Hall, hinausgehen, kleiner Besuch, Hand, Lohn, Wartbuch.
