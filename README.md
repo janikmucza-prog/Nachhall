@@ -24,11 +24,13 @@ Die 330 Attacken, die Typentabelle, die Chroniktexte, die Dialoge und Ilvas Brie
 | `js/00_inhalte.js` | Erzeugt aus `inhalte/*.json`, nicht von Hand ändern |
 | `js/01_gfx.js` | Pixelraster, Farben, Formen |
 | `js/02_wesen_gfx.js` | Zeichnet alle Kreaturen aus Bauplänen (128 Punkte, im Kampf von hinten 192) |
+| `js/02b_formen.js`, `js/02c_wesen_neu.js` | Zeichenstift und die neun Starter in neuer Machart (vorn, hinten, Blinzeln, Glanzfarben), ersetzt für sie die Baupläne |
 | `js/03_daten_wesen.js` | Die 386 Kreaturen: Namen, Typen, Baupläne, Werte |
 | `js/04_daten_kampf.js` | Typen, Zustände, Lernlisten, Gegenstände, Formeln |
 | `js/05_welt.js` | Karten, Figuren, Schilder des Anfangs |
 | `js/05a_…` bis `js/05j_…` | Alle weiteren Karten: Biotope, Seitenwege, Hallen, Städte und Dörfer, Innenräume. `js/05d_gebiete.js` baut sie zusammen |
 | `js/05b_bilder.js` | Bilder der Welt: weich geformter Boden, Wald aus großen Bäumen, Häuser, Zubehör, Figuren, Kampfhintergrund |
+| `js/05b_figuren.js` | Menschen im Spiel in voller Feinheit: Frisuren, Kleider, Hüte, Bärte. Die Tabelle oben in der Datei sagt, wer was trägt |
 | `js/06_spiel.js` | Ablauf: Welt, Menüs, Speichern, Ton |
 | `js/07_kampf.js` | Kampf: alle Bausteine der Attacken, Zustände, Felder, Animationen |
 | `js/08_…` bis `js/08m_…` | Geschichte, Aufgaben, Rätsel und Bilder der Biotope, Hallen und Orte. Welche Datei wozu gehört, steht in `docs/biotope.md` und `docs/hallen.md` |

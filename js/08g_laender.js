@@ -37,8 +37,9 @@ Object.assign(EREIGNIS, {
     s.px = s.x * TS; s.py = s.y * TS; Object.assign(W.partner, { x: s.x, y: s.y, px: s.px, py: s.py }); ton(84, 0.25, 'triangle', 0.08);
     await sag('Geschafft! Das Seil bleibt hängen. ' + wesenName(wer) + ' tut so, als wäre das gar nicht hoch gewesen.');
   },
+  // Im eigenen Laden (Karte kraemer_*) kauft er auch an und hat Saatgut, wie jeder Krämer. Am Stand verkauft er nur.
   // Wer etwas verkauft: fn 'laden' und dazu laden: ['item', ...], optional text (Begruessung)
-  async laden(f) { await handel((f.laden || ['heiltee']).filter(id => ITEMS[id]), f.name || 'Händler', f.text || 'Schau dich um. Anfassen ist erlaubt, Ablecken nicht.', 'Komm wieder, bevor alles weg ist.'); },
+  async laden(f) { if (/^kraemer_/.test(W.karte.id)) return EREIGNIS.kraemer(f); await handel((f.laden || ['heiltee']).filter(id => ITEMS[id]), f.name || 'Händler', f.text || 'Schau dich um. Anfassen ist erlaubt, Ablecken nicht.', 'Komm wieder, bevor alles weg ist.'); },
   // Grenzschilder der vergessenen Laender. Ein Land darf sie in seinem 08i ueberschreiben.
   async heideZu() { await sag('Ein Schild: „Ende der Karte. Dahinter ist nichts. Gezeichnet: niemand.“'); await sag('Das Nichts riecht nach frischem Brot. Darunter steht klein: „Eintritt ins Nichts nur mit Wimmelzeichen.“'); },
   async frostZu() { await sag('Ein vereistes Schild: „Hier ist kein Weg. Der Schnee gehört niemandem.“'); await sag('Jemand hat dazugekratzt: „Wer oben nicht stehen kann, rutscht unten weiter. Erst das Standzeichen, dann der Schnee.“'); },

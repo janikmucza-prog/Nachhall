@@ -93,7 +93,9 @@ function wahl(opts, o) {
   const w = o.w || Math.max(...opts.map(t => breite(String(t.text || t), 8))) * sp + 22 * sp, zeilen = Math.min(sicht, Math.ceil(opts.length / sp)), h = zeilen * zh + 10, x = o.x !== undefined ? o.x : 240 - w - 2, y = o.y !== undefined ? o.y : 114 - h;
   return fenster({
     merk: o.merk,
-    zeichne() { kasten(x, y, w, h, o); if (o.titel) tx(o.titel, x + 6, y - 9, { g: 7, c: '#fff', schatten: '#2a2438' }); for (let k = 0; k < zeilen * sp; k++) { const n = ab * sp + k; if (n >= opts.length) break; const cx0 = x + 6 + (k % sp) * ((w - 8) / sp), cy0 = y + 6 + Math.floor(k / sp) * zh, e = opts[n]; if (n === i) { ctx.fillStyle = '#c85040'; ctx.fillRect(cx0, cy0 + 1, 2, 5); ctx.fillRect(cx0 + 2, cy0 + 2, 1, 3); ctx.fillRect(cx0 + 3, cy0 + 3, 1, 1); } tx(String(e.text || e), cx0 + 7, cy0 - 1, { c: e.grau ? '#9a94a8' : '#2a2438' }); if (e.rechts) tx(e.rechts, x + w - 6, cy0 - 1, { a: 'right', c: '#6a5a4a', g: 7 }); } if (o.info) o.info(i); },
+    zeichne() { kasten(x, y, w, h, o); if (o.titel) tx(o.titel, x + 6, y - 9, { g: 7, c: '#fff', schatten: '#2a2438' }); for (let k = 0; k < zeilen * sp; k++) { const n = ab * sp + k; if (n >= opts.length) break; const cx0 = x + 6 + (k % sp) * ((w - 8) / sp), cy0 = y + 6 + Math.floor(k / sp) * zh, e = opts[n]; if (n === i) { ctx.fillStyle = '#c85040'; ctx.fillRect(cx0, cy0 + 1, 2, 5); ctx.fillRect(cx0 + 2, cy0 + 2, 1, 3); ctx.fillRect(cx0 + 3, cy0 + 3, 1, 1); } tx(String(e.text || e), cx0 + 7, cy0 - 1, { c: e.grau ? '#9a94a8' : '#2a2438' }); if (e.rechts) tx(e.rechts, x + w - 6, cy0 - 1, { a: 'right', c: '#6a5a4a', g: 7 }); }
+      ctx.fillStyle = '#c85040'; for (let q = 0; q < 3; q++) { if (ab > 0) ctx.fillRect(x + w / 2 - q - 0.5, y + 2.5 + q, 2 * q + 1, 1); if ((ab + zeilen) * sp < opts.length) ctx.fillRect(x + w / 2 - q - 0.5, y + h - 3.5 - q, 2 * q + 1, 1); }      // oben oder unten geht es weiter
+      if (o.info) o.info(i); },
     zeiger() { return i; },
     tipp(px, py) {
       const bw = (w - 8) / sp;
@@ -323,7 +325,7 @@ function ansprechen() {
   if (c === 'S' && k.schilder && k.schilder[pos]) return ereignis(() => sag(k.schilder[pos]));
   if (c === 'K') return ereignis(() => sag(k.ranken || 'Dichte Ranken.'));
   if (c === 'T') { const it = (k.items || []).find(i => i.x === x && i.y === y); if (it) return ereignis(async () => { ton(79, 0.2, 'square', 0.05); await sag(it.text); gib(it.item, it.n); SP.flags[it.flag] = 1; if (it.item === 'brief') SP.briefe++; k.z[y][x] = '.'; k.neu = true; await sag(ITEMS[it.item].name + ' eingesteckt.'); }); }
-  if (c === 'E') { const b = (k.briefe || []).find(i => i.x === x && i.y === y); if (b) return ereignis(async () => { ton(79, 0.2, 'square', 0.05); await sag('Ein Zettel in Ilvas Handschrift.'); await zeigeBrief(b.nr); if (!SP.post.includes(b.nr)) SP.post.push(b.nr); k.z[y][x] = b.unter; k.neu = true; await sag('Brief ' + SP.post.length + ' von ' + INHALT.briefe.length + ' eingesteckt. Du findest ihn im Menü unter Briefe.'); }); }
+  if (c === 'E') { const b = (k.briefe || []).find(i => i.x === x && i.y === y); if (b) return ereignis(async () => { ton(79, 0.2, 'square', 0.05); await sag('Ein Zettel in Ilvas Handschrift.'); await zeigeBrief(b.nr); if (!SP.post.includes(b.nr)) SP.post.push(b.nr); k.z[y][x] = b.unter; k.neu = true; await sag('Brief ' + SP.post.length + ' von ' + INHALT.briefe.length + ' eingesteckt. Du findest ihn im Tagebuch unter Briefe.'); }); }
   if (c === 'o' && k.koerbe) return ereignis(() => EREIGNIS.korb(k.koerbe[pos]));
   if (c === 'P' || c === 'Q') return ereignis(() => EREIGNIS.pflanze(x));
   if (c === 'b') return ereignis(() => sag('Weich. Aber jetzt ist keine Zeit zum Schlafen.'));
@@ -332,7 +334,7 @@ function ansprechen() {
 
 const EREIGNIS = {
   async mama() { await rede(['Da bist du ja. Du siehst müde aus.', 'Setz dich kurz. So. Jetzt geht es allen wieder gut.'], 'Mama'); heileTeam(); ton(72, 0.3, 'triangle', 0.08); if (!SP.flags.starter) await rede('Ilva ist im Dorf! Ihr Zelt steht im Osten. Sie wollte dich sehen.', 'Mama'); },
-  async wacheWurzelheim() { await rede(['Ohne Kreatur in den Farn? Kommt nicht in Frage.', 'Geh zu Ilva. Ihr Zelt steht dort drüben.'], 'Torwächter'); },
+  async wacheWurzelheim() { if (Math.abs(W.s.y - 18) > 3) await sag('Vom Südtor her pfeift jemand quer durchs ganze Dorf.'); await rede(['Ohne Kreatur in den Farn? Kommt nicht in Frage.', 'Geh zu Ilva. Ihr Zelt steht dort drüben.'], 'Torwächter'); },
   async ilva() {
     if (!SP.flags.starter) return rede(['Ah! Du bist… Moment, ich hab es aufgeschrieben. Irgendwo.', 'Egal. In den drei Körben sitzen drei Kreaturen. Eine davon möchte mit dir gehen.', 'Schau in die Körbe. Und tritt nicht auf meine Notizen.'], 'Ilva');
     if (!SP.flags.boKampf) return rede('Bo scharrt schon mit den Füßen. Sprich mit ihm.', 'Ilva');

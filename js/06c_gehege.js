@@ -71,19 +71,20 @@ function mengenWahl(titel, max, preis, was) {
     tipp(px, py) { if (py >= 60 && py < 84) { const t = K4.find(([, x]) => px >= x - 1 && px < x + 23); if (t) return dazu(t[0]); } if (py >= 84 && py < 108 && px > 50 && px < 190) { klick(); return this.fertig(n); } if (py < 42 || py > 110) this.fertig(0); },
     taste(k) { if (k === 'up') dazu(1); else if (k === 'down') dazu(-1); else if (k === 'right') dazu(10); else if (k === 'left') dazu(-10); else if (k === 'a') { klick(); this.fertig(n); } else if (k === 'b') this.fertig(0); } });
 }
-EREIGNIS.kraemer = async function () {
-  await rede(HAUSGRUSS[W.karte.id] || 'Siegel, Tee und Sud. Was darf es sein?', 'Krämer'); const info = (id, n) => { kasten(0, 116, 240, 44); umbruch(ITEMS[id].text, 222).slice(0, 2).forEach((z, q) => tx(z, 9, 121 + q * 11)); tx('Im Beutel: ' + (SP.beutel[id] || 0), 9, 146, { g: 7, c: '#6a5a4a' }); };
+// Der Kraemer kauft auch an. f.laden: feste Waren (die Kraemer der vier spaeten Laender), dazu f.name, f.text (Begruessung) und f.tschuess
+EREIGNIS.kraemer = async function (f) {
+  const eigen = f && f.laden, wer = eigen && f.name || 'Krämer'; await rede(eigen && f.text || HAUSGRUSS[W.karte.id] || 'Siegel, Tee und Sud. Was darf es sein?', wer); const info = (id, n) => { kasten(0, 116, 240, 44); umbruch(ITEMS[id].text, 222).slice(0, 2).forEach((z, q) => tx(z, 9, 121 + q * 11)); tx('Im Beutel: ' + (SP.beutel[id] || 0), 9, 146, { g: 7, c: '#6a5a4a' }); };
   for (let was = 0; ;) {
     was = await wahl(['Kaufen', 'Verkaufen', 'Auf Wiedersehen'], { x: 126, y: 60, w: 110, zh: 14, start: was, titel: 'Geld: ' + SP.geld + ' M' }); if (was < 0 || was > 1) break;
     for (let i = 0; ;) {
-      const waren = ['siegel', 'heiltee', 'kraeutersud', 'klartee', 'weckwurz']; if (SP.zeichen.length) waren.splice(1, 0, 'silbersiegel'); if (SP.flags.stufen_da) waren.splice(waren.indexOf('kraeutersud') + 1, 0, 'starksud'); if (SP.flags.tief_da) waren.splice(2, 0, 'goldsiegel'); if (SP.flags.stufen_da) waren.push('glutkern', 'flutperle', 'lichtsplitter', 'frostkristall');
-      const L = was ? Object.keys(ITEMS).filter(id => SP.beutel[id] && ITEMS[id].preis) : waren, preis = (id) => was ? Math.floor(ITEMS[id].preis / 2) : ITEMS[id].preis; if (!L.length) { await rede('Du hast nichts dabei, was ich brauchen könnte.', 'Krämer'); break; }
+      let waren = ['siegel', 'heiltee', 'kraeutersud', 'klartee', 'weckwurz']; if (SP.zeichen.length) waren.splice(1, 0, 'silbersiegel'); if (SP.flags.stufen_da) waren.splice(waren.indexOf('kraeutersud') + 1, 0, 'starksud'); if (SP.flags.tief_da) waren.splice(2, 0, 'goldsiegel'); if (SP.flags.stufen_da) waren.push('glutkern', 'flutperle', 'lichtsplitter', 'frostkristall'); if (eigen) waren = eigen.filter(id => ITEMS[id]);
+      const L = was ? Object.keys(ITEMS).filter(id => SP.beutel[id] && ITEMS[id].preis) : waren, preis = (id) => was ? Math.floor(ITEMS[id].preis / 2) : ITEMS[id].preis; if (!L.length) { await rede('Du hast nichts dabei, was ich brauchen könnte.', wer); break; }
       i = await wahl(L.map(id => ({ text: ITEMS[id].name, rechts: preis(id) + ' M' })).concat([{ text: 'Zurück' }]), { x: 96, y: 10, w: 140, start: Math.min(i, L.length), titel: (was ? 'Verkaufen' : 'Kaufen') + '   Geld: ' + SP.geld + ' M', info(n) { if (L[n]) info(L[n]); } }); if (i < 0 || i >= L.length) break;
-      const id = L[i], p = preis(id), max = was ? SP.beutel[id] : Math.min(99, Math.floor(SP.geld / p)); if (max < 1) { await rede('Dafür reicht dein Geld nicht.', 'Krämer'); continue; }
-      const n = max > 1 ? await mengenWahl(ITEMS[id].name, max, p, was ? 'Verkaufen' : 'Kaufen') : (await frage(ITEMS[id].name + ' für ' + p + ' Marken ' + (was ? 'verkaufen?' : 'kaufen?'), 'Krämer')) ? 1 : 0; if (!n) continue; SP.geld += was ? n * p : -n * p; gib(id, was ? -n : n); ton(84, 0.08, 'square', 0.05); await pause(4); ton(88, 0.12, 'square', 0.05);
+      const id = L[i], p = preis(id), max = was ? SP.beutel[id] : Math.min(99, Math.floor(SP.geld / p)); if (max < 1) { await rede('Dafür reicht dein Geld nicht.', wer); continue; }
+      const n = max > 1 ? await mengenWahl(ITEMS[id].name, max, p, was ? 'Verkaufen' : 'Kaufen') : (await frage(ITEMS[id].name + ' für ' + p + ' Marken ' + (was ? 'verkaufen?' : 'kaufen?'), wer)) ? 1 : 0; if (!n) continue; SP.geld += was ? n * p : -n * p; gib(id, was ? -n : n); ton(84, 0.08, 'square', 0.05); await pause(4); ton(88, 0.12, 'square', 0.05);
     }
   }
-  await rede('Beehre mich bald wieder.', 'Krämer');
+  await rede(eigen && f.tschuess || 'Beehre mich bald wieder.', wer);
 };
 
 // ---------- Funde, die eine Kreatur sich erinnern lassen ----------

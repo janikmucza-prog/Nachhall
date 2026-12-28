@@ -361,4 +361,4 @@ Object.assign(LOOK, { wieke: { haar: '#e8c070', hemd: '#4a94b8', hose: '#f0e4c8'
   };
 }
 // Anmeldung der Halle: Menü, Tagebuch, Karte und Rat der Hüter zählen sie damit von allein mit
-ZEICHEN.push({ name: 'Böenzeichen', biotop: 'Goldheide', bild: 'heide', wer: 'Wieke Flaute', look: 'wieke', ort: 'Großwinden', karte: 'grosswinden', wo: 'In Großwinden dreht sich die große Mühle. Ganz oben wartet Wieke Flaute auf Wind.', ratText: 'Hier oben ist endlich Gegenwind. Ich habe meinen Hut an dir festgebunden. Stört dich nicht, oder?' });
+ZEICHEN.push({ name: 'Böenzeichen', biotop: 'Goldheide', bild: 'heide', wer: 'Wieke Flaute', look: 'wieke', ort: 'Großwinden', karte: 'grosswinden', wo: 'In Großwinden steht die Drehmühle. Ganz oben wartet Wieke Flaute auf Wind.', ratText: 'Hier oben ist endlich Gegenwind. Ich habe meinen Hut an dir festgebunden. Stört dich nicht, oder?' });

@@ -8,7 +8,7 @@ Links die Karte, oben die Reiter der Länder. Rechts liegt immer genau eine Seit
 
 | Seite | Inhalt |
 |---|---|
-| `liste` | Ziel der Geschichte, der gemerkte Weg, die verfolgte Aufgabe, alle offenen Aufgaben, weitere Ziele, Neue Aufgaben, Erledigt. Rotes Kästchen vor dem Ort: liegt auf dem gezeigten Blatt. Sonst steht das Land davor |
+| `liste` | Ziel der Geschichte, der gemerkte Weg, die verfolgte Aufgabe, alle offenen Aufgaben, weitere Ziele, Neue Aufgaben, Erledigt. Rotes Kästchen vor dem Ort: liegt auf dem gezeigten Blatt. Sonst steht das Land davor, wenn beides in die Zeile passt. Das Ziel steht bis sechs Zeilen ganz da, längere nach fünf mit Punkten (Antippen zeigt alles). Ein Ort, den das Ziel oder eine angenommene Aufgabe beim Namen nennt, heißt auch ungesehen so (`genannt`), alle anderen bleiben „? ? ?“ |
 | `text` | Eine Aufgabe oder ein Ziel ganz. Die Karte springt an den Ort. Knöpfe: Zum Ort, Stern (verfolgen), zurück |
 | `ort` | Möglichkeiten am gewählten Ort: Hinfliegen, Weg zeigen, Was gibt es hier, Zurück. Auf der Welt: Blatt öffnen, Zurück |
 | `info` | Wesen, Häuser und was dort zu tun ist |
@@ -30,7 +30,7 @@ Das Tagebuch behält Ziel, Seiten, Revanche und Briefe. Sein Reiter Aufgaben zei
 
 Ein Rätsel, das sich zurückstellt, gilt als offen, sobald man auf beiden Seiten schon war. Es kostet so viel wie drei Karten, und zwar gleich viel, ob man davor steht oder erst hinkommt. Sonst wählt jede der beiden Karten einen anderen Weg, und der Pfeil läuft im Kreis. Auf dem Blatt steht dann statt des nächsten Orts, was dort zu tun ist („Noch 7 Karten. Im Gezeitenbecken drehst du wieder an den Rädern.“). Steht man auf der Karte und der Ausgang ist gerade nicht zu erreichen, ist der Pfeil blass, und derselbe Satz erscheint einmal am unteren Rand.
 
-Das gemerkte Ziel ist `SP.wegziel`. Draußen zeigt ein roter Pfeil auf den nächsten Ausgang (`wegSchritt`), am Bildrand oder direkt davor. Er verschwindet ein Feld vor dem Ausgang, in Menüs, bei Gesprächen, bei der Ankunft und mit „Weg ausblenden“. Fehlt das Feld im Spielstand, gibt es keinen Pfeil.
+Das gemerkte Ziel ist `SP.wegziel`. Draußen zeigt ein roter Pfeil auf den nächsten Ausgang (`wegSchritt`), am Bildrand oder direkt davor. Vor Leuten und ihren Zeichen wird er blass. Er verschwindet ein Feld vor dem Ausgang, in Menüs, bei Gesprächen, bei der Ankunft und mit „Weg ausblenden“. Fehlt das Feld im Spielstand, gibt es keinen Pfeil.
 
 Drei Listen muss kennen, wer Karten baut:
 
@@ -42,6 +42,6 @@ Ortsnamen stehen in allen gerechneten Sätzen ungebeugt nach einem Doppelpunkt (
 
 ## Prüfen
 
-`python3 tools/schnelltest.py MA X I`. `MA` rechnet `WEG_RIEGEL` an den Karten nach und sucht 485 Wege. Dann lädt es jede Karte an jeder Ankunftsstelle, fragt den Pfeil nach jedem Ziel und folgt ihm bis dorthin (gut 20000 Ketten an zwei Spielständen): keine Karte darf zweimal vorkommen, der Pfeil darf nicht verschwinden, und wo ein Ausgang nicht zu erreichen ist, muss ein Satz dazu dastehen. Außerdem tippt es jeden Ort an drei Spielständen an, misst jeden Satz, jede Seite „Was gibt es hier“ und jeden Aufgabentext gegen die Breite des Blatts, fliegt einmal und läuft einmal dem Pfeil nach bis zum Ziel.
+`python3 tools/schnelltest.py MA X I`. `MA` rechnet `WEG_RIEGEL` an den Karten nach und sucht 485 Wege. Dann lädt es jede Karte an jeder Ankunftsstelle, fragt den Pfeil nach jedem Ziel und folgt ihm bis dorthin (gut 20000 Ketten an zwei Spielständen): keine Karte darf zweimal vorkommen, der Pfeil darf nicht verschwinden, und wo ein Ausgang nicht zu erreichen ist, muss ein Satz dazu dastehen. Außerdem tippt es jeden Ort an drei Spielständen an, misst jeden Satz, jede Seite „Was gibt es hier“ und jeden Aufgabentext gegen die Breite des Blatts, fliegt einmal und läuft einmal dem Pfeil nach bis zum Ziel. Keine Ortszeile unter einer Aufgabe darf abgeschnitten sein. Dazu kommen die Namen: keine zwei Leute mit gleichem Namen in einer Stadt, Empfänger heißen im Aufgabentext wie über ihrem Kopf.
 
 `python3 tools/fingertest.py --karte` öffnet das Blatt in zehn Fenstergrößen mit und ohne Kreuz, sucht nach verdeckten Stellen und blättert, verfolgt und geht zurück mit echten Tipps. Ohne `--karte` läuft danach der übrige Fingertest.

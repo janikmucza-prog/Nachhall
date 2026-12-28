@@ -741,7 +741,7 @@ const INHALT = {
     {"ort":"Farnpfad","figur":"Kichernder Junge","name":"Kichererbse","text":["Ich bringe dem Plappel gerade das Husten meines Lehrers bei. Morgen wird es lustig."]},
     {"ort":"Farnpfad","figur":"Verwirrter Holzfäller","name":"Holzfäller","text":["Eben rief jemand aus dem Farn: Feierabend!","Ich packe meine Axt ein, da lacht oben ein Plappel. Mein Rücken hat sich umsonst gefreut."]},
     {"ort":"Farnpfad","figur":"Spaziergänger mit Stock","name":"Opa Stock","text":["Die Farne stehen hüfthoch. Schau genau hin, manche Kreaturen zeigen sich erst kurz vor deinen Stiefeln."]},
-    {"ort":"Farnpfad","figur":"Mädchen mit Lupe","name":"Lupenkind","text":["Dieses Raupert frisst seit einer Stunde eine Landkarte ins Blatt.","Wenn es fertig ist, sehe ich endlich, wo Lianenfurt liegt."]},
+    {"ort":"Farnpfad","figur":"Mädchen mit Lupe","name":"Spurenkind","text":["Dieses Raupert frisst seit einer Stunde eine Landkarte ins Blatt.","Wenn es fertig ist, sehe ich endlich, wo Lianenfurt liegt."]},
     {"ort":"Farnpfad","figur":"Erfahrener Waldläufer","name":"Waldläufer","text":["Falls dein Gehege bald voll wird, keine Sorge.","Überzählige Kreaturen landen sicher dort, sobald du ein neues Siegel erfolgreich einsetzt.","Im Rasthaus kannst du jederzeit durchtauschen."]},
     {"ort":"Farnpfad","figur":"Müder Bote","text":["Drei Taschen voller Briefe von Ilva. Auf jedem zweiten prangt ein schief gezeichneter Hut."]},
     {"ort":"Farnpfad","figur":"Stolzer Anfänger","name":"Anfänger","text":["Mein allererstes Siegel hat sofort gesessen!","Mein Knospel schläft jetzt zusammengerollt in meiner Jackentasche. Nur beim Niesen piekst es etwas."]},

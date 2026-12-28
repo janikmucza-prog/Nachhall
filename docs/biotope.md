@@ -5,7 +5,7 @@ Regel: Jedes Biotop bekommt sechs bis sieben Zonen und einen besonderen Ort mit 
 | Biotop | Zonen | Besonderer Ort | Rätsel | Was man dort erfährt | Stand |
 | --- | --- | --- | --- | --- | --- |
 | Grünwirr | Farnpfad, Moosgarten, Flussaue, Dickichtweg, Rankenpfad, Tempelhain | Tempel der Gesichter, drei Etagen | Kinderreim, Pflanzen | Jemand hat den Tempel aus allen Karten radiert | gebaut |
-| Nebelmoor | Irrweg, Stelzenried, Schilfsee, Altried, Torfstich, Moorlager | Versunkener Glockenturm, drei Etagen abwärts | Laternen, Klang der vier Glocken | Hier stehen die Namen, die bewahrt werden sollten, auch der eigene | gebaut |
+| Nebelmoor | Irrweg, Stelzenried, Schilfsee, Altried, Torfstich, Leisenlager | Versunkener Glockenturm, drei Etagen abwärts | Laternen, Klang der vier Glocken | Hier stehen die Namen, die bewahrt werden sollten, auch der eigene | gebaut |
 | Stufenland | Nebeltreppe, Terrassengärten, Spiegelhof, Windgrat, Drehscheibenhof, Leisenarchiv, Gipfeldorf | Tempel auf dem Rückgrat, drei Etagen aufwärts | Spiegel und Lichtstrahl, Wind, Drehscheibe, Trittsteine | Der Berg ist der zweite Schläfer und wartet seit tausend Jahren auf eine Pointe | gebaut |
 | Tieflicht | Tropfsteintor, Pilzgarten, Kristallhalle, Echogrotte, Unterfluss, Schwarzer See, Die Stille | Das Schlafzimmer, drei Räume | Melodie nachspielen, Echo als Licht, Strömung, Traumtüren | Der dritte Schläfer hält die Luft an, damit er nichts verrät | gebaut |
 | Splitterküste | Klippenweg, Fundhafen, Gezeitenbecken, Inselkette, Leuchtturmfels, Wrackbucht, Kritzklippe | Das Wrack der Zusage, drei Decks, danach der Leuchtturm | Ebbe und Flut, Spiegelsplitter, Schlagseite | Die letzte Seite ist in der eigenen Handschrift | gebaut |

@@ -47,7 +47,7 @@ function sammelText(q) { const o = sammelOrte(q), offen = o && nochOffen(o[1].ma
 function aufgabeVorbereiten(q) { q.bereit = 1; q.fertig = () => sammelZahl(q) === q.dinge.length; if (!q.ort) q.ort = () => (q.dinge.find((_, i) => !fl('s_' + q.id + i)) || [q.geber[0]])[0]; q.liste = q.text; q.text = () => q.fertig() ? 'Alles gefunden! Bring es zurück: ' + geberName(q) + ', ' + KARTEN[q.geber[0]].titel + '.' : sammelText(q); }
 for (const q of AUFGABEN) if (q.dinge) aufgabeVorbereiten(q);
 const qStand = (q) => SP.flags['q_' + q.id] || 0, qText = (q) => typeof q.text === 'function' ? q.text() : q.text, qZiel = (q) => q.an || q.geber;
-function geberName(q) { return (KARTEN[q.geber[0]].figuren.find(f => f.id === q.geber[1]) || {}).name || ''; }
+function geberName(q) { return (fl('moor_fertig') && MOOR_NAME[q.geber[1]]) || (KARTEN[q.geber[0]].figuren.find(f => f.id === q.geber[1]) || {}).name || ''; }
 function qOrt(q) { return q.fertig() ? qZiel(q)[0] : q.ort ? q.ort() : null; }
 function verfolgteAufgabe() { const q = AUFGABEN.find(a => a.id === SP.flags.verfolgt); return q && qStand(q) === 1 ? q : null; }
 // Wer gerade etwas zu vergeben oder abzunehmen hat, steht immer an seinem Platz

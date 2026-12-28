@@ -64,7 +64,7 @@ const KARTEN = {
       '#.*....===..............*#',
       '#######===################',
     ],
-    tore: [[4, 4, 'haus_spieler', 4, 5], [17, 4, 'haus_bo', 4, 5], [21, 9, 'zelt', 4, 5], [8, 19, 'farnpfad', 8, 1]],
+    tore: [[4, 4, 'haus_spieler', 4, 5], [17, 4, 'haus_bo', 4, 5], [21, 9, 'zelt', 4, 5], [8, 19, 'farnpfad', 8, 1, 'starter', 'wacheWurzelheim']],
     schilder: { '3,11': 'WURZELHEIM. Zwischen den Wurzeln ist Platz für alle.' },
     figuren: [
             { id: 'kind1', x: 13, y: 13, look: 'kind', dir: 3, text: ['Im hohen Gras raschelt es manchmal. Man sieht nicht, wer drin sitzt.', 'Wenn du hingehst, springt es heraus. Wenn du nicht willst, geh außen herum.'] },
@@ -85,7 +85,7 @@ const KARTEN = {
     titel: 'Ilvas Zelt', innen: true, stil: 'zelt', musik: 'dorf',
     z: ['|||||||||', '|k_ii__k|', '|_v__v__|', '|_o_o_o_|', '|_x_v__x|', '|v_____v|', '||||m||||'],
     tore: [[4, 6, 'wurzelheim', 21, 10]],
-    figuren: [{ id: 'ilva', x: 4, y: 2, look: 'ilva', dir: 0, fn: 'ilva' }, { id: 'bo_zelt', x: 6, y: 4, look: 'bo', dir: 2, fn: 'boZelt' }],
+    figuren: [{ id: 'ilva', x: 4, y: 2, look: 'ilva', dir: 0, fn: 'ilva' }, { id: 'bo_zelt', x: 5, y: 4, look: 'bo', dir: 2, fn: 'boZelt' }],
     koerbe: { '2,3': 'Knospel', '4,3': 'Zündel', '6,3': 'Plitsch' },
   },
   farnpfad: {

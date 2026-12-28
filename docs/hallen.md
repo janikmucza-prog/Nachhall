@@ -24,7 +24,7 @@ Sie lehren eine Wegkunst, vergeben aber kein Zeichen.
 |---|---|---|---|---|---|
 | Wurzelheim, Ringstube | Berta Baumstark | Steine auf Platten schieben | ab 12 | Wuchtstoß | Brockenkammer |
 | Lianenfurt, Werkstatt | Rohrbert | Rohre drehen | ab 14 | Schwimmritt | Quellsee |
-| Fundhafen, Fundbüro | Vera Gessen | Fundsachen nach Rätseln zuordnen | ab 37 | Tauchgang | Nasse Gasse |
+| Fundhafen, Veras Halle | Vera Gessen | Fundsachen nach Rätseln zuordnen | ab 37 | Tauchgang | Nasse Gasse |
 | Die Stille, wenn alle Zeichen da sind | Säusel | 15 Sekunden nichts drücken | ab 41 | Kletterzug | Dach der Welt |
 
 ## Regeln

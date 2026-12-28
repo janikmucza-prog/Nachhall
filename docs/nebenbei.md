@@ -16,6 +16,8 @@ Vor das Wasser stellen, A drücken, Rute wählen. Beim Biss (Ausrufezeichen, Ton
 | Summrute (`angel_rute2`) | Tjark, Eisspiegel, wenn man die Weidenrute hat | größere, dazu Lagunix an stillen Stellen |
 | Tiefenrute (`angel_rute3`) | Stegangler, Fundhafen. Er will dafür einen Dienstag, der mit jeder Rute an der Splitterküste beißt, im Fundhafen mit der Summrute am ehesten. Wer schon einen hat, gibt ihn gleich ab | die Großen und die besonderen Fänge |
 
+Auch Summrute und Tiefenrute locken nichts an, was mehr als zwei Level über dem stärksten eigenen Wesen liegt (Entwicklungsstufen zählen vor). Rute, Buch und Schwimmer wechseln im selben Schritt den Besitzer wie das, was man dafür gibt, erst danach wird geredet und gezeigt. Fehlt einem Spielstand trotzdem etwas davon, reicht der Geber es beim nächsten Gespräch nach.
+
 ### Was beißt, je Rute und Land
 Anteil an allen Würfen, gemessen mit je 40.000 Würfen, halb Tag, halb Nacht, Serie 0 bis 5. „nachts“ und „tags“ heißt: dann dreimal so gern. „selten“ wird mit der Serie häufiger. **Fett** kommt nirgends sonst wild vor, nur durch Entwicklung.
 
@@ -69,19 +71,21 @@ Datei: `js/08l_revanche.js` (alles unter `revanche`), dazu der Reiter „Revanch
 
 | Runde | Wann | Belohnung |
 | --- | --- | --- |
-| 1 | ein Spieltag (2400 Sekunden `SP.zeit`) nach dem Sieg, und zwei Hüter weiter in der Geschichte | etwas für den Beutel (`lohn`) |
+| 1 | ein Spieltag (2400 Sekunden) nach dem Sieg, und zwei Hüter weiter in der Geschichte | etwas für den Beutel (`lohn`) |
 | 2 | ein Spieltag später, fünf Hüter weiter | eine Attacke, die sonst niemand zeigt (`lehre`), für eine Kreatur mit passendem Typ. Passt niemand, bleibt das Angebot stehen |
 | 3 | ein Spieltag später, nach dem Rat der Hüter | ein Andenken (`ding`) und 3 Goldsiegel |
 
-Dazu gibt es jedes Mal Geld. Eine Niederlage kostet nichts, das Team wird geheilt, und man darf sofort noch einmal.
+Dazu gibt es jedes Mal Geld. Eine Niederlage kostet nichts und bringt nichts: Das Team ist danach genau wie vor dem Kampf (KP, Zustand, Einsätze), und man darf sofort noch einmal. Geheilt wird nicht, sonst wäre jeder Kringel mit „Aufgeben“ ein Rasthaus. Runde und Lohn stehen im selben Schritt im Spielstand, die Sätze kommen danach.
 
-**Leute auf den Wegen.** Jeden Spieltag wollen bis zu fünf schon besiegte Trainer noch einmal, zwei davon aus dem Land, in dem man gerade ist. Jeder hat zwei eigene Sätze in `TRAINER` (Schlüssel ist die `id` der Figur). Er springt niemanden an, man muss ihn ansprechen. Zu den alten Bekannten kommt eine Kreatur aus der Gegend, ab dem zweiten Sieg eine weitere. Auch hier kostet eine Niederlage nichts: Das Team wird geheilt, man bleibt stehen, und der Gegner hat an dem Tag weiter Zeit. Wer gerade eine Aufgabe zu vergeben hat oder in einer mitspielt (`istGeber`), kommt nicht auf die Tagesliste. Das Tagebuch nennt bei Räumen auch den Ort vor der Tür (`revanche.wo`). Kommt ein neuer Trainer in eine Karte, bitte hier zwei Sätze ergänzen. Der Test `RE` meldet fehlende.
+**Uhr.** Alle Zeiten gehen nach der Uhr der Beete (`revanche.jetzt()`), nicht nach `SP.zeit`. Sie läuft auch im Flimmersand weiter. `takt` merkt sich, dass ein Stand schon umgestellt ist.
 
-**Hinweise.** Ein einziges Mal meldet eine Zeile am unteren Rand, dass der erste Hüter noch einmal will (`hinweisH`), und ein einziges Mal, was der Kringel über den Leuten bedeutet (`hinweis`). Danach hängt nur noch ein kleiner Kringel am Reiter „Revanche“, solange ein Hüter wartet. Die Reiter des Tagebuchs malt `revanche.reiter(TAGEBUCH, n)`, jedes Schild so breit wie sein Wort. Es kommt mit jeder Liste zurecht, die in die Zeile passt.
+**Leute auf den Wegen.** Jeden Spieltag wollen bis zu fünf schon besiegte Trainer noch einmal, zwei davon aus dem Land, in dem man gerade ist. Jeder hat zwei eigene Sätze in `TRAINER` (Schlüssel ist die `id` der Figur). Er springt niemanden an, man muss ihn ansprechen. Zu den alten Bekannten kommt eine Kreatur aus der Gegend, ab dem zweiten Sieg eine weitere. Es gibt Geld und die halbe Erfahrung eines gewöhnlichen Trainers (`halbeErfahrung`), sonst wären fünf am Tag mehr als alle neuen Trainer zusammen. Auch hier kostet eine Niederlage nichts: Das Team ist wie vorher, man bleibt stehen, und der Gegner hat an dem Tag weiter Zeit. Wer gerade eine Aufgabe zu vergeben hat oder in einer mitspielt (`istGeber`), kommt nicht auf die Tagesliste. Das Tagebuch nennt bei Räumen auch den Ort vor der Tür (`revanche.wo`). Kommt ein neuer Trainer in eine Karte, bitte hier zwei Sätze ergänzen. Der Test `RE` meldet fehlende.
+
+**Hinweise.** Ein einziges Mal meldet eine Zeile am unteren Rand, dass der erste Hüter noch einmal will (`hinweisH`), und ein einziges Mal, was der Kringel über den Leuten bedeutet (`hinweis`). Beide warten, bis unten nichts anderes steht, der zweite auch, bis so jemand im Bild ist. Danach hängt nur noch ein kleiner Kringel am Reiter „Revanche“, solange ein Hüter wartet. Die Reiter des Tagebuchs malt `revanche.reiter(TAGEBUCH, n)`, jedes Schild so breit wie sein Wort. Es kommt mit jeder Liste zurecht, die in die Zeile passt.
 
 **Abschluss.** Nach allen dreizehn dritten Runden war bei Mama Besuch da. Danach hängt ein Bild an der Wand (ansprechen: ansehen, umdrehen), und es steht auch im Tagebuch.
 
-**Spielstand.** `SP.revanche = { s, t, lv, tr, tag, heute, fertig, lehre, lehrTag, bild, hinweis, hinweisH }`. Jedes Feld darf fehlen (`stand()` füllt auf). Bei alten Spielständen melden sich die Hüter nach und nach, alle knapp zwei Minuten einer.
+**Spielstand.** `SP.revanche = { s, t, lv, tr, tag, heute, fertig, lehre, lehrTag, bild, hinweis, hinweisH, takt }`. Jedes Feld darf fehlen (`stand()` füllt auf). Bei alten Spielständen melden sich die Hüter nach und nach, alle knapp zwei Minuten einer.
 
 **Stärke.** Das Level hängt am Durchschnitt der drei stärksten Kreaturen des Spielers. Der Abstand steht für jeden Hüter und jede Runde in `PLUS`, für Trainer in `trainerLevel`. Wer nur mit drei oder weniger Kreaturen zu einem Hüter kommt, wird um etwa ein Zwanzigstel des Levels geschont (`klein`). Ausgemessen ist das mit einem gemütlichen Testspieler (nimmt die wirksamste Attacke, heilt erst unter einem Drittel, plant nicht voraus) auf 60 bis 80 Prozent Siege. Wer vorausplant und rechtzeitig wechselt, gewinnt etwa neun von zehn. Für Trainer, die danach zu leicht oder zu schwer waren, steht in `ANGLEICH` ein eigener Ausgleich in Leveln: eine Zahl, oder zwei (kurz nach dem ersten Sieg, und wenn das Team mehr als zehn Level weiter ist). Damit das messbar bleibt, bringt jeder Trainer immer dieselben neuen Kreaturen mit. Wer an Teams oder Attacken dreht, muss neu messen.
 
@@ -93,7 +97,7 @@ Freiwillig und ohne Zeitdruck. Es wachsen zwölf Beeren, jede mit eigener roher 
 - **Beet:** davor stellen und A. Leerer Platz: Saat wählen (die zuletzt gesäte steht vorn, sonst die des Landes), danach auf Wunsch gleich den Rest des Beets damit. Wächst etwas und ist trocken: das ganze Beet wird gegossen. Gegossen: kurze Zeile, wie lange es noch dauert. Reif: ernten. Keine dieser Meldungen hält das Spiel an, nur die erste Ernte jeder Sorte zeigt einmal eine Karte.
 - **Kessel:** zwei oder drei Zutaten antippen, umrühren. Eine Mischung, die kein Gericht ist, ergibt ein „Löffelding" (25 KP). Bekannte Gerichte lassen sich aus dem Kochbuch direkt in den Topf legen, unbekannte stehen dort als Schatten mit einem Hinweis.
 - **Beutel:** zwei neue Fächer, `kueche` und `zutaten`, dazu Blättern bei mehr als sechs Zeilen. Die Reihenfolge der alten drei Fächer ist unverändert.
-- **Roh essen:** jede Beere geht auch ungekocht, im Beutel und im Kampf, für eine Kreatur. Passt sie nicht, sagt das ein kurzer Satz und die Beere bleibt im Beutel. Die Wirkung steht als `roh` in `SORTEN` (`klar`: 1 für jeden Zustand oder eine Liste) und in Worten in `kurz`. Gekocht wirken dieselben Beeren klar stärker, `BE` rechnet das für jedes heilende Gericht nach.
+- **Roh essen:** jede Beere geht auch ungekocht, im Beutel und im Kampf, für eine Kreatur. Passt sie nicht, sagt das ein kurzer Satz und die Beere bleibt im Beutel. Die Wirkung steht als `roh` in `SORTEN` (`klar`: 1 für jeden Zustand oder eine Liste) und in Worten in `kurz`. Gekocht wirken dieselben Beeren klar stärker, `BE` rechnet das für jedes heilende Gericht nach. Tee und Sud vom Krämer kosten so wenig (Tee 60, Sud 200, Starksud 550, Klartee 100 Marken), dass sie neben Garten und Topf noch einen Kauf wert sind.
 - **Im Kampf:** alles außer Duftkuchen, Happen und Dunbeere. Teamgerichte brauchen keine Auswahl.
 
 ### Wachsen
@@ -162,7 +166,7 @@ Als Fisch zählt jeder Gegenstand mit `fach: 'zutaten'` aus `js/08l_angeln.js`. 
 Das Moorlager hat kein Beet, es ist das Leisenlager und kein Dorf. Neue Orte kommen in `ORTE`: Kennung der Karte, Land, dann je Beet `[x, y, Plätze, Rahmen, [was beim ersten Besuch wächst]]`. Rahmen stehen in `LANDART`. `BE` prüft für jedes Tor der Karte, dass kein Feld abgeschnitten wird, und für alle Orte, dass keine feste Runde (`f.gang`) durch ein Beet führt oder darin hält. Leute auf festen Runden fragen `frei()` nicht, deshalb muss das Beet ausweichen.
 
 ### Woher Saat kommt
-Alle Krämer: in den alten Ländern als dritter Punkt „Saatgut", bei den acht Krämern der vier späten Länder (`handel` in Karten `kraemer_*`) am Ende der Warenliste. Es gibt immer die Sorten des Landes, dazu Rubisaat und Mimsaat. Beim Verkaufen bringt Saat nur ein Zehntel. Saat kommt außerdem von jeder Ernte, von der Gärtnerin in Wurzelheim (führt ein und hilft höchstens einmal am Spieltag aus, wenn gar keine Saat mehr da ist; dann steht sie immer draußen) und von den Aufgaben. Andere Dateien geben sie mit `gib('saat_<kennung>', n)`.
+Alle Krämer, als dritter Punkt „Saatgut". Auch die acht Krämer der vier späten Länder (Karten `kraemer_*`) führen das ganze Gespräch von `EREIGNIS.kraemer`, mit Ankauf, aber mit eigenen Waren, eigenem Namen und eigenen Sätzen (`laden`, `name`, `text`, `tschuess` an der Figur). Es gibt immer die Sorten des Landes, dazu Rubisaat und Mimsaat. Beim Verkaufen bringt Saat nur ein Zehntel. Saat kommt außerdem von jeder Ernte, von der Gärtnerin in Wurzelheim (führt ein und hilft höchstens einmal am Spieltag aus, wenn gar keine Saat mehr da ist; dann steht sie immer draußen) und von den Aufgaben. Andere Dateien geben sie mit `gib('saat_<kennung>', n)`.
 
 ### Aufgaben
 - **Die dritte Zutat** (`suppe`, erste Hälfte): Der Koch in Lianenfurt hat eine Zutat seiner Suppe vergessen. Es ist die Mimbeere, die gegen das Vergessen hilft.

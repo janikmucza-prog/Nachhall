@@ -191,7 +191,7 @@ Object.assign(EREIGNIS, {
     ['Das leiseste Paar meines Lebens steht hier irgendwo.', 'Ich habe es abgestellt und nie wieder gefunden.'],
   ]), f.name); },
   async fiRede(f) { await rede(wechselt(f.id, f.reden), f.name); },      // reden: mehrere Texte, die sich abwechseln
-  async fiLaden(f) { await handel(f.laden, f.name, f.text, f.tschuess); },
+  async fiLaden(f) { if (/^kraemer_/.test(W.karte.id)) return EREIGNIS.kraemer(f); await handel(f.laden, f.name, f.text, f.tschuess); },
   async fiHallo() { await sag('Du rufst „Hallo“ in das Fass.'); await pause(24); ton(43, 0.3, 'triangle', 0.1); await pause(10); ton(40, 0.4, 'triangle', 0.09); await sag('„Hallo“, sagt das Fass. Etwas später und ein bisschen tiefer.'); },
   async fiReifen() { for (let i = 0; i < 9; i++) { ton(88 - i, 0.05, 'triangle', 0.06); await pause(3 + i); } await sag('Du stupst den kleinsten Reifen an. Er rollt einmal um dich herum und lehnt sich wieder an seinen Platz.'); },
   async fiKufen() { await sag('Du streichst mit dem Finger über eine Kufe.'); for (const m of [83, 88]) { ton(m, 1.4, 'sine', 0.05); await pause(26); } await sag('Sie singt. Die zweite singt mit. Das üben die offenbar nachts.'); },

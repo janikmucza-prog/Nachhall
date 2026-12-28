@@ -298,6 +298,7 @@ function neuesExtra(k, bild, x, y, tat, vor, da) {      // ein Ding, das erst du
   const e = k.extras = k.extras || [], alt = e.find(q => q.bild === bild), key = x + ',' + y; if (da && !alt) { e.push({ bild, x, y, mitte: 16, vor, unter: k.z[y][x] }); k.taten = k.taten || {}; k.taten[key] = tat; if (!FEST.includes(k.z[y][x])) k.z[y][x] = 'k'; k.neu = true; }
   else if (!da && alt) { e.splice(e.indexOf(alt), 1); delete k.taten[key]; k.z[y][x] = alt.unter; k.neu = true; }
 }
+const MOOR_NAME = { 'g:stelzenried3': 'Ada', 'g:stelzenried5': 'Wilma' };      // so heißen sie wieder, wenn das Moor fertig ist. Auch die Aufgaben nennen sie dann so (geberName)
 function geschichteBetreten(id, k) {
   W.klang = null; W.raschel = 0;
   if (id === 'wurzelheim') {
@@ -309,7 +310,7 @@ function geschichteBetreten(id, k) {
   if (HORCH_ORTE.includes(id)) k.neu = true;
   if (id === 'lianenfurt' && fl('horch_flussaue')) for (const f of W.fig) if (f.id === 'schuh') { f.fn = 'schuhMann'; f.name = 'Schuhmann'; }
   const text = (fig, name, t) => { const f = W.fig.find(q => q.id === fig); if (f) { f.text = t; f.name = name; } };
-  if (id === 'stelzenried') { if (fl('moor_fertig')) { text('g:stelzenried3', 'Ada', ['Ada! Mit A. Ich sticke es jetzt in jedes Netz.', 'Und der Boden ist seit gestern nicht umgezogen.']); text('g:stelzenried5', 'Wilma', ['Nur noch neun Lichter. Die anderen sind nach Hause gegangen, glaube ich.']); } else text('g:stelzenried3', 'Netzfrau', ['Wir bauen auf Stelzen, weil der Boden hier manchmal umzieht.', 'Ich heiße übrigens... Moment. Es fängt mit einem Buchstaben an. Das passiert hier in letzter Zeit allen.']); }
+  if (id === 'stelzenried') { if (fl('moor_fertig')) { text('g:stelzenried3', MOOR_NAME['g:stelzenried3'], ['Ada! Mit A. Ich sticke es jetzt in jedes Netz.', 'Und der Boden ist seit gestern nicht umgezogen.']); text('g:stelzenried5', MOOR_NAME['g:stelzenried5'], ['Nur noch neun Lichter. Die anderen sind nach Hause gegangen, glaube ich.']); } else text('g:stelzenried3', 'Netzfrau', ['Wir bauen auf Stelzen, weil der Boden hier manchmal umzieht.', 'Ich heiße übrigens... Moment. Es fängt mit einem Buchstaben an. Das passiert hier in letzter Zeit allen.']); }
   const eddaDa = (ort, x, y) => { if (id === ort) W.fig.push({ id: 'edda', x, y, px: x * TS, py: y * TS, hx: x, hy: y, t: 200, geht: 0, schritt: 0, look: 'frau', dir: 0, fn: 'eddaRedet' }); }; if (fl('moor_fertig')) { if (SP.flags.edda === 1) eddaDa('altried', 21, 12); else eddaDa('schilfsee', 14, 15); }
   if (id === 'altried' && fl('ein_linde') && fl('moor_fertig')) W.geweih = 150;
 }

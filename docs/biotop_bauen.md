@@ -8,6 +8,7 @@ Für alle, die an der Welt weiterbauen, auch für Claude Code und Cursor. Wer si
 - Vor dem Start und vor dem Zusammenführen `git pull origin main`.
 - In vorhandenen Dateien nur ergänzen, was unten steht. `js/06_spiel.js`, `js/07_kampf.js` und `js/09_update.js` nicht anfassen. `version.json` und die Fassungsnummer setzt nur, wer das Spiel einspielt (`node tools/version.js`).
 - Alle Dateien teilen sich dieselben Namen. Vor einem neuen `const` oder `function` prüfen, ob es den Namen schon gibt.
+- Leute, Orte, Dinge und Aufgaben heißen im Spiel kurz: ein Vorname oder ein Wort, Titel stehen nur im Text. In einer Stadt samt ihren Häusern heißt niemand wie ein anderer, und wer etwas bekommen soll, wird im Aufgabentext so genannt wie über seinem Kopf. Ein Ort passt allein in die Ortszeile der Karte. `MA` meldet, was davon nicht stimmt.
 - Neue Dateien in `index.html` eintragen: Karten nach `05e_hallen.js`, Ereignisse nach `08g_hallen.js`. Die Prüfungen in `tools/` lesen ihre Dateiliste aus `index.html`.
 
 ## Schritte

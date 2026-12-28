@@ -5,11 +5,13 @@
 // wollen jeden Spieltag ein paar Leute noch einmal. Niemand springt einen an: Man geht hin, sie fragen, man darf Nein sagen.
 // Alles hängt um das Vorhandene herum (ansprechen, weltSchritt, zeichneStimmung). Kein altes Gespräch geht verloren.
 // Gespeichert wird nur SP.revanche: { s: Stufe je Hüter, t: Zeitpunkt, lv: letztes Level, tr: Siege je Trainer,
-//   tag, heute: [ids], fertig: {id: 1}, lehre: {hüter: 1}, bild, hinweis, hinweisH }. Alles davon darf fehlen.
+//   tag, heute: [ids], fertig: {id: 1}, lehre: {hüter: 1}, bild, hinweis, hinweisH, takt }. Alles davon darf fehlen.
+// Zeiten (t, tag, lehrTag) gehen nach der Uhr der Beete: Die läuft auch im Flimmersand weiter, wo SP.zeit auf Mittag steht.
 // ===================================================================
 const revanche = {};
 {
-  const TAG = 2400;                                  // ein Spieltag in Einheiten von SP.zeit
+  const TAG = 2400;                                  // ein Spieltag in Sekunden
+  const jetzt = () => { const b = BEET.stand(); return b.uhr + Math.max(0, SP.zeit - b.sah); };      // die Uhr der Beete, bis zu diesem Augenblick gerechnet
 
   // ===================================================================
   // DIE DREIZEHN. rang: an welcher Stelle der Geschichte man ihnen üblicherweise begegnet
@@ -379,14 +381,15 @@ const revanche = {};
   // STAND UND REGELN
   // ===================================================================
   const NOTFALL = ['Da bist du ja! Ich habe geübt. Nicht viel. Aber geübt.', 'Dann übe ich eben weiter.'];   // falls einmal ein Trainer ohne eigenen Satz dazukommt
-  const LEER = () => ({ s: {}, t: {}, lv: {}, tr: {}, tag: -1, heute: [], fertig: {}, lehre: {} });
-  function stand() { const r = SP.revanche = SP.revanche || LEER(), v = LEER(); for (const k in v) if (r[k] === undefined || r[k] === null) r[k] = v[k]; return r; }
-  const tag = () => Math.floor(SP.zeit / TAG), stufe = (h) => stand().s[h] || 0, besiegt = (h) => !!SP.flags[HUETER[h].flag];
+  const LEER = () => ({ s: {}, t: {}, lv: {}, tr: {}, tag: -1, heute: [], fertig: {}, lehre: {}, takt: 1 });
+  function umstellen(r) { const d = jetzt() - SP.zeit; for (const h in r.t || {}) r.t[h] += d; if (r.tag >= 0) r.tag += tag() - Math.floor(SP.zeit / TAG); delete r.lehrTag; r.takt = 1; }      // Stände aus der Zeit, als die Revanchen noch nach SP.zeit gingen
+  function stand() { const r = SP.revanche = SP.revanche || LEER(), v = LEER(); if (r.takt !== 1) umstellen(r); for (const k in v) if (r[k] === undefined || r[k] === null) r[k] = v[k]; return r; }
+  const tag = () => Math.floor(jetzt() / TAG), stufe = (h) => stand().s[h] || 0, besiegt = (h) => !!SP.flags[HUETER[h].flag];
   const weit = () => Math.max(0, ...H_IDS.filter(besiegt).map(h => HUETER[h].rang));           // wie weit die Geschichte ist
   // Was fehlt noch bis zur nächsten Runde: 'nie' (noch nicht besiegt), 'fertig', 'weg' (Geschichte), 'feuer' (erst nach dem Rat), 'zeit' oder '' (jetzt!)
   function fehlt(h) {
     const r = stand(), n = stufe(h), H = HUETER[h]; if (!besiegt(h)) return 'nie'; if (n >= 3) return 'fertig'; if (n === 2 && !SP.flags.rat) return 'feuer';
-    if (n < 2 && weit() < Math.min(12, H.rang + [2, 5][n])) return 'weg'; return r.t[h] === undefined || SP.zeit - r.t[h] < TAG ? 'zeit' : '';
+    if (n < 2 && weit() < Math.min(12, H.rang + [2, 5][n])) return 'weg'; return r.t[h] === undefined || jetzt() - r.t[h] < TAG ? 'zeit' : '';
   }
   const schnitt = () => { const L = SP.team.map(k => k.lv).sort((a, b) => b - a).slice(0, 3); return Math.floor(L.reduce((s, v) => s + v, 0) / Math.max(1, L.length)); };
   const PLUS = { wege: 0, imme: [1, 1, -1], berta: [1, -1, -6], rohrbert: [3, 0, 2], wieke: [2, 0, -3], grautvornix: [4, 1, 1], granita: [2, 6, -1], zapf: [-1, -3, -3], resa: [0, -3, -4], vera: [3, -1, -6], lotte: [-1, -4, -4], spieglinde: [-1, -2, -5], fay: [4, -5, -3], saeusel: [5, 3, 1] }; // Abstand zum Team des Spielers, ausgemessen auf 60 bis 80 Prozent;
@@ -461,15 +464,21 @@ const revanche = {};
   // ===================================================================
   // ABLAUF: hingehen, gefragt werden, Ja oder Nein. Bei Nein gibt es das alte Gespräch wie immer
   // ===================================================================
+  // Verloren kostet nichts, bringt aber auch nichts: Danach ist das Team wie vor dem Kampf. Sonst wäre jeder Kringel mit „Aufgeben“ ein Rasthaus
+  const merken = () => SP.team.map(k => ({ k, kp: k.kp, z: k.zustand, e: Object.fromEntries(k.att.map(a => [a.id, a.e])) }));
+  function zurueck(L) { for (const q of L) { q.k.kp = Math.min(maxKP(q.k), q.kp); q.k.zustand = q.z; for (const a of q.k.att) if (q.e[a.id] !== undefined) a.e = q.e[a.id]; } }
+  // Halbe Erfahrung auf den Wegen: Fünf am Tag wären sonst mehr als alle neuen Trainer zusammen. Der Kampf rechnet mit WESEN.ep, darum gilt für seine Dauer der halbe Wert
+  async function halbeErfahrung(team, tu) { const W2 = [...new Set(team.map(k => WESEN[k.nr]))], alt = W2.map(w => w.ep); W2.forEach(w => { w.ep /= 2; }); try { return await tu(); } finally { W2.forEach((w, i) => { w.ep = alt[i]; }); } }
   async function hueterRunde(h, f) {
     const H = HUETER[h], n = stufe(h), S = H.stufen[n]; await rede(ganz(S.will), H.wer); if (!(await frage(S.frage, H.wer))) return EREIGNIS[f.fn](f);
-    await rede(ganz(S.vor), H.wer); const lv = rundenLevel(h, n), sieg = await kampf(hueterTeam(h, n), { name: H.name, geld: Math.min(6000, Math.round(H.geld * lv / H.basis / 50) * 50), lied: 'halle', ohneStrafe: true });
-    if (!sieg) { heileTeam(); await rede(H.verloren, H.wer); ton(76, 0.4, 'triangle', 0.08); return sag('Dein Team ist wieder frisch. Es hat nichts gekostet, und ' + H.wer + ' ist jederzeit zu einem neuen Versuch bereit.'); }
-    const r = stand(); r.s[h] = n + 1; r.t[h] = SP.zeit; r.lv[h] = lv; await rede(ganz(S.nach), H.wer);
-    if (n === 0) { for (const [it, z] of H.lohn) gib(it, z); await klaenge([72, 76, 79], 0.2, 'triangle', 6); await sag('Du bekommst ' + H.lohn.map(([it, z]) => mengeText(it, z)).join(' und ') + '.'); }
+    await rede(ganz(S.vor), H.wer); const vorher = merken(), lv = rundenLevel(h, n), sieg = await kampf(hueterTeam(h, n), { name: H.name, geld: Math.min(6000, Math.round(H.geld * lv / H.basis / 50) * 50), lied: 'halle', ohneStrafe: true });
+    if (!sieg) { zurueck(vorher); await rede(H.verloren, H.wer); ton(76, 0.4, 'triangle', 0.08); return sag('Dein Team schüttelt sich und ist wieder wie vor dem Kampf. Es hat nichts gekostet, und ' + H.wer + ' ist jederzeit zu einem neuen Versuch bereit.'); }
+    const r = stand(); r.s[h] = n + 1; r.t[h] = jetzt(); r.lv[h] = lv; if (n === 0) for (const [it, z] of H.lohn) gib(it, z); if (n === 2) gib('goldsiegel', 3);      // Runde und Lohn in einem Schritt, falls mitten in den Sätzen gespeichert wird
+    await rede(ganz(S.nach), H.wer);
+    if (n === 0) { await klaenge([72, 76, 79], 0.2, 'triangle', 6); await sag('Du bekommst ' + H.lohn.map(([it, z]) => mengeText(it, z)).join(' und ') + '.'); }
     else if (n === 1) await lehren(h);
     else {
-      gib('goldsiegel', 3); await dingZeigen(h); const alle = H_IDS.filter(q => stufe(q) >= 3).length; await sag(H.ding[0] + ' liegt jetzt in deinem Tagebuch, dazu 3 Goldsiegel im Beutel. ' + (alle < 13 ? alle + ' von 13 Andenken.' : 'Das waren alle dreizehn.'));
+      await dingZeigen(h); const alle = H_IDS.filter(q => stufe(q) >= 3).length; await sag(H.ding[0] + ' liegt jetzt in deinem Tagebuch, dazu 3 Goldsiegel im Beutel. ' + (alle < 13 ? alle + ' von 13 Andenken.' : 'Das waren alle dreizehn.'));
       if (alle >= 13 && !r.bild) await rede('Geh bei Gelegenheit einmal nach Hause. Da war heute etwas los. Mehr verrate ich nicht.', H.wer);
     }
   }
@@ -495,7 +504,7 @@ const revanche = {};
   async function trainerRunde(f) {
     const D = leute()[f.id].f, name = (f.kampf || D.kampf).name, T = TRAINER[f.id] || NOTFALL; await rede(T[0], name);
     if (!(await frage('Nimmst du die Revanche an?', name))) return rede(f.kampf ? f.kampf.nach : f.text || D.kampf.nach, name);
-    if (!(await kampf(trainerTeam(f.id), { name, geld: trainerGeld(f.id), ohneStrafe: true }))) { heileTeam(); ton(76, 0.4, 'triangle', 0.08); return sag('Dein Team ist wieder frisch. Es hat nichts gekostet. ' + name + ' hat heute noch Zeit.'); }
+    const vorher = merken(), team = trainerTeam(f.id); if (!(await halbeErfahrung(team, () => kampf(team, { name, geld: trainerGeld(f.id), ohneStrafe: true })))) { zurueck(vorher); ton(76, 0.4, 'triangle', 0.08); return sag('Dein Team schüttelt sich und ist wieder wie vor dem Kampf. Es hat nichts gekostet. ' + name + ' hat heute noch Zeit.'); }
     const r = stand(); r.tr[f.id] = (r.tr[f.id] || 0) + 1; r.fertig[f.id] = 1; await rede(T[1], name);
   }
   const vorne = () => { const s = W.s; let x = s.x + DX[s.dir], y = s.y + DY[s.dir]; if (kachel(x, y) === 'c') { x += DX[s.dir]; y += DY[s.dir]; } return [x, y]; };
@@ -518,10 +527,11 @@ const revanche = {};
   function schauNach() {
     if (!SP || !W || !W.karte) return; const r = stand(), erstes = r.tag < 0;
     // Ein alter Spielstand kennt die Zeiten nicht. Dann melden sich die Hüter nach und nach, einer etwa alle zwei Minuten
-    for (const h of H_IDS) if (besiegt(h) && r.t[h] === undefined) r.t[h] = erstes ? SP.zeit - TAG + HUETER[h].rang * 110 : SP.zeit;
-    if (r.tag !== tag()) wuerfleTag();
+    for (const h of H_IDS) if (besiegt(h) && r.t[h] === undefined) r.t[h] = erstes ? jetzt() - TAG + HUETER[h].rang * 110 : jetzt();
+    if (r.tag !== tag()) wuerfleTag(); if ([W.meldung, W.zeile].some(q => q && q.t > 0)) return;      // die Hinweise warten, bis unten nichts anderes steht
     const h = !r.hinweisH && H_IDS.find(q => !fehlt(q)); if (h && typeof kurzmeldung === 'function') { r.hinweisH = 1; return kurzmeldung(HUETER[h].wer + ' will noch einmal. Steht im Tagebuch.'); }
-    if (!r.hinweis && W.fig.some(f => will(f) === 't')) { r.hinweis = 1; if (typeof kurzmeldung === 'function') kurzmeldung('Roter Kringel über dem Kopf: Da will jemand Revanche.'); }
+    if (!r.hinweis && W.fig.some(f => Math.abs(f.x - W.s.x) < 8 && Math.abs(f.y - W.s.y) < 5 && will(f) === 't')) {      // erst, wenn man den Kringel auch sieht
+      r.hinweis = 1; if (typeof kurzmeldung === 'function') kurzmeldung('Roter Kringel über dem Kopf: Da will jemand Revanche.'); }
   }
   { const alt = weltSchritt; weltSchritt = function () { const e = alt(); if (bildNr % 60 === 7 && !sperre && !K && !UI.length && !W.wechsel) schauNach(); return e; }; }
   { const alt = betreten; betreten = function (id, k) { alt(id, k); if (id === 'haus_spieler' && KARTEN[id] === k) bildAufhaengen(k); }; }
@@ -611,8 +621,8 @@ const revanche = {};
   function bildAufhaengen(k) { const da = !!(SP.revanche && SP.revanche.bild), L = k.extras || [], war = L.some(e => e.bild === 'rev_wandbild'); if (da === war) return; if (da) (k.extras = L).push({ bild: 'rev_wandbild', x: 5.55, y: 0, mitte: 0, vor: 0 }); else k.extras = L.filter(e => e.bild !== 'rev_wandbild'); k.neu = true; k.teile = null; }
   async function besuchWarDa() {
     const M = 'Mama'; await rede(['Da bist du ja! Heute war hier ein Betrieb. Dreizehn Leute! Eine kam mit dem Wind durchs Fenster, einer hat vor der Tür erst gefragt, ob es drinnen dunkel ist.', 'Sie haben gesungen, sie haben alles aufgegessen, und dann haben sie ABGEWASCHEN. Alle auf einmal. Seitdem tropft der Hahn, aber sehr kunstvoll.', 'Und das da haben sie dagelassen. Vorsicht, es ist noch feucht.'], M);
-    stand().bild = 1; bildAufhaengen(W.karte); await klaenge([60, 64, 67, 72, 71, 67, 64, 72], 0.7, 'sine', 11); await gruppenBild();
-    await rede(['Klecksa aus den Mohnfeldern hat es gemalt. Dich hat sie aus dem Gedächtnis gemalt. Die anderen haben ihr dabei geholfen, jeder mit einem Stück.', 'Weißt du noch, wie das war, als sich hier niemand etwas merken konnte?', 'Ich hänge es an die Wand. Dann geht es allen gut. Und dir auch. Komm, setz dich, eine Waffel ist noch da.'], M); heileTeam(); gib('goldsiegel', 5); ton(72, 0.3, 'triangle', 0.08); await sag('Unter der Waffel liegen 5 Goldsiegel. Irgendjemand hat sie dort vergessen. Vermutlich Vera.');
+    stand().bild = 1; gib('goldsiegel', 5); bildAufhaengen(W.karte); await klaenge([60, 64, 67, 72, 71, 67, 64, 72], 0.7, 'sine', 11); await gruppenBild();
+    await rede(['Klecksa aus den Mohnfeldern hat es gemalt. Dich hat sie aus dem Gedächtnis gemalt. Die anderen haben ihr dabei geholfen, jeder mit einem Stück.', 'Weißt du noch, wie das war, als sich hier niemand etwas merken konnte?', 'Ich hänge es an die Wand. Dann geht es allen gut. Und dir auch. Komm, setz dich, eine Waffel ist noch da.'], M); heileTeam(); ton(72, 0.3, 'triangle', 0.08); await sag('Unter der Waffel liegen 5 Goldsiegel. Irgendjemand hat sie dort vergessen. Vermutlich Vera.');
   }
   function bildMalen() {                             // 472 mal 304 feine Punkte: Abend über den Hügeln, alle dreizehn und du
     return stoff('rev_bild_' + SP.name, () => {
@@ -643,5 +653,5 @@ const revanche = {};
     }, tipp() { this.taste(hinten ? 'b' : 'a'); }, taste(k) { if (t < 12) return; if (k === 'a' || k === 'left' || k === 'right') { if (hinten && k === 'a') { klick(); return this.fertig(); } hinten = !hinten; klick(); } else if (k === 'b' || k === 'm') { klick(); this.fertig(); } } });
   }
 
-  Object.assign(revanche, { ANGLEICH, HUETER, TRAINER, H_IDS, PLUS, stand, fehlt, stufe, will, willHeute, schauNach, wuerfleTag, wo, hueterTeam, rundenLevel, trainerTeam, trainerLevel, trainerGeld, leute, hueterRunde, trainerRunde, gruppenBild, bildMalen, dingBildR, attacken, lehren, seiten });
+  Object.assign(revanche, { ANGLEICH, HUETER, TRAINER, H_IDS, PLUS, stand, fehlt, stufe, will, willHeute, schauNach, wuerfleTag, wo, hueterTeam, rundenLevel, trainerTeam, trainerLevel, trainerGeld, leute, hueterRunde, trainerRunde, gruppenBild, bildMalen, dingBildR, attacken, lehren, seiten, jetzt });
 }

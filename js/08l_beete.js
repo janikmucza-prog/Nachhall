@@ -565,12 +565,11 @@ const BEET = {};                                      // was andere Dateien und 
   // ---------- Saat beim Kraemer: ein Punkt mehr in seiner Auswahl ----------
   const LADEN_LAND = { l: 'gruen', b: 'gruen', s: 'moor', t: 'stufen', g: 'stufen', p: 'tief', f: 'kueste', gw: 'heide', sw: 'heide', dd: 'frost', hh: 'frost', sb: 'sand', tt: 'sand', hg: 'asche', rh: 'asche' };
   const ladenSaat = () => { const id = W.karte.id, land = beetLand(id) || LADEN_LAND[id.split('_').pop()] || 'gruen'; return S_NAMEN.filter(s => SORTEN[s].saatPreis && (SORTEN[s].heim === land || s === 'radieschen' || s === 'minze')).sort((a, b) => (SORTEN[b].heim === land) - (SORTEN[a].heim === land)).map(s => 'saat_' + s); };
-  let beimKraemer = 0;
-  { const alt = EREIGNIS.kraemer; EREIGNIS.kraemer = async function (f) { beimKraemer++; try { return await alt(f); } finally { beimKraemer--; verkauft = 0; } }; }
-  { const alt = handel; handel = function (waren, ...r) { return alt(/^kraemer_/.test(W.karte.id) && !beimKraemer ? waren.concat(ladenSaat().filter(s => !waren.includes(s))) : waren, ...r); }; }     // die Kraemer der vier spaeten Laender haben keine Auswahl davor, da liegt die Saat bei den Waren
+  let beimKraemer = 0, kraemerName = 'Krämer';
+  { const alt = EREIGNIS.kraemer; EREIGNIS.kraemer = async function (f) { beimKraemer++; kraemerName = f && f.laden && f.name || 'Krämer'; try { return await alt(f); } finally { beimKraemer--; verkauft = 0; } }; }
   { const alt = wahl; wahl = async function (opts, o) {
     if (!beimKraemer || opts.length !== 3 || opts[0] !== 'Kaufen' || opts[1] !== 'Verkaufen') return alt(opts, o);
-    for (let i = (o || {}).start || 0; ;) { i = await alt(['Kaufen', 'Verkaufen', 'Saatgut', opts[2]], Object.assign({}, o, { y: 54, start: i, titel: 'Geld: ' + SP.geld + ' M' })); verkauft = i === 1 ? 1 : 0; if (i !== 2) return i === 3 ? 2 : i; await handel(ladenSaat(), 'Krämer', 'Saatgut wächst von allein. Die Preise auch, darum lieber gleich.', 'Möge es sprießen.'); }
+    for (let i = (o || {}).start || 0; ;) { i = await alt(['Kaufen', 'Verkaufen', 'Saatgut', opts[2]], Object.assign({}, o, { y: 54, start: i, titel: 'Geld: ' + SP.geld + ' M' })); verkauft = i === 1 ? 1 : 0; if (i !== 2) return i === 3 ? 2 : i; await handel(ladenSaat(), kraemerName, 'Saatgut wächst von allein. Die Preise auch, darum lieber gleich.', 'Möge es sprießen.'); }
   }; }
 
   // ---------- Wer einen einfuehrt: die Gaertnerin an den Wurzeln in Wurzelheim ----------
