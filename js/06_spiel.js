@@ -225,20 +225,6 @@ function figurBei(x, y) { return W.fig.find(f => (f.x === x && f.y === y) || (f.
 function frei(x, y) { const c = kachel(x, y); return !FEST.includes(c) && c !== 'L' && !figurBei(x, y); }
 const DX = [0, 0, -1, 1], DY = [1, -1, 0, 0];     // 0 unten, 1 oben, 2 links, 3 rechts
 function oeffneHalle() { const z = KARTEN.halle1.z; for (let x = 1; x < 10; x++) z[3][x] = '_'; z[5][2] = 'Q'; z[5][8] = 'Q'; KARTEN.halle1.neu = true; }
-function partnerSchritt() {
-  if (!W.partner || !SP.team.length) return;
-  const p = W.partner, s = W.s;
-  const zx = p.x * TS, zy = p.y * TS;
-  if (p.px !== zx) p.px += Math.sign(zx - p.px) * Math.min(1.2, Math.abs(zx - p.px));
-  if (p.py !== zy) p.py += Math.sign(zy - p.py) * Math.min(1.2, Math.abs(zy - p.py));
-  if (p.herz > 0) p.herz--;
-  if (Math.abs(p.px - zx) <= 0.2) p.px = zx;
-  if (Math.abs(p.py - zy) <= 0.2) p.py = zy;
-  if (s.geht > 0 && p.px === zx && p.py === zy) {
-    const vx = s.vx ?? (s.x - DX[s.dir]), vy = s.vy ?? (s.y - DY[s.dir]);
-    if ((vx !== s.x || vy !== s.y) && (vx !== p.x || vy !== p.y)) { p.x = vx; p.y = vy; p.dir = s.dir; }
-  }
-}
 function blaetterFlug() {
   if (!W.blaetter) W.blaetter = [];
   if (W.blaetter.length > 18 || bildNr % 3) return;
@@ -282,7 +268,7 @@ function weltSchritt() {
   leuteSchritt();
   if (sperre || UI.length) { ZIEH.rest = 0; return; }
   if (s.geht > 0) {
-    const tempo = gehalten.b || ZIEH.weit ? 2 : 1; s.geht -= tempo; s.px += DX[s.dir] * tempo; s.py += DY[s.dir] * tempo; s.schritt += tempo; s.lief = bildNr;
+    const tempo = W.ritt ? (kachel(s.x, s.y) === '~' && !W.aufsprung ? 2 : 1) : gehalten.b || ZIEH.weit ? 2 : 1; s.geht -= tempo; s.px += DX[s.dir] * tempo; s.py += DY[s.dir] * tempo; s.schritt += tempo; s.lief = bildNr;
     if (s.sprung > 0) s.sprung--;
     partnerSchritt();
     if (kachel(s.x, s.y) === ',' || kachel(s.x - DX[s.dir], s.y - DY[s.dir]) === ',') blaetterFlug();
@@ -450,22 +436,22 @@ function zeichneWelt() {
     ctx.drawImage(hochBild(hochSaat(e.x, e.y), false), x - 3 + dx, y - 4);
     for (let i = 0; i < 3; i++) { const p = ((bildNr + i * 9 + e.x * 5) % 26) / 26; ctx.fillStyle = i % 2 ? '#a2e684' : '#66c05e'; ctx.fillRect(Math.round(x + 7 + i * 8 + Math.sin(p * 6 + i) * 3), Math.round(y + 12 - p * 16), 2, 2); }
   } });
-  for (const f of W.fig) bew.push({ y: Math.round(f.py * 2), z() { const x = Math.round(f.px * 2) - kx, y = Math.round(f.py * 2) - ky, fr = f.geht > 0 ? [1, 0, 2, 0][(f.schritt >> 3) & 3] : 0; schatten(x, y); if (f.wesen) ctx.drawImage(wesenBild(wesenNr(f.wesen), 'f', false, true), x - 8, y - 20 + Math.round(Math.sin(bildNr / 40) * 1)); else figur(LOOK[f.look], f.dir, fr, x, y); grasVorn(f.x, f.y); if (f.ruf > 0) { f.ruf--; ctx.fillStyle = '#fffaf0'; ctx.fillRect(x + 8, y - 46, 16, 18); ctx.fillStyle = '#c85040'; ctx.fillRect(x + 14, y - 42, 4, 8); ctx.fillRect(x + 14, y - 32, 4, 3); } } });
+  for (const f of W.fig) bew.push({ y: Math.round(f.py * 2), z() { const x = Math.round(f.px * 2) - kx, y = Math.round(f.py * 2) - ky, fr = f.geht > 0 ? [1, 0, 2, 0][(f.schritt >> 3) & 3] : 0; if (f.wesen) maleGang(ctx, x + 16, y + 28, { nr: wesenNr(f.wesen), dir: f.dir, weg: f.schritt || 0, geht: f.geht > 0, ruhe: 0 }); else schatten(x, y),  figur(LOOK[f.look], f.dir, fr, x, y); grasVorn(f.x, f.y); if (f.ruf > 0) { f.ruf--; ctx.fillStyle = '#fffaf0'; ctx.fillRect(x + 8, y - 46, 16, 18); ctx.fillStyle = '#c85040'; ctx.fillRect(x + 14, y - 42, 4, 8); ctx.fillRect(x + 14, y - 32, 4, 3); } } });
   for (const d of W.dinge || []) { const b = d.male ? d.male(d) : d.bild; if (b) bew.push({ y: d.flach ? -9999 : d.py * 2 + (d.tief || 0), z() { ctx.drawImage(b, Math.round(d.px * 2) + 16 - (b.width >> 1) - kx, Math.round(d.py * 2) + 32 - b.height - (d.hoch || 0) - ky); } }); }
   for (const f of W.fische || []) bew.push({ y: -9998, z() { const x = Math.round(f.px * 2) - kx + 16, y = Math.round(f.py * 2) - ky + 18, q = f.dir < 2, w = Math.sin(bildNr / 9 + f.w) * 2; ctx.fillStyle = 'rgba(10,40,70,0.42)'; ctx.beginPath(); ctx.ellipse(x, y, q ? 6 : 12, q ? 11 : 6, 0, 0, 7); ctx.fill(); ctx.beginPath(); const s2 = [0, 0, 1, -1][f.dir], t2 = [-1, 1, 0, 0][f.dir]; ctx.moveTo(x + s2 * 9, y + t2 * 8); ctx.lineTo(x + s2 * 17 + (q ? -6 + w : 0), y + t2 * 16 + (q ? 0 : -5 + w)); ctx.lineTo(x + s2 * 17 + (q ? 6 + w : 0), y + t2 * 16 + (q ? 0 : 5 + w)); ctx.fill(); if ((bildNr + f.w * 7) % 160 < 30) { const r = ((bildNr + f.w * 7) % 160) / 2; ctx.strokeStyle = 'rgba(230,250,255,' + (0.6 - r / 30).toFixed(2) + ')'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.ellipse(x, y, r + 3, (r + 3) * 0.5, 0, 0, 7); ctx.stroke(); } } });
   if (SP.team.length && W.partner && !k.innen && !W.ritt) bew.push({ y: W.partner.py * 2, z() {
-    const p = W.partner, x = Math.round(p.px * 2) - kx, y = Math.round(p.py * 2) - ky, fr = (Math.abs(p.px - p.x * TS) + Math.abs(p.py - p.y * TS) > 0.4) ? ((bildNr >> 3) & 1) : 0;
-    schatten(x, y); ctx.drawImage(wesenBild(SP.team[0].nr, p.dir === 1 ? 'r' : 'f', SP.team[0].glanz, true), x - 8, y - 22 + (fr ? -1 : 0), 48, 48);
+    const p = W.partner, x = Math.round(p.px * 2) - kx, y = Math.round(p.py * 2) - ky; maleBegleiter(ctx, kx, ky); grasVorn(p.x, p.y);
     if (p.herz > 0) { ctx.fillStyle = '#f07090'; ctx.fillRect(x + 12, y - 36 - Math.round((50 - p.herz) / 8), 3, 3); ctx.fillRect(x + 16, y - 36 - Math.round((50 - p.herz) / 8), 3, 3); ctx.fillRect(x + 13, y - 34 - Math.round((50 - p.herz) / 8), 5, 3); }
   } });
   const spieler = (geist) => {
     const fr = s.geht > 0 ? [1, 0, 2, 0][(s.schritt >> 3) & 3] : 0, hop = (s.sprung > 0 || s.geht > 16) ? -Math.round(Math.sin((32 - (s.sprung || s.geht)) / 32 * Math.PI) * 14) : 0, x = Math.round(s.px * 2) - kx, y = Math.round(s.py * 2) - ky;
-    if (W.ritt) { const b = wesenBild(W.ritt.nr, s.dir === 1 ? 'r' : 'f', W.ritt.glanz, true), h2 = Math.round(Math.sin(bildNr / 16) * 2); if (geist) return; ctx.fillStyle = 'rgba(230,250,255,0.5)'; ctx.beginPath(); ctx.ellipse(x + 16, y + 28, 24 + h2, 8, 0, 0, 7); ctx.fill(); const reiter2 = () => ctx.drawImage(figurBild(LOOK.spieler), s.dir * FIG_FRAMES * FIG_W, 0, FIG_W, 40, x - 8, y - 40 + h2, FIG_W, 40); if (!s.dir) reiter2(); if (s.dir === 3) { ctx.save(); ctx.translate(x + 50, y - 32 + h2); ctx.scale(-1, 1); ctx.drawImage(b, 0, 0, 68, 68); ctx.restore(); } else ctx.drawImage(b, x - 18, y - (s.dir ? 32 : 28) + h2, 68, 68); if (s.dir) reiter2(); return; }
+    if (W.ritt) { if (!geist) maleRitt(ctx, x, y); return; }
     if (geist) ctx.globalAlpha = 0.3; else { schatten(x, y + (hop ? 4 : 0)); if (hop) { ctx.fillStyle = 'rgba(16,24,20,0.18)'; ctx.beginPath(); ctx.ellipse(x + 16, y + 30, 8, 3, 0, 0, Math.PI * 2); ctx.fill(); } }
     figur(LOOK.spieler, s.dir, fr, x, y + hop); ctx.globalAlpha = 1;
     if (!geist && !hop) { grasVorn(s.x, s.y); if (s.geht > 0) grasVorn(s.x - DX[s.dir], s.y - DY[s.dir]); }
   };
   bew.push({ y: s.py * 2 + 1, z() { spieler(false); } });
+  bew.push({ y: -9997, z() { kielwasser(ctx, kx, ky); maleRing(ctx, kx, ky); maleTritte(ctx, kx, ky); } }); if (W.sprungW) bew.push({ y: s.py * 2 + (s.dir === 1 ? 0 : 2), z() { maleSprung(ctx, kx, ky); } }); if ((W.gischt || []).length) bew.push({ y: s.py * 2 + 40, z() { maleGischt(ctx, kx, ky); } });
   const f = (SP.zeit % 2400) / 2400, dunkel = k.innen ? 0 : f >= 0.65 && f < 0.95 ? 1 : f >= 0.58 && f < 0.65 ? (f - 0.58) / 0.07 : f >= 0.95 ? (1 - f) / 0.05 : 0;
   zeichneKarte(ctx, k, kx, ky, 480, 320, bildNr, bew, dunkel, () => spieler(true));     // der blasse zweite Abdruck haelt die Figur hinter Kronen und Daechern sichtbar
   if (!k.innen) {

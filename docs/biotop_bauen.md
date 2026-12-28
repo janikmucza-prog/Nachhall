@@ -56,3 +56,7 @@ python3 tools/sichttest.py <karte> <karte>
 Hebt man etwas auf, setzt `kartenTeile` die Karte neu zusammen: Der Boden bleibt, `dinge` und `kaesten` entstehen neu. Wer `kartenTeile` umhüllt, legt eigene Dinge also bei jedem neuen `teile` an, nicht nur beim ersten Mal (`t !== k.teile` von vorher, nicht `!k.teile`). `sichttest.py` baut jede Karte einmal um und meldet, wo danach etwas anders steht. Unter einem Brief malt `bodenBild` das Feld darunter (`unter`), damit nach dem Aufheben kein Loch im Weg bleibt.
 
 `X` meldet jeden Ort, der auf der Karte fehlt, keinen Weg hat oder auf einem anderen liegt. Er meldet auch jedes Biotop, das keine oder mehr als eine Halle hat.
+
+## Begleiter und Ritt
+
+`js/06d_begleiter.js` malt beides. Der Begleiter hat kein eigenes Tempo: `partnerSchritt` teilt seinen Weg nach `W.s.geht` auf, darum bleibt er immer ein Feld dahinter. Neue Körperform? In `GANGARTEN` eintragen (`schweb`, `huepf`, `kriech`), sonst läuft sie. Wer den Begleiter versetzt, setzt `x, y, px, py`. Wer jemanden aufs Wasser setzt, setzt `W.ritt` auf die Kreatur, alles andere ergibt sich. Reiten ist so schnell wie Rennen. Prüfen: `python3 tools/schnelltest.py BG`.

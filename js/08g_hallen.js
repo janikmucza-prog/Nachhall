@@ -182,7 +182,7 @@ let rittMit = null;
 Object.assign(EREIGNIS, {
   async ritt() {
     const w = hatKunst('Schwimmritt') && werKann('Schwimmritt'); if (!w) return sag(kunstFehlt('Schwimmritt') || 'Das Wasser ist klar und zu tief für dich.'); const s = W.s; if (!SP.flags.ritt && !(await frage('Soll ' + wesenName(w) + ' dich über das Wasser tragen?'))) return; SP.flags.ritt = 1;
-    W.ritt = w; ton(64, 0.3, 'sine', 0.09); setTimeout(() => ton(57, 0.3, 'sine', 0.06), 120); s.vx = s.x; s.vy = s.y; s.x += DX[s.dir]; s.y += DY[s.dir]; s.geht = 16; W.spritz = 14;
+    await insWasser(w); W.ritt = w; W.aufsprung = true; s.vx = s.x; s.vy = s.y; s.x += DX[s.dir]; s.y += DY[s.dir]; s.geht = 16;
   },
 });
 async function felsStoss(x, y) {
@@ -224,7 +224,7 @@ const KEIN_ZEICHEN = ['Wurzelzeichen', 'Tropfenzeichen', 'Stillezeichen', 'Fundz
 const EXTRA_JE = ['flussaue', 'kristallhalle', 'geroell', 'quellsee', 'stollen', 'wispersaal', 'versunken'];
 EREIGNIS.ratGast = async function (f) { const i = Number(f.id.slice(3)), z = STIMMEN[i]; await rede(fl('rat') ? ['Der Platz steht dir gut. Du sitzt nur noch ein bisschen schief.', 'Wir haben abgestimmt. Du darfst nächstes Jahr das Feuer anmachen.', 'Es tropft hier oben gar nicht. Ich fühle mich nutzlos. Und großartig.', 'Ist das hoch. Ist das HOCH. Ich schaue nur ins Feuer.', 'Von hier fällt man am weitesten. Ich habe es nachgemessen.', 'Hörst du? Von hier oben klingt die ganze Welt wie EIN Ton.', 'Schön, dass du da bist! Wer bist du?', 'Es ist laut hier. Ich bleibe noch ein bisschen.'][i] : ['Der freie Platz? Frag das Feuer.', 'Setz dich ans Feuer, dann geht es los. Ich habe mich schon warm gerungen.', 'Vorsicht, der Tee ist heiß. Ich habe die Leitung selbst gelegt.', 'Hier oben ist es hell. Endlich mal eine Versammlung nach meinem Geschmack.', 'Ich bin hochgefallen. Frag nicht.', 'Pssst. Das Feuer stimmt sich gerade ein.', 'Bin ich hier richtig? Ist das der Strickkurs?', 'Sie reden alle gleichzeitig. Es ist schrecklich. Es ist schön.'][i], z.wer); };
 { const alt = angekommen; angekommen = function () {
-  const s = W.s, k = W.karte; if (W.ritt) { const t = (k.wasserTore || []).find(q => q[0] === s.x && q[1] === s.y); if (t) { rittMit = W.ritt; ton(60, 0.2, 'sine', 0.07); return starteWechsel(t[2], t[3], t[4]); } if (kachel(s.x, s.y) !== '~') { W.ritt = null; W.partner.x = s.vx; W.partner.y = s.vy; W.partner.px = s.vx * TS; W.partner.py = s.vy * TS; } }
+  const s = W.s, k = W.karte; if (W.ritt) { const t = (k.wasserTore || []).find(q => q[0] === s.x && q[1] === s.y); if (t) { rittMit = W.ritt; ton(60, 0.2, 'sine', 0.07); return starteWechsel(t[2], t[3], t[4]); } if (kachel(s.x, s.y) !== '~') { const bei = W.ritt === SP.team[0], p = W.partner; W.ritt = null; p.x = bei ? s.vx : s.x; p.y = bei ? s.vy : s.y; p.px = p.x * TS; p.py = p.y * TS; p.voll = 0; p.ruhe = 1; p.dir = s.dir; } }
   alt(); if (W.ritt && !sperre && !K && !W.wechsel) { const f = (W.fische || []).find(q => q.x === s.x && q.y === s.y); if (f) fischKampf(f); }
 }; }
 function fischKampf(f) { W.fische = W.fische.filter(q => q !== f); W.spritz = 20; ereignis(async () => { const g = neueKreatur(f.nr, f.lv); await kampf([g], { wild: true }); }); }

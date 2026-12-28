@@ -32,6 +32,7 @@ Die 330 Attacken, die Typentabelle, die Chroniktexte, die Dialoge und Ilvas Brie
 | `js/05b_bilder.js` | Bilder der Welt: weich geformter Boden, Wald aus großen Bäumen, Häuser, Zubehör, Figuren, Kampfhintergrund |
 | `js/05b_figuren.js` | Menschen im Spiel in voller Feinheit: Frisuren, Kleider, Hüte, Bärte. Die Tabelle oben in der Datei sagt, wer was trägt |
 | `js/06_spiel.js` | Ablauf: Welt, Menüs, Speichern, Ton |
+| `js/06d_begleiter.js` | Begleiter (Gangarten, Schritt halten) und Schwimmritt (Sprung, Reiten, Kielwasser), geprüft von `BG` |
 | `js/07_kampf.js` | Kampf: alle Bausteine der Attacken, Zustände, Felder, Animationen |
 | `js/08_…` bis `js/08m_…` | Geschichte, Aufgaben, Rätsel und Bilder der Biotope, Hallen und Orte. Welche Datei wozu gehört, steht in `docs/biotope.md` und `docs/hallen.md` |
 | `js/09_update.js` | Fassungsnummer und Update-Leiste |
