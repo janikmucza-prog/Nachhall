@@ -792,7 +792,7 @@ const felder = (z, n, x0, x1) => Object.fromEntries(Array.from({ length: x1 - x0
     s.x = x + a * voll; s.y = y + b * voll; s.px = s.x * TS; s.py = s.y * TS; s.vx = s.x; s.vy = s.y; Object.assign(W.partner, { x: s.x, y: s.y, px: s.px, py: s.py }); staub(s.x, s.y, 9, ['#e0c8cc', '#fcb8cc', '#c8b4fc'], 0.7); ton(48, 0.1, 'triangle', 0.07);
   }
   { const alt = weltSchritt; weltSchritt = function () {
-    const k = W.karte, s = W.s; if (k.id === 'halle3' && !sperre && !K && !UI.length && !W.wechsel && s.geht <= 0 && kachel(s.x, s.y) === 'h' && !gedr.a && !gedr.m) for (const [t, d] of [['down', 0], ['up', 1], ['left', 2], ['right', 3]]) if (gehalten[t] || (ZIEH.rest > 0 && ZIEH.restDir === t)) { if (kachel(s.x + DX[d], s.y + DY[d]) !== '~' || figurBei(s.x + DX[d], s.y + DY[d])) break; ZIEH.rest = 0; ereignis(() => wurf(k, d)).then(() => { if (W.karte === k && !sperre && !W.wechsel) angekommen(); }); return; }
+    const k = W.karte, s = W.s; if (k.id === 'halle3' && !sperre && !K && !UI.length && !W.wechsel && s.geht <= 0 && kachel(s.x, s.y) === 'h' && !gedr.a && !gedr.m) for (const [t, d] of [['down', 0], ['up', 1], ['left', 2], ['right', 3]]) if (gehalten[t] || (ZIEH.rest > 0 && ZIEH.restDir === t)) { if (kachel(s.x + DX[d], s.y + DY[d]) !== '~' || figurBei(s.x + DX[d], s.y + DY[d]) || drehtNur(d)) break; ZIEH.rest = 0; ereignis(() => wurf(k, d)).then(() => { if (W.karte === k && !sperre && !W.wechsel) angekommen(); }); return; }
     return alt();
   }; }
 }

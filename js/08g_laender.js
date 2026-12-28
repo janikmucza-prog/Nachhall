@@ -58,7 +58,7 @@ async function handel(waren, wer, hallo, tschuess) {    // Ladentisch: verkauft 
 async function eisGleiten() {
   const s = W.s, d = [DX[s.dir], DY[s.dir]]; let n = 0;
   await schieben((x, y) => { if (kachel(x, y) !== '%') return null; if (n++ % 2 === 0) staub(x, y, 1, ['#ffffff', '#c8ecfa'], 0.2); return d; }, 79);
-  if (n > 1) ton(kachel(s.x, s.y) === '%' ? 48 : 62, 0.1, 'triangle', 0.07);
+  if (n > 1) ton(kachel(s.x, s.y) === '%' ? 48 : 62, 0.1, 'triangle', 0.07); s.lief = bildNr;       // wer gleitet, ist im Schwung: die nächste Richtung gilt sofort
 }
 { const alt = angekommen; angekommen = function () {
   const s = W.s, k = W.karte, c = kachel(s.x, s.y); alt(); if (c !== '%' || sperre || K || W.wechsel) return;

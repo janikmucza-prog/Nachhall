@@ -26,6 +26,12 @@ const LOOK = {
   bote: { haar: '#5a3c22', hemd: '#4a6aa8', hose: '#3a3a4a', hut: '#3a4a78' }, haendlerin: { haar: '#30281c', hemd: '#b8486a', hose: '#5a3a4a', lang: true },
   wanderer: { haar: '#8a5f38', hemd: '#7a8a4a', hose: '#5a4630', hut: '#6a5a3a' }, fischer: { haar: '#6a6a6a', hemd: '#3e7a9a', hose: '#4a5a5a', hut: '#e8dcc0' },
   dame: { haar: '#e0b050', hemd: '#7a5ac8', hose: '#4a3a6a', lang: true }, handwerker: { haar: '#30281c', hemd: '#a86a3a', hose: '#4a4038' },
+  // die zweite und dritte Reihe in den alten Hallen
+  giesskind: { haar: '#e0b050', hemd: '#5a9ac8', hose: '#3e6a3a', lang: true, hut: '#7ab04a' }, raupenhirt: { haar: '#6a4a2a', hemd: '#8ab04a', hose: '#6a4a30', hut: '#d8b45a' },
+  kerzenfrau: { haar: '#8a3a2a', hemd: '#e8d8b0', hose: '#6a3a3a', lang: true }, nachtwache: { haar: '#8a8a92', hemd: '#34466e', hose: '#2a2e42', hut: '#c89a3a' },
+  auffang: { haar: '#30281c', hemd: '#e08aa0', hose: '#5a6a9a', lang: true }, ziegenhirt: { haar: '#c8b8a0', hemd: '#6a7a4a', hose: '#5a4632', hut: '#8a4a3a' },
+  hornfrau: { haar: '#2a3a4a', hemd: '#e0a83a', hose: '#5a3a7a', lang: true }, rufer: { haar: '#b0522e', hemd: '#3a9a94', hose: '#3a3a5a' },
+  stemmerin: { haar: '#5a3c22', hemd: '#c84a3a', hose: '#3a3a42', lang: true }, reimund: { haar: '#30281c', hemd: '#4a8a9a', hose: '#e0b040', hut: '#e0b040' },
 };
 
 // ---------- Karten ----------
@@ -243,6 +249,9 @@ const KARTEN = {
     figuren: [
       { id: 'imme', x: 5, y: 1, look: 'imme', dir: 0, fn: 'imme' },
       { id: 'schueler1', x: 2, y: 7, look: 'schueler', dir: 3, sicht: 3, kampf: { name: 'Schüler Wim', team: [['Grashupf', 7], ['Piekel', 8]], geld: 180, vor: 'Erst an mir vorbei, dann zu den Pflanzen!', nach: 'Kennst du den Reim? Links gähnt, rechts lacht, die Mitte wacht.' } },
+      // ruht: wer das Zeichen schon hat, wird nicht mehr angesprungen (js/08l_leute.js)
+      { id: 'schueler1b', x: 8, y: 8, look: 'giesskind', dir: 2, sicht: 3, ruht: 'zeichen1', kampf: { name: 'Gießkind Pippa', team: [['Raupert', 7], ['Grashupf', 7]], geld: 170, vor: 'Psst! Die Linke hat schlecht geschlafen. Ich auch. Und jetzt kommst DU!', nach: 'Gut, ich gieße leiser. Aber die Mitte hat alles gesehen.' } },
+      { id: 'schueler1c', x: 8, y: 2, look: 'raupenhirt', dir: 2, sicht: 3, ruht: 'zeichen1', kampf: { name: 'Raupenhirt Linus', team: [['Raupert', 8], ['Raupert', 8]], geld: 200, vor: 'Halt! Meine Raupen überqueren gerade die Halle. Das dauert bis Mittwoch. So lange kämpfen wir.', nach: 'Die erste ist drüben! ...Sie dreht wieder um.' } },
     ],
   },
 };

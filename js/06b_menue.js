@@ -28,7 +28,7 @@ function tageszeit() { const f = (SP.zeit % 2400) / 2400; return f < 0.15 || f >
 
 // ---------- Hauptmenue ----------
 function menueTafel(start) {
-  const E = [['chronik', 'Chronik'], ['team', 'Team'], ['beutel', 'Beutel'], ['briefe', 'Tagebuch'], ['karte', 'Karte'], ['zeichen', 'Zeichen'], ['speichern', 'Speichern'], ['ton', 'Optionen'], ['zurueck', 'Zurück']];
+  const E = [['chronik', 'Chronik'], ['team', 'Team'], ['beutel', 'Beutel'], ['briefe', 'Tagebuch'], ['karte', 'Karte und\nAufgaben'], ['zeichen', 'Zeichen'], ['speichern', 'Speichern'], ['ton', 'Optionen'], ['zurueck', 'Zurück']];
   let i = Math.max(0, E.findIndex(e => e[0] === start)); const X = (n) => 86 + (n % 3) * 50, Y = (n) => 7 + Math.floor(n / 3) * 37;
   const geb = Object.keys(SP.gebunden).length, min = Math.floor(SP.zeit / 60);
   return fenster({
@@ -41,7 +41,7 @@ function menueTafel(start) {
       [['Marken', SP.geld], ['Zeichen', SP.zeichen.length], ['Spielzeit', Math.floor(min / 60) + ':' + String(min % 60).padStart(2, '0')]].forEach((z, n) => { tx(z[0], 11, 66 + n * 10, { g: 7, c: TINTE2 }); tx(String(z[1]), 75, 66 + n * 10, { g: 7, a: 'right', c: TINTE }); });
       strich(11, 97.5, 64); tx('Chronik', 11, 99, { g: 6, c: TINTE2 }); tx(geb + '/' + WESEN_ANZAHL, 75, 99, { g: 6, a: 'right', c: TINTE }); balken(12, 109, 62, geb / WESEN_ANZAHL, '#d09030');
       // Tafeln
-      E.forEach((e, n) => { const x = X(n), y = Y(n), an = n === i; mb(holzTafel(96, 70, an, n), x, y); ctx.globalAlpha = e[0] === 'team' && !SP.team.length ? 0.4 : 1; mb(symbolBild(e[0]), x + 12, y + 1.5 - (an ? Math.abs(Math.sin(bildNr / 14)) : 0)); ctx.globalAlpha = 1; mt(e[1], x + 24, y + 24.5, { a: 'center', g: 7, c: an ? '#fff6d8' : '#e4caa2' }); });
+      E.forEach((e, n) => { const x = X(n), y = Y(n), an = n === i; mb(holzTafel(96, 70, an, n), x, y); ctx.globalAlpha = e[0] === 'team' && !SP.team.length ? 0.4 : 1; const Z = e[1].split('\n'), h = an ? Math.abs(Math.sin(bildNr / 14)) : 0, b = symbolBild(e[0]), k = Z.length > 1 ? 0.8 : 1; ctx.drawImage(b, x + 24 - b.width / 4 * k, y + 1.5 - h, b.width / 2 * k, b.height / 2 * k); ctx.globalAlpha = 1; Z.forEach((t, q) => mt(t, x + 24, y + (Z.length > 1 ? 19 + q * 7 : 24.5), { a: 'center', g: 7, c: an ? '#fff6d8' : '#e4caa2' })); });
       // Team auf einen Blick
       for (let n = 0; n < 6; n++) { const x = 5 + n * 38.5, k = SP.team[n]; mb(holzTafel(74, 74, false, 11 + n), x, 119); if (!k) { ctx.fillStyle = 'rgba(20,10,8,0.35)'; ctx.fillRect(x + 11, 133, 15, 2); continue; } ctx.globalAlpha = k.kp > 0 ? 1 : 0.4; miniMitte(k.nr, x + 18.5, 144, k.glanz); ctx.globalAlpha = 1; balken(x + 6, 148, 25, k.kp / maxKP(k)); }
     },
@@ -53,7 +53,7 @@ function hauptMenue() {
   ereignis(async () => {
     for (let was = 'chronik'; ;) {
       was = await menueTafel(was); if (!was || was === 'zurueck') return;
-      if (was === 'chronik') await chronikMenue(); else if (was === 'team') { if (SP.team.length) await teamMenue(); } else if (was === 'beutel') await beutelMenue(); else if (was === 'briefe') await tagebuchMenue(); else if (was === 'zeichen') { const g = await zeichenMenue(); if (g) { await (g === 'Ruf' ? rufen() : windritt()); if (W.ruf || W.wechsel) return; } } else if (was === 'karte') { if (SP.flags.starter) await kartenMenue(); else await sag('Du hast noch keine Karte. Ilva hat bestimmt eine.'); }
+      if (was === 'chronik') await chronikMenue(); else if (was === 'team') { if (SP.team.length) await teamMenue(); } else if (was === 'beutel') await beutelMenue(); else if (was === 'briefe') { await tagebuchMenue(); if (W.wechsel) return; } else if (was === 'zeichen') { const g = await zeichenMenue(); if (g) { await (g === 'Ruf' ? rufen() : windritt()); if (W.ruf || W.wechsel) return; } } else if (was === 'karte') { if (SP.flags.starter) { await kartenMenue(); if (W.wechsel) return; } else await sag('Du hast noch keine Karte. Ilva hat bestimmt eine.'); }
       else if (was === 'speichern') await sag(speichern() ? (WOLKE.bereit ? 'Gespeichert. Der Stand liegt in deinem Claude Konto und wandert mit auf andere Geräte.' : 'Gespeichert. Der Stand liegt in diesem Browser auf diesem Gerät.') + ' Das Spiel speichert auch von selbst.' : 'Speichern ist hier gerade nicht möglich.');
       else if (was === 'ton') await optionenMenue();
     }

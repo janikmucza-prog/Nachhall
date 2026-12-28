@@ -52,6 +52,6 @@ Die Wahl lässt sich wiederholen. Nach jedem Ende lassen sich binden: Urwurz, Ge
 
 Eintrag in `AUFGABEN`: `geber` (Karte, Figur), optional `an` (Empfänger), `ab` (ab wann), `text`, `fertig`, `lohn`, `geld`, `dinge` (Fundstücke, liegen nur während der Aufgabe da), `geheim` (Ort, zu dem sie führt), `danach` und `danachAn` (was Auftraggeber und Empfänger sagen, wenn alles erledigt ist, sonst gilt wieder ihr alter Text). Gelbes ? heißt verfügbar, grünes ! heißt abgeben. Auftraggeber stehen immer an ihrem Platz (`istGeber`).
 
-Geheime Orte (`KARTEN_ORTE` mit Art `geheim`) erscheinen erst nach dem ersten Besuch auf der Karte, zum Beispiel Alte Lichtung und Insel im Nebel (siehe `docs/biotope.md`). 78 Aufgaben insgesamt.
+Geheime Orte (`KARTEN_ORTE` mit Art `geheim`) erscheinen erst nach dem ersten Besuch auf der Karte, zum Beispiel Alte Lichtung und Insel im Nebel (siehe `docs/biotope.md`). 80 Aufgaben insgesamt.
 
 Prüfen: `python3 tools/schnelltest.py V Q W` spielt Geschichte, alle Aufgaben, Stufenland, Tieflicht, Splitterküste und alle drei Enden durch. Braucht eine Aufgabe Zwischenschritte vor Ort, bekommt Abschnitt Q dafür eine Zeile `if (q.id === '…')`: hingehen, ansprechen oder drücken, nicht bloß die Flagge setzen.

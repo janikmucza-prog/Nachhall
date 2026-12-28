@@ -10,7 +10,7 @@ Name, Kreaturen, Figuren, Karten, Texte, Grafik und Musik sind eigene Schöpfung
 
 ## Stand
 
-Spielbar ist die ganze Geschichte: Grünwirr, Nebelmoor, Stufenland, Tieflicht und Splitterküste mit Finale und drei Enden, dazu vier vergessene Länder: Goldheide, Frostkamm, Flimmersand und Aschenland. Insgesamt neun Biotope, 386 Kreaturen, 274 Karten, davon 184 Innenräume, 78 Aufgaben, neun Hallen mit je einem Hüter, vier Meister, acht Wegkünste und der Rat der Hüter. Kämpfe, Binden mit Siegeln, Entwicklungen, Zustände, Rasthaus, Krämer, Chronik, Tagebuch, Tageszeit und Speichern laufen.
+Spielbar ist die ganze Geschichte: Grünwirr, Nebelmoor, Stufenland, Tieflicht und Splitterküste mit Finale und drei Enden, dazu vier vergessene Länder: Goldheide, Frostkamm, Flimmersand und Aschenland. Insgesamt neun Biotope, 386 Kreaturen, 274 Karten, davon 184 Innenräume, 80 Aufgaben, neun Hallen mit je einem Hüter, vier Meister, acht Wegkünste und der Rat der Hüter. Kämpfe, Binden mit Siegeln, Entwicklungen, Zustände, Rasthaus, Krämer, Chronik, Tagebuch, Tageszeit und Speichern laufen.
 
 Die 330 Attacken, die Typentabelle, die Chroniktexte, die Dialoge und Ilvas Briefe liegen als JSON in `inhalte/`. Das Spiel liest sie über `js/00_inhalte.js`. **Nach jeder Änderung in `inhalte/` einmal `node tools/inhalte.js` ausführen**, sonst spielt das Spiel den alten Stand.
 

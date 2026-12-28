@@ -47,7 +47,7 @@ async function seiteTauschen() {
 }
 const RICHTUNG = [['down', 0], ['up', 1], ['left', 2], ['right', 3]], gedrueckt = () => { const q = RICHTUNG.find(([k]) => gehalten[k] || (ZIEH.rest > 0 && ZIEH.restDir === k)); return q ? q[1] : -1; };
 function schachtSchritt() {                          // vor dem gewöhnlichen Schritt. true: heute übernimmt der Spiegel
-  const s = W.s, d = gedrueckt(); if (sperre || UI.length || s.geht > 0 || W.wechsel || d < 0 || !imSpiegel(s.x, s.y)) return false; const x = s.x + DX[d], y = s.y + DY[d];
+  const s = W.s, d = gedrueckt(); if (sperre || UI.length || s.geht > 0 || W.wechsel || d < 0 || !imSpiegel(s.x, s.y) || drehtNur(d)) return false; const x = s.x + DX[d], y = s.y + DY[d];
   if (x === ACHSE && SPIEGEL.luecken.includes(y)) { ZIEH.rest = 0; ereignis(seiteTauschen); return true; }
   const m = 2 * ACHSE - x, fest = (a) => FEST.includes(kachel(a, y)) || !!figurBei(a, y);
   if (imSpiegel(x, y) && !fest(x) && fest(m) && !(frisch.prall && bildNr - frisch.prall.t < 40)) { frisch.prall = { x: m, y, t: bildNr }; ton(52, 0.09, 'triangle', 0.07); if (!fl('spiegel_prall')) { SP.flags.spiegel_prall = 1; s.dir = d; ereignis(() => sag('Bei dir ist frei. Aber drüben steht deinem Spiegelbild etwas im Weg. Und ohne dein Spiegelbild gehst du nirgendwohin.')); return true; } if (bildNr - (frisch.gemeldet || -999) > 500) { frisch.gemeldet = bildNr; zeile('Drüben ist kein Platz.'); } }
@@ -171,7 +171,7 @@ const LOS = { zwillingsschacht: () => { W.dinge.push(zwillingDing()); for (const
     if (a && b) for (const [f, g] of [[a, b], [b, a]]) if (neben(f)) g.dir = [0, 1, 3, 2][f.dir];      // wer dich anschaut, wird drüben nachgemacht
     return;
   }
-  if (hier('quallenbucht') && W.wabbel) { if (W.flug) { alt(); if (W.flug) flugSchritt(); return; } const d = gedrueckt(); if (!sperre && !UI.length && W.s.geht <= 0 && !W.wechsel && d >= 0 && !gedr.a && !gedr.m && qualleAuf(W.s.x, W.s.y) && absprung(d)) return; const v = W.s.geht; alt(); if (v > 0 && W.s.geht <= 0 && qualleAuf(W.s.x, W.s.y)) { W.wabbel[W.s.x + ',' + W.s.y] = 18; ton(52, 0.1, 'sine', 0.09); } return; }
+  if (hier('quallenbucht') && W.wabbel) { if (W.flug) { alt(); if (W.flug) flugSchritt(); return; } const d = gedrueckt(); if (!sperre && !UI.length && W.s.geht <= 0 && !W.wechsel && d >= 0 && !gedr.a && !gedr.m && qualleAuf(W.s.x, W.s.y) && !drehtNur(d) && absprung(d)) return; const v = W.s.geht; alt(); if (v > 0 && W.s.geht <= 0 && qualleAuf(W.s.x, W.s.y)) { W.wabbel[W.s.x + ',' + W.s.y] = 18; ton(52, 0.1, 'sine', 0.09); } return; }
   if (hier('horchbucht')) klafferStups(); alt(); if (hier('schneckenmoor')) moorSchritt(); else if (hier('horchbucht')) { horchSchritt(); starren(); }
 }; }
 // Was man in den vier Karten außerdem ansprechen kann: Rakete und Husch, die Klaffer, die Quallen

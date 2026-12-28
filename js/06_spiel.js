@@ -241,6 +241,13 @@ function wechselSchritt() {
   else { W.fade = Math.max(0, w.t); if (w.t <= 0) W.wechsel = null; }
 }
 
+// Im Stehen dreht ein kurzer Druck die Figur nur um, erst wer haelt, geht los. Wer schon laeuft oder wischt, wendet ohne Wartezeit
+const DREHZEIT = 8, SCHWUNG = 5;                  // so viele Bilder halten bis zum Losgehen, so lange nach dem letzten Schritt gilt man noch als laufend
+function drehtNur(d) {                             // true: in diesem Bild wird nur gedreht. Mehrere Fragen im selben Bild geben dieselbe Antwort
+  const s = W.s; if (s.drehBild === bildNr) return s.dreh > 0; s.drehBild = bildNr;
+  if (ZIEH.dir || ZIEH.rest > 0) s.dreh = 0; else if (s.dir !== d) { s.dreh = bildNr - s.lief <= SCHWUNG ? 0 : DREHZEIT; if (s.dreh) { s.dir = d; s.schub = 0; } } else if (s.dreh > 0) s.dreh--;
+  return s.dreh > 0;
+}
 function weltSchritt() {
   const s = W.s; SP.zeit += 1 / 60;
   if (W.titelT > 0) W.titelT--;
@@ -261,7 +268,7 @@ function weltSchritt() {
   leuteSchritt();
   if (sperre || UI.length) { ZIEH.rest = 0; return; }
   if (s.geht > 0) {
-    const tempo = gehalten.b || ZIEH.weit ? 2 : 1; s.geht -= tempo; s.px += DX[s.dir] * tempo; s.py += DY[s.dir] * tempo; s.schritt += tempo;
+    const tempo = gehalten.b || ZIEH.weit ? 2 : 1; s.geht -= tempo; s.px += DX[s.dir] * tempo; s.py += DY[s.dir] * tempo; s.schritt += tempo; s.lief = bildNr;
     if (s.sprung > 0) s.sprung--;
     partnerSchritt();
     if (kachel(s.x, s.y) === ',' || kachel(s.x - DX[s.dir], s.y - DY[s.dir]) === ',') blaetterFlug();
@@ -272,13 +279,15 @@ function weltSchritt() {
   if (gedr.m) { klick(); hauptMenue(); return; }
   if (gedr.a) { ansprechen(); return; }
   if (ZIEH.rest > 0 && (gehalten.up || gehalten.down || gehalten.left || gehalten.right)) ZIEH.rest = 0;
-  for (const [k, d] of [['down', 0], ['up', 1], ['left', 2], ['right', 3]]) if (gehalten[k] || (ZIEH.rest > 0 && ZIEH.restDir === k)) {
+  for (const [k, d] of [['down', 0], ['up', 1], ['left', 2], ['right', 3]]) if (gehalten[k] || gedr[k] || (ZIEH.rest > 0 && ZIEH.restDir === k)) {
+    if (drehtNur(d) || !(gehalten[k] || ZIEH.rest > 0)) return; s.lief = bildNr;
     if (ZIEH.rest > 0) ZIEH.rest--; if (s.dir !== d || !s.schub) s.schub = 0;
     s.dir = d; let nx = s.x + DX[d], ny = s.y + DY[d];
     if (kachel(nx, ny) === 'L' && d === 0 && frei(nx, ny + 1)) { s.vx = s.x; s.vy = s.y; s.x = nx; ny += 1; s.y = ny; s.geht = 32; s.sprung = 32; ton(72, 0.1, 'square', 0.04); return; }
     if (frei(nx, ny)) { s.vx = s.x; s.vy = s.y; s.x = nx; s.y = ny; s.geht = 16; } else if (typeof schiebeDing === 'function' && schiebeDing(nx, ny, d)) { return; } else { ZIEH.rest = 0; const f = figurBei(nx, ny); if (f && ++s.schub > 24) { s.schub = 0; ausweichen(f, d); } }
     return;
   }
+  s.dreh = 0;
 }
 function angekommen() {
   const s = W.s, k = W.karte;
