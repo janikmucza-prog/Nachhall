@@ -7,7 +7,7 @@ import requests
 HIER=os.path.dirname(os.path.abspath(__file__));KONTO,SEITE,ZAHL=sys.argv[1],sys.argv[2],int(sys.argv[3]);NUR={int(x) for x in sys.argv[4:]}
 URL=f'https://api.cloudflare.com/client/v4/accounts/{KONTO}/ai/run/@cf/black-forest-labs/flux-2-klein-4b'
 STIL=' Pixel art sprite with crisp visible square pixels, side view facing left, full body, strong simple silhouette, bright saturated colors, soft cel shading lit from the upper left, one clean dark outline, monster battle sprite for a handheld RPG, plain white background, no shadow, no text.'
-HINTEN='The same creature seen from behind, back view, rear three-quarter view, facing away from the viewer toward the upper right, face not visible, same colors, same markings, same pixel art style, plain white background. '
+HINTEN='Show the same creature from behind, moving away from the viewer toward the upper right, same body plan and same number of legs, seen from diagonally behind. Back of the head visible, face hidden. Same colors, same markings, same pixel art style, plain white background, no shadow. '
 os.makedirs(f'{HIER}/bilder',exist_ok=True);halt=threading.Event()
 def wahl(nr):  # von Hand gewaehlte Vorderansicht, sonst die erste
     p=f'{HIER}/wahl.json';w=json.load(open(p)) if os.path.exists(p) else {}

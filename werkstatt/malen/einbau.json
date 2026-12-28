@@ -26,7 +26,7 @@
  {
   "name": "Wuselblitz",
   "vorn": "bilder/100_v_2.png",
-  "hinten": null,
+  "hinten": "bilder/100_h_7.png",
   "hoehe": 96,
   "farben": 16,
   "augen": [
