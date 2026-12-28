@@ -31,26 +31,50 @@ function blasseFigur(farbe, dir, fr) {
   return stoff('wtk_blass' + farbe + dir + fr, () => { const c = document.createElement('canvas'); c.width = FIG_W; c.height = FIG_H; const X = c.getContext('2d'); X.drawImage(figurBild(LOOK.spieler), (dir * FIG_FRAMES + fr) * FIG_W, 0, FIG_W, FIG_H, 0, 0, FIG_W, FIG_H); X.globalCompositeOperation = 'source-atop'; X.fillStyle = farbe; X.fillRect(0, 0, FIG_W, FIG_H); X.globalCompositeOperation = 'source-over'; return c; });
 }
 const schrittBild = (s) => s.geht > 0 ? [1, 0, 2, 0][(s.schritt >> 3) & 3] : 0;
+// Was drüben im Weg steht, sieht man auf der eigenen Seite nicht. Darum schimmert es dort in deiner Nähe als blasser Kristall auf: hier kommt dein Spiegelbild nicht mit
+const fester = (x, y) => FEST.includes(kachel(x, y)) || !!figurBei(x, y), nurDrueben = (x, y) => imSpiegel(x, y) && !fester(x, y) && fester(2 * ACHSE - x, y);
+const WAS_DRUEBEN = { '^': 'ein Brocken', A: 'eine Laterne', u: 'ein Busch', T: 'eine Kiste', '~': 'ein Teich', S: 'ein Schild' };
+const stoerer = (x, y) => { const f = figurBei(x, y); return f ? f.name || 'jemand' : WAS_DRUEBEN[kachel(x, y)] || 'die Wand'; };
+const schimmer = (n) => stoff('wtk_schimmer' + n, () => {
+  const c = document.createElement('canvas'); c.width = 32; c.height = 34; const X = c.getContext('2d'); X.globalAlpha = n / 9; X.fillStyle = 'rgba(120,214,255,0.35)'; X.beginPath(); X.ellipse(16, 27, 14, 6, 0, 0, 7); X.fill(); X.strokeStyle = 'rgba(214,246,255,0.8)'; X.lineWidth = 1; X.stroke();
+  for (const [x, w, h] of [[8, 5, 13], [24, 5, 11], [16, 7, 22]]) { const P = [[x - w / 2, 28], [x - w / 2, 28 - h * 0.7], [x, 28 - h], [x + w / 2, 28 - h * 0.7], [x + w / 2, 28]]; X.beginPath(); P.forEach(([a, b], i) => i ? X.lineTo(a, b) : X.moveTo(a, b)); X.closePath(); X.fillStyle = 'rgba(150,226,255,0.55)'; X.fill(); X.strokeStyle = 'rgba(236,252,255,0.95)'; X.stroke(); X.fillStyle = 'rgba(255,255,255,0.5)'; X.fillRect(Math.round(x - w / 2) + 1, Math.round(28 - h * 0.62), 1, Math.round(h * 0.5)); } return c;
+});
+function schimmerDinge() {
+  const L = []; for (let y = SPIEGEL.von; y <= SPIEGEL.bis; y++) for (let x = 0; x < KARTEN.zwillingsschacht.w; x++) if (x !== ACHSE && !FEST.includes(KARTEN.zwillingsschacht.z[y][x])) L.push({ x: -1, y: -1, px: x * TS, py: y * TS, tief: -6, hoch: 2, schimmer: true, male() {
+    const s = W.s, w = Math.hypot(s.px / TS - x, s.py / TS - y); if (w > 3.4 || (s.x < ACHSE) !== (x < ACHSE) || !imSpiegel(s.x, s.y) || frisch.tausch || !nurDrueben(x, y)) return null; const p = frisch.prall, stoss = p && p.x === 2 * ACHSE - x && p.y === y && bildNr - p.t < 30; return schimmer(stoss ? 9 : Math.max(1, Math.min(7, Math.ceil((3.4 - w) * 3))));
+  } }); return L;
+}
+// Dein Begleiter hat drüben auch einen
+function begleiterDrueben() {
+  return { x: -1, y: -1, px: 0, py: -99, male(d) {
+    const p = W.partner, k = SP.team[0], y = Math.round(p ? p.py / TS : 0); if (!p || !k || W.sprungW || !imSpiegel(-1, y) || !imSpiegel(-1, W.s.y) || Math.abs(p.px - ACHSE * TS) < 6) return null;
+    const c = frisch.blatt = frisch.blatt || leinwand(96, 96), X = c.getContext('2d'); X.globalCompositeOperation = 'source-over'; X.clearRect(0, 0, 96, 96); maleGang(X, 48, 80, { nr: k.nr, glanz: k.glanz, dir: [0, 1, 3, 2][p.dir], weg: p.weg, geht: !!p.voll || p.ruhe === 0, ruhe: p.ruhe || 0, froh: p.herz > 0 });
+    X.globalCompositeOperation = 'source-atop'; X.fillStyle = 'rgba(120,220,255,0.3)'; X.fillRect(0, 0, 96, 96); d.px = 2 * ACHSE * TS - p.px; d.py = p.py; d.hoch = -13; return c;
+  } };
+}
 function zwillingDing() {
   return { x: -1, y: -1, px: 0, py: -99, male(d) {
     const s = W.s; if (frisch.tausch) { d.px = frisch.tausch.zx; d.py = s.py; return blasseFigur('rgba(120,220,255,0.3)', frisch.tausch.dir, (bildNr >> 3) % 2 + 1); }
     if (!imSpiegel(s.x, s.y) && !(s.geht > 0 && imSpiegel(s.vx, s.vy))) return null;
-    d.px = 2 * ACHSE * TS - s.px; d.py = s.py; frisch.still = s.geht > 0 || UI.length ? 0 : (frisch.still || 0) + 1;
+    const p = frisch.prall, st = p && bildNr - p.t < 16 ? Math.sin((bildNr - p.t) / 16 * Math.PI) * 4 : 0; d.px = 2 * ACHSE * TS - s.px + (st ? Math.sign(p.x - (2 * ACHSE - s.x)) * st : 0); d.py = s.py + (st ? Math.sign(p.y - s.y) * st : 0); frisch.still = s.geht > 0 || UI.length ? 0 : (frisch.still || 0) + 1;
     return blasseFigur('rgba(120,220,255,0.3)', frisch.still > 420 ? (s.x < ACHSE ? 2 : 3) : [0, 1, 3, 2][s.dir], schrittBild(s));
   } };
 }
 async function seiteTauschen() {
   const s = W.s, von = s.x, nach = 2 * ACHSE - s.x; if (!fl('spiegel_tausch')) { SP.flags.spiegel_tausch = 1; await sag('Hier ist ein Spalt im Kristall. Dein Spiegelbild will auch durch. Natürlich genau jetzt.'); await sag('„Nach dir.“ Ihr sagt es gleichzeitig. Ihr geht auch gleichzeitig. Es wird kurz eng, und es riecht nach dir.'); }
-  s.dir = nach > von ? 3 : 2; frisch.tausch = { zx: nach * TS, dir: 5 - s.dir }; ton(84, 0.3, 'sine', 0.06);
-  for (let i = 1; i <= 32; i++) { s.px = (von + (nach - von) * i / 32) * TS; frisch.tausch.zx = (nach + (von - nach) * i / 32) * TS; s.geht = 8; s.schritt++; if (i === 16) ton(88, 0.4, 'sine', 0.06); await pause(1); }
-  s.geht = 0; s.vx = von; s.vy = s.y; s.x = nach; s.px = nach * TS; frisch.tausch = null; if (W.partner) Object.assign(W.partner, { x: nach, y: s.y, px: nach * TS, py: s.y * TS });
+  s.dir = nach > von ? 3 : 2; const p = W.partner, pv = p && [p.px, p.py]; if (p) Object.assign(p, { dir: s.dir, voll: 0, schwimmt: false }); frisch.tausch = { zx: nach * TS, dir: 5 - s.dir }; ton(84, 0.3, 'sine', 0.06);
+  for (let i = 1; i <= 32; i++) { s.px = (von + (nach - von) * i / 32) * TS; frisch.tausch.zx = (nach + (von - nach) * i / 32) * TS; s.geht = 8; s.schritt++; if (p) { p.px = pv[0] + (ACHSE * TS - pv[0]) * i / 32; p.py = pv[1] + (s.y * TS - pv[1]) * i / 32; p.weg = (p.weg || 0) + 1; p.ruhe = 0; } if (i === 16) ton(88, 0.4, 'sine', 0.06); await pause(1); }      // der Begleiter kommt hinterher und steht am Ende im Spalt
+  s.geht = 0; s.vx = von; s.vy = s.y; s.x = nach; s.px = nach * TS; frisch.tausch = null; if (p) Object.assign(p, { x: ACHSE, y: s.y, px: ACHSE * TS, py: s.y * TS });
 }
 const RICHTUNG = [['down', 0], ['up', 1], ['left', 2], ['right', 3]], gedrueckt = () => { const q = RICHTUNG.find(([k]) => gehalten[k] || (ZIEH.rest > 0 && ZIEH.restDir === k)); return q ? q[1] : -1; };
 function schachtSchritt() {                          // vor dem gewöhnlichen Schritt. true: heute übernimmt der Spiegel
   const s = W.s, d = gedrueckt(); if (sperre || UI.length || s.geht > 0 || W.wechsel || d < 0 || !imSpiegel(s.x, s.y) || drehtNur(d)) return false; const x = s.x + DX[d], y = s.y + DY[d];
   if (x === ACHSE && SPIEGEL.luecken.includes(y)) { ZIEH.rest = 0; ereignis(seiteTauschen); return true; }
-  const m = 2 * ACHSE - x, fest = (a) => FEST.includes(kachel(a, y)) || !!figurBei(a, y);
-  if (imSpiegel(x, y) && !fest(x) && fest(m) && !(frisch.prall && bildNr - frisch.prall.t < 40)) { frisch.prall = { x: m, y, t: bildNr }; ton(52, 0.09, 'triangle', 0.07); if (!fl('spiegel_prall')) { SP.flags.spiegel_prall = 1; s.dir = d; ereignis(() => sag('Bei dir ist frei. Aber drüben steht deinem Spiegelbild etwas im Weg. Und ohne dein Spiegelbild gehst du nirgendwohin.')); return true; } if (bildNr - (frisch.gemeldet || -999) > 500) { frisch.gemeldet = bildNr; zeile('Drüben ist kein Platz.'); } }
+  if (nurDrueben(x, y) && !(frisch.prall && bildNr - frisch.prall.t < 40)) {
+    const m = 2 * ACHSE - x; s.dir = d; frisch.prall = { x: m, y, t: bildNr }; ton(52, 0.09, 'triangle', 0.07);
+    if (!fl('spiegel_prall')) { SP.flags.spiegel_prall = 1; ereignis(() => sag('Bei dir ist frei. Aber drüben steht deinem Spiegelbild etwas im Weg. Und ohne dein Spiegelbild gehst du nirgendwohin. Solche Stellen schimmern blau.')); return true; }
+    const was = stoerer(m, y); if (frisch.was !== was || bildNr - (frisch.gemeldet || -999) > 200) { frisch.gemeldet = bildNr; frisch.was = was; zeile('Drüben ist ' + was + ' im Weg.'); }
+  }
   return false;
 }
 
@@ -77,6 +101,8 @@ function moorSchritt() {
   }
   if (kachel(s.x, s.y) !== '~') { if (!W.festland || W.festland[0] !== s.x || W.festland[1] !== s.y) { W.festland = [s.x, s.y]; SP.flags.moor_ufer = s.x + ',' + s.y; } } else if (!W.ritt && s.geht <= 0 && !(W.spur.get(s.x + ',' + s.y) > 0) && !schneckeAuf(s.x, s.y)) ereignis(nasseFuesse);
 }
+// Wer auf der Spur gespeichert hat, die beim Laden woanders liegt, kommt an sein eigenes Ufer und nicht an das naechste
+{ const alt = sichererPlatz; sichererPlatz = function (k, x, y) { if (k.id === 'schneckenmoor' && k.z[y] && k.z[y][x] === '~' && SP.flags.moor_ufer) { const [a, b] = String(SP.flags.moor_ufer).split(',').map(Number); if (kachel(a, b) !== '~' && frei(a, b)) return [a, b]; } return alt(k, x, y); }; }
 async function nasseFuesse() {
   const s = W.s, [x, y] = W.festland || (SP.flags.moor_ufer ? String(SP.flags.moor_ufer).split(',').map(Number) : [11, 24]);      // wer auf der Spur speichert, kommt nach dem Laden an sein eigenes Ufer zurueck
    ton(50, 0.25, 'sine', 0.1); ton(43, 0.3, 'triangle', 0.07); W.platsch = { x: s.x, y: s.y, t: 0 }; for (let i = 1; i < 12; i++) { W.fade = i; await pause(1); }
@@ -164,11 +190,11 @@ T('horchbucht', 37, 3, 5, 3, 'riesenhorn'); T('zwillingsschacht', 6, 3, 3, 2, 'k
 WUCHT_NICHT.push('zwillingsschacht', 'horchbucht');       // hier gehören die Felsen zum Weg
 
 // ---------- Einhängen ----------
-const LOS = { zwillingsschacht: () => { W.dinge.push(zwillingDing()); for (const y of SPIEGEL.luecken) W.dinge.push({ x: -1, y: -1, px: ACHSE * TS, py: y * TS, flach: true, hoch: -2, male: () => luecke((bildNr >> 3) % 4) }); }, schneckenmoor: () => { SP.flags.weg_schnecke = 1; schneckenLos(); }, quallenbucht: () => { SP.flags.weg_qualle = 1; quallenLos(); }, horchbucht: horchLos };
+const LOS = { zwillingsschacht: () => { W.dinge.push(zwillingDing(), begleiterDrueben(), ...schimmerDinge()); for (const y of SPIEGEL.luecken) W.dinge.push({ x: -1, y: -1, px: ACHSE * TS, py: y * TS, flach: true, hoch: -2, male: () => luecke((bildNr >> 3) % 4) }); }, schneckenmoor: () => { SP.flags.weg_schnecke = 1; schneckenLos(); }, quallenbucht: () => { SP.flags.weg_qualle = 1; quallenLos(); }, horchbucht: horchLos };
 { const alt = betreten; betreten = function (id, k) { alt(id, k); for (const p in frisch) delete frisch[p]; delete KARTEN.horchbucht.kamera; if (LOS[id]) { W.dinge = W.dinge || []; LOS[id](); } }; }
 { const alt = weltSchritt; weltSchritt = function () {
   if (hier('zwillingsschacht')) {
-    if (schachtSchritt()) return; alt(); starren(); const [a, b] = ['oma_mitte', 'oma_ettim'].map(id => W.fig.find(f => f.id === id));
+    if (schachtSchritt()) return; if (!fl('spiegel_start') && !sperre && !UI.length && W.s.geht <= 0 && imSpiegel(W.s.x, W.s.y)) { SP.flags.spiegel_start = 1; return void ereignis(() => sag('Hinter dem Kristall ist jemand stehen geblieben, genau als du stehen geblieben bist. Dein Spiegelbild. Es geht nur, wenn du gehst, und du nur, wenn es geht. Wo drüben etwas im Weg steht, schimmert es bei dir blau.')); } alt(); starren(); const [a, b] = ['oma_mitte', 'oma_ettim'].map(id => W.fig.find(f => f.id === id));
     if (a && b) for (const [f, g] of [[a, b], [b, a]]) if (neben(f)) g.dir = [0, 1, 3, 2][f.dir];      // wer dich anschaut, wird drüben nachgemacht
     return;
   }

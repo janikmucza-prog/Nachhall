@@ -68,7 +68,7 @@ Acht Umwege mit Belohnung, je einer am Rand eines alten Weges. Keiner führt an 
 | Treibwiese | Torfstich | Die Wiese treibt dorthin, wo man sich gegen den Rand stemmt |
 | Zungengrat | Windgrat | Anlauf: so viele gerade Schritte, so weit der Sprung |
 | Wendelstein | Nebeltreppe | Eine Runde um den Turm ist ein Stockwerk |
-| Doppelschacht | Kristallhalle | Das Spiegelbild braucht auch ein freies Feld |
+| Doppelschacht | Kristallhalle | Das Spiegelbild braucht auch ein freies Feld. Wo nur drüben etwas im Weg steht, schimmert es auf der eigenen Seite blau |
 | Schneckenmoor | Schwarzer See, später auch Tropfsteintreppe | Nur die Schneckenspur trägt |
 | Quallenbucht | Leuchtturm, später auch Gezeitenbecken | Rosa Quallen werfen drei Felder weit, blaue fünf |
 | Horchbucht | Kritzklippe | Der eigene Nachhall hält den Klaffer offen |

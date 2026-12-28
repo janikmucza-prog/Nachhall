@@ -20,7 +20,7 @@ function partnerSchritt() {
     const vx = s.vx ?? (s.x - DX[s.dir]), vy = s.vy ?? (s.y - DY[s.dir]);
     if ((vx !== s.x || vy !== s.y) && (vx !== p.x || vy !== p.y)) {                     // neuer Schritt: dorthin, wo die Figur eben noch stand
       const dx = vx * TS - p.px, dy = vy * TS - p.py; if (Math.abs(dx) + Math.abs(dy) > 6 * TS) { p.px = vx * TS; p.py = vy * TS; }
-      p.vonX = p.px; p.vonY = p.py; p.voll = s.geht + 1; p.nass = p.schwimmt; p.schwimmt = false; p.satz = Math.abs(dx) + Math.abs(dy) > TS * 1.5; p.x = vx; p.y = vy; if (dx || dy) p.dir = Math.abs(dx) > Math.abs(dy) ? (dx < 0 ? 2 : 3) : (dy < 0 ? 1 : 0); p.voll = Math.max(p.voll, s.geht > 16 ? 32 : 16);
+      p.vonX = p.px; p.vonY = p.py; p.voll = s.geht + 1; p.nass = p.schwimmt && kachel(p.x, p.y) === '~'; p.schwimmt = false; p.satz = Math.abs(dx) + Math.abs(dy) > TS * 1.5; p.x = vx; p.y = vy; if (dx || dy) p.dir = Math.abs(dx) > Math.abs(dy) ? (dx < 0 ? 2 : 3) : (dy < 0 ? 1 : 0); p.voll = Math.max(p.voll, s.geht > 16 ? 32 : 16);
     }
   }
   const ax = p.px, ay = p.py;
@@ -62,7 +62,7 @@ function maleGang(X, mx, fy, o) {
 }
 function maleBegleiter(X, kx, ky) {
   const p = W.partner, w = SP.team[0], x = p.px * 2 - kx, y = p.py * 2 - ky; if (W.sprungW) return;
-  if (p.schwimmt && !p.voll) { maleSchwimmer(X, x + 16, y + 22, w, p.dir, false, null); return; }                            // du bist schon an Land, er noch nicht
+  if (p.schwimmt && !p.voll && kachel(p.x, p.y) === '~') { maleSchwimmer(X, x + 16, y + 22, w, p.dir, false, null); return; }                            // du bist schon an Land, er noch nicht
   const satz = p.voll && p.nass ? Math.sin((p.q || 0) * Math.PI) * 16 : 0, weit = p.voll && p.satz ? Math.sin((p.q || 0) * Math.PI) * 12 : 0;      // aus dem Wasser oder über eine Kante springt er
   maleGang(X, Math.round(x) + 16, Math.round(y) + 29 - Math.round(satz + weit), { nr: w.nr, glanz: w.glanz, dir: p.dir, weg: p.weg, geht: !!p.voll || p.ruhe === 0, ruhe: p.ruhe || 0, froh: p.herz > 0 });
 }
