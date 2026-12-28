@@ -48,7 +48,7 @@ Erzeugt aus `js/03_daten_wesen.js` mit `node tools/liste.js`. Nicht von Hand än
 | 42 | Zirp | Schall / Schwarm | Ameise oder Grille | 1 von 3 |  | häufig |
 | 43 | Fiedelbein | Schall / Schwarm | Ameise oder Grille | 2 von 3 | Zirp | häufig |
 | 44 | Konzertan | Schall / Schwarm | Gottesanbeterin | 3 von 3 | Fiedelbein | häufig |
-| 45 | Schnurr | Schatten | Vierbeiner | 2 von 3 | Mauz | häufig |
+| 45 | Schnurr | Schatten | Vierbeiner | 2 von 3 | Schmus | häufig |
 | 46 | Samtpfot | Schatten | Vierbeiner | 3 von 3 | Schnurr | häufig |
 | 47 | Zissel | Moder | Schlange | 1 von 3 |  | mittel |
 | 48 | Windung | Moder | Schlange | 2 von 3 | Zissel | mittel |
@@ -390,7 +390,7 @@ Erzeugt aus `js/03_daten_wesen.js` mit `node tools/liste.js`. Nicht von Hand än
 | 384 | Gebirgon | Licht / Fels | Schlange | 1 von 1 |  | Legende |
 | 385 | Tiefatem | Schall / Traum | Wal | 1 von 1 |  | Legende |
 | 386 | Animara | Licht / Traum | Geist | 1 von 1 |  | Mythos |
-| 387 | Mauz | Schatten | Vierbeiner | 1 von 3 |  | nur aus dem Ei |
+| 387 | Schmus | Schatten | Vierbeiner | 1 von 3 |  | nur aus dem Ei |
 | 388 | Fussel | Traum | rundes Kerlchen | 1 von 3 |  | nur aus dem Ei |
 | 389 | Huhu | Sturm / Licht | rundes Kerlchen | 1 von 3 |  | nur aus dem Ei |
 | 390 | Knubbel | Erz | Igel | 1 von 3 |  | nur aus dem Ei |

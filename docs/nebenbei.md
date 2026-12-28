@@ -180,12 +180,12 @@ Alle Krämer, als dritter Punkt „Saatgut". Auch die acht Krämer der vier spä
 Ein Ei ist das Einzige auf der Welt, das noch nichts vergessen hat. Alles hier ist freiwillig, nichts verdirbt, und echte Zeit zählt nie. Prüfabschnitt: `EI`.
 
 ### Orte
-- **Nesthof** (`nesthof`): Goldheide, Tor am rechten Rand des Lerchenwegs (Zeile 21, Schild daneben). Der ganze Hof liegt in einem uralten Nest, sein Rand ist das Geflecht. Henna (Nesthüterin, weiß angeblich von nichts) und Dotti (lernt bei ihr). Auslauf, Wäscheleine, Sonnenbank, Nester aller Größen, ein Riesennest zum Hineingehen mit einem Fund, drei Hühner (`stadtBild('huehner')`). Nachts leuchten Hennas Fenster und die Eitür (`fenster` und `licht` am Ding, wie in den Dörfern).
+- **Nesthof** (`nesthof`): Goldheide, Tor am rechten Rand des Lerchenwegs (Zeile 21, Schild daneben, darüber ein Stück Zaun statt Korn, damit man auf dem Weg zu sehen ist). Der ganze Hof liegt in einem uralten Nest, sein Rand ist das Geflecht. Henna (Nesthüterin, weiß angeblich von nichts) und Dotti (lernt bei ihr). Auslauf, Wäscheleine, Sonnenbank, Nester aller Größen, ein Riesennest zum Hineingehen mit einem Fund, drei Hühner (`stadtBild('huehner')`). Nachts leuchten Hennas Fenster und die Eitür (`fenster` und `licht` am Ding, wie in den Dörfern).
 - **Hennas Stube** (`nesthof_stube`): Schalenwand (was schon geschlüpft ist, Zahl und Bilder), Ofen, Hennas Buch mit den Regeln auf der letzten Seite.
 - Einziger Hinweis anderswo: Der dritte Korb in Ilvas Zelt (weder deiner noch Bos).
 
 ### Zwei hierlassen
-Henna nimmt ein Paar aus Team oder Gehege. Eine kampffähige Kreatur bleibt immer im Team. Das erste Mal ist umsonst, danach 200 Marken oder drei gleiche Beeren. Abholen kostet nichts und geht jederzeit. Auf dem Hof lernt niemand etwas dazu.
+Henna nimmt ein Paar aus Team oder Gehege. Eine kampffähige Kreatur bleibt immer im Team. Das erste Mal ist umsonst, danach 200 Marken oder drei gleiche Beeren. Abholen kostet nichts und geht jederzeit. Auf dem Hof lernt niemand etwas dazu. Jedes Rasthaus heilt die beiden mit, wie das Gehege.
 
 `eier.passung(a, b)`: Einzelstücke (`tier` e, g, y) legen nie, gleiches Geschlecht nie, geschlechtslose (`geschl` 0) passen zu jedem, der sonst passt. Gemeinsam sein muss ein Typ oder der Bau (`arche`).
 
@@ -210,6 +210,8 @@ Eier liegen in `SP.eier.korb`, nie in `SP.team`. `teamPlatz()` zieht sie ab, hö
 
 Schritte bis zum Schlüpfen: häufig 450, mittel 750, Startfamilien 900, selten 1300. Die beiden geschenkten Eier 420 und 600. `eier.nochEtwa(e)` rechnet Gericht und Glutkreatur ein. Vier Zustände ab 0, 25, 60 und 90 Prozent: still, warm, wackelt, klopft.
 
+Ist es so weit, schlüpft es beim nächsten Schritt, aber nie auf dem Wasser und nie auf den drei Karten der Schonung, wo sich gerade jemand anschleicht. Dort wartet es bis zum Torhaus. Danach fragt das Spiel, ob das Kleine einen eigenen Namen bekommt. Der Zeiger steht auf Nein: Wer A weiterdrückt, behält den Artnamen.
+
 | Was wärmt | Schritte, die doppelt zählen |
 |---|---|
 | Gluttopf | 300 |
@@ -230,13 +232,15 @@ Jede Art hat eine eigene Stimme aus fünf Tönen (`eier.stimme(nr)`): Tonfolge a
 ### Spielstand
 `SP.eier = { korb, lager, paar, raus, folge, zahl, erstes, gang, satz }`, entsteht erst beim ersten Lesen. Ein Ei ist `{ k: das fertige Kleine auf Level 1, s, soll, warm, vier, tipp, von, art, erbe }`, `paar = { a, b, s, soll, stufe, ei }`. Flaggen: `nest_da`, `nest_ei2`, `nest_stolz`, `fund_nesthof2`.
 
+**Geschenk und Flagge gehören zusammen.** Lädt sich das Spiel neu, steht der Stand mitten im Gespräch fest. Wer etwas verschenkt, setzt die Flagge darum erst direkt vor dem Geschenk, ohne ein `await` dazwischen, nicht schon am Anfang der Rede. `EI` und `SG` prüfen das an jeder Stelle des Gesprächs bei Henna, Dotti und Schlich.
+
 
 ## Vorstufen aus dem Ei (`js/04b_kueken.js`, `js/06e_kueken_bild.js`)
 Vier Familien haben eine kleinere Gestalt, die nirgends wild vorkommt. Geprüft von `KU`.
 
 | Nr. | Name | wird zu | wodurch | Kinderattacke (Level 6) |
 |---|---|---|---|---|
-| 387 | Mauz | Schnurr | Vertrauen ab 160, frühestens Level 9 | Schnellgriff |
+| 387 | Schmus | Schnurr | Vertrauen ab 160, frühestens Level 9 | Schnellgriff |
 | 388 | Fussel | Wuschel | Level 9 | Verschnaufen |
 | 389 | Huhu | Schuhu | Level 8, nachts | Abgucken |
 | 390 | Knubbel | Stups | Level 10 | Abdecken |
@@ -244,8 +248,8 @@ Vier Familien haben eine kleinere Gestalt, die nirgends wild vorkommt. Geprüft 
 - **Daten**: Sie hängen hinten an `WESEN`, alte Nummern und alte Spielstände bleiben. Die bisherige erste Stufe behält `erste`, `k` und `n` und bekommt nur `vorstufe` (Nummer). Die Vorstufe hat `kueken` (Nummer der bisherigen ersten Stufe). `KUEKEN` ordnet die Namen zu: bisherige erste Stufe zu Vorstufe.
 - **Familie**: Wer eine ganze Familie braucht, fragt `familie(w)`. Das gibt alle Nummern der Reihe nach. Nicht mit `w.erste + i` zählen, sonst fehlt die Vorstufe.
 - **Werte**: 72 Prozent der ersten Stufe, Lernliste wie bei jeder Art aus den Regeln. Die Kinderattacke lernt sonst keine Art. Beim Entwickeln merkt sich `entwickle` alles, was das Kleine bis dahin lernen konnte. So lässt sie sich unter „Attacken tauschen" auch später zurückholen.
-- **Bild**: Jede hat Zeichnungen für vorn und hinten (`v`, `r`), Mauz dazu eine zum Laufen (`lauf`), denn im Sitzen hält es seinen Schwanz fest. `p.m` heißt klein (48 Punkte): weniger Einzelheiten, Augen erst nach dem Pixeln. `p.L` ist der Schritt: 1 linker Fuß, 2 rechter Fuß, 3 in der Luft, 4 Zwischenschritt.
-- **Gang**: `gangBild` und `maleGang` sind nur für diese vier umhüllt. Mauz rennt, Knubbel watschelt, Fussel und Huhu hüpfen.
+- **Bild**: Huhus Schale ist weiß mit goldenen Bändern wie sein Ei (`eier.eiBild`), auch mit Glanz. Jede hat Zeichnungen für vorn und hinten (`v`, `r`), Schmus dazu eine zum Laufen (`lauf`), denn im Sitzen hält es seinen Schwanz fest. `p.m` heißt klein (48 Punkte): weniger Einzelheiten, Augen erst nach dem Pixeln. `p.L` ist der Schritt: 1 linker Fuß, 2 rechter Fuß, 3 in der Luft, 4 Zwischenschritt.
+- **Gang**: `gangBild` und `maleGang` sind nur für diese vier umhüllt. Schmus rennt, Knubbel watschelt, Fussel und Huhu hüpfen.
 - **Klein sein**: `nochKlein(k)` gilt bis Level 11 für die vier und für alles, was mit `k.geschluepft = 1` aus einem Ei kommt. Wilde Wesen machen dann nur halben Schaden, Erfahrung zählt zweieinhalbfach. Trainer nehmen keine Rücksicht. Beides sagt das Spiel einmal je Kreatur (`k.sacht`, `k.lernt`). Gemessen auf dem Farnpfad: ohne das 40 bis über 120 Kämpfe bis zur nächsten Gestalt, jetzt etwa 10 bis 35.
 - **Neue Vorstufe**: eine Zeile in `LISTE`, dazu eine Zeichnung unter demselben Namen in `NEU`. Danach `node tools/liste.js`.
 
@@ -268,7 +272,7 @@ Werkzeug und Grabbuch gibt **Stollen** (Pilzgarten), nachdem er seine alte Bitte
 | Pinsel | 1 Schicht | 1,6 |
 | Anklopfen | nichts, zeigt wo es hohl klingt | 5, mit dem Lauschrohr 0 |
 
-Beim Öffnen wird einmal umsonst angeklopft. Hohles klingt und wirft Ringe, man braucht also keinen Ton. Ist der Riss durch, rieselt die Wand zu, was frei liegt, behält man. Kaputt geht nie etwas. Tasten: Kreuz, A schlägt, M wechselt das Werkzeug, B hört auf, ganz rechts liegt die Knopfleiste. Finger: tippen, mit dem Pinsel auch wischen. Wer aufhört, ohne geschlagen zu haben, verbraucht die Stelle nicht. Was darin liegt, steht aber ab dem ersten Öffnen für diesen Tag fest (`SP.graben.auf`), samt dem Riss vom Anklopfen. Weggehen und Wiederkommen würfelt also nicht neu. Solange ein Finger wischt, zählen die Richtungen der Wischsteuerung nicht (`wischt`), sonst springt der Zeiger, und beim Wecken klingt ein falscher Ton. Die Rechnung (`wuerfle`, `wandNeu`, `schlag`) ist vom Bild getrennt.
+Beim Öffnen wird einmal umsonst angeklopft. Hohles klingt und wirft Ringe, man braucht also keinen Ton. Ist der Riss durch, rieselt die Wand zu, was frei liegt, behält man. Kaputt geht nie etwas. Tasten: Kreuz, A schlägt, M wechselt das Werkzeug, B hört auf, ganz rechts liegt die Knopfleiste. Finger: tippen, mit dem Pinsel auch wischen. Wer aufhört, ohne geschlagen zu haben, verbraucht die Stelle nicht. Sonst ruht die Wand bis morgen, das sagt auch die Frage beim Aufhören. Was darin liegt, steht aber ab dem ersten Öffnen für diesen Tag fest (`SP.graben.auf`), samt Riss (`r`), Schlägen (`n`) und der Tiefe aller Felder (`T`), geschrieben nach jedem Schlag. Wer mitten im Graben neu lädt, findet die Wand so vor wie verlassen. Weggehen und Wiederkommen würfelt also nicht neu. Solange ein Finger wischt, zählen die Richtungen der Wischsteuerung nicht (`wischt`), sonst springt der Zeiger, und beim Wecken klingt ein falscher Ton. Die Rechnung (`wuerfle`, `wandNeu`, `schlag`) ist vom Bild getrennt.
 
 ### Funde
 Zwölf gemalte Dinge (`DINGE`, 10 bis 60 Marken, die seltenen Spieluhr 70 und Druse 80, Verkauf wie immer zum halben Preis), ab und zu ein Siegel, sehr selten (eine von fünfzig Wänden) ein Entwicklungsding, sechs Stücke einer Tafel und fünf Schläfer. Die erste Wand enthält immer Schnörkel und das erste Tafelstück. Wer lange keinen Schläfer hatte, bekommt ihn eher, und nach neun Wänden ohne neue Art liegt sicher eine neue darin (`seit`, `seitArt`, `seitTafel`).
@@ -301,7 +305,7 @@ Drei große Karten, in denen niemand kämpft. Man lockt mit Beeren, wartet und b
 ### Weg und Besuch
 Terrassengärten, unterste Straße nach rechts: Torhaus (`sg_tor`), dahinter `schonung` (Bambuswald), rechts davon `stillwasser` (Moorsee, heißt im Spiel Stillsee, weil Stillwasser schon eine Attacke ist), nördlich `mooshang` (Hang mit Höhlen). Stillsee und Mooshang sind auch direkt verbunden. Der Weg in den Terrassengärten entsteht beim Laden in `05k`, die Karte selbst ist unverändert.
 
-Beim Wart Schlich kostet ein Besuch 300 Marken: 7 Gastsiegel und 6 Beeren im Korb. Beides gilt nur hier. Wer weniger hat, bekommt den kleinen Besuch umsonst: 3 Siegel, 3 Rubibeeren. Der Besuch endet, wenn man zu den Terrassen hinausgeht, wegfliegt oder ihn bei Schlich beendet. Im Torhaus und auf den drei Karten läuft er weiter, auch über Speichern und Laden. Wer mit übrigen Siegeln durch die Haustür geht, wird einmal gefragt. Eigene Beeren, die noch auf einem Stein liegen, wandern am Ende zurück in den Beutel. Ist das letzte Siegel weg, darf man bleiben und schauen. Der Begleiter wartet am Tor, geschwommen und gerufen wird hier nicht, Felsen bleiben liegen.
+Beim Wart Schlich kostet ein Besuch 300 Marken: 7 Gastsiegel und 6 Beeren im Korb. Beides gilt nur hier. Wer weniger hat, bekommt den kleinen Besuch umsonst: 3 Siegel, 3 Rubibeeren. Der Besuch endet, wenn man zu den Terrassen hinausgeht, wegfliegt oder ihn bei Schlich beendet. Im Torhaus und auf den drei Karten läuft er weiter, auch über Speichern und Laden. Wer mit übrigen Siegeln durch die Haustür geht oder wegfliegt (Menü oder Karte), wird vorher gefragt. Eigene Beeren, die noch auf einem Stein liegen, wandern am Ende zurück in den Beutel. Ist das letzte Siegel weg, darf man bleiben und schauen. Der Begleiter wartet am Tor, geschwommen und gerufen wird hier nicht, Felsen bleiben liegen.
 
 ### Locken
 A vor einem Lockstein (Zeichen `q`, Tat `sgStelle`): Beere wählen, aus dem Korb oder dem eigenen Beutel. Drei Schritte weg und still sein. Dann raschelt es im hohen Gras oder kräuselt sich das Wasser, und ein Gast geht zum Stein.

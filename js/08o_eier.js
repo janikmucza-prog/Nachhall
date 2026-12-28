@@ -13,6 +13,8 @@ let eier = null;
   const stand = () => { if (!SP) return { korb: [], lager: [], paar: null, raus: {}, zahl: 0 }; const e = SP.eier || (SP.eier = {}); e.korb = e.korb || []; e.lager = e.lager || []; e.raus = e.raus || {}; e.zahl = e.zahl || 0; if (e.paar === undefined) e.paar = null; return e; };
   const korb = () => SP && SP.eier && SP.eier.korb || [], HOECHSTENS = 3, PLAETZE = 6, da = (n) => !!(SP && SP.flags[n]);
   { const alt = teamPlatz; teamPlatz = function () { return alt() - korb().length; }; }
+  // Wer auf Hennas Hof läuft, wird im Rasthaus mitgeheilt wie das Gehege
+  { const alt = heileTeam; heileTeam = function () { const p = SP.eier && SP.eier.paar; if (!p) return alt(); const G = SP.gehege; SP.gehege = G.concat(p.a, p.b); try { alt(); } finally { SP.gehege = G; } }; }
   const passtInKorb = () => korb().length < HOECHSTENS && SP.team.length < teamPlatz();
 
   // ---------- Regeln: wer zusammenpasst und was herauskommt ----------
@@ -67,7 +69,8 @@ let eier = null;
     ['Im Korb schubst jemand. Er ist allein darin.', 'Das Ei hat geniest. Von innen klingt das wie ein Knopf.', 'Es wackelt im Takt deiner Schritte. Fast.'],
     ['Zweimal kurz, einmal ungeduldig.', 'Es klopft. Du sagst „herein“. Es überlegt.', 'Jetzt klopft es an der anderen Seite. Es sucht die Tür.']];
   const WECHSEL = ['', 'Das Ei ist warm geworden.', 'Das Ei hat gewackelt.', 'Es klopft. Von innen.'];
-  function ruhig() { return !sperre && !K && !W.wechsel && !UI.length && !W.ritt && !(W.s.geht > 0) && kachel(W.s.x, W.s.y) !== '~'; }
+  // In der Schonung schlüpft nichts: Wer sich gerade anschleicht, wird nicht unterbrochen. Das Ei wartet bis zum Torhaus
+  function ruhig() { return !sperre && !K && !W.karte.sgArten && !W.wechsel && !UI.length && !W.ritt && !(W.s.geht > 0) && kachel(W.s.x, W.s.y) !== '~'; }
   function einSchritt() {
     const e = SP.eier; if (!e) return; const L = korb(), glut = L.length && glutDabei(); e.gang = (e.gang || 0) + 1;
     for (const q of L) {
@@ -271,7 +274,7 @@ let eier = null;
   const UMRISS = {}; function umrissMitte(nr, cx, unten, hoch) { const b = wesenBild(nr, 'f', false), a = ausschnitt(b), c = UMRISS[nr] || (UMRISS[nr] = kampfMaske(b, '#5c4232')), k = Math.min(1, hoch * 2 / a.h, 128 / a.w); ctx.drawImage(c, a.x, a.y, a.w, a.h, cx - a.w / 4 * k, unten - a.h / 2 * k, a.w / 2 * k, a.h / 2 * k); }
 
   // ---------- Fenster: ein Ei ansehen ----------
-  const ZUSTAND_SATZ = ['Es liegt da und denkt nach. Vielleicht auch nicht.', 'Es ist warm, und wenn du es ans Ohr hältst, ist jemand zu Hause.', 'Es wackelt. Nicht vor Kälte, eher vor Ungeduld.', 'Es klopft von innen. Zu spät, um es sich anders zu überlegen.'], HERKUNFT = { henna: 'Aus Ilvas Korb, von unter dem Tuch.', bo: 'Aus dem Rucksack, den Bo vergessen hat.' };
+  const ZUSTAND_SATZ = ['Es liegt da und denkt nach. Vielleicht auch nicht.', 'Es ist warm, und wenn du es ans Ohr hältst, ist jemand zu Hause.', 'Es wackelt. Nicht vor Kälte, eher vor Ungeduld.', 'Es klopft von innen. Zu spät, um es sich anders zu überlegen.'], HERKUNFT = { henna: 'Aus Ilvas Korb, von unter dem Tuch.', bo: 'Aus Bos Rucksack. Es hat ihn gedrückt.' };
   const nochEtwa = (e) => { let n = 0; const g = glutDabei() ? 0.5 : 0; for (let r = e.soll - e.s, w = e.warm; r > 0; n++) r -= 1 + (w-- > 0 ? 1 : 0) + g;      // was wirklich noch zu gehen ist, Gericht und Glutkreatur eingerechnet
     return n < 25 ? 'Gleich.' : 'Noch etwa ' + (n < 100 ? Math.ceil(n / 25) * 25 : Math.ceil(n / 50) * 50) + ' Schritte.'; };
   function ansehen(e) {
@@ -300,7 +303,7 @@ let eier = null;
   function schalenWand() {
     const e = stand(), L = Object.keys(e.raus).map(Number).sort((a, b) => a - b), n = L.length; let s = 0; const S1 = Math.max(1, Math.ceil(n / 15)); return fenster({
       merk: 'schalen', zeiger() { return s; }, zeichne() {
-        mb(holzGrund(3), 0, 0); mt('Hier geschlüpft', 8, 3, { fett: true }); mt(e.zahl + (e.zahl === 1 ? ' Ei, ' : ' Eier, ') + n + (n === 1 ? ' Art' : ' Arten'), 235, 4, { a: 'right', g: 7, c: '#d8bc94' }); mb(pergament(464, 280, 64), 4, 17); if (!n) umbruch('Noch hängt hier nichts. Henna hat trotzdem schon Haken in die Wand gemacht. Fünfzehn Stück. Sie glaubt an dich.', 170, 8).forEach((z, q) => tx(z, 120, 60 + q * 12, { a: 'center', c: TINTE2 }));
+        mb(holzGrund(3), 0, 0); mt('Hier geschlüpft', 8, 3, { fett: true }); mt(e.zahl + (e.zahl === 1 ? ' Ei, ' : ' Eier, ') + n + (n === 1 ? ' Art' : ' Arten'), 235, 4, { a: 'right', g: 7, c: '#d8bc94' }); mb(pergament(464, 280, 64), 4, 17); if (!n) umbruch('Noch liegt hier nichts. Henna hat trotzdem schon Mulden in das Bord geschnitzt. Fünfzehn Stück. Sie glaubt an dich.', 170, 8).forEach((z, q) => tx(z, 120, 60 + q * 12, { a: 'center', c: TINTE2 }));
         L.slice(s * 15, s * 15 + 15).forEach((nr, q) => { const x = 10 + (q % 5) * 44.6, y = 21 + Math.floor(q / 5) * 41, b = schalenBild(nr); ctx.fillStyle = 'rgba(255,252,236,0.6)'; ctx.fillRect(x, y, 42, 39); mb(b, x + 27.5, y + 18.5); miniMitte(nr, x + 17, y + 29, false); tx(passend(WESEN[nr].name, 40, 6), x + 21, y + 30.5, { a: 'center', g: 6, c: TINTE }); if (e.raus[nr] > 1) tx('x' + e.raus[nr], x + 40, y + 1, { a: 'right', g: 6, c: '#a8402e' }); }); if (S1 > 1) tx('Seite ' + (s + 1) + ' von ' + S1, 120, 146, { a: 'center', g: 6, c: TINTE2 });
       }, tipp() { if (s + 1 < S1) { s++; return klick(); } klick(); this.fertig(); }, taste(k) { if (k === 'right' || k === 'down') s = Math.min(S1 - 1, s + 1); else if (k === 'left' || k === 'up') s = Math.max(0, s - 1); else if (k === 'a' || k === 'b') { klick(); this.fertig(); } },
     });
@@ -340,12 +343,13 @@ let eier = null;
     S0.korb.splice(n, 1); k.kp = maxKP(k); SP.team.push(k); SP.gesehen[nr] = 1; SP.gebunden[nr] = 1; S0.raus[nr] = (S0.raus[nr] || 0) + 1; S0.zahl++; S0.folge = (S0.folge || []).concat(nr).slice(-60);
     const zeig = () => { mb(typBuehne(WESEN[nr].t1, 480, 232), 0, 0); schattenOval(120, 92, 26, 3.6); const b = wesenBild(nr, 'f', k.glanz), a = ausschnitt(b), g = jungGross(a); if (g < 2) grossMitte(nr, 120, 93, 80, k.glanz); else ctx.drawImage(b, a.x, a.y, a.w, a.h, 120 - a.w / 2, 93 - a.h, a.w, a.h); }, sage = (t) => mitKulisse(zeig, () => sag(t)); await sage(WESEN[nr].name + ' ist geschlüpft!' + (k.glanz ? ' Und es glänzt, als hätte es jemand poliert.' : '')); if (e.tipp === nr) { k.vertraut = Math.min(255, k.vertraut + 25); ton(76, 0.2, 'triangle', 0.07); ton(83, 0.3, 'triangle', 0.07); await sage('Du hattest recht. Es sieht dich an, als hätte es das auch so verabredet.'); } else if (e.tipp) await sage('Getippt hattest du auf ' + WESEN[e.tipp].name + '. ' + WESEN[nr].name + ' nimmt es dir nicht übel. Es kennt dich ja erst seit eben.');
     if (e.erbe) await sage('Es kann schon „' + ATTACKEN[e.erbe].name + '“. Das hat ihm niemand gezeigt. Jedenfalls nicht hier draußen.'); if (neu) { ton(79, 0.2, 'square', 0.05); await sage(WESEN[nr].name + ' steht jetzt in deiner Chronik.'); }
-    await mitKulisse(zeig, () => umbenennen(k)); if (typeof speichern === 'function') speichern();
+    if (await mitKulisse(zeig, () => frage('Magst du ' + WESEN[nr].name + ' gleich einen eigenen Namen geben?', undefined, 1))) await mitKulisse(zeig, () => umbenennen(k)); if (typeof speichern === 'function') speichern();      // Der Zeiger steht auf Nein: Wer A weiterdrückt, tauft niemanden aus Versehen
   }
 
   // ---------- Henna, die von nichts weiß ----------
   const STARTER = ['Zündel', 'Plitsch', 'Knospel'], BO_NIMMT = { Knospel: 'Zündel', Zündel: 'Plitsch', Plitsch: 'Knospel' }, meins = () => STARTER.includes(SP.flags.starter) ? SP.flags.starter : 'Zündel', bosKorb = () => BO_NIMMT[meins()], restKorb = () => STARTER.find(n => n !== meins() && n !== bosKorb());
   const H = (t) => rede(t, 'Henna'), D = (t) => rede(t, 'Dotti'), VOLL = 'Dein Team ist voll. Ein Ei braucht so viel Platz wie eine Kreatur. Es wartet bei Henna im Stroh.', VOLLER_KORB = 'Drei Eier trägst du schon. Mehr ist kein Tragen mehr, das ist Jonglieren. Es wartet bei Henna im Stroh.';
+  // Legt das Ei ab, bevor ein Satz erscheint. Die Flagge zum Geschenk steht darum immer direkt davor: Wird mitten im Gespräch gespeichert und neu geladen, ist nie nur eines von beiden da
   async function nimmEi(e) { const S0 = stand(); if (passtInKorb()) { S0.korb.push(e); for (const t of [60, 67, 72]) { ton(t, 0.3, 'sine', 0.07); await pause(8); } await sag('Du trägst jetzt ein Ei. Du findest es im Menü bei deinem Team.'); return true; } S0.lager.push(e); await sag(korb().length >= HOECHSTENS ? VOLLER_KORB : VOLL); return false; }
   async function holNest() {                            // das fertige Ei im Paarnest
     const p = stand().paar, e = p.ei; p.ei = null; p.s = p.wart = 0; p.zahl = (p.zahl || 0) + 1; await nimmEi(e); if (await frage('Sollen die beiden noch bleiben?')) return H(p.soll < 500 ? 'Dann nehme ich an, es passiert wieder. Woher ich das weiß? Weiß ich nicht.' : 'Gut. Das dauert bei den beiden. Lauf ruhig ein paar Runden.'); return holPaar();
@@ -366,15 +370,15 @@ let eier = null;
     }
   }
   async function holLager() { const S0 = stand(), L = S0.lager; let i = 0; if (!passtInKorb()) return sag(korb().length >= HOECHSTENS ? VOLLER_KORB : VOLL); if (L.length > 1) { i = await wahl(L.map((e, n) => ({ text: 'Ei ' + (n + 1), rechts: ZUSTAND[stufeVon(e)] })).concat('Doch nicht'), { x: 110, y: 30, w: 124, zh: 13, sicht: 6 }); if (i < 0 || i >= L.length) return; } const e = L.splice(i, 1)[0]; await nimmEi(e); }
-  async function erklaer() { await H(['Ich weiß es nicht. Ich habe höchstens eine Vermutung.', 'Zwei brauchen etwas gemeinsam: einen Typ oder den Bau. Und nicht beide dasselbe Geschlecht. Wer gar keins hat, kommt mit jedem zurecht.', 'Die ganz Seltenen legen nicht. Von denen gibt es eins, und das reicht ihnen.', 'Das Kleine kommt nach der Mutter. Vom Vater guckt es sich etwas ab. Hatten sie keine Mutter, zählt, wer zuerst auf dem Hof war.', 'Dann trägst du das Ei. Nur Laufen macht es warm. Etwas Heißes aus dem Kessel daneben, und es geht doppelt so schnell. Glutkreaturen heizen mit.', 'Alles nur vermutet.']); }
+  async function erklaer() { await H(['Ich weiß es nicht. Ich habe höchstens eine Vermutung.', 'Zwei brauchen etwas gemeinsam: einen Typ oder den Bau. Und nicht beide dasselbe Geschlecht. Wer gar keins hat, kommt mit jedem zurecht.', 'Die ganz Seltenen legen nicht. Von denen gibt es eins, und das reicht ihnen.', 'Das Kleine kommt nach der Mutter. Vom Vater guckt es sich etwas ab. Hatten sie keine Mutter, zählt, wer weder das eine noch das andere ist. Sind das beide, zählt, wer zuerst auf dem Hof war.', 'Dann trägst du das Ei. Nur Laufen macht es warm. Etwas Heißes aus dem Kessel daneben, und es geht doppelt so schnell. Glutkreaturen heizen mit.', 'Alles nur vermutet.']); }
   const rucksack = () => da('nest_da') && !da('nest_ei2') && stand().zahl > 0 && SP.zeichen.length >= 3;      // Bos Ei liegt bei Dotti bereit. Es geht vor ihrer Aufgabe
   Object.assign(EREIGNIS, {
     async nestHenna() {
       const S0 = stand();
       if (!da('nest_da')) {
-        SP.flags.nest_da = 1; await H(['Halt. Schuhe abklopfen. Leiser.', 'Das ist der Nesthof, ich bin Henna. Hier laufen Kreaturen herum, und ab und zu liegt da ein Ei. Mehr weiß ich auch nicht.', 'Schau nicht so. Ich drehe mich jedes Mal gerade um, wenn es passiert.']);
+        await H(['Halt. Schuhe abklopfen. Leiser.', 'Das ist der Nesthof, ich bin Henna. Hier laufen Kreaturen herum, und ab und zu liegt da ein Ei. Mehr weiß ich auch nicht.', 'Schau nicht so. Ich drehe mich jedes Mal gerade um, wenn es passiert.']);
         const e = neuesEi(unterste(wesenNr(restKorb())), { art: 'henna', soll: 420 }); await H('Das hier ist allerdings nicht von hier. Das kam mit der Post. Von einer Ilva aus Wurzelheim.'); await sag('Am Ei klebt ein Zettel: „Lag im dritten Korb unter dem Tuch. Ich hielt es wochenlang für den Tee. Ilva“'); await H(['Angeblich summt es. Ich stehe seit vierzig Jahren neben Gegacker, ich höre nur noch, was mich ärgert.', 'Halt du mal das Ohr dran. Wer ist da drin?']); await sag('Im Ei summt es. Hör dir die vier Stimmen daneben an. Welche klingt genauso?'); await lauschen(e);
-        await H(['Nein, sag es mir nicht. Sonst weiß ich es, und dann werde ich wieder gefragt.', 'Nimm es mit. Ein Ei wird nicht vom Warten warm, sondern vom Getragenwerden.']); await nimmEi(e); return H('Und wenn du zwei hast, die sich verstehen: Hier ist Platz. Ich schaue auch weg.');
+        await H(['Nein, sag es mir nicht. Sonst weiß ich es, und dann werde ich wieder gefragt.', 'Nimm es mit. Ein Ei wird nicht vom Warten warm, sondern vom Getragenwerden.']); SP.flags.nest_da = 1; await nimmEi(e); return H('Und wenn du zwei hast, die sich verstehen: Hier ist Platz. Ich schaue auch weg.');
       }
       if (S0.zahl && !da('nest_stolz')) { SP.flags.nest_stolz = 1; await H(['Das ist aus dem Ei gekommen? So groß? Aus so einem kleinen?', 'Jaja. Ich tue nur so. Die Schale hängt drinnen an der Wand. Ich hebe sie alle auf.']); }
       if (S0.paar && S0.paar.ei) { await H(['Da liegt eins. Ich war nur kurz Wasser holen.', 'Frag mich nicht, wie das passiert ist.']); return holNest(); }
@@ -382,7 +386,7 @@ let eier = null;
       const A0 = [[S0.paar ? 'Beide zurückholen' : 'Zwei hierlassen', S0.paar ? holPaar : gibPaar]]; if (S0.lager.length) A0.push([S0.lager.length > 1 ? S0.lager.length + ' Eier abholen' : 'Ei abholen', holLager]); A0.push(['Wie passiert das?', erklaer], ['Nichts', null]); const i = await wahl(A0.map(a => a[0]), { x: 116, y: 40, w: 118, zh: 14 }); if (i >= 0 && A0[i][1]) return A0[i][1]();
     },
     async nestDotti(f) {
-      if (rucksack()) { SP.flags.nest_ei2 = 1; await D(['Du! Hier war einer. Der hieß Bo, und er war zuerst da. Das hat er dreimal gesagt.', 'Ihn hat etwas im Rucksack gedrückt. Er hat es ausgepackt und ist weitergerannt. Das hier hat gedrückt.', 'Henna sagt, sie hat nichts gesehen. Dabei hat sie es mir in die Hand gegeben.', 'Nimm du es. Du rennst nicht.']); return nimmEi(neuesEi(unterste(wesenNr(bosKorb())), { art: 'bo', soll: 600 })); }
+      if (rucksack()) { await D(['Du! Hier war einer. Der hieß Bo, und er war zuerst da. Das hat er dreimal gesagt.', 'Ihn hat etwas im Rucksack gedrückt. Er hat es ausgepackt und ist weitergerannt. Das hier hat gedrückt.', 'Henna sagt, sie hat nichts gesehen. Dabei hat sie es mir in die Hand gegeben.', 'Nimm du es. Du rennst nicht.']); SP.flags.nest_ei2 = 1; return nimmEi(neuesEi(unterste(wesenNr(bosKorb())), { art: 'bo', soll: 600 })); }
       if (korb().length && Math.random() < 0.5) return D('Du hast da ein Ei. Nicht drücken. Ich sage das nur, weil ich einmal gedrückt habe.'); return D(f.text);
     },
     async nestPaar() { const p = stand().paar; if (!p) return sag('Ein Nest für zwei, frisch aufgeschüttelt. Mit Tischdecke.'); if (!p.ei) return sag('Das Nest ist leer. ' + (p.s / p.soll > 0.6 ? 'Aber jemand hat schon das Tuch glatt gezogen.' : 'Noch wird darum herumgelaufen.')); await sag('Im Nest liegt ein Ei. Henna pfeift und betrachtet den Himmel.'); if (await frage('Das Ei mitnehmen?')) return holNest(); },
@@ -392,7 +396,7 @@ let eier = null;
     async nestBank() { return sag('Eine Sonnenbank. Auf dem halben Sitz liegt eine Decke, auf der Decke ein Ei aus Holz. Wer sich setzen will, soll üben.'); },
     async nestRiese() { return sag('Ein Nest, in dem ein Haus Platz hätte. Wer hier geschlüpft ist, hat nie zurückgeschaut. Man hätte es gehört.'); },
     async nestKlein(x, y) { return sag({ '4,8': 'Drei Eier. Sie liegen so, dass jedes eins von den anderen sehen könnte.', '12,17': 'Ein Ei. Es hat das ganze Nest für sich und liegt trotzdem am Rand.', '10,18': 'Zwei Eier. Beugst du dich vor, summen sie leiser. Du warst gerade Thema.', '16,18': 'Leer. Im Stroh ist noch eine Kuhle. Sie hat Zehen.', '19,18': 'Drei Eier. „Bitte täglich wenden“, steht auf dem Schild. Auf der anderen Seite steht: „Nicht das Schild.“' }[x + ',' + y] || 'Ein Nest.'); },
-    async nestSchalen() { const n = stand().zahl; if (!n) await sag('Ein Bord mit zwölf leeren Mulden.'); return schalenWand(); },
+    async nestSchalen() { return schalenWand(); },
     async nestOfen() { return sag('Ein Kachelofen in Eiform. Man kann nicht sagen, ob er heizt oder brütet.'); },
     async nestBuch() { await sag('Ein dickes Buch: „Wie das passiert. Von Henna.“ Seite um Seite ist leer. Auf der letzten steht etwas, winzig klein.'); await rede(['„Zwei mit einem gemeinsamen Typ oder Bau. Nicht zweimal ♂, nicht zweimal ♀.“', '„Mit Glutkreatur und Gluttopf geht es am schnellsten. Kommen die Eltern von weit her, glänzt eines unter tausend.“', '„Falls das hier jemand liest: Ich habe es nicht geschrieben.“'], 'Buch'); },
     async nestTisch() { return sag('Ein Frühstückstisch. Im Eierbecher steckt ein Ei mit Mütze. Es ist eindeutig nur zu Besuch.'); },

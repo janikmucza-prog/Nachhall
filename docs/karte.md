@@ -34,6 +34,7 @@ Das gemerkte Ziel ist `SP.wegziel`. Draußen zeigt ein roter Pfeil auf den näch
 
 Drei Listen muss kennen, wer Karten baut:
 
+- `KARTEN_HINWEIS`: Wie man hinkommt, solange der Ort unbekannt ist. Am besten unter 90 Zeichen. Was nicht passt, wird erst kleiner geschrieben (7, 6,5, 6), nicht abgeschnitten.
 - `WEG_TOR`: Satz für jedes Tor mit Bedingung, nach dem Ereignis des Tors. Höchstens fünf Zeilen auf der rechten Seite, also etwa 70 Zeichen.
 - `WEG_STEGE`: Übergänge ohne Tor, etwa Boote, Luken und Aufwinde: `[von, nach, ereignis, offen?, was fehlt]`.
 - `WEG_RIEGEL`: Karten, auf denen ein Rätsel Ausgänge trennt: `[Ausgänge, die jeder für sich auf einer eigenen Seite liegen, was man dort tut, Flagge, Satz solange sie fehlt]`. Alle nicht genannten Ausgänge gehören zusammen. Der Satz muss mit „Noch 88 Karten.“ davor in fünf Zeilen passen.

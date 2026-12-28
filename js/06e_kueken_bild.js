@@ -1,6 +1,6 @@
 'use strict';
 // ===================================================================
-// NACHHALL  -  Die Vorstufen aus dem Ei, von Hand gezeichnet: Mauz, Fussel, Huhu, Knubbel
+// NACHHALL  -  Die Vorstufen aus dem Ei, von Hand gezeichnet: Schmus, Fussel, Huhu, Knubbel
 // Gleicher Zeichenstift wie die Starter (02b_formen.js), gleiche Farben wie ihre Familie. Je Wesen v (von vorn, Blick nach links) und r (von hinten, Blick nach rechts).
 // p: { zu Augen geschlossen, m kleines Bild, geh unterwegs, L Schritt: 0 steht, 1 linker Fuß, 2 rechter Fuß, 3 in der Luft }
 // ===================================================================
@@ -33,20 +33,20 @@
   // ---------- Farben, je Familie [gewöhnlich, Glanz] ----------
   const M = ['#221e30', '#494459', '#676178', '#898697', '#b9b7bf', '#dcdae2'], ML = ['#29203c', '#4a3866', '#634a7d'], MP = ['#a3795f', '#c5b4a0', '#efe6da', '#f9f8f6'];
   const W = ['#5e5184', '#887da9', '#b9b7cc', '#e7e6ec', '#ffffff'], WB = ['#2b1f58', '#3e3a8f', '#5665b2', '#8d9dc6', '#b9c4dd'];
-  const D = ['#9f6233', '#c59c5e', '#dacfa4', '#efeede', '#fffef6'], DF = ['#7c5212', '#a9761c', '#d3a83c', '#efd873'], S = ['#5f8f96', '#8fc0c0', '#c3e2da', '#eaf6ee', '#8a6a4c'];
+  const D = ['#9f6233', '#c59c5e', '#dacfa4', '#efeede', '#fffef6'], DF = ['#7c5212', '#a9761c', '#d3a83c', '#efd873'], S = ['#8a8794', '#bab7bf', '#e6e4e2', '#ffffff', '#ecc95c', '#b8923e'];      // S: die Schale, weiß mit goldenen Bändern wie das Ei, auch mit Glanz
   const N = ['#4d1219', '#791f27', '#a2392f', '#bf5743', '#d58a6c'], NC = ['#8e574d', '#b38d7c', '#d5b399', '#ece4da', '#ffffff'], NF = ['#15223a', '#203354', '#3a5284', '#6d86b4'];
   const NACHT = '#221e30', ROSA = ['#eb7085', '#f0bdbe'];
   const GLANZ = [
     [M, ['#221e1a', '#594f44', '#787161', '#979586', '#bfbfb7', '#e2e2da']], [ML, ['#2f2c17', '#565428', '#7d7a4a']], [MP, ['#5f68a3', '#a0abc5', '#dae0ee', '#f6f8f9']],
     [W, ['#846951', '#a9997d', '#ccc8b7', '#ecece6', '#ffffff']], [WB, ['#58301f', '#8f5c3a', '#b28d56', '#cabe99', '#dfd8be']],
-    [D, ['#333c9f', '#5e78c5', '#a4bdda', '#dee9ef', '#f8fdff']], [DF, ['#123a7c', '#1c5ba9', '#3f92d6', '#8ccbee']], [S, ['#b0705c', '#dda088', '#f4cdb6', '#fdeee0', '#a24a52']],
+    [D, ['#333c9f', '#5e78c5', '#a4bdda', '#dee9ef', '#f8fdff']], [DF, ['#123a7c', '#1c5ba9', '#3f92d6', '#8ccbee']],
     [N, ['#123e4d', '#1f5579', '#2f88a2', '#46a8b4', '#8fd0c8']], [NC, ['#4d658e', '#7c99b3', '#99bfd0', '#dce6ea', '#ffffff']], [NF, ['#3a1518', '#542021', '#84403a', '#b4786d']],
   ];
 
   // ===================================================================
-  // MAUZ: ein Kätzchen, das seinen eigenen Ringelschwanz gefangen hat
+  // SCHMUS: ein Kätzchen, das seinen eigenen Ringelschwanz gefangen hat
   // ===================================================================
-  const MAUZ = { g: 0.45, klein: 0.47,
+  const SCHMUS = { g: 0.45, klein: 0.47,
     v(s, p) {
       const G = (f, c, fl) => s.gestalt(f, c, { schatten: 0, flecken: fl || [] }), l1 = p.L === 1 ? -5 : 0;
       // Rumpf, ein Ei mit Fell
@@ -165,6 +165,7 @@
   // ===================================================================
   // HUHU: geschlüpft, aber nur oben
   // ===================================================================
+  const BAND = [['18,95 40,90 64,82 78,74 92,74 72,91 46,100 24,107', S[4]], ['34,110 60,104 84,95 108,80 108,90 88,105 62,114 44,119', S[4]], ['88,93 108,80 108,90 88,105', S[5]]];
   const HUHU = { g: 0.45, klein: 0.46,
     v(s, p) {
       const G = (f, c, fl) => s.gestalt(f, c, { schatten: 0, flecken: fl || [] }), luft = p.L === 3, f1 = luft ? 2 : p.L === 1 ? -4 : 0, f2 = luft ? 2 : p.L === 2 ? -4 : 0, wink = luft ? -6 : 0;
@@ -192,12 +193,10 @@
       G('53,58 59,55 65,58 64,64 59,71! 54,64', '#f4a02a', [['60,54 67,58 65,66 59,72', '#d36b03']]); if (!p.m) s.strich('54.6,62.6 59,64.6 63.6,62.4', 1.3, '#7a3a0a');
       s.oval(31, 64, 4.4, 3, 0, ROSA[1]); s.oval(90, 64, 4.6, 3, 0, ROSA[1]);
       // Hut: der Deckel vom Ei
-      G('48,22 55,17! 61,24 68,17! 75,24 82,20! 88,27 94,25! 95,14 88,4 76,-2 63,-1 53,7', S[2], [['58,12 64,3 74,1 66,9 61,18', S[3]], ['84,2 98,12 98,28 88,30 86,16', S[1]]]);
-      for (const [x, y, r] of [[72, 9, 1.8], [80, 15, 1.4], [64, 14, 1.3], [88, 12, 1.6]]) s.oval(x, y, r, r * 0.9, 0, S[4]);
+      G('48,22 55,17! 61,24 68,17! 75,24 82,20! 88,27 94,25! 95,14 88,4 76,-2 63,-1 53,7', S[2], [['58,12 64,3 74,1 66,9 61,18', S[3]], ['84,2 98,12 98,28 88,30 86,16', S[1]], ['48,17 62,9 74,-4 84,0 72,13 50,27', S[4]], ['66,31 82,22 96,8 98,18 90,28 78,34', S[4]], ['85,18 98,6 98,20 90,28 86,24', S[5]]]);
       // Schale als Hose
       G('22,80! 29,87 35,78! 43,88 51,79! 60,89 68,80! 76,89 85,78! 92,87 101,79! 101,92 95,104 82,112 62,115 42,112 29,104 23,92', S[2], [
-        ['26,84 28,96 36,105 46,109 38,98 34,86', S[3]], ['84,76 104,78 102,98 86,114 60,117 78,106 86,94', S[1]], ['96,82 104,80 100,102 84,114 92,100', S[0]]]);
-      for (const [x, y, r] of [[42, 97, 2], [54, 104, 1.6], [66, 96, 2.2], [80, 101, 1.8], [90, 93, 1.6], [34, 93, 1.4], [72, 108, 1.4]]) if (!p.m) s.oval(x, y, r, r * 0.9, 0, S[4]);
+        ['26,84 28,96 36,105 46,109 38,98 34,86', S[3]], ['84,76 104,78 102,98 86,114 60,117 78,106 86,94', S[1]], ['96,82 104,80 100,102 84,114 92,100', S[0]], ...BAND]);
       if (!p.m) s.strich('60,89 58,95 61,99 59,104', 1.2, S[0]);
     },
     r(s, p) {
@@ -214,11 +213,9 @@
       for (const l of ['42,40 47,45 52,40', '60,38 65,43 70,38', '34,54 39,59 44,54', '51,53 56,58 61,53', '69,53 74,58 79,53', '42,67 47,72 52,67', '60,67 65,72 70,67', '78,67 83,72 88,67']) s.strich(l, 1.6, D[1]);
       G('94,30 104,21 109,10! 97,14 88,15 83,24', D[2], [['92,28 102,20 106,13! 96,17', D[1]]]);
       // Deckel und Hose
-      G('80,22 73,17! 67,24 60,17! 53,24 46,20! 40,27 34,25! 33,14 40,4 52,-2 65,-1 75,7', S[2], [['38,16 44,6 54,1 48,10 44,20', S[3]], ['64,-2 78,8 82,26 70,24 70,10', S[1]]]);
-      for (const [x, y, r] of [[56, 9, 1.8], [48, 15, 1.4], [64, 14, 1.3], [42, 14, 1.4]]) s.oval(x, y, r, r * 0.9, 0, S[4]);
+      G('80,22 73,17! 67,24 60,17! 53,24 46,20! 40,27 34,25! 33,14 40,4 52,-2 65,-1 75,7', S[2], [['38,16 44,6 54,1 48,10 44,20', S[3]], ['64,-2 78,8 82,26 70,24 70,10', S[1]], ['30,18 46,9 58,-4 68,0 56,13 32,28', S[4]], ['48,31 64,22 78,8 82,18 72,28 60,34', S[4]], ['68,18 80,6 82,20 74,28 69,24', S[5]]]);
       G('27,79! 36,88 43,78! 52,89 60,80! 68,89 77,79! 86,88 93,78! 99,86 105,81! 104,92 98,104 85,112 65,115 45,112 32,104 26,92', S[2], [
-        ['30,84 32,96 40,105 50,109 42,98 38,87', S[3]], ['88,76 108,78 106,98 90,114 64,117 82,106 90,94', S[1]], ['100,82 108,80 104,102 88,114 96,100', S[0]]]);
-      for (const [x, y, r] of [[46, 97, 2], [58, 104, 1.6], [70, 97, 2.2], [84, 101, 1.8], [36, 94, 1.4], [94, 92, 1.5]]) if (!p.m) s.oval(x, y, r, r * 0.9, 0, S[4]);
+        ['30,84 32,96 40,105 50,109 42,98 38,87', S[3]], ['88,76 108,78 106,98 90,114 64,117 82,106 90,94', S[1]], ['100,82 108,80 104,102 88,114 96,100', S[0]], ...BAND]);
     },
   };
 
@@ -273,7 +270,7 @@
     },
   };
 
-  const NEU = { Mauz: MAUZ, Fussel: FUSSEL, Huhu: HUHU, Knubbel: KNUBBEL };
+  const NEU = { Schmus: SCHMUS, Fussel: FUSSEL, Huhu: HUHU, Knubbel: KNUBBEL };
   const malKueken = (c, o, L) => {
     const Z = NEU[c.name]; if (!Z) return null; const n = o.mini ? 48 : o.gross ? 192 : 128, hinten = o.view === 'back', g = o.mini ? Z.klein * 1.18 : hinten && o.gross ? Z.g * 1.12 : Z.g, s = new Stift(n * 6, g); s.nach = [];
     s.lw = 128 / n * (o.mini ? 0.72 : 0.95) / s.g; const alt = o.shiny ? GLANZ.map(([f, neu]) => { const a = f.slice(); neu.forEach((t, i) => { f[i] = t; }); return a; }) : null;
@@ -294,7 +291,7 @@
   const altGang = maleGang; maleGang = function (X, mx, fy, o) {
     if (!IST(o.nr) || !o.geht) return altGang(X, mx, fy, o);
     const wer = WESEN[o.nr].name, G = gangBild(o.nr, o.dir === 1 ? 'r' : 'f', o.glanz, (bildNr + o.nr * 53) % 210 < 7), P = o.weg || 0, froh = o.froh ? Math.abs(Math.sin(bildNr / 6)) * 6 : 0, q = Math.abs(Math.sin(P / 16 * Math.PI)); let hoch = froh, sx = 1, sy = 1, n = 0, dreh = 0;
-    if (wer === 'Mauz') { n = [1, 4, 2, 4][Math.floor(P / 4) & 3]; if (n === 4) hoch += 2; }                                                             // rennt, so schnell der Fang es erlaubt
+    if (wer === 'Schmus') { n = [1, 4, 2, 4][Math.floor(P / 4) & 3]; if (n === 4) hoch += 2; }                                                             // rennt, so schnell der Fang es erlaubt
     else if (wer === 'Knubbel') { n = [1, 4, 2, 4][Math.floor(P / 5) & 3]; dreh = n === 1 ? -0.09 : n === 2 ? 0.09 : 0; if (n === 4) hoch += 1; }               // watschelt, die Nadeln wippen mit
     else { hoch += q * (wer === 'Huhu' ? 6 : 8); n = q > 0.45 ? 3 : 0; sy = 0.88 + q * 0.18; sx = 1.12 - q * 0.16; }                                    // hüpft: Fussel federt, Huhu rudert mit den Flügeln
     X.save(); X.fillStyle = 'rgba(16,24,20,0.28)'; X.beginPath(); const k = 1 - Math.min(0.45, hoch / 22); X.ellipse(mx, fy, Math.min(17, (G.r.x1 - G.r.x0) * 0.42) * k, 4.4 * k, 0, 0, 7); X.fill();

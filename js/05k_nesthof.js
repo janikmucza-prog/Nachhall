@@ -61,7 +61,7 @@
   tat('nesthof', 'nestRiese', '5,13', '6,13', '7,13', '8,13', '9,13', '4,14', '10,14', '4,15', '5,16', '10,16', '6,17', '7,17', '8,17', '9,17'); tat('nesthof', 'nestKlein', '4,8', '12,17', '10,18', '16,18', '19,18');
   for (let x = 16; x < 22; x++) tat('nesthof', 'nestZaun', x + ',9', ...(x < 18 || x > 19 ? [x + ',14'] : [])); for (let y = 10; y < 14; y++) tat('nesthof', 'nestZaun', '15,' + y, '22,' + y);
   tat('nesthof_stube', 'nestSchalen', '5,2', '6,2', '7,2', '8,2', '9,2'); tat('nesthof_stube', 'nestOfen', '3,2', '4,2'); tat('nesthof_stube', 'nestBuch', '10,2', '11,2'); tat('nesthof_stube', 'nestTisch', '11,4', '12,4', '12,5'); tat('nesthof_stube', 'nestKorb', '2,5');
-  // Das Tor: am rechten Rand des Lerchenwegs, gegenüber von Till
-  const L = KARTEN.lerchenweg, zeile = 21; for (let x = 26; x < 30; x++) L.z[zeile][x] = '='; L.tore.push([29, zeile, 'nesthof', 1, 11]); L.z[22][27] = 'S'; L.schilder['27,22'] = 'Rechts: NESTHOF. Bitte leise. Manche hier haben noch nie etwas gehört.';
+  // Das Tor: am rechten Rand des Lerchenwegs, gegenüber von Till. Darüber ein Stück Zaun statt Korn, sonst verschwindet man dahinter bis zum Gürtel
+  const L = KARTEN.lerchenweg, zeile = 21; for (let x = 26; x < 30; x++) L.z[zeile][x] = '='; L.z[zeile - 1][28] = L.z[zeile - 1][29] = 'F'; L.tore.push([29, zeile, 'nesthof', 1, 11]); L.z[22][27] = 'S'; L.schilder['27,22'] = 'Rechts: NESTHOF. Bitte leise. Manche hier haben noch nie etwas gehört.';
   KARTEN.nesthof.tore.push([0, 11, 'lerchenweg', 28, zeile]);
 }

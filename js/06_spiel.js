@@ -93,7 +93,7 @@ function wahl(opts, o) {
   const w = o.w || Math.max(...opts.map(t => breite(String(t.text || t), 8))) * sp + 22 * sp, zeilen = Math.min(sicht, Math.ceil(opts.length / sp)), h = zeilen * zh + 10, x = o.x !== undefined ? o.x : 240 - w - 2, y = o.y !== undefined ? o.y : 114 - h;
   return fenster({
     merk: o.merk,
-    zeichne() { kasten(x, y, w, h, o); if (o.titel) tx(o.titel, x + 6, y - 9, { g: 7, c: '#fff', schatten: '#2a2438' }); for (let k = 0; k < zeilen * sp; k++) { const n = ab * sp + k; if (n >= opts.length) break; const cx0 = x + 6 + (k % sp) * ((w - 8) / sp), cy0 = y + 6 + Math.floor(k / sp) * zh, e = opts[n]; if (n === i) { ctx.fillStyle = '#c85040'; ctx.fillRect(cx0, cy0 + 1, 2, 5); ctx.fillRect(cx0 + 2, cy0 + 2, 1, 3); ctx.fillRect(cx0 + 3, cy0 + 3, 1, 1); } tx(String(e.text || e), cx0 + 7, cy0 - 1, { c: e.grau ? '#9a94a8' : '#2a2438' }); if (e.rechts) tx(e.rechts, x + w - 6, cy0 - 1, { a: 'right', c: '#6a5a4a', g: 7 }); }
+    zeichne() { kasten(x, y, w, h, o); if (o.titel && o.schild) { kasten(x, y - 13, breite(o.titel, 7) + 12, 14, { c: '#fff7e6' }); tx(o.titel, x + 6, y - 10, { g: 7, c: '#8a4a2a' }); } else if (o.titel) tx(o.titel, x + 6, y - 9, { g: 7, c: '#fff', schatten: '#2a2438' }); for (let k = 0; k < zeilen * sp; k++) { const n = ab * sp + k; if (n >= opts.length) break; const cx0 = x + 6 + (k % sp) * ((w - 8) / sp), cy0 = y + 6 + Math.floor(k / sp) * zh, e = opts[n]; if (n === i) { ctx.fillStyle = '#c85040'; ctx.fillRect(cx0, cy0 + 1, 2, 5); ctx.fillRect(cx0 + 2, cy0 + 2, 1, 3); ctx.fillRect(cx0 + 3, cy0 + 3, 1, 1); } tx(String(e.text || e), cx0 + 7, cy0 - 1, { c: e.grau ? '#9a94a8' : '#2a2438' }); if (e.rechts) tx(e.rechts, x + w - 6, cy0 - 1, { a: 'right', c: '#6a5a4a', g: 7 }); }
       ctx.fillStyle = '#c85040'; for (let q = 0; q < 3; q++) { if (ab > 0) ctx.fillRect(x + w / 2 - q - 0.5, y + 2.5 + q, 2 * q + 1, 1); if ((ab + zeilen) * sp < opts.length) ctx.fillRect(x + w / 2 - q - 0.5, y + h - 3.5 - q, 2 * q + 1, 1); }      // oben oder unten geht es weiter
       if (o.info) o.info(i); },
     zeiger() { return i; },
@@ -109,7 +109,7 @@ function wahl(opts, o) {
     taste(k) { const alt = i; if (k === 'up') i -= sp; else if (k === 'down') i += sp; else if (k === 'left' && sp > 1) i--; else if (k === 'right' && sp > 1) i++; else if (k === 'a') { klick(); return this.fertig(i); } else if (k === 'b' && o.ab !== false) return this.fertig(-1); i = (i + opts.length) % opts.length; if (i !== alt) ton(76, 0.03, 'square', 0.03); if (i < ab * sp) ab = Math.floor(i / sp); if (i >= (ab + sicht) * sp) ab = Math.floor(i / sp) - sicht + 1; },
   });
 }
-async function frage(text, wer) { const p = sag(text, { wer }); await pause(1); const f = UI[UI.length - 1]; f.taste = () => { }; const r = await wahl(['Ja', 'Nein'], { x: 190, y: 78, w: 48, ab: true }); f.fertig(); await p; return r === 0; }
+async function frage(text, wer, start) { const p = sag(text, { wer }); await pause(1); const f = UI[UI.length - 1]; f.taste = () => { }; const r = await wahl(['Ja', 'Nein'], { x: 190, y: 78, w: 48, ab: true, start }); f.fertig(); await p; return r === 0; }
 
 // ---------- Spielstand ----------
 function neuerStand(name) { return { v: 1, name, karte: 'haus_spieler', x: 4, y: 4, dir: 0, team: [], gehege: [], beutel: {}, geld: 500, zeichen: [], gesehen: {}, gebunden: {}, flags: {}, zeit: 0, rast: { karte: 'haus_spieler', x: 4, y: 4 }, briefe: 0, post: [] }; }
@@ -137,7 +137,7 @@ async function wolkeSchreib() {
 }
 function speichern(leise) {
   if (!SP || !W) return false; let ok = false;
-  SP.karte = W.karte.id; SP.x = W.s.x; SP.y = W.s.y; SP.dir = W.s.dir; SP.gespeichert = Date.now();
+  SP.karte = W.karte.id; SP.x = W.s.x; SP.y = W.s.y; SP.dir = W.s.dir; SP.gespeichert = Date.now(); SP.fassung = SPIEL_V;
   try { localStorage.setItem(SPEICHER, JSON.stringify(SP)); ok = true; } catch (e) { }
   if (WOLKE.bereit && !WOLKE.frage) { ok = true; if (!leise || Date.now() - WOLKE.zuletzt > 45000) wolkeSchreib(); }
   return ok;
@@ -147,6 +147,9 @@ function laden() {
   if (WOLKE.stand && (!lokal || WOLKE.t > (lokal.gespeichert || 0))) return WOLKE.stand;
   return lokal;
 }
+// Ein Stand aus einer neueren Fassung (zweites Gerät, dieses hier ist noch nicht neu geladen) kennt Karten und Kreaturen, die es hier nicht gibt. Der wird nie geladen und nie überschrieben
+const ZU_NEU = 'Dieser Spielstand kommt aus einer neueren Fassung. Bitte das Spiel einmal schließen und neu öffnen, dann geht es dort weiter.';
+function zuNeu(st) { return !!st && ((st.fassung || 0) > SPIEL_V || !KARTEN[st.karte] || (st.team || []).concat(st.gehege || []).some(k => k && !WESEN[k.nr])); }
 function gib(item, n) { SP.beutel[item] = (SP.beutel[item] || 0) + (n || 1); if (SP.beutel[item] <= 0) delete SP.beutel[item]; }
 // So viele Kreaturen passen ins Team. Wer etwas anderes mitträgt (ein Ei), umhüllt teamPlatz und zieht den Platz ab
 function teamPlatz() { return 6; }
@@ -393,6 +396,7 @@ async function titel() {
   for (; ;) {
     const stand = laden(), opts = stand ? ['Weiterspielen', 'Neues Spiel'] : ['Neues Spiel'];
     const i = await wahl(opts, { x: 148, y: stand ? 110 : 122, w: 86, ab: false, c: '#fff7e6' });
+    if (stand && i === 0 && zuNeu(stand)) { await sag(ZU_NEU); continue; }
     if (stand && i === 0) { SP = stand; WOLKE.geladenT = stand.gespeichert || 0; break; }
     if (stand && !(await frage('Der alte Spielstand wird dabei überschrieben. Neu anfangen?'))) continue;
     await rede(['Vor langer Zeit hat die Welt etwas vergessen. Mit Absicht.', 'Jede Kreatur trägt einen Rest davon in sich. Wer sie bindet und in die Chronik schreibt, holt ein Stück zurück.', 'Die einen nennen das Forschung. Die anderen eine Riesendummheit.']);
@@ -498,7 +502,7 @@ function bild() {
   const oben = UI[UI.length - 1];
   if (oben) { for (const k in gedr) if (gedr[k] && oben.taste) { oben.taste(k); if (UI[UI.length - 1] !== oben) break; } }
   if (modus === 'welt' && W && !K) weltSchritt();
-  if (WOLKE.frage && WOLKE.stand && modus === 'welt' && W && !K && !UI.length && sperre === 0) ereignis(async () => { const neu = WOLKE.stand; if (await frage('Auf einem anderen Gerät liegt ein neuerer Spielstand. Den laden?')) { SP = neu; WOLKE.geladenT = WOLKE.t; ladeKarte(SP.karte, SP.x, SP.y, SP.dir); } WOLKE.frage = false; });
+  if (WOLKE.frage && WOLKE.stand && modus === 'welt' && W && !K && !UI.length && sperre === 0) ereignis(async () => { const neu = WOLKE.stand; if (zuNeu(neu)) { WOLKE.bereit = false; WOLKE.frage = false; return sag('Auf einem anderen Gerät hast du schon in einer neueren Fassung gespielt. Schließ das Spiel einmal und öffne es neu, dann geht es dort weiter.'); } if (await frage('Auf einem anderen Gerät liegt ein neuerer Spielstand. Den laden?')) { SP = neu; WOLKE.geladenT = WOLKE.t; ladeKarte(SP.karte, SP.x, SP.y, SP.dir); } WOLKE.frage = false; });
   for (const k in gedr) gedr[k] = false;
   ctx.setTransform(SC, 0, 0, SC, 0, 0); ctx.imageSmoothingEnabled = false;
   if (modus === 'titel') zeichneTitel(); else if (K) zeichneKampf(); else if (W) zeichneWelt();
@@ -565,7 +569,7 @@ function start(heiss) {
   const lauf = (t) => { rest += Math.min(100, t - (letzte || t)); letzte = t; let n = 0; while (rest >= 15 && n < 4) { rest -= 1000 / 60; n++; try { bild(); } catch (err) { console.error(err); } } if (n === 4 || rest < -5) rest = 0; requestAnimationFrame(lauf); };
   if (!window.__ohneSchleife) requestAnimationFrame(lauf);
   if (window.claude && window.claude.hot && window.claude.hot.snapshot) try { window.claude.hot.snapshot(() => (SP && W ? (speichern(true), SP) : {})); } catch (e) { }
-  updateStart(); if (!(heiss && heiss.v === 1 && heiss.name)) heiss = updateWeiter() || heiss;
+  updateStart(); if (!(heiss && heiss.v === 1 && heiss.name)) heiss = updateWeiter() || heiss; if (zuNeu(heiss)) heiss = null;
   if (heiss && heiss.v === 1 && heiss.name) { SP = heiss; WOLKE.geladenT = SP.gespeichert || 0; modus = 'welt'; ladeKarte(SP.karte, SP.x, SP.y, SP.dir); } else titel();
   const sichern = () => { if (modus === 'welt' && W && SP && !K && sperre === 0) { speichern(true); wolkeSchreib(); } }; document.addEventListener('visibilitychange', () => { if (document.hidden) sichern(); }); addEventListener('pagehide', sichern);
 }

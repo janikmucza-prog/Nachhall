@@ -1,6 +1,6 @@
 'use strict';
 // ===================================================================
-// NACHHALL  -  Vorstufen, die nur aus Eiern schlüpfen: Mauz, Fussel, Huhu, Knubbel
+// NACHHALL  -  Vorstufen, die nur aus Eiern schlüpfen: Schmus, Fussel, Huhu, Knubbel
 // Hier stehen nur die Daten. Gezeichnet werden sie in 06e_kueken_bild.js. Sie hängen hinten an WESEN, damit keine alte Nummer wandert.
 // Die bisherige erste Stufe behält erste, k und n. Wer eine ganze Familie braucht, fragt darum familie(w) und zählt nicht selbst.
 // ===================================================================
@@ -8,7 +8,7 @@ const KUEKEN = {};                                    // Name der bisherigen ers
 {
   // Entwicklung, Bauplan (für Gang und Körperform), Attacke, die nur das Kleine lernt, Text der Chronik
   const LISTE = [
-    ['Mauz', 'Schnurr', { art: 'vertraut', lv: 9 }, 'vier', 'Schnellgriff', 'Fängt jeden Tag denselben Ringelschwanz und lässt ihn nicht mehr los. Dass es der eigene ist, sagt ihm niemand.'],
+    ['Schmus', 'Schnurr', { art: 'vertraut', lv: 9 }, 'vier', 'Schnellgriff', 'Fängt jeden Tag denselben Ringelschwanz und lässt ihn nicht mehr los. Dass es der eigene ist, sagt ihm niemand.'],
     ['Fussel', 'Wuschel', { art: 'level', lv: 9 }, 'kugel', 'Verschnaufen', 'Eine Handvoll Lamm in sehr viel Wolle. Fussel rollt im Schlaf bergab und wacht jeden Morgen woanders auf.'],
     ['Huhu', 'Schuhu', { art: 'nacht', lv: 8 }, 'kugel', 'Abgucken', 'Ist geschlüpft, aber nur oben. Den Rest der Schale behält Huhu an, bis es sicher ist, dass es draußen bleibt.'],
     ['Knubbel', 'Stups', { art: 'level', lv: 10 }, 'igel', 'Abdecken', 'Besitzt drei Nadeln und zählt sie jeden Abend nach. Kommt es auf vier, war jemand Freundliches da.'],
