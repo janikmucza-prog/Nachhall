@@ -99,10 +99,10 @@ const ITEMS = {
   starksud: { name: 'Starker Sud', fach: 'heilung', preis: 550, heil: 130, text: 'Heilt 130 Kraftpunkte. Schmeckt nach Mut und Socken.' },
   klartee: { name: 'Klartee', fach: 'heilung', preis: 100, klar: true, text: 'Beendet jeden Zustand.' },
   weckwurz: { name: 'Weckwurz', fach: 'heilung', preis: 900, weck: true, text: 'Holt eine besiegte Kreatur mit halben Kraftpunkten zurück.' },
-  glutkern: { name: 'Glutkern', fach: 'besonderes', preis: 2100, text: 'Lässt manche Kreaturen sich erinnern.' },
-  flutperle: { name: 'Flutperle', fach: 'besonderes', preis: 2100, text: 'Lässt manche Kreaturen sich erinnern.' },
-  lichtsplitter: { name: 'Lichtkiesel', fach: 'besonderes', preis: 2100, text: 'Lässt manche Kreaturen sich erinnern.' },
-  frostkristall: { name: 'Eiskristall', fach: 'besonderes', preis: 2100, text: 'Lässt manche Kreaturen sich erinnern.' },
+  glutkern: { name: 'Glutkern', fach: 'besonderes', preis: 2100, text: 'Damit entwickeln sich manche Kreaturen, in jedem Level.' },
+  flutperle: { name: 'Flutperle', fach: 'besonderes', preis: 2100, text: 'Damit entwickeln sich manche Kreaturen, in jedem Level.' },
+  lichtsplitter: { name: 'Lichtkiesel', fach: 'besonderes', preis: 2100, text: 'Damit entwickeln sich manche Kreaturen, in jedem Level.' },
+  frostkristall: { name: 'Eiskristall', fach: 'besonderes', preis: 2100, text: 'Damit entwickeln sich manche Kreaturen, in jedem Level.' },
   brief: { name: 'Ilvas Briefe', fach: 'besonderes', preis: 0, text: 'Zerknitterte Briefe voller Kritzeleien.' },
 };
 
