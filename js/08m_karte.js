@@ -96,7 +96,7 @@ function wegSchritt() {                               // wohin draussen der Pfei
 const kartenZahl = (n) => n === 1 ? 'eine Karte' : n + ' Karten';
 function flugNach(id) {                               // { text, l, satz } oder { text, grund }
   const nein = (grund) => ({ text: 'Hinfliegen', grund }), w = werKann('Windritt'); if (!warIn(id)) return nein('Hier warst du noch nie. Der Wind trägt dich nur dorthin, wo du schon warst.');
-  if (!hatKunst('Windritt')) return nein('Dafür brauchst du den Windritt. Den bekommst du mit dem Standzeichen.'); if (!w) return nein('Im Team ist gerade niemand, der fliegt. Nimm jemanden vom Typ Sturm oder einen Drachen mit.');
+  if (!hatKunst('Windritt')) return nein('Dafür brauchst du den Windritt. Den bekommst du mit dem Standzeichen.'); if (!w) return nein('Im Team ist gerade niemand, der fliegt. Nimm einen Vogel, einen Drachen oder jemanden vom Typ Sturm mit.');
   if (W.karte.innen) return nein('Hier drinnen ist die Decke im Weg. Geh erst vor die Tür.'); if (W.karte.keinFlug) return nein('Etwas an diesem Ort hält den Wind fest. Geh ein Stück weiter weg.'); const hier = ortHier(); if (id === hier) return nein('Du bist schon da.');
   const L = landeplaetze(), da = L.find(l => l[1] === id); if (da) return { text: 'Hinfliegen', l: da, satz: wesenName(w) + ' bringt dich hin.' };
   const weit = (r) => r && !r.fehlt ? r.pfad.length - 1 : 99; let b = null; for (const l of L) { const n = weit(wegSuche(l[1], id)); if (n < 99 && (!b || n < b.n)) b = { n, l }; } if (!b) return nein('Hier kann niemand landen, und vom nächsten Landeplatz kennst du keinen Weg.');
