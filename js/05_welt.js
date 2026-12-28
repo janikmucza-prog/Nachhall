@@ -250,8 +250,8 @@ const KARTEN = {
       { id: 'imme', x: 5, y: 1, look: 'imme', dir: 0, fn: 'imme' },
       { id: 'schueler1', x: 2, y: 7, look: 'schueler', dir: 3, sicht: 3, kampf: { name: 'Schüler Wim', team: [['Grashupf', 7], ['Piekel', 8]], geld: 180, vor: 'Erst an mir vorbei, dann zu den Pflanzen!', nach: 'Kennst du den Reim? Links gähnt, rechts lacht, die Mitte wacht.' } },
       // ruht: wer das Zeichen schon hat, wird nicht mehr angesprungen (js/08l_leute.js)
-      { id: 'schueler1b', x: 8, y: 8, look: 'giesskind', dir: 2, sicht: 3, ruht: 'zeichen1', kampf: { name: 'Gießkind Pippa', team: [['Raupert', 7], ['Grashupf', 7]], geld: 170, vor: 'Psst! Die Linke hat schlecht geschlafen. Ich auch. Und jetzt kommst DU!', nach: 'Gut, ich gieße leiser. Aber die Mitte hat alles gesehen.' } },
-      { id: 'schueler1c', x: 8, y: 2, look: 'raupenhirt', dir: 2, sicht: 3, ruht: 'zeichen1', kampf: { name: 'Raupenhirt Linus', team: [['Raupert', 8], ['Raupert', 8]], geld: 200, vor: 'Halt! Meine Raupen überqueren gerade die Halle. Das dauert bis Mittwoch. So lange kämpfen wir.', nach: 'Die erste ist drüben! ...Sie dreht wieder um.' } },
+      { id: 'schueler1b', x: 8, y: 8, look: 'giesskind', dir: 2, sicht: 3, ruht: 'zeichen1', kampf: { name: 'Pippa', team: [['Raupert', 7], ['Grashupf', 7]], geld: 170, vor: 'Psst! Die Linke hat schlecht geschlafen. Ich auch. Und jetzt kommst DU!', nach: 'Gut, ich gieße leiser. Aber die Mitte hat alles gesehen.' } },
+      { id: 'schueler1c', x: 8, y: 2, look: 'raupenhirt', dir: 2, sicht: 3, ruht: 'zeichen1', kampf: { name: 'Linus', team: [['Raupert', 8], ['Raupert', 8]], geld: 200, vor: 'Halt! Meine Raupen überqueren gerade die Halle. Das dauert bis Mittwoch. So lange kämpfen wir.', nach: 'Die erste ist drüben! ...Sie dreht wieder um.' } },
     ],
   },
 };

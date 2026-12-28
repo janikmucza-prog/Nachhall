@@ -28,9 +28,16 @@ const WEG_STEGE = [
   ['mohnfelder', 'ernteglueck', '', () => false, 'Dorthin kommt man nur im Schlaf. Der lila Mohn hilft dabei.'], ['ernteglueck', 'mohnfelder', 'heideErwachen'], ['eisspiegel', 'nordlicht', 'frostLeiter'], ['glaswueste', 'sternenoase', 'fsUnsichtbar'],
   ['treibsand', 'sanduhr1', '', () => fl('fs_ballast'), 'Der Strudel im Treibsand wirft dich noch hinaus. Du bist ihm zu leicht.'], ['glutpass', 'phoenixnest', 'ascheAufwind'],
 ];
-// Karten mit einem Raetsel zwischen den Ausgaengen: Karte, der Ausgang, der allein auf seiner Seite liegt, dazu die Flagge, wenn es genau eine gibt.
-// Ohne Flagge gilt der Weg als offen, sobald man auf beiden Seiten schon war. Der Pruefabschnitt MA rechnet die Liste nach
-const WEG_RIEGEL = { dickichtweg: ['verwachsen', 'schnitt_dickichtweg', 'Im Dickichtweg hängen Ranken davor. Da hilft nur die Schneise.'], drehhof: ['gipfel'], unterfluss: ['schwarzersee'], gezeiten: ['fundhafen'], inselkette: ['leuchtturm'], alterkanal: ['scheuchenfeld'], lavafurt: ['hammerglut'], krater2: ['krater3'], schneckenmoor: ['tropfstein'], quallenbucht: ['leuchtturm'] };
+// Karten mit einem Raetsel zwischen den Ausgaengen: Karte: [Ausgaenge, die jeder fuer sich auf einer eigenen Seite liegen (alle uebrigen gehoeren zusammen), was man dort tut, Flagge, Satz solange sie fehlt].
+// Ohne Flagge stellt sich das Raetsel wieder zurueck: Der Weg gilt als offen, sobald man auf beiden Seiten schon war, und dabei steht, was dort wieder zu tun ist. Der Pruefabschnitt MA rechnet die Liste nach
+const WEG_RIEGEL = {
+  dickichtweg: [['verwachsen'], '', 'schnitt_dickichtweg', 'Im Dickichtweg hängen Ranken davor. Da hilft nur die Schneise.'],
+  drehhof: [['gipfel', 'spiegelhof'], 'Im Drehscheibenhof musst du wohl wieder drehen.'], unterfluss: [['schwarzersee'], 'Im Unterfluss trägt dich die Strömung hinüber.'],
+  gezeiten: [['fundhafen'], 'Im Gezeitenbecken drehst du wieder an den Rädern.'], inselkette: [['leuchtturm'], 'Auf der Inselkette geht es durch die Splitter.'],
+  schneckenmoor: [['tropfstein'], 'Im Schneckenmoor läufst du der Schnecke nach.'], quallenbucht: [['leuchtturm'], 'In der Quallenbucht hüpfst du von Qualle zu Qualle.'],
+  alterkanal: [['scheuchenfeld'], 'Am Alten Kanal helfen vielleicht die Kurbeln.'], lavafurt: [['hammerglut'], 'An der Lavafurt springst du über die Trittsteine.'],
+  krater1: [['krater2'], 'Im Außenring hören die Säulen auf die Glutschalen.'], krater2: [['krater3'], 'Im Einsturz hören die Säulen auf die Glutschalen.'], krater3: [['krater4'], 'In der Säulenhalle helfen dir die Glutschalen.'],
+};
 const kartenGeheim = (id) => KARTEN_ORTE[id][2] === 'geheim' && !warIn(id);
 
 function wegKanten(a) {                               // alle Ausgaenge einer Karte zu Orten der Weltkarte
@@ -41,6 +48,7 @@ function wegKanten(a) {                               // alle Ausgaenge einer Ka
   for (const s of WEG_STEGE) if (s[0] === a && (!s[3] || s[3]() || s[4])) dazu(s[1], !s[3] || s[3](), s[4], s[2]); return L;
 }
 function wegStellen(k, e) {                           // die Felder, an denen es dort weitergeht
+  if (k.sog && !(k.tore || []).some(t => t[2] === e.nach)) return Object.keys(k.sog).filter(p => k.sog[p] === 'mitte').slice(0, 1).map(p => p.split(',').map(Number));      // der Strudel im Treibsand
   if (e.ding === 'fsUnsichtbar') return (k.spiegel || []).filter(q => q[2] === 'tor').map(q => [q[0], q[1]]);
   if (e.ding) return Object.keys(k.taten || {}).filter(p => k.taten[p] === e.ding).map(p => p.split(',').map(Number)); return (k.tore || []).concat(k.wasserTore || []).filter(t => t[2] === e.nach).map(t => [t[0], t[1]]);
 }
@@ -48,34 +56,39 @@ function wegBoden() {                                 // alles, was von hier aus
   const k = W.karte, s = W.s, nass = W.ritt || ((k.schwimm || RITT[k.id]) && hatKunst('Schwimmritt') && werKann('Schwimmritt')), rollt = !k.innen && !WUCHT_NICHT.includes(k.id) && hatKunst('Wuchtstoß') && werKann('Wuchtstoß'), da = new Set([s.x + ',' + s.y]), offen = [[s.x, s.y]];
   while (offen.length) { const [x, y] = offen.pop(); if ((x !== s.x || y !== s.y) && (k.tore || []).some(t => t[0] === x && t[1] === y)) continue; for (let d = 0; d < 4; d++) { const a = x + DX[d]; let b = y + DY[d], c = kachel(a, b); if (c === 'L') { if (d) continue; c = kachel(a, ++b); } if ((FEST.includes(c) && !(nass && c === '~') && !(rollt && c === '^')) || da.has(a + ',' + b)) continue; da.add(a + ',' + b); offen.push([a, b]); } } return da;
 }
-// Der kuerzeste Weg ueber die Karten. Zurueck kommt { pfad, fehlt }: fehlt sagt, was unterwegs noch zu ist. Bekannte Orte gehen vor
+// Der kuerzeste Weg ueber die Karten. Zurueck kommt { pfad, fehlt, raetsel }: fehlt sagt, was unterwegs noch zu ist, raetsel ist die erste Karte, auf der man wieder etwas tun muss. Bekannte Orte gehen vor
 function wegSuche(von, nach, boden) {
   const suche = (auchZu) => {
-    const best = {}, offen = [{ id: von, vor: null, w: 0, pfad: [von], fehlt: null }];
+    const best = {}, offen = [{ id: von, vor: null, w: 0, pfad: [von], fehlt: null, raetsel: null }];
     while (offen.length) {
-      offen.sort((a, b) => b.w - a.w); const z = offen.pop(), key = z.id + '|' + z.vor; if (z.id === nach) return z; if (best[key] !== undefined) continue; best[key] = 1; const g = WEG_RIEGEL[z.id];
+      offen.sort((a, b) => b.w - a.w); const z = offen.pop(), key = z.id + '|' + z.vor; if (z.id === nach) return z; if (best[key] !== undefined) continue; best[key] = 1; const g = WEG_RIEGEL[z.id], seite = (id) => g[0].indexOf(id);
       for (const e of wegKanten(z.id)) {
-        if (z.pfad.includes(e.nach)) continue; let offenHier = e.offen, fehlt = e.fehlt, extra = 0, hin = true; if (!z.vor && boden) hin = wegStellen(W.karte, e).some(([x, y]) => boden.has(x + ',' + y) || N4.some(([a, b]) => boden.has((x + a) + ',' + (y + b))));
-        const quer = g && (z.vor ? (z.vor === g[0]) !== (e.nach === g[0]) : boden ? !hin : false);
-        if (quer && !(g[1] ? fl(g[1]) : warIn(e.nach) && (!z.vor || warIn(z.vor)))) { if (offenHier) fehlt = g[2] || 'Unterwegs liegt ' + KARTEN[z.id].titel + '. Den Durchgang dort musst du erst noch öffnen.'; offenHier = false; } else if (!hin) extra = 3;
-        if (!offenHier && !auchZu) continue; offen.push({ id: e.nach, vor: z.id, w: z.w + 1 + extra + (offenHier ? 0 : 60) + (e.nach === nach || warIn(e.nach) ? 0 : 20), pfad: z.pfad.concat(e.nach), fehlt: z.fehlt || (offenHier ? null : fehlt) });
+        if (z.pfad.includes(e.nach)) continue; let offenHier = e.offen, fehlt = e.fehlt, muehe = false, hin = true; if (!z.vor && boden) hin = wegStellen(W.karte, e).some(([x, y]) => boden.has(x + ',' + y) || N4.some(([a, b]) => boden.has((x + a) + ',' + (y + b))));
+        const quer = g && (z.vor ? seite(z.vor) !== seite(e.nach) : boden ? !hin : false);
+        // Ein Raetsel kostet so viel wie drei Karten, und zwar gleich viel, ob man davor steht oder erst hinkommt: sonst schickt der Pfeil einen zwischen zwei Karten hin und her
+        if (quer && !(g[2] ? fl(g[2]) : warIn(e.nach) && (!z.vor || warIn(z.vor)))) { if (offenHier) fehlt = g[3] || (z.vor ? 'Unterwegs: ' + KARTEN[z.id].titel + '. Den Durchgang dort' : 'Den Durchgang hier') + ' musst du erst noch öffnen.'; offenHier = false; } else muehe = !hin || (quer && !g[2]);
+        if (!offenHier && !auchZu) continue; offen.push({ id: e.nach, vor: z.id, w: z.w + 1 + (muehe ? 3 : 0) + (offenHier ? 0 : 60) + (e.nach === nach || warIn(e.nach) ? 0 : 20), pfad: z.pfad.concat(e.nach), fehlt: z.fehlt || (offenHier ? null : fehlt), raetsel: z.raetsel || (muehe && g ? z.id : null) });
       }
     } return null; };
   return suche(false) || suche(true);
 }
+const wegHilfe = (r) => r && r.raetsel ? WEG_RIEGEL[r.raetsel][1] : '';
 const ortHier = () => ortAussen(W.karte.id) || 'wurzelheim';
 function wegNach(id) { const da = ortHier(); return wegSuche(da, id, W.karte.id === da ? wegBoden() : null); }
-function wegSchritt() {                               // wohin draussen der Pfeil zeigt: { x, y, nach }
+function wegSchritt() {                               // wohin draussen der Pfeil zeigt: { x, y, nach, frei, hilfe }. frei: der Ausgang ist gerade zu Fuss zu erreichen, sonst sagt hilfe, was hier zu tun ist
   const z = SP.wegziel, k = W.karte; if (!z || !KARTEN_ORTE[z] || !KARTEN_ORTE[k.id] || k.id === z) return null; const b = wegBoden(), r = wegSuche(k.id, z, b); if (!r || r.fehlt) return null; const e = wegKanten(k.id).find(q => q.nach === r.pfad[1]), s = W.s;
-  const L = wegStellen(k, e).map(([x, y]) => [x, y, Math.abs(x - s.x) + Math.abs(y - s.y) + (b.has(x + ',' + y) || N4.some(([a, c]) => b.has((x + a) + ',' + (y + c))) ? 0 : 500)]).sort((a, c) => a[2] - c[2]); return L.length ? { x: L[0][0], y: L[0][1], nach: e.nach } : null;
+  const L = wegStellen(k, e).map(([x, y]) => ({ x, y, nach: e.nach, frei: b.has(x + ',' + y) || N4.some(([a, c]) => b.has((x + a) + ',' + (y + c))) })), weit = (p) => Math.abs(p.x - s.x) + Math.abs(p.y - s.y) + (p.frei ? 0 : 500); if (!L.length) return null;
+  const p = L.sort((a, c) => weit(a) - weit(c))[0]; if (!p.frei && r.raetsel === k.id) p.hilfe = wegHilfe(r); return p;
 }
 { const alt = betreten; betreten = function (id, k) { alt(id, k); if (SP.wegziel === id) SP.wegziel = null; }; }
 { const alt = zeichneStimmung; zeichneStimmung = function (k, kx, ky, dunkel) {
   alt(k, kx, ky, dunkel); if (!SP.wegziel || UI.length || sperre || W.wechsel || W.titelT > 60) return; if (!W.weg || W.weg.ziel !== SP.wegziel || --W.weg.t <= 0) W.weg = { ziel: SP.wegziel, t: 90, p: wegSchritt() }; const p = W.weg.p; if (!p) return;
+  if (p.hilfe && W.wegHilfe !== SP.wegziel && ![W.meldung, W.zeile].some(q => q && q.t > 0)) { W.wegHilfe = SP.wegziel; kurzmeldung(p.hilfe); }      // einmal je Karte, dann nur noch der blasse Pfeil
+  p.da = Math.abs(p.x - W.s.x) + Math.abs(p.y - W.s.y) < 2; if (p.da) return;      // direkt vor dem Ausgang laege der Pfeil auf dem Gesicht
   let x = p.x * 16 + 8 - kx / 2, y = p.y * 16 + 8 - ky / 2, w; const nah = x > 7 && x < 233 && y > 7 && y < 153, h = Math.sin(bildNr / 13) * 1.5;
   if (nah) { w = p.y === 0 ? -Math.PI / 2 : p.x === 0 && k.w > 1 ? Math.PI : p.x === k.w - 1 ? 0 : Math.PI / 2; if (w === Math.PI / 2 && p.y !== k.h - 1) y -= 17; x += Math.cos(w) * h; y += Math.sin(w) * h; }
   else { w = Math.atan2(y - 80, x - 120); const q = Math.min(Math.abs((110 + h) / (Math.cos(w) || 1e-6)), Math.abs((68 + h) / (Math.sin(w) || 1e-6))); x = 120 + Math.cos(w) * q; y = 80 + Math.sin(w) * q; }
-  ctx.save(); ctx.globalAlpha = 0.86; ctx.translate(x, y); ctx.rotate(w); ctx.lineJoin = 'round'; for (const [f, d] of [['#fff4dc', 2.6], ['#d8402e', 0]]) { ctx.fillStyle = ctx.strokeStyle = f; ctx.lineWidth = d || 0.1; ctx.beginPath(); ctx.moveTo(5.5, 0); ctx.lineTo(-3.5, -4.6); ctx.lineTo(-1.6, 0); ctx.lineTo(-3.5, 4.6); ctx.closePath(); if (d) ctx.stroke(); ctx.fill(); } ctx.restore();
+  ctx.save(); ctx.globalAlpha = p.frei ? 0.86 : 0.42; ctx.translate(x, y); ctx.rotate(w); ctx.lineJoin = 'round'; for (const [f, d] of [['#fff4dc', 2.6], ['#d8402e', 0]]) { ctx.fillStyle = ctx.strokeStyle = f; ctx.lineWidth = d || 0.1; ctx.beginPath(); ctx.moveTo(5.5, 0); ctx.lineTo(-3.5, -4.6); ctx.lineTo(-1.6, 0); ctx.lineTo(-3.5, 4.6); ctx.closePath(); if (d) ctx.stroke(); ctx.fill(); } ctx.restore();
 }; }
 
 // ---------- Was an einem Ort geht ----------
@@ -86,12 +99,13 @@ function flugNach(id) {                               // { text, l, satz } oder 
   if (W.karte.innen) return nein('Hier drinnen ist die Decke im Weg. Geh erst vor die Tür.'); if (W.karte.keinFlug) return nein('Etwas an diesem Ort hält den Wind fest. Geh ein Stück weiter weg.'); const hier = ortHier(); if (id === hier) return nein('Du bist schon da.');
   const L = landeplaetze(), da = L.find(l => l[1] === id); if (da) return { text: 'Hinfliegen', l: da, satz: wesenName(w) + ' bringt dich hin.' };
   const weit = (r) => r && !r.fehlt ? r.pfad.length - 1 : 99; let b = null; for (const l of L) { const n = weit(wegSuche(l[1], id)); if (n < 99 && (!b || n < b.n)) b = { n, l }; } if (!b) return nein('Hier kann niemand landen, und vom nächsten Landeplatz kennst du keinen Weg.');
-  if (b.l[1] === hier || weit(wegNach(id)) <= b.n) return nein('Hier kann niemand landen. Zu Fuß bist du schon so nah dran wie jeder Landeplatz.'); return { text: 'Zum Landeplatz', l: b.l, satz: 'Du landest in ' + KARTEN[b.l[1]].titel + '. Von dort noch ' + kartenZahl(b.n) + '.' };
+  if (b.l[1] === hier || weit(wegNach(id)) <= b.n) return nein('Hier kann niemand landen. Zu Fuß bist du schon so nah dran wie jeder Landeplatz.'); return { text: 'Zum Landeplatz', l: b.l, satz: 'Landeplatz: ' + KARTEN[b.l[1]].titel + '. Von dort noch ' + kartenZahl(b.n) + '.' };
 }
 function wegWahl(id) {
-  if (SP.wegziel === id) return { text: 'Weg ausblenden', aus: true, satz: 'Auf der Karte rote Punkte, draußen ein roter Pfeil zum nächsten Ausgang.' }; const hier = ortHier(), nein = (grund) => ({ text: 'Weg zeigen', grund }); if (id === hier) return nein(W.karte.id === id ? 'Du stehst schon hier.' : 'Du bist schon da. Nur noch zur Tür hinaus.');
-  const r = wegNach(id); if (!r) return nein('Dorthin kennst du noch keinen Weg.'); if (r.fehlt) return nein(r.fehlt); const n = r.pfad.length - 2, e = r.pfad[1];
-  return { text: 'Weg zeigen', satz: n ? 'Zuerst ' + (warIn(e) ? 'nach ' + KARTEN[e].titel : 'dorthin, wo du noch nie warst') + ', dann noch ' + kartenZahl(n) + '.' : 'Gleich die nächste Karte.' };
+  const r = wegNach(id), hilfe = wegHilfe(r); if (SP.wegziel === id) return { text: 'Weg ausblenden', aus: true, hilfe, satz: hilfe || 'Auf der Karte rote Punkte, draußen ein roter Pfeil zum nächsten Ausgang.' };
+  const hier = ortHier(), nein = (grund) => ({ text: 'Weg zeigen', grund }); if (id === hier) return nein(W.karte.id === id ? 'Du stehst schon hier.' : 'Du bist schon da. Nur noch zur Tür hinaus.');
+  if (!r) return nein('Dorthin kennst du noch keinen Weg.'); if (r.fehlt) return nein(r.fehlt); const n = r.pfad.length - 2, e = r.pfad[1]; if (hilfe) return { text: 'Weg zeigen', hilfe, satz: 'Noch ' + kartenZahl(n + 1) + '. ' + hilfe };
+  return { text: 'Weg zeigen', satz: n ? (warIn(e) ? 'Zuerst: ' + KARTEN[e].titel : 'Zuerst dorthin, wo du noch nie warst') + '. Dann noch ' + kartenZahl(n) + '.' : 'Gleich die nächste Karte.' };
 }
 function hierOffen(id) { const L = ZIELE.filter(z => z.da()).map(z => [z, schrittVon(z)]).filter(([, s]) => s && kartenPlatz(s.ort()) === id).map(([z]) => ({ stern: true, name: z.name })); for (const q of AUFGABEN) if (qStand(q) === 1 && kartenPlatz(qOrt(q)) === id) L.push({ name: q.name, fertig: q.fertig() }); return L; }
 const neueAufgaben = () => { const n = {}; for (const q of AUFGABEN) if (!qStand(q) && q.ab() && warIn(q.geber[0])) { const o = kartenPlatz(q.geber[0]); if (o) n[o] = (n[o] || 0) + 1; } return n; };
@@ -99,9 +113,11 @@ function kartenPlatz(id) { const o = id && KARTEN[id] ? ortAussen(id) : null; re
 
 // ---------- Das Blatt ----------
 // Die rechte Seite ist schmal: ein Wort, das allein zu breit ist, wird an seiner Fuge getrennt. Der Pruefabschnitt MA misst jeden Text
-const kartenZeilen = (t, w, g) => umbruch(String(t).split(' ').map(q => breite(q, g) > w ? q.replace(/^(\S*?(?:Geschichten|Muschel))(?=[a-zäöü]{4})/, '$1- ') : q).join(' '), w, g);
+const kartenZeilen = (t, w, g) => umbruch(String(t).split(' ').map(q => breite(q, g) > w ? q.replace(/^(\S*?(?:Geschichten|Muschel|Pantoffel))(?=[a-zäöü]{4})/, '$1- ') : q).join(' '), w, g);
 // Rechts liegt immer eine von sechs Seiten: liste (Ziel und Aufgaben), neu, erledigt, text (eine Aufgabe), ort (Moeglichkeiten, auf der Welt das Biotop), info (was es dort gibt)
 async function kartenMenue() { const l = await kartenBlattMenue(); if (l) await windFlug(l); }
+// Solange das Blatt offen ist, ruecken im Querformat Bild und Knoepfe auseinander (body.blattoffen in index.html), damit nichts auf den Aufgaben liegt
+const blattPlatz = (an) => { document.body.classList.toggle('blattoffen', an); groesse(); };
 function kartenBlattMenue() {
   const B = SP.besucht = SP.besucht || {}; if (SP.flags.starter) B.wurzelheim = 1; if (SP.flags.zeichen1) for (const n of ['farnpfad', 'lianenfurt', 'dickichtweg', 'blaetterdach']) B[n] = 1;
   const ids = Object.keys(KARTEN_ORTE), hier = ortHier(), da = [], T = [-1].concat(BLATT.map((b, n) => n)), TB = Math.min(46, Math.floor(196 / T.length) - 2), TX = (q) => 40 + q * (TB + 2), X = 166, BREIT = 67; let blatt = kartenBlatt(hier), i = 0;
@@ -110,7 +126,7 @@ function kartenBlattMenue() {
   const ort = (n) => blatt < 0 ? WP[n] : KARTEN_ORTE[da[n]]; baue();
   // seite: was rechts liegt. fokus: wo die Tasten wirken (rechts, karte, reiter). r: Zeile oder Knopf rechts.
   // Steht der Fokus auf der Karte, liegen rechts immer die Moeglichkeiten am Ort. B fuehrt zurueck zu den Aufgaben, noch einmal B schliesst
-  let seite = 'liste', fokus = 'rechts', r = 0, merkR = 0, vonSeite = 'liste', thema = null, teil = 0, hinweis = null, wahlen = [], route = null, ziele = [], zeilen = [];
+  let seite = 'liste', fokus = 'rechts', r = 0, merkR = 0, vonSeite = 'liste', thema = null, teil = 0, vonRechts = false, hinweis = null, wahlen = [], route = null, ziele = [], zeilen = [];
   const piep = () => ton(76, 0.03, 'square', 0.03), rechne = () => { const w = SP.wegziel && KARTEN_ORTE[SP.wegziel] ? wegNach(SP.wegziel) : null; route = w && !w.fehlt ? w.pfad : null; ziele = typeof zielOrte === 'function' ? zielOrte() : []; }; rechne();
   const wo = (q) => kartenPlatz(q.z ? (schrittVon(q.z) || { ort: () => null }).ort() : q.q ? qOrt(q.q) : q.ort);
   const baueListe = () => {
@@ -129,10 +145,10 @@ function kartenBlattMenue() {
   const oeffne = (z) => { klick(); if (!z) return; if (z.art === 'zu') { seite = z.nach; r = 0; baueListe(); return; } if (z.art === 'weg' || z.art === 'neuort') { springe(z.ort); fokus = 'rechts'; return zeigeOrt(); } vonSeite = seite; merkR = zeilen.indexOf(z); thema = z; teil = 0; seite = 'text'; r = 0; springe(wo(z)); };
   const tu = (f, w) => {
     if (!w) return; klick(); if (w.tut === 'zurueck') return zurListe(); if (w.tut === 'blatt') { blaettern(WELT[i].blatt); return aufKarte(); } if (w.grund) { hinweis = w.grund; return ton(50, 0.12, 'triangle', 0.05); }
-    if (w.tut === 'flug') return f.fertig(w.l); if (w.tut === 'info') { seite = 'info'; teil = 0; return; } const id = da[i], an = !w.aus; SP.wegziel = an ? id : null; rechne(); zeigeOrt(); r = 1; hinweis = an ? 'Gemerkt! Draußen zeigt dir ein roter Pfeil den nächsten Ausgang.' : 'Gut. Du findest das schon.'; if (an) ton(79, 0.15, 'square', 0.05);
+    if (w.tut === 'flug') return f.fertig(w.l); if (w.tut === 'info') { seite = 'info'; teil = 0; return; } const id = da[i], an = !w.aus; SP.wegziel = an ? id : null; rechne(); zeigeOrt(); r = 1; hinweis = an ? 'Gemerkt! ' + (w.hilfe || 'Draußen zeigt dir ein roter Pfeil den nächsten Ausgang.') : 'Gut. Du findest das schon.'; if (an) ton(79, 0.15, 'square', 0.05);
   };
   const knoepfe = () => { const q = thema.q, L = []; if (kartenPlatz(wo(thema))) L.push({ x: 163, w: 37, text: 'Zum Ort', tut() { fokus = 'rechts'; springe(wo(thema)); zeigeOrt(); } }); if (q && qStand(q) === 1) L.push({ x: 201.5, w: 18, stern: SP.flags.verfolgt === q.id, tut() { SP.flags.verfolgt = SP.flags.verfolgt === q.id ? 0 : q.id; ton(79, 0.1, 'square', 0.05); rechne(); } }); L.push({ x: 221, w: 15, text: '◄', tut: zurListe }); return L; };
-  const infoTeile = () => { const k = KARTEN[da[i]], h = (k.tore || []).map(t => KARTEN[t[2]].titel).filter((t, q, l) => !KARTEN_ORTE[k.tore[q][2]] && l.indexOf(t) === q), L = hierOffen(da[i]), n = neueAufgaben()[da[i]] || 0, Z = []; if (h.length) { Z.push(['kopf', 'Hier gibt es']); h.forEach(t => kartenZeilen(t, BREIT, 7).forEach((q, k) => Z.push(['haus', (k ? '  ' : '') + q]))); } if (L.length || n) { Z.push(['kopf', 'Zu tun']); L.forEach(q => kartenZeilen(q.name, BREIT - 9, 7).forEach((t, k) => Z.push([k ? 'mehr' : q.stern ? 'stern' : q.fertig ? 'fertig' : 'offen', t]))); if (n) Z.push(['neu', n === 1 ? 'Jemand braucht Hilfe' : n + ' brauchen Hilfe']); } const S = []; if (k.wesen) S.push('wesen'); while (Z.length) { const z = Z.splice(0, 9); if (Z.length && z[8][0] === 'kopf') Z.unshift(z.pop()); S.push(z); } return S.length ? S : [[['haus', 'Weg und Wetter.']]]; };
+  const infoTeile = () => { const k = KARTEN[da[i]], h = (k.tore || []).map(t => KARTEN[t[2]].titel).filter((t, q, l) => !KARTEN_ORTE[k.tore[q][2]] && l.indexOf(t) === q), L = hierOffen(da[i]), n = neueAufgaben()[da[i]] || 0, Z = []; if (h.length) { Z.push(['kopf', 'Hier gibt es']); h.forEach(t => kartenZeilen(t, BREIT, 7).forEach((q, k) => Z.push(['haus', (k && breite('  ' + q, 7) <= BREIT ? '  ' : '') + q]))); } if (L.length || n) { Z.push(['kopf', 'Zu tun']); L.forEach(q => kartenZeilen(q.name, 61, 7).forEach((t, k) => Z.push([k ? 'mehr' : q.stern ? 'stern' : q.fertig ? 'fertig' : 'offen', t]))); if (n) kartenZeilen(n === 1 ? 'Neue Aufgabe' : n + ' neue Aufgaben', 61, 7).forEach((t, k) => Z.push([k ? 'mehr' : 'neu', t])); } const S = []; if (k.wesen) S.push('wesen'); while (Z.length) { const z = Z.splice(0, 9); if (Z.length && z[8][0] === 'kopf') Z.unshift(z.pop()); S.push(z); } return S.length ? S : [[['haus', 'Weg und Wetter.']]]; };
   const textTeile = () => { const q = thema.q, s = thema.z && schrittVon(thema.z), weg = q && qStand(q) === 2, L = [], P = (t, g, c) => { for (const z of kartenZeilen(t, BREIT, g)) L.push([z, g, c]); }; if (thema.z) P(s ? satzVon(s) : thema.z.fertig, 7, s ? TINTE : '#3a7a3a'); else { if (weg) P('Erledigt. ' + (q.geheim ? 'Dabei hast du einen Ort gefunden, der auf keiner Karte stand: ' + KARTEN[q.geheim].titel + '.' : 'Gut gemacht.'), 7, '#3a7a3a'); else { if (q.fertig() && !q.dinge) P('Geschafft! Geh zurück und erzähl davon.', 7, '#3a7a3a'); P(qText(q), 7, TINTE); } P('Lohn: ' + lohnText(q).replace(/(\d) /g, '$1\u00a0'), 6, TINTE2); } const y0 = thema.kopfHoehe || 40, je = Math.floor(((thema.q && qStand(thema.q) === 1 ? 131.5 : 139) - y0) / 9.3), S = []; while (L.length) S.push(L.splice(0, je)); return S.length ? S : [[]]; };
   // ---------- Malen ----------
   const wolke = (cx, cy, rx, ry, f) => { ctx.fillStyle = f; for (let j = -ry; j < ry; j++) { const hw = Math.sqrt(1 - ((j + 0.5) / ry) ** 2) * rx + Math.sin(j * 0.9) * 2; ctx.fillRect(cx - hw, cy + j, hw * 2, 1); } };
@@ -174,7 +190,7 @@ function kartenBlattMenue() {
   const maleInfo = () => {
     const k = KARTEN[da[i]], S = infoTeile(); teil %= S.length; const n = titelZeilen(k.titel); tx(da[i] === hier ? 'Du bist hier' : biotopVon(da[i]).name, X, n > 1 ? 30.5 : 28, { g: 6, c: da[i] === hier ? '#b83a2c' : TINTE2 }); strich(X, 38.5, BREIT); const q = S[teil];
     if (q === 'wesen') { const A = [...new Set(k.wesen.arten.map(a => a[0]))]; tx('Wesen hier', X, 40, { g: 6, c: TINTE2 }); A.slice(0, 12).forEach((n, q) => { const nr = wesenNr(n), x = X + 8 + (q % 3) * 22, y = 69 + Math.floor(q / 3) * 22; miniMitte(nr, x + 3, y, false, SP.gebunden[nr] ? '' : SP.gesehen[nr] ? 'skizze' : 'riss'); }); tx(A.filter(n => SP.gebunden[wesenNr(n)]).length + ' von ' + A.length + ' gebunden', X, 136, { g: 6, c: TINTE }); }
-    else { let y = 40; for (const [art, t] of q) { if (art === 'kopf') { tx(t, X, y + 1, { g: 6, c: TINTE2 }); y += 9; continue; } if (art === 'haus') tx(passend(t, BREIT, 7), X, y, { g: 7, c: TINTE }); else { if (art === 'stern') kleinStern(X, y + 1); else if (art === 'neu') tx('?', X + 3, y, { a: 'center', g: 7, fett: true, c: '#b0702e' }); else if (art !== 'mehr') { ctx.fillStyle = '#6a4426'; ctx.fillRect(X + 1, y + 2, 5, 5); ctx.fillStyle = art === 'fertig' ? '#7ae068' : '#e8d8b0'; ctx.fillRect(X + 1.5, y + 2.5, 4, 4); } tx(passend(t, BREIT - 9, 7), X + 9, y, { g: 7, c: TINTE }); } y += 10.5; } }
+    else { let y = 40; for (const [art, t] of q) { if (art === 'kopf') { tx(t, X, y + 1, { g: 6, c: TINTE2 }); y += 9; continue; } if (art === 'haus') tx(passend(t, BREIT, 7), X, y, { g: 7, c: TINTE }); else { if (art === 'stern') kleinStern(X, y + 1); else if (art === 'neu') tx('?', X + 3, y, { a: 'center', g: 7, fett: true, c: '#b0702e' }); else if (art !== 'mehr') { ctx.fillStyle = '#6a4426'; ctx.fillRect(X + 1, y + 2, 5, 5); ctx.fillStyle = art === 'fertig' ? '#7ae068' : '#e8d8b0'; ctx.fillRect(X + 1.5, y + 2.5, 4, 4); } tx(passend(t, 61, 7), X + 9, y, { g: 7, c: TINTE }); } y += 10.5; } }
     tx('◄ Zurück', X, 146, { g: 6, c: '#b0402e' }); if (S.length > 1) tx((teil + 1) + ' von ' + S.length + ' ►', 235, 146, { a: 'right', g: 6, c: '#b0402e' });
   };
   const maleKarte = () => {
@@ -192,11 +208,13 @@ function kartenBlattMenue() {
   };
   // ---------- Bedienen ----------
   const waehle = (n) => { i = n; zeigeOrt(); };
-  return fenster({
-    merk: 'karte', zeiger() { return i; }, stand() { return { blatt, ort: da[i], seite, fokus, r, teil, hinweis, route, zeilen, wahlen, thema }; },
+  blattPlatz(true); const O = fenster({
+    merk: 'karte', zeiger() { return i; }, stand() { return { blatt, ort: da[i], seite, fokus, r, teil, teile: seite === 'info' ? infoTeile() : null, hinweis, route, zeilen, wahlen, thema }; },
     zeichne() {
       mb(holzGrund(3), 0, 0); mb(pergament(310, 288, 61), 4, 12); mt('Karte', 8, 1, { fett: true }); T.forEach((n, q) => { mb(holzTafel(TB * 2, 24, n === blatt, n + 1), TX(q), 0); mt(n < 0 ? 'Welt' : BLATT[n][0], TX(q) + TB / 2, 1.5, { a: 'center', g: T.length > 6 ? 5.5 : 7, c: n === blatt ? '#fff6d8' : '#c8a880' }); if (n === blatt && fokus === 'reiter') goldRahmen(TX(q) - 0.5, 0, TB + 1, 12.5); if (route && n >= 0 && n !== blatt && kartenBlatt(SP.wegziel) === n) for (let v = 0; v < 3; v++) { ctx.fillStyle = '#ff6a4e'; ctx.fillRect(TX(q) + TB / 2 - 4 + v * 3, 9.6, 1.5, 1.5); } });
       maleKarte(); mb(pergament(158, 288, 62), 160, 12); if (seite === 'ort') maleOrt(); else if (seite === 'info') maleInfo(); else if (seite === 'text') maleText(); else maleListe();
+      // Kleine Zeichen fuer Tasten und Kreuz: links geht es zur Karte, ueber der obersten Zeile zu den Laendern
+      if (fokus === 'rechts' && (seite !== 'text' && seite !== 'info')) { const h = Math.sin(bildNr / 13) * 0.8, zeichen = (x, y, dx, dy) => { ctx.fillStyle = '#b0402e'; ctx.beginPath(); ctx.moveTo(x + dx * 4, y + dy * 4); ctx.lineTo(x + dy * 3.2, y + dx * 3.2); ctx.lineTo(x - dy * 3.2, y - dx * 3.2); ctx.fill(); }; zeichen(158 + h, 84, -1, 0); if (seite !== 'ort' && !r) zeichen(231, 15.5 + h / 2, 0, -1); }
     },
     tipp(px, py) {
       if (py < 13) { const q = Math.floor((px - 40) / (TB + 2)); if (px >= 40 && q < T.length) { fokus = 'rechts'; blaettern(T[q]); } return; }
@@ -207,16 +225,17 @@ function kartenBlattMenue() {
     },
     taste(k) {
       if (k === 'm') return this.fertig(); if (k === 'b') { if (seite === 'liste') return this.fertig(); klick(); if (seite === 'info') { zeigeOrt(); r = wahlen.findIndex(w => w.tut === 'info'); return; } return zurListe(); }
-      if (fokus === 'reiter') { const q = T.indexOf(blatt); if (k === 'left' || k === 'right') { blaettern(T[(q + (k === 'left' ? T.length - 1 : 1)) % T.length]); } else if (k === 'down' || k === 'a') { aufKarte(); piep(); } return; }
+      if (fokus === 'reiter') { const q = T.indexOf(blatt); if (k === 'left' || k === 'right') { blaettern(T[(q + (k === 'left' ? T.length - 1 : 1)) % T.length]); } else if (k === 'down' && vonRechts) { fokus = 'rechts'; r = 0; piep(); } else if (k === 'down' || k === 'a') { aufKarte(); piep(); } return; }
       if (fokus === 'karte') {
-        if (k === 'a') { klick(); if (blatt < 0) { blaettern(WELT[i].blatt); return aufKarte(); } fokus = 'rechts'; return; } const R = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] }[k]; if (!R) return; if (!da.length) { fokus = 'reiter'; return; } const p = ort(i); let b = null;
+        if (k === 'a') { klick(); if (blatt < 0) { blaettern(WELT[i].blatt); return aufKarte(); } fokus = 'rechts'; return; } const R = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] }[k]; if (!R) return; if (!da.length) { fokus = 'reiter'; vonRechts = false; return; } const p = ort(i); let b = null;
         da.forEach((_, n) => { const o = ort(n), a = (o[0] - p[0]) * R[0] + (o[1] - p[1]) * R[1], q = Math.abs((o[0] - p[0]) * R[1]) + Math.abs((o[1] - p[1]) * R[0]); if (n !== i && a > 2 && a + 0.1 > q * 0.45) { const w = a + q * 1.6; if (!b || w < b[0]) b = [w, n]; } });
-        if (b) { waehle(b[1]); piep(); } else if (k === 'up') { fokus = 'reiter'; piep(); } else if (k === 'right') { fokus = 'rechts'; piep(); } return;
+        if (b) { waehle(b[1]); piep(); } else if (k === 'up') { fokus = 'reiter'; vonRechts = false; piep(); } else if (k === 'right') { fokus = 'rechts'; piep(); } return;
       }
       if (seite === 'ort') { const n = wahlen.length; if (k === 'a') return tu(this, wahlen[r]); if (k === 'left') { fokus = 'karte'; return piep(); } if (k === 'up' || k === 'down') { r = (r + (k === 'up' ? n - 1 : 1)) % n; hinweis = null; piep(); } return; }
       if (seite === 'info') { teil += k === 'left' || k === 'up' ? infoTeile().length - 1 : 1; return klick(); }
       if (seite === 'text') { const L = knoepfe(); if (k === 'a') { klick(); return L[Math.min(r, L.length - 1)].tut(); } if (k === 'left' || k === 'right') { r = (r + (k === 'left' ? L.length - 1 : 1)) % L.length; return piep(); } const n = textTeile().length; if (n > 1) { teil = Math.max(0, Math.min(n - 1, teil + (k === 'up' ? -1 : 1))); piep(); } return; }
-      const n = zeilen.length; if (k === 'left') { aufKarte(); return piep(); } if (!n) return; if (k === 'a') return oeffne(zeilen[r]); if (k === 'up' || k === 'down') { r = (r + (k === 'up' ? n - 1 : 1)) % n; piep(); } else if (k === 'right') { const S = seiten(); r = S[(seiteVon() + 1) % S.length][0][3]; piep(); }
+      const n = zeilen.length; if (k === 'left') { aufKarte(); return piep(); } if (k === 'up' && !r) { fokus = 'reiter'; vonRechts = true; return piep(); } if (!n) return; if (k === 'a') return oeffne(zeilen[r]); if (k === 'up' || k === 'down') { r = (r + (k === 'up' ? n - 1 : 1)) % n; piep(); } else if (k === 'right') { const S = seiten(); r = S[(seiteVon() + 1) % S.length][0][3]; piep(); }
     },
   });
+  return O.then(v => { blattPlatz(false); return v; });
 }

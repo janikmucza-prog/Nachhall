@@ -659,7 +659,7 @@
 
   // ---------- Eintrag ins Land ----------
   for (const [id, haus] of [['heide', dorfHaus], ['heidestadt', stadtHaus]]) { Object.assign(LAND[id], { haus, feld, ding, baum: heideBaumNeu, nieder: heideNiederNeu, hoch: (s, v) => kornfeld(s % 16, v) }); BIO[id].aussen = '#a8883c'; BIO[id].weg = '#d4a86e'; BIO[id].weg2 = '#b4824e'; }
-  { const alt = kartenTeile; kartenTeile = function (k) { const vor = HK, vd = HD; HK = k; HD = k.deko; const war = k.teile; try { const t = alt(k); if (war && war !== t && war.kaesten && !k.innen && heideOrt()) { t.kaesten = war.kaesten; t.dinge = t.dinge.filter(o => !(o.baum && baumTrifftHaus(o.tx, o.ty, o.tiefe, war.kaesten))); } if (!k.innen && heideOrt() && !t.heideSteg) { t.heideSteg = 1; if (brueckeDa(k)) t.dinge.push(...vornGelaender(k)); } return t; } finally { HK = vor; HD = vd; ausgegossen(); } }; const brueckeDa = (k) => k.z.some(z => (Array.isArray(z) ? z.join('') : z).includes('B')); }
+  { const alt = kartenTeile; kartenTeile = function (k) { const vor = HK, vd = HD; HK = k; HD = k.deko; try { const t = alt(k); if (!k.innen && heideOrt() && !t.heideSteg) { t.heideSteg = 1; if (brueckeDa(k)) t.dinge.push(...vornGelaender(k)); } return t; } finally { HK = vor; HD = vd; ausgegossen(); } }; const brueckeDa = (k) => k.z.some(z => (Array.isArray(z) ? z.join('') : z).includes('B')); }
   { const alt = zeichneKarte; zeichneKarte = function (X, k, ...r) { const vor = HK; HK = k; try { return alt(X, k, ...r); } finally { HK = vor; } }; }
   // ===================================================================
   // HAEUSERZEILEN von Grosswinden: Wand an Wand unter Reethauben, die ineinanderlaufen, bewusst leiser als die besonderen Haeuser

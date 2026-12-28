@@ -1,6 +1,7 @@
 # Fingertest: prueft die Steuerung mit dem Finger (wischen, weit wischen, wenden, tippen, Menue) mit echten Beruehrungen
 # auf nachgestellten Geraeten und macht von jedem Geraet ein Bild der Aufteilung.
-# Aufruf: python3 tools/fingertest.py [--bild]
+# Danach Karte und Aufgaben auf kleinen Handys im Querformat: kein Knopf liegt auf der rechten Seite oder auf einem Ort, Blättern, Stern und Zurück mit echten Tipps.
+# Aufruf: python3 tools/fingertest.py [--bild] [--karte]   (--karte: nur dieser zweite Teil)
 import asyncio, os, sys, json
 from playwright.async_api import async_playwright
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -23,6 +24,39 @@ const origErr = console.error; console.error = function () { T.fehler.push([].ma
 0;
 """
 
+KLEIN = [(568, 320), (640, 360), (667, 375), (736, 414), (740, 360), (800, 360), (844, 390), (932, 430), (360, 640), (390, 844)]
+async def karte(b, melde, bild):
+    for w, h in KLEIN:
+        for kreuz in (True, False):
+            name = 'Karte %dx%d %s' % (w, h, 'mit Kreuz' if kreuz else 'ohne Kreuz')
+            cx = await b.new_context(viewport={'width': w, 'height': h}, has_touch=True, is_mobile=True, device_scale_factor=2)
+            pg = await cx.new_page(); fehler = []; pg.on('pageerror', lambda e: fehler.append(str(e)[:300]))
+            await pg.add_init_script("window.__ohneSchleife = true;"); await pg.goto('file://' + ROOT + '/index.html'); await pg.wait_for_timeout(400); await pg.evaluate(HELFER)
+            await pg.evaluate("(async () => { setzeKreuz(%s); T.neu(); SP.besucht = Object.fromEntries(Object.keys(KARTEN_ORTE).map(id => [id, 1])); AUFGABEN.slice(0, 30).forEach(q => { SP.flags['q_' + q.id] = 1; }); await T.bilder(3); window.vorher = T.lage().bild; ereignis(kartenMenue); await T.bilder(3); await new Promise(r => setTimeout(r, 60)); await T.bilder(2); window.kst = () => UI[UI.length - 1].stand(); })()" % ('true' if kreuz else 'false'))
+            async def tipp(x, y):
+                p = await pg.evaluate("([x, y]) => { const r = cv.getBoundingClientRect(); return [r.left + x / 240 * r.width, r.top + y / 160 * r.height]; }", [x, y])
+                await pg.touchscreen.tap(*p); await pg.evaluate("T.bilder(4)")
+            stand = lambda: pg.evaluate("UI.length === 1 ? { seite: kst().seite, r: kst().r, ort: kst().ort, blatt: kst().blatt, ziel: SP.flags.verfolgt || 0 } : { seite: 'zu', n: UI.length }")
+            # was unter einem Knopf liegt: jede Stelle der rechten Seite, die Reiter und jeder Ort auf jedem Blatt
+            zu = await pg.evaluate("""() => { const r = cv.getBoundingClientRect(), auf = (x, y) => { const e = document.elementFromPoint(r.left + x / 240 * r.width, r.top + y / 160 * r.height); return e === cv ? 0 : (e && e.closest('[data-t]') || e || {}).id || (e && e.className) || 'nichts'; }, L = {}; let n = 0; const pruef = (t, x, y) => { n++; const q = auf(x, y); if (q) (L[t + ' unter ' + q] = L[t + ' unter ' + q] || []).push(Math.round(x) + ',' + Math.round(y)); };
+              for (let x = 162; x < 239; x += 4) for (let y = 13; y < 158; y += 4) pruef('Seite', x, y); for (let x = 42; x < 236; x += 6) pruef('Reiter', x, 6); for (const id in KARTEN_ORTE) pruef('Ort', KARTEN_ORTE[id][0], KARTEN_ORTE[id][1]);
+              return { n, L: Object.fromEntries(Object.entries(L).map(([k, v]) => [k, v.length + ': ' + v.slice(0, 6).join(' ')])), breit: Math.round(r.width), vorher: vorher[2] - vorher[0], links: Math.round(r.left), rechts: Math.round(innerWidth - r.right) }; }""")
+            melde(not zu['L'] and zu['links'] >= 0 and zu['breit'] >= zu['vorher'] - 1, name + ' nichts verdeckt', zu)
+            if bild: await pg.screenshot(path=ROOT + '/shots/karte_%dx%d%s.png' % (w, h, '' if kreuz else '_ohne'))
+            a = await stand(); await tipp(231, 149); c = await stand(); await tipp(170, 149); d = await stand()
+            melde(c['seite'] == 'liste' and c['r'] > a['r'] and d['seite'] == 'liste' and d['r'] < c['r'], name + ' blättern', [a, c, d])
+            n = await pg.evaluate("kst().zeilen.findIndex(z => z.art === 'aufgabe')"); await pg.evaluate("(async () => { for (let i = kst().r; i < %d; i++) { UI[0].taste('down'); } await T.bilder(2); })()" % n)
+            await pg.evaluate("UI[0].taste('a')"); await pg.evaluate("T.bilder(3)"); e = await stand(); await tipp(210, 149); f = await stand(); await tipp(228, 149); g = await stand()
+            melde(e['seite'] == 'text' and f['seite'] == 'text' and f['ziel'] != e['ziel'] and g['seite'] == 'liste', name + ' Stern und zurück', [e, f, g])
+            await tipp(*(await pg.evaluate("(() => { const id = 'lianenfurt', TB = Math.min(46, Math.floor(196 / (BLATT.length + 1)) - 2); return [43 + (kartenBlatt(id) + 1) * (TB + 2), 6]; })()"))); await tipp(*(await pg.evaluate("KARTEN_ORTE.lianenfurt.slice(0, 2)"))); i = await stand()
+            await tipp(200, 41 + 3 * 15.5 + 7); j = await stand(); await tipp(50, 6); await tipp(81, 40); k = await stand(); await tipp(200, 124.5 + 15.5 + 7); l = await stand()
+            melde(i['seite'] == 'ort' and i['ort'] == 'lianenfurt' and j['seite'] == 'liste' and k['seite'] == 'ort' and k['blatt'] == -1 and l['seite'] == 'liste', name + ' Ort, Welt und zurück', [i, j, k, l])
+            await pg.evaluate("(async () => { UI[0].taste('m'); await T.bilder(3); await new Promise(r => setTimeout(r, 60)); })()"); nach = await pg.evaluate("[T.lage().bild, vorher, document.body.className]")
+            melde(nach[0] == nach[1] and 'blattoffen' not in nach[2], name + ' danach wie vorher', nach)
+            sf = await pg.evaluate("T.fehler.splice(0)")
+            if sf or fehler: melde(False, name + ' Fehler', (sf + fehler)[:4])
+            await cx.close()
+
 async def main():
     bild = '--bild' in sys.argv
     alles = True
@@ -32,7 +66,8 @@ async def main():
         print(('OK   ' if ok else 'FEHL ') + name + ': ' + json.dumps(was, ensure_ascii=False)[:600])
     async with async_playwright() as p:
         b = await p.chromium.launch(executable_path='/usr/bin/google-chrome', args=ARGS)
-        for name, w, h in GERAETE:
+        await karte(b, melde, bild)
+        for name, w, h in ([] if '--karte' in sys.argv else GERAETE):
             cx = await b.new_context(viewport={'width': w, 'height': h}, has_touch=True, is_mobile=True, device_scale_factor=2)
             pg = await cx.new_page(); fehler = []
             pg.on('pageerror', lambda e: fehler.append(str(e)[:300]))

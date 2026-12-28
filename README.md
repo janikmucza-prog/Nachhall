@@ -8,7 +8,7 @@ Name, Kreaturen, Figuren, Karten, Texte, Grafik und Musik sind eigene Schöpfung
 
 `index.html` im Browser öffnen. Es gibt keinen Build Schritt, die Seite lädt die Skripte aus `js/` direkt.
 
-Laufen mit Steuerkreuz, Pfeiltasten oder Ziehen auf dem Bild. Ein kurzer Druck auf Kreuz oder Tasten dreht die Figur nur auf der Stelle, gehalten läuft sie los (`DREHZEIT` in `js/06_spiel.js`). Wer schon in die Richtung schaut oder gerade läuft, läuft ohne Verzögerung.
+Laufen mit Steuerkreuz, Pfeiltasten oder Ziehen auf dem Bild. Ein kurzer Druck auf Kreuz oder Tasten dreht die Figur nur auf der Stelle, gehalten läuft sie los (`DREHZEIT` in `js/06_spiel.js`). Wer schon in die Richtung schaut oder gerade läuft, läuft ohne Verzögerung. Gegen eine Wand drücken zählt nicht als Laufen.
 
 ## Stand
 

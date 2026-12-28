@@ -36,9 +36,14 @@
     #steuer { --k: 0.86; position: fixed; inset: 0; height: auto; pointer-events: none; } #steuer .t { pointer-events: auto; opacity: 0.74; } .kreuz::after { opacity: 0.74; }
     body:not(.mitkreuz) #rahmen { margin-right: 110px; }   /* ohne Kreuz rueckt das Bild nach links, A und B liegen daneben */
     .kreuz { left: calc(10px + env(safe-area-inset-left)); top: auto; bottom: 14px; margin: 0; } #ta { right: calc(12px + env(safe-area-inset-right)); top: auto; bottom: 74px; margin: 0; } #tb { right: calc(84px + env(safe-area-inset-right)); top: auto; bottom: 16px; margin: 0; } #tm { top: 8px; left: auto; right: calc(12px + env(safe-area-inset-right)); margin: 0; } #hinweis { display: none; }
+    /* Karte und Aufgaben offen: das Bild rueckt nach rechts, B steht unter A daneben, auf kurzen Handys wird das Kreuz kleiner. So liegt kein Knopf auf den Aufgaben und keiner auf einem Ort */
+    body.blattoffen #rahmen { margin-right: 78px; } body.blattoffen #bild { left: auto; right: 6px; transform: translateY(-50%); }
+    body.blattoffen #tb { right: calc(12px + env(safe-area-inset-right)); bottom: 4px; } body.blattoffen #tm { width: 64px; }
   }
+  @media (orientation: landscape) and (max-height: 620px) and (max-aspect-ratio: 2/1) { body.blattoffen .kreuz { --k: 0.6; left: calc(4px + env(safe-area-inset-left)); bottom: 4px; } }
+  @media (orientation: landscape) and (max-height: 340px) and (max-aspect-ratio: 2/1) { body.blattoffen .kreuz { --k: 0.5; } }
   /* Maus und Tastatur: keine Tasten auf dem Bildschirm */
-  @media (hover: hover) and (pointer: fine) { #steuer { display: none; } #rahmen { flex: 1 1 0; height: auto; max-height: none; margin-bottom: 30px; } #tastatur { display: block; } }
+  @media (hover: hover) and (pointer: fine) { #steuer { display: none; } #rahmen { flex: 1 1 0; height: auto; max-height: none; margin-bottom: 30px; } #tastatur { display: block; } body.blattoffen #rahmen { margin-right: 0; } body.blattoffen #bild { left: 50%; right: auto; transform: translate(-50%, -50%); } }
   /* Ohne Steuerkreuz, der Normalfall: gelaufen wird mit dem Finger. Das Kreuz laesst sich im Menue zuschalten. */
   body:not(.mitkreuz) .kreuz, body:not(.mitkreuz) .mk, body.mitkreuz .ok { display: none; }
   .ok span { margin: 0 9px; white-space: nowrap; }

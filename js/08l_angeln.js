@@ -1,7 +1,7 @@
 'use strict';
 // ===================================================================
 // NACHHALL  -  Angeln an ausgesuchten Gewässern, drei Ruten, Fangbuch
-// Nur an den Gewässern in ORTE beißt etwas, und nur in echtem Wasser: keine Wolken, keine Lava. Überall sonst bleibt alles, wie es ist.
+// Nur an den Gewässern in ORTE beißt etwas, und nur in echtem Wasser: keine Wolken, keine Lava, keine Luftspiegelungen. Überall sonst bleibt alles, wie es ist.
 // Alles hängt sich von außen an: ansprechen, betreten, Beutel, Chronik, Leute. Stand: SP.angel
 // Der Steg im Schilfsee mit seiner Geschichte (EREIGNIS.angeln in 08b) bleibt unberührt.
 // ===================================================================
@@ -14,7 +14,7 @@
     eisspiegel: ['frost', 'eis', { deckel: ['22,5', '9,20', '19,22', '27,17'] }], daunendorf: ['frost', 'wasser'],
     schwarzersee: ['tief', 'wasser'], unterfluss: ['tief', 'wasser'],
     fundhafen: ['kueste', 'wasser'], inselkette: ['kueste', 'wasser'], quallenbucht: ['kueste', 'wasser'],
-    sternenoase: ['sand', 'wasser'], siebenbrunn: ['sand', 'wasser'],
+    tausendtor: ['sand', 'wasser'], sternenoase: ['sand', 'wasser'],           // nicht Siebenbrunn: dort sind sechs der sieben Wasser Trugbilder aus Sand, und das echte gehört zu einer Aufgabe
     aschenstrand: ['asche', 'wasser', { zeichen: 'p' }],                       // ~ ist im Aschenland Lava, das Meer steht dort als p
   };
   // ---------- Was beißt. lv: Spanne je Rute. wesen: [Name, { Rute: Gewicht }, Zusatz]. nacht/tag: dann beißt es dreimal so gern, selten: wird mit der Serie häufiger ----------
@@ -39,32 +39,32 @@
   };
   const LAND_IDS = Object.keys(LAENDER), STELLE = { wesen: 'Lagunix', land: 'tief', orte: ['unterfluss', 'quallenbucht'], zahl: 6 };
   const SEITEN8 = LAND_IDS.length, BESITZER = LAND_IDS.map(l => LAENDER[l].buchstabe).join('') + 'T';       // ENGELBERT: jede volle Seite bringt einen Buchstaben zurück, das T hat er noch
-  // ruten: nur mit diesen Ruten. cm: Spanne. dick: Gramm bei 10 cm. Maß bei Fundstücken als fester Text
+  // Namen: ein Wort, höchstens 12 Zeichen, der Witz steht im Text. ruten: nur mit diesen Ruten. cm: Spanne. dick: Gramm bei 10 cm. Maß bei Fundstücken als fester Text
   const KLEIN = {
-    moosforelle: { name: 'Moosforelle', ruten: [1], cm: [22, 46], dick: 11, preis: 30, text: 'Trägt hinten Moos. Vorne auch, aber da steht es ihr nicht.' },
-    fluesterbarsch: { name: 'Flüsterbarsch', cm: [12, 29], dick: 14, preis: 30, text: 'Sagt beim Anbeißen leise Entschuldigung.' },
-    muschel: { name: 'Polierte Muschel', fund: 1, mass: '6 cm, sehr blank', preis: 40, text: 'Gutes Geld. Leider nur unter Plansch.' },
-    nebelschleie: { name: 'Nebelschleie', ruten: [1], cm: [20, 52], dick: 15, preis: 30, zeit: 'nacht', text: 'Man fängt sie öfter, als man sie sieht.' },
-    schilfstecher: { name: 'Schilfstecher', cm: [24, 61], dick: 5, preis: 30, text: 'Steht senkrecht im Schilf und hält das für ein Versteck. Es ist eins.' },
-    klingel: { name: 'Klingel aus Altried', fund: 1, mass: 'ein Ton, etwas nass', preis: 60, text: 'Sie geht noch. Es hat nur lange keiner mehr davor gestanden.' },
-    treidelkarpfen: { name: 'Treidelkarpfen', ruten: [1], cm: [34, 78], dick: 17, preis: 40, text: 'Schwimmt nur, wenn ihn jemand zieht. Du ziehst gerade.' },
-    strohbrasse: { name: 'Strohbrasse', cm: [18, 41], dick: 13, preis: 30, zeit: 'tag', text: 'Schwimmt bei Wind lieber oben. Da raschelt es so schön.' },
-    drachenschwanz: { name: 'Schwanz eines Drachens', fund: 1, mass: '3 m, elf Schleifen', preis: 60, text: 'Der Drachen dazu fliegt noch. Er weiß nur nicht mehr, wo hinten ist.' },
+    moosforelle: { name: 'Moosling', ruten: [1], cm: [22, 46], dick: 11, preis: 30, text: 'Trägt hinten Moos. Vorne auch, aber da steht es ihm nicht.' },
+    fluesterbarsch: { name: 'Flüsterer', cm: [12, 29], dick: 14, preis: 30, text: 'Sagt beim Anbeißen leise Entschuldigung.' },
+    muschel: { name: 'Muschel', fund: 1, mass: '6 cm, sehr blank', preis: 40, text: 'Gutes Geld. Leider nur unter Plansch.' },
+    nebelschleie: { name: 'Schleie', ruten: [1], cm: [20, 52], dick: 15, preis: 30, zeit: 'nacht', text: 'Man fängt sie öfter, als man sie sieht.' },
+    schilfstecher: { name: 'Halmfisch', cm: [24, 61], dick: 5, preis: 30, text: 'Steht senkrecht im Schilf und hält das für ein Versteck. Es ist eins.' },
+    klingel: { name: 'Klingel', fund: 1, mass: 'ein Ton, etwas nass', preis: 60, text: 'Aus Altried. Sie geht noch. Es stand nur lange keiner mehr davor.' },
+    treidelkarpfen: { name: 'Treidling', ruten: [1], cm: [34, 78], dick: 17, preis: 40, text: 'Schwimmt nur, wenn ihn jemand zieht. Du ziehst gerade.' },
+    strohbrasse: { name: 'Raschler', cm: [18, 41], dick: 13, preis: 30, zeit: 'tag', text: 'Schwimmt bei Wind lieber oben. Da raschelt es so schön.' },
+    drachenschwanz: { name: 'Schweif', fund: 1, mass: '3 m, elf Schleifen', preis: 60, text: 'Der Drachen dazu fliegt noch. Er weiß nur nicht mehr, wo hinten ist.' },
     lachforelle: { name: 'Lachforelle', ruten: [2, 3], cm: [19, 44], dick: 10, preis: 50, text: 'Sie lacht nicht über dich. Sie lacht über das, was hinter dir steht.' },
     bettflunder: { name: 'Bettflunder', ruten: [1, 2], cm: [21, 55], dick: 12, preis: 50, zeit: 'nacht', text: 'Flach, warm und morgens nicht aus dem Loch zu kriegen.' },
-    nieser: { name: 'Gefrorener Nieser', fund: 1, mass: 'ein halbes Hatschi', preis: 90, text: 'Beim Auftauen kommt der Rest. Halt ein Taschentuch bereit.' },
-    lampenzander: { name: 'Lampenzander', ruten: [1], cm: [30, 72], dick: 9, preis: 50, text: 'Macht vorne Licht, damit er hinten nachkommt.' },
-    dunkelbarsch: { name: 'Dunkelbarsch', cm: [15, 36], dick: 14, preis: 50, text: 'Hat wunderschöne Farben. Sagt er.' },
-    haken: { name: 'Fremder Haken', fund: 1, mass: '4 cm, ziemlich krumm', preis: 90, text: 'Er hing an deinem. Am anderen Ende wundert sich jetzt auch jemand.' },
+    nieser: { name: 'Nieser', fund: 1, mass: 'ein halbes Hatschi', preis: 90, text: 'Gefroren. Beim Auftauen kommt der Rest. Halt ein Taschentuch bereit.' },
+    lampenzander: { name: 'Funzler', ruten: [1], cm: [30, 72], dick: 9, preis: 50, text: 'Macht vorne Licht, damit er hinten nachkommt.' },
+    dunkelbarsch: { name: 'Dunkling', cm: [15, 36], dick: 14, preis: 50, text: 'Hat wunderschöne Farben. Sagt er.' },
+    haken: { name: 'Haken', fund: 1, mass: '4 cm, ziemlich krumm', preis: 90, text: 'Er hing an deinem. Am anderen Ende wundert sich jetzt auch jemand.' },
     kofferfisch: { name: 'Kofferfisch', ruten: [1], cm: [25, 58], dick: 19, preis: 60, text: 'Handgepäck. Im Fundbüro wollten sie ihn nicht, er hat gezappelt.' },
     ebbsprotte: { name: 'Ebbsprotte', cm: [9, 21], dick: 8, preis: 50, text: 'Kommt zweimal am Tag, geht zweimal am Tag. Man kann die Flut nach ihr stellen.' },
-    dienstag: { name: 'Ein Dienstag', fund: 1, mass: '24 Stunden lang', preis: 120, text: 'Ein ganzer Dienstag, kaum benutzt. Hinten klebt noch etwas Montag.' },
+    dienstag: { name: 'Dienstag', fund: 1, mass: '24 Stunden lang', preis: 120, text: 'Ein ganzer Dienstag, kaum benutzt. Hinten klebt noch etwas Montag.' },
     duenenhecht: { name: 'Dünenhecht', ruten: [1], cm: [38, 88], dick: 7, preis: 60, text: 'Wartet seit Jahren auf die Flut. Er sieht es ihr nicht nach.' },
-    wunschbarsch: { name: 'Wunschbarsch', cm: [13, 31], dick: 13, preis: 60, zeit: 'nacht', text: 'Du hast einen Wunsch frei. Er auch. Seiner ist naheliegend.' },
-    wasser8: { name: 'Das achte Wasser', fund: 1, mass: 'eine Flasche voll', preis: 120, text: 'Siebenbrunn hat sieben Brunnen. Das hier ist aus dem anderen.' },
+    wunschbarsch: { name: 'Wünschel', cm: [13, 31], dick: 13, preis: 60, zeit: 'nacht', text: 'Du hast einen Wunsch frei. Er auch. Seiner ist naheliegend.' },
+    wasser8: { name: 'Achtwasser', fund: 1, mass: 'eine Flasche voll', preis: 120, text: 'Siebenbrunn hat sieben Brunnen. Das hier ist aus dem anderen.' },
     aschenbutt: { name: 'Aschenbutt', ruten: [1], cm: [20, 47], dick: 12, preis: 60, text: 'Liegt tagsüber in der Asche. Einen Schuh hat er schon verloren.' },
-    dampfmakrele: { name: 'Dampfmakrele', cm: [18, 42], dick: 8, preis: 60, zeit: 'nacht', text: 'Dampft, wenn man sie herausholt. Nicht vor Hitze. Sie ist einfach sauer.' },
-    schwimmstein: { name: 'Schwimmender Stein', fund: 1, mass: 'faustgroß, wiegt fast nichts', preis: 120, text: 'Er geht nicht unter. Sag ihm bitte nicht, dass er ein Stein ist.' },
+    dampfmakrele: { name: 'Zischel', cm: [18, 42], dick: 8, preis: 60, zeit: 'nacht', text: 'Dampft, wenn man sie herausholt. Nicht vor Hitze. Sie ist einfach sauer.' },
+    schwimmstein: { name: 'Bims', fund: 1, mass: 'faustgroß, wiegt fast nichts', preis: 120, text: 'Er geht nicht unter. Sag ihm bitte nicht, dass er ein Stein ist.' },
   };
   const RUTEN = [null,
     { id: 'angel_rute1', name: 'Weidenrute', satz: 'Lockt die Kleinen und die Neugierigen.', text: 'Biegt sich schon, wenn ein Fisch nur an sie denkt. Damit fängt man die Kleinen.' },
@@ -73,7 +73,7 @@
   ];
   for (let n = 1; n < 4; n++) ITEMS[RUTEN[n].id] = { name: RUTEN[n].name, fach: 'besonderes', preis: 0, text: RUTEN[n].text };
   ITEMS.angel_buch = { name: 'Fangbuch', fach: 'besonderes', preis: 0, text: 'Acht Seiten, acht Länder. Vorne stand einmal ein Name. Er ist ausgelaufen, bis auf ein T.' };
-  ITEMS.angel_schwimmer = { name: 'Namensschwimmer', fach: 'besonderes', preis: 0, text: 'Zwei Namen sind eingeritzt: Engelbert und deiner. So weiß das Wasser, wer da oben sitzt.' };
+  ITEMS.angel_schwimmer = { name: 'Schwimmer', fach: 'besonderes', preis: 0, text: 'Zwei Namen sind eingeritzt: Engelbert und deiner. So weiß das Wasser, wer da oben sitzt.' };
   for (const id in KLEIN) { const q = KLEIN[id]; ITEMS['angel_' + id] = { name: q.name, fach: q.fund ? 'besonderes' : 'zutaten', preis: q.preis, text: q.text }; }
   const landVon = {}; for (const l of LAND_IDS) for (const id of LAENDER[l].klein) landVon[id] = l;
   const orteVon = (l) => Object.keys(ORTE).filter(o => ORTE[o][0] === l), istEs = (e, was) => !!e[2] && e[2].split(' ').includes(was);
@@ -335,16 +335,19 @@
   const hierWasser = () => { const q = W && W.karte && ORTE[W.karte.id]; return q && KARTEN[W.karte.id] === W.karte && !W.ritt && !W.wechsel ? q : null; };
   function vorn() {                                  // das Wasserfeld vor den Füßen, sonst null
     const q = hierWasser(); if (!q) return null; const s = W.s, x = s.x + DX[s.dir], y = s.y + DY[s.dir], k = W.karte, N = nass(k.id); if (figurBei(x, y) || gesperrt(k, x, y)) return null;
-    if (q[1] === 'eis') return q[2].deckel.includes(x + ',' + y) ? { x, y, art: 'eis' } : null; if (kachel(x, y) !== N) return null;
+    if (q[1] === 'eis') return s.dir !== 1 && q[2].deckel.includes(x + ',' + y) ? { x, y, art: 'eis' } : null; if (kachel(x, y) !== N) return null;
     let zx = x, zy = y; for (let i = 0; i < 2; i++) { const a = zx + DX[s.dir], b = zy + DY[s.dir]; if (a < 1 || b < 2 || a > k.w - 2 || b > k.h - 2 || kachel(a, b) !== N || figurBei(a, b) || gesperrt(k, a, b)) break; zx = a; zy = b; } return { x, y, zx, zy, art: q[1] };
   }
+  const kopfImWeg = () => { const q = hierWasser(), s = W.s; return q && q[1] === 'eis' && s.dir === 1 && q[2].deckel.includes(s.x + ',' + (s.y - 1)) && !figurBei(s.x, s.y - 1) ? { art: 'eis', kopf: 1 } : null; };      // von unten verdeckt die Figur Loch und Schwimmer, dort wird nicht geangelt
   { const alt = ansprechen; ansprechen = function () {
     const s = W.s, f = figurBei(s.x + DX[s.dir], s.y + DY[s.dir]), r = f && geberRede(f); if (r) { f.dir = [1, 0, 3, 2][s.dir]; return void ereignis(r); }
-    const p = vorn(); if (!p || (p.art !== 'eis' && !ruten().length)) return alt();
+    const p = vorn() || kopfImWeg(); if (!p || (p.art !== 'eis' && !ruten().length)) return alt();
     // Erst darf alles andere antworten. Nur wenn sonst nichts geschieht oder bloß der Schwimmritt fragt, ist die Angel dran
     const u = UI.length, sp = sperre, herz = W.partner && W.partner.herz, m = W.zeile, m2 = W.meldung, ritt = EREIGNIS.ritt; let schwimmt = false; EREIGNIS.ritt = async () => { schwimmt = true; }; try { alt(); } finally { EREIGNIS.ritt = ritt; }
     if (!schwimmt && (UI.length !== u || sperre !== sp || W.wechsel || W.ritt || W.zeile !== m || W.meldung !== m2 || (W.partner && W.partner.herz !== herz))) return;
     if (!ruten().length) return void ereignis(() => sag(['Ein Deckel auf dem Eis. Darunter gluckst es.', 'Ein Holzdeckel mit einer Schnur daran. Jemand möchte, dass hier keiner hineinfällt. Oder herausklettert.'][zufall(2)]));
+    if (p.kopf) return void ereignis(() => sag('Von hier aus ist dir dein eigener Kopf im Weg. Stell dich lieber neben das Loch.'));
+    if (!landung(p)) return void ereignis(schwimmt ? ritt : () => sag('Hier ist zu viel im Weg, du siehst das Wasser kaum. Such dir ein freieres Stück Ufer.'));
     return void ereignis(() => amWasser(p, schwimmt && ritt));
   }; }
 
@@ -360,7 +363,7 @@
   }
   function ruteWahl(R, start, schwimmen) {
     const L = R.map(n => ({ v: n, b: () => ruteBild(n), t: RUTEN[n].name, s: RUTEN[n].satz })); if (schwimmen) L.push({ v: 'schwimmen', t: 'Schwimmritt', s: 'Lieber selbst hinaus auf das Wasser.' }); L.push({ v: 'buch', b: () => dingBild('angel_buch'), t: 'Fangbuch', s: 'Nachsehen, wer hier noch fehlt.' });
-    let i = Math.max(0, L.findIndex(q => q.v === start)); const X = (n) => 8 + n * 34, Y = () => W.s.dir === 0 ? 4 : 98;
+    let i = Math.max(0, L.findIndex(q => q.v === start)); const X = (n) => 8 + n * 34, oben = leisteOben(62, W.s.y + DY[W.s.dir]), Y = () => oben ? 4 : 98;
     return fenster({
       merk: 'angelwahl', zeiger: () => i, eintraege: L.map(q => q.v),
       zeichne() {
@@ -413,10 +416,27 @@
     const m = mal(28, 34, 3); m.el(13, 12, 12, 11.5, '#fff8e0'); vieleck(m, [[9, 21], [18, 21], [13, 30]], '#fff8e0'); m.el(13, 11, 9, 8, '#fffdf2'); for (let y = 4; y < 14; y++) { const w = y < 8 ? 3 : 2; m.re(13 - w, y, w * 2, 1, y < 6 ? '#f0705a' : '#d8443c'); } m.re(11, 16, 4, 4, '#d8443c'); m.re(11, 16, 4, 1, '#f0705a'); return umriss(m.c, '#5a2a30');
   });
 
+  // Liegt die Leiste oben oder unten? Da, wo sie Figur und Schwimmer am wenigsten verdeckt. hoch: ihre Höhe samt Hinweis, zy: Feld des Schwimmers
+  function leisteOben(hoch, zy) {
+    const oy = kam()[1] / 2, s = W.s, a = [s.y * 16 - oy - 10, s.y * 16 - oy + 16], b = [zy * 16 - oy, zy * 16 - oy + 14], deckt = (u, o) => [a, b].reduce((n, [v, w]) => n + Math.max(0, Math.min(w, o) - Math.max(v, u)), 0), oben = deckt(0, hoch), unten = deckt(160 - hoch, 160);
+    return oben === unten ? s.dir === 0 : oben < unten;
+  }
+
+  // Wohin fliegt der Schwimmer? So weit hinaus wie möglich, aber nicht hinter Dach, Baum oder Turm. Gemessen wird am echten Kartenbild: einmal mit hellem, einmal mit dunklem Fleck
+  const PROBE = document.createElement('canvas'); PROBE.width = PROBE.height = 64;
+  function zuSehen(fx, fy, tiefe) {
+    const x = PROBE.getContext('2d', { willReadFrequently: true }), bild = (f) => { zeichneKarte(x, W.karte, fx - 32, fy - 32, 64, 64, 0, [{ y: tiefe, z() { x.fillStyle = f; x.fillRect(27, 22, 11, 13); } }], 0, () => { }); return x.getImageData(27, 22, 11, 13).data; }, a = bild('#ffffff'), b = bild('#000000'); let n = 0; for (let i = 0; i < a.length; i += 4) if (a[i] - b[i] > 40) n++; return n / 143;
+  }
+  function landung(p) {                              // zx, zy: Feld. dx: neben den Kopf, wenn das Wasser gleich über der Figur aufhört. null: hier sieht man vor lauter Dach oder Baum kein Wasser, also wird nicht geangelt
+    const s = W.s, d = s.dir; if (p.art === 'eis') return { zx: p.x, zy: p.y, dx: 0 }; const N = nass(W.karte.id), tiefe = s.y * 32 + (d === 1 ? -6 : 48);
+    for (let i = Math.abs(p.zx - p.x) + Math.abs(p.zy - p.y); i >= 0; i--) { const zx = p.x + DX[d] * i, zy = p.y + DY[d] * i, dx = d === 1 && !i ? (kachel(zx + 1, zy) === N ? 24 : kachel(zx - 1, zy) === N ? -24 : 0) : 0; if (d === 1 && !i && !dx) break; if (zuSehen(zx * 32 + 16 + dx, zy * 32 + 18, tiefe) > 0.65) return { zx, zy, dx }; }
+    return null;
+  }
+
   // ---------- Eine Runde am Wasser ----------
-  // Phasen: wurf, warten, biss, drill, heraus. Ergebnis: 'da', 'weg' (verpasst), 'riss', 'los', 'ab' (eingeholt)
+  // Phasen: wurf, warten, biss, drill, heraus. Ergebnis: 'da', 'weg' (verpasst), 'riss', 'los', 'auf' (nach dem Biss eingeholt), 'ab' (vorher eingeholt)
   function runde(p, rute, fang) {
-    const s = W.s, eis = p.art === 'eis', F2 = FARBEN[p.art], hell = ORTE[W.karte.id][0] === 'asche', dunkel = p.art === 'wasser' && (ORTE[W.karte.id][0] === 'tief' || nacht()), dir = s.dir, M = FEIN / 2, sx = s.x * 32 + 16, sy = s.y * 32 + 20, zx = (eis ? p.x : p.zx) * 32 + 16, zy = (eis ? p.y : p.zy) * 32 + 18, stillT = fang.eilig ? 70 : 100 + zufall(110);
+    const ziel = landung(p) || { zx: p.zx, zy: p.zy, dx: 0 }, s = W.s, eis = p.art === 'eis', F2 = FARBEN[p.art], hell = ORTE[W.karte.id][0] === 'asche', dunkel = p.art === 'wasser' && (ORTE[W.karte.id][0] === 'tief' || nachtHier()), dir = s.dir, M = FEIN / 2, sx = s.x * 32 + 16, sy = s.y * 32 + 20, zx = ziel.zx * 32 + 16 + ziel.dx, zy = ziel.zy * 32 + 18, stillT = fang.eilig ? 70 : 100 + zufall(110);
     const S = { phase: 'wurf', t: 0, art: fang.klasse, gr: { klein: 11, last: 13, mittel: 17, gross: 23, riese: 30 }[fang.klasse], zupf: [], frueh: 0, wedel: 0, x: zx, y: zy, sw: 1, spr: null, d: null, hin: 0, winkel: 0, unten: 0, ende: '' };
     const start = Math.random() * 6.283; S.fx = zx + Math.cos(start) * 60; S.fy = zy + Math.sin(start) * 34; S.fw = start + Math.PI; S.biss = stillT; const plan = () => { S.zupf = []; let t = Math.round(S.biss * 0.45); if (Math.random() < 0.7) S.zupf.push(t); if (S.biss > 150) S.zupf.push(Math.round(S.biss * 0.72)); }; plan();
     // Punkte der Rute in feinen Weltkoordinaten: Hand und Spitze
@@ -447,7 +467,7 @@
     const heraus = () => { const q = Math.min(1, S.t / 26), o = [sx - M, sy - M]; return [S.x - o[0] + (sx - S.x) * q * 0.8, S.y - o[1] + (sy - 40 - S.y) * q * 0.8 - Math.sin(q * Math.PI) * 44]; };
     const D1 = { angel: 1, x: -1, y: -1, px: (sx - 16) / 2, py: (sy + M - 32) / 2, flach: 1, male: flach }, D2 = { angel: 1, x: -1, y: -1, px: (sx - 16) / 2, py: (sy + M - 32) / 2, tief: dir === 1 ? -M + 6 : -M + 60, male: vornBild };
     W.dinge = (W.dinge || []).filter(d => !d.angel).concat(D1, D2); W.angelt = 1; FINGER.an.clear();
-    const panelY = () => dir === 0 ? 3 : 121, aus = { x: 196, w: 38 }, wieder = (n) => { S.biss = S.t + n; S.fx = zx + (S.fx - zx) * 1.2; plan(); S.zupf = S.zupf.filter(z => z > S.t + 8); };
+    const oben = leisteOben(54, ziel.zy), panelY = () => oben ? 3 : 121, aus = { x: 196, w: 38 }, wieder = (n) => { S.biss = S.t + n; S.fx = zx + (S.fx - zx) * 1.2; plan(); S.zupf = S.zupf.filter(z => z > S.t + 8); };
     const f = {
       merk: 'angelspiel', S, fang, phase: () => S.phase,
       schritt() {
@@ -459,12 +479,12 @@
           if (rest <= 0) { S.phase = 'biss'; S.t = 0; S.spr = bildNr; ton(81, 0.09, 'square', 0.06); ton(88, 0.14, 'square', 0.05); }
         } else if (S.phase === 'biss') { if (S.t > (rute === 1 ? 72 : 64)) return this.schluss('weg'); }
         else if (S.phase === 'drill') {
-          const erg = drillSchritt(S.d, haelt()), q = S.d.fort, breit = S.art === 'klein' ? 9 : S.art === 'last' ? 3 : S.d.ruck ? 21 : 12; S.hin += S.d.ruck ? 0.13 : 0.05; const wx = eis ? zx : zx + (p.x * 32 + 16 - zx) * q, wy = eis ? zy : zy + (p.y * 32 + 18 - zy) * q; S.x = wx + (eis ? 0 : Math.sin(S.hin) * breit * (DX[dir] ? 0.4 : 1)); S.y = wy + (eis ? 0 : Math.sin(S.hin * 0.8) * breit * (DY[dir] ? 0.3 : 0.6)); zu(S.x + Math.cos(S.hin * 1.3) * 5, S.y + 3, 3.4);
+          const erg = drillSchritt(S.d, haelt()), q = S.d.fort, breit = S.art === 'klein' ? 9 : S.art === 'last' ? 3 : S.d.ruck ? 21 : 12; S.hin += S.d.ruck ? 0.13 : 0.05; const wx = eis ? zx : zx + (p.x * 32 + 16 + ziel.dx - zx) * q, wy = eis ? zy : zy + (p.y * 32 + 18 - zy) * q; S.x = wx + (eis ? 0 : Math.sin(S.hin) * breit * (DX[dir] ? 0.4 : 1)); S.y = wy + (eis ? 0 : Math.sin(S.hin * 0.8) * breit * (DY[dir] ? 0.3 : 0.6)); zu(S.x + Math.cos(S.hin * 1.3) * 5, S.y + 3, 3.4);
           if (haelt() && S.d.t % 9 === 0) ton(60 + Math.round(S.d.s * 14), 0.03, 'square', 0.018); if (S.d.lage > 0 && S.d.t % 12 === 0) ton(86, 0.04, 'sawtooth', 0.03); if (S.d.ruck && !S.war) ton(41, 0.25, 'triangle', 0.08); S.war = S.d.ruck;
           if (erg === 'da') { S.phase = 'heraus'; S.t = 0; S.spr = bildNr; for (const [n, i] of [[67, 0], [72, 90], [79, 180]]) setTimeout(() => ton(n, 0.2, 'triangle', 0.07), i); } else if (erg) return this.schluss(erg);
         } else if (S.t > 30) return this.schluss('da');
       },
-      schluss(e) { W.dinge = (W.dinge || []).filter(d => !d.angel); W.angelt = 0; FINGER.fn = null; FINGER.an.clear(); ZIEH.tipp = null; if (e === 'riss') { ton(90, 0.12, 'sawtooth', 0.07); ton(45, 0.3, 'triangle', 0.07); } else if (e === 'los' || e === 'weg') ton(52, 0.3, 'sine', 0.08); this.fertig(e); },
+      schluss(e) { W.dinge = (W.dinge || []).filter(d => !d.angel); W.angelt = 0; FINGER.fn = null; FINGER.an.clear(); ZIEH.tipp = null; if (e === 'riss') { ton(90, 0.12, 'sawtooth', 0.07); ton(45, 0.3, 'triangle', 0.07); } else if (e === 'los' || e === 'weg' || e === 'auf') ton(52, 0.3, 'sine', 0.08); this.fertig(e); },
       druck() {                                      // A oder Finger, sobald er aufsetzt
         if (S.phase === 'biss' && S.t > 2) { S.d = drillNeu(S.art, rute, gold()); S.phase = 'drill'; S.t = 0; ton(74, 0.08, 'square', 0.05); return; }
         if (S.phase === 'warten' && S.t > 14 && !(S.flucht > 0)) { S.frueh++; S.flucht = 26; S.spr = bildNr; ton(58, 0.12, 'sine', 0.06); if (S.frueh > 2) return this.schluss('frueh'); wieder(110 + zufall(60)); }
@@ -477,12 +497,13 @@
           const LX = X, LB = B - 18; ctx.fillStyle = '#20120e'; ctx.fillRect(LX, y + 24.5, LB, 3); ctx.fillStyle = '#f0d9a0'; ctx.fillRect(LX, y + 25, LB * d.fort, 2); const fx = LX + LB * d.fort; const b2 = fang.art === 'wesen' ? schattenriss(ruteFisch(), 'angelzeiger', '#fff4d0') : ruteFisch(); ctx.drawImage(b2, fx - 7, y + 20.5, 15, 10); ctx.drawImage(ruteBild(rute), X + B - 16, y + 18, 14, 14);
           if (d.faden < 0.99) { ctx.fillStyle = d.faden < 0.4 && (bildNr >> 2) % 2 ? '#ff7058' : '#f4e4bc'; const w = aus.w * d.faden; ctx.fillRect(aus.x, y + 3, w, 1.5); ctx.fillStyle = 'rgba(20,10,8,0.6)'; ctx.fillRect(aus.x + w, y + 3, aus.w - w, 1.5); }
         } else if (S.phase !== 'heraus') { const t = S.phase === 'biss' ? 'Jetzt!' : S.flucht > 0 ? 'Zu früh. Er hat sich nur erschrocken.' : S.phase === 'wurf' ? '' : (stand().wuerfe || 0) < 4 ? 'Warte, bis der Schwimmer untergeht.' : ''; if (t) mt(t, 14, y + (n ? 7 : 13), { g: S.phase === 'biss' ? 10 : 7.5, fett: S.phase === 'biss', c: S.phase === 'biss' ? '#ffe06a' : HELL }); if (n) { perlen(14, y + 23, n); mt('Serie ' + n, 68, y + 20, { g: 6, c: '#e4caa2' }); } else if (S.phase === 'biss') mt('Drücken und halten', 60, y + 14, { g: 7 }); if (n && S.phase === 'biss') mt('Drücken und halten', 60, y + 9, { g: 7 }); }
-        if (S.phase === 'drill' && ((stand().gefangen || 0) < 3)) { const t = d.lage > 0 ? 'Loslassen, die Schnur ist zu straff!' : d.lage < 0 ? 'Halten, die Schnur ist zu locker!' : 'Halten zieht. Loslassen gibt Schnur.', b = breite(t, 7) + 12, ty = dir === 0 ? y + 38 : y - 15; kasten(120 - b / 2, ty, b, 14, { c: '#fff7e6' }); tx(t, 120, ty + 3, { a: 'center', g: 7, c: d.lage ? '#a03828' : TINTE }); }
+        if (S.phase === 'drill' && ((stand().gefangen || 0) < 3)) { const t = d.lage > 0 ? 'Loslassen, die Schnur ist zu straff!' : d.lage < 0 ? 'Halten, die Schnur ist zu locker!' : 'Halten zieht. Loslassen gibt Schnur.', b = breite(t, 7) + 12, ty = oben ? y + 38 : y - 15; kasten(120 - b / 2, ty, b, 14, { c: '#fff7e6' }); tx(t, 120, ty + 3, { a: 'center', g: 7, c: d.lage ? '#a03828' : TINTE }); }
         this.schritt();
       },
-      tipp() { }, taste(k) { if (k === 'a') this.druck(); else if (k === 'b' || k === 'm') this.schluss('ab'); },
+      tipp() { }, taste(k) { if (k === 'a') this.druck(); else if (k === 'b' || k === 'm') this.einholen(); },
+      einholen() { if (S.phase !== 'heraus') this.schluss(S.phase === 'biss' || S.phase === 'drill' ? 'auf' : 'ab'); },
     };
-    FINGER.fn = (px, py) => { const y = panelY(); if (px >= aus.x - 2 && px < 240 && py >= y && py < y + 36) { FINGER.an.clear(); if (S.phase !== 'heraus') f.schluss('ab'); return; } f.druck(); };
+    FINGER.fn = (px, py) => { const y = panelY(); if (px >= aus.x - 2 && px < 240 && py >= y && py < y + 36) { FINGER.an.clear(); f.einholen(); return; } f.druck(); };
     return fenster(f);
   }
   const ruteFisch = () => stoff('angel_zeigerfisch', () => { const m = mal(30, 20, 1); m.el(12, 10, 9, 6, '#f0c878'); m.el(12, 8.6, 7.6, 3.4, '#ffe8a8'); vieleck(m, [[19, 10], [28, 3], [26, 10], [28, 17]], '#e0a850'); m.re(7, 8, 2, 2, '#3a2038'); return umriss(m.c, '#3a2030'); });
@@ -491,15 +512,18 @@
   const SPRUCH = {
     weg: ['Weg ist er. Den Köder hat er mitgenommen.', 'Zu spät. Unten wird jetzt geteilt.', 'Er hat nur mal gekostet.'], frueh: ['Dreimal erschrocken. Er kommt später wieder.', 'Da unten hat sich herumgesprochen, dass du zuckst.'],
     riss: ['Zu straff. Die Schnur ist gerissen.', 'Ping. Jetzt hat er ein Stück Schnur und viel zu erzählen.', 'Die Schnur ist ab. Er schwimmt mit Schleppe davon.'], los: ['Zu locker. Er hat sich höflich verabschiedet.', 'Er ist einfach weitergeschwommen. Es hat ihn ja keiner gehalten.', 'Losgelassen hast du. Er auch.'],
+    auf: ['Eingeholt. Der Haken ist da, der Rest hat gekündigt.', 'Du lässt ihn ziehen. Er erzählt es unten anders.'],
   };
+  const nachtHier = () => nacht() || !!W.karte.immerNacht;
   const nebelig = () => W.karte.region === 'moor' && !fl('moor_fertig');
   const klasseVon = (q) => q.stelle ? 'riese' : q.art === 'klein' ? 'klein' : q.art === 'fund' ? 'last' : WESEN[wesenNr(q.name)].k > 0 || q.lv >= 36 ? 'gross' : 'mittel';
   function gesucht(rute) {                           // was jemand gerade von dir gefangen haben möchte
     const a = stand(), o = W.karte.id; if (o === 'fundhafen' && a.dienstag === 1 && rute > 1 && !SP.beutel.angel_dienstag) return 'dienstag'; if (o === 'eisspiegel' && rute > 1 && !a.b.lachforelle) return 'lachforelle'; return null;
   }
   async function angeln(p, rute) {
-    const a = stand(), n = serie(), o = W.karte.id; a.wuerfe = (a.wuerfe || 0) + 1; const fang = wuerfle({ ort: o, rute, serie: n, nacht: nacht(), nebel: nebelig(), stelle: istStelle(o, p.x, p.y), will: gesucht(rute), hoechst: rute === 1 ? Math.max(2, Math.max(...SP.team.map(k => k.lv)) - 2) : 0 }); fang.klasse = klasseVon(fang); fang.eilig = a.dank; a.dank = 0;
-    const erg = await runde(p, rute, fang); if (erg === 'ab') return; if (erg !== 'da') { serieEnde(); return kurzmeldung(SPRUCH[erg][zufall(SPRUCH[erg].length)]); }
+    const a = stand(), n = serie(), o = W.karte.id; a.wuerfe = (a.wuerfe || 0) + 1; const fang = wuerfle({ ort: o, rute, serie: n, nacht: nachtHier(), nebel: nebelig(), stelle: istStelle(o, p.x, p.y), will: gesucht(rute), hoechst: rute === 1 ? Math.max(2, Math.max(...SP.team.map(k => k.lv)) - 2) : 0 }); fang.klasse = klasseVon(fang); fang.eilig = a.dank; a.dank = 0;
+    const erg = await runde(p, rute, fang); if (erg === 'ab') return;      // vor dem Biss einholen kostet nichts, danach ist der Fisch weg und mit ihm die Serie
+    if (erg !== 'da') { serieEnde(); return kurzmeldung(SPRUCH[erg][zufall(SPRUCH[erg].length)]); }
     a.gefangen = (a.gefangen || 0) + 1; serieHoch(); return fang.art === 'wesen' ? wesenFang(fang, n) : dingFang(fang, rute);
   }
   function fangWesen(fang, n) {                      // die Kreatur zum Fang, mit den Glanzlosen der Serie
@@ -566,7 +590,7 @@
         const e = E[BUCH.i], X = 129, B = 95, da = e.id ? kennt(e.id) : kenntW(l, e.wesen), q = e.id && KLEIN[e.id], nr = e.wesen && wesenNr(e.wesen), P = (t, y, c, g, max) => { umbruch(t, B, g || 7).slice(0, max || 9).forEach(z => { tx(z, X, y, { g: g || 7, c }); y += (g || 7) + 1.8; }); return y; };
         tx(da ? passend(e.id ? q.name : WESEN[nr].name, B, 8.5) : e.wesen && SP.gesehen[nr] ? WESEN[nr].name : '? ? ?', X, 19.5, { g: 8.5, fett: true, c: TINTE }); mb(typBuehne(e.id ? 'flut' : WESEN[nr].t1, 190, 92, !da), X, 32); ctx.save(); ctx.beginPath(); ctx.rect(X, 32, B, 46); ctx.clip();
         if (e.id) ctx.drawImage(da ? gross(e.id) : schattenriss(gross(e.id), 'angel_' + e.id, '#6e5238'), X + B / 2 - 32, 34, 64, 42.7); else if (da) grossMitte(nr, X + B / 2, 77, 43, false); else { const c = schattenriss(wesenBild(nr, 'f'), 'g' + nr, '#6e5238'), r = ausschnitt(wesenBild(nr, 'f')); ctx.drawImage(c, r.x, r.y, r.w, r.h, X + B / 2 - r.w / 4, 77 - r.h / 2 + Math.max(0, r.h - 86) / 4, r.w / 2, r.h / 2); } ctx.restore(); goldRahmen(X - 1, 31, B + 2, 48); let y = 82;
-        if (!da) { const [w, z] = woUndWomit(l, e); y = P(w, y, TINTE, 7, 5); if (z) y = P(z, y + 1, TINTE2, 7, 4); if (y < 126) P(orteVon(l).map(o => KARTEN[o].titel).join(', '), 128, TINTE2, 6, 2); return; }
+        if (!da) { const [w, z] = woUndWomit(l, e); y = P(w, y, TINTE, 7, 5); if (z) y = P(z, y + 1, TINTE2, 7, 4); if (y < 126) P(orteVon(l).filter(o => !KARTEN[o].geheim || warIn(o)).map(o => KARTEN[o].titel).join(', '), 128, TINTE2, 6, 2); return; }
         if (e.id) { const b = a.b[e.id]; y = P(q.text, y, TINTE, 7, 4); y = Math.max(y + 1, 117); strich(X, y - 1, B); tx(q.fund ? q.mass : 'Größter: ' + b.cm + ' cm, ' + gramm(gewicht(e.id, b.cm)), X, y + 1, { g: 6.5, c: TINTE }); tx(b.n + ' mal, ' + (KARTEN[b.o] ? KARTEN[b.o].titel : ''), X, y + 10, { g: 6.5, c: TINTE2 }); }
         else { const b = a.w[l + ':' + e.wesen], z = woUndWomit(l, e); y = P(z[0], y, TINTE, 7, 4); if (z[1]) y = P(z[1], y, TINTE2, 6.5, 2); y = Math.max(y + 1, 117); strich(X, y - 1, B); tx('Bis Lv ' + b.lv + ', ' + b.n + ' mal am Haken', X, y + 1, { g: 6.5, c: TINTE }); tx(passend((SP.gebunden[nr] ? 'Gebunden. ' : 'Noch nicht gebunden. ') + (SP.gebunden[nr] && KARTEN[b.o] ? KARTEN[b.o].titel : ''), B, 6.5), X, y + 10, { g: 6.5, c: SP.gebunden[nr] ? '#5a7a3a' : TINTE2 }); }
       },
@@ -595,7 +619,7 @@
     const n = vollZahl(); if (n === SEITEN8 && !a.name) {
       await sag('Du schlägst das Buch auf und hältst es ihm hin. Acht Seiten, acht Buchstaben.'); await rede(['E. N. G. E. L... Moment. B, E, R. Und hinten mein T!', 'Engelbert. ENGELBERT! Das bin ja ich!', 'Und ich dachte die ganzen Jahre, es hätte etwas mit Angeln zu tun.'], N); a.name = 1; f.name = 'Fischer Engelbert'; await klaenge([60, 64, 67, 72, 76, 79], 0.6, 'triangle', 9);
       await sag('Er sagt ihn noch einmal leise, dann laut, dann zum Fluss. Drüben legt der Plansch zwei Muscheln hin.'); await rede(['Hier. Mein allererster Schwimmer. Den habe ich nie weggegeben, weil mein Name draufsteht. Ich konnte nur nicht mehr lesen, dass es meiner ist.', 'Warte. ...So. Jetzt steht deiner darunter. Dann weiß das Wasser, dass wir zusammengehören.'], 'Fischer Engelbert'); gib('angel_schwimmer', 1); ton(79, 0.3, 'square', 0.05);
-      return sag('Du bekommst den Namensschwimmer. Er schwimmt ab jetzt an jeder Rute: Deine Serie wächst doppelt so schnell, und die Schnur verzeiht mehr.');
+      return sag('Du bekommst den Schwimmer mit den zwei Namen. Er schwimmt ab jetzt an jeder Rute: Deine Serie wächst doppelt so schnell, und die Schnur verzeiht mehr.');
     }
     if (a.name) return rede([['Engelbert mein Name. Entschuldige, ich sage das heute jedem.', 'Meine Frau nennt mich jetzt auch so. Vorher hat sie immer „Du da“ gesagt. Vierzig Jahre. Ich dachte, das wäre ein Kosename.'], ['Der Plansch hat jetzt auch einen Namen. Kundschaft. Er hört darauf.', 'Engelbert. Es passt mir noch. Ich hatte Angst, es wäre eingelaufen.']][zufall(2)], 'Fischer Engelbert');
     const z = a.b.muschel && !a.muschel; if (z) { a.muschel = 1; await rede(['Eine von den blanken! Aus dem Wasser gezogen? Dann zahlt er da unten auch.', 'Ich bin nicht der Einzige. Das muss ich erst mal verdauen.'], N); }
@@ -618,7 +642,8 @@
       await rede(['Ich habe seit dem Frühjahr keinen freien Tag gehabt. Jetzt habe ich einen, da schreibt mir keiner etwas hinein.', 'Die Rute brauche ich heute also nicht. Nimm sie. Sie war mir immer zu lang, sie reicht bis vorgestern.', 'Da unten stehen die Großen. Die wissen noch gar nicht, dass sie keiner mehr kennt.'], N); return bekommen(3);
     }
     await rede(alleTexte(f), N); if (!hat(1)) return; if (!hat(2)) return rede(['Fangen kann ich ihn nicht. Dazu müsste die Schnur zuhören. Auf dem Eisspiegel im Frostkamm soll einer so eine haben.'], N);
-    if (!a.dienstag) { a.dienstag = 1; return rede(['Kalenderblatt, einmal ganz. Jemand muss ihn verloren haben. Mit meiner Schnur komme ich nicht heran, die ist zu lang. Ich fange immer nur, was darunter ist.', 'Aber deine, die summt ja. Wirf hier im Hafen aus. Und fass ihn am Abend an, vorne ist er noch glitschig.'], N); }
+    if (!a.dienstag) { a.dienstag = 1; if (SP.beutel.angel_dienstag) { await rede(['Kalenderblatt, einmal ganz. Jemand muss ihn verloren haben.', 'Moment. Was hängt dir da aus dem Beutel?'], N); return stegAngler(f); }
+      return rede(['Kalenderblatt, einmal ganz. Jemand muss ihn verloren haben. Mit meiner Schnur komme ich nicht heran, die ist zu lang. Ich fange immer nur, was darunter ist.', 'Aber deine, die summt ja. Wirf hier im Hafen aus. Und fass ihn am Abend an, vorne ist er noch glitschig.'], N); }
     return rede(['Ein Dienstag braucht Geduld. Man kann ihn nicht vor dem Montag herausziehen.', 'Hier im Hafen, mit der Schnur, die summt.'], N);
   }
   function wegwort() {                               // von hier zur nächsten stillen Stelle, in Schritten
@@ -677,5 +702,5 @@
   { const alt = weltSchritt; weltSchritt = function () { alt(); if (W && !K && W.angelTag !== undefined && bildNr % 120 === 11 && STELLE.orte.includes(W.karte.id) && W.angelTag !== tagNr() && !sperre) stellenDinge(W.karte.id); }; }
 
   // Für die Prüfung in tools/schnelltest.py und für Messungen
-  window.ANGELN = { ORTE, LAENDER, KLEIN, RUTEN, STELLE, ART, BESITZER, DRILL_MITTE, FINGER, wuerfle, fangWesen, messen, gewicht, stellen, ufer, vorn, drillNeu, drillSchritt, klasseVon, abLv, serie, glanzLose, stand, gross, ruteBild, schwimmerBild, deckelBild, fangbuch, fangKarte, zeigeRute, pruefeSeite, wegwort, geberRede, geberZeichen, amWasser, runde };
+  window.ANGELN = { ORTE, LAENDER, KLEIN, RUTEN, STELLE, ART, BESITZER, DRILL_MITTE, FINGER, wuerfle, fangWesen, messen, gewicht, stellen, ufer, vorn, drillNeu, drillSchritt, klasseVon, abLv, serie, glanzLose, stand, gross, ruteBild, schwimmerBild, deckelBild, fangbuch, fangKarte, zeigeRute, pruefeSeite, wegwort, geberRede, geberZeichen, amWasser, runde, leisteOben, landung, nachtHier };
 }

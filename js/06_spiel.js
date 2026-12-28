@@ -242,7 +242,7 @@ function wechselSchritt() {
 }
 
 // Im Stehen dreht ein kurzer Druck die Figur nur um, erst wer haelt, geht los. Wer schon laeuft oder wischt, wendet ohne Wartezeit
-const DREHZEIT = 8, SCHWUNG = 5;                  // so viele Bilder halten bis zum Losgehen, so lange nach dem letzten Schritt gilt man noch als laufend
+const DREHZEIT = 8, SCHWUNG = 5;                  // so viele Bilder halten bis zum Losgehen, so lange nach dem letzten echten Schritt gilt man noch als laufend. Gegen eine Wand druecken zaehlt nicht
 function drehtNur(d) {                             // true: in diesem Bild wird nur gedreht. Mehrere Fragen im selben Bild geben dieselbe Antwort
   const s = W.s; if (s.drehBild === bildNr) return s.dreh > 0; s.drehBild = bildNr;
   if (ZIEH.dir || ZIEH.rest > 0) s.dreh = 0; else if (s.dir !== d) { s.dreh = bildNr - s.lief <= SCHWUNG ? 0 : DREHZEIT; if (s.dreh) { s.dir = d; s.schub = 0; } } else if (s.dreh > 0) s.dreh--;
@@ -280,7 +280,7 @@ function weltSchritt() {
   if (gedr.a) { ansprechen(); return; }
   if (ZIEH.rest > 0 && (gehalten.up || gehalten.down || gehalten.left || gehalten.right)) ZIEH.rest = 0;
   for (const [k, d] of [['down', 0], ['up', 1], ['left', 2], ['right', 3]]) if (gehalten[k] || gedr[k] || (ZIEH.rest > 0 && ZIEH.restDir === k)) {
-    if (drehtNur(d) || !(gehalten[k] || ZIEH.rest > 0)) return; s.lief = bildNr;
+    if (drehtNur(d) || !(gehalten[k] || ZIEH.rest > 0)) return;
     if (ZIEH.rest > 0) ZIEH.rest--; if (s.dir !== d || !s.schub) s.schub = 0;
     s.dir = d; let nx = s.x + DX[d], ny = s.y + DY[d];
     if (kachel(nx, ny) === 'L' && d === 0 && frei(nx, ny + 1)) { s.vx = s.x; s.vy = s.y; s.x = nx; ny += 1; s.y = ny; s.geht = 32; s.sprung = 32; ton(72, 0.1, 'square', 0.04); return; }

@@ -84,7 +84,7 @@ Object.assign(GEBIETE_MEHR, {
       '####|n==================k===x===x==::::WWWWDWWWW===u####',
       '####u===l========RRRRRRR===========:::k::k:::k:=====####',
       '####RRRRR==RRRRRkRRRRRRR===========::::k:::::::RRRR*####',
-      '####RRRRR==RRRRRkRRRRRRR===*#~~~*#u::::::k:::::WWWW*####',
+      '####RRRRR==RRRRRkRRRRRRR===*#~~~*#u:::::::k::::WWWW*####',
       '####WWWWW==RRRRRkWWWWWWW==|~~~~~~~~u:k:::::kkkkWDWWl####',
       '####WWDWW==WWWWWkWWWDWWW==~~~~~~~~~~~*::::=k=======*####',
       '####*===k::WWDWWk::::kk:==~~~~~~~~~~~~::::||RRRRRRR*####',

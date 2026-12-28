@@ -52,4 +52,6 @@ python3 tools/sichttest.py <karte> <karte>
 
 `sichttest.py` meldet alles zum Ansprechen, von dem weniger als die Hälfte zu sehen ist. Am besten rückt man das Ding an eine offene Stelle. Geht das nicht, weil es am Waldrand liegen soll, kommt das Feld in `FREIE_SICHT` (`js/08n_sicht.js`), dann rücken die Bäume davor zur Seite. Hinter Häusern hilft nur Umziehen. Was mit Absicht versteckt ist und wofür ein Text im Spiel den Hinweis gibt, steht mit Begründung in `ABSICHT` im Werkzeug. Alle Karten auf einmal dauern lang, dafür gibt es `--teil 1/4` bis `--teil 4/4`.
 
+Hebt man etwas auf, setzt `kartenTeile` die Karte neu zusammen: Der Boden bleibt, `dinge` und `kaesten` entstehen neu. Wer `kartenTeile` umhüllt, legt eigene Dinge also bei jedem neuen `teile` an, nicht nur beim ersten Mal (`t !== k.teile` von vorher, nicht `!k.teile`). `sichttest.py` baut jede Karte einmal um und meldet, wo danach etwas anders steht. Unter einem Brief malt `bodenBild` das Feld darunter (`unter`), damit nach dem Aufheben kein Loch im Weg bleibt.
+
 `X` meldet jeden Ort, der auf der Karte fehlt, keinen Weg hat oder auf einem anderen liegt. Er meldet auch jedes Biotop, das keine oder mehr als eine Halle hat.

@@ -2,6 +2,7 @@
 # Jedes Ding wird dreimal gezeichnet: wie im Spiel, ganz ohne es, und ohne alles, was davor steht. Gezählt werden die Bildpunkte. Der Anteil sagt, wie viel vom Ding zu sehen ist.
 # Gemessen wird bei Tag und bei Nacht, der schlechtere Wert zählt. Im ersten Durchgang liegen alle Aufgabendinge da und der Nebel im Moor steht noch dick
 # (Irrweg schon frei, Moor noch nicht gerettet), im zweiten ist alles erlebt: dann kommen die Leute und Dinge dazu, die es erst später gibt.
+# Hebt man etwas auf, setzt das Spiel die Karte neu zusammen. Danach muss alles stehen wie vorher. Wenn nicht, wird diese Karte so noch einmal gemessen (Zusatz: nach dem Umbau).
 #
 #   python3 tools/sichttest.py                 alle Karten, meldet alles unter der Hälfte
 #   python3 tools/sichttest.py --teil 2/4      nur jede vierte Karte, zum Aufteilen auf mehrere Läufe
@@ -87,10 +88,12 @@ window.SICHT = (() => {
     aus.min = Math.min(...Object.values(aus.anteil)); aus.kasten = r || kasten2(o.x * K2, o.y * K2, 32, 32, kx, ky); aus.wo = wo; return aus;
   }
   function bild(o, k, aus) { const [a, b, c, d] = aus.kasten, mx = Math.max(90, Math.min(B - 90, (a + c) >> 1)), my = Math.max(80, Math.min(H - 80, (b + d) >> 1)), C = document.createElement('canvas'); C.width = 726; C.height = 320; const X = C.getContext('2d'); X.imageSmoothingEnabled = false; SP.zeit = 400; mal(); X.drawImage(cv, mx - 90, my - 80, 180, 160, 0, 0, 360, 320); mal(aus.gemalt ? { weg: { y: (o.y + 1) * K2 + 3, zeile: o.y } } : { vorn: aus.wo }); X.drawImage(cv, mx - 90, my - 80, 180, 160, 366, 0, 360, 320); X.strokeStyle = '#ff2a6a'; X.lineWidth = 2; for (const u of [0, 366]) X.strokeRect(u + (a - mx + 90) * 2, (b - my + 80) * 2, (c - a) * 2, (d - b) * 2); return C.toDataURL('image/png').split(',')[1]; }
-  return { flaggen: [], fertig() { SC = 2; cv.width = B; cv.height = H; ctx = cv.getContext('2d', { willReadFrequently: true }); ctx.imageSmoothingEnabled = false; },
+  return { flaggen: [], geaendert: [], fertig() { SC = 2; cv.width = B; cv.height = H; ctx = cv.getContext('2d', { willReadFrequently: true }); ctx.imageSmoothingEnabled = false; },
+    umbau(k) {                                         // wie nach dem Aufheben: neu zusammensetzen und vergleichen, was wo steht
+      const liste = () => { const t = kartenTeile(k); return t.dinge.map(o => [o.x, o.t, o.y].map(Math.round).join()).concat((t.kaesten || []).map(q => 'Haus ' + [q.l, q.t, q.r, q.b].map(Math.round).join())).sort(); };
+      k.teile = null; k.neu = false; const a = liste(); k.neu = true; const b = liste(), A = new Set(a), B = new Set(b); return a.filter(q => !B.has(q)).length + b.filter(q => !A.has(q)).length + Math.abs(a.length - b.length); },
     async karte(id, lauf, grenze, bilder, schon) {
-      stand(lauf); const k = KARTEN[id], T = (k.tore || [])[0], [x, y] = T ? sichererStart(k) : [1, 1]; ladeKarte(id, x, y, 0); W.wesen = []; for (const f of W.fig) f.ruf = 0; mal(); const aus = [];
-      for (const o of dingeAuf(k, lauf)) { const m = id + ' ' + o.id; if (schon[m]) continue; schon[m] = 1; const a = o.art === 'Doppelt' ? { von: [o.x, o.y], anteil: {}, min: 0, gemalt: 1, kasten: [0, 0, 9, 9] } : miss(o, k), e = { karte: id, art: o.art, name: o.name, x: o.x, y: o.y, von: a.von, anteil: a.anteil, min: a.min, gemalt: a.gemalt || 0, voll: a.voll || 0, lauf }; if (bilder && a.min < grenze) e.bild = bild(o, k, a); aus.push(e); }
+      stand(lauf); const k = KARTEN[id], T = (k.tore || [])[0], [x, y] = T ? sichererStart(k) : [1, 1]; ladeKarte(id, x, y, 0); W.wesen = []; for (const f of W.fig) f.ruf = 0; mal(); const aus = [], alle = () => { for (const o of dingeAuf(k, lauf)) { const m = id + ' ' + o.id + neu; if (schon[m]) continue; schon[m] = 1; const a = o.art === 'Doppelt' ? { von: [o.x, o.y], anteil: {}, min: 0, gemalt: 1, kasten: [0, 0, 9, 9] } : miss(o, k), e = { karte: id, art: o.art, name: o.name + neu, x: o.x, y: o.y, von: a.von, anteil: a.anteil, min: a.min, gemalt: a.gemalt || 0, voll: a.voll || 0, lauf }; if (bilder && a.min < grenze) e.bild = bild(o, k, a); aus.push(e); } }; let neu = ''; alle(); if (SICHT.umbau(k)) { neu = ' (nach dem Umbau)'; SICHT.geaendert.push(id); alle(); }
       return aus; } };
   function sichererStart(k) { for (let y = 0; y < k.h; y++) for (let x = 0; x < k.w; x++) if (!FEST.includes(k.z[y][x]) && k.z[y][x] !== 'L' && !(k.tore || []).some(t => t[0] === x && t[1] === y)) return [x, y]; return [1, 1]; }
 })(); SICHT.fertig(); 0;
@@ -114,12 +117,13 @@ async def main():
                 try: r = await asyncio.wait_for(pg.evaluate('async ([id, l, g, b, s]) => { const e = await SICHT.karte(id, l, g, b, s); return [e, s]; }', [id, lauf, GRENZE, bool(ordner), schon]), 600)
                 except Exception as e: fehler.append(id + ' ' + str(lauf) + ': ' + str(e)[:300]); continue
                 L += r[0]; schon = r[1]
-        schlecht = 0
+        umgebaut = sorted(set(await pg.evaluate('SICHT.geaendert'))); schlecht = 0
         for e in L:
             grund = ABSICHT.get('%s %d,%d' % (e['karte'], e['x'], e['y'])); mies = e['min'] < GRENZE; schlecht += mies and not grund
             if e.get('bild'): os.makedirs(ordner, exist_ok=True); open('%s/%s_%d_%d_%s.png' % (ordner, e['karte'], e['x'], e['y'], e['art']), 'wb').write(base64.b64decode(e.pop('bild')))
             if mies or alles: print('%s %3d%%  %-16s %-8s %s,%s  %s  %s%s%s' % (('ABS ' if grund else 'FEHL') if mies else 'ok  ', round(e['min'] * 100), e['karte'], e['art'], e['x'], e['y'], str(e['name'])[:44], json.dumps(e['anteil']), ' (ins Bild gemalt)' if e['gemalt'] else '', ' Hinweis im Spiel: ' + grund if grund and mies else ''))
         if datei: json.dump(L, open(datei, 'w'), ensure_ascii=False)
         for f in fehler[:10]: print('FEHLER ' + f)
-        print('%d Karten, %d Dinge gemessen, %d zu weniger als %d %% zu sehen' % (len(ids), len(L), schlecht, GRENZE * 100)); await b.close(); sys.exit(1 if schlecht or fehler else 0)
+        if umgebaut: print('Nach dem Aufheben steht hier etwas anders als vorher: ' + ', '.join(umgebaut))
+        print('%d Karten, %d Dinge gemessen, %d zu weniger als %d %% zu sehen' % (len(ids), len(L), schlecht, GRENZE * 100)); await b.close(); sys.exit(1 if schlecht or fehler or umgebaut else 0)
 if __name__ == '__main__': asyncio.run(main())
