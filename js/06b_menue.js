@@ -231,15 +231,15 @@ async function briefMenue() {
 
 // ---------- Zeichen ----------
 const KLINGEN = ['vier', 'zwei', 'echse', 'drache', 'krebs', 'kaefer', 'vogel', 'vogelflug', 'vogelseite', 'eule', 'langhals', 'ameise', 'fangmaul', 'robbe'];
-// Vögel und Drachen fliegen immer, egal welchen Typs. Pinguine nicht, und Insekten auch dann nicht, wenn sie vom Typ Sturm sind
-const FLIEGER = ['vogel', 'vogelflug', 'vogelseite', 'eule', 'stelz', 'drache'];
-const kannFliegen = (w) => FLIEGER.includes(w.arche) || (typIst(w, 'sturm') && w.arche !== 'falter');
+// Es fliegt nur, wem man es ansieht: Vögel, Drachen mit Flügeln und Wolken, egal welchen Typs. Hasen, Insekten und Pinguine nicht
+const FLIEGER = ['vogel', 'vogelflug', 'vogelseite', 'eule', 'stelz', 'drache'], FLIEGT_NICHT = ['Flutrion', 'Haubenzahn'], WOLKEN = ['Flausch', 'Gewittrax', 'Grauschwad'];
+const kannFliegen = (w) => WOLKEN.includes(w.name) || (FLIEGER.includes(w.arche) && !FLIEGT_NICHT.includes(w.name));
 const WEGKUENSTE = [
   { name: 'Schneise', zeichen: 'Wimmelzeichen', text: 'Ranken durchtrennen', wer: 'Kreaturen mit Klauen oder Klingen', lang: 'Kreaturen mit Klauen oder Klingen durchtrennen Ranken. Stell dich davor und drück A.', kann: (w) => KLINGEN.includes(w.arche) },
   { name: 'Wuchtstoß', lehrt: 'Berta Baumstark', text: 'Felsen wegrollen', wer: 'Kraft, Fels, Erz', lang: 'Kreaturen vom Typ Kraft, Fels oder Erz rollen Felsen weg. Stell dich vor einen Felsen und drück A. Manchmal liegt etwas darunter.', kann: (w) => typIst(w, 'kraft', 'fels', 'erz') },
   { name: 'Schwimmritt', lehrt: 'Rohrbert', text: 'Über Wasser reiten', wer: 'Flut', lang: 'Kreaturen vom Typ Flut tragen dich über Flüsse und Seen. Stell dich ans Ufer und drück A.', kann: (w) => typIst(w, 'flut') },
   { name: 'Leuchten', zeichen: 'Kerzenzeichen', text: 'Dunkles erhellen', wer: 'Licht, Glut, Funke', lang: 'Kreaturen vom Typ Licht, Glut oder Funke machen dunkle Orte von allein heller. Und sie trauen sich in Schächte.', kann: (w) => typIst(w, 'licht', 'glut', 'funke') },
-  { name: 'Windritt', zeichen: 'Standzeichen', text: 'Zu Dörfern fliegen', wer: 'Vögel, Drachen, Sturm', nutzen: true, lang: 'Vögel, Drachen und der Typ Sturm fliegen dich zu jedem Rasthaus, das du kennst. Insekten sind zu klein dafür. Wähl den Windritt im Menü unter Zeichen oder gleich den Ort auf der Karte.', kann: (w) => kannFliegen(w) },
+  { name: 'Windritt', zeichen: 'Standzeichen', text: 'Zu Dörfern fliegen', wer: 'Vögel, Drachen, Wolken', nutzen: true, lang: 'Vögel, Wolken und Drachen mit Flügeln fliegen dich zu jedem Rasthaus, das du kennst. Wähl den Windritt im Menü unter Zeichen oder gleich den Ort auf der Karte.', kann: (w) => kannFliegen(w) },
   { name: 'Ruf', zeichen: 'Echozeichen', text: 'Verborgenes finden', wer: 'Schall, Traum', nutzen: true, lang: 'Kreaturen vom Typ Schall oder Traum zeigen dir, wo auf der Karte noch etwas liegt. Auch Vergrabenes. Wähl den Ruf im Menü unter Zeichen.', kann: (w) => typIst(w, 'schall', 'traum') },
   { name: 'Tauchgang', lehrt: 'Vera Gessen', text: 'Hinunter ins Tiefe', wer: 'Flut, ausgewachsen', lang: 'Ausgewachsene Kreaturen vom Typ Flut tauchen mit dir. Am Steg von Fundhafen liegt eine Boje.', kann: (w) => typIst(w, 'flut') && (w.k > 0 || w.n === 1) },
   { name: 'Kletterzug', lehrt: 'Säusel', text: 'Steilwände hinauf', wer: 'Krallen und Greifhände', lang: 'Kreaturen mit Krallen oder Greifhänden ziehen dich steile Wände hinauf. Im Gipfeldorf gibt es eine.', kann: (w) => ['vier', 'zwei', 'echse', 'drache', 'kaefer', 'mantis', 'ameise', 'gnom', 'frosch', 'krake', 'golem'].includes(w.arche) },
