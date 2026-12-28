@@ -11,7 +11,7 @@ Karten, Wesen und Leute stehen in `js/05d_gebiete.js`, Bilder, Stimmung und Erei
 
 ## Update-Leiste
 
-Jeder Spielstand merkt sich seine Fassung (`SP.fassung`). Kommt vom anderen Gerät ein Stand aus einer neueren, sagt `zuNeu` in `js/06_spiel.js` nur Bescheid, der Stand wird weder geladen noch überschrieben. Vor jedem Hochladen `node tools/version.js` aufrufen. Das erhöht die Nummer in `js/09_update.js` und `version.json`. Offene Spiele auf GitHub Pages merken das innerhalb einer Minute, zeigen die Leiste, speichern und laden neu. Im Claude Artefakt schreibt Claude zusätzlich den Eintrag `spiel/update` mit derselben Nummer. Prüfen mit `python3 tools/updatetest.py`.
+Jeder Spielstand merkt sich seine Fassung (`SP.fassung`). Kommt vom anderen Gerät ein Stand aus einer neueren, sagt `zuNeu` in `js/06_spiel.js` nur Bescheid, der Stand wird weder geladen noch überschrieben. Der Stand auf dem alten Gerät gilt ab da immer als der ältere (`WOLKE.zuNeu`), damit nach dem Neuöffnen der neuere geladen wird. Vor jedem Hochladen `node tools/version.js` aufrufen. Das erhöht die Nummer in `js/09_update.js` und `version.json`. Offene Spiele auf GitHub Pages merken das innerhalb einer Minute, zeigen die Leiste, speichern und laden neu. Im Claude Artefakt schreibt Claude zusätzlich den Eintrag `spiel/update` mit derselben Nummer. Prüfen mit `python3 tools/updatetest.py`.
 
 ## Wegkunst Schneise
 

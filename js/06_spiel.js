@@ -137,7 +137,7 @@ async function wolkeSchreib() {
 }
 function speichern(leise) {
   if (!SP || !W) return false; let ok = false;
-  SP.karte = W.karte.id; SP.x = W.s.x; SP.y = W.s.y; SP.dir = W.s.dir; SP.gespeichert = Date.now(); SP.fassung = SPIEL_V;
+  SP.karte = W.karte.id; SP.x = W.s.x; SP.y = W.s.y; SP.dir = W.s.dir; SP.gespeichert = WOLKE.zuNeu ? Math.min(Date.now(), WOLKE.t - 1) : Date.now(); SP.fassung = SPIEL_V;   // liegt im Konto ein Stand aus einer neueren Fassung, bleibt der hier immer der ältere
   try { localStorage.setItem(SPEICHER, JSON.stringify(SP)); ok = true; } catch (e) { }
   if (WOLKE.bereit && !WOLKE.frage) { ok = true; if (!leise || Date.now() - WOLKE.zuletzt > 45000) wolkeSchreib(); }
   return ok;
@@ -502,7 +502,7 @@ function bild() {
   const oben = UI[UI.length - 1];
   if (oben) { for (const k in gedr) if (gedr[k] && oben.taste) { oben.taste(k); if (UI[UI.length - 1] !== oben) break; } }
   if (modus === 'welt' && W && !K) weltSchritt();
-  if (WOLKE.frage && WOLKE.stand && modus === 'welt' && W && !K && !UI.length && sperre === 0) ereignis(async () => { const neu = WOLKE.stand; if (zuNeu(neu)) { WOLKE.bereit = false; WOLKE.frage = false; return sag('Auf einem anderen Gerät hast du schon in einer neueren Fassung gespielt. Schließ das Spiel einmal und öffne es neu, dann geht es dort weiter.'); } if (await frage('Auf einem anderen Gerät liegt ein neuerer Spielstand. Den laden?')) { SP = neu; WOLKE.geladenT = WOLKE.t; ladeKarte(SP.karte, SP.x, SP.y, SP.dir); } WOLKE.frage = false; });
+  if (WOLKE.frage && WOLKE.stand && modus === 'welt' && W && !K && !UI.length && sperre === 0) ereignis(async () => { const neu = WOLKE.stand; if (zuNeu(neu)) { WOLKE.zuNeu = true; WOLKE.bereit = false; WOLKE.frage = false; return sag('Auf einem anderen Gerät hast du schon in einer neueren Fassung gespielt. Schließ das Spiel einmal und öffne es neu, dann geht es dort weiter.'); } if (await frage('Auf einem anderen Gerät liegt ein neuerer Spielstand. Den laden?')) { SP = neu; WOLKE.geladenT = WOLKE.t; ladeKarte(SP.karte, SP.x, SP.y, SP.dir); } WOLKE.frage = false; });
   for (const k in gedr) gedr[k] = false;
   ctx.setTransform(SC, 0, 0, SC, 0, 0); ctx.imageSmoothingEnabled = false;
   if (modus === 'titel') zeichneTitel(); else if (K) zeichneKampf(); else if (W) zeichneWelt();
