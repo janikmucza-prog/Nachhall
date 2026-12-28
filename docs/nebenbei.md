@@ -1,4 +1,4 @@
-# Nebenbei: Angeln, Beete, Revanchen
+# Nebenbei: Angeln, Beete, Revanchen, Eier, Vorstufen, Grabung, Schonung
 
 Alles hier ist freiwillig. Für die Geschichte ist nichts davon nötig.
 
@@ -174,3 +174,122 @@ Alle Krämer, als dritter Punkt „Saatgut". Auch die acht Krämer der vier spä
 
 ### Spielstand
 `SP.beete = { uhr, sah, p, buch, kennt, name, duft, gabe, rede, satz, zuletzt, ernten, gekocht }`. `p['wurzelheim:01'] = { s: Sorte, w: Wachstum bei t, t, n: nass bis, g: gegossen, r: wie oft schon nachgewachsen }` oder 0 für leer. Alles fehlt in alten Ständen und wird beim ersten Betreten ergänzt (`beetStand`). Steht ein alter Held genau auf einem neuen Beet, setzt ihn `sichererPlatz` daneben.
+
+## Eier und der Nesthof (`js/08o_eier.js`, Karte `js/05k_nesthof.js`)
+
+Ein Ei ist das Einzige auf der Welt, das noch nichts vergessen hat. Alles hier ist freiwillig, nichts verdirbt, und echte Zeit zählt nie. Prüfabschnitt: `EI`.
+
+### Orte
+- **Nesthof** (`nesthof`): Goldheide, Tor am rechten Rand des Lerchenwegs (Zeile 21, Schild daneben). Der ganze Hof liegt in einem uralten Nest, sein Rand ist das Geflecht. Henna (Nesthüterin, weiß angeblich von nichts) und Dotti (lernt bei ihr). Auslauf, Wäscheleine, Sonnenbank, Nester aller Größen, ein Riesennest zum Hineingehen mit einem Fund, drei Hühner (`stadtBild('huehner')`). Nachts leuchten Hennas Fenster und die Eitür (`fenster` und `licht` am Ding, wie in den Dörfern).
+- **Hennas Stube** (`nesthof_stube`): Schalenwand (was schon geschlüpft ist, Zahl und Bilder), Ofen, Hennas Buch mit den Regeln auf der letzten Seite.
+- Einziger Hinweis anderswo: Der dritte Korb in Ilvas Zelt (weder deiner noch Bos).
+
+### Zwei hierlassen
+Henna nimmt ein Paar aus Team oder Gehege. Eine kampffähige Kreatur bleibt immer im Team. Das erste Mal ist umsonst, danach 200 Marken oder drei gleiche Beeren. Abholen kostet nichts und geht jederzeit. Auf dem Hof lernt niemand etwas dazu.
+
+`eier.passung(a, b)`: Einzelstücke (`tier` e, g, y) legen nie, gleiches Geschlecht nie, geschlechtslose (`geschl` 0) passen zu jedem, der sonst passt. Gemeinsam sein muss ein Typ oder der Bau (`arche`).
+
+| Stufe | Wann | Schritte bis zum Ei |
+|---|---|---|
+| 1 „Sie dulden sich." | ein Typ oder der Bau | 600 |
+| 2 „Sie verstehen sich." | Typ und Bau | 400 |
+| 3 „Wie verabredet." | dieselbe Familie | 250 |
+
+Liegt ein Ei im Nest, zählt nichts weiter, bis es abgeholt ist. Danach geht es von vorn los. Unterwegs kommt ein Zettel von Henna, nach 400 weiteren Schritten ein einziger zweiter.
+
+Die erste Auswahl sagt zu jeder Kreatur, zu wie vielen der eigenen sie passt, die zweite zeigt Herzen und den Grund.
+
+### Was herauskommt (`eier.legeEi`)
+- Familie der Mutter, unterste Stufe. Ohne Mutter: die geschlechtslose, bei zweien die zuerst gewählte. Gibt es `KUEKEN = { bisherige erste Stufe: Vorstufe }` (Namen oder Nummern), dann die Vorstufe. Fehlt die Tabelle, ändert sich nichts.
+- Drei der sechs Anlagen von den Eltern, das Gemüt in 35 von 100 Fällen.
+- Eine Attacke, die ein Elternteil kann, das Kleine auf Level 1 noch nicht, und die zu seiner Familie oder seinem Typ passt, Stärke höchstens 95.
+- Glanz: 1 zu 4096, bei fremden Ländern oder einem glänzenden Elternteil 1 zu 1024, bei beidem 1 zu 640, bei zwei glänzenden 1 zu 512. Wild ist es 1 zu 8192.
+
+### Tragen
+Eier liegen in `SP.eier.korb`, nie in `SP.team`. `teamPlatz()` zieht sie ab, höchstens drei. Das Teambild malt sie in die freien Plätze. Nur `teamListe({ eier: true })` (Menü Team) lässt sie auswählen, jede andere Kreaturwahl bleibt bei Kreaturen. Ist kein Platz, wartet das Ei bei Henna (`SP.eier.lager`), dort wird es weder wärmer noch kälter.
+
+Schritte bis zum Schlüpfen: häufig 450, mittel 750, Startfamilien 900, selten 1300. Die beiden geschenkten Eier 420 und 600. `eier.nochEtwa(e)` rechnet Gericht und Glutkreatur ein. Vier Zustände ab 0, 25, 60 und 90 Prozent: still, warm, wackelt, klopft.
+
+| Was wärmt | Schritte, die doppelt zählen |
+|---|---|
+| Gluttopf | 300 |
+| Brumsuppe, Fischsuppe | 200 |
+| Ohrensuppe, Glimpfanne, Weckbrühe | 150 |
+| Mimtee, Gähntee | 100 |
+| Glubeere | 50 |
+| Glutkreatur im Team, die noch steht | immer ein halber Schritt dazu |
+
+### Lauschen
+Jede Art hat eine eigene Stimme aus fünf Tönen (`eier.stimme(nr)`): Tonfolge aus `fseed`, Lage aus der Größe, Klang aus dem ersten Typ. Im Ei klingt sie dumpf, langsam und eine Oktave tiefer, je wärmer, desto mehr Töne (3, 4, 5). Vier Gestalten zur Wahl, ihre Stimmen unterscheiden sich deutlich. Mindestens eine der drei anderen hat denselben ersten Typ, sonst verriete die Schale allein schon alles. Jede Stimme läuft als Linie mit, hoch liegt oben: ohne Ton lösbar. Ein Tipp bleibt bis zum Schlüpfen, richtig gibt 25 Vertrauen, falsch kostet nichts.
+
+### Geschenkte Eier und Aufgabe
+1. Henna, erstes Gespräch: die Familie aus dem dritten Korb, von Ilva mit der Post geschickt.
+2. Dotti, sobald ein Ei geschlüpft ist und drei Zeichen da sind: die Familie, die Bo gewählt hat, aus seinem Rucksack. So gibt es alle drei Startfamilien.
+3. Aufgabe **Drei Gipseier** (`nest_gips`) bei Dotti: Lerchenweg, Mohnfelder, Strohweiler. Lohn: ein Gluttopf und drei Glubeeren.
+
+### Spielstand
+`SP.eier = { korb, lager, paar, raus, folge, zahl, erstes, gang, satz }`, entsteht erst beim ersten Lesen. Ein Ei ist `{ k: das fertige Kleine auf Level 1, s, soll, warm, vier, tipp, von, art, erbe }`, `paar = { a, b, s, soll, stufe, ei }`. Flaggen: `nest_da`, `nest_ei2`, `nest_stolz`, `fund_nesthof2`.
+
+
+## Vorstufen aus dem Ei (`js/04b_kueken.js`, `js/06e_kueken_bild.js`)
+Vier Familien haben eine kleinere Gestalt, die nirgends wild vorkommt. Geprüft von `KU`.
+
+| Nr. | Name | wird zu | wodurch | Kinderattacke (Level 6) |
+|---|---|---|---|---|
+| 387 | Mauz | Schnurr | Vertrauen ab 160, frühestens Level 9 | Schnellgriff |
+| 388 | Fussel | Wuschel | Level 9 | Verschnaufen |
+| 389 | Huhu | Schuhu | Level 8, nachts | Abgucken |
+| 390 | Knubbel | Stups | Level 10 | Abdecken |
+
+- **Daten**: Sie hängen hinten an `WESEN`, alte Nummern und alte Spielstände bleiben. Die bisherige erste Stufe behält `erste`, `k` und `n` und bekommt nur `vorstufe` (Nummer). Die Vorstufe hat `kueken` (Nummer der bisherigen ersten Stufe). `KUEKEN` ordnet die Namen zu: bisherige erste Stufe zu Vorstufe.
+- **Familie**: Wer eine ganze Familie braucht, fragt `familie(w)`. Das gibt alle Nummern der Reihe nach. Nicht mit `w.erste + i` zählen, sonst fehlt die Vorstufe.
+- **Werte**: 72 Prozent der ersten Stufe, Lernliste wie bei jeder Art aus den Regeln. Die Kinderattacke lernt sonst keine Art. Beim Entwickeln merkt sich `entwickle` alles, was das Kleine bis dahin lernen konnte. So lässt sie sich unter „Attacken tauschen" auch später zurückholen.
+- **Bild**: Jede hat Zeichnungen für vorn und hinten (`v`, `r`), Mauz dazu eine zum Laufen (`lauf`), denn im Sitzen hält es seinen Schwanz fest. `p.m` heißt klein (48 Punkte): weniger Einzelheiten, Augen erst nach dem Pixeln. `p.L` ist der Schritt: 1 linker Fuß, 2 rechter Fuß, 3 in der Luft, 4 Zwischenschritt.
+- **Gang**: `gangBild` und `maleGang` sind nur für diese vier umhüllt. Mauz rennt, Knubbel watschelt, Fussel und Huhu hüpfen.
+- **Klein sein**: `nochKlein(k)` gilt bis Level 11 für die vier und für alles, was mit `k.geschluepft = 1` aus einem Ei kommt. Wilde Wesen machen dann nur halben Schaden, Erfahrung zählt zweieinhalbfach. Trainer nehmen keine Rücksicht. Beides sagt das Spiel einmal je Kreatur (`k.sacht`, `k.lernt`). Gemessen auf dem Farnpfad: ohne das 40 bis über 120 Kämpfe bis zur nächsten Gestalt, jetzt etwa 10 bis 35.
+- **Neue Vorstufe**: eine Zeile in `LISTE`, dazu eine Zeichnung unter demselben Namen in `NEU`. Danach `node tools/liste.js`.
+
+
+## Grabung (`js/08o_graben.js`)
+
+Was oben vergessen wird, sinkt. Im Tieflicht kommt es an und wird Stein. Mit Hammer und Pinsel holt man es wieder heraus, alles freiwillig.
+
+### Wo und wann
+28 Wandfelder in den sieben Höhlen im Freien (`STELLEN`, je Höhle vier, man steht ein Feld darunter). Je Spieltag (2400 in `SP.zeit`, also 40 Minuten Spielzeit) glimmen acht: eine je Höhle, im Pilzgarten zwei (`heute`). Jede Stelle ist innerhalb von vier Tagen dran. Nach dem Graben ist die Wand bis morgen offen. Eine Stelle braucht `y` ab 2 und keine hohe Krone davor, weil Randbäume tiefer sitzen und alles zudecken. Stehen am gewählten Feld doch Bäume, macht der Umbau von `kartenTeile` sie zu niedrigem Bewuchs, nur im Bild, nicht in der Karte. Abschnitt `GR` misst für alle 28 Stellen, ob Wand und Spieler zu sehen sind. Das Glimmen liegt in `zeichneStimmung` über dem Dunkel, man sieht es also auch in der Echogrotte, bevor Tiefatem wieder ausatmet. Die Höhlen selbst sind schon vor Tiefatem alle zu Fuß offen, Werkzeug und Funde hängen an keiner Marke der Handlung.
+
+Werkzeug und Grabbuch gibt **Stollen** (Pilzgarten), nachdem er seine alte Bitte um die Ader vorgebracht hat. Sein Rätsel, das Kristallherz und seine alten Sätze sind unverändert, das Neue hängt nur hinten an. Ohne Werkzeug sagt eine Wand einen Satz. Der einzige Hinweis anderswo kommt vom Stegangler im Fundhafen, einmal und nur, solange man keinen Hammer hat.
+
+### Das Spiel
+10 mal 7 Felder, zwei bis sechs Schichten, darunter zwei bis vier Dinge mit eigener Form, dazu harte Steine. Ein Ding ist frei, wenn alle seine Felder frei sind.
+
+| | nimmt | kostet Riss (100 = zu) |
+|---|---|---|
+| Hammer | 2 Schichten, ringsum je 1 | 6, auf hartem Stein 5, auf einem Fund 3 mehr und schlechte Laune |
+| Pinsel | 1 Schicht | 1,6 |
+| Anklopfen | nichts, zeigt wo es hohl klingt | 5, mit dem Lauschrohr 0 |
+
+Beim Öffnen wird einmal umsonst angeklopft. Hohles klingt und wirft Ringe, man braucht also keinen Ton. Ist der Riss durch, rieselt die Wand zu, was frei liegt, behält man. Kaputt geht nie etwas. Tasten: Kreuz, A schlägt, M wechselt das Werkzeug, B hört auf, ganz rechts liegt die Knopfleiste. Finger: tippen, mit dem Pinsel auch wischen. Wer aufhört, ohne geschlagen zu haben, verbraucht die Stelle nicht. Was darin liegt, steht aber ab dem ersten Öffnen für diesen Tag fest (`SP.graben.auf`), samt dem Riss vom Anklopfen. Weggehen und Wiederkommen würfelt also nicht neu. Solange ein Finger wischt, zählen die Richtungen der Wischsteuerung nicht (`wischt`), sonst springt der Zeiger, und beim Wecken klingt ein falscher Ton. Die Rechnung (`wuerfle`, `wandNeu`, `schlag`) ist vom Bild getrennt.
+
+### Funde
+Zwölf gemalte Dinge (`DINGE`, 10 bis 60 Marken, die seltenen Spieluhr 70 und Druse 80, Verkauf wie immer zum halben Preis), ab und zu ein Siegel, sehr selten (eine von fünfzig Wänden) ein Entwicklungsding, sechs Stücke einer Tafel und fünf Schläfer. Die erste Wand enthält immer Schnörkel und das erste Tafelstück. Wer lange keinen Schläfer hatte, bekommt ihn eher, und nach neun Wänden ohne neue Art liegt sicher eine neue darin (`seit`, `seitArt`, `seitTafel`).
+
+| Schläfer | Stein | Level |
+|---|---|---|
+| Farnwedel | Farnstein | 27 bis 29 |
+| Urschwing | Flugstein | 30 bis 32 |
+| Eizahn | Zahnstein | 26 bis 28 |
+| Knack | Beißstein | 26 bis 28 |
+| Krüglein | Krugstein | 30 bis 32 |
+
+Alle unterste Stufe, keine Einzelstücke, sie können also am Nesthof Eier legen. Wild gibt es sie sonst nur selten und woanders. Geweckt werden sie bei **Frau Quinte** oder am **Klangstein** der Kristallhalle: Der Stein spielt drei, vier, dann fünf Töne vor, man spielt nach (Pfeile oder Finger). Drei Fehler sind frei, danach schläft er weiter und bleibt im Beutel. Solange die Melodie des Klangsteins noch läuft, hat sie Vorrang. Danach oder ohne Stein im Beutel ist er wie immer.
+
+### Die Tafel, der Kleine, der Kasten
+Sechs Stücke ergeben ein Bild in drei Teilen. Zeigt man es Stollen, leuchtet hinter dem Laden eine Wand golden (`ECKE`), die nie zubricht. Darin liegt der Kleine. Stollens Lied hat fünf Töne, den letzten hat er vergessen, den sucht man selbst. Danach wohnt der Kleine neben ihm (`SP.graben.freund`: 1 erkannt, 2 gefunden, 4 geweckt). Die Szene verrät nichts über die Seiten 4 und 5.
+
+Das Grabbuch (Beutel oder Schaukasten neben Stollen) zeigt Funde, Schläfer und wo es heute glimmt, Unbekanntes als Schatten. Der Kasten füllt sich sichtbar. Sind alle zwölf Funde da, alle fünf Arten geweckt und der Kleine wach, gibt Stollen sein **Lauschrohr**: Anklopfen kostet nichts mehr und zeigt Umrisse.
+
+### Gemessen
+Rechenspieler, je Art 50 bis 60 Läufe: alle fünf Arten nach 17 bis 18 (früh), 24 bis 26 (Mitte), 31 bis 36 (spät) Wänden, der erste nach etwa fünf, das Buch gleich danach. Alles frei in 82 bis 86 % der Wände, wer nur hämmert, schafft 56 %. Etwa 18 Schläge je Wand. Ein gemütlicher Spieler, der nur Glimmen, Klang und offene Felder kennt: 19, 28 und 35 Sekunden je Wand (schnell, mittel, langsam), 22 Schläge, alles frei in 61 %, nie ganz leer. Alle fünf Arten nach 19 bis 31 Wänden. Erlös etwa 55 Marken je Wand, bei acht Wänden am Spieltag rund 440 in 40 Minuten. Danach ist Schluss bis morgen.
+
+### Spielstand
+Alles in `SP.graben`, wird erst bei Bedarf angelegt, fehlende Felder gelten als leer. Prüfung: Abschnitt `GR` in `tools/schnelltest.py`.

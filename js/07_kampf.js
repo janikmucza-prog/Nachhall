@@ -78,6 +78,7 @@ async function kampf(gegner, o) {
     const feld = K.feld && K.feld.typ === a.typ && K.feld.eigen === von.eigen ? 1.3 : 1;
     let s = Math.floor((Math.floor(2 * lv / 5 + 2) * st * A / D) / 50 + 2) * bonus * typ * feld * (voll ? 1.5 : 1) * (0.85 + Math.random() * 0.15);
     const fest = eff.find(e => e.was === 'fest'); if (fest) return { s: fest.schaden, typ: 1, voll: false };
+    if (o.wild && ziel.eigen && nochKlein(ziel.k)) s *= 0.5;                                    // wilde Wesen hauen kein Kleines, jedenfalls nicht fest
     return { s: Math.max(1, Math.floor(s)), typ, voll };
   };
   const zeigeKP = async (seite) => { for (let i = 0; i < 40 && Math.abs(seite.zeig - seite.k.kp) > 0.5; i++) await pause(1); seite.zeig = seite.k.kp; };
@@ -153,6 +154,7 @@ async function kampf(gegner, o) {
         ziel.k.kp = Math.max(0, ziel.k.kp - r.s); gesamt += r.s; treffer++; ziel.blink = 20; ton(r.typ > 1 ? 45 : 50, 0.15, 'sawtooth', r.typ > 1 ? 0.09 : 0.06); await zeigeKP(ziel);
       }
       if (abgefangen) await melde('Die Rüstung fängt den Schlag halb ab.');
+      if (o.wild && ziel.eigen && nochKlein(ziel.k) && !ziel.k.sacht && ziel.k.kp > 0) { ziel.k.sacht = 1; await melde(name(von) + ' sieht, wie klein ' + name(ziel) + ' ist. Es haut nur halb so fest.'); }      // einmal im Leben
       if (r && r.voll) await melde('Ein Volltreffer!');
       if (r && r.typ > 1) await melde('Das wirkt stark!'); else if (r && r.typ < 1) await melde('Das wirkt kaum.');
       if (treffer > 1) await melde(treffer + ' Treffer!');
@@ -304,9 +306,9 @@ async function kampf(gegner, o) {
 
   async function erfahrung(besiegt) {                // nur wer gerade im Kampf steht, sammelt Erfahrung. Die anderen schauen zu
     const w = WESEN[besiegt.nr], k = K.ich.k, ueb = w.basis.indexOf(Math.max(...w.basis)); if (k.kp <= 0) return;
-    const faktor = Math.min(1, Math.pow((2 * besiegt.lv + 10) / (besiegt.lv + k.lv + 10), 2.5)), ep = Math.max(1, Math.floor(w.ep * besiegt.lv / 7 * (o.wild ? 1 : 1.5) * faktor)), sum = k.ueb.reduce((a, b) => a + b, 0);
+    const faktor = Math.min(1, Math.pow((2 * besiegt.lv + 10) / (besiegt.lv + k.lv + 10), 2.5)), ep = Math.max(1, Math.floor(w.ep * besiegt.lv / 7 * (o.wild ? 1 : 1.5) * faktor * (nochKlein(k) ? 2.5 : 1))), sum = k.ueb.reduce((a, b) => a + b, 0);
     if (sum < 510 && k.ueb[ueb] < 252) k.ueb[ueb] += Math.min(w.k + 1, 510 - sum);
-    if (k.lv >= 100) return; k.ep += ep; await melde(wesenName(k) + ' erhält ' + ep + ' Erfahrung.');
+    if (k.lv >= 100) return; k.ep += ep; await melde(wesenName(k) + ' erhält ' + ep + ' Erfahrung.' + (nochKlein(k) && !k.lernt ? ' Wer so klein ist, lernt schnell.' : '')); if (nochKlein(k)) k.lernt = 1;
     while (k.lv < 100 && k.ep >= epFuerLevel(WESEN[k.nr].wachs, k.lv + 1)) {
       const vor = maxKP(k), werte = [0, 1, 2, 3, 4, 5].map(i => wertVon(k, i)); k.lv++; k.kp += maxKP(k) - vor; k.vertraut = Math.min(255, k.vertraut + 3); K.ich.zeig = k.kp;
       ton(72, 0.1, 'square', 0.05); await pause(5); ton(79, 0.2, 'square', 0.05);
@@ -351,7 +353,7 @@ function entwicklungsSzene(alt, neu, glanz) {
         if (q < 16) { ctx.globalAlpha = 1 - q / 16; ctx.fillStyle = '#fffdf2'; ctx.fillRect(0, 0, 240, 116); ctx.globalAlpha = 1; }
         if (q > 50) { const b = breite(w.name, 12) + 26, e = Math.min(1, (q - 50) / 10); ctx.fillStyle = 'rgba(20,16,36,0.82)'; ctx.fillRect(120 - b / 2 * e, 96, b * e, 17); ctx.fillStyle = farbe; ctx.fillRect(120 - b / 2 * e, 96, b * e, 1); ctx.fillRect(120 - b / 2 * e, 112, b * e, 1); if (e === 1) tx(w.name, 120, 99, { g: 12, a: 'center', fett: true, c: '#fff6e0' }); }
       }
-      ctx.restore(); kasten(0, 116, 240, 44); if (t < BLITZ - 14) tx('Mit B lässt sich die Erinnerung anhalten.', 9, 122, { g: 7, c: '#6a5a4a' });
+      ctx.restore(); kasten(0, 116, 240, 44); if (t < BLITZ - 14) tx(WESEN[alt].kueken ? 'Mit B bleibt es noch eine Weile klein.' : 'Mit B lässt sich die Erinnerung anhalten.', 9, 122, { g: 7, c: '#6a5a4a' });
       if (t > ENDE) { lied(musik); this.fertig(false); }
     },
     taste(q) { if (q === 'b' && t < BLITZ - 14) { lied(musik); this.fertig(true); } else if (q === 'a' && t > BLITZ + 80) { lied(musik); this.fertig(false); } },
@@ -359,15 +361,15 @@ function entwicklungsSzene(alt, neu, glanz) {
 }
 async function pruefeEntwicklung(k) {
   const e = WESEN[k.nr].evo; if (!e || k.kp <= 0) return;
-  const ok = e.art === 'level' ? k.lv >= e.lv : e.art === 'nacht' ? k.lv >= e.lv && nacht() : e.art === 'tag' ? k.lv >= e.lv && !nacht() : e.art === 'vertraut' ? k.vertraut >= 160 && k.lv >= 12 : false;
+  const ok = e.art === 'level' ? k.lv >= e.lv : e.art === 'nacht' ? k.lv >= e.lv && nacht() : e.art === 'tag' ? k.lv >= e.lv && !nacht() : e.art === 'vertraut' ? k.vertraut >= 160 && k.lv >= (e.lv || 12) : false;
   if (!ok || k.keinEvo === k.lv) return; return entwickle(k);
 }
 async function entwickle(k) {
   const e = WESEN[k.nr].evo;
-  await sag('Was ist das? ' + wesenName(k) + ' erinnert sich an eine ältere Gestalt…');
+  await sag('Was ist das? ' + wesenName(k) + (WESEN[k.nr].kueken ? ' hat nichts, woran es sich erinnern könnte. Es wächst einfach.' : ' erinnert sich an eine ältere Gestalt…'));
   const alt = k.nr, neu = e.zu, abbruch = await entwicklungsSzene(alt, neu, k.glanz);
   if (abbruch) { k.keinEvo = k.lv; await sag(wesenName(k) + ' schüttelt sich und bleibt, wie es ist.'); return false; }
-  const altName = wesenName(k), vor = maxKP(k); k.nr = neu; k.kp += maxKP(k) - vor; SP.gesehen[neu] = 1; SP.gebunden[neu] = 1;
+  const altName = wesenName(k), vor = maxKP(k); if (WESEN[alt].kueken) for (const e of lernliste(WESEN[alt])) if (e[0] <= k.lv) merkeAttacke(k, e[1]); k.nr = neu; k.kp += maxKP(k) - vor; SP.gesehen[neu] = 1; SP.gebunden[neu] = 1;
   await sag(altName + ' ist jetzt ' + WESEN[neu].name + '!');
   const bes = entwicklungsAttacke(WESEN[neu]); if (bes) await lerneAttacke(k, bes); return true;       // jede Entwicklung bringt eine Attacke, die es nur auf diesem Weg gibt
 }

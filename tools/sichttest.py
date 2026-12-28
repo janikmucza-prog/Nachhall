@@ -20,7 +20,7 @@ GRENZE = 0.5
 SELBST = 'das, was davor steht, ist das Ding selbst'
 ABSICHT = {
     'liegeriese 33,12': 'Das Rauschen: in der Krone. (Die Krone ist das Ding)',
-    'atem 13,7': SELBST, 'rueckgrat3 9,9': SELBST, 'haus_p 2,2': SELBST, 'haus_p 9,7': SELBST, 'hh_haus_i 1,10': SELBST, 'hh_haus_j 17,8': SELBST, 'hh_markthalle 11,7': SELBST, 'kaufhaus1 22,20': SELBST,
+    'atem 13,7': SELBST, 'nesthof 5,16': SELBST, 'nesthof 10,16': SELBST, 'nesthof 8,17': SELBST, 'rueckgrat3 9,9': SELBST, 'haus_p 2,2': SELBST, 'haus_p 9,7': SELBST, 'hh_haus_i 1,10': SELBST, 'hh_haus_j 17,8': SELBST, 'hh_markthalle 11,7': SELBST, 'kaufhaus1 22,20': SELBST,
     'atem 7,9': 'die Stufen sieht man, nur der Rand liegt davor', 'rueckgrat3 13,3': 'der Höhlenmund ist gemalt und offen', 'stille 14,19': 'das gemalte Tor ist selbst der Ausgang',
     'hg_haus_e 2,2': 'der Riese wird eigens gemalt und füllt das halbe Zimmer', 'hohenfrost 16,38': 'Fiene rennt ihre Runde durch das Tor und steht nur beim Betreten kurz darin',
     'knochental 7,5': 'liegt frei hinter dem Backenzahn, der Schädel darüber dunkelt es nur ab',

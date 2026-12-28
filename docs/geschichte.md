@@ -52,7 +52,7 @@ Die Wahl lässt sich wiederholen. Nach jedem Ende lassen sich binden: Urwurz, Ge
 
 Eintrag in `AUFGABEN`: `geber` (Karte, Figur), optional `an` (Empfänger), `ab` (ab wann), `text`, `fertig`, `lohn`, `geld`, `dinge` (Fundstücke, liegen nur während der Aufgabe da), `geheim` (Ort, zu dem sie führt), `danach` und `danachAn` (was Auftraggeber und Empfänger sagen, wenn alles erledigt ist, sonst gilt wieder ihr alter Text). Gelbes ? heißt verfügbar, grünes ! heißt abgeben. Auftraggeber stehen immer an ihrem Platz (`istGeber`).
 
-Geheime Orte (`KARTEN_ORTE` mit Art `geheim`) erscheinen erst nach dem ersten Besuch auf der Karte, zum Beispiel Alte Lichtung und Insel im Nebel (siehe `docs/biotope.md`). 80 Aufgaben insgesamt.
+Geheime Orte (`KARTEN_ORTE` mit Art `geheim`) erscheinen erst nach dem ersten Besuch auf der Karte, zum Beispiel Alte Lichtung und Insel im Nebel (siehe `docs/biotope.md`). 81 Aufgaben insgesamt.
 
 Liegen Dinge an mehreren Orten, zählt der Text sie nach einem Doppelpunkt auf, in derselben Reihenfolge wie in `dinge`: „Finde drei Funken: im Irrweg, in Altried und im Leisenlager.“ Sobald ein Teil gefunden ist, macht `sammelText` daraus von allein „Noch offen: …“. Was für alle Orte gilt, steht vor dem Doppelpunkt („in der Großen Mühle: im Radkeller, …“), sonst fällt es weg, sobald der letzte Ort gefunden ist. Wer selbst zählt, nimmt `nochOffen([[gefunden, 'im Irrweg'], …])` aus `js/08b_geschichte.js`. Ob jedes Ding zu sehen ist, sagt `tools/sichttest.py`, die Ortslisten prüft Abschnitt `MC`.
 

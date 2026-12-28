@@ -43,7 +43,7 @@ function menueTafel(start) {
       // Tafeln
       E.forEach((e, n) => { const x = X(n), y = Y(n), an = n === i; mb(holzTafel(96, 70, an, n), x, y); ctx.globalAlpha = e[0] === 'team' && !SP.team.length ? 0.4 : 1; const Z = e[1].split('\n'), h = an ? Math.abs(Math.sin(bildNr / 14)) : 0, b = symbolBild(e[0]), k = Z.length > 1 ? 0.8 : 1; ctx.drawImage(b, x + 24 - b.width / 4 * k, y + 1.5 - h, b.width / 2 * k, b.height / 2 * k); ctx.globalAlpha = 1; Z.forEach((t, q) => mt(t, x + 24, y + (Z.length > 1 ? 19 + q * 7 : 24.5), { a: 'center', g: 7, c: an ? '#fff6d8' : '#e4caa2' })); });
       // Team auf einen Blick
-      for (let n = 0; n < 6; n++) { const x = 5 + n * 38.5, k = SP.team[n]; mb(holzTafel(74, 74, false, 11 + n), x, 119); if (!k) { ctx.fillStyle = 'rgba(20,10,8,0.35)'; ctx.fillRect(x + 11, 133, 15, 2); continue; } ctx.globalAlpha = k.kp > 0 ? 1 : 0.4; miniMitte(k.nr, x + 18.5, 144, k.glanz); ctx.globalAlpha = 1; balken(x + 6, 148, 25, k.kp / maxKP(k)); }
+      for (let n = 0; n < 6; n++) { const x = 5 + n * 38.5, k = SP.team[n]; mb(holzTafel(74, 74, false, 11 + n), x, 119); if (!k) { if (n - SP.team.length < eierZahl()) { eier.maleKlein(n - SP.team.length, x + 18.5, 146); continue; } ctx.fillStyle = 'rgba(20,10,8,0.35)'; ctx.fillRect(x + 11, 133, 15, 2); continue; } ctx.globalAlpha = k.kp > 0 ? 1 : 0.4; miniMitte(k.nr, x + 18.5, 144, k.glanz); ctx.globalAlpha = 1; balken(x + 6, 148, 25, k.kp / maxKP(k)); }
     },
     tipp(px, py) { if (py >= 119 && SP.team.length) { klick(); return this.fertig('team'); } for (let n = 0; n < E.length; n++) if (px >= X(n) && px < X(n) + 49 && py >= Y(n) && py < Y(n) + 36) { i = n; klick(); return this.fertig(E[n][0]); } },
     taste(k) { const alt = i, z = E.length; if (k === 'left') i = (i + z - 1) % z; else if (k === 'right') i = (i + 1) % z; else if (k === 'up') i = i >= 3 ? i - 3 : Math.min(z - 1, i + 6); else if (k === 'down') i = i + 3 < z ? i + 3 : i % 3; else if (k === 'a') { klick(); return this.fertig(E[i][0]); } else if (k === 'b' || k === 'm') return this.fertig(null); if (alt !== i) ton(76, 0.03, 'square', 0.03); },
@@ -61,10 +61,13 @@ function hauptMenue() {
 }
 
 // ---------- Team ----------
+// Getragene Eier (js/08o_eier.js) stehen in den freien Plätzen hinter den Kreaturen. SP.team selbst enthält nie ein Ei
+const eierZahl = () => typeof eier !== 'undefined' && eier ? eier.zahl() : 0;
 function maleTeam(titel, i, o) {
-  mb(holzGrund(2), 0, 0); mt(titel, 8, 3, { fett: true }); if (o && o.gehege) { const an = i === SP.team.length; mb(holzTafel(148, 28, an, 9), 162, 1); mt('Gehege: ' + SP.gehege.length, 199, 4, { a: 'center', g: 7, c: an ? '#fff6d8' : '#e4caa2' }); mt(SP.team.length + ' von 6', 155, 4, { a: 'right', g: 7, c: '#d8bc94' }); } else mt(SP.team.length + ' von 6', 232, 4, { a: 'right', g: 7, c: '#d8bc94' });
+  mb(holzGrund(2), 0, 0); mt(titel, 8, 3, { fett: true }); if (o && o.gehege) { const an = i === 6; mb(holzTafel(148, 28, an, 9), 162, 1); mt('Gehege: ' + SP.gehege.length, 199, 4, { a: 'center', g: 7, c: an ? '#fff6d8' : '#e4caa2' }); mt(SP.team.length + eierZahl() + ' von 6', 155, 4, { a: 'right', g: 7, c: '#d8bc94' }); } else mt(SP.team.length + eierZahl() + ' von 6', 232, 4, { a: 'right', g: 7, c: '#d8bc94' });
   for (let n = 0; n < 6; n++) {
     const x = 4 + (n % 2) * 118, y = 17 + Math.floor(n / 2) * 47, k = SP.team[n];
+    if (!k && n - SP.team.length < eierZahl()) { ctx.globalAlpha = o && o.gehege ? 1 : 0.5; eier.maleTafel(n - SP.team.length, x, y, n === i); ctx.globalAlpha = 1; continue; }      // nur im eigenen Team anwählbar, sonst blass
     if (!k) { mb(holzTafel(228, 90, false, 5), x, y); mt('frei', x + 57, y + 18, { a: 'center', g: 7, c: '#94714c' }); continue; }
     const w = WESEN[k.nr], tot = k.kp <= 0; mb(pergament(228, 90, 20 + n), x, y); mb(typBuehne(w.t1, 68, 74, tot), x + 5, y + 4); miniMitte(k.nr, x + 22, y + 37 - (n === i && !tot ? Math.abs(Math.sin(bildNr / 12)) * 2 : 0), k.glanz, tot ? 'skizze' : '');
     tx(passend(wesenName(k), 66, 8), x + 43, y + 3, { fett: true, c: TINTE }); tx('Lv ' + k.lv, x + 43, y + 14, { g: 7, c: TINTE2 }); mb(typMuenze(w.t1), x + 90, y + 14); if (w.t2) mb(typMuenze(w.t2), x + 100, y + 14);
@@ -73,16 +76,16 @@ function maleTeam(titel, i, o) {
   }
 }
 function teamListe(o) {
-  o = o || {}; let i = Math.max(0, o.start || 0); const n = SP.team.length;
+  o = o || {}; let i = Math.max(0, o.start || 0); const n = SP.team.length + (o.eier ? eierZahl() : 0), G = 6;      // mit o.eier sind auch die Eier wählbar, sonst nur Kreaturen. 6 ist die Tafel zum Gehege
   return fenster({
     merk: 'team', zeiger() { return i; }, zeichne() { maleTeam(o.titel || 'Dein Team', i, o); },
-    tipp(px, py) { if (o.gehege && py < 16 && px > 160) { klick(); return this.fertig(n); } const q = Math.floor((py - 17) / 47) * 2 + (px >= 121 ? 1 : 0); if (py < 17 || q >= n) return; i = q; klick(); this.fertig(i); },
-    taste(k) { if (o.gehege) { if (i === n) { if (k === 'down' || k === 'left') { i = 0; return; } if (k === 'up') { i = n - 1; return; } } else if (k === 'up' && i < 2) { i = n; return; } } if (k === 'left') i = (i + n - 1) % n; else if (k === 'right') i = (i + 1) % n; else if (k === 'up') i = i >= 2 ? i - 2 : (i + 4 < n ? i + 4 : i + 2 < n ? i + 2 : i); else if (k === 'down') i = i + 2 < n ? i + 2 : (i % 2 || i + 1 >= n || i < 2 ? i % 2 : i + 1); else if (k === 'a') { klick(); this.fertig(i); } else if (k === 'b' && o.ab !== false) this.fertig(-1); },
+    tipp(px, py) { if (o.gehege && py < 16 && px > 160) { klick(); return this.fertig(G); } const q = Math.floor((py - 17) / 47) * 2 + (px >= 121 ? 1 : 0); if (py < 17 || q >= n) { if (py > 16 && q < SP.team.length + eierZahl()) ton(44, 0.12, 'square', 0.04); return; } i = q; klick(); this.fertig(i); },
+    taste(k) { if (o.gehege) { if (i === G) { if (k === 'down' || k === 'left') { i = 0; return; } if (k === 'up') { i = n - 1; return; } } else if (k === 'up' && i < 2) { i = G; return; } } if (k === 'left') i = (i + n - 1) % n; else if (k === 'right') i = (i + 1) % n; else if (k === 'up') i = i >= 2 ? i - 2 : (i + 4 < n ? i + 4 : i + 2 < n ? i + 2 : i); else if (k === 'down') i = i + 2 < n ? i + 2 : (i % 2 || i + 1 >= n || i < 2 ? i % 2 : i + 1); else if (k === 'a') { klick(); this.fertig(i); } else if (k === 'b' && o.ab !== false) this.fertig(-1); },
   });
 }
 async function teamMenue() {
   for (let i = 0; ;) {
-    i = await teamListe({ start: i, gehege: true }); if (i < 0) return; if (i >= SP.team.length) { await gehegeMenue(); i = 0; continue; } const k = SP.team[i], male = () => maleTeam('Dein Team', i, { gehege: true }), sage = (t) => mitKulisse(male, () => sag(t));
+    i = await teamListe({ start: i, gehege: true, eier: true }); if (i < 0) return; if (i === 6) { await gehegeMenue(); i = 0; continue; } if (i >= SP.team.length) { const e = i; await eier.menue(i - SP.team.length, () => maleTeam('Dein Team', e, { gehege: true })); i = Math.min(e, SP.team.length + eierZahl() - 1); continue; } const k = SP.team[i], male = () => maleTeam('Dein Team', i, { gehege: true }), sage = (t) => mitKulisse(male, () => sag(t));
     const j = await mitKulisse(male, () => wahl(['Ansehen', 'Attacken tauschen', 'Nach vorn', 'Platz tauschen', 'Name geben', 'Ins Gehege', 'Zurück'], { x: 60, y: 30, w: 120, zh: 14 }));
     if (j === 0) await statusBild(k, 0, SP.team); else if (j === 1) await statusBild(k, 1, SP.team); else if (j === 2) { SP.team.splice(i, 1); SP.team.unshift(k); i = 0; }
     else if (j === 3) { const n = await teamListe({ titel: 'Mit wem tauschen?', start: i }); if (n >= 0) { [SP.team[i], SP.team[n]] = [SP.team[n], SP.team[i]]; i = n; } } else if (j === 4) await mitKulisse(male, () => umbenennen(k));
@@ -315,17 +318,17 @@ function chronikMenue() {
       // rechte Seite: Eintrag
       const nr = L[i], w = WESEN[nr], sieht = SP.gesehen[nr], hat = SP.gebunden[nr], X = 129, B = 95;
       tx(sieht ? passend(w.name, 72, 9) : '? ? ?', X, 19.5, { g: 9, fett: true, c: TINTE }); tx('Nr. ' + nr, X + B, 21, { a: 'right', g: 6, c: TINTE2 });
-      if (!sieht) { mb(typBuehne('schlicht', 190, 120, true), X, 32); goldRahmen(X - 1, 31, B + 2, 62); mt('?', X + B / 2, 43, { a: 'center', g: 30, c: '#f6e6c0', schatten: '#8a6a44' }); umbruch('Noch nicht entdeckt. Vielleicht raschelt es irgendwo im hohen Gras.', B, 7).forEach((z, q) => tx(z, X, 97 + q * 9, { g: 7, c: TINTE2 })); return; }
+      if (!sieht) { mb(typBuehne('schlicht', 190, 120, true), X, 32); goldRahmen(X - 1, 31, B + 2, 62); mt('?', X + B / 2, 43, { a: 'center', g: 30, c: '#f6e6c0', schatten: '#8a6a44' }); umbruch(w.kueken ? 'Noch nicht entdeckt. Im hohen Gras suchst du es vergeblich. Vielleicht raschelt es im Stroh.' : 'Noch nicht entdeckt. Vielleicht raschelt es irgendwo im hohen Gras.', B, 7).forEach((z, q) => tx(z, X, 97 + q * 9, { g: 7, c: TINTE2 })); return; }
       if (seite === 0) {
         mb(typBuehne(w.t1, 190, 120, !hat), X, 32); ctx.save(); ctx.beginPath(); ctx.rect(X, 32, B, 60); ctx.clip(); grossMitte(nr, X + B / 2, 88, 55, false, hat ? '' : 'skizze'); ctx.restore(); goldRahmen(X - 1, 31, B + 2, 62); mb(typMuenze(w.t1), X + 3, 35); if (w.t2) mb(typMuenze(w.t2), X + 13, 35);
         if (hat) ctx.drawImage(dingBild('siegel'), X + B - 14, 79, 16, 16);
         umbruch(hat ? CHRONIK_TEXT[nr] || '' : 'Gesehen, aber noch nicht gebunden. Mit einem Siegel wird aus der Skizze ein Eintrag.', B, 7).slice(0, 6).forEach((z, q) => tx(z, X, 95 + q * 8.6, { g: 7, c: TINTE }));
       } else {
         mb(typMuenze(w.t1), X, 32); tx(TYP_NAME[w.t1], X + 11, 32.5, { g: 7, c: TINTE }); if (w.t2) { mb(typMuenze(w.t2), X + 48, 32); tx(TYP_NAME[w.t2], X + 59, 32.5, { g: 7, c: TINTE }); } strich(X, 43, B);
-        tx('Familie', X, 44, { g: 6, c: TINTE2 }); for (let q = 0; q < w.n; q++) { const m = w.erste + q, cx = X + B * (q + 0.5) / w.n; miniMitte(m, cx, 77, false, SP.gebunden[m] ? '' : SP.gesehen[m] ? 'skizze' : 'riss'); if (m === nr) { ctx.fillStyle = '#c84438'; ctx.fillRect(cx - 5, 78.5, 10, 1); } if (q < w.n - 1) tx('▶', X + B * (q + 1) / w.n, 62, { a: 'center', g: 6, c: '#a8402e' }); }
+        tx('Familie', X, 44, { g: 6, c: TINTE2 }); const F2 = familie(w); for (let q = 0; q < F2.length; q++) { const m = F2[q], cx = X + B * (q + 0.5) / F2.length; miniMitte(m, cx, 77, false, SP.gebunden[m] ? '' : SP.gesehen[m] ? 'skizze' : 'riss'); if (m === nr) { ctx.fillStyle = '#c84438'; ctx.fillRect(cx - 5, 78.5, 10, 1); } if (q < F2.length - 1) tx('▶', X + B * (q + 1) / F2.length, 62, { a: 'center', g: 6, c: '#a8402e' }); }
         tx(hat && w.evo ? 'Entwicklung ' + entwicklungsText(w) : hat ? 'Letzte Stufe' : '', X, 81, { g: 6, c: TINTE }); strich(X, 91, B);
         tx('Schwach gegen', X, 92, { g: 6, c: TINTE2 }); if (hat) schwaechen(w).slice(0, 9).forEach((t, q) => mb(typMuenze(t), X + q * 10.5, 101)); else tx('noch unbekannt', X, 101, { g: 7, c: TINTE }); strich(X, 113, B);
-        const o = fundorte(w.name); if (!o.length && w.k > 0) o.push('entwickelt sich aus ' + (SP.gesehen[w.erste + w.k - 1] ? WESEN[w.erste + w.k - 1].name : '? ? ?')); if (o.length > 2) o.splice(1, o.length, 'und an ' + (o.length - 1) + ' weiteren Orten'); tx('Fundort', X, 114, { g: 6, c: TINTE2 }); (o.length ? o : ['ein besonderer Ort']).slice(0, 2).forEach((t, q) => tx(passend(t, B, 7), X, 122 + q * 9, { g: 7, c: TINTE }));
+        const o = fundorte(w.name); if (!o.length && w.k > 0) o.push('entwickelt sich aus ' + (SP.gesehen[w.erste + w.k - 1] ? WESEN[w.erste + w.k - 1].name : '? ? ?')); if (w.kueken) o.unshift('nur in einem Ei'); if (o.length > 2) o.splice(1, o.length, 'und an ' + (o.length - 1) + ' weiteren Orten'); tx('Fundort', X, 114, { g: 6, c: TINTE2 }); (o.length ? o : ['ein besonderer Ort']).slice(0, 2).forEach((t, q) => tx(passend(t, B, 7), X, 122 + q * 9, { g: 7, c: TINTE }));
       }
       ctx.fillStyle = seite ? '#c4a47a' : '#a8402e'; ctx.fillRect(X + B / 2 - 4, 148, 3, 2); ctx.fillStyle = seite ? '#a8402e' : '#c4a47a'; ctx.fillRect(X + B / 2 + 1, 148, 3, 2);
     },

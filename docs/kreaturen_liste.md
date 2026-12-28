@@ -1,6 +1,6 @@
-# Nachhall: Liste der 386 Kreaturen
+# Nachhall: Liste der 390 Kreaturen
 
-Erzeugt aus `js/03_daten_wesen.js` mit `node tools/liste.js`. Nicht von Hand ändern.
+Erzeugt aus `js/03_daten_wesen.js` mit `node tools/liste.js`. Nicht von Hand ändern. Die letzten vier stehen in `js/04b_kueken.js` und schlüpfen nur aus Eiern.
 
 | Nr | Name | Typen | Gestalt | Stufe | Vorstufe | Seltenheit |
 |---|---|---|---|---|---|---|
@@ -48,8 +48,8 @@ Erzeugt aus `js/03_daten_wesen.js` mit `node tools/liste.js`. Nicht von Hand än
 | 42 | Zirp | Schall / Schwarm | Ameise oder Grille | 1 von 3 |  | häufig |
 | 43 | Fiedelbein | Schall / Schwarm | Ameise oder Grille | 2 von 3 | Zirp | häufig |
 | 44 | Konzertan | Schall / Schwarm | Gottesanbeterin | 3 von 3 | Fiedelbein | häufig |
-| 45 | Schnurr | Schatten | Vierbeiner | 1 von 2 |  | häufig |
-| 46 | Samtpfot | Schatten | Vierbeiner | 2 von 2 | Schnurr | häufig |
+| 45 | Schnurr | Schatten | Vierbeiner | 2 von 3 | Mauz | häufig |
+| 46 | Samtpfot | Schatten | Vierbeiner | 3 von 3 | Schnurr | häufig |
 | 47 | Zissel | Moder | Schlange | 1 von 3 |  | mittel |
 | 48 | Windung | Moder | Schlange | 2 von 3 | Zissel | mittel |
 | 49 | Würgatan | Moder | Schlange | 3 von 3 | Windung | mittel |
@@ -131,8 +131,8 @@ Erzeugt aus `js/03_daten_wesen.js` mit `node tools/liste.js`. Nicht von Hand än
 | 125 | Nachtsegler | Sturm / Schatten | vogelflug | 3 von 3 | Flattrix | häufig |
 | 126 | Krah | Sturm / Schatten | vogelseite | 1 von 2 |  | häufig |
 | 127 | Rabenschalk | Sturm / Schatten | Vogel | 2 von 2 | Krah | häufig |
-| 128 | Schuhu | Sturm / Licht | Eule | 1 von 2 |  | häufig |
-| 129 | Uhubert | Sturm / Licht | Eule | 2 von 2 | Schuhu | häufig |
+| 128 | Schuhu | Sturm / Licht | Eule | 2 von 3 | Huhu | häufig |
+| 129 | Uhubert | Sturm / Licht | Eule | 3 von 3 | Schuhu | häufig |
 | 130 | Fuchsfunk | Glut | Vierbeiner | 1 von 2 |  | mittel |
 | 131 | Glutrute | Glut | Vierbeiner | 2 von 2 | Fuchsfunk | mittel |
 | 132 | Rußkäfer | Glut / Schwarm | Käfer oder Spinne | 1 von 2 |  | häufig |
@@ -153,14 +153,14 @@ Erzeugt aus `js/03_daten_wesen.js` mit `node tools/liste.js`. Nicht von Hand än
 | 147 | Klopf | Kraft / Erz | Zweibeiner | 1 von 3 |  | mittel |
 | 148 | Hammerarm | Kraft / Erz | Golem | 2 von 3 | Klopf | mittel |
 | 149 | Ambossar | Kraft / Erz | Golem | 3 von 3 | Hammerarm | mittel |
-| 150 | Wuschel | Traum | Vierbeiner | 1 von 2 |  | häufig |
-| 151 | Wollwidder | Traum | Vierbeiner | 2 von 2 | Wuschel | häufig |
+| 150 | Wuschel | Traum | Vierbeiner | 2 von 3 | Fussel | häufig |
+| 151 | Wollwidder | Traum | Vierbeiner | 3 von 3 | Wuschel | häufig |
 | 152 | Grunzel | Kraft / Fels | Vierbeiner | 1 von 2 |  | häufig |
 | 153 | Keilrich | Kraft / Fels | Vierbeiner | 2 von 2 | Grunzel | häufig |
 | 154 | Tupfkitz | Ranke | Vierbeiner | 1 von 2 |  | mittel |
 | 155 | Zwölfender | Ranke | Vierbeiner | 2 von 2 | Tupfkitz | mittel |
-| 156 | Stups | Erz | Igel | 1 von 2 |  | häufig |
-| 157 | Nadelrund | Erz | Igel | 2 von 2 | Stups | häufig |
+| 156 | Stups | Erz | Igel | 2 von 3 | Knubbel | häufig |
+| 157 | Nadelrund | Erz | Igel | 3 von 3 | Stups | häufig |
 | 158 | Müffel | Moder | Vierbeiner | 1 von 2 |  | häufig |
 | 159 | Stinkfell | Moder | Vierbeiner | 2 von 2 | Müffel | häufig |
 | 160 | Kriechhaus | Schwarm / Flut | Schnecke oder Muschel | 1 von 2 |  | häufig |
@@ -390,3 +390,7 @@ Erzeugt aus `js/03_daten_wesen.js` mit `node tools/liste.js`. Nicht von Hand än
 | 384 | Gebirgon | Licht / Fels | Schlange | 1 von 1 |  | Legende |
 | 385 | Tiefatem | Schall / Traum | Wal | 1 von 1 |  | Legende |
 | 386 | Animara | Licht / Traum | Geist | 1 von 1 |  | Mythos |
+| 387 | Mauz | Schatten | Vierbeiner | 1 von 3 |  | nur aus dem Ei |
+| 388 | Fussel | Traum | rundes Kerlchen | 1 von 3 |  | nur aus dem Ei |
+| 389 | Huhu | Sturm / Licht | rundes Kerlchen | 1 von 3 |  | nur aus dem Ei |
+| 390 | Knubbel | Erz | Igel | 1 von 3 |  | nur aus dem Ei |
