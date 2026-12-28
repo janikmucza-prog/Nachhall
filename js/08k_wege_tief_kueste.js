@@ -75,10 +75,11 @@ function moorSchritt() {
     if (im && q.t <= 4) { q.wart++; if (q.wart === 60) { ton(62, 0.3, 'triangle', 0.06); zeile(q.art === 'gross' ? 'Rakete wartet. Rakete hat Zeit.' : 'Husch stupst dich an. Ganz sanft.'); } continue; }
     q.wart = 0; if (++q.t >= TEMPO) { W.spur.set(RUNDE[q.i].join(), HALT); q.i = (q.i + 1) % n; q.t = 0; } stelleSchnecke(q);
   }
-  if (kachel(s.x, s.y) !== '~') W.festland = [s.x, s.y]; else if (!W.ritt && s.geht <= 0 && !(W.spur.get(s.x + ',' + s.y) > 0) && !schneckeAuf(s.x, s.y)) ereignis(nasseFuesse);
+  if (kachel(s.x, s.y) !== '~') { if (!W.festland || W.festland[0] !== s.x || W.festland[1] !== s.y) { W.festland = [s.x, s.y]; SP.flags.moor_ufer = s.x + ',' + s.y; } } else if (!W.ritt && s.geht <= 0 && !(W.spur.get(s.x + ',' + s.y) > 0) && !schneckeAuf(s.x, s.y)) ereignis(nasseFuesse);
 }
 async function nasseFuesse() {
-  const s = W.s, [x, y] = W.festland || [11, 24]; ton(50, 0.25, 'sine', 0.1); ton(43, 0.3, 'triangle', 0.07); W.platsch = { x: s.x, y: s.y, t: 0 }; for (let i = 1; i < 12; i++) { W.fade = i; await pause(1); }
+  const s = W.s, [x, y] = W.festland || (SP.flags.moor_ufer ? String(SP.flags.moor_ufer).split(',').map(Number) : [11, 24]);      // wer auf der Spur speichert, kommt nach dem Laden an sein eigenes Ufer zurueck
+   ton(50, 0.25, 'sine', 0.1); ton(43, 0.3, 'triangle', 0.07); W.platsch = { x: s.x, y: s.y, t: 0 }; for (let i = 1; i < 12; i++) { W.fade = i; await pause(1); }
   Object.assign(s, { x, y, vx: x, vy: y, px: x * TS, py: y * TS, geht: 0, sprung: 0 }); if (W.partner) Object.assign(W.partner, { x, y, px: x * TS, py: y * TS }); await pause(10);
   if (!fl('moor_nass')) { SP.flags.moor_nass = 1; await sag('Die Spur ist getrocknet, das Moor nicht. Du watest zum Ufer zurück. Nasse Hosen, sonst nichts.'); } else zeile(['Platsch. Zurück ans Ufer.', 'Die Hose war fast wieder trocken.', 'Das Moor kennt dich jetzt beim Namen.'][zufall(3)]);
 }
@@ -89,17 +90,17 @@ async function nasseFuesse() {
 const QUALLEN = KARTEN.quallenbucht.quallen, WEIT = [3, 5], qualleAuf = (x, y) => QUALLEN.find(q => q[0] === x && q[1] === y), PFEIFE = '20,12';
 { const alt = frei; frei = function (x, y) { return hier('quallenbucht') && (qualleAuf(x, y) || (W.ritt && KOENIGIN(x, y))) ? !W.ritt && !figurBei(x, y) : alt(x, y); }; }
 function quallenLos() {
-  W.wabbel = {}; for (const [x, y, art] of QUALLEN) W.dinge.push({ x: -1, y: -1, px: x * TS, py: y * TS, tief: -20, hoch: -6, male(d) { const p = x + ',' + y, w = W.wabbel[p] || 0; if (w > 0) W.wabbel[p]--; d.hoch = -6 + Math.round(Math.sin(bildNr / 26 + x) * 1.5); return qualleBild(art, w > 12 ? 2 : w > 6 ? 0 : (W.s.x === x && W.s.y === y && !W.flug) ? 1 : 0, (bildNr >> 5) % 2); } });
+  W.wabbel = {}; for (const [x, y, art] of QUALLEN) W.dinge.push({ x: -1, y: -1, px: x * TS, py: y * TS, tief: -20, hoch: -6, male(d) { const p = x + ',' + y, w = W.wabbel[p] || 0; if (w > 0) W.wabbel[p]--; d.hoch = -6 + Math.round(Math.sin(bildNr / 26 + x) * 1.5); return qualleBild(art, w > 12 ? 2 : w > 6 ? 0 : (W.s.x === x && W.s.y === y && !W.qflug) ? 1 : 0, (bildNr >> 5) % 2); } });
   W.dinge.push({ x: -1, y: -1, px: 17.5 * TS, py: 17 * TS, tief: -34, hoch: 0, male(d) { d.hoch = Math.round(Math.sin(bildNr / 44) * 5); return koenigsqualle((bildNr >> 4) % 4); } });
 }
 function absprung(d) {                               // true: die Qualle wirft
   const s = W.s, q = qualleAuf(s.x, s.y); if (!q) return false; const n = WEIT[q[2]], x = s.x + DX[d] * n, y = s.y + DY[d] * n, land = frei(x, y) && kachel(x, y) !== '~' || !!qualleAuf(x, y) && !figurBei(x, y); s.dir = d;
   if (!land && frei(s.x + DX[d], s.y + DY[d])) return false;      // gleich daneben ist Ufer: einfach absteigen
-  W.flug = { x: s.x, y: s.y, zx: land ? x : s.x, zy: land ? y : s.y, t: 0, n: land ? 14 + n * 5 : 22, land }; W.wabbel[s.x + ',' + s.y] = 18; sperre++; ZIEH.rest = 0; ton(q[2] ? 55 : 62, 0.12, 'sine', 0.11); ton(q[2] ? 67 : 74, 0.18, 'triangle', 0.06); return true;
+  W.qflug = { x: s.x, y: s.y, zx: land ? x : s.x, zy: land ? y : s.y, t: 0, n: land ? 14 + n * 5 : 22, land }; W.wabbel[s.x + ',' + s.y] = 18; sperre++; ZIEH.rest = 0; ton(q[2] ? 55 : 62, 0.12, 'sine', 0.11); ton(q[2] ? 67 : 74, 0.18, 'triangle', 0.06); return true;
 }
 function flugSchritt() {
-  const f = W.flug, s = W.s, a = ++f.t / f.n; s.px = (f.x + (f.zx - f.x) * a) * TS; s.py = (f.y + (f.zy - f.y) * a) * TS - Math.sin(a * Math.PI) * (f.land ? 13 : 7); s.sprung = Math.max(1, Math.round(32 * (1 - a)));
-  if (f.t < f.n) return; W.flug = null; sperre--; s.vx = f.x; s.vy = f.y; s.x = f.zx; s.y = f.zy; s.px = s.x * TS; s.py = s.y * TS; s.sprung = 0; s.geht = 0; if (W.partner) Object.assign(W.partner, { x: s.x, y: s.y, px: s.px, py: s.py });
+  const f = W.qflug, s = W.s, a = ++f.t / f.n; s.px = (f.x + (f.zx - f.x) * a) * TS; s.py = (f.y + (f.zy - f.y) * a) * TS - Math.sin(a * Math.PI) * (f.land ? 13 : 7); s.sprung = Math.max(1, Math.round(32 * (1 - a)));
+  if (f.t < f.n) return; W.qflug = null; sperre--; s.vx = f.x; s.vy = f.y; s.x = f.zx; s.y = f.zy; s.px = s.x * TS; s.py = s.y * TS; s.sprung = 0; s.geht = 0; if (W.partner) Object.assign(W.partner, { x: s.x, y: s.y, px: s.px, py: s.py });
   const p = s.x + ',' + s.y; if (qualleAuf(s.x, s.y)) { W.wabbel[p] = 18; ton(50, 0.1, 'sine', 0.09); if (p === PFEIFE && SP.flags.q_pfeife === 1 && !fl('pfeife_raus')) return void ereignis(pfeifeRaus); if (!f.land && !fl('qualle_leer')) { SP.flags.qualle_leer = 1; return void ereignis(() => sag('Du hüpfst auf der Stelle. In dieser Richtung wäre nur Wasser gewesen. Die Qualle hat es vor dir gewusst.')); } } else { ton(45, 0.08, 'triangle', 0.08); staubfrei(s.x, s.y); }
   angekommen();
 }
@@ -171,7 +172,7 @@ const LOS = { zwillingsschacht: () => { W.dinge.push(zwillingDing()); for (const
     if (a && b) for (const [f, g] of [[a, b], [b, a]]) if (neben(f)) g.dir = [0, 1, 3, 2][f.dir];      // wer dich anschaut, wird drüben nachgemacht
     return;
   }
-  if (hier('quallenbucht') && W.wabbel) { if (W.flug) { alt(); if (W.flug) flugSchritt(); return; } const d = gedrueckt(); if (!sperre && !UI.length && W.s.geht <= 0 && !W.wechsel && d >= 0 && !gedr.a && !gedr.m && qualleAuf(W.s.x, W.s.y) && !drehtNur(d) && absprung(d)) return; const v = W.s.geht; alt(); if (v > 0 && W.s.geht <= 0 && qualleAuf(W.s.x, W.s.y)) { W.wabbel[W.s.x + ',' + W.s.y] = 18; ton(52, 0.1, 'sine', 0.09); } return; }
+  if (hier('quallenbucht') && W.wabbel) { if (W.qflug) { alt(); if (W.qflug) flugSchritt(); return; } const d = gedrueckt(); if (!sperre && !UI.length && W.s.geht <= 0 && !W.wechsel && d >= 0 && !gedr.a && !gedr.m && qualleAuf(W.s.x, W.s.y) && !drehtNur(d) && absprung(d)) return; const v = W.s.geht; alt(); if (v > 0 && W.s.geht <= 0 && qualleAuf(W.s.x, W.s.y)) { W.wabbel[W.s.x + ',' + W.s.y] = 18; ton(52, 0.1, 'sine', 0.09); } return; }
   if (hier('horchbucht')) klafferStups(); alt(); if (hier('schneckenmoor')) moorSchritt(); else if (hier('horchbucht')) { horchSchritt(); starren(); }
 }; }
 // Was man in den vier Karten außerdem ansprechen kann: Rakete und Husch, die Klaffer, die Quallen

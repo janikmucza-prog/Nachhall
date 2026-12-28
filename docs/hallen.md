@@ -35,7 +35,7 @@ Sie lehren eine Wegkunst, vergeben aber kein Zeichen.
 - Die neuen Hallen wachsen mit: `hallenStufe(basis)` nimmt den Schnitt der drei stärksten Kreaturen minus eins, höchstens 36 über der Grundstufe.
 - Stärke, gemessen mit Teams von den Wegen des Landes (vier bis sechs Wesen auf Landeslevel, stärkste passende Attacke, ein paar Heilmittel, kein Wechsel aus Taktik): Imme 71, Grautvornix 98, Granita 88, Resa 77, Wieke 83, Zapf 81, Lotte 76, Spieglinde 82, Fay 76 von 100 Kämpfen gewonnen. Wer Typen abpasst und wechselt, gewinnt 90 und mehr, außer bei Imme (78). Ziel für neue Hüter: 55 bis 80 bei der ersten Spielweise.
 - Wuchtstoß gilt überall außer auf Karten, in denen Felsen ein Rätsel sind (`WUCHT_NICHT`). Weggerollte Felsen merkt sich `SP.felsen`.
-- Schwimmritt gilt nur auf den Karten in `RITT`. Dort stehen auch die Fische. Karten mit Wasserrätseln fehlen absichtlich.
+- Schwimmritt gilt auf den Karten in `RITT` (dort stehen auch die Fische) und in `SCHWIMMT` (ohne Fische). Karten mit einem Rätsel im Wasser stehen zusätzlich in `RITT_ZU` und öffnen erst, wenn man es einmal ohne Schwimmen geschafft hat. Mehr dazu in `biotop_bauen.md`.
 - `wasserTore` sind Ausgänge, die nur schwimmend zu erreichen sind.
 - An jedem neuen Ort außer dem Dach der Welt wartet eine Kreatur mit seltenem Glanz (`glanz` in der Karte).
 - Vier Hüter (Imme, Grautvornix, Granita, Resa Nanz) und die vier Meister kennen je eine Zeile des alten Liedes. Alle acht zusammen ergeben es.

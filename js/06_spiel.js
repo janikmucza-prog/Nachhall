@@ -155,9 +155,9 @@ function ersterFitter() { return SP.team.find(k => k.kp > 0); }
 // ---------- Welt ----------
 function kachel(x, y) { const k = W.karte; return y < 0 || x < 0 || y >= k.h || x >= k.w ? '#' : k.z[y][x]; }
 function sichererPlatz(k, x, y) {
-  const start = (k.tore || [])[0]; if (!start) return [x, y];
+  const start = (k.tore || [])[0]; if (!start) { let b = [x, y], bd = 1e9; for (let e = 0; e < k.h; e++) for (let c = 0; c < k.w; c++) { const d = Math.abs(c - x) + Math.abs(e - y); if (d < bd && k.z[e][c] !== '~' && frei(c, e)) { bd = d; b = [c, e]; } } return b; }      // Inseln ohne Fusstor: das naechste Land
   const seen = new Set(), offen = [[start[0], start[1]]]; let best = null, bd = 1e9;
-  while (offen.length) { const [a, b] = offen.pop(); for (const [dx, dy] of N4) { const c = a + dx, e = b + dy, key = c + ',' + e; if (seen.has(key) || !frei(c, e)) continue; seen.add(key); offen.push([c, e]); const d = Math.abs(c - x) + Math.abs(e - y); if (d < bd && !(k.tore || []).some(t => t[0] === c && t[1] === e)) { bd = d; best = [c, e]; } } }
+  while (offen.length) { const [a, b] = offen.pop(); for (const [dx, dy] of N4) { const c = a + dx, e = b + dy, key = c + ',' + e; if (seen.has(key) || !frei(c, e)) continue; seen.add(key); offen.push([c, e]); const d = Math.abs(c - x) + Math.abs(e - y) + (k.z[e][c] === '~' ? 500 : 0); if (d < bd && !(k.tore || []).some(t => t[0] === c && t[1] === e)) { bd = d; best = [c, e]; } } }
   return best || [x, y];
 }
 // Die alten Häuser heißen kurz, ihr voller Name lebt in der Begrüßung weiter

@@ -57,6 +57,7 @@ async function kampf(gegner, o) {
   for (const k of SP.team) if (k.zustand) k.zustand.n = 0;                       // die Faeule faengt in jedem Kampf wieder klein an
   K = { ich: null, er: null, lagerIch: neuLager(), lagerEr: neuLager(), feld: null, o, gegner, fx: null, flucht: 0, ein: 60 };
   const neuSeite = (k, eigen) => ({ k, eigen, st: {}, zeig: k.kp, blink: 0, weg: false, lade: null, schild: false, schildFolge: 0, letzte: null, lager: eigen ? K.lagerIch : K.lagerEr });
+  if (!ersterFitter()) SP.team[0].kp = 1;
   K.ich = neuSeite(ersterFitter(), true); K.er = neuSeite(gegner[0], false);
   const melde = (t) => sag(t), name = (seite) => wesenName(seite.k);
   const sehe = (k) => { SP.gesehen[k.nr] = 1; }; sehe(K.er.k);
@@ -284,6 +285,7 @@ async function kampf(gegner, o) {
     }
   }
   // ---- Ende ----
+  if (ergebnis !== 'niederlage' && !ersterFitter()) { const k = K.ich.k; k.kp = 1; k.zustand = null; K.ich.weg = false; K.ich.zeig = 1; await melde(wesenName(k) + ' schwankt, sieht dich an und bleibt stehen. Gerade so.'); }      // beide fallen zugleich um: gewonnen ist gewonnen, aber einer muss noch laufen koennen
   if (ergebnis === 'sieg') {
     lied('sieg');
     if (!o.wild) { await melde('Du hast ' + o.name + ' besiegt!'); if (o.geld) { SP.geld += o.geld; await melde('Du erhältst ' + o.geld + ' Marken.'); } }

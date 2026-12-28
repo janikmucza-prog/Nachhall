@@ -350,7 +350,7 @@ const heideSchleuse = () => SP.flags.heide_schleuse === undefined ? 1 : SP.flags
   const altAn = angekommen; angekommen = function () {
     altAn(); if (sperre || K || W.wechsel) return; const s = W.s, k = W.karte;
     if (k.id === 'lerchenweg') for (const l of HEIDE_LERCHEN) if (l.ziel[0] === s.x && l.ziel[1] === s.y && heideLercheDa(l) && ((W.lerchen || {})[l.id] || {}).t) return void ereignis(async () => { SP.flags['lerche_' + l.id] = 1; ton(79, 0.2, 'square', 0.05); if (l.fn) return EREIGNIS[l.fn](); await sag(l.text); gib(l.item, l.n); await sag((l.n > 1 ? l.n + ' ' : '') + ITEMS[l.item].name + ' eingesteckt.'); });
-    if (k.id === 'alterkanal' && s.x === 15 && s.y === 11 && (k.taten || {})['15,11']) return void ereignis(EREIGNIS.heideHahnKammer);
+    if (k.id === 'alterkanal' && s.x === 15 && s.y === 11 && !W.ritt && (k.taten || {})['15,11']) return void ereignis(EREIGNIS.heideHahnKammer);
     if (k.id === 'mohnfelder') { if (kachel(s.x, s.y) === ',') { W.mohn = (W.mohn || 0) + 1; if (W.mohn === 5) { ton(55, 0.5, 'sine', 0.05); kurzmeldung('Du gähnst.'); } if (W.mohn === 7) kurzmeldung('Deine Augen fallen zu.'); if (W.mohn >= HEIDE_MUEDE) return void ereignis(heideEinschlafen); } else { W.wach = [s.x, s.y]; W.mohn = 0; } }
     if (k.id === 'muehle2' || k.id === 'muehle3') heideMuehlAnkunft(k, s);
   };
