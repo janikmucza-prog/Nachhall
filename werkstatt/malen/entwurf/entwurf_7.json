@@ -258,17 +258,17 @@
  {
   "nr": 350,
   "name": "Bernbrumm",
-  "idee": "Das langbeinige Insekt klebt an seinen Harzfüßen fest und zieht lange goldene Fäden.",
-  "umriss": "Stelzenbeine mit klebrigen Klumpenfüßen",
-  "haltung": "zieht ein Bein hoch, das am Boden klebt",
+  "idee": "Das langbeinige Insekt klebt mit seinen Harzfüßen überall ein wenig fest. Darum hat es sich angewöhnt, alles ganz gemütlich zu machen.",
+  "umriss": "schlankes Insekt auf sechs Beinen mit großem Bernsteinleib",
+  "haltung": "steht gemütlich auf sechs Beinen, Hinterleib erhoben",
   "farben": [
    "#FFA928",
    "#FFE48A",
    "#1F8A8C",
    "#B85A18"
   ],
-  "vorn": "A lanky standing insect facing left on four very long thin teal legs with thick blobs of golden sticky resin as feet, pulling one leg high with stretchy golden strings. Slim teal chest, big pear shaped translucent amber abdomen raised behind with bubbles inside. Two short clear honey yellow wings. Small triangular head, long bent feelers, large half closed cream eyes, relaxed lazy grin.",
-  "hinten": "Slim teal insect back, two clear honey yellow wings, big glossy golden amber abdomen with bubbles, long thin teal legs standing in blobs of golden resin, two feelers with golden knobs.",
+  "vorn": "a lanky insect creature standing on six slender teal legs, three legs on each side, all six clearly visible and spread apart, side view facing left. Each foot ends in a small golden drop of amber resin. Slim teal chest joined smoothly to a big pear shaped translucent amber abdomen with small bubbles inside. Two clear honey yellow wings on the back. Teal head with two bent feelers, large half closed cream eyes, relaxed lazy grin.",
+  "hinten": "big glossy pear shaped amber abdomen with small bubbles in the foreground, two clear honey yellow wings, slim teal chest, six slender teal legs spread to both sides, two bent feelers",
   "hoehe": 82
  },
  {
@@ -305,16 +305,16 @@
  {
   "nr": 353,
   "name": "Lagunix",
-  "idee": "Die Kiemen sind zu langen Bändern geworden, die der schlanken Schwimmschlange hinterherwehen.",
-  "umriss": "liegende Wellenlinie mit wehenden Bändern",
-  "haltung": "gleitet in flachen Wellen, Kopf knapp erhoben",
+  "idee": "Die Kiemen der schlanken Schwimmschlange sind zu langen Bändern geworden. Sie wehen beim Gleiten über ihren ganzen Körper.",
+  "umriss": "liegende Wellenlinie mit wehenden Bändern und einer Schwanzflosse",
+  "haltung": "gleitet in flachen Wellen, Kopf leicht erhoben",
   "farben": [
    "#BC55AC",
    "#55DCC4",
    "#FFF07A"
   ],
-  "vorn": "A long slender water serpent facing left, gliding in low horizontal waves, body forming three flat curves. Wide flat head with a sly smile and two raised round eyes on top. Six very long mint turquoise ribbon gills stream backwards from the head above the whole body. Bright orchid pink skin, pale yellow belly, a line of pale yellow glowing dots along the side, two small flippers. Sleepy narrow yellow eyes.",
-  "hinten": "Long orchid pink serpent back floating in a flat S curve, six long mint turquoise ribbon gills streaming from the head, small round fin on the back, pale yellow dots, blunt fin tail.",
+  "vorn": "A long slender water serpent facing left, gliding in one smooth continuous wave from head to tail. The orchid pink body gets steadily thinner and ends at the far right in one single leaf shaped mint turquoise tail fin. Six long mint turquoise ribbon gills stream backward from its wide flat head. Pale yellow belly, a line of pale yellow glowing dots along the side, two small matching flippers behind the neck, sleepy yellow eyes, sly smile.",
+  "hinten": "Long orchid pink serpent back in one smooth wave, six mint turquoise ribbon gills streaming from the head, pale yellow dots along the side, one leaf shaped turquoise tail fin in the foreground.",
   "hoehe": 74
  },
  {
@@ -672,17 +672,17 @@
  {
   "nr": 376,
   "name": "Donnerkeil",
-  "idee": "Das Wesen gleicht einem urzeitlichen Tintenfisch mit spitzem Metallkörper und Fangarmen aus gezackten Blitzkristallen.",
-  "umriss": "Geschossspitze mit gezackten Armen",
-  "haltung": "schießt schräg nach oben links wie ein Pfeil",
+  "idee": "Dieser urzeitliche Tintenfisch hat einen Leib aus blankem Metall, spitz wie ein Pfeil. In seinen gezackten Fangarmen knistert ein Gewitter.",
+  "umriss": "spitzer Kegelleib mit sechs Zackenarmen vorn",
+  "haltung": "schwimmt schräg, Gesicht und Arme nach links unten, Spitze nach rechts oben",
   "farben": [
    "#7F9BD8",
    "#FFD93B",
    "#FFFFFF",
    "#E45FA8"
   ],
-  "vorn": "A floating squid like creature facing left, tilted diagonally as if shooting through the air. Long smooth pointed cone body of polished steel blue metal like a bullet, with a transparent crystal window in the middle where a yellow lightning bolt glows. Six zigzag shaped yellow crystal tentacles trail below its face. Two small triangular metal fins. Large magenta eyes with white sparks, bold energetic grin.",
-  "hinten": "Long pointed cone body of polished blue metal floating tilted, two silver crystal fins on top, golden glowing window at the side, four zigzag golden crystal tentacles hanging below.",
+  "vorn": "a floating ancient squid creature facing left, body tilted diagonally, a long smooth cone shell of polished steel blue metal pointing up to the right. At the wide lower left end sits a soft blue head with two large magenta eyes with white sparks and a bold grin. Six thick zigzag shaped yellow crystal arms fan out from around the head, all six clearly visible. Two soft wavy pink fins grow along the shell, glowing yellow lightning lines run across it.",
+  "hinten": "long pointed cone shell of polished steel blue metal tilted diagonally, glowing yellow lightning lines across it, two soft wavy pink fins at the sides, six zigzag yellow crystal arms fanning out at the far end",
   "hoehe": 88
  },
  {

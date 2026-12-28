@@ -141,16 +141,16 @@
  {
   "nr": 19,
   "name": "Nagwitz",
-  "idee": "Ein kleiner Bilch, dessen Backentaschen dicker sind als sein ganzer Körper.",
-  "umriss": "zwei riesige Backenkugeln, winziger Po",
-  "haltung": "läuft geduckt auf Zehenspitzen davon",
+  "idee": "Ein kleiner Bilch hat sich die Backen so voll gestopft, dass sein ganzes Gesicht kugelrund geworden ist. Trotzdem schleicht er ganz unschuldig davon.",
+  "umriss": "breiter runder Backenkopf, kleiner Leib, Ringelschwanz mit Puschel",
+  "haltung": "schleicht auf vier Pfoten nach links",
   "farben": [
    "#5F7FB8",
    "#FF9A3D",
    "#FFF2DC"
   ],
-  "vorn": "a small slate blue dormouse creature with two enormous bulging orange cheek pouches, each one bigger than its body. It sneaks to the left on tiptoe, leaning forward, tiny hands pressed against the overfull cheeks. Small round ears, thin dark blue stripes along the back, cream belly, thin tail with a fluffy round tuft, big guilty eyes glancing sideways, tightly closed tiny mouth with two teeth showing.",
-  "hinten": "round slate blue back with dark navy stripes, orange cheek pouches bulging out on both sides of the head, round pink ears, thin blue tail with cream ball tuft in the foreground, four small feet",
+  "vorn": "a small slate blue dormouse creature sneaking to the left on four short legs, all four paws clearly visible on the ground. Its wide round face swells smoothly into two chubby furry cheeks, the blue fur fading softly into warm orange on the cheeks. Small round ears, dark blue stripes along the back, cream belly, slim curved tail with a fluffy cream tuft, big guilty eyes glancing sideways, small pink nose and a tight little smile.",
+  "hinten": "round slate blue dormouse back with dark navy stripes, wide furry cheeks with orange fur bulging softly on both sides of the head, round ears, four small feet, slim tail with cream tuft",
   "hoehe": 64
  },
  {
@@ -280,16 +280,16 @@
  {
   "nr": 28,
   "name": "Grashupf",
-  "idee": "Ein kleiner Hüpfer, dessen Hinterbeine wie hohe geknickte Grashalme über den Kopf ragen.",
-  "umriss": "winziger Körper zwischen zwei hohen spitzen Knien",
-  "haltung": "tief geduckt und gespannt wie eine Feder",
+  "idee": "Ein kleiner Hüpfer, dessen lange Hinterbeine wie geknickte Grashalme über den Rücken ragen.",
+  "umriss": "kleiner Grashüpfer mit hohen spitzen Knien",
+  "haltung": "hockt sprungbereit nach links",
   "farben": [
    "#F3D35A",
    "#2F7D46",
    "#F0603F"
   ],
-  "vorn": "a tiny baby grasshopper creature crouching flat and tense, facing left. Its two folded hind legs are shaped like tall sharp grass blades, dark green, with pointed knees rising high above its head. Small straw yellow oval body, very big round head pressed low, two feathery grass seed feelers, coral red knees and cheeks, four tiny front feet, huge sparkling eyes, mischievous little smirk.",
-  "hinten": "straw yellow round body with pointed ringed rear in the foreground, two tall dark green grass blades standing up from the back, coral red legs, four thin feelers with golden seed tips",
+  "vorn": "a tiny baby grasshopper creature crouching ready to jump, facing left in side view. Six legs in total, four short coral red front legs standing on the ground and two very long dark green hind legs, folded in a sharp zigzag with pointed knees rising high above its back and flat feet on the ground. Small straw yellow oval body, very big round head with exactly two feathery grass seed feelers, coral cheeks, huge sparkling eyes, mischievous smile.",
+  "hinten": "small straw yellow grasshopper from behind, two long dark green hind legs folded with pointed knees high above the back, four short coral legs, round head with two feathery feelers",
   "hoehe": 56
  },
  {
@@ -325,16 +325,16 @@
  {
   "nr": 31,
   "name": "Echovogel",
-  "idee": "Ein lauschender Vogel, dessen Federkragen sich in zwei große Ohrscheiben mit Schallringen geteilt hat.",
-  "umriss": "dünner Vogel mit zwei großen runden Scheiben am Kopf",
-  "haltung": "beugt sich vor und lauscht mit schrägem Kopf",
+  "idee": "Der Federkragen dieses lauschenden Vogels hat sich in zwei große Ohrfächer geteilt. Damit fängt er jedes Echo ein.",
+  "umriss": "schlanker Vogel mit zwei großen Federfächern am Kopf",
+  "haltung": "beugt sich vor und lauscht, beide Beine am Boden",
   "farben": [
    "#E0408C",
    "#FFD23F",
    "#27B5C6"
   ],
-  "vorn": "a thin long legged pink bird bending forward to the left with a long crooked neck, head tilted sideways to listen. Two huge round feather discs stand on both sides of its head like giant ears, each with bold rings of pink, yellow and turquoise. Slim body, narrow drooping turquoise tail feathers, one long leg lifted, short curved yellow beak closed in a sly smile, one eye wide and one eye squinting.",
-  "hinten": "slim pink back with folded wings, long narrow turquoise tail feathers in the foreground, two huge round discs beside the head with pink and yellow rings and turquoise center, two long thin pink legs",
+  "vorn": "A slim long legged pink bird facing left, leaning forward to listen, standing on two long pink legs, both clearly visible. Two large fan shaped ears made of soft layered feathers grow from the sides of its head and spread upward like open hands, pink at the root, then yellow, with turquoise tips. Smooth curved neck, folded pink wings, long narrow turquoise tail feathers, short curved yellow beak, clever wide eyes, sly smile.",
+  "hinten": "Slim pink bird back with folded wings, long narrow turquoise tail feathers in the foreground, two large feather fan ears with yellow bands and turquoise tips on the head, two long pink legs.",
   "hoehe": 86
  },
  {
@@ -587,17 +587,17 @@
  {
   "nr": 48,
   "name": "Windung",
-  "idee": "Eine Kletterschlange, die sich wie ein Korkenzieher von oben herabdreht und wie ein alter Ast aussieht.",
-  "umriss": "senkrechte Spirale mit Pilzstufen",
-  "haltung": "hängt als Korkenzieher herab, Kopf unten nach vorn",
+  "idee": "Eine Kletterschlange windet sich wie ein alter Ast in die Höhe. Auf ihrem Rücken wachsen Baumpilze wie die Stufen einer Wendeltreppe.",
+  "umriss": "hohe S Kurve mit Pilzstufen und zwei kurzen Zweighörnern",
+  "haltung": "aufgerichtet, Kopf nach links, Schwanz ruht am Boden",
   "farben": [
    "#E3AE3C",
    "#B0522C",
    "#35BDB2",
    "#FFF0CF"
   ],
-  "vorn": "a long thin snake hanging down vertically, its body twisted into a loose corkscrew spiral with open loops. The narrow pointed head at the bottom reaches out to the left. Rough ochre yellow skin with cinnamon brown bark stripes, a line of turquoise shelf mushrooms winding along the back like spiral stairs, cream belly, two short twig shaped horns, lazy half closed eyes with slit pupils, thin patient smile.",
-  "hinten": "tall S shaped snake body, ochre yellow with cinnamon brown bands, many small turquoise mushrooms along the back, tail curled in a loop in the foreground, three brown twig horns on the head",
+  "vorn": "a long slender snake rising upright in a tall flowing S curve, facing left, the lower body and tapering tail resting in a loose open wave on the ground. Rough ochre yellow skin with cinnamon brown bark stripes, a line of turquoise shelf mushrooms growing along the back like spiral stairs, cream belly scales. Narrow pointed head with exactly two short matching twig shaped horns, lazy half closed eyes and a thin patient smile, whole creature fully inside the picture.",
+  "hinten": "tall S shaped snake body, ochre yellow with cinnamon brown bark stripes, turquoise shelf mushrooms along the back, two short twig horns on the head, tapering tail resting in a loose wave in the foreground",
   "hoehe": 96
  },
  {
@@ -619,16 +619,16 @@
  {
   "nr": 50,
   "name": "Funzel",
-  "idee": "Eine Larve, die ihr leuchtendes Hinterteil über den Kopf biegt, um sich selbst den Weg zu zeigen.",
-  "umriss": "kleiner Bogen mit Leuchtkugel über dem Kopf",
-  "haltung": "krabbelt ratlos, Leuchtpo nach vorn gebogen",
+  "idee": "Eine rundliche Larve krabbelt durch die Nacht und ihr Hinterteil leuchtet wie eine kleine Laterne. Sie wundert sich, warum es hinter ihr immer hell ist.",
+  "umriss": "lange weiche Raupe, hinten leuchtend",
+  "haltung": "krabbelt nach links, Kopf leicht erhoben",
   "farben": [
    "#B04E9E",
    "#FFC43D",
    "#FFF3D0"
   ],
-  "vorn": "a small plump grub creature crawling to the left, its body bent in a high arch so that its big glowing amber ball shaped rear hangs forward over its own head. Bright orchid purple soft ringed body, cream belly, six stubby legs, very big round cream face lit by the glow, two tiny drooping feelers, puzzled eyes looking up at the light, one eyebrow raised, small crooked mouth.",
-  "hinten": "lilac ringed grub body arched up high in a loop, seen from behind, big glowing amber ball at the end hanging forward over the head, two small feelers, four stubby legs",
+  "vorn": "a plump little grub creature crawling to the left, its long soft body stretched out low along the ground in five round segments, standing on six short stubby legs, all six clearly visible in a row. Orchid purple skin, cream belly. The last two segments at the right end glow warm amber like a lantern. Large round cream face, two short drooping feelers, big puzzled eyes, one raised eyebrow, small crooked smile.",
+  "hinten": "plump orchid purple grub seen from behind, rounded glowing amber rear segments in the foreground, soft ringed back leading to the head, two short drooping feelers, short stubby legs on both sides",
   "hoehe": 60
  },
  {
@@ -665,16 +665,16 @@
  {
   "nr": 53,
   "name": "Wühlmade",
-  "idee": "Eine satte Made, die eingerollt auf ihrem dicken Bauch schläft und schon ein kleines Horn hat.",
-  "umriss": "halber Ring mit dickem Bauch und Stirnhöcker",
-  "haltung": "liegt eingerollt auf der Seite und döst",
+  "idee": "Eine satte Made liegt auf ihrem dicken Bauch, döst vor sich hin und hat schon ein kleines Horn.",
+  "umriss": "lang gestreckte dicke Made mit Stirnhorn und spitzem Po",
+  "haltung": "liegt bäuchlings ausgestreckt und döst",
   "farben": [
    "#BFF0D8",
    "#FFC02E",
    "#1D8F9A"
   ],
-  "vorn": "a fat baby beetle grub curled up in a C shape, lying on its side, head on the left. Smooth shiny pale mint body with thick round rolls and a bulging full belly. Its big round head is a hard golden yellow helmet with one small blunt teal horn bump on the forehead. Six tiny yellow legs hold its own belly, sleepy drooping eyes, a satisfied smile.",
-  "hinten": "curled pale mint grub with thick round shiny body rolls, large round rear roll in the foreground, back of the golden yellow head with two small teal horns, lying on the ground",
+  "vorn": "a fat baby beetle grub lying stretched out on its full belly, facing left, long plump body in five thick round rolls, highest in the middle and tapering to a small rounded tail tip on the right. Smooth shiny pale mint skin. Big round golden yellow helmet head resting on the ground with one small blunt teal horn in the middle of the forehead. Six tiny yellow legs in a row along the front of the body, sleepy drooping eyes, satisfied smile.",
+  "hinten": "plump pale mint grub from behind lying stretched out on its belly, five thick shiny body rolls, small rounded tail tip in the foreground, golden yellow head with one small teal horn beyond, tiny yellow feet",
   "hoehe": 54
  },
  {
@@ -711,16 +711,16 @@
  {
   "nr": 56,
   "name": "Fädel",
-  "idee": "Ein flauschiges Spinnchen, das kopfüber hängt und an jedem Haar einen Tautropfen trägt.",
-  "umriss": "Flauschkugel mit kurzen Beinen und Perlen, oben ein Faden",
-  "haltung": "hängt kopfüber und streckt die Beine",
+  "idee": "Ein flauschiges Spinnchen ist am Morgen über und über mit Tautropfen besetzt. Es tapst ganz vorsichtig, damit kein einziger herunterfällt.",
+  "umriss": "Flauschkugel auf acht kurzen gebogenen Beinen",
+  "haltung": "steht auf Zehenspitzen, Blick nach links",
   "farben": [
    "#8D7BD1",
    "#F4F2FF",
    "#56D3EE"
   ],
-  "vorn": "a tiny fluffy ball spider hanging upside down from one short silver thread, facing left. Round lilac fur body with bright aqua dew drops at the tips of its long hairs, like glass beads. Eight short stubby silver white legs stretched out happily to all sides. Very large upside down face with two huge shiny eyes and four tiny eyes above, coral blush, tiny smile with two small fangs.",
-  "hinten": "round fluffy lilac ball body, darker violet at the lower edge, eight bent silver white legs spread to the sides with aqua dew drops at the tips, floating in the air",
+  "vorn": "a tiny fluffy round spider facing left, standing on tiptoe on eight short bent silver white legs, four on each side, all eight clearly visible. Round lilac body with long soft fur, small bright aqua dew drops sparkling at the tips of the hairs and on the knees like glass beads. Large face with two huge shiny dark eyes and four tiny eyes above, coral pink blush and a tiny smile with two small fangs.",
+  "hinten": "round fluffy lilac ball body from behind, darker violet at the lower edge, small aqua dew drops sparkling in the long fur, eight short bent silver white legs spread to both sides",
   "hoehe": 56
  },
  {
@@ -773,16 +773,16 @@
  {
   "nr": 60,
   "name": "Tupfquak",
-  "idee": "Ein lauter Frosch, dessen Kehle sich zu einer Kugel aufbläst, die ihn vom Boden hebt.",
-  "umriss": "riesige Kehlkugel mit kleinem Frosch dahinter",
-  "haltung": "bläst sich auf, Hinterbeine strampeln",
+  "idee": "Ein lauter gelber Frosch voller pinker Tupfen, der sich beim Quaken stolz aufrichtet. Seine pinke Kehle wölbt sich dabei weich nach vorn.",
+  "umriss": "hockender Frosch mit weicher Kehle und hohen Augen",
+  "haltung": "sitzt aufrecht und quakt stolz",
   "farben": [
    "#FFD84A",
    "#2C6FBF",
    "#FF5C93"
   ],
-  "vorn": "a lanky frog creature facing left blowing up its throat into a gigantic round hot pink balloon, bigger than its whole body. It rides on top of the balloon with its belly, thin blue hind legs kicking in the air behind. Lemon yellow back covered in many large hot pink spots with blue rims, long blue arms hugging the balloon, high bulging eyes squeezed half shut, wide tight proud mouth.",
-  "hinten": "lemon yellow back with hot pink spots ringed in blue, two thin blue hind legs, one kicked high in the foreground, giant pink throat ball bulging out in front, green head on top",
+  "vorn": "a lanky spotted frog creature sitting upright and facing left, two long blue front legs planted on the ground, two folded blue hind legs beside the body, four limbs in total, all clearly visible. Lemon yellow back covered in large hot pink spots with blue rims. Soft hot pink throat skin gently swelling under the chin and flowing smoothly into the chest. High bulging eyes half shut, wide proud smile.",
+  "hinten": "lemon yellow frog back with large hot pink spots ringed in blue, two folded blue hind legs with long toes, two blue front legs at the sides, high round eyes on top of the head",
   "hoehe": 82
  },
  {

@@ -66,17 +66,17 @@
  {
   "nr": 230,
   "name": "Glimm",
-  "idee": "Ein kleines Kuscheltier umarmt seinen eigenen leuchtenden Schwanz, der so hell ist wie ein Nachtlicht.",
-  "umriss": "Kugeltier mit dicker Leuchtkugel im Arm und breiten Hängeohren",
-  "haltung": "sitzt und umarmt den eigenen Schwanz",
+  "idee": "Ein kleines Kuscheltier, dessen flauschiger Schwanz so hell leuchtet wie ein Nachtlicht. Es sitzt ruhig da und passt auf, bis alle schlafen.",
+  "umriss": "rundes Sitztier mit Hängeohren, hinten ein leuchtender Schweif",
+  "haltung": "sitzt aufrecht, Vorderpfoten auf dem Boden",
   "farben": [
    "#FF9F78",
    "#FFD23F",
    "#FFF4D6",
    "#6CC5EE"
   ],
-  "vorn": "A small round apricot orange furry creature with a cream face sitting upright facing left, hugging its own thick tail with both short arms. The tail ends in a huge glowing golden puff ball pressed against its cheek. Very wide floppy ears hanging down to its hips, cream insides, big round head, tiny sky blue paws, large shiny blue eyes and a gentle sleepy smile, golden light on its belly.",
-  "hinten": "Round chubby orange furry back, two long floppy ears with cream lining, tiny orange tail stub, sky blue paws, glowing golden ball partly visible at the far side. Sitting.",
+  "vorn": "a small round apricot orange furry creature sitting upright and facing left, both front paws resting on the ground, two hind paws in front of its round body, all four paws sky blue and clearly visible. Cream face and cream belly, very wide floppy ears hanging down to its hips. One thick fluffy tail curves up behind its back and glows bright golden yellow like a night light. Large shiny blue eyes, gentle sleepy smile.",
+  "hinten": "round apricot orange furry back, sitting, one thick fluffy glowing golden tail curving upward in the foreground, two long floppy ears with cream edges hanging to the hips, sky blue paws at the sides",
   "hoehe": 62
  },
  {
@@ -98,17 +98,17 @@
  {
   "nr": 232,
   "name": "Sonnenmähn",
-  "idee": "Die Leuchtkugel ist zu einer riesigen runden Mähne geworden, sodass das Tier wie eine trabende Sonne auf Stelzenbeinen aussieht.",
-  "umriss": "große Flauschkugel auf vier langen dünnen Beinen",
-  "haltung": "trabt hoch und leicht, ein Vorderbein angezogen",
+  "idee": "Ein hohes Tier mit einer leuchtenden Mähne, die weich wie Löwenzahnflaum um Hals und Brust liegt. Beim Traben sieht es aus wie die aufgehende Sonne.",
+  "umriss": "schlankes Stelzentier mit großer Strahlenmähne",
+  "haltung": "trabt auf vier Beinen nach links",
   "farben": [
    "#FF9F78",
    "#FFC21F",
    "#FFF4D6",
    "#5DB8EA"
   ],
-  "vorn": "A tall graceful antelope-like creature whose neck, chest and shoulders disappear inside one gigantic round fluffy ball of glowing golden fur, like a huge dandelion of light. Trotting toward the left on four very long slim legs, one front leg lifted high. Small face looking out of the glowing ball, very long ribbon shaped cream ears streaming backward. Apricot orange body, sky blue lower legs, long thin tail with a small golden puff, serene blue eyes, gentle smile.",
-  "hinten": "Gigantic round fluffy ball of glowing golden fur covering neck and shoulders, orange rump, slim horns and one cream ear above, four long thin legs with dark hooves, one blue, thin tail with golden puff.",
+  "vorn": "a tall graceful antelope-like creature trotting to the left in side view on four very long slim legs, all four clearly visible. A huge soft mane of glowing golden fur grows around its neck and chest, long silky strands flowing backward over the shoulders like sun rays, the slender apricot orange back clearly visible behind it. Two long matching cream ears streaming backward, all four lower legs sky blue, long thin tail with small golden puff, serene blue eyes, gentle smile.",
+  "hinten": "apricot orange antelope-like back from behind on four long legs with sky blue lower halves, glowing golden mane around neck and shoulders, two long cream ears, thin tail with golden puff",
   "hoehe": 110
  },
  {
@@ -178,17 +178,17 @@
  {
   "nr": 237,
   "name": "Frühglanz",
-  "idee": "Eine kleine Morgensonne hat statt Strahlen acht kurze Kringelarme wie ein Krake.",
-  "umriss": "Kugel mit acht kurzen gekringelten Strahlen",
-  "haltung": "hüpft in der Luft und zwinkert",
+  "idee": "Ein kleiner Sonnenkrake streckt am Morgen seine acht Arme aus wie Strahlen. Mit einem winkt er jedem zu, der schon wach ist.",
+  "umriss": "runder Kopf mit acht eingerollten Strahlenarmen",
+  "haltung": "schwebt hüpfend nach links, ein Arm winkt",
   "farben": [
    "#FFB26B",
    "#FF6F61",
    "#FFE66D",
    "#FFB3C7"
   ],
-  "vorn": "A small ball-shaped sun octopus floating and bouncing toward the left. Its round apricot head has eight short chubby arms growing all around it like sun rays, every arm curling at the tip, coral red outside and lemon yellow underneath. Rosy pink cheeks, one large shiny eye open, the other eye closed in a playful wink, wide cheeky smile, one little arm raised in greeting.",
-  "hinten": "Smooth round golden orange ball from behind, eleven short thick arms all around like sun rays, golden with coral red edges and curled tips, one arm raised. Floating.",
+  "vorn": "a small ball shaped sun octopus floating and bouncing toward the left. Its round apricot head has exactly eight thick chubby arms spread evenly around it like sun rays, each arm smooth and curling into a small spiral at the tip, coral red outside and lemon yellow underneath. One arm is lifted a little higher in greeting. Large face with rosy pink cheeks, one big shiny open eye, the other closed in a playful wink, wide cheeky smile.",
+  "hinten": "round apricot octopus head from behind, exactly eight chubby arms spread evenly around it like sun rays, coral red outside with lemon yellow undersides, every tip curling into a small spiral",
   "hoehe": 62
  },
  {
@@ -306,17 +306,17 @@
  {
   "nr": 245,
   "name": "Wusch",
-  "idee": "Ein kleines Tier wickelt sich in seinen buschigen Schwanz und dreht sich darin wie ein Kreisel.",
-  "umriss": "Kreisel mit Knopfohren und spitzem Fuß",
-  "haltung": "dreht sich mit hochgeworfenen Armen",
+  "idee": "Ein kleines Hörnchen hat einen so riesigen Ringelschwanz, dass es sich bei jedem Hüpfer im Kreis dreht. Ihm ist nie schwindelig, nur immer nach Lachen.",
+  "umriss": "kleines Hörnchen mit riesigem geschwungenem Buschschwanz",
+  "haltung": "tanzt auf einem Fuß, Arme hochgeworfen, Schwanz weht im Bogen",
   "farben": [
    "#5FC9E8",
    "#FFF5E1",
    "#F58A3C",
    "#FFD166"
   ],
-  "vorn": "A small squirrel-like creature spinning like a top, facing left. Its gigantic striped bushy tail wraps around its whole body in a spiral, wide at the shoulders and narrowing to one point at the bottom, sky blue and cream stripes. Only the big round head and two thrown-up little arms stick out on top. Orange leaf-shaped ears, orange paws, squeezed-shut laughing eyes, wide open mouth.",
-  "hinten": "Gigantic round coiled tail like a snail shell with broad sky blue and cream stripes, small brown point at the bottom, orange squirrel head with two pointed ears and tiny raised paws on top.",
+  "vorn": "small squirrel creature twirling joyfully and facing left, complete orange body with cream belly, two short legs with one foot on the ground and the other lifted in a dance step, two little arms thrown up in the air. From its back sweeps one gigantic fluffy bushy tail in a tall S curve, wide sky blue and cream stripes, ending in a soft point. Leaf shaped orange ears, golden cheeks, laughing eyes squeezed shut and a wide open happy mouth.",
+  "hinten": "small orange squirrel from behind, standing on two short legs with little arms raised, gigantic fluffy tail with wide sky blue and cream stripes rising in a tall S curve, leaf shaped ears",
   "hoehe": 64
  },
  {
@@ -850,17 +850,17 @@
  {
   "nr": 279,
   "name": "Bleicholm",
-  "idee": "Der schlafende Riesenolm treibt in einer weiten Spirale, seine Kiemen sind zu einem verzweigten Kranz gewachsen.",
-  "umriss": "große Spirale mit verzweigtem Kopfkranz",
-  "haltung": "schläft schwebend in einer Spirale zusammengerollt",
+  "idee": "Der bleiche Riesenolm schwebt schlafend durch die dunkle Grotte. Seine Kiemen sind zu einem verzweigten Kranz gewachsen.",
+  "umriss": "langer Olm in weiter S Kurve mit Kiemenkranz",
+  "haltung": "schwebt lang ausgestreckt nach links, Schwanz geschwungen",
   "farben": [
    "#F4EEFB",
    "#9366E3",
    "#2FC2CC",
    "#FFC2D4"
   ],
-  "vorn": "A very long pearl white cave serpent floating asleep, its smooth thick body coiled into one large open spiral, head resting on the upper coil and facing left. From its cheeks grow six huge branching violet gills like feathery coral, forming a wide crown around the head. Glowing turquoise rings and dots along the whole body, tiny front legs folded, broad flat snout, closed curved eyelids, dreamy smile.",
-  "hinten": "Thick pearl white serpent body coiled in two big rings with glowing turquoise dots, lavender shading, head from behind with a wide crown of branching violet coral-like gills. Resting.",
+  "vorn": "a very long pearl white cave salamander floating asleep to the left in side view, its smooth thick body stretched out in one open flowing S curve from head to tail. Four short legs with round toes, two behind the head and two near the tail, all four clearly visible. Six huge branching violet gills like feathery coral form a wide crown around the head. Glowing turquoise dots along the side, broad flat finned tail, closed curved eyelids, dreamy smile.",
+  "hinten": "long pearl white salamander back in an open S curve, glowing turquoise dots along the spine, four short legs, broad finned tail, crown of branching violet gills around the head",
   "hoehe": 100
  }
 ]

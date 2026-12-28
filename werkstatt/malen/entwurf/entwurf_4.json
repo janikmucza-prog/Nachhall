@@ -34,17 +34,17 @@
  {
   "nr": 175,
   "name": "Wabernis",
-  "idee": "Ein kleiner Nebelschleier schwimmt wie ein flacher Rochen durch die Morgenluft.",
-  "umriss": "flacher gewellter Rochen mit zwei Fransenohren und dünnem Schweif",
-  "haltung": "gleitet waagerecht, Ränder wellen sich",
+  "idee": "Ein kleiner Nebelrochen schwebt durch die Morgenluft. Seine breiten Flossen wehen wie ein Schleier.",
+  "umriss": "flacher Rochen mit welligen Flossen und einem Schwanz",
+  "haltung": "gleitet nach links, Flossen ausgebreitet",
   "farben": [
    "#F9C7A6",
    "#B9A3E3",
    "#FFF6EA",
    "#6F5BB0"
   ],
-  "vorn": "Small floating stingray-shaped creature made of soft fog, gliding to the left, flat wide body with wavy rippling edges like a veil. Big round head bump at the front, two long drooping tassel ears, one thin curled mist tail. Lavender top, peach orange edges, cream belly. Large sleepy violet oval eyes, tiny round open mouth, dreamy expression.",
-  "hinten": "Plump floating lavender back like a soft fog ray, wavy side fins with peach orange edges, cream peach underside, two short trailing tail strands ending in small peach lobes toward the viewer.",
+  "vorn": "a small floating stingray creature made of soft fog, gliding to the left, three quarter view. Flat wide body with two broad wing fins, one on each side, their rippling edges flowing like a veil. One single long smooth tail trails behind and ends in a small curled wisp. Lavender top, peach orange edges, cream belly, round head bump at the front, two large sleepy violet oval eyes, tiny round open mouth, dreamy expression.",
+  "hinten": "flat lavender ray from behind, two broad wavy wing fins with peach orange edges spread left and right, one single long smooth tail ending in a small curled wisp",
   "hoehe": 60
  },
  {
@@ -386,17 +386,17 @@
  {
   "nr": 197,
   "name": "Bimmel",
-  "idee": "Ein kleines Schuppentier, dessen Panzer wie ein Glöckchen geformt ist und das am eigenen Schwanz schaukelt.",
-  "umriss": "kopfüber hängendes Glöckchen mit Ringelschwanz oben",
-  "haltung": "hängt kopfüber am eingerollten Schwanz",
+  "idee": "Ein kleines Schuppentier, dessen glatter Rückenpanzer wie ein Glöckchen geformt ist und beim Laufen leise klingelt.",
+  "umriss": "kleines Glöckchen auf vier Beinen mit Ringelschwanz",
+  "haltung": "tapst fröhlich, Schwanz hoch eingerollt",
   "farben": [
    "#E99A3C",
    "#3FBFB2",
    "#FFE9B8",
    "#B65A2E"
   ],
-  "vorn": "Baby pangolin creature hanging upside down in the air from its own long curled tail, facing left. Smooth shiny copper orange shell around its body shaped like a small round bell with flared rim, big turquoise head and two turquoise paws dangling out of the opening. Long blunt snout, cream cheeks, tail covered in copper scales. Huge round sparkling eyes, laughing open mouth.",
-  "hinten": "Shiny copper orange bell shaped shell from behind with a flared wavy rim, long segmented copper tail curling upward into a hook, turquoise head and two short turquoise paws below the rim.",
+  "vorn": "Baby pangolin creature trotting to the left on four short turquoise legs, all four clearly visible. Its rounded back is a smooth shiny copper orange shell shaped like a small bell with a softly flared rim that hugs the body. Big turquoise head with long blunt snout, small round ears, cream cheeks and cream belly. Long copper scaled tail grows from the rear and curls up into a spiral. Huge round sparkling eyes, laughing open mouth.",
+  "hinten": "Shiny copper orange bell shaped shell from behind with a softly flared rim, four short turquoise legs below, long segmented copper tail curling upward into a spiral, small round turquoise ears",
   "hoehe": 68
  },
  {
@@ -498,17 +498,17 @@
  {
   "nr": 204,
   "name": "Flötan",
-  "idee": "Dem schlanken Vogel wachsen Schwanzfedern wie hohle Flöten, durch die er seine Lieder bläst.",
-  "umriss": "schlanke Diagonale mit drei Röhren als Schwanz",
-  "haltung": "tänzelt auf einem Bein, Rücken durchgebogen, Schwanz über dem Kopf",
+  "idee": "Dem schlanken Vogel wachsen lange goldene Schwanzfedern. In ihnen pfeift der Wind wie in Flöten.",
+  "umriss": "schlanker Vogel mit Fächer aus drei Röhrenfedern",
+  "haltung": "stolziert auf zwei Beinen nach links, Schwanz hoch",
   "farben": [
    "#F58AA5",
    "#FFF3E0",
    "#F5B93E",
    "#7B5BB8"
   ],
-  "vorn": "Slender pink bird dancing on one long violet leg, facing left, back arched so far that its tail stands up over its head. The tail is three very long hollow golden tube feathers with small round holes, like flutes, spread like a trident. Violet wings swept back, long thin curved golden beak pointing up, swept-back tube crest, cream chest. Charming half-closed eyes, confident smile.",
-  "hinten": "Slender magenta bird back with folded violet wings, three long golden flute tubes with dark round holes rising from the tail like a fan, long swept back magenta crest, two thin violet legs.",
+  "vorn": "a slender pink bird strutting to the left in side view on two long violet legs, both clearly visible. Three very long golden tail feathers grow from its rump in a graceful curved fan, soft pink and downy at the base, each feather gently rolled into a slim tube with a row of small violet dots. Violet wings folded back, long thin golden beak, swept-back pink crest, cream chest, charming half-closed eyes, confident smile.",
+  "hinten": "slender pink bird from behind, three long curved golden tail feathers fanned upward with small violet dots, pink down at their base, folded violet wings, swept-back crest, two long violet legs",
   "hoehe": 84
  },
  {
@@ -626,17 +626,17 @@
  {
   "nr": 212,
   "name": "Wumms",
-  "idee": "Ein roter Hüpffrosch, dessen dicke blaue Füße bei jeder Landung Funken schlagen.",
-  "umriss": "Froschkugel mit riesigen Füßen und Blähkehle",
-  "haltung": "landet mitten im Sprung auf dicken Füßen",
+  "idee": "Ein roter Hüpffrosch mit gewaltigen blauen Füßen. Bei jeder Landung rumst es kräftig.",
+  "umriss": "runder Frosch mit riesigen Zehenfüßen",
+  "haltung": "hockt breit nach der Landung, Arme jubelnd erhoben",
   "farben": [
    "#F0503C",
    "#2F6FE0",
    "#FFD93B",
    "#FFF3D6"
   ],
-  "vorn": "Round little tree frog creature landing from a jump, facing left, squashed low on two gigantic round blue feet, small yellow sparks bursting under the soles. Strawberry red body, cobalt blue arms and legs, cream belly, small yellow puffed throat. Arms flung up in joy, wide open laughing mouth, two eyes bulging on top of the head with yellow irises.",
-  "hinten": "Round strawberry red frog back, two bulging eye bumps on top of the head, two bright blue arms with wide spread fingers flung up, two gigantic smooth round blue feet, hopping.",
+  "vorn": "a round little tree frog creature facing left, landing in a wide squat on two strong bent cobalt blue hind legs with gigantic flat feet, each foot with three round toes. Two cobalt blue arms raised in joy with round fingertips. Smooth strawberry red body, its throat and belly one single smooth area of warm cream blending into pale yellow. Wide laughing mouth clearly visible, two eyes with yellow irises bulging on top of the head.",
+  "hinten": "round strawberry red frog back, two bulging eye bumps on top of the head, two cobalt blue arms raised, two bent blue hind legs with gigantic flat round toed feet",
   "hoehe": 60
  },
  {
@@ -706,17 +706,17 @@
  {
   "nr": 217,
   "name": "Glitz",
-  "idee": "Eine kleine Krabbe, deren eine Schere rund und blank wie ein Spiegel ist.",
-  "umriss": "runde Krabbe mit einer großen Scheibenschere",
-  "haltung": "hält sich die Scheibenschere verschmitzt vors halbe Gesicht",
+  "idee": "Eine kleine Krabbe putzt ihre runde Schere so lange, bis sie glänzt wie ein Spiegel. Dann winkt sie damit stolz in die Sonne.",
+  "umriss": "runde Krabbe mit einer großen und einer kleinen Schere",
+  "haltung": "steht breit, große glänzende Schere seitlich hoch erhoben",
   "farben": [
    "#F277AE",
    "#DCEBFA",
    "#3EC6E8",
    "#FFD34D"
   ],
-  "vorn": "Tiny round crab creature facing left, plump pink body like a polished pebble, six short pointed legs. One claw is oversized, a flat round shiny silver mirror disc, held up beside its face, the other claw is tiny. Two short eye stalks with big sparkling cyan eyes, small golden crystal bump on top, sweet friendly smile, white shine spots.",
-  "hinten": "Plump polished pink ball body from behind, small pale golden crystal bump on top, large round silver mirror disc peeking out on the left, four short pointed pink legs.",
+  "vorn": "tiny round crab creature facing left, plump pink body like a polished pebble, standing on six short pointed legs, three on each side, all clearly visible. Two jointed arms grow from its sides, the rear one lifted high above its back with a big rounded silver claw, shiny like a mirror, the front one low with a small pink claw. Small golden crystal bump on top. Fully open face with two big sparkling cyan eyes and a sweet smile.",
+  "hinten": "plump polished pink crab body from behind, small golden crystal bump on top, six short pointed pink legs, one jointed arm lifted high with a big rounded silver claw, one small pink claw",
   "hoehe": 54
  },
  {
@@ -834,17 +834,17 @@
  {
   "nr": 225,
   "name": "Haubenzahn",
-  "idee": "Aus den Kopflappen ist eine riesige bunte Haube geworden, hinter der ein kleiner Drache nur großtut.",
-  "umriss": "riesiger runder Halsfächer, flacher Drachenleib, Schwanz in Schleife",
-  "haltung": "steht breitbeinig geduckt, Hals hoch, Haube weit gespannt",
+  "idee": "Aus den Kopflappen ist ein riesiger bunter Halsfächer geworden, hinter dem ein kleiner Drache nur großtut.",
+  "umriss": "flacher Drachenleib auf vier Beinen, runder Halsfächer, Schwanz in Schleife",
+  "haltung": "steht breitbeinig, Hals hoch, Fächer weit gespannt",
   "farben": [
    "#EE5A52",
    "#8A5BD0",
    "#FFD84A",
    "#FFF0DC"
   ],
-  "vorn": "Low crouching wingless dragon creature on four bent clawed legs, facing left, neck raised high. Gigantic round skin hood spread open around the head like a colorful fan, violet with big yellow rings and scalloped cream edge, wider than its body. Long coral red body with cream ribbed belly, violet diamond spots, long whip tail curled in a loop. Two long fangs, forked tongue, bold bluffing yellow eyes.",
-  "hinten": "Gigantic domed violet hood with big yellow rings and a scalloped cream edge covering the head and neck, coral red back with violet spots, long whip tail, two bent clawed legs.",
+  "vorn": "Low wingless lizard dragon facing left, standing on four bent clawed legs, all four clearly visible, neck raised high. A wide thin frill of skin grows from both sides of its neck and spreads flat behind the head like an open fan, violet with yellow spots, fine ribs and a scalloped cream edge. Long coral red body, cream ribbed belly, violet diamond spots, long whip tail curled in a loop. Whole head visible, two small fangs, bold bluffing yellow eyes.",
+  "hinten": "coral red lizard back with violet diamond spots on four bent clawed legs, wide thin violet neck frill spread like a fan with ribs and scalloped cream edge, long whip tail curled in a loop",
   "hoehe": 106
  }
 ]

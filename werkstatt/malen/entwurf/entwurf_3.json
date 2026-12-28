@@ -2,17 +2,17 @@
  {
   "nr": 119,
   "name": "Holzzahn",
-  "idee": "Seine viel zu große Schwanzkelle ist wie ein Korb geflochten und dient ihm als Sitz.",
-  "umriss": "runder Kopf, breite geflochtene Kelle unter dem Po",
-  "haltung": "sitzt zurückgelehnt auf der eigenen Schwanzkelle",
+  "idee": "Seine viel zu große Schwanzkelle ist wie ein Korb geflochten, und mit seinen zwei kleinen Nagezähnen lacht er breit.",
+  "umriss": "rundes Nagetier auf vier Beinen, breite flache Flechtkelle am Po",
+  "haltung": "steht stolz, Schwanzkelle leicht angehoben",
   "farben": [
    "#2FA7A0",
    "#F2B56B",
    "#FFF1CF",
    "#7DBB3C"
   ],
-  "vorn": "Chubby baby river rodent sitting on its own enormous paddle tail, the flat tail woven like a wicker basket and curling up in front of its feet. Facing left, leaning back proudly with paws on its round belly. Big round head, tiny round ears, one single broad front tooth of striped honey wood. Turquoise fur, cream belly, honey yellow tail with small green sprouts. Large curious eyes, tidy little smile.",
-  "hinten": "Sitting, chubby bright turquoise rodent back, big head with two round tan ears, one huge upright egg shaped honey yellow tail with woven dashes and small green sprouts in front of the back.",
+  "vorn": "Chubby baby river rodent facing left, standing on four short sturdy legs, all four clearly visible. A broad flat paddle tail grows smoothly from its rear and lifts up behind it, honey yellow and woven like a wicker basket, with three small green sprouts along its edge. Turquoise fur, cream belly, big round head, tiny round ears. Clear open face with a small brown nose, wide smile showing two small cream front teeth, large curious eyes.",
+  "hinten": "Chubby turquoise rodent back on four short legs, big round head with two tiny round ears, broad flat honey yellow paddle tail woven like a basket growing from the rear, three small green sprouts on its edge",
   "hoehe": 66
  },
  {
@@ -528,33 +528,33 @@
  {
   "nr": 152,
   "name": "Grunzel",
-  "idee": "Ein Ferkel, dessen Schlammkruste zu einem Panzer aus Lehmplatten getrocknet ist.",
-  "umriss": "Kugel auf dem Rücken mit vier Hufen nach oben",
-  "haltung": "wälzt sich auf dem Rücken, Hufe in der Luft",
+  "idee": "Ein rundes Ferkel, dessen Schlammkruste zu Lehmplatten getrocknet ist. Es trägt sie auf dem Rücken wie eine gemütliche Jacke.",
+  "umriss": "rundes Ferkel mit Plattenrücken",
+  "haltung": "steht fest auf vier Beinen und lacht",
   "farben": [
    "#E58A86",
    "#F2C768",
    "#FFE8D2",
    "#3E9C98"
   ],
-  "vorn": "Fat round piglet rolling on its back, four tiny hooves waving in the air. Cracked plates of dried yellow sandstone clay cover its sides and forehead like a broken eggshell. Facing left, head stretched out on the ground, big wedge shaped snout pointing up. Rosy pink skin, cream belly, small tuft of teal bristles between the ears. Eyes squeezed shut in delight, big laughing mouth.",
-  "hinten": "Pink piglet lying on its belly inside a big round cracked cream eggshell, yellow shell pieces on the head between the ears, pink hind legs with dark hooves stretched out, small green sprout on top.",
+  "vorn": "a fat round piglet standing on four short sturdy legs, all four clearly visible, side view facing left. Rosy pink skin, cream belly, small dark hooves, little curled tail. Its rounded back is covered by cracked plates of dried yellow clay that follow the shape of the body from the neck to the tail. Small tuft of teal bristles between the ears, wedge shaped snout, happy squinting eyes, big laughing mouth.",
+  "hinten": "round pink piglet from behind, little curled tail, back covered in cracked yellow clay plates, two hind legs with small dark hooves in front, teal bristle tuft between two pointed ears",
   "hoehe": 54
  },
  {
   "nr": 153,
   "name": "Keilrich",
-  "idee": "Kopf und Schultern sind zu einem einzigen schrägen Steinkeil geworden, der den Boden pflügt.",
-  "umriss": "großes Dreieck, vorn spitz, mit Borstenkamm",
-  "haltung": "schiebt tief geduckt den Keil durch den Boden",
+  "idee": "Ein wuchtiger Keiler, dessen Stirn und Schultern zu einem schrägen Sandsteinpanzer verwachsen sind. Damit pflügt er durch den Boden.",
+  "umriss": "keilförmiger Keiler, vorn tief und an den Schultern hoch",
+  "haltung": "stemmt sich auf vier Beinen tief nach links",
   "farben": [
    "#D9706F",
    "#EDB94E",
    "#FFE8D2",
    "#2E8C8A"
   ],
-  "vorn": "Heavy boar whose entire head and shoulders form one huge sloping wedge of yellow sandstone, sharp at the front near the ground and very high at the shoulders. Facing left, pushing forward low like a plough, hind legs stretched out behind, front hooves dug in. Two short wide cream tusks curve sideways, rosy pink hide, tall teal bristle ridge along the back. Tiny stubborn eyes under the stone edge.",
-  "hinten": "Rosy pink boar on four strong legs, a huge high wedge of yellow sandstone over neck and shoulders, bright teal bristle ridge running down the back into a small teal curled tail.",
+  "vorn": "a heavy boar pushing low to the left, standing on four sturdy legs with dark hooves, all four clearly visible. Its whole silhouette is a wedge, low at the snout and very high at the shoulders. Overlapping rounded plates of yellow sandstone grow out of its rosy pink skin on forehead, neck and shoulders and fade softly into the hide. Tall teal bristle ridge along the back, two short curved cream tusks, small ears, stubborn eyes clearly visible.",
+  "hinten": "rosy pink boar from behind on four sturdy legs, tall teal bristle ridge along the back, high shoulders with rounded yellow sandstone plates grown into the skin, small curled tail",
   "hoehe": 96
  },
  {
@@ -624,24 +624,24 @@
  {
   "nr": 158,
   "name": "Müffel",
-  "idee": "Vor Schreck macht es einen Handstand und sein Bovistschweif pufft gelben Staub.",
-  "umriss": "Handstand mit dicker Kugelquaste oben",
-  "haltung": "erschrockener Handstand auf den Vorderpfoten",
+  "idee": "Vor Schreck stellt der kleine Müffel seinen buschigen Schweif auf und der gelbe Pelz an der Spitze plustert sich.",
+  "umriss": "kleiner Welpe auf vier Beinen mit hohem buschigem Schweif",
+  "haltung": "steht erschrocken auf vier Beinen, Schweif steil nach oben",
   "farben": [
    "#A8623F",
    "#F5DB3C",
    "#FFF4DA",
    "#F08FA0"
   ],
-  "vorn": "Startled little skunk like pup doing a handstand on its front paws, hind legs bent in the air. Its tail is one huge round puffball like a yellow mushroom, puffing a small ring of yellow dust from the top. Facing left. Cinnamon brown fur, one wide cream stripe from the forehead over the back, pink nose and pink paw pads, chubby cheeks. Shocked wide eyes, embarrassed wobbly mouth.",
-  "hinten": "Small brown bear pup standing on four legs with pink paws, one broad cream stripe over head and back, round ears, tail shaped like one huge smooth yellow ball held upright.",
+  "vorn": "A startled little skunk like pup facing left, standing on four sturdy legs with pink paws, all four clearly visible. Cinnamon brown fur, one wide cream stripe running from the forehead over the back. Its thick bushy tail grows smoothly out of the rump and rises in a high soft curve, brown at the base and fading into long fluffy golden yellow fur at the tip. Round ears, pink nose, chubby cheeks, wide shocked eyes, wobbly mouth.",
+  "hinten": "Small cinnamon brown pup from behind on four legs with pink paws, wide cream stripe over the back, round ears, thick bushy tail raised high, brown at the base with golden yellow fur at the tip.",
   "hoehe": 70
  },
  {
   "nr": 159,
   "name": "Stinkfell",
-  "idee": "Ein einsamer Spaziergänger, dessen langer Duftschweif sich wie ein Schirm über ihn legt.",
-  "umriss": "zotteliger Spaziergänger unter Schirmschweif",
+  "idee": "Ein einsamer Spaziergänger mit langem Zottelfell. Sein riesiger gelber Duftschweif weht hinter ihm her und alle machen ihm Platz.",
+  "umriss": "zotteliger Vierbeiner mit riesigem buschigem Schweif",
   "haltung": "schlendert gemächlich mit erhobener Nase",
   "farben": [
    "#8F4E35",
@@ -649,8 +649,8 @@
    "#FFF4DA",
    "#E97F95"
   ],
-  "vorn": "Long haired shaggy beast strolling slowly to the left, its enormous tail rising from behind and spreading above its head like a wide yellow mushroom cap, fluffy threads hanging from the rim. Cinnamon brown fur falls in long straight strands almost to the ground, one broad cream stripe parts it along the back. Slim pointed pink nose lifted high, thin legs, one paw daintily raised. Melancholic half closed eyes, dignified face.",
-  "hinten": "Slim reddish brown beast on four legs, cream stripe along the back, big raised bushy tail with a cream stripe, wide yellow mushroom cap with hanging fringe growing above the head.",
+  "vorn": "a long haired shaggy skunk like beast strolling to the left on four slim legs, all four clearly visible. Cinnamon brown fur hanging in long straight strands, one broad cream stripe running from the forehead along the back. One enormous fluffy tail grows from its rear and rises high in a wide soft plume, brown at the base and mustard yellow at the tip. Slim pointed pink nose lifted, melancholic half closed eyes, dignified face.",
+  "hinten": "shaggy cinnamon brown beast from behind, enormous fluffy tail plume in the foreground, brown at the base and mustard yellow at the tip, cream stripe along the back, four slim legs, small round ears",
   "hoehe": 102
  },
  {
@@ -832,31 +832,31 @@
  {
   "nr": 171,
   "name": "Glucks",
-  "idee": "Eine satte kleine Unke ist zu einem Stapel weicher Hautringe zusammengesackt, durch die jeder Ton wabert.",
-  "umriss": "drei weiche Ringe mit breitem Kopf obendrauf",
-  "haltung": "sitzt zusammengesackt, Hände auf dem Bauch",
+  "idee": "Eine satte kleine Unke sitzt da wie ein gemütlicher Pudding. Bei jedem Glucksen wabbeln die weichen Falten an ihrem Bauch.",
+  "umriss": "breite Birne mit flachem Kopf und dicken Schenkeln",
+  "haltung": "sitzt breit auf den Hinterbeinen, Vorderfüße am Boden",
   "farben": [
    "#9A7FE8",
    "#FF8B3D",
    "#FFE98C"
   ],
-  "vorn": "Tiny fat toad slumped down like a soft stack of three thick round skin rings, each ring wider than the one above, like ripples on water. Facing left, very wide flat head resting on top, two short arms folded over its full belly. Violet skin, bright orange belly and orange undersides of the rings, small pale yellow warts. Bulging eyes on top of the head, drowsy half closed, wide satisfied mouth.",
-  "hinten": "Fat violet toad sitting inside two thick stacked violet skin rings, small pale yellow warts scattered over the back, wide head with two bulging eye bumps on top, arms hidden in front.",
+  "vorn": "tiny fat toad sitting on the ground facing left, two short front legs planted in front and two big folded hind legs with wide webbed feet at the sides, all four clearly visible. Pear shaped violet body with soft chubby belly folds, bright orange throat and belly, small pale yellow warts on the back. Very wide flat head with two bulging drowsy half closed orange eyes on top and a broad satisfied smile.",
+  "hinten": "fat violet toad sitting, seen from behind, broad pear shaped back with small pale yellow warts, two big folded hind legs with orange webbed feet at the sides, two bulging eye bumps on top",
   "hoehe": 60
  },
  {
   "nr": 172,
   "name": "Moorunke",
-  "idee": "Beim Singen biegt sich die große Unke zur Schale hoch und ihre Hautringe breiten sich leuchtend orange aus wie Schallwellen.",
-  "umriss": "hochgebogene Schale mit weiten welligen Rändern",
-  "haltung": "Kopf und Füße hochgebogen, Rücken hohl",
+  "idee": "Wenn die große Unke singt, wellen sich ihre leuchtenden Hautfalten wie Schallwellen.",
+  "umriss": "runde aufrechte Unke mit welligen Hautfalten an der Seite und erhobenen Armen",
+  "haltung": "sitzt aufrecht auf zwei Hinterbeinen und singt nach oben",
   "farben": [
    "#8467DC",
    "#FF7430",
    "#FFE070"
   ],
-  "vorn": "Huge wide toad singing with its whole body arched upward like a deep bowl, head and hind feet both lifted high, balancing on its belly. Around its body spread three big wavy skin rings like sound ripples, violet on top and blazing orange with yellow spots underneath. Facing left, wide mouth open toward the sky, strong front arms stretched back. Curled horn shaped eyelids, eyes closed with passion.",
-  "hinten": "Broad violet toad standing on two short legs, both arms raised sideways, dark spots along the back, thick curved tail, thin violet sound rings arching behind the body, two eye bumps on top.",
+  "vorn": "A huge violet toad singing toward the sky, facing left, sitting upright on two strong bent hind legs with big webbed feet, two arms raised joyfully, all four limbs clearly visible. Compact round body with a blazing orange belly full of yellow spots. Three thick wavy skin folds with orange edges ripple along its side like sound waves, firmly part of the skin. Wide open mouth, bulging eyelids closed with passion.",
+  "hinten": "Broad violet toad from behind sitting on two strong bent hind legs, both arms raised, compact rounded rump, three thick wavy skin folds with orange edges along each side, two eye bumps on top.",
   "hoehe": 98
  }
 ]

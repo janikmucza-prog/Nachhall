@@ -482,17 +482,17 @@
  {
   "nr": 94,
   "name": "Kuller",
-  "idee": "Eine blanke Metallkugel, aus der nur eine Schnauze und ein vergessenes Bein herausschauen.",
-  "umriss": "fast perfekte Kugel mit einem abstehenden Fuß",
-  "haltung": "eingerollt auf der Seite liegend",
+  "idee": "Ein kleines Gürteltier trägt einen blank polierten Kuppelpanzer. Es ist so rund, dass es beim Laufen immer ein bisschen ins Kullern gerät.",
+  "umriss": "runder Kuppelpanzer, lange Schnauze, kurze Beine, Ringelschwanz",
+  "haltung": "tapst auf vier kurzen Beinen nach links, Kopf neugierig vorn",
   "farben": [
    "#8FC3E6",
    "#E8834A",
    "#FFFFFF",
    "#4A6FA5"
   ],
-  "vorn": "small armadillo creature rolled up into an almost perfect shiny metal ball, facing left, overlapping polished light blue steel bands with white reflections and copper orange edges, a narrow gap in front showing a long pink snout and one shy eye peeking out, one little clawed foot forgotten outside the ball and sticking up, thin segmented tail tip poking out below",
-  "hinten": "almost perfect shiny light blue metal ball with thin copper orange rings running around it, one tiny pink foot sticking out at the bottom",
+  "vorn": "small chubby armadillo creature toddling to the left on four short pink legs, all four clearly visible with little grey claws. A high rounded dome shell of overlapping polished light blue steel plates with copper orange edges covers its back, bright white reflections on top. Its whole head stretches out in front, with a long pink snout, two upright rounded ears, big shy dark eyes and a small smile. Segmented light blue tail with copper bands behind.",
+  "hinten": "high rounded dome of overlapping polished light blue steel plates with copper orange edges, two rounded pink ears peeking over the top, short pink legs below, segmented light blue tail in the foreground",
   "hoehe": 56
  },
  {
@@ -754,17 +754,17 @@
  {
   "nr": 111,
   "name": "Zwack",
-  "idee": "Ein Krabbenkind, das auf Zehenspitzen seitwärts trippelt und seine ungleichen Scheren noch gar nicht im Griff hat.",
-  "umriss": "runde Bohne mit Stielaugen und zwei ungleichen Scheren",
-  "haltung": "seitwärts trippelnd auf den Beinspitzen",
+  "idee": "Ein Krabbenkind trippelt auf Zehenspitzen seitwärts. Seine eine Schere ist schon riesig, die andere noch winzig.",
+  "umriss": "runde Krabbe mit zwei ungleichen Scheren",
+  "haltung": "auf sechs spitzen Beinen nach links trippelnd",
   "farben": [
    "#1FA8A0",
    "#FF7E86",
    "#FFF0D5",
    "#0F6E7A"
   ],
-  "vorn": "small round crab creature tiptoeing sideways to the left on six pointed legs, bean shaped teal shell with cream speckles, one tiny claw and one coral pink claw that is a bit too big and drags its arm down, two long eye stalks bending in different directions, cream belly, bubbles at the mouth, baffled raised eyebrow look, small crooked mouth",
-  "hinten": "round domed teal crab shell with cream speckles, several short pointed teal legs, two long thin eye stalks, one large coral pink claw visible at the side",
+  "vorn": "a small round crab creature tiptoeing to the left on six pointed teal legs, three on each side, all neatly spread. Smooth domed teal shell with cream speckles, cream front with one small crooked smile. Exactly two eyes in total, large and round, sitting on top of two short thick stalks above the shell. Two coral pink claws raised at both sides, the left one big and rounded, the right one tiny. Baffled cheerful look.",
+  "hinten": "round domed teal crab shell with cream speckles from behind, six pointed teal legs, one big and one tiny coral pink claw at the sides, two short eye stalks on top",
   "hoehe": 58
  },
  {
@@ -818,17 +818,17 @@
  {
   "nr": 115,
   "name": "Quallux",
-  "idee": "Der Lichtkern ist in die endlos langen Fäden gewandert, die wie Leuchtschnüre hinter dem kleinen Schirm tanzen.",
+  "idee": "Der Lichtkern der Qualle ist in ihre endlos langen Fäden gewandert. Sie tanzen wie Leuchtschnüre hinter dem kleinen Schirm her.",
   "umriss": "kleiner Schirm mit sehr langen geschwungenen Fäden",
-  "haltung": "waagerecht in der Strömung treibend",
+  "haltung": "schwebt schräg nach links, Fäden wehen nach rechts",
   "farben": [
    "#C07AE6",
    "#BFEF3A",
    "#FFFFFF",
    "#8636B8"
   ],
-  "vorn": "slim jellyfish creature drifting sideways to the left, bell tilted forward and stretched long like a pointed cap, translucent violet with white frilled rim, eight extremely long thin tentacles streaming to the right in dancing loops, small lime yellow lights strung along every tentacle like beads, two twisted white ribbon arms, sleepy slanted eyes low on the bell, playful smirk",
-  "hinten": "slim violet jellyfish, long pointed cap shaped bell with white frilled rim, long thin violet tentacles trailing behind with tiny pale yellow lights",
+  "vorn": "slim jellyfish creature drifting to the left, smooth violet bell tilted forward and stretched like a pointed cap, white frilled rim. A large clear face fills the front of the bell, with two big open lime yellow eyes with dark pupils, rosy cheeks and a wide playful smile. Eight very long thin violet tentacles stream to the right in dancing curves, small glowing lime yellow lights set along each one, soft white shine on the bell.",
+  "hinten": "slim violet jellyfish from behind, long pointed cap shaped bell with white frilled rim, eight long thin tentacles streaming away in dancing curves with small glowing lime yellow lights",
   "hoehe": 90
  },
  {
