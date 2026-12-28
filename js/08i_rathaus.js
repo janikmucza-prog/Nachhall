@@ -1,4 +1,4 @@
 'use strict';
 // ===================================================================
-// NACHHALL  -  Halle in Fundhafen und der Rat der Hüter
+// NACHHALL  -  Rathaus von Großwinden: Ereignisse. Der Raum steht in js/05e_rathaus.js
 // ===================================================================

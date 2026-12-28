@@ -313,9 +313,16 @@
     async moeweLotte() {
       if (fl('zeichen_kueste')) { await rede(['Von hier unten sieht man die Decke am besten. Sie ist die Wand. Man gewöhnt sich an alles, außer an Suppe.'], LOTTE); if (!(await frage('Willst du zum Leck zurück? Ich kenne eine Abkürzung durchs Bullauge.', LOTTE))) return; for (let i = 1; i <= 12; i++) { W.fade = i; await pause(1); } ladeKarte(ID, 16, 14, 1); W.fade = 12; ton(45, 0.35, 'sine', 0.1); return sag('Rutsch, platsch, da. Lotte winkt vom Bug herüber. Du bist nur ein bisschen nass.'); }
       await rede(['Lotte Lenz, Hüterin der Flut und Kapitänin von allem, was hier schräg steht.', 'Möwe Eins bis Sechs sind untergegangen. Die Sieben ist nur umgefallen. Bei uns heißt das Fortschritt.', 'Du hast Gerda, Kurt und Erna überzeugt. Mich überzeugt nur eine ordentliche Welle. Leinen los!'], LOTTE);
-      const sieg = await kampf(mon(['Nesselkron', 37], ['Teichlord', 37], ['Haifürst', 38], ['Brandungar', 39]), { name: 'Hüterin Lotte Lenz', geld: 3900, lied: 'halle' }); if (!sieg) return;
+      const sieg = await kampf(hallenTeam(38, [['Nesselkron', -1], ['Teichlord', -1], ['Krakonos', 0], ['Haifürst', 0], ['Brandungar', 1]]), { name: 'Hüterin Lotte Lenz', geld: 3900, lied: 'halle' }); if (!sieg) return;
       await rede(['Ha! Jetzt stehe ich im Regen. Drinnen. Das hat seit dem Umfallen niemand mehr geschafft.'], LOTTE); await verleiheZeichen('zeichen_kueste', 'Wellenzeichen');
       await rede(['Es klappert, wenn Regen kommt. Leider immer erst kurz danach.', 'Merk dir: Wasser drängelt nie. Es wartet, bis eine Lücke da ist, und dann ist es schon drüben.', 'Sprich mich an, wenn du zurück willst. Ich kenne eine Abkürzung durchs Bullauge.'], LOTTE);
     },
   });
 }
+// Anmeldung der Halle: Menü, Tagebuch, Karte und Rat der Hüter zählen sie damit von allein mit
+ZEICHEN.push({ name: 'Wellenzeichen', biotop: 'Splitterküste', bild: 'welle', wer: 'Lotte Lenz', look: 'lottelenz', ort: 'Fundhafen', karte: 'fundhafen', wo: 'Draußen im Watt vor Fundhafen liegt die Möwe Sieben auf der Seite. Das Segelboot am Steg fährt hin. Drinnen wartet Lotte Lenz.', ratText: 'Alles steht hier gerade. Furchtbar. Ich habe mir einen Stein unter den linken Schuh gelegt.' });
+ABZEICHEN.welle = () => {                            // Wellenzeichen: ein Bullauge, halb voll, darin eine Welle, die gerade kippt
+  const m = mal(30, 32, 8); m.el(14.5, 16, 13.4, 13.8, '#6a4418'); m.el(14, 15.4, 12.8, 13, '#d89c40'); m.el(13.2, 14.6, 11.4, 11.6, '#ffe09a'); m.el(14.5, 16, 10.4, 10.8, '#123a58'); m.el(14.5, 15, 9.6, 9, '#8ed0ea'); m.el(11, 11, 4, 2.6, '#d8f4ff');
+  for (let y = 12; y < 26; y++) for (let x = 4; x < 26; x++) { const a = (x + 0.5 - 14.5) / 9.8, b = (y + 0.5 - 16) / 10.2; if (a * a + b * b > 1) continue; const o = 19 - Math.pow(Math.max(0, 1 - Math.abs(x - 15) / 9), 1.6) * 7; if (y < o) continue; m.re(x, y, 1, 1, y < o + 1.4 ? '#f4ffff' : y < o + 4 ? '#5cc4d8' : (x + y) % 5 === 0 ? '#3a94c0' : '#2470a4'); }
+  m.el(18.6, 15.2, 3, 2.6, '#8ed0ea'); m.li(15, 12, 20, 12, '#f4ffff'); m.re(20, 13, 2, 2, '#f4ffff'); m.re(22, 15, 1, 2, '#d8f4ff'); for (const [x, y] of [[14, 1.6], [14, 28], [1.4, 15], [26, 15]]) m.re(x, y, 2, 2, '#8a5a1c'); return umriss(m.c, '#2a1a20');
+};

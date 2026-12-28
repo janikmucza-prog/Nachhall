@@ -27,10 +27,28 @@ function trainerKampf(f, gesehen) {
 // Eine Kreatur erinnert sich an eine Attacke. Bei vier Attacken fragt das Spiel, welche weichen soll.
 async function lerneAttacke(k, id) {
   const a = ATTACKEN[id]; if (!a || k.att.some(x => x.id === id)) return false; merkeAttacke(k, id);
-  if (k.att.length < 4) { k.att.push({ id, e: a.einsaetze }); ton(79, 0.2, 'square', 0.05); await sag(wesenName(k) + ' erinnert sich an ' + a.name + '!'); return true; }
-  if (!(await frage(wesenName(k) + ' könnte sich an ' + a.name + ' erinnern, hat aber schon vier Attacken. Eine austauschen?'))) return false;
-  const i = await wahl(k.att.map(x => ATTACKEN[x.id].name), { x: 120, y: 60, w: 116, titel: 'Welche austauschen?' }); if (i < 0) return false;
-  const alt = ATTACKEN[k.att[i].id].name; merkeAttacke(k, k.att[i].id); k.att[i] = { id, e: a.einsaetze }; await sag(wesenName(k) + ' legt ' + alt + ' beiseite und nutzt jetzt ' + a.name + '. Im Team kannst du jederzeit tauschen.'); return true;
+  if (k.att.length < 4) { k.att.push({ id, e: a.einsaetze }); ton(79, 0.2, 'square', 0.05); await sag(wesenName(k) + ' erinnert sich an ' + a.name + '! ' + TYP_NAME[a.typ] + ', ' + (a.staerke ? 'Stärke ' + a.staerke : 'ohne Schaden') + '.'); return true; }
+  ton(79, 0.2, 'square', 0.05); await sag(wesenName(k) + ' könnte sich an ' + a.name + ' erinnern, hat aber schon vier Attacken. Vergleich sie und such dir aus, welche gehen darf.');
+  const i = await vergleichAttacke(k, id); if (i < 0 || i > 3) { await sag(wesenName(k) + ' behält seine Attacken. ' + a.name + ' vergisst es nicht: Im Team kannst du jederzeit tauschen.'); return false; }
+  const alt = ATTACKEN[k.att[i].id].name; setzeAttacke(k, i, id); await sag(wesenName(k) + ' legt ' + alt + ' beiseite und nutzt jetzt ' + a.name + '. Im Team kannst du jederzeit tauschen.'); return true;
+}
+// Neue Attacke oben, die ausgewaehlte alte darunter. Gruen ist besser, Rot schlechter als die andere
+function vergleichAttacke(k, id) {
+  let i = 0; const N = ATTACKEN[id], w = WESEN[k.nr], z = k.att.length + 1;
+  const karte = (A, B, y, h, kopf) => {
+    mb(pergament(280, h * 2, 81 + (y >> 5)), 98, y); tx(kopf, 232, y + 4, { a: 'right', g: 6, c: '#b0402e' }); mb(typMuenze(A.typ), 103, y + 5); tx(passend(A.name, 84, 8), 115, y + 3, { fett: true, c: TINTE }); const eigen = A.staerke && A.typ !== 'schlicht' && (A.typ === w.t1 || A.typ === w.t2); tx(TYP_NAME[A.typ] + ', ' + (A.art === 'zustand' ? 'Zustand' : A.art === 'koerperlich' ? 'körperlich' : 'speziell') + (eigen ? ', eigener Typ +50 %' : ''), 104, y + 14, { g: 6, c: TINTE2 });
+    [['Stärke', A.staerke || 0, B && (B.staerke || 0), A.staerke || 'keine'], ['Genau', A.genauigkeit || 101, B && (B.genauigkeit || 101), A.genauigkeit || 'immer'], ['Einsätze', A.einsaetze, B && B.einsaetze, A.einsaetze]].forEach((v, q) => { const x = 104 + q * 43; tx(v[0], x, y + 23, { g: 6, c: TINTE2 }); tx(String(v[3]), x, y + 30, { g: 9, fett: true, c: B && v[1] > v[2] ? '#2e8a3c' : B && v[1] < v[2] ? '#b83a2c' : TINTE }); }); strich(104, y + 42, 126); { const T7 = umbruch(attackenText(A), 126, 7), g = T7.length > 3 ? 6 : 7, zh = g + 2; (g === 7 ? T7 : umbruch(attackenText(A), 126, 6)).slice(0, Math.floor((h - 46) / zh)).forEach((t, q) => tx(t, 104, y + 44 + q * zh, { g, c: TINTE })); }
+  };
+  return fenster({
+    merk: 'vergleich', zeiger() { return i; },
+    zeichne() {
+      mb(holzGrund(2), 0, 0); mt(passend(wesenName(k), 88, 8), 6, 4, { fett: true }); mt('Welche darf gehen?', 6, 16, { g: 6.5, c: '#e4caa2' });
+      for (let q = 0; q < z; q++) { const y = 27 + q * 26, A = q < z - 1 && ATTACKEN[k.att[q].id]; mb(holzTafel(180, 48, q === i, q), 4, y); if (A) { mb(typMuenze(A.typ), 8, y + 8); mt(passend(A.name, 68, 7), 20, y + 3, { g: 7, c: q === i ? '#fff6d8' : '#e4caa2' }); mt(A.staerke ? 'Stärke ' + A.staerke : 'Zustand', 20, y + 13, { g: 6, c: '#d8bc94' }); } else mt('Keine, so lassen', 49, y + 8, { a: 'center', g: 7, c: q === i ? '#fff6d8' : '#e4caa2' }); if (q === i) goldRahmen(4, y, 90, 24); }
+      const A = i < z - 1 && ATTACKEN[k.att[i].id]; karte(N, A, 3, 76, 'neu'); if (A) karte(A, N, 81, 76, 'bisher'); else { mb(pergament(280, 152, 82), 98, 81); umbruch(wesenName(k) + ' behält alle vier Attacken. ' + N.name + ' bleibt im Gedächtnis: Im Menü unter Team kannst du später noch tauschen.', 126, 7).forEach((t, q) => tx(t, 104, 88 + q * 10, { g: 7, c: TINTE })); }
+    },
+    tipp(px, py) { const q = Math.floor((py - 27) / 26); if (px > 96 || q < 0 || q >= z) return; klick(); if (q === i) return this.fertig(i); i = q; },
+    taste(t) { if (t === 'up') i = (i + z - 1) % z; else if (t === 'down') i = (i + 1) % z; else if (t === 'a') { klick(); return this.fertig(i); } else if (t === 'b') { i = z - 1; } else return; ton(76, 0.03, 'square', 0.03); },
+  });
 }
 const ANIM_DAUER = (a) => a.art === 'zustand' ? 30 : a.staerke <= 45 ? 22 : a.staerke <= 70 ? 32 : a.staerke <= 95 ? 43 : 62;
 
@@ -224,7 +242,7 @@ async function kampf(gegner, o) {
         await melde(wesenName(k) + ' ist gebunden. Das Versprechen gilt.');
         const neu = !SP.gebunden[k.nr]; SP.gebunden[k.nr] = 1; SP.gesehen[k.nr] = 1;
         if (neu) await melde('Die Chronik erhält einen neuen Eintrag: ' + WESEN[k.nr].name + '.');
-        if (SP.team.length < 6) SP.team.push(k); else { SP.gehege.push(k); await melde('Dein Team ist voll. ' + wesenName(k) + ' kommt ins Gehege.'); }
+        if (SP.team.length < 6) SP.team.push(k); else { SP.gehege.push(k); await melde('Dein Team ist voll. ' + wesenName(k) + ' kommt ins Gehege. Du findest es im Menü unter Team.'); }
         ergebnis = 'gebunden'; break;
       }
       K.er.weg = false; K.fx = null; await melde(['Das Siegel hält nicht.', 'Fast! Es hat kurz gewackelt.', 'Beinahe gebunden!', 'So knapp!'][Math.min(3, wackel)]);
@@ -263,12 +281,13 @@ async function kampf(gegner, o) {
   // ---- Ende ----
   if (ergebnis === 'sieg') {
     lied('sieg');
-    if (!o.wild) { await melde('Du hast ' + o.name + ' besiegt!'); if (o.geld) { SP.geld += o.geld; await melde('Du erhältst ' + o.geld + ' Münzen.'); } }
+    if (!o.wild) { await melde('Du hast ' + o.name + ' besiegt!'); if (o.geld) { SP.geld += o.geld; await melde('Du erhältst ' + o.geld + ' Marken.'); } }
   }
+  if (ergebnis === 'sieg' || ergebnis === 'gebunden') for (const k of teil) if (k.kp > 0) k.vertraut = Math.min(255, k.vertraut + 1);      // gemeinsam gewonnen schweisst zusammen
   if (ergebnis === 'sieg' || ergebnis === 'gebunden' || ergebnis === 'flucht' || ergebnis === 'vertrieben') for (const k of SP.team) await pruefeEntwicklung(k);
   if (ergebnis === 'niederlage' && !o.ohneStrafe) {
     const ab = Math.floor(SP.geld * 0.1); SP.geld -= ab;
-    await melde('Dein Team kann nicht mehr. Du verlierst ' + ab + ' Münzen und eilst zum letzten Rasthaus.');
+    await melde('Dein Team kann nicht mehr. Du verlierst ' + ab + ' Marken und eilst zum letzten Rasthaus.');
     K = null; heileTeam(); ladeKarte(SP.rast.karte, SP.rast.x, SP.rast.y, 0); return false;
   }
   for (const k of SP.team) if (k.zustand && ['furcht', 'umrankt', 'droehnen', 'geblendet'].includes(k.zustand.art)) k.zustand = null;
@@ -340,13 +359,16 @@ function entwicklungsSzene(alt, neu, glanz) {
 async function pruefeEntwicklung(k) {
   const e = WESEN[k.nr].evo; if (!e || k.kp <= 0) return;
   const ok = e.art === 'level' ? k.lv >= e.lv : e.art === 'nacht' ? k.lv >= e.lv && nacht() : e.art === 'tag' ? k.lv >= e.lv && !nacht() : e.art === 'vertraut' ? k.vertraut >= 160 && k.lv >= 12 : false;
-  if (!ok || k.keinEvo === k.lv) return;
+  if (!ok || k.keinEvo === k.lv) return; return entwickle(k);
+}
+async function entwickle(k) {
+  const e = WESEN[k.nr].evo;
   await sag('Was ist das? ' + wesenName(k) + ' erinnert sich an eine ältere Gestalt…');
   const alt = k.nr, neu = e.zu, abbruch = await entwicklungsSzene(alt, neu, k.glanz);
-  if (abbruch) { k.keinEvo = k.lv; return sag(wesenName(k) + ' schüttelt sich und bleibt, wie es ist.'); }
+  if (abbruch) { k.keinEvo = k.lv; await sag(wesenName(k) + ' schüttelt sich und bleibt, wie es ist.'); return false; }
   const altName = wesenName(k), vor = maxKP(k); k.nr = neu; k.kp += maxKP(k) - vor; SP.gesehen[neu] = 1; SP.gebunden[neu] = 1;
   await sag(altName + ' ist jetzt ' + WESEN[neu].name + '!');
-  const bes = entwicklungsAttacke(WESEN[neu]); if (bes) await lerneAttacke(k, bes);       // jede Entwicklung bringt eine Attacke, die es nur auf diesem Weg gibt
+  const bes = entwicklungsAttacke(WESEN[neu]); if (bes) await lerneAttacke(k, bes); return true;       // jede Entwicklung bringt eine Attacke, die es nur auf diesem Weg gibt
 }
 
 // ---------- Anzeige des Kampfes mit Animationen aus dem Baukasten ----------

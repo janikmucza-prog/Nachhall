@@ -248,7 +248,7 @@
 
   // ---------- Ereignisse ----------
   const TON = [50, 57, 62, 65], AN = ['Fump! Der grüne Ofen brennt. Rundherum gluckst es.', 'Fump! Der weiße Ofen brennt. Das Eis zieht sich beleidigt zurück.', 'Fump! Der rote Ofen brennt. Es riecht nach heißem Handschuh.', 'Fump! Der goldene Ofen brennt.'], AUS = ['Zisch. Ofen aus. Es friert sofort wieder zu.', 'Zisch. Ofen aus. Das Eis kommt zurück und grinst.', 'Zisch. Ofen aus. Alles wieder glatt.', 'Zisch. Ofen aus.'];
-  const DINGTEXT = [['Ein Eiszapfen, der von unten wächst. Er hat das Konzept nicht verstanden und ist trotzdem etwas geworden.'], ['Eine abgebrochene Orgelpfeife. Du klopfst. Sie sagt: „Fis.“ Mehr hat sie nie gesagt.'], ['Eine Pauke, randvoll mit Schnee. Beim Draufhauen macht sie „pff“.'], ['Ein Schneemann mit Taktstock. Er dirigiert seit Jahren, und niemand spielt. Er hält es für eine sehr lange Pause.'], ['Ein Notenpult, gefroren mitten im Umblättern. Auf dem Blatt steht: „Hier bitte warten.“'], ['Eiskristalle. Wenn man dagegen haucht, klingen sie wie ein Glas, das sich entschuldigt.'], ['Ein Kontrabass steckt bis zum Bauch im Eis. Daran hängt ein Zettel: „Bin gleich zurück. Der Bassist.“ Das Papier ist vergilbt.']];
+  const DINGTEXT = [['Ein Eiszapfen, der von unten wächst. Er hat das Konzept nicht verstanden und ist trotzdem etwas geworden.'], ['Eine abgebrochene Orgelpfeife. Du klopfst. Sie sagt: „Fis.“ Mehr hat sie nie gesagt.'], ['Eine Pauke, randvoll mit Schnee. Beim Draufhauen macht sie „pff“.'], ['Ein Schneemann mit Taktstock. Er dirigiert seit Jahren, und niemand spielt. Er hält es für eine sehr lange Pause.'], ['Ein Notenpult, gefroren mitten im Umblättern. Auf dem Blatt steht: „Hier bitte warten.“'], ['Eiskristalle. Wenn man dagegen haucht, klingen sie wie ein Glas, das sich entschuldigt.'], ['Ein Kontrabass steckt bis zum Bauch im Eis. Daran hängt ein Zettel: „Bitte nicht nachstimmen. Er meint das so.“']];
   Object.assign(EREIGNIS, {
     async hfOfen(x, y) {
       const n = PL.oefen.findIndex(o => o[0] === x && o[1] === y), k = W.karte, flag = 'hf_ofen' + (n + 1); if (n < 0) return;
@@ -263,12 +263,14 @@
     async hfPfeife(x) { const wach = an(x < 6 ? 0 : 1) || SP.flags.zeichen_frost; ton(wach ? 45 + (x % 5) * 3 : 80, wach ? 1.2 : 0.1, 'square', wach ? 0.05 : 0.02); await sag(wach ? 'Die Pfeife ist lauwarm und summt vor sich hin. Sie probt.' : 'Pfeifen aus Eiszapfen, so dick wie Regentonnen. In jeder steckt noch ein halber Ton.'); },
     async hfTasten() { await sag('Tasten aus Eis. Auf einem Schild steht: „Nur mit Handschuhen üben. Nach dem Üben Finger zählen.“'); },
     async hfZapf() {
-      const Z = 'Kantor Zapf'; if (fl('zeichen_frost')) return rede(['Die Leute sind nach Hause gegangen. Nach elf Jahren. Einer hat gefragt, ob es eine Zugabe gibt.', 'Die Öfen lasse ich an. Oder aus. Ich höre dir einfach gern beim Rutschen zu.'], Z);
+      const Z = 'Kantor Zapf'; if (fl('zeichen_frost')) return rede(['Die Leute sind nach Hause gegangen. Ein wenig steif. Einer hat gefragt, ob es eine Zugabe gibt.', 'Die Öfen lasse ich an. Oder aus. Ich höre dir einfach gern beim Rutschen zu.'], Z);
       await rede(['Psst! Hörst du das? Genau. Nichts. Vor elf Jahren ist die Orgel eingefroren. Mitten im Lied, einen Ton vor dem Schluss.', 'Die halbe Stadt hielt den Atem an. Ein paar sitzen noch da, unter dem Schnee. Sehr höfliches Publikum.', 'Ich bin Zapf, Kantor und Hüter von Hohenfrost. Mir fehlt genau ein Ton. Vielleicht steckt er in dir. Lass hören!'], Z);
-      const sieg = await kampf(mon(['Walrox', 28], ['Frostkern', 29], ['Eisfrack', 30], ['Orgelwind', 31]), { name: 'Hüter Zapf', geld: 2700, lied: 'halle' }); if (!sieg) return;
+      const sieg = await kampf(hallenTeam(30, [['Walrox', -2], ['Frostkern', -1], ['Eisfrack', 0], ['Orgelwind', 1]]), { name: 'Hüter Zapf', geld: 2700, lied: 'halle' }); if (!sieg) return;
       await rede('Warte. Nicht bewegen. Da. DA ist er!', Z); W.hfGlanz = 150; ruettle(60, 0.03); for (const t of [38, 50, 57, 62, 66, 69, 74]) { ton(t, 3.2, 'square', 0.04); ton(t, 3.2, 'triangle', 0.05); await pause(7); } await pause(90);
       await verleiheZeichen('zeichen_frost', 'Reifzeichen'); W.karte.musik = 'frostorgel2'; W.karte.neu = true; lied('frostorgel2');
-      await rede(['Das war er. Der Schlusston. Elf Jahre habe ich darauf gewartet, und er war ein bisschen zu tief.', 'Weißt du, was auf dem Notenblatt steht? Kein Name. Nur: „Für drei, die schlafen. Bitte nicht zu laut.“', 'Ich dachte immer, damit sind die Leute in der letzten Reihe gemeint.'], Z);
+      await rede(['Das war er. Der Schlusston. So lange habe ich darauf gewartet, und er war ein bisschen zu tief.', 'Weißt du, was auf dem Notenblatt steht? Kein Name. Nur: „Für drei, die schlafen. Bitte nicht zu laut.“', 'Ich dachte immer, damit sind die Leute in der letzten Reihe gemeint.'], Z);
     },
   });
 }
+// Anmeldung der Halle: Menü, Tagebuch, Karte und Rat der Hüter zählen sie damit von allein mit
+ZEICHEN.push({ name: 'Reifzeichen', biotop: 'Frostkamm', bild: 'frost', wer: 'Kantor Zapf', look: 'hf_zapf', ort: 'Hohenfrost', karte: 'hohenfrost', wo: 'In Hohenfrost steht eine Orgel aus Eis. Kantor Zapf fehlt noch genau ein Ton.', ratText: 'Das Feuer brummt ein tiefes D. Ich setze mich lieber nicht zu nah heran. Meine Orgel mag das nicht.' });

@@ -6,7 +6,7 @@ Karten, Wesen und Leute stehen in `js/05d_gebiete.js`, Bilder, Stimmung und Erei
 - Nebelmoor: Irrweg (Laternenrätsel), Stelzenried, Schilfsee. Zugang über das Südtor von Blätterdach, sobald das Wimmelzeichen da ist.
 - Nebelmoor, zweiter Teil: Altried, Torfstich, Moorlager und der Glockenturm. Aufbau aller Biotope: `docs/biotope.md`.
 - Stufenland, Tieflicht und Splitterküste stehen in `js/05a_biotope.js`, `js/08d_biotop_bild.js` und `js/08e_biotope.js`.
-- Die Level im Nebelmoor (11 bis 18) passen zum heutigen Stand mit einer Halle. Im Konzept folgt es erst nach acht Hallen. Kommen die Hallen 2 bis 8 dazu, müssen die Level dort steigen.
+- Die Level im Nebelmoor (11 bis 18) passen zu den ersten drei bis vier Hallen. Alle Hallen und Meister stehen in `docs/hallen.md`.
 - Tore in Groks Karten werden beim Laden an einer freien, erreichbaren Stelle in den Rand geschnitten. `node tools/kartentest.js` meldet, wenn das nach einer Kartenänderung nicht mehr geht.
 
 ## Update-Leiste
@@ -15,7 +15,7 @@ Vor jedem Hochladen `node tools/version.js` aufrufen. Das erhöht die Nummer in 
 
 ## Wegkunst Schneise
 
-Im Konzept kommt sie mit dem zweiten Zeichen. Solange es nur eine Halle gibt, schaltet Immes Zeichen sie frei (`WEGKUENSTE` in `js/06b_menue.js`).
+Immes Zeichen schaltet sie frei. Alle Wegkünste stehen in `docs/hallen.md`.
 
 ## Entwicklungsstufen
 

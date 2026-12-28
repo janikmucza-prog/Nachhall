@@ -104,7 +104,7 @@
         SP.flags.sandTrug = 1; const g = W.fig.find(q => q.id === 'trugspieglinde'); if (g) staub(g.x, g.y, 26, ['#f0dca0', '#d8b060', '#ffffff', '#a8d8e0'], 0.8); W.fig = W.fig.filter(q => q.id !== 'trugspieglinde'); await klaenge([84, 79, 74, 67], 0.2, 'sine', 5); await rede('Richtig! Nur ich stehe im Wasser. Die andere rieselt schon.', wer);
       }
       await rede([n === 0 ? 'Und keine einzige falsche Tür. Das ist unheimlich. Hast du durch den Vorhang geschaut?' : n < 6 ? n + (n === 1 ? ' falsche Tür' : ' falsche Türen') + ' auf dem Weg zu mir. Das nenne ich zielstrebig.' : n + ' falsche Türen auf dem Weg zu mir. Du hast mehr vom Haus gesehen als ich.', 'Ich bin Spieglinde, Hüterin von Tausendtor. Alles hier ist Trug. Nur der Kampf ist echt. Fangen wir an!'], wer);
-      const sieg = await kampf(mon(['Zwielicht', 38], ['Urnengeist', 38], ['Störgeist', 39], ['Sinnbild', 40], ['Prismar', 41]), { name: 'Hüterin Spieglinde', geld: 4100, lied: 'halle' }); if (!sieg) return;
+      const sieg = await kampf(hallenTeam(39, [['Zwielicht', -1], ['Urnengeist', -1], ['Störgeist', 0], ['Sinnbild', 1], ['Prismar', 2]]), { name: 'Hüterin Spieglinde', geld: 4100, lied: 'halle' }); if (!sieg) return;
       await verleiheZeichen('zeichen_sand', 'Trugzeichen'); await rede(['Verloren! Ich habe es kommen sehen. Leider spiegelverkehrt.', 'Weißt du, warum es dieses Haus gibt? Auf keiner Karte steht Tausendtor. Also bauen wir Türen für alle, die uns trotzdem finden.'], wer);
       for (const [x, y] of S.hinten) W.karte.z[y][x] = '_'; W.karte.neu = true; ruettle(20, 0.03); await sag('Hinter ihr schwingt der große Sonnenspiegel auf. Dahinter ist ein kurzer Gang in den Vorraum. Ausnahmsweise eine echte Tür.');
     },
@@ -426,3 +426,5 @@
   }
   { const alt = kampfHintergrund; kampfHintergrund = function (n) { return modus !== 'titel' && W && W.karte && W.karte.id === ID ? merk('kampf', flurBild) : alt(n); }; }
 }
+// Anmeldung der Halle: Menü, Tagebuch, Karte und Rat der Hüter zählen sie damit von allein mit
+ZEICHEN.push({ name: 'Trugzeichen', biotop: 'Flimmersand', bild: 'sand', wer: 'Spieglinde', look: 'spieglinde', ort: 'Tausendtor', karte: 'tausendtor', wo: 'In Tausendtor steht ein Haus voller falscher Türen. Hinter einer echten wartet Spieglinde. Oder jemand, der ihr sehr ähnlich sieht.', ratText: 'Ich bin die Echte. Die andere passt zu Hause auf die Türen auf. Oder umgekehrt.' });

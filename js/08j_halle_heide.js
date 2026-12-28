@@ -340,7 +340,7 @@ Object.assign(LOOK, { wieke: { haar: '#e8c070', hemd: '#4a94b8', hose: '#f0e4c8'
   EREIGNIS.wieke = async function () {
     if (fl('zeichen_heide')) return rede(['Na, Gegenwind? Du gehst jetzt anders. So, als käme er von hinten.', 'Der vierte Flügel? Den reparieren wir nächste Woche. Das sagen wir seit elf Jahren.'], 'Wieke Flaute');
     await rede(['Pst. Hörst du? Nichts. Genau das macht mir Sorgen.', 'Ich bin Wieke Flaute, Hüterin von Großwinden. Die Flügel drehen sich, aber der Wind hat vergessen, wie er klingt.', 'Unten hast du den Weg gedreht. Hier oben dreht der Weg dich. Halt dich fest!'], 'Wieke Flaute');
-    const sieg = await kampf(mon(['Wusch', 15], ['Pusteblum', 15], ['Sprungohr', 16], ['Federik', 17]), { name: 'Hüterin Wieke', geld: 1300, lied: 'halle' }); if (!sieg) return;
+    const sieg = await kampf(hallenTeam(16, [['Wusch', 0], ['Pusteblum', 0], ['Sprungohr', 1], ['Federik', 2]]), { name: 'Hüterin Wieke', geld: 1300, lied: 'halle' }); if (!sieg) return;
     await rede(['Hui. Das war kein Lüftchen.', 'Warte. Die Harfe! Sie klingt wieder! Ganz leise, aber sie klingt.'], 'Wieke Flaute'); await klaenge([62, 69, 74, 78, 81], 0.6, 'sine', 7);
     await verleiheZeichen('zeichen_heide', 'Böenzeichen');
     await rede(['Das Böenzeichen gehört dir. Steck es gut fest, es will ständig weg.', 'Der Rückweg ist einfach. Ich lasse die Flügel gerade stehen, sobald du die Mühle wieder betrittst.'], 'Wieke Flaute');
@@ -360,3 +360,5 @@ Object.assign(LOOK, { wieke: { haar: '#e8c070', hemd: '#4a94b8', hose: '#f0e4c8'
     if (mehl && !UI.length) { const D = lauf(); if (D) scheibe(W.s.px + 8 - kx / 2 > 120 ? 40 : 200, 38, 30, D.w); else scheibe(219, 20, 15, stand() * Math.PI / 4); }
   };
 }
+// Anmeldung der Halle: Menü, Tagebuch, Karte und Rat der Hüter zählen sie damit von allein mit
+ZEICHEN.push({ name: 'Böenzeichen', biotop: 'Goldheide', bild: 'heide', wer: 'Wieke Flaute', look: 'wieke', ort: 'Großwinden', karte: 'grosswinden', wo: 'In Großwinden dreht sich die große Mühle. Ganz oben wartet Wieke Flaute auf Wind.', ratText: 'Hier oben ist endlich Gegenwind. Ich habe meinen Hut an dir festgebunden. Stört dich nicht, oder?' });

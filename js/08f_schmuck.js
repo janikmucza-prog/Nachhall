@@ -59,7 +59,7 @@ const AUFWASSER = {
 };
 function schmuecke(c, k) {                            // kleine Dinge fest in den Boden malen
   const r = STREU[bioVon(k)] ? bioVon(k) : 'gruen', L = STREU[r], N = AUFWASSER[r] || [], X = c.getContext('2d'), at = (x, y) => (k.z[y] || [])[x], belegt = new Set(); X.imageSmoothingEnabled = false; if (k.titel === 'Blätterdach' || k.innen) return;
-  for (const e of (k.extras || []).concat(k.figuren || [])) for (let a = -1; a < 2; a++) for (let b = -1; b < 2; b++) belegt.add((e.x + a) + ',' + (e.y + b)); for (const t of k.tore || []) belegt.add(t[0] + ',' + t[1]); if (k.strom) for (const q in k.strom) belegt.add(q); if (k.schalter) for (const g of k.schalter.felder) for (const [x, y] of g) belegt.add(x + ',' + y);
+  for (const e of (k.extras || []).concat((k.figuren || []).filter(f => !f.raeumtNicht))) for (let a = -1; a < 2; a++) for (let b = -1; b < 2; b++) belegt.add((e.x + a) + ',' + (e.y + b)); for (const t of k.tore || []) belegt.add(t[0] + ',' + t[1]); if (k.strom) for (const q in k.strom) belegt.add(q); if (k.schalter) for (const g of k.schalter.felder) for (const [x, y] of g) belegt.add(x + ',' + y);
   const dicht = k.schmuckdicht || (r === 'gruen' || r === 'moor' ? 0.1 : 0.15); const letzte = [];
   for (let y = 1; y < k.h - 1; y++) for (let x = 1; x < k.w - 1; x++) {
     const f = at(x, y), h = hashI(x, y, 201); if (belegt.has(x + ',' + y)) continue;
@@ -81,7 +81,7 @@ const SCHMUCK = {                                      // [Karte]: [Bild, x, y] 
     if (k.teile && !k.neu) return k.teile; if (!k.teile && k.bodenJe && k.bodenJe[k.bodenStand]) { k.teile = { boden: k.bodenJe[k.bodenStand], dinge: [], kaesten: hausKaesten(k) }; k.neu = true; } const erst = !k.teile, t = alt(k); if (k.innen) return t; if (erst) for (const c of t.boden) schmuecke(c, k);
     const at = (x, y) => (k.z[y] || [])[x], reg = bioVon(k), stelle = (b, x, y, vor) => t.dinge.push({ extra: true, x: Math.round(x * K2), y: y * K2 + (vor === undefined ? 30 : vor), t: Math.round((y + 1) * K2 - b.height), b });
     for (const o of t.dinge) if (o.b && !o.extra && !o.baum && !o.fenster && !o.fertigb2) { const x = Math.floor((o.x + o.b.width / 2) / K2), y = Math.round((o.t + o.b.height) / K2) - 1, f = at(x, y) === '^' ? '^' : at(x, y + 1) === '^' && o.b.height < 40 ? '^' : ''; if (f !== '^' || reg !== 'tief' || k.echo) continue; const b = k.id === 'stille' ? kissen((x * 3 + y) % 6) : hashI(x, y, 6) > 0.45 || k.id === 'kristallhalle' ? kristallGruppe((x + y) % 2) : null; if (!b) continue; const mx = o.x + o.b.width / 2, u = o.t + o.b.height; o.b = b; o.x = Math.round(mx - b.width / 2); o.t = u - b.height + 2; }
-    if (k.id === 'terrassen') { for (let y = 0; y < k.h; y++) for (let x = 0; x < k.w; x++) if (at(x, y) === 'k') stelle(teeReihe((x * 3 + y) % 5), x - 0.06, y); }
+    if (k.id === 'terrassen') { for (let y = 0; y < k.h; y++) for (let x = 0; x < k.w; x++) if (at(x, y) === 'k' && !(k.extras || []).some(e => e.x === x && e.y === y)) stelle(teeReihe((x * 3 + y) % 5), x - 0.06, y); }
     else for (const [b, x, y] of SCHMUCK[k.id] || []) stelle(b(), x, y);
     return t;
   };

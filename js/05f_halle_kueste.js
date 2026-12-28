@@ -5,7 +5,7 @@
 // Der Plan kennt vier Bodenhoehen und zwei Bruecken. Daraus entstehen die Karte und ihr Schalter "moewe_pegel" (0 halb, 1 voll, 2 leer):
 //   _ immer trocken   b trocken bei leer und halb   a trocken nur bei leer   ~ immer nass   o Faesser, tragen bei halb   p Floss, traegt bei voll (wenn es losgebunden ist)
 //   x fest, X fest und steht im tiefen Teil
-// Bild, Pumpen und Hueterin: js/08j_halle_kueste.js
+// Bild, Pumpen und Hueterin: js/08j_halle_kueste.js. Hin kommt man mit dem Segelboot am Steg von Fundhafen (ringboot in js/08e_biotope.js), zurueck ueber die Matten (aus)
 // ===================================================================
 {
   const plan = [
@@ -30,7 +30,7 @@
   const kf = (team, geld, vor, nach) => ({ team, geld, vor, nach });
   Object.assign(INNEN_MEHR, {
     halle_kueste: {
-      titel: 'Der Bauch der Möwe Sieben', innen: true, stil: 'moewe', musik: 'halle', plan, z,
+      titel: 'Der Bauch der Möwe Sieben', innen: true, aus: ['fundhafen', 31, 19], boot: 'ringboot', stil: 'moewe', musik: 'halle', plan, z,
       schalter: { flag: 'moewe_pegel', auf: '_', zu: '~', zustand: [[1, 2], [3], [0, 1]], felder },
       schildtext: ['PUMPENORDNUNG der Möwe Sieben'],
       marken: {

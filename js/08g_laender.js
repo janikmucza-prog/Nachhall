@@ -1,7 +1,8 @@
 'use strict';
 // ===================================================================
-// NACHHALL  -  Die vergessenen Laender: Spielregeln (Eis, Wuchtstoss, Kletterzug, Schwimmritt, Windritt, Leuchten), Laeden, Zeichen, Grenzschilder
-// Die Wegkuenste selbst (wer kann was, ab wie vielen Zeichen) stehen als WEGKUENSTE in js/06b_menue.js.
+// NACHHALL  -  Die vergessenen Laender: Anschluss an das Spiel. Eis, Felsbloecke, Steilwaende, Wasser, Landeplaetze, Laeden, Grenzschilder, Weltkarte
+// Die Wegkuenste selbst stehen in js/06b_menue.js und js/08g_hallen.js. Hier werden sie nur gefragt: hatKunst, werKann, kunstFehlt.
+// Angaben an der Karte: { wucht: 1 } und { kletter: 1 } als Marke, schwimm: true, landung: [x, y], keinFlug: true, % fuer Eis
 // ===================================================================
 
 // ---------- Kleine Helfer ----------
@@ -9,50 +10,30 @@ function kurzmeldung(text) { W.meldung = { text, t: 200 }; }        // Zeile am 
 function staub(x, y, n, farben, hub) {               // x, y in Feldern
   if (!W.blaetter) W.blaetter = []; for (let i = 0; i < n; i++) W.blaetter.push({ x: x * K2 + 6 + Math.random() * 20, y: y * K2 + 14 + Math.random() * 14, vx: (Math.random() - 0.5) * 2.4, vy: -(hub || 0.6) - Math.random() * 0.9, t: 16 + Math.random() * 16, c: farben[i % farben.length] });
 }
-// Fragt nach einer Wegkunst: genug Zeichen? Jemand im Team? Ja oder nein? Liefert die Kreatur oder nichts.
-async function wegkunstFrage(name, lage, frageText, auchMuede) {
-  const g = wegkunst(name), n = SP.zeichen.length;
-  if (n < g.ab) { await sag(lage + ' Dafür brauchst du die Wegkunst ' + name + '.'); await sag('Die bekommst du mit ' + zeichenFuer(g.ab) + '. ' + (n ? 'Du hast ' + (n === 1 ? 'eins' : n) + '.' : 'Du hast noch keins.') + ' Es eilt nicht.'); return null; }
-  const L = SP.team.filter(q => g.kann(WESEN[q.nr])), wer = L.find(q => q.kp > 0) || (auchMuede ? L[0] : null);
-  if (!wer) { await sag(L.length ? lage + ' ' + wesenName(L[0]) + ' könnte das, muss sich aber erst ausruhen.' : lage + ' Für ' + name + ' brauchst du jemanden mit ' + g.wer + ' im Team. Auf der Statusseite steht, wer das kann.'); return null; }
-  return (await frage(lage + ' ' + frageText(wesenName(wer)))) ? wer : null;
-}
+const NEULAND = ['heide', 'frost', 'sand', 'asche'];     // region der vier Laender
 const wegHier = (k, x, y) => (k.wege || []).find(w => w.x === x && w.y === y && !SP.flags[w.flag]);
-const zeigHelfer = (k) => ({ nr: k.nr, glanz: k.glanz, x: 0, y: 0, hoch: 0 });      // die Kreatur, die gerade eine Wegkunst zeigt, Versatz in feinen Punkten
 
-// ---------- Was fest ist: Felsbloecke, Steilwaende, Wasser unter dem Reittier ----------
-{ const alt = frei; frei = function (x, y) {
-  const k = W && W.karte; if (k && k.wege && wegHier(k, x, y)) return false;
-  return W && W.schwimmt && kachel(x, y) === '~' ? !figurBei(x, y) : alt(x, y);
-}; }
+// ---------- Felsbloecke und Steilwaende (k.wege): fest, bis die Wegkunst sie oeffnet, danach fuer immer frei ----------
+{ const alt = frei; frei = function (x, y) { const k = W && W.karte; return k && k.wege && wegHier(k, x, y) ? false : alt(x, y); }; }
 { const alt = betreten; betreten = function (id, k) {
-  if (k.wege && !k.wegeBild) { k.wegeBild = true; k.extras = k.extras || []; for (const w of k.wege) k.extras.push({ bild: w.art === 'wucht' ? 'felsblock' : 'steilwand', x: w.x, y: w.y, mitte: 16, vor: w.art === 'wucht' ? 30 : -34, flag: w.flag }); k.neu = true; }
+  if (k.wege && !k.wegeBild) { k.wegeBild = true; k.extras = k.extras || []; for (const w of k.wege) k.extras.push({ bild: w.art === 'wucht' ? 'felsblock' : 'kletterwand', x: w.x, y: w.y, mitte: 16, vor: w.art === 'wucht' ? 30 : -34, flag: w.flag }); k.neu = true; }
   if (k.wege) { const jetzt = k.wege.map(w => SP.flags[w.flag] ? 1 : 0).join(''); if (k.wegeStand !== jetzt) { k.wegeStand = jetzt; k.neu = true; } }
-  alt(id, k); leuchtenBeginnt(k);
+  alt(id, k);
 }; }
-
-// ---------- Wuchtstoss und Kletterzug ----------
 Object.assign(EREIGNIS, {
-  async wuchtfels(x, y) {
+  async wuchtfels(x, y) {                            // wie felsStoss, nur dass dahinter ein Weg liegt statt darunter eine Kleinigkeit
     const k = W.karte, w = wegHier(k, x, y); if (!w) return;
-    const wer = await wegkunstFrage('Wuchtstoß', 'Ein Felsblock. Er liegt genau da, wo du hinwillst.', n => 'Soll ' + n + ' ihn mit Wuchtstoß wegschieben?'); if (!wer) return;
-    const d = W.s.dir, dx = DX[d], dy = DY[d], rollt = frei(x + dx, y + dy) && !(k.tore || []).some(t => t[0] === x + dx && t[1] === y + dy) && !(k.taten || {})[(x + dx) + ',' + (y + dy)], h = W.helfer = zeigHelfer(wer);
-    for (let i = 0; i < 14; i++) { h.x = -dx * i * 0.8; h.y = -dy * i * 0.8; await pause(1); }                      // Anlauf
-    for (let i = 0; i < 5; i++) { h.x = -dx * 11 + dx * i * 6; h.y = -dy * 11 + dy * i * 6; await pause(1); }
-    ton(33, 0.35, 'sawtooth', 0.09); ton(45, 0.12, 'square', 0.06); ruettle(12, 0.03); staub(x, y, 8, ['#d8ccb0', '#a89a80', '#f0e8d0']);
-    SP.flags[w.flag] = 1; k.neu = true; const f = W.fels = { x: x * K2, y: y * K2, a: 1, w: 0 };
-    for (let i = 1; i <= 32; i++) { if (rollt) { f.x = (x + dx * i / 32) * K2; f.y = (y + dy * i / 32) * K2; f.w = i * 0.06 * (dx || 1); } if (i % 7 === 0) { ton(30 + i % 4, 0.16, 'sawtooth', 0.05); staub(x + (rollt ? dx * i / 32 : 0), y + (rollt ? dy * i / 32 : 0), 2, ['#d8ccb0', '#a89a80']); } if (i > 20) { f.a = (32 - i) / 12; f.tief = (i - 20) * 1.6; } await pause(1); }
-    W.fels = null; staub(x + (rollt ? dx : 0), y + (rollt ? dy : 0), 10, ['#d8ccb0', '#8a7e68', '#f0e8d0'], 1); ton(28, 0.5, 'triangle', 0.09); await pause(10); W.helfer = null;
-    await sag('Rums! ' + (rollt ? 'Der Block rollt ein Stück und versinkt beleidigt im Boden.' : 'Der Block zerfällt zu Kieseln.') + ' ' + wesenName(wer) + ' klopft sich den Staub ab. Der Weg bleibt frei.');
+    const wer = hatKunst('Wuchtstoß') && werKann('Wuchtstoß'); if (!wer) return sag(kunstFehlt('Wuchtstoß') || 'Ein Felsblock. Er liegt genau da, wo du hinwillst, und das weiß er.');
+    ton(34, 0.4, 'sawtooth', 0.08); ruettle(12, 0.02); W.staub = { x, y, t: 26 }; staub(x, y, 8, ['#d8ccb0', '#a89a80', '#f0e8d0'], 1); await pause(12);
+    SP.flags[w.flag] = 1; k.neu = true; await pause(14); await sag('Rums! ' + wesenName(wer) + ' klopft sich den Staub ab. Der Block sieht von hinten auch nicht freundlicher aus. Der Weg bleibt frei.');
   },
-  async steilwand(x, y) {
+  async kletterwand(x, y) {
     const k = W.karte, w = wegHier(k, x, y); if (!w) return;
-    const wer = await wegkunstFrage('Kletterzug', 'Eine Steilwand. Ganz oben winkt ein Grasbüschel.', n => 'Soll ' + n + ' mit Kletterzug ein Seil nach oben bringen?'); if (!wer) return;
-    const s = W.s, d = s.dir, dx = DX[d], dy = DY[d], h = W.helfer = zeigHelfer(wer); h.x = dx * 10; h.y = dy * 10;
-    for (let i = 0; i < 40; i++) { h.x = dx * (10 + i * 0.75); h.y = dy * (10 + i * 0.75); h.hoch = 6 + Math.abs(Math.sin(i / 4)) * 5; if (i % 8 === 0) { ton(55 + i / 4, 0.09, 'square', 0.04); staub(x, y, 1, ['#d8ccb0', '#a89a80']); } await pause(1); }
-    SP.flags[w.flag] = 1; k.neu = true; ton(79, 0.2, 'triangle', 0.08); await pause(14); W.helfer = null;
-    const drueben = frei(x + dx, y + dy) && !(k.tore || []).some(t => t[0] === x + dx && t[1] === y + dy) ? 2 : 1;
-    for (let n = 0; n < drueben; n++) { s.vx = s.x; s.vy = s.y; s.x += dx; s.y += dy; for (let i = 1; i <= 20; i++) { s.px = (s.vx + dx * i / 20) * TS; s.py = (s.vy + dy * i / 20) * TS; s.schritt++; if (i % 10 === 0) ton(60 + n * 5 + i / 5, 0.08, 'square', 0.04); await pause(1); } }
+    const wer = hatKunst('Kletterzug') && werKann('Kletterzug'); if (!wer) return sag(kunstFehlt('Kletterzug') || 'Eine Steilwand. Ganz oben winkt ein Grasbüschel. Du winkst zurück.');
+    if (!(await frage('Soll ' + wesenName(wer) + ' dich hinaufziehen?'))) return;
+    const s = W.s, d = s.dir, dx = DX[d], dy = DY[d]; for (let i = 0; i < 8; i++) { ton(50 + i * 3, 0.12, 'triangle', 0.06); await pause(5); }
+    SP.flags[w.flag] = 1; k.neu = true; const drueben = frei(x + dx, y + dy) && !(k.tore || []).some(t => t[0] === x + dx && t[1] === y + dy) ? 2 : 1;
+    for (let n = 0; n < drueben; n++) { s.vx = s.x; s.vy = s.y; s.x += dx; s.y += dy; for (let i = 1; i <= 20; i++) { s.px = (s.vx + dx * i / 20) * TS; s.py = (s.vy + dy * i / 20) * TS; s.schritt++; await pause(1); } }
     s.px = s.x * TS; s.py = s.y * TS; Object.assign(W.partner, { x: s.x, y: s.y, px: s.px, py: s.py }); ton(84, 0.25, 'triangle', 0.08);
     await sag('Geschafft! Das Seil bleibt hängen. ' + wesenName(wer) + ' tut so, als wäre das gar nicht hoch gewesen.');
   },
@@ -63,6 +44,15 @@ Object.assign(EREIGNIS, {
   async frostZu() { await sag('Ein vereistes Schild: „Hier ist kein Weg. Der Schnee gehört niemandem.“'); await sag('Jemand hat dazugekratzt: „Wer oben nicht stehen kann, rutscht unten weiter. Erst das Standzeichen, dann der Schnee.“'); },
   async sandZu() { await sag('Ein sandiges Schild: „Nichts zu sehen. Bitte weitersehen.“'); await sag('Dahinter flimmert es. Geh erst einmal ans Meer hinunter. Der Sand läuft nicht weg. Meistens.'); },
 });
+async function handel(waren, wer, hallo, tschuess) {    // Ladentisch: verkauft genau diese Dinge, in jeder Menge. Der Kraemer selbst steht in js/06c_gehege.js
+  await rede(hallo, wer); const info = (id) => { kasten(0, 116, 240, 44); umbruch(ITEMS[id].text, 222).slice(0, 2).forEach((z, q) => tx(z, 9, 121 + q * 11)); tx('Im Beutel: ' + (SP.beutel[id] || 0), 9, 146, { g: 7, c: '#6a5a4a' }); };
+  for (let i = 0; ;) {
+    i = await wahl(waren.map(id => ({ text: ITEMS[id].name, rechts: ITEMS[id].preis + ' M' })).concat([{ text: 'Fertig' }]), { x: 96, y: 8, w: 140, start: i, titel: 'Geld: ' + SP.geld + ' M', info(n) { if (waren[n]) info(waren[n]); } }); if (i < 0 || i >= waren.length) break;
+    const it = ITEMS[waren[i]], viel = Math.min(99, Math.floor(SP.geld / it.preis)); if (!viel) { await rede('Dafür reicht dein Geld nicht.', wer); continue; }
+    const n = viel > 1 ? await mengenWahl(it.name, viel, it.preis, 'Kaufen') : 1; if (!n) continue; SP.geld -= it.preis * n; gib(waren[i], n); ton(84, 0.08, 'square', 0.05);
+  }
+  await rede(tschuess, wer);
+}
 
 // ---------- Eis: man gleitet, bis etwas im Weg steht oder ein anderer Boden kommt ----------
 async function eisGleiten() {
@@ -71,94 +61,46 @@ async function eisGleiten() {
   if (n > 1) ton(kachel(s.x, s.y) === '%' ? 48 : 62, 0.1, 'triangle', 0.07);
 }
 { const alt = angekommen; angekommen = function () {
-  const s = W.s, k = W.karte, c = kachel(s.x, s.y);
-  if (W.schwimmt) { if (c === '~') { if ((k.strom || {})[s.x + ',' + s.y]) alt(); return; } anLand(); }
-  alt(); if (c !== '%' || sperre || K || W.wechsel) return;
+  const s = W.s, k = W.karte, c = kachel(s.x, s.y); alt(); if (c !== '%' || sperre || K || W.wechsel) return;
   if (kachel(s.x + DX[s.dir], s.y + DY[s.dir]) === undefined || !frei(s.x + DX[s.dir], s.y + DY[s.dir])) return;
   ereignis(eisGleiten).then(() => { if (W.karte === k && W.s === s && !sperre && !K && !W.wechsel) alt(); });       // am Ende zaehlt das Feld wie nach einem Schritt
 }; }
 
-// ---------- Schwimmritt: auf Karten mit schwimm: true ----------
-function anLand() { const s = W.s; W.schwimmt = null; Object.assign(W.partner, { x: s.x, y: s.y, px: s.px, py: s.py }); ton(67, 0.12, 'triangle', 0.07); ton(50, 0.2, 'sine', 0.06); staub(s.x, s.y, 7, ['#d8f4ff', '#8ccfe8', '#ffffff'], 0.9); }
-async function schwimmStart(x, y) {
-  const wer = await wegkunstFrage('Schwimmritt', 'Das Wasser ist tief und ein bisschen zu nass zum Laufen.', n => 'Auf ' + n + ' hinüberreiten?', true); if (!wer) return;
-  const s = W.s; s.vx = s.x; s.vy = s.y; W.schwimmt = { nr: wer.nr, glanz: wer.glanz, ein: 0 }; ton(60, 0.1, 'triangle', 0.07);
-  for (let i = 1; i <= 18; i++) { s.px = (s.vx + (x - s.vx) * i / 18) * TS; s.py = (s.vy + (y - s.vy) * i / 18) * TS; W.schwimmt.ein = i / 18; await pause(1); }
-  s.x = x; s.y = y; s.px = x * TS; s.py = y * TS; ton(45, 0.35, 'sine', 0.1); ton(57, 0.2, 'triangle', 0.05); staub(x, y, 12, ['#d8f4ff', '#8ccfe8', '#ffffff'], 1.2); kurzmeldung('Platsch! ' + wesenName(wer) + ' trägt dich.');
-}
+// ---------- Schwimmritt: auf Karten mit schwimm: true. Wer dort auch Fische will, traegt sie in RITT ein ----------
 { const alt = ansprechen; ansprechen = function () {
   const s = W.s, k = W.karte, x = s.x + DX[s.dir], y = s.y + DY[s.dir], pos = x + ',' + y;
-  if (k.schwimm && !W.schwimmt && kachel(x, y) === '~' && !figurBei(x, y) && !(k.taten || {})[pos] && !(k.strom || {})[pos]) return void ereignis(() => schwimmStart(x, y));
+  if (k.schwimm && !RITT[k.id] && !W.ritt && kachel(x, y) === '~' && !figurBei(x, y) && !(k.taten || {})[pos] && !(k.strom || {})[pos]) return void ereignis(() => EREIGNIS.ritt());
   alt();
 }; }
 
-// ---------- Windritt: von der Karte aus in ein Dorf oder eine Stadt, die man kennt ----------
-function fliegOrt(id) { const o = KARTEN_ORTE[id]; return !!o && (o[2] === 'dorf' || o[2] === 'stadt') && !!(SP.besucht || {})[id] && id !== W.karte.id; }
-function landungVon(id) {                            // Wunschplatz der Karte, sonst vor dem Rasthaus, sonst vor irgendeiner Tuer
-  const k = KARTEN[id], gut = (x, y) => k.z[y] && k.z[y][x] !== undefined && !FEST.includes(k.z[y][x]) && !'L%'.includes(k.z[y][x]) && !(k.figuren || []).some(f => f.x === x && f.y === y) && !(k.tore || []).some(t => t[0] === x && t[1] === y);
-  if (k.landung && gut(...k.landung)) return k.landung.slice();
-  const T = (k.tore || []).filter(t => k.z[t[1]][t[0]] === 'D'), L = T.filter(t => String(t[2]).startsWith('rast')).concat(T); for (const t of L) for (const [dx, dy] of [[0, 1], [0, 2], [1, 1], [-1, 1], [1, 2], [-1, 2]]) if (gut(t[0] + dx, t[1] + dy)) return [t[0] + dx, t[1] + dy];
-  const t = k.tore[0], y = t[1] === 0 ? 1 : t[1] - 1; return [t[0], y];
-}
-function flugVerbot(k) {
-  if (k.innen) return 'Hier drinnen ist die Decke im Weg. Geh erst nach draußen.'; const art = (KARTEN_ORTE[k.id] || [])[2];
-  if (W.schwimmt) return 'Mitten auf dem Wasser umsteigen? Lieber erst an Land.';
-  if (k.region === 'tief' && art !== 'dorf') return 'Unter der Erde gibt es viel Fels und wenig Himmel. Such dir einen anderen Platz zum Abheben.';
-  if (k.geheim || art === 'geheim' || art === 'tempel' || k.keinFlug) return 'Etwas an diesem Ort hält den Wind fest. Geh ein Stück weiter weg.';
-  return k.nebel && !SP.flags[k.nebel.flag] ? 'In dieser Suppe sieht man die eigenen Flügel nicht. Erst muss der Nebel weg.' : '';
-}
-async function windritt(ziel) {                      // true: geflogen, das Menue kann zubleiben
-  const nein = SP.zeichen.length >= wegkunst('Windritt').ab && flugVerbot(W.karte); if (nein) { await sag(nein); return false; }
-  const name = KARTEN[ziel].titel, wer = await wegkunstFrage('Windritt', name + ' ist ein ganzes Stück weg.', n => 'Auf ' + n + ' hinfliegen?'); if (!wer) return false;
-  const tier = { nr: wer.nr, glanz: wer.glanz }, wind = ['#ffffff', '#dff0ff', '#c0dcf0'];
-  let f = W.flug = Object.assign({ h: 0 }, tier); W.s.dir = 0; staub(W.s.x, W.s.y, 10, wind, 1);
-  for (let i = 1; i <= 58; i++) { f.h = i < 14 ? Math.sin(i / 14 * Math.PI) * 5 : Math.pow((i - 14) / 44, 1.7) * 330; if (i === 14) staub(W.s.x, W.s.y, 14, wind, 1.4); if (i % 8 === 6) ton(52 + i / 2, 0.22, 'triangle', 0.06); if (i > 46) W.fade = i - 45; await pause(1); }
-  const [x, y] = landungVon(ziel); ladeKarte(ziel, x, y, 0); Object.assign(W.partner, { x, y, px: x * TS, py: y * TS }); W.fade = 13; f = W.flug = Object.assign({ h: 330 }, tier); await pause(1);
-  for (let i = 1; i <= 50; i++) { f.h = Math.pow(1 - i / 50, 1.8) * 330; if (i < 13) W.fade = 13 - i; if (i % 8 === 4) ton(82 - i / 2, 0.2, 'triangle', 0.05); await pause(1); }
-  W.flug = null; W.fade = 0; staub(x, y, 14, wind, 1); ton(43, 0.25, 'triangle', 0.09); ruettle(8, 0.02);
-  kurzmeldung(['Gelandet. Fast elegant.', wesenName(wer) + ' verbeugt sich. Niemand klatscht.', 'Da wären wir. Die Frisur kommt nach.'][zufall(3)]); return true;
+// ---------- Wuchtstoss: In den neuen Laendern bleibt ein Fels liegen, wenn er sonst eine Abkuerzung aufmachen wuerde ----------
+{
+  const teile = (k, roll) => { const war = new Set(), fest = (x, y) => { const c = (k.z[y] || [])[x]; return c === undefined || (FEST.includes(c) && !(roll && c === '^')); }; let n = 0;
+    for (let y = 0; y < k.h; y++) for (let x = 0; x < k.w; x++) { if (fest(x, y) || war.has(x + ',' + y)) continue; const o = [[x, y]]; let g = 0; war.add(x + ',' + y); while (o.length) { const [a, b] = o.pop(); g++; for (const [c, d] of N4) { const p = (a + c) + ',' + (b + d); if (!fest(a + c, b + d) && !war.has(p)) { war.add(p); o.push([a + c, b + d]); } } } if (g > 16) n++; } return n; };
+  for (const id in KARTEN) { const k = KARTEN[id]; if (NEULAND.includes(k.region) && !k.innen && !WUCHT_NICHT.includes(id) && k.z.some(r => r.includes('^')) && teile(k, true) < teile(k)) WUCHT_NICHT.push(id); }
 }
 
-// ---------- Leuchten: der Lichtkreis im Dunkeln wird groesser ----------
-const LEUCHT = { an: false, t: 0, mitte: null };
-const dunklerOrt = (k) => !!(k.dunkelheit || k.echo || k.tempel || k.region === 'tief');
-function leuchtenBeginnt(k) {
-  const g = wegkunst('Leuchten'), wer = dunklerOrt(k) && SP.zeichen.length >= g.ab && SP.team.find(q => q.kp > 0 && g.kann(WESEN[q.nr])), war = LEUCHT.an; LEUCHT.an = !!wer; if (!wer) { LEUCHT.t = 0; return; }
-  if (war) { LEUCHT.t = 1; return; } LEUCHT.t = 0; W.leuchtNeu = wesenName(wer);
-}
-{ const alt = lichtLoch; lichtLoch = function (x, cx, cy, r) { const M = LEUCHT.mitte; alt(x, cx, cy, M && M[0] === cx && M[1] === cy ? r * (1 + LEUCHT.t * 0.75) : r); }; }
-{ const alt = zeichneStimmung; zeichneStimmung = function (k, kx, ky, dunkel) {
-  if (LEUCHT.an && W.leuchtNeu && !W.wechsel) { kurzmeldung(W.leuchtNeu + ' macht Licht.'); W.leuchtNeu = null; ton(76, 0.3, 'sine', 0.08); ton(83, 0.5, 'sine', 0.06); }
-  if (LEUCHT.an && !W.leuchtNeu) LEUCHT.t = Math.min(1, LEUCHT.t + 0.025);
-  LEUCHT.mitte = LEUCHT.an ? [W.s.px + 8 - kx / 2, W.s.py + 4 - ky / 2] : null; alt(k, kx, ky, dunkel); LEUCHT.mitte = null;
+// ---------- Windritt: Rasthaeuser kennt er von allein. Eine Karte im Freien darf mit landung einen Platz vorschlagen, mit keinFlug haelt sie den Wind fest ----------
+{ const alt = landeplaetze; landeplaetze = function () {
+  const L = alt().map(l => { const p = KARTEN[l[1]].landung; return p ? [l[0], l[1], p[0], p[1]] : l; });
+  for (const id in KARTEN) {                         // und Orte ohne Rasthaus: mit landung, sonst in den neuen Laendern beim ersten Tor von Dorf und Stadt
+    const k = KARTEN[id]; if (k.innen || !warIn(id) || L.some(l => l[1] === id)) continue; let p = k.landung;
+    if (!p && NEULAND.includes(k.region) && ['dorf', 'stadt'].includes((KARTEN_ORTE[id] || [])[2])) { const t = k.tore.find(q => q[1] === 0 || q[1] === k.h - 1); if (t) p = [t[0], t[1] ? t[1] - 1 : 1]; }
+    if (p) L.push([k.titel, id, p[0], p[1]]);
+  } return L;
+}; }
+{ const alt = windritt; windritt = async function () { return W.karte.keinFlug && werKann('Windritt') ? sag('Etwas an diesem Ort hält den Wind fest. Geh ein Stück weiter weg.') : alt(); }; }
+
+// ---------- Rasthaus: Wer in einem Haus mit eigenem Grundriss schlaeft, wacht dort auf, wo er stand ----------
+{ const alt = EREIGNIS.rasthaus; EREIGNIS.rasthaus = async function (...a) { const k = W.karte, x = W.s.x, y = W.s.y; await alt(...a); if (SP.rast && SP.rast.karte === k.id && k.z.map(r => r.join('')).join() !== RAST_INNEN.join()) Object.assign(SP.rast, { x, y }); }; }
+
+// ---------- Zeile am unteren Rand ----------
+// Eingehängt erst, wenn alle Dateien geladen sind: So liegt sie über jeder Stimmung, auch über schweren Lidern im Mohn
+document.addEventListener('DOMContentLoaded', () => { const alt = zeichneStimmung; zeichneStimmung = function (k, kx, ky, dunkel) {
+  alt(k, kx, ky, dunkel);
   if (W.meldung && W.meldung.t > 0 && !UI.length) { const q = W.meldung; q.t--; const b = breite(q.text, 7) + 16, y = 140 + Math.max(0, 10 - q.t) * 2.4 + Math.max(0, q.t - 190) * 2.4; kasten(120 - b / 2, y, b, 16, { c: '#fff7e6' }); tx(q.text, 120, y + 4, { a: 'center', g: 7, c: '#3a2618' }); }
-}; }
-
-// ---------- Anzeige: Reittiere, Helfer, rollender Fels ----------
-function maleReiter(X, tier, dir, x, y, art) {       // Kreatur mit der Figur darauf, x und y in feinen Punkten
-  const b = wesenBild(tier.nr, dir === 1 ? 'r' : 'f', tier.glanz, true), bob = Math.round(Math.sin(bildNr / 14) * 1.5), a = ausschnitt(b), mass = Math.min(56 / a.w, 50 / a.h), bw = a.w * mass, bh = a.h * mass, sitz = Math.min(27, bh * 0.58), tief = art === 'wasser' ? Math.min(12, bh * 0.24) : 0, u = y + 29 + bob + tief;
-  const figur = () => X.drawImage(figurBild(LOOK.spieler), dir * FIG_FRAMES * FIG_W, 0, FIG_W, FIG_H - 9, x - 8, u - bh - FIG_H + 9 + bh - sitz, FIG_W, FIG_H - 9);
-  if (dir === 0) figur(); X.drawImage(b, a.x, a.y, a.w, a.h * (1 - tief / bh), Math.round(x + 16 - bw / 2), Math.round(u - bh), bw, bh - tief); if (dir !== 0) figur();
-}
-{ const alt = zeichneKarte; zeichneKarte = function (X, k, kx, ky, vw, vh, nr, bew, dunkel, danach) {
-  if (k.innen && k.neu && k.teile && k.hatEis) k.teile = null;                        // Innenraeume malt das Spiel ganz neu, dann muss auch das Eis wieder darauf
-  if (!W || k !== W.karte || !bew.length || !danach) return alt(X, k, kx, ky, vw, vh, nr, bew, dunkel, danach);
-  const s = W.s, x = Math.round(s.px * 2) - kx, y = Math.round(s.py * 2) - ky, R = W.schwimmt, F = W.flug;
-  if (R || F) {
-    bew.pop(); if (SP.team.length && W.partner && !k.innen) bew.pop(); danach = null;             // Figur und Begleiter malt jetzt das Reittier
-    if (F) bew.push({ y: 1e7, z() { const q = Math.max(0.25, 1 - F.h / 260); X.fillStyle = 'rgba(16,24,20,' + (0.3 * q).toFixed(3) + ')'; X.beginPath(); X.ellipse(x + 16, y + 30, 16 * q + 3, 5.5 * q + 1, 0, 0, 7); X.fill(); maleReiter(X, F, s.dir, x, y - Math.round(F.h), 'luft'); } });
-    else bew.push({ y: s.py * 2 + 1, z() {
-      const hop = R.ein < 1 ? Math.round(Math.sin(R.ein * Math.PI) * 16) : 0;
-      if (R.ein > 0.6) for (let i = 0; i < 3; i++) { const p = ((bildNr + i * 22) % 66) / 66; X.strokeStyle = 'rgba(236,252,255,' + (0.75 * (1 - p)).toFixed(3) + ')'; X.lineWidth = 1.5; X.beginPath(); X.ellipse(x + 16, y + 27, 13 + p * 17, 5 + p * 7, 0, 0, 7); X.stroke(); }
-      maleReiter(X, R, s.dir, x, y - hop, 'wasser');
-      if (R.ein > 0.6) { X.fillStyle = 'rgba(240,253,255,0.9)'; for (let i = 0; i < 9; i++) X.fillRect(Math.round(x + 1 + i * 3.6), Math.round(y + 27 + Math.sin(bildNr / 9 + i * 1.3) * 1.6), 3, 2); }
-    } });
-  }
-  const H = W.helfer, seite = DX[s.dir] * 10 || 21; if (H)      // nach oben und unten laeuft der Helfer neben der Figur, sonst saehe man ihn nicht
-    bew.push({ y: s.py * 2 + H.y + (DY[s.dir] < 0 ? -2 : 6), z() { X.fillStyle = 'rgba(16,24,20,0.28)'; X.beginPath(); X.ellipse(x + 16 + H.x + seite, y + 30 + H.y + DY[s.dir] * 6, 13, 4.6, 0, 0, 7); X.fill(); X.drawImage(wesenBild(H.nr, s.dir === 1 ? 'r' : 'f', H.glanz, true), Math.round(x - 8 + H.x + seite), Math.round(y - 22 + H.y + DY[s.dir] * 6 - H.hoch), 48, 48); } });
-  const f = W.fels; if (f) bew.push({ y: f.y + 24, z() { const b = EXTRA_BILD.felsblock({}); X.save(); X.globalAlpha = f.a; X.translate(f.x - kx + 16, f.y - ky + 14 + (f.tief || 0)); X.rotate(Math.sin(f.w * 3) * 0.16); X.drawImage(b, -b.width / 2, 18 - b.height); X.restore(); } });
-  alt(X, k, kx, ky, vw, vh, nr, bew, dunkel, danach);
-}; }
+}; });
+{ const alt = zeichneKarte; zeichneKarte = function (X, k, ...r) { if (k.innen && k.neu && k.teile && k.hatEis) k.teile = null; return alt(X, k, ...r); }; }      // Innenraeume malt das Spiel ganz neu, dann muss auch das Eis wieder darauf
 
 // ---------- Bilder: Felsblock, Steilwand (das Eis malt js/08h_land_bild_a.js) ----------
 Object.assign(EXTRA_BILD, {
@@ -166,27 +108,69 @@ Object.assign(EXTRA_BILD, {
     const m = mal(46, 44, 11), P = ['#4c463e', '#6c6458', '#8c8272', '#aca08c', '#ccc2aa', '#e8e0ca']; vieleck(m, [[5, 40], [1, 26], [6, 12], [17, 3], [31, 4], [41, 13], [45, 28], [40, 41]], P[1]); vieleck(m, [[7, 36], [3, 25], [8, 12], [18, 4], [30, 5], [36, 14], [34, 30], [22, 38]], P[2]); vieleck(m, [[8, 26], [9, 13], [18, 5], [29, 6], [30, 16], [20, 26]], P[3]); vieleck(m, [[11, 17], [12, 12], [19, 6], [27, 7], [24, 14], [16, 19]], P[4]); vieleck(m, [[14, 12], [19, 7], [25, 7], [19, 12]], P[5]);
     m.li(30, 16, 36, 28, P[0]); m.li(36, 28, 33, 38, P[0]); m.li(9, 28, 16, 33, P[1]); m.li(16, 33, 15, 38, P[1]); for (let i = 0; i < 26; i++) m.re(6 + m.r() * 34, 10 + m.r() * 28, 1 + m.r() * 2, 1, P[i % 2 ? 1 : 4]); for (const [x, y] of [[4, 37], [9, 40], [35, 40], [40, 36]]) { m.el(x + 2, y, 4, 2, '#4f8a4a'); m.re(x, y - 2, 3, 1, '#7cc068'); }
     m.el(20, 21, 2, 2.4, P[0]); m.el(30, 21, 2, 2.4, P[0]); m.re(17, 17, 6, 1, P[0]); m.re(28, 17, 6, 1, P[0]); m.re(21, 28, 8, 1, P[0]); m.re(20, 27, 1, 1, P[0]); m.re(29, 27, 1, 1, P[0]); return umriss(m.c, '#26221e'); }),        // er schaut etwas stur
-  steilwand: (e, k) => { const auf = !!(e.flag && SP && SP.flags[e.flag]); return stoff('x_steilwand' + auf, () => {
+  kletterwand: (e, k) => { if ((k || W.karte).region === 'frost') return EXTRA_BILD.steilwand(e, k); const auf = !!(e.flag && SP && SP.flags[e.flag]); return stoff('x_kletterwand' + auf, () => {
     const m = mal(36, 46, 5), P = ['#463e3a', '#665a50', '#867766', '#a69680', '#c6b69a', '#e6dcc2'];
     for (let y = 7; y < 44; y++) for (let x = 1; x < 35; x++) { const w = x + Math.sin(y / 5) * 1.6 + (rausch2(x, y, 9, 5) - 0.5) * 6, r = ((w % 11) + 11) % 11, t = r < 1.2 ? 0 : r < 3.4 ? 4 : r < 6.4 ? 3 : r < 9 ? 2 : 1, s = rausch2(x * 1.6, y, 6, 8) > 0.66 ? -1 : 0; m.re(x, y, 1, 1, P[Math.max(0, Math.min(5, t + s - (y > 38 ? 1 : 0)))]); }
     for (const [x, y, w] of [[4, 17, 9], [19, 14, 10], [10, 27, 11], [24, 30, 8], [3, 36, 8]]) { m.re(x, y, w, 1, P[5]); m.re(x, y + 1, w, 1, P[4]); m.re(x + 1, y + 2, w, 2, P[0]); }
     m.re(0, 3, 36, 4, '#2c6a38'); m.re(0, 1, 36, 2, '#7cc068'); m.re(0, 3, 36, 1, '#4f9a4e'); for (let i = 0; i < 12; i++) { const l = 2 + (i * 7) % 5; m.re(i * 3, 6, 2, l, '#2c6a38'); m.re(i * 3, 5, 1, l - 1, '#4f9a4e'); }
     if (auf) { for (const x of [12, 23]) { m.re(x, 0, 2, 44, '#e8c878'); m.re(x + 1, 0, 1, 44, '#a87c3c'); } for (let y = 5; y < 43; y += 6) { m.re(11, y, 15, 2, '#f0d890'); m.re(11, y + 2, 15, 1, '#8a6430'); } } return umriss(m.c, '#26201c'); }); },
 });
-// ---------- Zeichen verleihen ----------
-const KUNST_NEU = {
-  Schneise: 'Kreaturen mit Klauen oder Klingen durchtrennen jetzt Ranken.', Wuchtstoß: 'Starke und steinerne Kreaturen schieben jetzt Felsblöcke aus dem Weg.', Windritt: 'Wähl auf der Karte ein Dorf oder eine Stadt, die du kennst, und drück A. Dann fliegst du hin.',
-  Leuchten: 'Kreaturen mit Licht, Glut oder Funken machen dunkle Orte heller. Ganz von selbst.', Schwimmritt: 'Stell dich an tiefes Wasser und drück A. Nicht jedes Wasser trägt, aber jedes ist nass.', Kletterzug: 'Steilwände sind ab jetzt nur noch eine Meinung.',
-};
-async function verleiheZeichen(flag, name) {         // setzt Flagge, Zeichen und Belohnung. Gibt es das Zeichen schon, passiert nichts
-  if (SP.flags[flag]) return false; SP.flags[flag] = 1; if (!SP.zeichen.includes(name)) SP.zeichen.push(name); gib('goldsiegel', 3);
-  const nr = ZEICHEN.findIndex(z => z.name === name), t0 = bildNr;
-  await mitKulisse(() => {
-    const t = Math.min(1, (bildNr - t0) / 40), b = abzeichenBild(Math.max(0, nr)), y = 62 - Math.sin(t * Math.PI / 2) * 6; ctx.fillStyle = 'rgba(12,10,24,' + (0.55 * t).toFixed(2) + ')'; ctx.fillRect(0, 0, 240, 160);
-    for (let i = 0; i < 12; i++) { const a = i * Math.PI / 6 + bildNr / 160, l = (i % 2 ? 40 : 54) * t; ctx.fillStyle = 'rgba(255,226,140,' + (0.2 * t).toFixed(2) + ')'; ctx.beginPath(); ctx.moveTo(120, y); ctx.lineTo(120 + Math.cos(a - 0.1) * l, y + Math.sin(a - 0.1) * l); ctx.lineTo(120 + Math.cos(a + 0.1) * l, y + Math.sin(a + 0.1) * l); ctx.fill(); }
-    ctx.imageSmoothingEnabled = false; ctx.drawImage(b, 120 - b.width * t, y - b.height * t, b.width * 2 * t, b.height * 2 * t); if (t >= 1) mt(name, 120, 12, { a: 'center', g: 10, fett: true, c: '#ffe08a' });
-  }, async () => { await klaenge([67, 72, 76, 79, 84], 0.25, 'square', 7); await sag('Du erhältst das ' + name + ' und 3 Goldsiegel.'); });
-  const n = SP.zeichen.length, g = WEGKUENSTE.find(q => q.ab === n); if (g) await sag('Neue Wegkunst: ' + g.name + '! ' + KUNST_NEU[g.name]);
-  if (n === 7) await sag('Sieben Zeichen. Eins fehlt noch, und du weißt, dass du es holen wirst.'); if (n === 8) await sag('Das waren alle acht Zeichen. In Großwinden tagt der Rat der Hüter. Man hat dir einen Stuhl hingestellt.');
-  return true;
+// ---------- Abzeichen der vier Laender: bild: 'heide', 'frost', 'sand' oder 'asche' in ZEICHEN.push ----------
+{
+  const abzScheibe = (m, hell, mittel, dunkel, innen) => { m.el(14.5, 16, 13, 13.5, dunkel); m.el(14, 15.5, 12.4, 12.8, mittel); m.el(13.2, 14.6, 11, 11.4, hell); m.el(14.5, 16, 10.4, 10.8, innen); };
+  const abz = (name, nr, fn) => { ABZEICHEN[name] = () => { const m = mal(30, 32, nr); fn(m); return umriss(m.c, '#2a1a20'); }; };
+  abz('heide', 4, (m) => { // Boeen: vier Muehlenfluegel vor Kornhimmel
+    abzScheibe(m, '#fff2b0', '#e0b048', '#94641e', '#5a9ec8'); m.re(5, 21, 19, 2, '#e8c050'); m.re(7, 23, 15, 2, '#c89830'); m.re(10, 25, 9, 1, '#a87820');
+    for (const [a, b] of [[-0.35, -0.94], [0.94, -0.35], [0.35, 0.94], [-0.94, 0.35]]) { const q = [-b, a]; vieleck(m, [[14.5, 16], [14.5 + a * 10, 16 + b * 10], [14.5 + a * 10 + q[0] * 4.4, 16 + b * 10 + q[1] * 4.4], [14.5 + q[0] * 2.4 + a * 2, 16 + q[1] * 2.4 + b * 2]], '#fffaf0'); vieleck(m, [[14.5, 16], [14.5 + a * 10, 16 + b * 10], [14.5 + a * 9.6 + q[0] * 1.6, 16 + b * 9.6 + q[1] * 1.6]], '#c85a40'); } m.el(14.5, 16, 2.4, 2.4, '#6a4426'); m.el(14, 15.4, 1, 1, '#f0d090');
+  });
+  abz('frost', 5, (m) => { // Reif: Schneestern aus sechs Zacken
+    const P = []; for (let i = 0; i < 12; i++) { const a = i * Math.PI / 6, l = i % 2 ? 9.5 : 14.5; P.push([14.5 + Math.sin(a) * l, 16 - Math.cos(a) * l]); } vieleck(m, P, '#3f7eaa'); vieleck(m, P.map(([x, y]) => [14.5 + (x - 14.5) * 0.88, 16 + (y - 16) * 0.88]), '#a8dcf0'); m.el(14.5, 16, 7.6, 7.6, '#5aa6cc');
+    for (let i = 0; i < 6; i++) { const a = i * Math.PI / 3, s = Math.sin(a), c = -Math.cos(a); m.li(14.5, 16, 14.5 + s * 11, 16 + c * 11, '#ffffff'); for (const v of [-1, 1]) m.li(14.5 + s * 6, 16 + c * 6, 14.5 + s * 8.4 - c * 2.6 * v, 16 + c * 8.4 + s * 2.6 * v, '#e8f8ff'); } m.el(14.5, 16, 2, 2, '#ffffff');
+  });
+  abz('sand', 6, (m) => { // Trug: Raute mit Auge und Spiegelbild
+    vieleck(m, [[14.5, 1], [28, 16], [14.5, 31], [1, 16]], '#8a5418'); vieleck(m, [[14.5, 2.6], [26.6, 16], [14.5, 29.4], [2.4, 16]], '#ffdc8c'); vieleck(m, [[14.5, 5.4], [24, 16], [5, 16]], '#e88a4c'); vieleck(m, [[14.5, 26.6], [24, 16], [5, 16]], '#6a4a9c'); vieleck(m, [[6, 16], [14.5, 10.6], [23, 16], [14.5, 21.4]], '#fff6dc'); m.el(14.5, 16, 3.6, 3.8, '#2c9a94'); m.re(13.5, 13, 2, 6, '#141822'); m.re(12, 13, 1, 2, '#ffffff'); m.re(5, 16, 3, 1, '#fff6dc'); m.re(22, 16, 3, 1, '#fff6dc');
+  });
+  abz('asche', 7, (m) => { // Glut: Flamme auf Amboss
+    abzScheibe(m, '#ffb070', '#c4502c', '#5a1c18', '#2a1c24'); vieleck(m, [[8, 20], [9, 13], [12, 15], [13, 6], [18, 12], [20, 10], [21.6, 20]], '#e8482c'); vieleck(m, [[10.4, 20], [11.4, 16], [13.4, 17], [14.6, 10], [18, 15.4], [19.4, 20]], '#ff9c3c'); vieleck(m, [[12.6, 20], [14.8, 14.6], [17.4, 20]], '#fff0a0'); m.re(7, 20, 16, 2, '#c8ccd8'); m.re(8, 22, 13, 1, '#7a8098'); m.re(12, 23, 6, 2, '#5c6278'); m.re(10, 25, 10, 1, '#8a90a8');
+  });
 }
+// Die Hallen der Laender rufen das hier nach dem Sieg. Ist das Zeichen angemeldet, uebernimmt zeichenBekommen, sonst gibt es erst einmal nur die Siegel
+async function verleiheZeichen(flag, name) {
+  if (SP.flags[flag]) return false; gib('goldsiegel', 3); if (ZEICHEN.some(z => z.name === name)) { await zeichenBekommen(name, flag, '3 Goldsiegel', []); return true; }
+  SP.flags[flag] = 1; await klaenge([67, 72, 76, 79, 84], 0.25, 'square', 7); await sag('Du erhältst 3 Goldsiegel.'); return true;
+}
+
+// ---------- Weltkarte: vier Biotope, vier Blaetter. Orte und Wege (KARTEN_ORTE, KARTEN_WEGE) traegt jedes Land in seiner js/08i_ selbst ein ----------
+{ const alt = kartenZeichen; kartenZeichen = function (art) {
+  const M = {
+    stadt(m) { m.re(2, 15, 24, 9, '#b8a88c'); m.re(2, 15, 24, 1, '#ece0c4'); for (let x = 2; x < 26; x += 4) m.re(x, 13, 2, 2, '#d8c8a8'); m.re(12, 18, 5, 6, '#4a3020'); m.re(13, 17, 3, 1, '#4a3020'); for (const [x, y, w, f, g] of [[4, 8, 5, '#4a8ac0', '#7ab4e0'], [11, 4, 6, '#c85040', '#e87a5a'], [19, 7, 5, '#4a8a5a', '#7cc088']]) { m.re(x, y, w, 15 - y, '#f4e6c4'); m.re(x + w - 1, y, 1, 15 - y, '#c8b48c'); vieleck(m, [[x - 1, y], [x + w / 2, y - 6], [x + w + 1, y]], f); vieleck(m, [[x - 1, y], [x + w / 2, y - 6], [x + w / 2, y]], g); m.re(x + (w >> 1), y + 3, 1, 3, '#6a4426'); } m.re(14, 0, 1, 2, '#ffe080'); },
+    heide(m) { m.el(14, 23, 12, 4, '#d8a83c'); m.el(12, 22, 8, 2, '#f4d470'); vieleck(m, [[10, 23], [12, 10], [17, 10], [19, 23]], '#f0e0bc'); m.re(16, 11, 2, 12, '#c8b088'); vieleck(m, [[10, 11], [14.5, 4], [19, 11]], '#a8542c'); for (const [a, b] of [[-9, -5], [9, 5], [5, -9], [-5, 9]]) { m.li(14, 11, 14 + a, 11 + b, '#6a4426'); m.re(14 + a - 1, 11 + b - 1, 3, 3, '#fff4d8'); } },
+    frost(m) { vieleck(m, [[2, 25], [11, 5], [16, 15], [19, 10], [26, 25]], '#6a94b8'); vieleck(m, [[2, 25], [11, 5], [12, 14], [9, 25]], '#a8cce4'); vieleck(m, [[11, 5], [7.5, 13], [10, 12], [12, 14], [14.5, 12]], '#ffffff'); vieleck(m, [[19, 10], [17, 14.5], [19, 14], [21, 14.5]], '#ffffff'); m.re(3, 23, 22, 2, '#e8f4fc'); },
+    sand(m) { m.el(20, 7, 4, 4, '#ffd868'); vieleck(m, [[1, 24], [10, 12], [17, 24]], '#f0b46c'); vieleck(m, [[10, 12], [17, 24], [11, 24]], '#c47c44'); vieleck(m, [[10, 24], [20, 15], [27, 24]], '#f8cc88'); vieleck(m, [[20, 15], [27, 24], [21, 24]], '#d89454'); },
+    asche(m) { vieleck(m, [[1, 25], [10, 9], [18, 9], [27, 25]], '#4a3c48'); vieleck(m, [[1, 25], [10, 9], [12, 9], [9, 25]], '#75606c'); m.re(10, 8, 8, 2, '#ffb03c'); vieleck(m, [[13, 9], [16, 9], [17, 17], [14, 22], [13, 15]], '#f0602c'); m.el(13, 4, 4, 2.4, '#8a7c88'); m.el(17, 2.6, 3, 2, '#a89ca8'); },
+  }[art]; return M ? stoff('kz' + art, () => { const m = mal(28, 28, 2); M(m); return umriss(m.c, '#3a2618'); }) : alt(art);
+}; }
+{
+  const n = BLATT.length; BLATT.push(['Heide', 'lerchenweg'], ['Frost', 'schneepass'], ['Sand', 'duenenweg'], ['Asche', 'aschenstrand']);
+  WELT.push(
+    { name: 'Goldheide', blatt: n, art: 'heide', farbe: 'rgba(224,180,50,0.3)', schrift: '#8a5a14', weg: 'Nördlich von Lianenfurt endet die Karte. Der Weg nicht. Dafür brauchst du das Wimmelzeichen.' },
+    { name: 'Frostkamm', blatt: n + 1, art: 'frost', farbe: 'rgba(120,180,230,0.34)', schrift: '#2a5a8a', weg: 'Hinter dem Gipfeldorf. Granita lässt nur durch, wer oben stehen kann.' },
+    { name: 'Flimmersand', blatt: n + 2, art: 'sand', farbe: 'rgba(236,140,70,0.27)', schrift: '#a04a18', weg: 'Vom Klippenweg aus landeinwärts, wenn du das Meer gesehen hast.' },
+    { name: 'Aschenland', blatt: n + 3, art: 'asche', farbe: 'rgba(90,60,64,0.32)', schrift: '#7a2a1c', weg: 'Weit draußen, wo das Meer raucht. Dorthin fährt erst ein Schiff, wenn alles erzählt ist.' });
+}
+// Der Ziel-Hinweis am oberen Rand: Ein Land mit eigenen Schritten (ZIELE.push({ region: 'heide', ... })) zeigt sie, wenn man dort ist
+{ const alt = zielHier; zielHier = function () { const k = W.karte, r = k.region || (KARTEN[ortAussen(k.id)] || {}).region, L = NEULAND.includes(r) ? ZIELE.filter(z => z.region === r) : []; if (!L.length) return alt(); const s = schrittVon(L.find(schrittVon) || L[0]); return s ? satzVon(s) : ''; }; }
+
+// ---------- Grosse Staedte: Speicher und Tempo ----------
+// Kartenbilder sind gross (4 KB je Feld und Wasserbild). Deshalb zaehlt die Flaeche: Es bleibt fertig gemalt, was zusammen in den Platz passt, die letzten Orte zuerst.
+const FELDER_MAX = 11000;                            // etwa 43 MB. Eine grosse Stadt mit Wasser braucht 7700, ihre Haeuser bleiben daneben liegen
+function bildFelder(k) { const wasser = !k.innen && k.z.some(r => r.includes('~')); return k.w * k.h * (wasser ? 3 : 1) * (1 + Object.keys(k.bodenJe || {}).length); }
+speicherSparen = function (id) { const n = FRISCH.indexOf(id); if (n >= 0) FRISCH.splice(n, 1); FRISCH.push(id); let summe = 0; for (let i = FRISCH.length - 1; i >= 0; i--) { summe += bildFelder(KARTEN[FRISCH[i]]); if (summe > FELDER_MAX && i < FRISCH.length - 1) { for (const alt of FRISCH.splice(0, i + 1)) bodenFrei(KARTEN[alt]); break; } } };
+umfaerben = function (c, wahlTon) {                  // rechnet dasselbe wie in js/08_gebiete.js, nur mit weniger Umwegen
+  const n = document.createElement('canvas'); n.width = c.width; n.height = c.height; const x = n.getContext('2d'); x.drawImage(c, 0, 0); const im = x.getImageData(0, 0, n.width, n.height), d = im.data, B = n.width;
+  for (let i = 0, a = 0, y = 0; i < d.length; i += 4) {
+    const h = a; if (++a === B) a = 0; const z = y; if (!a) y++; if (d[i + 3] < 10) continue; const r = d[i], g = d[i + 1], b = d[i + 2], P = wahlTon(r, g, b, h, z); if (!P) continue;
+    const l = Math.min(3.999, Math.max(0, ((r * 0.3 + g * 0.55 + b * 0.15) / 255 - 0.1) * 5.4)), t = l | 0, f = l - t, u = P[t], v = P[t + 1]; d[i] = u[0] + (v[0] - u[0]) * f; d[i + 1] = u[1] + (v[1] - u[1]) * f; d[i + 2] = u[2] + (v[2] - u[2]) * f;
+  }
+  x.putImageData(im, 0, 0); return n;
+};

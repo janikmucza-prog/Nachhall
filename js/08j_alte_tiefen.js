@@ -2,79 +2,12 @@
 // ===================================================================
 // NACHHALL  -  Eigene Bilder für die Tiefen: Wrack der Zusage, versunkene Schule, Zettelschacht, Rückgrat, Schlafzimmer, Glockenturm
 // Aufbau wie js/08j_alte_raeume.js: RAUM[id] = { boden(k), dinge(k), stimmung(k, kx, ky), leben(k, X, kx, ky), worte }. Diese Datei meldet ihre Räume dort an
-// (AR_PRUEFUNG.RAUM), das Einhängen macht jene Datei. Das Malwerkzeug steht hier noch einmal, damit beide Dateien einzeln getauscht werden können.
-// Grundrisse: js/05a_biotope.js und js/05d_gebiete.js. Die Tempel (tempel1 bis tempel3) behalten ihren alten Stein.
+// (AR_PRUEFUNG.RAUM), das Einhängen macht jene Datei, von dort kommt auch das Malwerkzeug. Grundrisse: js/05a_biotope.js und js/05d_gebiete.js.
+// Die Tempel (tempel1 bis tempel3) behalten ihren alten Stein.
 // ===================================================================
 {
-// eigenes schnelles Rauschen aus einer Tafel (die Raeume haben bis zu 600000 Bildpunkte)
-const RT = new Float32Array(65536); for (let i = 0; i < 65536; i++) RT[i] = hashI(i & 255, i >> 8, 77);
-const rausch2 = (x, y, g, s) => { const u = x / g + s * 17.37 + 512, v = y / g + s * 9.71 + 512, i = u | 0, j = v | 0; let a = u - i, b = v - j; a = a * a * (3 - 2 * a); b = b * b * (3 - 2 * b); const i0 = i & 255, i1 = (i + 1) & 255, j0 = (j & 255) << 8, j1 = ((j + 1) & 255) << 8, p = RT[j0 | i0], q = RT[j1 | i0]; const o = p + (RT[j0 | i1] - p) * a; return o + (q + (RT[j1 | i1] - q) * a - o) * b; };
-const RAUM = window.AR_PRUEFUNG.RAUM, P3 = (...L) => L.map(farbe3), rgb = (c) => 'rgb(' + (c[0] | 0) + ',' + (c[1] | 0) + ',' + (c[2] | 0) + ')', klemm = (v, a, b) => v < a ? a : v > b ? b : v, weich = (t) => { t = klemm(t, 0, 1); return t * t * (3 - 2 * t); };
-const hell = (c, f) => [Math.min(255, c[0] * f), Math.min(255, c[1] * f), Math.min(255, c[2] * f)];
-
-// ---------- Ein Blatt zum Malen: Bildpunkte im Speicher, runde Formen mit Licht von links oben ----------
-class Blatt {
-  constructor(w, h) { this.w = w; this.h = h; this.d = new Uint8ClampedArray(w * h * 4); }
-  px(x, y, c, a) { x |= 0; y |= 0; if (x < 0 || y < 0 || x >= this.w || y >= this.h || !c) return; const p = (y * this.w + x) * 4, d = this.d; if (a === undefined || a >= 1) { d[p] = c[0]; d[p + 1] = c[1]; d[p + 2] = c[2]; d[p + 3] = 255; } else if (!d[p + 3]) { d[p] = c[0]; d[p + 1] = c[1]; d[p + 2] = c[2]; d[p + 3] = a * 255; } else { d[p] += (c[0] - d[p]) * a; d[p + 1] += (c[1] - d[p + 1]) * a; d[p + 2] += (c[2] - d[p + 2]) * a; } }
-  form(x0, y0, x1, y1, fn) { x0 = Math.max(0, Math.floor(x0)); y0 = Math.max(0, Math.floor(y0)); x1 = Math.min(this.w, Math.ceil(x1)); y1 = Math.min(this.h, Math.ceil(y1)); for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) { const c = fn(x, y); if (c) this.px(x, y, c, c[3]); } return this; }
-  re(x, y, w, h, c, a) { return this.form(Math.round(x), Math.round(y), Math.round(x) + Math.round(w), Math.round(y) + Math.round(h), () => a === undefined ? c : [c[0], c[1], c[2], a]); }
-  kugel(cx, cy, rx, ry, P, o) { o = o || {}; const s = o.s || 3, ra = o.rausch === undefined ? 0.16 : o.rausch, h = o.v || 0, rau = o.rau || 0; return this.form(cx - rx - 1, cy - ry - 1, cx + rx + 1, o.ab !== undefined ? o.ab : cy + ry + 1, (x, y) => { const a = (x + 0.5 - cx) / rx, b = (y + 0.5 - cy) / ry, d = a * a + b * b + (rau ? (rausch2(x, y, 6, s) - 0.5) * rau : 0); if (d >= 1) return null; const z = Math.sqrt(1 - Math.max(0, d)), v = 0.34 + h + z * 0.26 - a * 0.2 - b * 0.32 + (ra ? (rausch2(x, y, o.korn || 5, s + 3) - 0.5) * ra : 0); return tonVon(P, v, x, y, 0.55); }); }
-  scheibe(cx, cy, rx, ry, P, v, o) { o = o || {}; return this.form(cx - rx - 1, cy - ry - 1, cx + rx + 1, cy + ry + 1, (x, y) => { const a = (x + 0.5 - cx) / rx, b = (y + 0.5 - cy) / ry, d = a * a + b * b; if (d >= 1) return null; return tonVon(P, v - a * 0.06 - b * 0.08 + (o.ring && d > o.ring ? 0.2 : 0) + (rausch2(x, y, 5, o.s || 2) - 0.5) * (o.rausch === undefined ? 0.12 : o.rausch), x, y, 0.5); }); }
-  // dicke Linie als runder Schlauch: Punkte werden weich verbunden, r = Dicke am Anfang und Ende oder Funktion
-  schlauch(pkt, r, P, o) {
-    o = o || {}; const rf = typeof r === 'function' ? r : (t) => r[0] + (r[1] - r[0]) * t, L = o.eckig ? [] : [], n = pkt.length; let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
-    for (let i = 0; i < n - 1; i++) { const p0 = pkt[Math.max(0, i - 1)], p1 = pkt[i], p2 = pkt[i + 1], p3 = pkt[Math.min(n - 1, i + 2)], len = Math.hypot(p2[0] - p1[0], p2[1] - p1[1]), m = Math.max(2, Math.ceil(len / 1.5)); for (let j = 0; j < m; j++) { const t = j / m, t2 = t * t, t3 = t2 * t, k = (a, b, c, d) => 0.5 * (2 * b + (c - a) * t + (2 * a - 5 * b + 4 * c - d) * t2 + (3 * b - a - 3 * c + d) * t3), x = k(p0[0], p1[0], p2[0], p3[0]), y = k(p0[1], p1[1], p2[1], p3[1]), q = rf((i + t) / (n - 1)); L.push([x, y, q, (i + t) / (n - 1)]); x0 = Math.min(x0, x - q); y0 = Math.min(y0, y - q); x1 = Math.max(x1, x + q); y1 = Math.max(y1, y + q); } }
-    { const e = pkt[n - 1], q = rf(1); L.push([e[0], e[1], q, 1]); x0 = Math.min(x0, e[0] - q); y0 = Math.min(y0, e[1] - q); x1 = Math.max(x1, e[0] + q); y1 = Math.max(y1, e[1] + q); }
-    x0 = Math.max(0, Math.floor(x0) - 1); y0 = Math.max(0, Math.floor(y0) - 1); x1 = Math.min(this.w, Math.ceil(x1) + 1); y1 = Math.min(this.h, Math.ceil(y1) + 1); const w = x1 - x0, h = y1 - y0; if (w < 1 || h < 1) return this; const best = new Float32Array(w * h).fill(9), idx = new Int32Array(w * h);
-    for (let i = 0; i < L.length; i++) { const [cx, cy, q] = L[i], a0 = Math.max(x0, Math.floor(cx - q)), a1 = Math.min(x1 - 1, Math.ceil(cx + q)), b0 = Math.max(y0, Math.floor(cy - q)), b1 = Math.min(y1 - 1, Math.ceil(cy + q)); for (let y = b0; y <= b1; y++) for (let x = a0; x <= a1; x++) { const a = (x + 0.5 - cx) / q, b = (y + 0.5 - cy) / q, d = a * a + b * b, p = (y - y0) * w + x - x0; if (d < 1 && d < best[p]) { best[p] = d; idx[p] = i; } } }
-    for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) { const p = (y - y0) * w + x - x0; if (best[p] >= 1) continue; const q = L[idx[p]], a = (x + 0.5 - q[0]) / q[2], b = (y + 0.5 - q[1]) / q[2], z = Math.sqrt(1 - best[p]); let v = 0.34 + (o.v || 0) + z * 0.26 - a * 0.22 - b * 0.32 + (rausch2(x, y, 5, o.s || 4) - 0.5) * (o.rausch === undefined ? 0.2 : o.rausch); if (o.ringe) v += Math.sin(q[3] * o.ringe) > 0.75 ? -0.16 : 0; const c = o.farbe ? o.farbe(q[3], a, b, v, x, y) : tonVon(P, v, x, y, 0.55); if (c) this.px(x, y, c); }
-    return this;
-  }
-  // runder Kasten von schräg oben: Platte w x t, darunter die Vorderseite h hoch, Eckenradius r. o.vorn eigene Töne, o.maser Holz
-  kiste(x, y, w, t, h, r, P, o) {
-    o = o || {}; const V = o.vorn || P, s = o.s || 5, drin = (px, py) => { const a = Math.abs(px - x - w / 2) - w / 2 + r, b = Math.abs(py - y - t / 2) - t / 2 + r; return a <= 0 || b <= 0 ? Math.max(a, b) <= r : a * a + b * b <= r * r; };
-    return this.form(x, y, x + w, y + t + h, (px, py) => {
-      const X = px + 0.5, Y = py + 0.5; if (drin(X, Y)) { const kante = !drin(X, Y - 1.2) || !drin(X - 1.2, Y - 0.5), unten = !drin(X, Y + 1.6); let v = (o.v === undefined ? 0.7 : o.v) - (px - x) / w * 0.08 + (o.maser ? (rausch2(px / 9, py, 2.2, s) - 0.5) * 0.34 : (rausch2(px, py, 5, s) - 0.5) * 0.14); if (kante) v += 0.2; if (unten) v += 0.12; if (o.oben) { const c = o.oben(px - x, py - y, v); if (c) return c; } return tonVon(P, v, px, py, 0.5); }
-      let j = 1; while (j <= h && !drin(X, Y - j)) j++; if (j > h) return null; let v = (o.u === undefined ? 0.4 : o.u) - Math.abs((px - x) / w - 0.3) * 0.22 - j / h * 0.14 + (o.maser ? (rausch2(px / 9, py, 2.4, s + 1) - 0.5) * 0.3 : (rausch2(px, py, 5, s) - 0.5) * 0.12); if (j < 2.2) v -= 0.16; if (o.front) { const c = o.front(px - x, j, v); if (c) return c; } return tonVon(V, v, px, py, 0.5);
-    });
-  }
-  schatten(cx, cy, rx, ry, st) { return this.form(cx - rx, cy - ry, cx + rx, cy + ry, (x, y) => { const a = (x + 0.5 - cx) / rx, b = (y + 0.5 - cy) / ry, d = a * a + b * b; return d < 1 ? [12, 12, 26, (st || 0.34) * (1 - d * d)] : null; }); }
-  glanz(x, y, g) { for (let i = -g; i <= g; i++) { const a = 0.9 - Math.abs(i) / (g + 1) * 0.7; this.px(x + i, y, [255, 255, 255], a); this.px(x, y + i, [255, 255, 255], a); } return this; }
-  rand(c) { const w = this.w, h = this.h, d = this.d, neu = []; for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const p = (y * w + x) * 4; if (d[p + 3] === 255) continue; if ((x && d[p - 1] === 255) || (x < w - 1 && d[p + 7] === 255) || (y && d[p - w * 4 + 3] === 255) || (y < h - 1 && d[p + w * 4 + 3] === 255)) neu.push(p); } for (const p of neu) { d[p] = c[0]; d[p + 1] = c[1]; d[p + 2] = c[2]; d[p + 3] = 255; } return this; }
-  bild() { const c = document.createElement('canvas'); c.width = this.w; c.height = this.h; c.getContext('2d').putImageData(new ImageData(this.d, this.w, this.h), 0, 0); return c; }
-}
-const PUNKT = { 0: '111101101101111', 1: '010110010010111', 2: '111001111100111', 3: '111001111001111', 4: '101101111001001', 5: '111100111001111', 6: '111100111101111', 7: '111001010010010', 8: '111101111101111', 9: '111101111001111', '?': '111001011000010', '+': '000010111010000', ' ': '000000000000000', '-': '000000111000000', m: '000000111111101', E: '111100110100111' };
-function schrift(b, s, x, y, c, g) { g = g || 1; for (const z of String(s)) { const p = PUNKT[z]; if (p) for (let i = 0; i < 15; i++) if (p[i] === '1') b.re(x + (i % 3) * g, y + ((i / 3) | 0) * g, g, g, c); x += 4 * g; } }
+const { RAUM, MALZEUG } = window.AR_PRUEFUNG, { Blatt, rausch2, P3, klemm, weichfeld, raster, raumMalen, licht, dielen, verzogen, schein, stell, HOLZ } = MALZEUG;
 const ding = (key, w, h, fn, rand) => stoff('at_' + key, () => { const b = new Blatt(w, h); fn(b); if (rand !== null) b.rand(rand || [38, 26, 24]); return b.bild(); });
-
-// ---------- Umriss: aus einer Form (true = Boden) werden Abstände, Rückwand und Rand berechnet ----------
-function weichfeld(k, test, un) {                     // 0..1: wie sehr ein Bildpunkt zu den gewaehlten Feldern gehoert, mit weichen Ecken
-  const w = k.w, h = k.h, wert = new Float32Array((w + 2) * (h + 2)); for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) wert[(y + 1) * (w + 2) + x + 1] = test(k.z[y][x], x, y) ? 1 : 0;
-  return (x, y) => { const u = x / 32 + 0.5, v = y / 32 + 0.5, i = Math.floor(u), j = Math.floor(v), a = u - i, b = v - j, p = j * (w + 2) + i, f = (wert[p] * (1 - a) + wert[p + 1] * a) * (1 - b) + (wert[p + w + 2] * (1 - a) + wert[p + w + 3] * a) * b; return un ? f + (rausch2(x, y, 26, 7) - 0.5) * un : f; };
-}
-function raster(k, o) { const zu = o.zu || '|', th = o.grenze || 0.42, f = weichfeld(k, (c, x, y) => !zu.includes(c) && !(o.ohne && o.ohne(x, y)), o.unruhe === undefined ? 0.1 : o.unruhe); return (x, y) => f(x, y) > th; }
-function abstand(M, W, H, innen) {                   // Entfernung zum anderen Ufer in Bildpunkten
-  const d = new Uint16Array(W * H), G = 60000; for (let i = 0; i < d.length; i++) d[i] = !!M[i] === innen ? G : 0;
-  for (let y = 0, i = 0; y < H; y++) for (let x = 0; x < W; x++, i++) { if (!d[i]) continue; let m = d[i]; if (x) m = Math.min(m, d[i - 1] + 3); else if (innen) m = 3; if (y) { m = Math.min(m, d[i - W] + 3); if (x) m = Math.min(m, d[i - W - 1] + 4); if (x < W - 1) m = Math.min(m, d[i - W + 1] + 4); } else if (innen) m = 3; d[i] = m; }
-  for (let y = H - 1, i = W * H - 1; y >= 0; y--) for (let x = W - 1; x >= 0; x--, i--) { if (!d[i]) continue; let m = d[i]; if (x < W - 1) m = Math.min(m, d[i + 1] + 3); if (y < H - 1) { m = Math.min(m, d[i + W] + 3); if (x) m = Math.min(m, d[i + W - 1] + 4); if (x < W - 1) m = Math.min(m, d[i + W + 1] + 4); } d[i] = m; }
-  return d;
-}
-function raumMalen(k, o) {                           // o: { drin, boden(x, y, d, oben), wand(x, y, hoehe), hoch, rand(x, y, d), aussen(x, y, d), sockel(x, y, tiefe), tief }
-  const W = k.w * 32, H = k.h * 32, M = new Uint8Array(W * H), b = new Blatt(W, H), hoch = o.hoch || 0, tief = o.tief || 0, unten = new Uint16Array(W * H), ob = new Uint16Array(W * H); for (let y = 0, i = 0; y < H; y++) for (let x = 0; x < W; x++, i++) M[i] = o.drin(x, y) ? 1 : 0;
-  for (let x = 0; x < W; x++) { let n = 999; for (let y = H - 1; y >= 0; y--) { const i = y * W + x; if (M[i]) n = 0; else n++; unten[i] = Math.min(999, n); } n = 999; let m = 0; for (let y = 0; y < H; y++) { const i = y * W + x; if (M[i]) { n = 0; ob[i] = Math.min(999, ++m); } else { m = 0; ob[i] = Math.min(999, ++n); } } }
-  const dI = abstand(M, W, H, true), M2 = new Uint8Array(W * H); for (let i = 0; i < M.length; i++) M2[i] = M[i] || (hoch && unten[i] <= hoch) || (tief && ob[i] <= tief) ? 1 : 0; const dA = abstand(M2, W, H, false), d = b.d;
-  for (let y = 0, i = 0; y < H; y++) for (let x = 0; x < W; x++, i++) { const c = M[i] ? o.boden(x, y, dI[i] / 3, ob[i]) : hoch && unten[i] <= hoch ? o.wand(x, y, unten[i]) : tief && ob[i] <= tief ? o.sockel(x, y, ob[i]) : dA[i] / 3 <= (o.dick || 0) ? o.rand(x, y, dA[i] / 3) : o.aussen ? o.aussen(x, y, dA[i] / 3) : null; if (c) { const p = i * 4; d[p] = c[0]; d[p + 1] = c[1]; d[p + 2] = c[2]; d[p + 3] = 255; } }
-  b.M = M; b.dI = dI; return b;
-}
-const licht = (L) => (x, y) => { let v = 0; for (const [a, b, r, s] of L) { const p = (x - a) / r, q = (y - b) / r; v += s / (1 + (p * p + q * q) * 2.2); } return v; };
-// Dielen: Holz mit Maserung, Fugen nur angedeutet. (u quer zur Diele, l längs)
-function dielen(u, l, breit, s, P, v, x, y) { const n = Math.floor(u / breit), q = u - n * breit, m = l + hashI(n, 5, s) * 180, st = Math.floor(m / 118), lm = m - st * 118; let w = v + (hashI(n, st, s) - 0.5) * 0.13 + (rausch2(u * 1.1 + n * 31, l / 9, 2.6, s + 1) - 0.5) * 0.22; if (q < 1) w -= 0.17; else if (q < 2) w += 0.05; if (lm < 1.2) w -= 0.15; return tonVon(P, w, x, y, 0.55); }
-// ein fertiges Bild Zeile fuer Zeile verschieben: schief oder wacklig
-function verzogen(b, f, rand) { const n = Array.from({ length: b.h }, (_, y) => Math.round(f(y))), lo = Math.min(...n), c = new Blatt(b.w + Math.max(...n) - lo, b.h); for (let y = 0; y < b.h; y++) c.d.set(b.d.subarray(y * b.w * 4, (y + 1) * b.w * 4), (y * c.w + n[y] - lo) * 4); if (rand) c.rand(rand); return c; }
-// weicher Lichtschein auf dem fertigen Bild (Punkte des kleinen Bildes), rgb als Text
-const schein = (x, y, rx, ry, c, a) => { ctx.save(); ctx.translate(x, y); ctx.scale(1, ry / rx); const g = ctx.createRadialGradient(0, 0, 0, 0, 0, rx); g.addColorStop(0, 'rgba(' + c + ',' + a.toFixed(3) + ')'); g.addColorStop(0.5, 'rgba(' + c + ',' + (a * 0.45).toFixed(3) + ')'); g.addColorStop(1, 'rgba(' + c + ',0)'); ctx.fillStyle = g; ctx.fillRect(-rx, -rx, rx * 2, rx * 2); ctx.restore(); };
-const stell = (D, b, mx, reihe, o) => { o = o || {}; const y = reihe * 32 + 30 + (o.vor || 0); D.push({ x: Math.round(mx - b.width / 2), y, t: Math.round((reihe + 1) * 32 - b.height + (o.dy || 0)), b, extra: true }); };
-const HOLZ = { hell: P3('#5c3d28', '#84603c', '#a98152', '#c8a26c', '#e2c48c', '#f4e0b4'), warm: P3('#3e2418', '#65402a', '#8c5e3a', '#b0804e', '#d0a468', '#eccb92'), dunkel: P3('#1e1418', '#352328', '#523838', '#74524a', '#987262', '#c0a088'), grau: P3('#2c2e36', '#464a50', '#646864', '#868878', '#aaa890', '#d2ccb0') };
 const NEU = [];                                      // die Räume dieser Datei
 // Lichtbahn: weiche Farbe zwischen vier Ecken (oben links, oben rechts, unten rechts, unten links), nach unten schwächer
 const bahn = (b, [ax, ay], [bx, by], [cx, cy], [dx, dy], c, st) => { const y0 = Math.min(ay, by), y1 = Math.max(cy, dy); return b.form(Math.min(ax, dx) - 2, y0, Math.max(bx, cx) + 2, y1, (x, y) => { const t = (y - y0) / (y1 - y0), l = ax + (dx - ax) * t, r = bx + (cx - bx) * t; if (x < l || x > r) return null; const m = (x - l) / (r - l), k = Math.min(1, Math.min(m, 1 - m) * 7), p = b.d[(y * b.w + x) * 4 + 3]; return p ? [c[0], c[1], c[2], st * k * (1 - t * 0.75)] : null; }); };
@@ -398,6 +331,8 @@ const weg = (L, ab) => { const A = []; let r = 0; for (let i = 0; i < L.length -
     const Li = licht([[232, 384, 120, 0.24], [150, 110, 80, 0.12], [420, 520, 90, 0.12], [410, 90, 60, 0.18]]);
     const BAHN = [[212, 666], [230, 600], [330, 575], [420, 560], [440, 500], [400, 440], [330, 400], [200, 330], [110, 280], [88, 200], [130, 124], [220, 112], [330, 112], [430, 100]];
     neu('rueckgrat1', {
+      // Früher kam man seitlich an den Ranken vorbei. Wer so nach oben gelangt ist, stünde jetzt dahinter fest: für den ist die Aufgabe erledigt
+      ankunft(k) { if (fl('tritt')) return; const [a, b] = k.tore.find(t => t[2] === 'gipfel'), da = new Set([a + ',' + b]), offen = [[a, b]]; while (offen.length) { const [x, y] = offen.pop(); for (const [u, v] of N4) { const p = (x + u) + ',' + (y + v), c = (k.z[y + v] || [])[x + u]; if (c === undefined || FEST.includes(c) || da.has(p)) continue; da.add(p); offen.push([x + u, y + v]); } } const c = kachel(W.s.x, W.s.y); if (!da.has(W.s.x + ',' + W.s.y) && c && !FEST.includes(c)) { SP.flags.tritt = 1; vorhang(k, 'tritt'); } },
       boden(k) {
         const F0 = raster(k, { grenze: 0.46, unruhe: 0.05 }), F = (x, y) => y > 670 ? x > 190 && x < 226 && y < 700 : F0(x, y), P = weg(BAHN, 46), b = raumMalen(k, {
           hoch: 40, dick: 0, drin: F,

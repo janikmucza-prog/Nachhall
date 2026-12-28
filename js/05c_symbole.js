@@ -217,7 +217,10 @@ const SYMBOL_MALER = {
 };
 function symbolBild(name) { return stoff('symbol' + name, () => { const m = mal(48, 48, 4); SYMBOL_MALER[name](m); return umriss(m.c, '#24141a'); }); }
 // Zeichen der Hallen (30 x 32). 0 Wimmelzeichen: Bernsteinwabe. Weitere folgen mit ihren Hallen.
+const ABZEICHEN = {};                                // eigene Abzeichen neuer Biotope: Name -> Funktion, die ein Bild von 30 x 32 Punkten liefert
 function abzeichenBild(nr) {
+  if (ABZEICHEN[nr]) return stoff('abz' + nr, ABZEICHEN[nr]);
+  if (nr) return abzeichenNeu(nr);
   return stoff('abz' + nr, () => umriss(formBild(30, 32, (x, y) => {
     const dx = Math.abs(x - 14.5), dy = Math.abs(y - 15.5), d = Math.max(dx * 0.866 + dy * 0.5, dy) ; if (d > 12.6) return null; const li = (x - 14.5) + (y - 15.5) * 1.3 < 0;
     if (d > 10.8) return li ? [255, 236, 160] : [150, 96, 28]; if (d > 9.6) return li ? [214, 150, 48] : [240, 190, 90];
@@ -225,6 +228,18 @@ function abzeichenBild(nr) {
     const hx = (x - 14.5) / 7.2, hy = (y - 15.5) / 6.2, r = Math.round(hy), q = Math.round(hx - (r & 1) * 0.5) + (r & 1) * 0.5, ax = Math.abs(hx - q) * 7.2, ay = Math.abs(hy - r) * 6.2, dd = Math.max(ax * 0.866 + ay * 0.5, ay);
     if (dd > 3) return [120, 70, 22]; const kern = q === 0 && r === 0; return ay + ax < 2.4 ? (kern ? [255, 255, 230] : [255, 214, 110]) : kern ? [255, 236, 150] : (hashI(q * 2, r, 3) > 0.5 ? [232, 160, 40] : [206, 130, 30]);
   }), '#2a1a20'));
+}
+// Jedes Zeichen hat seine eigene Form: 1 Wurzelring, 2 Tropfen, 3 Flamme, 4 Gipfel, 5 Klangkreis, 6 Muschel, 7 Mondsichel
+function abzeichenNeu(nr) {
+  return stoff('abz' + nr, () => {
+    const F = [0, [[96, 60, 30], [190, 128, 66], [240, 196, 120]], [[20, 70, 130], [58, 150, 214], [176, 232, 255]], [[150, 40, 30], [240, 130, 40], [255, 226, 120]], [[90, 74, 62], [176, 156, 134], [250, 244, 232]], [[64, 40, 120], [140, 96, 214], [220, 190, 255]], [[20, 104, 100], [80, 190, 176], [232, 250, 224]], [[46, 52, 92], [138, 150, 204], [240, 244, 255]]][nr];
+    const d = (x, y) => { const a = Math.abs(x); return nr === 1 ? Math.max(a, Math.abs(y), (a + Math.abs(y)) * 0.7) / 12.6 : nr === 2 ? (y > 1 ? Math.hypot(x, y - 3) / 10 : a / Math.max(0.1, (y + 14) / 15 * 10)) : nr === 3 ? (() => { const q = x - Math.sin((y - 2) * 0.32) * 2.6; return y > 2 ? Math.hypot(q, y - 3) / 10 : Math.abs(q) / Math.max(0.1, (y + 14) / 16 * 10); })() : nr === 4 ? Math.max(y / 11.5, a / Math.max(0.1, (y + 14) * 0.54)) : nr === 5 ? Math.hypot(x, y) / 12.8 : nr === 6 ? Math.hypot(x, y) / (11.6 + Math.cos(Math.atan2(y, x) * 9) * 1.3) : Math.hypot(x + 1, y) < 12.8 && Math.hypot(x - 5.5, y + 3) > 8.6 ? Math.max(Math.hypot(x + 1, y) / 12.8, 1.62 - Math.hypot(x - 5.5, y + 3) / 14) : 2; };
+    return umriss(formBild(30, 32, (px, py) => {
+      const x = px - 14.5, y = py - 15.5, e = d(x, y); if (e > 1) return null; const hell = x + y * 1.3 < 0; if (e > 0.86) return hell ? [255, 240, 176] : [150, 100, 34]; if (e > 0.76) return hell ? [206, 146, 50] : [240, 194, 98]; let v = 0.55 - (x + y * 1.4) / 44, b = null;
+      if (nr === 1) { const r = Math.hypot(x, y); b = Math.floor(r * 0.62) % 2 ? 0.25 : 0.72; } if (nr === 2) b = Math.abs(y - 4 - Math.sin(x * 0.7) * 1.4) < 0.9 || Math.abs(y - 8 - Math.sin(x * 0.7 + 2) * 1.2) < 0.8 ? 1 : v; if (nr === 3) b = Math.hypot(x * 1.5, y - 4) < 5.6 ? 1 : v; if (nr === 4) b = y < -3 + Math.sin(x * 1.9) * 1.6 ? 1 : v * 0.8; if (nr === 5) b = Math.floor(Math.hypot(x, y - 6) / 2.4) % 2 ? 0.95 : 0.3; if (nr === 6) b = Math.abs(Math.sin(Math.atan2(y - 9, x) * 7)) < 0.32 ? 0.2 : v + 0.2; if (nr === 7) b = v + (hashI(px, py, 4) > 0.93 ? 0.5 : 0);
+      b = Math.max(0, Math.min(1, b)); return b < 0.5 ? misch(F[0], F[1], b * 2) : misch(F[1], F[2], b * 2 - 1);
+    }), '#2a1a20');
+  });
 }
 // Bild nur als Tuschezeichnung: so stehen gesehene, aber nicht gebundene Kreaturen in der Chronik
 function skizze(c, key) {
