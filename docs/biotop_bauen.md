@@ -19,10 +19,12 @@ Für alle, die an der Welt weiterbauen, auch für Claude Code und Cursor. Wer si
    - `BLATT.push(['Kurz', '<erste Karte>'])`. Der Reiter fasst etwa sechs Buchstaben. Die Blattnummer ist `BLATT.length - 1`.
    - `WELT.push({ name, blatt, art, farbe, schrift, weg })`. `weg` ist der Satz, der dort steht, solange das Biotop unentdeckt ist. `art` ist ein Bild aus `kartenZeichen`.
    - `KARTEN_ORTE.<karte> = [x, y, art, blatt]` für jede Karte im Freien, x von 12 bis 150, y von 20 bis 148, mindestens 13 Abstand. Dazu die Wege in `KARTEN_WEGE` und Hinweise in `KARTEN_HINWEIS`.
+   - Hat ein Tor eine Bedingung, bekommt sein Ereignis einen Satz in `WEG_TOR`. Führt etwas anderes als ein Tor hinüber, gehört es in `WEG_STEGE`, trennt ein Rätsel zwei Ausgänge, in `WEG_RIEGEL` (alle in `js/08m_karte.js`, siehe `docs/karte.md`). `MA` meldet, was fehlt.
 5. **Dörfer.** Ein Rasthaus heißt `rasthaus_<kürzel>`. Dann kennt der Windritt es von allein.
-6. **Ziel.** Ein Eintrag in `ZIELE`, damit das Tagebuch das Biotop führt.
+6. **Ziel.** Ein Eintrag in `ZIELE`, damit Tagebuch und Karte das Biotop führen.
 7. **Genau eine Halle.** Jedes Biotop hat eine Arena, nicht mehr und nicht weniger. Siehe unten.
 8. **Wesen.** Sie stehen nur im hohen Gras (`,`) und bleiben darin verborgen. In einem Dorf stehen höchstens vier Leute gleichzeitig draußen.
+9. **Im Dorf fragt man erst.** In Dörfern, Städten und Kaufhäusern springt niemand einen an. Wer dort kämpfen möchte, hat keine `sicht`, dafür `frage: ['Frage', 'Satz bei Ja', 'Satz bei Nein']` in seinem `kampf` (`js/08l_leute.js`). Auf Wegen, in Höhlen und in Hallen bleibt es bei `sicht`. Der Test `MB` prüft alle Siedlungen.
 
 ## Die Halle des Biotops
 
@@ -44,7 +46,10 @@ Menü, Tagebuch, Karte und der Rat der Hüter zählen die neue Halle dann von al
 
 ```
 node tools/kartentest.js
-python3 tools/schnelltest.py X H R O
+python3 tools/schnelltest.py X H R O MA MC
+python3 tools/sichttest.py <karte> <karte>
 ```
+
+`sichttest.py` meldet alles zum Ansprechen, von dem weniger als die Hälfte zu sehen ist. Am besten rückt man das Ding an eine offene Stelle. Geht das nicht, weil es am Waldrand liegen soll, kommt das Feld in `FREIE_SICHT` (`js/08n_sicht.js`), dann rücken die Bäume davor zur Seite. Hinter Häusern hilft nur Umziehen. Was mit Absicht versteckt ist und wofür ein Text im Spiel den Hinweis gibt, steht mit Begründung in `ABSICHT` im Werkzeug. Alle Karten auf einmal dauern lang, dafür gibt es `--teil 1/4` bis `--teil 4/4`.
 
 `X` meldet jeden Ort, der auf der Karte fehlt, keinen Weg hat oder auf einem anderen liegt. Er meldet auch jedes Biotop, das keine oder mehr als eine Halle hat.

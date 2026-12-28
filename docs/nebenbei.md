@@ -2,6 +2,65 @@
 
 Alles hier ist freiwillig. Für die Geschichte ist nichts davon nötig.
 
+## Angeln (`js/08l_angeln.js`)
+
+Geangelt wird nur in echtem Wasser: keine Wolken, keine Lava. Deshalb hat das Stufenland kein Angelgewässer, und im Aschenland gibt es nur das Meer am Aschenstrand. Von 94 Karten mit Wasserzeichen sind 18 Gewässer dabei (`ORTE`), überall sonst bleibt alles, wie es war. Der Steg im Schilfsee mit seiner Geschichte (`EREIGNIS.angeln`) ist unberührt.
+
+### Bedienung
+Vor das Wasser stellen, A drücken, Rute wählen. Beim Biss (Ausrufezeichen, Ton) A drücken und halten: Halten zieht, Loslassen gibt nach. Die Schnur soll im grünen Bereich bleiben, bis der Fisch am Ufer ist. Wer nur hält, dem reißt sie. Etwa sieben von zehn Bissen sind Wesen, dann folgt ein normaler wilder Kampf. Der Rest sind kleine Fische (20 %) und Fundstücke (10 %).
+
+### Die drei Ruten
+| Rute | Von wem | Wofür |
+|---|---|---|
+| Weidenrute (`angel_rute1`) | Fischer am Steg, Lianenfurt, sobald man eine Kreatur hat. Dazu das Fangbuch | kleine und häufige Wesen. Nie stärker als das eigene Team minus zwei Level (Entwicklungsstufen zählen vor), in Lianenfurt Lv 3 bis 5 |
+| Summrute (`angel_rute2`) | Eisfischer Tjark, Eisspiegel, wenn man die Weidenrute hat | größere, dazu Lagunix an stillen Stellen |
+| Tiefenrute (`angel_rute3`) | Angler auf dem Steg, Fundhafen. Er will dafür einen Dienstag, der mit der Summrute an der Splitterküste beißt | die Großen und die besonderen Fänge |
+
+### Was beißt, je Rute und Land
+Anteil an allen Würfen, gemessen mit je 40.000 Würfen, halb Tag, halb Nacht, Serie 0 bis 5. „nachts“ und „tags“ heißt: dann dreimal so gern. „selten“ wird mit der Serie häufiger. **Fett** kommt nirgends sonst wild vor, nur durch Entwicklung.
+
+| Land | Weidenrute | Summrute | Tiefenrute |
+|---|---|---|---|
+| Grünwirr | Lv 5 bis 7: Glitsch 42 %, Plansch 28 % | Lv 15 bis 18: Schuppfin 39 %, Gleitpelz 31 % | Lv 24 bis 27: **Haifürst** 40 %, Gleitpelz 16 %, Dammwerk 14 % (selten) |
+| Nebelmoor | Lv 10 bis 13: Matsch 42 %, Tintling 28 % | Lv 17 bis 20: Quallux 39 %, **Moorwatz** 31 % | Lv 26 bis 29: **Moorunke** 38 %, Bleicholm 18 % (selten, nachts), **Moorwatz** 15 % |
+| Goldheide | Lv 9 bis 12: Glubsch 44 %, Teichnadel 26 % (tags) | Lv 17 bis 20: Kneifzang 41 %, Tupfquak 29 % (nachts) | Lv 27 bis 30: **Pfeilgift** 52 %, Tortugar 18 % (selten) |
+| Frostkamm | Lv 21 bis 24: Watschel 42 %, Heuler 28 % | Lv 27 bis 30: Rutschwin 52 %, Zapfenzahn 18 % (selten) | Lv 33 bis 35: **Stromotter** 34 % (nachts), Walrox 24 %, Zapfenzahn 13 % (selten) |
+| Tieflicht | Lv 24 bis 27: Ködrich 42 %, Riffast 28 % | Lv 30 bis 33: Tiefglimm 50 %, **Tiefenlock** 20 % | Lv 36 bis 38: **Tiefenlock** 52 %, **Nesselkron** 18 % (selten) |
+| Splitterküste | Lv 31 bis 34: Zwack 40 % (tags), Sandstern 30 % (nachts) | Lv 36 bis 38: Zuckaal 39 %, Krakonos 31 % | Lv 41 bis 43: **Korallkron** 55 %, Brandungar 15 % (selten) |
+| Flimmersand | Lv 32 bis 35: Teichkeim 40 % (tags), Schnuppe 30 % (nachts) | Lv 37 bis 40: Fünfarm 44 %, Perlmuta 26 % | Lv 43 bis 45: **Lotosia** 52 %, Nixengeist 18 % (selten) |
+| Aschenland | Lv 39 bis 42: Kriechhaus 44 %, Klabaut 26 % (nachts) | Lv 44 bis 47: Spiralon 36 %, Wrackspuk 26 % (nachts), Reißkiefer 8 % (selten) | Lv 49 bis 51: **Riffknack** 52 %, Reißkiefer 18 % (selten) |
+
+Der Quellsee liegt weiter hinten, dort beißt an der Weidenrute Lv 12 bis 14.
+
+| Land (Buchstabe) | Gewässer | Fische und Fundstück |
+|---|---|---|
+| Grünwirr (E) | Lianenfurt, Flussaue, Quellsee | Moosforelle (nur Weidenrute), Flüsterbarsch, Polierte Muschel |
+| Nebelmoor (N) | Schilfsee, Stelzenried, Altried | Nebelschleie (nur Weidenrute) (nachts öfter), Schilfstecher, Klingel aus Altried |
+| Goldheide (G) | Alter Kanal, Großwinden | Treidelkarpfen (nur Weidenrute), Strohbrasse (tags öfter), Schwanz eines Drachens |
+| Frostkamm (E) | Eisspiegel, Daunendorf | Lachforelle (nur Summrute, Tiefenrute), Bettflunder (nur Weidenrute, Summrute) (nachts öfter), Gefrorener Nieser |
+| Tieflicht (L) | Schwarzer See, Unterfluss | Lampenzander (nur Weidenrute), Dunkelbarsch, Fremder Haken |
+| Splitterküste (B) | Fundhafen, Inselkette, Quallenbucht | Kofferfisch (nur Weidenrute), Ebbsprotte, Ein Dienstag |
+| Flimmersand (E) | Sternenoase, Siebenbrunn | Dünenhecht (nur Weidenrute), Wunschbarsch (nachts öfter), Das achte Wasser |
+| Aschenland (R) | Aschenstrand | Aschenbutt (nur Weidenrute), Dampfmakrele (nachts öfter), Schwimmender Stein |
+
+Die Fische liegen im Beutel unter Zutaten (Fischsuppe, siehe Beete) oder gehen zurück ins Wasser, dann beißt der nächste schneller.
+
+### Serie, Glanz und stille Stellen
+- **Serie:** Wer am selben Fleck stehen bleibt und nichts entwischen lässt, sammelt bis 10. Seltene Wesen werden damit häufiger, Glanz auch: Serie 0 1 zu 8192, Serie 5 etwa 1 zu 745, Serie 10 etwa 1 zu 390.
+- **Stille Stellen:** Im Unterfluss und in der Quallenbucht liegt das Wasser an jedem Spieltag an sechs Uferstellen spiegelglatt. Dort beißt mit Summrute oder Tiefenrute bei jedem zweiten Wurf Lagunix. Der Angler im Dunkeln und Quallenfischer Glas sagen, wie weit es bis zur nächsten ist.
+
+### Fangbuch und Belohnung
+Acht Seiten, eine je Land. Die drei Funde einer Seite bringen ein Silbersiegel, die volle Seite den Lohn des Landes und einen Buchstaben. Dem Fischer fehlt sein Name, nur das T ist ihm geblieben. Mit allen acht Seiten heißt er wieder Engelbert und gibt den Namensschwimmer her: Die Serie wächst doppelt so schnell, und die Schnur verzeiht mehr.
+
+### Gemessen
+- Volle Seite: im Mittel 17 bis 21 Würfe, wenn man Rute und Tageszeit passend wählt, neun von zehn unter 29 bis 41.
+- Lagunix an der stillen Stelle: neun von zehn nach höchstens 4 Würfen, längstens 13.
+- Ein Wurf samt Kampf dauert 11 bis 17 Sekunden. EP je Minute 163 (Grünwirr) bis 7157 (Aschenland), Geld 19 bis 62. Trainerkämpfe ohne Laufwege bringen mehr: 2,3- bis 24-mal so viele EP und über 70-mal so viel Geld. Angeln ist also keine Geldpresse.
+- Ein aufmerksamer Testspieler holt 98 bis 100 % heraus, einer, der nur nebenbei hinsieht, kleine und mittlere immer, große je nach Rute 33 bis 70 %.
+
+### Spielstand
+`SP.angel = { rute, b, w, halb, voll, s, wuerfe, gefangen, dank, dienstag, gelacht, muschel, name }`. `b` Funde, `w` Wesen (`land:Name`), `s` die Serie. Alles darf fehlen, `stand()` füllt auf. Neues Gewässer: Zeile in `ORTE` (Kennung, Land, `wasser`), Wasserzeichen mit `zeichen`, wenn es nicht `~` ist. `AN` in `tools/schnelltest.py` prüft das alles.
+
 ## Revanchen
 
 Datei: `js/08l_revanche.js` (alles unter `revanche`), dazu der Reiter „Revanche“ im Tagebuch (`js/08b_geschichte.js`, `TAGEBUCH`) und der Abschnitt `RE` in `tools/schnelltest.py`.
@@ -16,13 +75,15 @@ Datei: `js/08l_revanche.js` (alles unter `revanche`), dazu der Reiter „Revanch
 
 Dazu gibt es jedes Mal Geld. Eine Niederlage kostet nichts, das Team wird geheilt, und man darf sofort noch einmal.
 
-**Leute auf den Wegen.** Jeden Spieltag wollen bis zu fünf schon besiegte Trainer noch einmal, zwei davon aus dem Land, in dem man gerade ist. Jeder hat zwei eigene Sätze in `TRAINER` (Schlüssel ist die `id` der Figur). Er springt niemanden an, man muss ihn ansprechen. Mit jedem Sieg bringt er mehr mit. Hier gelten die normalen Regeln für Niederlagen. Kommt ein neuer Trainer in eine Karte, bitte hier zwei Sätze ergänzen. Der Test `RE` meldet fehlende.
+**Leute auf den Wegen.** Jeden Spieltag wollen bis zu fünf schon besiegte Trainer noch einmal, zwei davon aus dem Land, in dem man gerade ist. Jeder hat zwei eigene Sätze in `TRAINER` (Schlüssel ist die `id` der Figur). Er springt niemanden an, man muss ihn ansprechen. Zu den alten Bekannten kommt eine Kreatur aus der Gegend, ab dem zweiten Sieg eine weitere. Auch hier kostet eine Niederlage nichts: Das Team wird geheilt, man bleibt stehen, und der Gegner hat an dem Tag weiter Zeit. Wer gerade eine Aufgabe zu vergeben hat oder in einer mitspielt (`istGeber`), kommt nicht auf die Tagesliste. Das Tagebuch nennt bei Räumen auch den Ort vor der Tür (`revanche.wo`). Kommt ein neuer Trainer in eine Karte, bitte hier zwei Sätze ergänzen. Der Test `RE` meldet fehlende.
+
+**Hinweise.** Ein einziges Mal meldet eine Zeile am unteren Rand, dass der erste Hüter noch einmal will (`hinweisH`), und ein einziges Mal, was der Kringel über den Leuten bedeutet (`hinweis`). Danach hängt nur noch ein kleiner Kringel am Reiter „Revanche“, solange ein Hüter wartet. Die Reiter des Tagebuchs malt `revanche.reiter(TAGEBUCH, n)`, jedes Schild so breit wie sein Wort. Es kommt mit jeder Liste zurecht, die in die Zeile passt.
 
 **Abschluss.** Nach allen dreizehn dritten Runden war bei Mama Besuch da. Danach hängt ein Bild an der Wand (ansprechen: ansehen, umdrehen), und es steht auch im Tagebuch.
 
-**Spielstand.** `SP.revanche = { s, t, lv, tr, tag, heute, fertig, lehre, lehrTag, bild, hinweis }`. Jedes Feld darf fehlen (`stand()` füllt auf). Bei alten Spielständen melden sich die Hüter nach und nach, alle knapp zwei Minuten einer.
+**Spielstand.** `SP.revanche = { s, t, lv, tr, tag, heute, fertig, lehre, lehrTag, bild, hinweis, hinweisH }`. Jedes Feld darf fehlen (`stand()` füllt auf). Bei alten Spielständen melden sich die Hüter nach und nach, alle knapp zwei Minuten einer.
 
-**Stärke.** Das Level hängt am Durchschnitt der drei stärksten Kreaturen des Spielers. Der Abstand steht für jeden Hüter und jede Runde in `PLUS`, für Trainer in `trainerLevel`. Ausgemessen ist das mit einem gemütlichen Testspieler (nimmt die wirksamste Attacke, heilt erst unter einem Drittel, plant nicht voraus) auf 60 bis 80 Prozent Siege. Wer vorausplant und rechtzeitig wechselt, gewinnt etwa neun von zehn. Einzelne Trainer weichen ab, `MILD` nimmt den härtesten zwei Level. Wer an Teams oder Attacken dreht, muss neu messen.
+**Stärke.** Das Level hängt am Durchschnitt der drei stärksten Kreaturen des Spielers. Der Abstand steht für jeden Hüter und jede Runde in `PLUS`, für Trainer in `trainerLevel`. Wer nur mit drei oder weniger Kreaturen zu einem Hüter kommt, wird um etwa ein Zwanzigstel des Levels geschont (`klein`). Ausgemessen ist das mit einem gemütlichen Testspieler (nimmt die wirksamste Attacke, heilt erst unter einem Drittel, plant nicht voraus) auf 60 bis 80 Prozent Siege. Wer vorausplant und rechtzeitig wechselt, gewinnt etwa neun von zehn. Für Trainer, die danach zu leicht oder zu schwer waren, steht in `ANGLEICH` ein eigener Ausgleich in Leveln: eine Zahl, oder zwei (kurz nach dem ersten Sieg, und wenn das Team mehr als zehn Level weiter ist). Damit das messbar bleibt, bringt jeder Trainer immer dieselben neuen Kreaturen mit. Wer an Teams oder Attacken dreht, muss neu messen.
 
 ## Beete, Ernte und Kochen (`js/08l_beete.js`)
 
@@ -73,13 +134,13 @@ Eigene Uhr `SP.beete.uhr` in Sekunden. Sie folgt `SP.zeit`, läuft aber auch im 
 | Fischsuppe | `fisch` | Zutat aus dem Wasser, Gluttomate | 160 KP |
 | Kuchen mit Namen | `kuchen` | Brummkürbis, Merkminze, Kraut ohne Namen | alle KP, löst Zustand, alle Einsätze (ganzes Team) |
 
-Die Fischsuppe erscheint erst im Kochbuch, wenn `js/08l_angeln.js` mindestens einen Gegenstand mit `fach: 'zutaten'` anlegt. Ein Gericht verkauft sich für ungefähr so viel wie seine Zutaten, Kochen ist also kein Geschäft.
+Als Fisch zählt jeder Gegenstand mit `fach: 'zutaten'` aus `js/08l_angeln.js`. Ein Gericht verkauft sich für ungefähr so viel wie seine Zutaten, Kochen ist also kein Geschäft.
 
 ### Orte
 
 | Ort | Land | Beete (Feld ganz links, Größe) |
 |---|---|---|
-| Wurzelheim | Grünwirr | (2, 12), 3 Plätze; (21, 12), 3 Plätze |
+| Wurzelheim | Grünwirr | (5, 7), 3 Plätze; (21, 12), 3 Plätze |
 | Lianenfurt | Grünwirr | (10, 7), 3 Plätze |
 | Blätterdach | Grünwirr | (14, 12), 3 Plätze; (8, 12), 2 Plätze |
 | Stelzenried | Nebelmoor | (10, 7), 3 Plätze; (23, 13), 2 Plätze |

@@ -390,8 +390,8 @@ const revanche = {};
   }
   const schnitt = () => { const L = SP.team.map(k => k.lv).sort((a, b) => b - a).slice(0, 3); return Math.floor(L.reduce((s, v) => s + v, 0) / Math.max(1, L.length)); };
   const PLUS = { wege: 0, imme: [1, 1, -1], berta: [1, -1, -6], rohrbert: [3, 0, 2], wieke: [2, 0, -3], grautvornix: [4, 1, 1], granita: [2, 6, -1], zapf: [-1, -3, -3], resa: [0, -3, -4], vera: [3, -1, -6], lotte: [-1, -4, -4], spieglinde: [-1, -2, -5], fay: [4, -5, -3], saeusel: [5, 3, 1] }; // Abstand zum Team des Spielers, ausgemessen auf 60 bis 80 Prozent;
-  const KLEIN = [0, 5, 4, 3], klein = () => KLEIN[SP.team.length] || 0;                         // wer nur mit drei oder weniger kommt, wird etwas geschont
-  function rundenLevel(h, n) { const H = HUETER[h], alt = stand().lv[h] || H.basis; return Math.max(2, Math.min(97, Math.max(H.basis + [1, 2, 3][n], alt + 1, schnitt() + ((PLUS[h] || [])[n] || 0)) - klein())); }
+  const klein = () => Math.round(schnitt() * ([0, 0.1, 0.08, 0.06][SP.team.length] || 0));                   // wer nur mit drei oder weniger kommt, wird etwas geschont
+  function rundenLevel(h, n) { const H = HUETER[h], alt = stand().lv[h] || H.basis; return Math.max(2, Math.min(97, Math.max(alt + 1, Math.max(H.basis + [1, 2, 3][n], schnitt() + ((PLUS[h] || [])[n] || 0)) - klein()))); }
 
   // Vier Attacken mit Verstand: die festen Kniffe zuerst, dann der beste Schlag je Typ, dazu ab Stufe 2 etwas gegen die eigene Schwäche
   function attacken(k, stufeN, kniffe) {
@@ -431,10 +431,29 @@ const revanche = {};
     return namen;
   }
   // Wie weit ein Trainer über dem Team des Spielers liegt, hängt daran, wen er mitbringt: kleine Teams und schmale Kreaturen dürfen höher sein (ausgemessen)
-  const ANGLEICH = { 'g:lawinenhangζ': -2, 'g:halle_frost4': -2, schicht_fritz: -2, 'g:gletscher1δ': -2, 'g:lawinenhangε': -2, 'g:glutpassd': -2, 'g:zwillingsschachtγ': -2, 'g:gletscher1ε': -2, schueler1: -2, 'g:unterflussε': -2, 'g:lavafurtf': -2, 'g:wrack25': -2, 'g:windgratδ': -2 };
+  // Ausgemessener Ausgleich in Leveln, weil die Rechnung unten nicht jedes Team richtig einschätzt. Zwei Zahlen: kurz nach dem ersten Sieg, und wenn man längst weiter ist
+  const ANGLEICH = {
+    'g:halle_heideε': [0, -1], sammler1: 1, schueler1: [-1, 0], 'g:flussaue2': [1, 0], 'g:schilfsee4': [0, -1], 'g:torfstich5': [0, -1], 'g:nebeltreppeζ': [0, 2], 'g:spiegelhofκ': [1, 3], 'g:gipfelθ': [-1, 0],
+    'g:rueckgrat25': [-1, -2], 'g:unterflussε': [-2, -1], 'g:schlaf14': 1, 'g:wrackbuchtζ': [-2, 0], 'g:liegeriese6': [1, 0], 'g:treibwiese2': [2, 0], 'g:zungengrat2': [0, -1],
+    'g:wendelstein4': [-1, 1], 'g:schneckenmoorζ': [-1, -2], 'g:quallenbuchtδ': [0, -4], 'g:lerchenwegε': [0, 1], 'g:mohnfelderε': [-1, 0], 'g:windalleeε': [-1, -2], 'g:alterkanalδ': [1, -1],
+    'g:scheuchenfeldι': [2, 0], 'g:muehle1γ': [2, 0], 'g:eisspiegelζ': [0, 1], 'g:lawinenhangζ': [-2, 0], 'g:gletschertorη': [-1, -3], 'g:gletscher1δ': [-2, 0], 'g:gletscher3ε': [-2, 0],
+    'g:duenenweg3': [0, -1], 'g:glaswueste2': [-1, -2], 'g:schwefelwegb': 1, 'g:lavafurtd': [0, -1], 'g:obsidianfeldi': -2, 'g:glutpassc': -1, 'g:krater2d': 2, schueler2b: [1, 0],
+    schueler3b: [-3, -1], 'g:halle_heideγ': 1, 'g:halle_frost4': [-2, 1], 'g:halle_frost1': [-1, 0], moewe_knut: [0, 3], sand_s2: [0, 1], schicht_nele: 3, kh_beet: [-1, 0], schueler_f: [2, 3],
+    schueler_m2: [-1, 0], 'g:tempel14': [2, 0], 'g:turm14': [0, -1], 'g:nebeltreppeδ': [2, 3], 'g:drehhofλ': [-3, -4], 'g:archivε': [0, -2], 'g:rueckgrat24': [3, -2], 'g:tropfsteinζ': [-1, 0],
+    'g:echogrotteθ': [-1, -3], 'g:schwarzerseeζ': [1, 0], 'g:stilleζ': [0, -1], 'g:wrack25': [0, -3], 'g:liegeriese5': [1, 0], 'g:zungengrat4': 1, 'g:schneckenmoorε': [1, -2],
+    'g:lerchenwegδ': [-1, 0], 'g:mohnfelderη': [0, 2], 'g:alterkanalε': [1, 0], 'g:scheuchenfeldη': [1, -1], 'g:eisspiegelε': [0, 1], 'g:tannengrundε': [-1, -2], 'g:lawinenhangδ': [-2, 0],
+    'g:gletscher1ε': [-2, 0], 'g:duenenweg4': [1, 0], 'g:glaswueste3': -2, 'g:sanduhr1σ': [2, 3], 'g:lavafurtf': -3, 'g:obsidianfeldg': 1, 'g:glutpassd': -4,
+    'g:krater1d': 2, schueler3: [-2, -3], 'g:halle_heideβ': [-2, 0], 'g:halle_heideδ': [0, -1], 'g:halle_frost2': [-2, 2], sand_s1: 5, sand_s4: [1, 3], schicht_fritz: -4, kh_puppen: [0, 3],
+    leise1: [0, 3], 'g:tempelhain3': [1, -1], 'g:altried3': [2, 0], 'g:moorlager3': 2, 'g:nebeltreppeε': [-1, 0], 'g:windgratδ': [0, -6], 'g:archivζ': 1, 'g:echogrotteη': [-1, 0],
+    'g:unterflussη': [0, 1], 'g:klippenwegδ': [0, -2], 'g:gezeitenθ': [0, 1], 'g:leuchtturmδ': [-2, -1], 'g:wrack24': [-1, 0], 'g:liegeriese4': [2, 0], 'g:treibwiese4': [1, -1],
+    'g:zungengrat3': [2, 0], 'g:zwillingsschachtγ': [-3, -1], 'g:schneckenmoorδ': 2, 'g:quallenbuchtζ': [1, -3], 'g:lerchenwegθ': [-1, 0], 'g:mohnfelderπ': [1, 0], 'g:windalleeδ': [0, -2],
+    'g:alterkanalζ': [0, -3], 'g:muehle2γ': [-1, -2], 'g:lawinenhangε': [-2, 0], 'g:gletschertorθ': [-2, -1], 'g:gletscher2ε': [-1, 1], 'g:gletscher3δ': [-1, 0], 'g:flimmerebeneφ': [1, 0],
+    'g:knochental1': [3, 0], 'g:glaswueste1': [-2, -3], 'g:treibsand1': [-3, -4], 'g:schwefelwegc': [0, 2], 'g:lavafurte': 2, 'g:glutpasse': -2, 'g:krater1c': 1, schueler3c: [-2, -4],
+    'g:halle_frost3': [-2, 0], moewe_pitt: [1, 3], moewe_oele: [2, 0], kh_moda: [-2, 0], schueler_k: [0, -1], schueler_f2: [1, 0], schueler_m3: [0, -3],
+  };
   function trainerLevel(id) {
-    const lv0 = Math.max(...leute()[id].f.kampf.team.map(q => q[1])), n = stand().tr[id] || 0, s = schnitt(), N = trainerNamen(id, s).map(([w]) => WESEN[reif(w, s).nr].basis.reduce((a, b) => a + b, 0)), mittel = N.reduce((a, b) => a + b, 0) / N.length;
-    const plus = (s < 17 ? 2 : s < 26 ? 3 : s < 39 ? 4 : 5.4) + PLUS.wege + (3 - N.length) * 1.3 + (s < 26 ? 0 : (440 - mittel) / 50); return Math.max(3, Math.min(96, Math.max(lv0 + 1, Math.max(lv0 + 2 + Math.min(n, 3), s + Math.max(0, Math.min(7, Math.round(plus)))) + (ANGLEICH[id] || 0))));
+    const A = [].concat(ANGLEICH[id] || 0, ANGLEICH[id] || 0), lv0 = Math.max(...leute()[id].f.kampf.team.map(q => q[1])), n = stand().tr[id] || 0, s = schnitt(), N = trainerNamen(id, s).map(([w]) => WESEN[reif(w, s).nr].basis.reduce((a, b) => a + b, 0)), mittel = N.reduce((a, b) => a + b, 0) / N.length;
+    const plus = (s < 17 ? 2 : s < 26 ? 3 : s < 39 ? 4 : 5.4) + PLUS.wege + (3 - N.length) * 1.3 + (s < 26 ? 0 : (440 - mittel) / 50); return Math.max(3, Math.min(96, Math.max(lv0 + 1, Math.max(lv0 + 2 + Math.min(n, 3), s + Math.max(0, Math.min(7, Math.round(plus)))) + (s > lv0 + 10 ? A[1] : A[0]))));
   }
   function trainerTeam(id) { const lv = trainerLevel(id); return trainerNamen(id, lv).map(([name, d]) => attacken(reif(name, Math.max(2, lv + d)), 0)); }
   function trainerGeld(id) { const { f } = leute()[id], lv0 = Math.max(...f.kampf.team.map(q => q[1])); return Math.min(3200, Math.round(f.kampf.geld * trainerLevel(id) / lv0 / 10) * 10); }
@@ -501,7 +520,7 @@ const revanche = {};
     // Ein alter Spielstand kennt die Zeiten nicht. Dann melden sich die Hüter nach und nach, einer etwa alle zwei Minuten
     for (const h of H_IDS) if (besiegt(h) && r.t[h] === undefined) r.t[h] = erstes ? SP.zeit - TAG + HUETER[h].rang * 110 : SP.zeit;
     if (r.tag !== tag()) wuerfleTag();
-    const h = !r.hinweisH && H_IDS.find(q => !fehlt(q)); if (h && typeof kurzmeldung === 'function') { r.hinweisH = 1; return kurzmeldung(HUETER[h].wer + ' hat geübt und will noch einmal. Steht im Tagebuch.'); }
+    const h = !r.hinweisH && H_IDS.find(q => !fehlt(q)); if (h && typeof kurzmeldung === 'function') { r.hinweisH = 1; return kurzmeldung(HUETER[h].wer + ' will noch einmal. Steht im Tagebuch.'); }
     if (!r.hinweis && W.fig.some(f => will(f) === 't')) { r.hinweis = 1; if (typeof kurzmeldung === 'function') kurzmeldung('Roter Kringel über dem Kopf: Da will jemand Revanche.'); }
   }
   { const alt = weltSchritt; weltSchritt = function () { const e = alt(); if (bildNr % 60 === 7 && !sperre && !K && !UI.length && !W.wechsel) schauNach(); return e; }; }

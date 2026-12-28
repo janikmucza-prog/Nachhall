@@ -270,14 +270,14 @@ const ORTSFIGUREN = {
   dickichtweg: [['Genervte Botin', 11, 8, 'bote', 0], ['Ungeduldiger Wanderer', 8, 7, 'wanderer', 3], ['Verschlafener Pilzsammler', 5, 11, 'opa', 0], ['Kind auf dem Baumstumpf', 11, 9, 'kind', 0], ['Ehrgeiziger Chronist', 4, 13, 'sammler', 0], ['Frau vor dem Nebenpfad', 3, 11, 'dame', 2],
     ['Junge mit Lupe', 7, 14, 'junge', 0], ['Wanderin mit Laterne', 5, 17, 'baeuerin', 0], ['Koch am Lagerfeuer', 13, 20, 'koch', 0], ['Alter Sammler', 10, 21, 'opa', 3], ['Mädchen mit Fernglas', 12, 20, 'maedchen', 1], ['Leiser auf Zehenspitzen', 8, 13, 'leise', 0]],
   blaetterdach: [['Wächterin am Aufstieg', 12, 1, 'dame', 2], ['Mann ohne Hut', 7, 6, 'mann', 0], ['Zufriedene Hutmacherin', 19, 7, 'haendlerin', 2], ['Junge mit langer Leiter', 4, 5, 'junge', 0], ['Frau auf der Hängebrücke', 12, 11, 'frau', 0], ['Gärtner auf der Plattform', 6, 16, 'handwerker', 2],
-    ['Kind vor der Halle', 17, 7, 'kind', 1], ['Besucherin der Halle', 20, 6, 'dame', 2], ['Koch an der Tonschale', 20, 8, 'koch', 0], ['Alte Geschichtenerzählerin', 3, 15, 'oma', 0], ['Seilknüpferin', 22, 13, 'baeuerin', 0], ['Bote mit Posttasche', 7, 13, 'bote', 0]],
+    ['Kind vor der Halle', 17, 7, 'kind', 1], ['Besucherin der Halle', 20, 6, 'dame', 2], ['Koch an der Tonschale', 18, 12, 'koch', 0], ['Alte Geschichtenerzählerin', 3, 15, 'oma', 0], ['Seilknüpferin', 22, 13, 'baeuerin', 0], ['Bote mit Posttasche', 7, 13, 'bote', 0]],
 };
 // Das Doesel, ueber das der halbe Dickichtweg redet, haengt wirklich quer ueber dem Pfad. Man geht aussen herum.
 KARTEN.dickichtweg.figuren.push({ id: 'doesel', x: 9, y: 8, wesen: 'Dösel', dir: 0, text: ['Das Dösel hängt quer über dem Pfad und schläft.', 'Es lächelt im Traum und rührt keinen Finger.'] });
 // ---------- Ilvas Briefe aus inhalte/briefe_mentorin.json: wo welcher liegt ----------
 const BRIEFORTE = { 1: ['farnpfad', 3, 14], 4: ['farnpfad', 16, 13], 5: ['farnpfad', 16, 7], 16: ['farnpfad', 16, 20], 2: ['zelt', 1, 5], 3: ['zelt', 7, 5], 15: ['wurzelheim', 24, 7],
   6: ['rasthaus_l', 1, 3], 7: ['lianenfurt', 2, 12], 8: ['kraemer_l', 1, 5], 17: ['lianenfurt', 25, 12], 9: ['dickichtweg', 4, 8], 10: ['dickichtweg', 3, 12], 11: ['dickichtweg', 10, 14], 18: ['dickichtweg', 15, 23],
-  12: ['blaetterdach', 10, 1], 13: ['blaetterdach', 19, 8], 14: ['blaetterdach', 4, 14], 19: ['blaetterdach', 22, 14], 20: ['blaetterdach', 17, 16] };
+  12: ['blaetterdach', 10, 1], 13: ['blaetterdach', 20, 13], 14: ['blaetterdach', 4, 14], 19: ['blaetterdach', 22, 14], 20: ['blaetterdach', 17, 16] };
 (function setzeInhalte() {
   for (const id in ORTSFIGUREN) for (const [figur, x, y, look, dir] of ORTSFIGUREN[id]) {
     const d = INHALT.dialoge.find(e => e.ort === ORT_NAME[id] && e.figur === figur); if (!d) throw new Error('Dialog fehlt in inhalte/dialoge_gruenwirr.json: ' + ORT_NAME[id] + ' / ' + figur);

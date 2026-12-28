@@ -54,7 +54,7 @@ Object.assign(INNEN_MEHR, {
       { id: 'kh_wuehl2', x: 23, y: 16, look: 'kh_zwilling', dir: 1, name: 'Zwilling Mina', text: ['Wir kaufen immer eine Socke zu zweit. Dann hat jede eine halbe.', 'Meine Schwester sagt, ich übertreibe. Sie heißt Ina und sie untertreibt.'] },
       { id: 'kh_obst', x: 14, y: 16, look: 'baeuerin', dir: 2, name: 'Obstfrau Gerda', text: ['Die unteren Äpfel sind am günstigsten. Wer einen herauszieht, räumt aber hinterher auf.', 'Der letzte Kunde räumt noch. Seit Dienstag.'] },
       { id: 'kh_rolltreppe', x: 21, y: 9, look: 'oma', dir: 1, name: 'Oma Lore', text: ['Ich warte, bis eine Stufe stehen bleibt. Man muss nur Geduld haben.', 'Zwei Stunden, sagst du? Dann kommt sie ja gleich.'] },
-      { id: 'kh_kind1', x: 26, y: 15, look: 'kind', dir: 1, name: 'Kind mit Fischbrötchen', text: ['Der Fisch hat mich angeschaut. Jetzt sind wir Freunde. Ich esse nur noch das Brötchen.'] },
+      { id: 'kh_kind1', x: 25, y: 13, look: 'kind', dir: 1, name: 'Kind mit Fischbrötchen', text: ['Der Fisch hat mich angeschaut. Jetzt sind wir Freunde. Ich esse nur noch das Brötchen.'] },
       { id: 'kh_bote', x: 19, y: 21, look: 'bote', dir: 2, name: 'Bote im Kreis', text: ['Auf dem Brief steht: „Großwinden, falls es das gibt.“ Ich darf ihn nur abgeben, wenn die Adresse stimmt.', 'Also gehe ich noch eine Runde und sehe nach. Bis jetzt spricht alles dafür.'] },
     ],
     marken: { α: { item: 'kraeutersud', n: 1, text: 'Neben der Kräutertheke liegt ein Fläschchen. Es ist verschlossen und ein bisschen beleidigt.' } }, },

@@ -422,10 +422,11 @@
     // Punkte der Rute in feinen Weltkoordinaten: Hand und Spitze
     const HAND = [[9, -2], [9, -12], [-7, -6], [7, -6]][dir], SPITZE = [[15, 16], [15, -44], [-38, -34], [38, -34]][dir];
     const spitze = () => { const d = S.d, z = S.phase === 'drill' ? d.s : S.phase === 'biss' ? 0.7 : 0, t = S.t; let [a, b] = SPITZE; if (S.phase === 'wurf') { const q = Math.min(1, t / 22), w = q < 0.5 ? -q * 1.5 : -0.75 + (q - 0.5) * 1.5; a += (dir === 2 ? -1 : dir === 3 ? 1 : 0) * w * 40; b += w * 24; } const zug = z * 11, l = Math.hypot(S.x - (sx + a), S.y - (sy + b)) || 1; return [sx + a + (S.x - sx - a) / l * zug, sy + b + (S.y - sy - b) / l * zug + (S.phase === 'drill' && d.ruck ? Math.sin(t * 1.7) * 1.6 : 0)]; };
+    const NASS = []; if (!eis) { const N = nass(W.karte.id); for (let j = -7; j < 8; j++) for (let i = -7; i < 8; i++) if (kachel(s.x + i, s.y + j) === N) NASS.push([M + i * 32 - 16, M + j * 32 - 20]); }      // nur hier darf ein Schatten zu sehen sein, nicht auf Steg und Ufer
     const flach = () => {                            // unter den Figuren: Loch, Schatten, Ringe, Schwimmer
       const x = leinwand(0), o = [sx - M, sy - M]; if (eis) x.drawImage(deckelBild(1), Math.round(zx - o[0]) - 30, Math.round(zy - o[1]) - 24);
-      const cx = S.x - o[0], cy = S.y - o[1], t = bildNr; if (eis) { x.save(); x.beginPath(); x.ellipse(cx, cy + 2, 14, 8, 0, 0, 7); x.clip(); }
-      if (S.phase === 'warten' || S.phase === 'biss' || S.phase === 'drill') { S.wedel += S.phase === 'drill' ? 0.5 : 0.16; const a = S.phase === 'warten' ? Math.min(1, S.t / 50) : 1; x.globalAlpha = a; fischSchatten(x, S.fx - o[0], S.fy - o[1], S.gr * (eis ? 0.6 : 1), S.fw, S.wedel, hell ? 'rgba(104,166,190,0.5)' : dunkel ? 'rgba(4,14,34,0.72)' : F2.schatten, dunkel && !hell ? 'rgba(130,226,232,0.34)' : null); x.globalAlpha = 1; } if (eis) x.restore();
+      const cx = S.x - o[0], cy = S.y - o[1], t = bildNr; x.save(); x.beginPath(); if (eis) x.ellipse(cx, cy + 2, 14, 8, 0, 0, 7); else for (const [i, j] of NASS) x.rect(i, j, 32, 32); x.clip();
+      if (S.phase === 'warten' || S.phase === 'biss' || S.phase === 'drill') { S.wedel += S.phase === 'drill' ? 0.5 : 0.16; const a = S.phase === 'warten' ? Math.min(1, S.t / 50) : 1; x.globalAlpha = a; fischSchatten(x, S.fx - o[0], S.fy - o[1], S.gr * (eis ? 0.6 : 1), S.fw, S.wedel, hell ? 'rgba(104,166,190,0.5)' : dunkel ? 'rgba(4,14,34,0.72)' : F2.schatten, dunkel && !hell ? 'rgba(130,226,232,0.34)' : null); x.globalAlpha = 1; } x.restore();
       if (S.phase === 'warten') { ring(x, cx, cy, 6 + (t % 60) / 5, 0.5 - (t % 60) / 120, F2.ring); for (const z of S.zupf) if (S.t >= z && S.t < z + 16) ring(x, cx, cy, 5 + (S.t - z) * 0.7, 0.8 - (S.t - z) / 20, F2.ring); }
       if (S.phase === 'biss') for (const n of [0, 9]) { const q = (S.t + n) % 18; ring(x, cx, cy, 7 + q * 1.1, 1 - q / 18, F2.ring); }
       if (S.phase === 'drill') { const q = t % 16; ring(x, cx, cy, 6 + q, (S.d.ruck ? 1 : 0.6) - q / 18, F2.ring); if (S.d.ruck) spritzer(x, cx, cy, (S.d.t * 1) % 15, 7, 1.4, F2); }
@@ -497,7 +498,7 @@
     const a = stand(), o = W.karte.id; if (o === 'fundhafen' && a.dienstag === 1 && rute > 1 && !SP.beutel.angel_dienstag) return 'dienstag'; if (o === 'eisspiegel' && rute > 1 && !a.b.lachforelle) return 'lachforelle'; return null;
   }
   async function angeln(p, rute) {
-    const a = stand(), n = serie(), o = W.karte.id; a.wuerfe = (a.wuerfe || 0) + 1; const fang = wuerfle({ ort: o, rute, serie: n, nacht: nacht(), nebel: nebelig(), stelle: istStelle(o, p.x, p.y), will: gesucht(rute), hoechst: rute === 1 ? Math.max(2, Math.max(...SP.team.map(k => k.lv)) - 1) : 0 }); fang.klasse = klasseVon(fang); fang.eilig = a.dank; a.dank = 0;
+    const a = stand(), n = serie(), o = W.karte.id; a.wuerfe = (a.wuerfe || 0) + 1; const fang = wuerfle({ ort: o, rute, serie: n, nacht: nacht(), nebel: nebelig(), stelle: istStelle(o, p.x, p.y), will: gesucht(rute), hoechst: rute === 1 ? Math.max(2, Math.max(...SP.team.map(k => k.lv)) - 2) : 0 }); fang.klasse = klasseVon(fang); fang.eilig = a.dank; a.dank = 0;
     const erg = await runde(p, rute, fang); if (erg === 'ab') return; if (erg !== 'da') { serieEnde(); return kurzmeldung(SPRUCH[erg][zufall(SPRUCH[erg].length)]); }
     a.gefangen = (a.gefangen || 0) + 1; serieHoch(); return fang.art === 'wesen' ? wesenFang(fang, n) : dingFang(fang, rute);
   }

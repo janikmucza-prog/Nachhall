@@ -4,6 +4,9 @@
 // kleine Geschichten der Randorte und was sich danach in der Welt aendert. Uebersicht: docs/geschichte.md
 // ===================================================================
 const fl = (n) => !!(SP && SP.flags[n]);
+// Wo noch etwas fehlt. L: [schon gefunden, 'im Irrweg'], … Solange noch gar nichts gefunden ist, bleibt es leer, dann nennt der Text alle Orte
+const undListe = (L) => L.length < 2 ? L.join('') : L.slice(0, -1).join(', ') + ' und ' + L[L.length - 1];
+const nochOffen = (L) => { const o = L.filter(e => !e[0]).map(e => e[1]); return o.length && o.length < L.length ? 'Noch offen: ' + undListe(o) + '.' : ''; };
 const HORCH_ORTE = ['moosgarten', 'flussaue', 'verwachsen'], HORCH_SPRUCH = { moosgarten: '„Einer trägt das Dorf.“', flussaue: '„Keiner hat es ihm gedankt.“', verwachsen: '„Er träumt, dass wir gehen.“' };
 function horchZahl() { return HORCH_ORTE.filter(o => fl('horch_' + o)).length; }
 const NAMEN_ORTE = [['name_gerold', 'irrweg'], ['name_edda', 'schilfsee'], ['name_linde', 'torfstich']];
@@ -19,7 +22,7 @@ const ZIELE = [
   { name: 'Grünwirr', da: () => true, fertig: 'Der Erste schläft wieder ruhig. Hinter der Sackgasse auf dem Farnpfad ist etwas aufgegangen.', schritte: [
     { t: 'Hol dir bei Ilva deine erste Kreatur. Ihr Zelt steht im Osten von Wurzelheim.', ok: () => fl('starter'), ort: () => 'wurzelheim' },
     { t: 'Verdiene dir bei Imme in Blätterdach das Wimmelzeichen.', ok: () => fl('zeichen1'), ort: () => 'blaetterdach' },
-    { t: () => 'Der Boden bebt. Drei alte Horchsteine wissen, warum: am Moosgarten, an der Flussaue und am Verwachsenen Pfad. Es klingen ' + horchZahl() + ' von 3.', ok: () => horchZahl() === 3, ort: () => HORCH_ORTE.find(o => !fl('horch_' + o)) },
+    { t: () => 'Der Boden bebt. Drei alte Horchsteine wissen, warum' + (nochOffen([[fl('horch_moosgarten'), 'am Moosgarten'], [fl('horch_flussaue'), 'an der Flussaue'], [fl('horch_verwachsen'), 'am Verwachsenen Pfad']]).replace('Noch', '. Noch') || ': am Moosgarten, an der Flussaue und am Verwachsenen Pfad.') + ' Es klingen ' + horchZahl() + ' von 3.', ok: () => horchZahl() === 3, ort: () => HORCH_ORTE.find(o => !fl('horch_' + o)) },
     { t: 'Die Steine rufen den Tempel. Öffne dort die Kammer der Schläfer. Denk an den Kinderreim aus Blätterdach.', ok: () => fl('krypta'), ort: () => 'tempelhain' },
     { t: 'Unten im Tempel, auf der großen Tafel, fehlt der letzte Satz. Lies ihn.', ok: () => fl('seite_gruen'), ort: () => 'tempelhain' },
     { t: 'In Wurzelheim ist eine Tür in der Riesenwurzel. Finde heraus, was darunter atmet.', ok: () => fl('atem'), ort: () => 'wurzelheim' },
@@ -28,7 +31,7 @@ const ZIELE = [
     { t: 'Zünde im Irrweg die drei Laternen in der richtigen Reihenfolge an.', ok: () => fl('irrweg_frei'), ort: () => 'irrweg' },
     { t: () => fl('kloeppel') ? 'Häng den Klöppel in die Glocke von Altried und läute sie.' : fl('glocke_tipp') ? 'Hol den Klöppel der Glocke zurück. Ein Leiser hat ihn in den Torfstich getragen.' : 'In Altried steht eine stumme Glocke. Frag den Glöckner Tamm.', ok: () => fl('ebbe_altried'), ort: () => fl('glocke_tipp') && !fl('kloeppel') ? 'torfstich' : 'altried' },
     { t: 'Steig im Glockenturm ganz nach unten. Dort soll eine Wand voller Namen stehen.', ok: () => fl('namenwand'), ort: () => 'altried' },
-    { t: () => 'Drei Namen fehlen noch nicht lange an der Wand. Such sie im Irrweg, am Schilfsee und im Torfstich. Gefunden: ' + namenZahl() + ' von 3.', ok: () => namenZahl() === 3, ort: () => (NAMEN_ORTE.find(n => !fl(n[0])) || [])[1] },
+    { t: () => 'Drei Namen fehlen noch nicht lange an der Wand. ' + (nochOffen([[fl('name_gerold'), 'im Irrweg'], [fl('name_edda'), 'am Schilfsee'], [fl('name_linde'), 'im Torfstich']]) || 'Such sie im Irrweg, am Schilfsee und im Torfstich.') + ' Gefunden: ' + namenZahl() + ' von 3.', ok: () => namenZahl() === 3, ort: () => (NAMEN_ORTE.find(n => !fl(n[0])) || [])[1] },
     { t: () => fl('moorsatz') ? 'Nenn am Lager der Leisen das Losungswort und stell dich Säusel. Es geht um eine Seite.' : 'Hinter dem Torfstich lagern die Leisen. Das Losungswort steht dort, wo Altrieds Kinder lernten.', ok: () => fl('versprechen1'), ort: () => fl('moorsatz') ? 'moorlager' : 'altried' },
     { t: 'Trag die Namen in der Kammer unter dem Glockenturm ein.', ok: () => fl('moor_fertig'), ort: () => 'altried' } ] },
 ];

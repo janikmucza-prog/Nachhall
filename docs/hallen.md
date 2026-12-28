@@ -29,6 +29,8 @@ Sie lehren eine Wegkunst, vergeben aber kein Zeichen.
 
 ## Regeln
 
+- **Leute vor dem Hüter.** In jeder Halle stehen drei oder vier Trainer, in den Werkstätten von Berta und Rohrbert zwei. Sie stehen auf den Karten selbst (`figuren` mit `sicht` und `kampf`), nie auf einem Feld, das ein Rätsel braucht: kein Landeplatz eines Trommelpilzes, kein Weg eines Steins, kein Ende einer Rutsche. Jeder hat ein eigenes Aussehen in `LOOK`, eigene Sätze davor und danach und zwei Sätze für die Revanche in `TRAINER` (`js/08l_revanche.js`, der Test `RE` verlangt sie).
+- **`ruht: '<Flagge des Hüters>'`** an einer Figur heißt: Hat man das Zeichen schon, springt sie einen nicht mehr an, kämpft aber, wenn man sie anspricht (`js/08l_leute.js`). Wer später Leute in eine alte Halle stellt, gibt ihnen das mit.
 - Zeichen stehen mit Namen in `SP.zeichen`. Eine Wegkunst gilt, sobald ihr Zeichen dabei ist oder ihr Meister sie gelehrt hat (`kunstDa`). `STIMMEN` sind die acht Leute, die je eine Zeile des Liedes kennen, `ZEICHEN` die Hallen. Stände bis Fassung 21 können noch ein Fundzeichen tragen. Es wird beim Laden aussortiert (`KEIN_ZEICHEN`), der Tauchgang bleibt gelernt.
 - Die neuen Hallen wachsen mit: `hallenStufe(basis)` nimmt den Schnitt der drei stärksten Kreaturen minus eins, höchstens 36 über der Grundstufe.
 - Stärke, gemessen mit Teams von den Wegen des Landes (vier bis sechs Wesen auf Landeslevel, stärkste passende Attacke, ein paar Heilmittel, kein Wechsel aus Taktik): Imme 71, Grautvornix 98, Granita 88, Resa 77, Wieke 83, Zapf 81, Lotte 76, Spieglinde 82, Fay 76 von 100 Kämpfen gewonnen. Wer Typen abpasst und wechselt, gewinnt 90 und mehr, außer bei Imme (78). Ziel für neue Hüter: 55 bis 80 bei der ersten Spielweise.

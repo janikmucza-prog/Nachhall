@@ -83,11 +83,11 @@ const BEET = {};                                      // was andere Dateien und 
   // ---------- Wo die Beete stehen: Karte -> Land und Liste [x, y, Plaetze, Rahmen, was beim ersten Besuch schon waechst] ----------
   // Der erste Platz ist beim ersten Besuch reif, der zweite auf halbem Weg, der Rest leer. So verschenkt jedes Dorf seine Saat ohne ein Wort.
   const ORTE = {
-    wurzelheim: ['gruen', [2, 12, 3, 'gruen', ['radieschen', 'minze']], [21, 12, 3, 'gruen', ['minze']]],
+    wurzelheim: ['gruen', [5, 7, 3, 'gruen', ['radieschen', 'minze']], [21, 12, 3, 'gruen', ['minze']]],
     lianenfurt: ['gruen', [10, 7, 3, 'gruen', ['bohne', 'radieschen']]],
     blaetterdach: ['gruen', [14, 12, 3, 'ast', ['minze', 'bohne']], [8, 12, 2, 'ast', ['radieschen']]],
-    stelzenried: ['moor', [10, 7, 3, 'moor', ['bohne', 'minze']], [23, 13, 2, 'moor', ['bohne']]],
-    altried: ['moor', [14, 11, 2, 'moor', ['bohne']]],
+    stelzenried: ['moor', [10, 7, 3, 'moor', ['bohne', 'minze']], [20, 13, 2, 'moor', ['bohne']]],
+    altried: ['moor', [11, 11, 2, 'moor', ['bohne']]],
     terrassen: ['stufen', [19, 15, 3, 'stufen', ['kohl', 'bohne']], [12, 9, 3, 'stufen', ['kohl']]],
     gipfel: ['stufen', [17, 20, 3, 'stufen', ['kohl', 'radieschen']], [11, 20, 3, 'stufen', ['kohl']]],
     pilzgarten: ['tief', [27, 12, 3, 'tief', ['pilz', 'minze']], [24, 21, 3, 'tief', ['pilz']]],

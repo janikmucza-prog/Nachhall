@@ -1,6 +1,6 @@
 # Geschichte, Ziele und Aufgaben
 
-Code: `js/08b_geschichte.js` (Hauptgeschichte, Tagebuch, Randorte), `js/08c_aufgaben.js` (Aufgaben), `js/08e_biotope.js` (Stufenland, Tieflicht, Splitterküste, Finale), `js/08i_<land>.js` und `js/08k_<land>.js` (die vier vergessenen Länder), Karten in `js/05d_gebiete.js` und den übrigen `js/05…`-Dateien.
+Code: `js/08b_geschichte.js` (Hauptgeschichte, Tagebuch, Randorte), `js/08c_aufgaben.js` (Aufgaben), `js/08m_karte.js` (Karte und Aufgaben auf einem Blatt, siehe `docs/karte.md`), `js/08e_biotope.js` (Stufenland, Tieflicht, Splitterküste, Finale), `js/08i_<land>.js` und `js/08k_<land>.js` (die vier vergessenen Länder), Karten in `js/05d_gebiete.js` und den übrigen `js/05…`-Dateien.
 
 ## Grundidee
 
@@ -53,5 +53,7 @@ Die Wahl lässt sich wiederholen. Nach jedem Ende lassen sich binden: Urwurz, Ge
 Eintrag in `AUFGABEN`: `geber` (Karte, Figur), optional `an` (Empfänger), `ab` (ab wann), `text`, `fertig`, `lohn`, `geld`, `dinge` (Fundstücke, liegen nur während der Aufgabe da), `geheim` (Ort, zu dem sie führt), `danach` und `danachAn` (was Auftraggeber und Empfänger sagen, wenn alles erledigt ist, sonst gilt wieder ihr alter Text). Gelbes ? heißt verfügbar, grünes ! heißt abgeben. Auftraggeber stehen immer an ihrem Platz (`istGeber`).
 
 Geheime Orte (`KARTEN_ORTE` mit Art `geheim`) erscheinen erst nach dem ersten Besuch auf der Karte, zum Beispiel Alte Lichtung und Insel im Nebel (siehe `docs/biotope.md`). 80 Aufgaben insgesamt.
+
+Liegen Dinge an mehreren Orten, zählt der Text sie nach einem Doppelpunkt auf, in derselben Reihenfolge wie in `dinge`: „Finde drei Funken: im Irrweg, in Altried und im Lager der Leisen.“ Sobald ein Teil gefunden ist, macht `sammelText` daraus von allein „Noch offen: …“. Wer selbst zählt, nimmt `nochOffen([[gefunden, 'im Irrweg'], …])` aus `js/08b_geschichte.js`. Ob jedes Ding zu sehen ist, sagt `tools/sichttest.py`, die Ortslisten prüft Abschnitt `MC`.
 
 Prüfen: `python3 tools/schnelltest.py V Q W` spielt Geschichte, alle Aufgaben, Stufenland, Tieflicht, Splitterküste und alle drei Enden durch. Braucht eine Aufgabe Zwischenschritte vor Ort, bekommt Abschnitt Q dafür eine Zeile `if (q.id === '…')`: hingehen, ansprechen oder drücken, nicht bloß die Flagge setzen.

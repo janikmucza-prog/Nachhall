@@ -10,12 +10,23 @@
 #   --bilder ORDNER  ein Ausschnitt zu jedem schlechten Ding (links wie im Spiel, rechts ohne das, was davor steht)
 #   --json DATEI     alle Messungen als Datei
 #
-# Wer etwas mit Absicht versteckt, trägt es in ABSICHT ein, mit dem Satz aus dem Spiel, der darauf hinweist.
+# Verdecken Bäume am Rand etwas, hilft FREIE_SICHT in js/08n_sicht.js. Steht ein Haus davor, muss das Ding umziehen.
+# Wer etwas mit Absicht versteckt, trägt es in ABSICHT ein, mit dem Satz aus dem Spiel, der darauf hinweist. Dort stehen auch die Fälle, in denen das Verdeckende das Ding selbst ist.
 import asyncio, sys, json, base64, os, pathlib
 from playwright.async_api import async_playwright
 ROOT = str(pathlib.Path(__file__).resolve().parent.parent)
 GRENZE = 0.5
+SELBST = 'das, was davor steht, ist das Ding selbst'
 ABSICHT = {
+    'liegeriese 33,12': 'Das Rauschen: in der Krone. (Die Krone ist das Ding)',
+    'atem 13,7': SELBST, 'rueckgrat3 9,9': SELBST, 'haus_p 2,2': SELBST, 'haus_p 9,7': SELBST, 'hh_haus_i 1,10': SELBST, 'hh_haus_j 17,8': SELBST, 'hh_markthalle 11,7': SELBST, 'kaufhaus1 22,20': SELBST,
+    'atem 7,9': 'die Stufen sieht man, nur der Rand liegt davor', 'rueckgrat3 13,3': 'der Höhlenmund ist gemalt und offen', 'stille 14,19': 'das gemalte Tor ist selbst der Ausgang',
+    'hg_haus_e 2,2': 'der Riese wird eigens gemalt und füllt das halbe Zimmer', 'hohenfrost 16,38': 'Fiene rennt ihre Runde durch das Tor und steht nur beim Betreten kurz darin',
+    'knochental 7,5': 'liegt frei hinter dem Backenzahn, der Schädel darüber dunkelt es nur ab',
+    'grosswinden 12,16': 'gehört zu den Bienenkörben ein Feld darüber', 'grosswinden 15,16': 'gehört zu den Bienenkörben ein Feld darüber', 'grosswinden 29,33': 'gehört zum Krugstand, der bis zum Schirm frei steht', 'grosswinden 7,40': SELBST,
+    'tausendtor 23,6': 'das Haus sieht man, nur seine Tür liegt hinter dem Torbogen',
+    # an der Rückseite einer Häuserzeile: gemeint sind die Dächer, vor denen man steht
+    **{'grosswinden %d,41' % x: 'Eine niedrige Hecke. Dahinter Dächer.' for x in (8, 11, 27, 29)}, **{'tausendtor %d,41' % x: 'Das ist die Rückseite.' for x in range(5, 50)},
 }
 MESSER = r"""
 window.SICHT = (() => {

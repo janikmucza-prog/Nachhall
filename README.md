@@ -8,6 +8,8 @@ Name, Kreaturen, Figuren, Karten, Texte, Grafik und Musik sind eigene Schöpfung
 
 `index.html` im Browser öffnen. Es gibt keinen Build Schritt, die Seite lädt die Skripte aus `js/` direkt.
 
+Laufen mit Steuerkreuz, Pfeiltasten oder Ziehen auf dem Bild. Ein kurzer Druck auf Kreuz oder Tasten dreht die Figur nur auf der Stelle, gehalten läuft sie los (`DREHZEIT` in `js/06_spiel.js`). Wer schon in die Richtung schaut oder gerade läuft, läuft ohne Verzögerung.
+
 ## Stand
 
 Spielbar ist die ganze Geschichte: Grünwirr, Nebelmoor, Stufenland, Tieflicht und Splitterküste mit Finale und drei Enden, dazu vier vergessene Länder: Goldheide, Frostkamm, Flimmersand und Aschenland. Insgesamt neun Biotope, 386 Kreaturen, 274 Karten, davon 184 Innenräume, 80 Aufgaben, neun Hallen mit je einem Hüter, vier Meister, acht Wegkünste und der Rat der Hüter. Kämpfe, Binden mit Siegeln, Entwicklungen, Zustände, Rasthaus, Krämer, Chronik, Tagebuch, Tageszeit und Speichern laufen.
@@ -29,7 +31,7 @@ Die 330 Attacken, die Typentabelle, die Chroniktexte, die Dialoge und Ilvas Brie
 | `js/05b_bilder.js` | Bilder der Welt: weich geformter Boden, Wald aus großen Bäumen, Häuser, Zubehör, Figuren, Kampfhintergrund |
 | `js/06_spiel.js` | Ablauf: Welt, Menüs, Speichern, Ton |
 | `js/07_kampf.js` | Kampf: alle Bausteine der Attacken, Zustände, Felder, Animationen |
-| `js/08_…` bis `js/08k_…` | Geschichte, Aufgaben, Rätsel und Bilder der Biotope, Hallen und Orte. Welche Datei wozu gehört, steht in `docs/biotope.md` und `docs/hallen.md` |
+| `js/08_…` bis `js/08m_…` | Geschichte, Aufgaben, Rätsel und Bilder der Biotope, Hallen und Orte. Welche Datei wozu gehört, steht in `docs/biotope.md` und `docs/hallen.md` |
 | `js/09_update.js` | Fassungsnummer und Update-Leiste |
 | `fonts/` | Schrift DotGothic16 (SIL Open Font License) |
 | `inhalte/` | Attacken, Typentabelle, Signaturen, Chronik, Dialoge, Briefe |
@@ -38,13 +40,13 @@ Die 330 Attacken, die Typentabelle, die Chroniktexte, die Dialoge und Ilvas Brie
 
 ## Testen
 
-Hallen und Wegkünste sind in `docs/hallen.md` beschrieben. Wer ein neues Biotop baut, beginnt mit `docs/biotop_bauen.md`.
+Hallen und Wegkünste sind in `docs/hallen.md` beschrieben. Die Karte mit Aufgaben und Wegen steht in `docs/karte.md`. Wer ein neues Biotop baut, beginnt mit `docs/biotop_bauen.md`.
 
 `python3 tools/schnelltest.py` treibt das Spiel Bild für Bild an und prüft Entwicklung, Binden, Halle, Niederlage, Speichern, Trainer, Krämer, jeden Baustein der Attacken, Briefe und Leute sowie Zufallstasten auf allen Karten. `node tools/lerntest.js` prüft die Lernlisten, `node tools/inhalte.js --pruefe` den Stand von `js/00_inhalte.js`. `python3 tools/spieltest.py` spielt den Anfang im echten Tempo und legt Bilder in `shots/` ab. Beide brauchen Python mit Playwright und Chrome.
 
 ## Karten ansehen und prüfen
 
-`tools/weltvorschau.html?karte=wurzelheim` zeigt eine Karte ohne Spiel. `node tools/kartentest.js` prüft Tore, Figuren, Schilder und ob alles erreichbar ist, `node tools/eistest.js` die Rutschwege auf Eis, `node tools/vielfalt.js`, ob sich zwei Karten zu ähnlich sehen.
+`tools/weltvorschau.html?karte=wurzelheim` zeigt eine Karte ohne Spiel. `node tools/kartentest.js` prüft Tore, Figuren, Schilder und ob alles erreichbar ist, `node tools/eistest.js` die Rutschwege auf Eis, `node tools/vielfalt.js`, ob sich zwei Karten zu ähnlich sehen. `python3 tools/sichttest.py [Karte …]` misst im echten Bild, bei Tag, Nacht und Nebel, wie viel von jedem Fundstück, Brief, Schild, jeder Figur und jeder Tür zu sehen ist. Unter der Hälfte ist ein Fehler.
 
 Karten sind Zeichenraster in `js/05_welt.js`. Die Zeichen stehen dort im Kopf erklärt. Häuser entstehen aus zusammenhängenden Feldern `R`, `W` und einer Tür `D`. Welches Haus gemalt wird (Heim, Rasthaus, Krämer, Zelt, Halle), ergibt sich aus dem Ziel der Tür.
 
