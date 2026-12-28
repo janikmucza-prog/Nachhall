@@ -1,13 +1,14 @@
 # Malt die Entwuerfe auf fremden Grafikkarten (Cloudflare Workers AI, Gratiskontingent).
 # python wolke.py KONTO vorn|hinten startzahl [nr nr ...]   Schon vorhandene Bilder werden uebersprungen.
-# Der Schluessel steht nicht hier: die Umgebung fuegt ihn selbst an.
+# Der Schluessel steht nicht hier: entweder fuegt ihn die Umgebung an, oder KOPFDATEI nennt eine Datei ausserhalb des Projekts mit der Zeile Authorization.
 import sys,json,base64,glob,os,threading
 from concurrent.futures import ThreadPoolExecutor
 import requests
 HIER=os.path.dirname(os.path.abspath(__file__));KONTO,SEITE,ZAHL=sys.argv[1],sys.argv[2],int(sys.argv[3]);NUR={int(x) for x in sys.argv[4:]}
 URL=f'https://api.cloudflare.com/client/v4/accounts/{KONTO}/ai/run/@cf/black-forest-labs/flux-2-klein-4b'
-STIL=' Pixel art sprite with crisp visible square pixels, side view facing left, full body, strong simple silhouette, bright saturated colors, soft cel shading lit from the upper left, one clean dark outline, monster battle sprite for a handheld RPG, plain white background, no shadow, no text.'
+STIL=' Original whimsical fantasy creature drawn as detailed pixel art with crisp visible square pixels, side view facing left, whole body in frame with margin, strong clear silhouette, bright saturated colors, rich soft shading lit from the upper left with highlights, one clean dark outline, plain white background, no shadow, no text.'
 HINTEN='Show the same creature from behind, moving away from the viewer toward the upper right, same body plan and same number of legs, seen from diagonally behind. Back of the head visible, face hidden. Same colors, same markings, same pixel art style, plain white background, no shadow. '
+KOPF=dict([open(os.environ['KOPFDATEI']).read().strip().split(': ',1)]) if os.environ.get('KOPFDATEI') else {}
 os.makedirs(f'{HIER}/bilder',exist_ok=True);halt=threading.Event()
 def wahl(nr):  # von Hand gewaehlte Vorderansicht, sonst die erste
     p=f'{HIER}/wahl.json';w=json.load(open(p)) if os.path.exists(p) else {}
@@ -22,7 +23,7 @@ def mal(k):
         from PIL import Image;import io
         b=io.BytesIO();Image.open(v if os.path.isabs(v) else f'{HIER}/{v}').convert('RGB').resize((500,500),0).save(b,'PNG');f['input_image_0']=('v.png',b.getvalue(),'image/png')
     try:
-        a=requests.post(URL,files=f,timeout=120)
+        a=requests.post(URL,files=f,headers=KOPF,timeout=120)
         if a.status_code!=200:
             print(nr,k['name'],a.status_code,a.text[:200],flush=True)
             if a.status_code in(401,403,429): halt.set()
