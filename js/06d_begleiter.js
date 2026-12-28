@@ -27,7 +27,7 @@ function partnerSchritt() {
   if (p.voll) { const q = Math.min(1, Math.max(0, 1 - s.geht / p.voll)), nx = p.x * TS, ny = p.y * TS; p.px = p.vonX + (nx - p.vonX) * q; p.py = p.vonY + (ny - p.vonY) * q; p.q = q; if (q >= 1) { p.px = nx; p.py = ny; p.voll = 0; } }
   else if (p.px !== zx || p.py !== zy) { const dx = zx - p.px, dy = zy - p.py, l = Math.hypot(dx, dy), t = Math.max(1.2, l / 8); if (l <= t) { p.px = zx; p.py = zy; } else { p.px += dx / l * t; p.py += dy / l * t; } }
   const weg = Math.abs(p.px - ax) + Math.abs(p.py - ay); p.weg = (p.weg || 0) + Math.min(4, weg); p.eil = weg > 1.5; p.ruhe = weg ? 0 : (p.ruhe || 0) + 1;
-  if (p.eil && bildNr % 5 === 0 && !',~'.includes(kachel(p.x, p.y))) (W.tritt = W.tritt || []).push({ x: p.px * 2 + 16 + (Math.random() - 0.5) * 10, y: p.py * 2 + 29, t: 0 });
+  if (p.eil && bildNr % 5 === 0 && !',~'.includes(kachel(p.x, p.y))) (W.tapser = W.tapser || []).push({ x: p.px * 2 + 16 + (Math.random() - 0.5) * 10, y: p.py * 2 + 29, t: 0 });
   if (p.ruhe === 50 && s.geht <= 0) { const dx = s.x - p.x, dy = s.y - p.y; if (Math.abs(dx) + Math.abs(dy) === 1) p.dir = dy > 0 ? 0 : dy < 0 ? 1 : dx < 0 ? 2 : 3; }      // steht man eine Weile, dreht er sich zu dir um
 }
 
@@ -66,7 +66,7 @@ function maleBegleiter(X, kx, ky) {
   const satz = p.voll && p.nass ? Math.sin((p.q || 0) * Math.PI) * 16 : 0, weit = p.voll > 16 ? Math.sin((p.q || 0) * Math.PI) * 12 : 0;      // aus dem Wasser oder über eine Kante springt er
   maleGang(X, Math.round(x) + 16, Math.round(y) + 29 - Math.round(satz + weit), { nr: w.nr, glanz: w.glanz, dir: p.dir, weg: p.weg, geht: !!p.voll || p.ruhe === 0, ruhe: p.ruhe || 0, froh: p.herz > 0 });
 }
-function maleTritte(X, kx, ky) { for (let i = (W.tritt || []).length - 1; i >= 0; i--) { const t = W.tritt[i]; if (++t.t > 18) { W.tritt.splice(i, 1); continue; } const q = t.t / 18; X.fillStyle = 'rgba(244,236,214,' + (0.5 * (1 - q)).toFixed(2) + ')'; X.beginPath(); X.ellipse(t.x - kx, t.y - ky - q * 5, 2 + q * 3.5, 1.5 + q * 2.4, 0, 0, 7); X.fill(); } }
+function maleTritte(X, kx, ky) { for (let i = (W.tapser || []).length - 1; i >= 0; i--) { const t = W.tapser[i]; if (++t.t > 18) { W.tapser.splice(i, 1); continue; } const q = t.t / 18; X.fillStyle = 'rgba(244,236,214,' + (0.5 * (1 - q)).toFixed(2) + ')'; X.beginPath(); X.ellipse(t.x - kx, t.y - ky - q * 5, 2 + q * 3.5, 1.5 + q * 2.4, 0, 0, 7); X.fill(); } }
 
 // ===================================================================
 // DER RITT: Dein eigenes Wasserwesen trägt dich. Es liegt im Wasser, nicht darauf: unter der Linie sieht man nur sein Spiegelbild
