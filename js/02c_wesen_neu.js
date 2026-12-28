@@ -272,7 +272,7 @@ const KIEME=(s,x,y,a,l,b,k,fern)=>{const P=(t)=>{const w=a+k*t;return[x+Math.cos
   for(const[o,L]of[[-1,A],[1,Z]]){L.push(f([px-Math.sin(w)*o*b*.34,py+Math.cos(w)*o*b*.34])+'!');L.push(f([qx-Math.sin(v)*o*r,qy+Math.cos(v)*o*r])+'!');}}
  const e=P(1.12),st=[0,.25,.5,.75,1].map(t=>f(P(t))).join(' ');
  S2(s)([...A,f(e)+'!',...Z.reverse()].join(' '),fern?O[0]:O[1],fern?[]:[[[f(P(0)),...Z.slice().reverse().map(p=>p.replace('!','')),f(e)].join(' '),O[0]]]);s.strich(st,Math.max(1.4,b*.42),fern?O[1]:O[2]);};
-const OLM_1={g:.8,v(s,zu){const G=S2(s);
+const OLM_1={g:.8,v(s,zu){const G=S2(s);s.x.translate(-6,0);
  // Ruderschwanz mit Flossensaum
  G('84,96 94,94 100,84 98,70 90,58! 104,58 117,66 123,80 120,96 110,107 96,111 84,108',W[3],[['98,62 112,66 120,80 118,96 106,106 114,92 114,78 106,68',W[4]],['86,104 104,104 116,96 122,84 126,100 108,114 86,112',W[2]]]);
  for(const l of['104,82 111,76 114,68','106,90 114,87 120,82','101,97 109,98 115,96'])s.strich(l,1.2,W[2]);
@@ -574,7 +574,7 @@ const GLANZ=[
 MEISTER.gr=.87;
 const NEU={'Zündel':MEISTER_Z,Lohfang:MEISTER_L,'Brandmähne':MEISTER,Knospel:RANKE_1,Rankiro:RANKE_2,Dornhaupt:RANKE_3,Plitsch:OLM_1,Welluk:OLM_2,Flutrion:OLM_3};
 const neuBild=(c,o)=>{
- const Z=NEU[c.name];if(!Z)return null;const N=o.mini?48:o.gross?192:128,g=o.view==='back'&&Z.gr||Z.g,s=new Stift(N*6,o.mini?1:g);
+ const Z=NEU[c.name];if(!Z)return null;const N=o.mini?48:o.gross?192:128,g=o.view==='back'&&Z.gr||Z.g,s=new Stift(N*6,o.mini?g*(g<.82?.98:.86):g);
  s.lw=128/N*(o.mini?.75:.95)/s.g;const alt=o.shiny?GLANZ.map(([f,n])=>{const a=f.slice();n.forEach((t,i)=>f[i]=t);return a;}):null;
  try{Z[o.view==='back'?'r':'v'](s,o.zu);}finally{if(alt)GLANZ.forEach(([f],k)=>alt[k].forEach((t,i)=>f[i]=t));}
  return s.pixeln(6);};
