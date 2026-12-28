@@ -197,7 +197,7 @@ async function hhEgon(f) {
   if (nah(34, 38)) return rede(['Das Bad! Vier Badegäste, einer davon ist eine Ente. Wir wissen nicht, welcher.'], f.name);
   if (nah(35, 26)) return rede(['Unser Thermometerturm! Er zeigt, wie kalt es wäre, wenn es keine Öfen gäbe. Wir lesen ihn nur zum Angeben.'], f.name);
   if (nah(24, 25)) return rede(['Der Große Ofen! Er war zuerst da. Die Stadt hat sich dann nach und nach dazugesetzt.'], f.name);
-  await rede(['Willkommen zur Stadtführung! Bitte zusammenbleiben. Sie da hinten auch!'], f.name); await sag('Du drehst dich um. Da hinten ist niemand.'); await rede('Einer fehlt immer. Ich zähle heute zum ersten Mal auf eins. Das ist ein guter Tag.', f.name);
+  await rede(['Meine Führung hat fünf Stationen und fünf Öfen. Losgegangen sind wir zu sechst.', 'An jedem Ofen bleibt einer sitzen. „Nur kurz die Hände“, sagen sie. Ich hole sie auf dem Rückweg wieder ab. Theoretisch.'], f.name); await sag('Er zählt durch. Er kommt bis eins. Das bist du.'); await rede('Haben Sie kalte Hände? Nein? Sagen Sie bitte nein.', f.name);
 }
 async function hhPirka() {
   const N = 'Eismeisterin Pirka Glatt', n = SP.flags.hh_gleit || 0; if (!n) return rede(['Ich gebe Noten fürs Hinfallen. Laufen kann jeder.', 'Geh ruhig drauf. Ich schaue nicht hin. Ich schaue nur sehr genau.'], N);

@@ -481,7 +481,7 @@ asche.flug = async (q) => {
     glutpass: { 'g:glutpassf': { 1: 'Jetzt fällt die Geschichte allen wieder ein. Jeder erzählt sie anders. Meine ist die beste, darin saß er auf unserem Dach.', 2: 'Ich bin die Letzte, die die Geschichte noch kennt. Jetzt kennst du sie auch. Zwei Leute sind fast ein Verein.', 3: 'Ich erzähle sie jetzt den Kindern in Rußheim, und die dürfen das Ende ändern. Gestern hatte der Vogel einen Hund.' } },
   };
   asche.hafen = (k) => {                               // Nach dem Ende legt in Fundhafen das Schiff ins ausradierte Land an
-    const da = fl('ende'), hat = (k.extras || []).some(e => e.bild === 'ascheschiff'); if (da && !hat) { k.extras.push({ bild: 'ascheschiff', x: 27, y: 17, mitte: 16, vor: 20 }); for (const x of [25, 26, 27, 28]) if (!(k.taten || {})[x + ',18'] && k.z[18][x] === '~') k.taten[x + ',18'] = 'ascheSchiff'; k.neu = true; }
+    const da = fl('ende'), hat = (k.extras || []).some(e => e.bild === 'ascheschiff'); if (da && !hat) { k.extras.push({ bild: 'ascheschiff', x: 32, y: 18, mitte: 16, vor: 20 }); for (const [x, y] of [[30, 18], [31, 18], [30, 17]]) if (!(k.taten || {})[x + ',' + y] && k.z[y][x] === '~') k.taten[x + ',' + y] = 'ascheSchiff'; k.neu = true; }      // schwimmt hinter dem Segelboot, ansprechbar vom Steg und vom Strand daneben
     if (!da && hat) { k.extras = k.extras.filter(e => e.bild !== 'ascheschiff'); for (const p in k.taten) if (k.taten[p] === 'ascheSchiff') delete k.taten[p]; k.neu = true; }
   };
   const segeln = async (ziel, x, y, d) => { for (const t of [48, 55, 60]) { ton(t, 0.4, 'triangle', 0.07); await pause(9); } starteWechsel(ziel, x, y, d); };
@@ -568,7 +568,7 @@ asche.flug = async (q) => {
       if (!fl('asche_fertig')) return EREIGNIS.ascheHerz(); if (SP.gebunden[wesenNr('Phönax')]) return sag('Ein warmes Nest aus Asche. Phönax geht mit dir. Kokel passt solange auf den Berg auf. Man hört ihn üben.');
       await hueter('Phönax', 50, ['Phönax sieht dich an. Es wird sehr hell und sehr warm. In seinem Schopf sitzt eine kleine Flamme und winkt.'], 'Phönax breitet die Flügel aus. Zeigst du ihm, was in dir brennt?', 'Phönax legt den Kopf schief und nickt. Kokel bleibt hier und hält den Berg warm. „Jetzt bin ich ein Großbrand“, sagt er. Diesmal stimmt es.', 'Phönax setzt sich wieder auf seine Insel. Er wartet gern. Jetzt hat er ja Gesellschaft.');
     },
-    async ascheAufwind() { if (await frage('Warmer Wind zieht den Berg hinauf. Adeles Federn heben sich schon. Mitfliegen?')) { const s = W.s; ton(60, 0.5, 'triangle', 0.07); for (let i = 1; i <= 46; i++) { s.py = s.y * TS - Math.pow(i / 46, 1.8) * 120; if (i % 9 === 0) { s.dir = [0, 2, 1, 3][(i / 9) & 3]; ton(62 + i / 3, 0.14, 'triangle', 0.05); staub(s.x, s.y, 3, ['#ffffff', '#ead2b0'], 1.6); } await pause(1); } starteWechsel('phoenixnest', 7, 10, 1); } },
+    async ascheAufwind() { if (await frage('Warmer Wind zieht den Berg hinauf. Henrikes Federn heben sich schon. Mitfliegen?')) { const s = W.s; ton(60, 0.5, 'triangle', 0.07); for (let i = 1; i <= 46; i++) { s.py = s.y * TS - Math.pow(i / 46, 1.8) * 120; if (i % 9 === 0) { s.dir = [0, 2, 1, 3][(i / 9) & 3]; ton(62 + i / 3, 0.14, 'triangle', 0.05); staub(s.x, s.y, 3, ['#ffffff', '#ead2b0'], 1.6); } await pause(1); } starteWechsel('phoenixnest', 7, 10, 1); } },
     async ascheEi() {
       if (fl('asche_ei')) return sag('Zwei Eierschalen. Eine davon trägt noch einen Abdruck von einem sehr entschlossenen Schnabel.'); await sag('Ein Ei, groß wie ein Bierfass. Es ist warm. Etwas klopft von innen, höflich, dreimal.');
       if (!fl('asche_fertig')) return sag('Du klopfst zurück. Drinnen wird es still. Dann sagt etwas: „Zu kalt.“ Wahrscheinlich hast du dir das eingebildet.'); if (!(await frage('Der Berg ist jetzt warm. Zurückklopfen?'))) return sag('Es wartet. Eier können das.');
@@ -629,11 +629,13 @@ for (const q of AUFGABEN) if (q.dinge && !q.bereit) aufgabeVorbereiten(q);
   ];
   const alt = betreten; betreten = function (id, k) { alt(id, k); if (KARTEN[id] === k) for (const [o, f, ab, t] of GRUSS) if (o === id && ab()) { const g = W.fig.find(q => q.id === f); if (g && Array.isArray(g.text) && !g.text.includes(t)) g.text = g.text.concat(t); } };
 }
-ZIELE.push({ region: 'asche', name: 'Aschenland', da: () => warIn('aschenstrand'), fertig: 'Kokel ist zu Hause. Der Berg ist warm, in Hammerglut brennen die Öfen, und es regnet nur noch Funken.', schritte: [
+ZIELE.push({ region: 'asche', name: 'Aschenland', da: () => warIn('aschenstrand') || !!fl('ende'), fertig: 'Kokel ist zu Hause. Der Berg ist warm, in Hammerglut brennen die Öfen, und es regnet nur noch Funken.', schritte: [
+  { t: 'In Fundhafen hat am Steg ein fremdes Schiff angelegt. Keiner hat es bestellt. Sieh nach, wohin es fährt.', ok: () => warIn('aschenstrand'), ort: () => 'fundhafen' },
   { t: 'Am Aschenstrand hat sich etwas in der Asche geräuspert. Geh nachsehen.', ok: () => fl('asche_kokel'), ort: () => 'aschenstrand' },
   { t: () => 'Kokel braucht drei warme Gänge: die Blase am Schwefelweg, die Perle in der Lavafurt, den Strahl im Obsidianfeld. Gegessen: ' + ['asche_blase', 'asche_perle', 'asche_strahl'].filter(fl).length + ' von 3.', ok: () => fl('asche_gross'), ort: () => !fl('asche_blase') ? 'schwefelweg' : !fl('asche_perle') ? 'lavafurt' : 'obsidianfeld' },
   { t: 'Trag Kokel über den Glutpass in den Krater. Er leuchtet dir durch den Ascheregen.', ok: () => warIn('krater1'), ort: () => 'glutpass' },
-  { t: 'Geh durch den Krater bis ganz nach innen. Glutschalen machen Säulen klein, wenn sie warm sind, oder groß, wenn sie kalt sind.', ok: () => fl('asche_fertig'), ort: () => warIn('krater3') ? 'krater3' : warIn('krater2') ? 'krater2' : 'krater1' } ] });
+  { t: 'Geh durch den Krater bis ganz nach innen. Glutschalen machen Säulen klein, wenn sie warm sind, oder groß, wenn sie kalt sind.', ok: () => fl('asche_fertig'), ort: () => warIn('krater3') ? 'krater3' : warIn('krater2') ? 'krater2' : 'krater1' },
+  { t: 'Hol dir im Leitstand von Hammerglut bei Fay Erabend das Glutzeichen.', ok: () => fl('zeichen_asche'), ort: () => 'hammerglut' } ] });
 Object.assign(KARTEN_ORTE, {
   aschenstrand: [70, 138, 'strand', 7], russheim: [44, 122, 'dorf', 7], schwefelweg: [46, 100, 'fluss', 7], lavafurt: [82, 104, 'fluss', 7], obsidianfeld: [26, 78, 'wild', 7], hammerglut: [104, 82, 'stadt', 7], glutpass: [72, 66, 'stufe', 7],
   krater1: [76, 44, 'hoehle', 7], krater2: [94, 34, 'hoehle', 7], krater3: [76, 24, 'hoehle', 7], krater4: [58, 34, 'tempel', 7], phoenixnest: [40, 52, 'geheim', 7],

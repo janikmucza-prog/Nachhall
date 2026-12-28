@@ -143,7 +143,7 @@ Object.assign(GEBIETE_MEHR, {
     ],
     leute: [
       { id: 'hh_theda', x: 31, y: 13, look: 'hh_theda', dir: 0, name: 'Bürgermeisterin Theda Eisele', fn: 'frostRede', text: ['Ihr Anliegen ist mir wichtig. Ich friere es gleich ein.'] },
-      { id: 'hh_egon', x: 29, y: 12, look: 'hh_egon', dir: 0, name: 'Stadtführer Egon Eck', fn: 'frostRede', text: ['Meine Herrschaften, bitte zusammenbleiben.'] },
+      { id: 'hh_egon', x: 29, y: 12, look: 'hh_egon', dir: 0, name: 'Stadtführer Egon Eck', fn: 'frostRede', text: ['Bitte nicht hinsetzen, meine Herrschaften. Der Ofen ist nur zum Ansehen.'] },
       { id: 'hh_pirka', x: 16, y: 19, look: 'hh_pirka', dir: 0, name: 'Eismeisterin Pirka Glatt', fn: 'frostRede', text: ['Ich gebe Noten fürs Hinfallen. Laufen kann jeder.'] },
       { id: 'hh_rasmus', x: 33, y: 26, look: 'hh_rasmus', dir: 0, name: 'Maronimann Rasmus Röst', fn: 'frostRede', text: ['Heiße Maronen! Die hier heißt Ulrike.'] },
       { id: 'hh_hertha', x: 39, y: 34, look: 'hh_hertha', dir: 0, name: 'Platzwärmerin Hertha Klirr', fn: 'frostRede', text: ['Der Platz ist besetzt.'] },

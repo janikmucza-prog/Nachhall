@@ -83,7 +83,7 @@ Object.assign(INNEN_MEHR, {
     figuren: [{ id: 'gw_wirtin', x: 5, y: 2, look: 'heilerin', dir: 0, name: 'Wirtin', fn: 'rasthaus' }, { id: 'gw_hubert', x: 7, y: 5, look: 'opa', dir: 2, name: 'Gast Hubert', text: ['Ich warte auf die Karte.', 'Nein, nicht auf die Speisekarte. Auf die, auf der wir wieder drauf sind. Aber eine Suppe nehme ich so lange.'] }] },
   kraemer_gw: { titel: 'Krämer unterm Hut', innen: true, musik: 'dorf', z: [
     '|||||||||||||', '|||ii____i|||', '|e__cccc__u_|', '|___________|', '|p___tt____O|', '||_________||', '||||||m||||||'],
-    figuren: [{ id: 'gw_kraemer', x: 5, y: 1, look: 'kraemer', dir: 0, name: 'Krämer', fn: 'laden', laden: ['kraeutersud', 'starksud', 'klartee', 'weckwurz', 'silbersiegel', 'goldsiegel'], text: 'Tritt ein, unterm Hut ist es trocken. Wechselgeld gibt es in Körnern oder in Münzen.' }] },
+    figuren: [{ id: 'gw_kraemer', x: 5, y: 1, look: 'kraemer', dir: 0, name: 'Krämer', fn: 'laden', laden: ['siegel', 'silbersiegel', 'kraeutersud', 'klartee', 'weckwurz'], text: 'Tritt ein, unterm Hut ist es trocken. Wechselgeld gibt es in Körnern oder in Marken.' }] },
   // ---------- Strohweiler ----------
   sw_haus_a: { titel: 'Heuhaufen', innen: true, musik: 'dorf', z: [
     '|||||||||||', '||||g_i||||', '|||_____|||', '||n_____e||', '||___tt__||', '|u_______n|', '|_________|', '||_______||', '|||||m|||||'],
