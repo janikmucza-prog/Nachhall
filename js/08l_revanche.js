@@ -465,14 +465,14 @@ const revanche = {};
   // ABLAUF: hingehen, gefragt werden, Ja oder Nein. Bei Nein gibt es das alte Gespräch wie immer
   // ===================================================================
   // Verloren kostet nichts, bringt aber auch nichts: Danach ist das Team wie vor dem Kampf. Sonst wäre jeder Kringel mit „Aufgeben“ ein Rasthaus
-  const merken = () => SP.team.map(k => ({ k, kp: k.kp, z: k.zustand, e: Object.fromEntries(k.att.map(a => [a.id, a.e])) }));
-  function zurueck(L) { for (const q of L) { q.k.kp = Math.min(maxKP(q.k), q.kp); q.k.zustand = q.z; for (const a of q.k.att) if (q.e[a.id] !== undefined) a.e = q.e[a.id]; } }
+  const merken = () => ({ L: SP.team.map(k => ({ k, kp: k.kp, z: k.zustand, e: Object.fromEntries(k.att.map(a => [a.id, a.e])) })), b: Object.assign({}, SP.beutel) });
+  function zurueck({ L, b }) { for (const it in b) if ((SP.beutel[it] || 0) < b[it]) SP.beutel[it] = b[it]; for (const q of L) { q.k.kp = Math.min(maxKP(q.k), q.kp); q.k.zustand = q.z; for (const a of q.k.att) if (q.e[a.id] !== undefined) a.e = q.e[a.id]; } }
   // Halbe Erfahrung auf den Wegen: Fünf am Tag wären sonst mehr als alle neuen Trainer zusammen. Der Kampf rechnet mit WESEN.ep, darum gilt für seine Dauer der halbe Wert
   async function halbeErfahrung(team, tu) { const W2 = [...new Set(team.map(k => WESEN[k.nr]))], alt = W2.map(w => w.ep); W2.forEach(w => { w.ep /= 2; }); try { return await tu(); } finally { W2.forEach((w, i) => { w.ep = alt[i]; }); } }
   async function hueterRunde(h, f) {
     const H = HUETER[h], n = stufe(h), S = H.stufen[n]; await rede(ganz(S.will), H.wer); if (!(await frage(S.frage, H.wer))) return EREIGNIS[f.fn](f);
     await rede(ganz(S.vor), H.wer); const vorher = merken(), lv = rundenLevel(h, n), sieg = await kampf(hueterTeam(h, n), { name: H.name, geld: Math.min(6000, Math.round(H.geld * lv / H.basis / 50) * 50), lied: 'halle', ohneStrafe: true });
-    if (!sieg) { zurueck(vorher); await rede(H.verloren, H.wer); ton(76, 0.4, 'triangle', 0.08); return sag('Dein Team schüttelt sich und ist wieder wie vor dem Kampf. Es hat nichts gekostet, und ' + H.wer + ' ist jederzeit zu einem neuen Versuch bereit.'); }
+    if (!sieg) { zurueck(vorher); await rede(H.verloren, H.wer); ton(76, 0.4, 'triangle', 0.08); return sag('Dein Team schüttelt sich und ist wieder wie vor dem Kampf. Auch dein Beutel ist so voll wie vorher, und ' + H.wer + ' ist jederzeit zu einem neuen Versuch bereit.'); }
     const r = stand(); r.s[h] = n + 1; r.t[h] = jetzt(); r.lv[h] = lv; if (n === 0) for (const [it, z] of H.lohn) gib(it, z); if (n === 2) gib('goldsiegel', 3);      // Runde und Lohn in einem Schritt, falls mitten in den Sätzen gespeichert wird
     await rede(ganz(S.nach), H.wer);
     if (n === 0) { await klaenge([72, 76, 79], 0.2, 'triangle', 6); await sag('Du bekommst ' + H.lohn.map(([it, z]) => mengeText(it, z)).join(' und ') + '.'); }
@@ -504,7 +504,7 @@ const revanche = {};
   async function trainerRunde(f) {
     const D = leute()[f.id].f, name = (f.kampf || D.kampf).name, T = TRAINER[f.id] || NOTFALL; await rede(T[0], name);
     if (!(await frage('Nimmst du die Revanche an?', name))) return rede(f.kampf ? f.kampf.nach : f.text || D.kampf.nach, name);
-    const vorher = merken(), team = trainerTeam(f.id); if (!(await halbeErfahrung(team, () => kampf(team, { name, geld: trainerGeld(f.id), ohneStrafe: true })))) { zurueck(vorher); ton(76, 0.4, 'triangle', 0.08); return sag('Dein Team schüttelt sich und ist wieder wie vor dem Kampf. Es hat nichts gekostet. ' + name + ' hat heute noch Zeit.'); }
+    const vorher = merken(), team = trainerTeam(f.id); if (!(await halbeErfahrung(team, () => kampf(team, { name, geld: trainerGeld(f.id), ohneStrafe: true })))) { zurueck(vorher); ton(76, 0.4, 'triangle', 0.08); return sag('Dein Team schüttelt sich und ist wieder wie vor dem Kampf. Auch dein Beutel ist so voll wie vorher. ' + name + ' hat heute noch Zeit.'); }
     const r = stand(); r.tr[f.id] = (r.tr[f.id] || 0) + 1; r.fertig[f.id] = 1; await rede(T[1], name);
   }
   const vorne = () => { const s = W.s; let x = s.x + DX[s.dir], y = s.y + DY[s.dir]; if (kachel(x, y) === 'c') { x += DX[s.dir]; y += DY[s.dir]; } return [x, y]; };

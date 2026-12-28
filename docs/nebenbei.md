@@ -75,7 +75,7 @@ Datei: `js/08l_revanche.js` (alles unter `revanche`), dazu der Reiter „Revanch
 | 2 | ein Spieltag später, fünf Hüter weiter | eine Attacke, die sonst niemand zeigt (`lehre`), für eine Kreatur mit passendem Typ. Passt niemand, bleibt das Angebot stehen |
 | 3 | ein Spieltag später, nach dem Rat der Hüter | ein Andenken (`ding`) und 3 Goldsiegel |
 
-Dazu gibt es jedes Mal Geld. Eine Niederlage kostet nichts und bringt nichts: Das Team ist danach genau wie vor dem Kampf (KP, Zustand, Einsätze), und man darf sofort noch einmal. Geheilt wird nicht, sonst wäre jeder Kringel mit „Aufgeben“ ein Rasthaus. Runde und Lohn stehen im selben Schritt im Spielstand, die Sätze kommen danach.
+Dazu gibt es jedes Mal Geld. Eine Niederlage kostet nichts: Das Team ist danach wie vor dem Kampf (KP, Zustand, Einsätze), was man aus dem Beutel genommen hat, ist wieder da, und man darf sofort noch einmal. Die Erfahrung für schon besiegte Gegner bleibt, wie bei jedem Kampf. Geheilt wird nicht, sonst wäre jeder Kringel mit „Aufgeben“ ein Rasthaus. Runde und Lohn stehen im selben Schritt im Spielstand, die Sätze kommen danach.
 
 **Uhr.** Alle Zeiten gehen nach der Uhr der Beete (`revanche.jetzt()`), nicht nach `SP.zeit`. Sie läuft auch im Flimmersand weiter. `takt` merkt sich, dass ein Stand schon umgestellt ist.
 
