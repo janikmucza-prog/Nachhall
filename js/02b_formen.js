@@ -54,3 +54,18 @@ if (o.schatten !== 0) { const [dx, dy] = o.schatten || [3.4, 4.6]; this.aussen(F
     X.putImageData(I, 0, 0); return c;
   }
 }
+// ---------- Augen, fuer alle Kreaturen gleich gebaut ----------
+{
+// Kinderauge: x,y Mitte, k Groesse, f Irisfarbe, schmal fuer das ferne Auge (nimmt die Farbe des nahen)
+let IRIS='';
+Stift.auge=(s,x,y,k,f,zu,schmal)=>{const b=schmal?.6:1;if(zu){s.strich(`${x-5.4*k*b},${y} ${x},${y+3.2*k} ${x+5.4*k*b},${y-.4}`,2.3,'#241a2c');return;}if(f)IRIS=f;
+ s.oval(x,y,5.8*k*b,7.4*k,schmal?.08:-.05,'#241a2c');s.oval(x+.1*k,y+1.9*k,4.5*k*b,4.9*k,0,IRIS);s.oval(x-.2*k,y+.2*k,2.7*k*b,4*k,0,'#241a2c');
+ s.oval(x-(schmal?1.1:2)*k,y-3*k,(schmal?1.5:2.5)*k,2.7*k,0,'#ffffff');if(!schmal)s.oval(x+2*k,y+4.2*k,1.4*k,1.1*k,0,'#ffffff');};
+// Blick der Grossen: Augenweiss, grosse Iris, nur das Oberlid ist kraeftig. art: e ernst, f freundlich, s stolz. fern spiegelt und macht schmal
+const LIDER={e:['-7,-1.4 -2.6,-4.4 3,-6 7.6,-6.4','-5.8,-1 -2,-3.8 3,-5.4 6.6,-5.6 6.2,-.6 3.6,3.4 -.6,4.8 -4.2,3'],f:['-6.8,-1.6 -4,-5.4 .6,-6.8 5,-5 7.4,-1.4','-5.6,-1.4 -3.4,-4.6 .6,-5.8 4.4,-4.4 6,-1 4.6,3 .6,5 -3.6,3.6'],s:['-7.2,-2.6 -2,-4.4 3.4,-4.8 8,-3.6','-5.8,-2 -2,-3.6 3.2,-4 6.4,-3 5.6,1.4 2,4.2 -2,4.2 -5,1.8']};
+Stift.blick=(s,x,y,k,f,zu,hell,art,fern)=>{const q=fern?-.62:1,T=(p)=>p.split(' ').map(z=>{const[a,b]=z.split(',').map(Number);return`${(x+a*k*q).toFixed(2)},${(y+b*k).toFixed(2)}`;}).join(' '),L=LIDER[art||'f'];
+ if(zu){s.strich(T('-6.4,-.4 0,2.6 6.6,-1.2'),2.4,hell||'#241a2c');return;}
+ s.gestalt(T(L[1]),'#fffdf6',{ohne:1,schatten:0});const m=fern?x-.7*k:x-.7*k,e=fern?.7:1;
+ s.oval(m,y-.2*k,3.5*k*e,4.7*k,0,f);s.oval(m-.1*k,y-.2*k,1.9*k*e,3*k,0,'#241a2c');s.oval(m-1.5*k*e,y-2*k,1.3*k*e+.2,1.5*k,0,'#ffffff');
+ s.strich(T('-3.4,4 -.6,4.9 2.6,4.2'),1.1,'#241a2c');s.strich(T(L[0]),2.5*k,'#241a2c');};
+}

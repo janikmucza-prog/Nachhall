@@ -1826,7 +1826,7 @@ function kampfHintergrund(n) {
   else for (const [a, b, c] of [[80, 30, 34], [300, 22, 44], [420, 52, 26], [190, 60, 22]]) { m.el(a, b + 3, c, c * 0.32, '#dcecf4'); m.el(a - c * 0.3, b, c * 0.6, c * 0.3, '#ffffff'); m.el(a + c * 0.3, b - 2, c * 0.5, c * 0.28, '#ffffff'); m.el(a, b - 4, c * 0.45, c * 0.26, '#ffffff'); }
   baueBaeume();
   m.x.globalAlpha = n ? 0.55 : 0.6; for (let i = 0; i < 12; i++) m.x.drawImage(BAUM[1][(i * 3) % 8], Math.round(i * 44 - 20 + m.r() * 10), Math.round(66 + m.r() * 8));
-  m.x.globalAlpha = 1; m.re(0, 140, 480, 20, n ? '#1e4438' : '#3d8c48');
+  m.x.globalAlpha = 1; m.re(0, 131, 480, 29, n ? '#1e4438' : '#3d8c48');      // schließt an den Himmel an, sonst schimmert dort das vorige Bild durch
   for (let i = 0; i < 13; i++) m.x.drawImage(BAUM[2][(i * 5 + 2) % 8], Math.round(i * 40 - 30 + m.r() * 12), Math.round(62 + m.r() * 10));
   if (n) { m.x.fillStyle = 'rgba(20,26,90,0.5)'; m.x.fillRect(0, 56, 480, 110); }
   const boden = n ? ['#2a5a4a', '#245044', '#30665a', '#3a7868'] : ['#4a9a50', '#3d8c46', '#5cb45a', '#86cc6c'];
