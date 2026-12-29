@@ -23,6 +23,7 @@ const LAND = {
   'Flimmersand': { datei: 'flimmersand', g: 'sand', b: ['treibsand9', 'treibsand11', 'treibsand0', 'treibsand5', 'treibsand19', 'treibsand16'], w: [['siebenbrunn42', 50], ['tausendtor98', 50]], h: [.205, .745], q: [.44, .85], r: .18, nass: 'oase', see: .68 },
   'Park': { datei: 'park', g: 'gruen', b: ['farnpfad0', 'nebeltreppe7', 'farnpfad4', 'nebeltreppe0', 'farnpfad7', 'nebeltreppe3', 'farnpfad6'], w: [], h: [.60, .27], q: [.70, .28], r: .1, nass: 'wasser', see: .66 },
   'Aschenland': { datei: 'aschenland', g: 'asche', b: ['obsidianfeld2', 'obsidianfeld4', 'obsidianfeld6', 'krater15', 'krater13', 'obsidianfeld11'], w: [['hammerglut19', 50]], h: [.83, .885], q: [.905, .86], r: .115, insel: true, nass: 'lava', see: .63, weg: ['#241a22', '#a8968e', '#c8b6aa'], dazu: 'glut' },
+  'Unterblau': { datei: 'unterblau', g: 'kueste', b: ['horchbucht1', 'horchbucht5', 'horchbucht6'], w: [], h: [.47, .92], q: [.63, .94], r: .11, insel: true, nass: 'tiefwasser', see: .5, dazu: 'glimmen' },
 };
 const ERSATZ = { datei: '', g: 'gruen', b: ['farnpfad0'], w: [], h: [.5, .5], q: [.5, .5], r: .1 }, landBildDaten = (w) => LAND[w.name] || ERSATZ;      // ein Land ohne Eintrag bleibt schlicht grün, nie ein Fehler
 // Wie ein Ufer aussieht: Saum am Wasser, flache Zone [Farbe, Breite], an Land [Farbe, Breite, Stärke], nach außen verlaufend, und die schmale Kante dazwischen
@@ -36,7 +37,7 @@ const UFER = {
   lava: { saum: [255, 240, 160], flach: [255, 196, 72, 6], land: [232, 92, 40, 15, .75], kante: [58, 26, 28] },
 };
 // Übergänge zwischen zwei Ländern, die nicht als Linie in KARTEN_WEGE stehen
-const LANDWEGE = [['schilfsee', 'nebeltreppe'], ['gipfel', 'tropfstein'], ['schwarzersee', 'klippenweg'], ['fundhafen', 'aschenstrand']];
+const LANDWEGE = [['schilfsee', 'nebeltreppe'], ['gipfel', 'tropfstein'], ['schwarzersee', 'klippenweg'], ['fundhafen', 'aschenstrand'], ['inselkette', 'ub_riff']];
 // BOGEN ANFANG (macht tools/kartenbilder.py, nicht von Hand ändern)
 const BOGEN = {
   orte: {      // je Land ein Bogen, vier Bilder nebeneinander, jedes 240 x 180
