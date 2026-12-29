@@ -467,6 +467,7 @@ const gemaltBild=(c,o)=>{const Z=BILDER[c.name];if(!Z)return null;const hinten=o
  const T=[0];for(let i=0;i<F.length;i+=6)T.push((255<<24|parseInt(F.slice(i+4,i+6)+F.slice(i+2,i+4)+F.slice(i,i+2),16))>>>0);
  B.forEach((q,i)=>P[i]=T[q]);g.putImageData(D,0,0);return b;};
 const altesBild=wesenCanvas;wesenCanvas=function(c,o){return gemaltBild(c,o||{})||altesBild(c,o);};
+window.GEMALTE_BILDER=BILDER; // Anmeldestelle: Länder mit eigenen Wesen hängen ihre Zeilen hier an (js/02e_meer_gemalt.js)
 }
 """
 
