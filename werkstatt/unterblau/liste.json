@@ -59,20 +59,20 @@
   "datei": "haus_amphore.png",
   "gross": "gross/haus_amphore.png",
   "breite": 200,
-  "hoehe": 139,
+  "hoehe": 149,
   "fuss": [
    101,
-   138
+   148
   ]
  },
  {
   "name": "haus_schiffsglocke",
   "datei": "haus_schiffsglocke.png",
   "gross": "gross/haus_schiffsglocke.png",
-  "breite": 157,
+  "breite": 196,
   "hoehe": 190,
   "fuss": [
-   79,
+   96,
    189
   ]
  },
