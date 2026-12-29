@@ -2,13 +2,14 @@
 # auf nachgestellten Geraeten und macht von jedem Geraet ein Bild der Aufteilung.
 # Danach Karte und Aufgaben auf Handys und iPads, hoch und quer, mit und ohne Kreuz: kein Knopf liegt auf der Karte, jede Tippfläche trifft sich selbst,
 # Land, Ort, Weg, Aufgabe, Schieben mit Schwung, Drehen und Schließen mit echten Tipps, dazu Kreuz, A, B und Menü auf dem Bildschirm.
+# Auf Tablets (Kante ab 500) füllt das Spielbild den ganzen Schirm und die Tasten schweben halb durchsichtig in den unteren Ecken: dort gelten dafür eigene, genauso strenge Erwartungen.
 # Ebenso das Menü als Lager: jede Seite, nichts verdeckt, erster Tipp wählt und der Knopf benutzt, Zurück, X, Schieben, Drehen.
 # Aufruf: python3 tools/fingertest.py [--bild] [--karte] [--lager]   (--karte, --lager: nur dieser Teil)
 import asyncio, os, sys, json
 from playwright.async_api import async_playwright
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ARGS = ['--no-sandbox', '--disable-background-networking', '--disable-component-update', '--disable-sync', '--no-first-run', '--allow-file-access-from-files']
-GERAETE = [('ipad_quer', 1024, 768), ('ipad11_quer', 1180, 820), ('ipad_hoch', 768, 1024), ('handy_hoch', 390, 844), ('handy_quer', 844, 390)]
+GERAETE = [('ipad_quer', 1024, 768), ('ipad11_quer', 1180, 820), ('ipad_hoch', 768, 1024), ('ipad11_hoch', 820, 1180), ('ipad_geteilt', 590, 820), ('handy_hoch', 390, 844), ('handy_quer', 844, 390)]
 HELFER = r"""
 window.T = {
   fehler: [],
@@ -21,6 +22,17 @@ window.T = {
     return null; },
   lage() { const r = cv.getBoundingClientRect(), q = (id) => { const e = document.getElementById(id), b = e.getBoundingClientRect(); return getComputedStyle(e).display === 'none' || b.width === 0 ? null : [Math.round(b.left), Math.round(b.top), Math.round(b.right), Math.round(b.bottom)]; };
     return { bild: [Math.round(r.left), Math.round(r.top), Math.round(r.right), Math.round(r.bottom)], kreuz: getComputedStyle(document.querySelector('.kreuz')).display !== 'none', a: q('ta'), b: q('tb'), m: q('tm'), hinweis: q('hinweis'), fenster: [innerWidth, innerHeight] }; },
+  // Tablet: Was stimmt an der bildschirmfüllenden Aufteilung nicht? Das Bild reicht über alle vier Ränder (höchstens 12 Punkte), jeder Bildpunkt trifft genau die Schirmpunkte, kein Knopf ragt hinaus, liegt auf einem anderen oder in der Mitte, alle sind durchscheinend
+  voll() { const L = [], r = cv.getBoundingClientRect(), d = devicePixelRatio, w = innerWidth, h = innerHeight, k = [...document.querySelectorAll('#steuer .t')].filter(e => e.getBoundingClientRect().width), R = k.map(e => e.getBoundingClientRect());
+    if (!document.body.classList.contains('voll') || !BILD.voll) L.push('nicht bildschirmfüllend'); for (const [n, v] of [['links', -r.left], ['oben', -r.top], ['rechts', r.right - w], ['unten', r.bottom - h]]) if (v < 0 || v > 12) L.push(n + ' steht das Bild ' + v + ' über');
+    if (Math.abs(r.width * d - cv.width) > 0.01 || Math.abs(r.height * d - cv.height) > 0.01) L.push('unscharf oder verzerrt'); if (SC % 2 || cv.width !== BILD.b * SC / 2 || cv.height !== BILD.h * SC / 2) L.push('krumme Bildgröße');
+    if (32 * SC / 2 / d < 42) L.push('Felder zu klein: ' + 32 * SC / 2 / d); const stil = getComputedStyle(cv); if (parseFloat(stil.borderTopLeftRadius) || stil.boxShadow !== 'none') L.push('Rahmen');
+    k.forEach((e, i) => { const q = R[i], n = e.dataset.t, kreuz = e.closest('.kreuz'), o = Math.min(+getComputedStyle(e).opacity, kreuz ? 0.65 : 1); if (q.left < 0 || q.top < 0 || q.right > w || q.bottom > h) L.push(n + ' ragt hinaus'); if (o > 0.7) L.push(n + ' ist nicht durchscheinend'); if (Math.min(q.width, q.height) < 44) L.push(n + ' ist zu klein'); if (q.top < h * 0.6) L.push(n + ' steht zu hoch');
+      if (document.elementFromPoint(q.left + q.width / 2, q.top + q.height / 2) !== e) L.push(n + ' verdeckt'); if (q.left < w * 0.55 && q.right > w * 0.45) L.push(n + ' steht in der Mitte'); R.forEach((p, j) => { if (j > i && p.left < q.right - 1 && p.right > q.left + 1 && p.top < q.bottom - 1 && p.bottom > q.top + 1) L.push(n + ' auf ' + k[j].dataset.t); }); });
+    return L; },
+  // Das Fensterblatt (240 mal 160) auf dem Schirm: Liegt es ganz im Bild und unter keinem Knopf?
+  blatt(y0) { const r = cv.getBoundingClientRect(), g = r.width / BILD.gb, [x, y] = BILD.ecke(), q = [r.left + x * g, r.top + (y + (y0 || 0)) * g, r.left + (x + 240) * g, r.top + (y + 160) * g], L = []; if (q[0] < 0 || q[1] < 0 || q[2] > innerWidth || q[3] > innerHeight) L.push('ragt hinaus');
+    for (const e of document.querySelectorAll('#steuer .t')) { const b = e.getBoundingClientRect(); if (b.width && b.left < q[2] && b.right > q[0] && b.top < q[3] && b.bottom > q[1]) L.push('unter ' + e.dataset.t); } if (240 * g < 480 && 240 * g < innerWidth * 0.8) L.push('zu schmal'); return L; },
 };
 const origErr = console.error; console.error = function () { T.fehler.push([].map.call(arguments, a => String(a && a.stack || a)).join(' ').slice(0, 500)); origErr.apply(console, arguments); };
 0;
@@ -160,10 +172,10 @@ async def main():
         print(('OK   ' if ok else 'FEHL ') + name + ': ' + json.dumps(was, ensure_ascii=False)[:600])
     async with async_playwright() as p:
         b = await p.chromium.launch(executable_path='/usr/bin/google-chrome', args=ARGS)
-        teile = [t for t in ('--karte', '--lager') if t in sys.argv]
-        if not teile or '--karte' in teile: await karte(b, melde, bild)
-        if not teile or '--lager' in teile: await lager(b, melde, bild)
-        for name, w, h in ([] if teile else GERAETE):
+        teile = [t for t in ('--karte', '--lager') if t in sys.argv]; nur = next((a[9:].split(',') for a in sys.argv if a.startswith('--geraet=')), None)      # --geraet=ipad_quer,handy_hoch: nur diese Geräte, ohne Karte und Lager
+        if (not teile and not nur) or '--karte' in teile: await karte(b, melde, bild)
+        if (not teile and not nur) or '--lager' in teile: await lager(b, melde, bild)
+        for name, w, h in ([] if teile else [g for g in GERAETE if not nur or g[0] in nur]):
             cx = await b.new_context(viewport={'width': w, 'height': h}, has_touch=True, is_mobile=True, device_scale_factor=2)
             pg = await cx.new_page(); fehler = []
             pg.on('pageerror', lambda e: fehler.append(str(e)[:300]))
@@ -184,13 +196,14 @@ async def main():
             await finger('touchStart', [(gx, gy)]); await finger('touchMove', [(gx + 60, gy)]); await bilder(40); w1 = await pg.evaluate("W.s.x"); await finger('touchEnd', []); await bilder(30); w1 = max(w1, await pg.evaluate("W.s.x"))
             r = await pg.evaluate("(() => { const b = document.querySelector('.kreuz .r').getBoundingClientRect(); return [b.left + b.width / 2, b.top + b.height / 2]; })()")
             await finger('touchStart', [r]); await bilder(40); await finger('touchEnd', []); await bilder(30); w2 = await pg.evaluate("W.s.x")
-            VB = V['bild']; drauf = [k for k in 'abm' if V[k] and not (V[k][2] <= VB[0] or V[k][0] >= VB[2] or V[k][3] <= VB[1] or V[k][1] >= VB[3])] + await pg.evaluate("(() => { const b = document.getElementById('bild').getBoundingClientRect(); return [...document.querySelectorAll('.kreuz .t')].filter(e => { const r = e.getBoundingClientRect(); return r.left < b.right && r.right > b.left && r.top < b.bottom && r.bottom > b.top; }).map(e => e.dataset.t); })()")
-            melde(not drauf, name + ' keine Taste liegt auf dem Bild', drauf); melde(V['kreuz'] and w1 == sx and w2 >= sx + 2, name + ' Kreuz ist Normalfall', {'gewischt': w1 - sx, 'kreuz': w2 - sx})
+            voll = min(w, h) >= 500; VB = V['bild']; drauf = await pg.evaluate("T.voll().concat(T.blatt())") if voll else [k for k in 'abm' if V[k] and not (V[k][2] <= VB[0] or V[k][0] >= VB[2] or V[k][3] <= VB[1] or V[k][1] >= VB[3])] + await pg.evaluate("(() => { const b = document.getElementById('bild').getBoundingClientRect(); return [...document.querySelectorAll('.kreuz .t')].filter(e => { const r = e.getBoundingClientRect(); return r.left < b.right && r.right > b.left && r.top < b.bottom && r.bottom > b.top; }).map(e => e.dataset.t); })()")
+            melde(not drauf, name + (' füllt den Schirm, Tasten mit Kreuz in den Ecken, Fenster darüber' if voll else ' keine Taste liegt auf dem Bild'), drauf); melde(V['kreuz'] and w1 == sx and w2 >= sx + 2, name + ' Kreuz ist Normalfall', {'gewischt': w1 - sx, 'kreuz': w2 - sx})
             await pg.evaluate("setzeKreuz(false); T.neu(); T.bilder(3)")
             L = await pg.evaluate("T.lage()")
             bx0, by0, bx1, by1 = L['bild']; tasten = [L[k] for k in 'abm' if L[k]]
             imFenster = all(t[0] >= 0 and t[1] >= 0 and t[2] <= w and t[3] <= h for t in tasten) and bx0 >= 0 and by0 >= 0 and bx1 <= w and by1 <= h
             ueberBild = [k for k in 'abm' if L[k] and not (L[k][2] <= bx0 or L[k][0] >= bx1 or L[k][3] <= by0 or L[k][1] >= by1)]
+            if voll: ueberBild = await pg.evaluate("T.voll().concat(T.blatt())"); imFenster = all(t[0] >= 0 and t[1] >= 0 and t[2] <= w and t[3] <= h for t in tasten) and bx0 <= 0 and by0 <= 0 and bx1 >= w and by1 >= h
             melde(not L['kreuz'] and len(tasten) == 3 and imFenster and not ueberBild, name + ' Aufteilung', {'bild': [bx1 - bx0, by1 - by0], 'anteil': round((bx1 - bx0) * (by1 - by0) / (w * h), 2), 'kreuz': L['kreuz'], 'tastenUeberBild': ueberBild, 'hinweis': bool(L['hinweis'])})
             if bild: await pg.screenshot(path=ROOT + '/shots/finger_' + name + '.png')
 
@@ -211,7 +224,8 @@ async def main():
                   name + ' ziehen', {'bahn': bahn, 'gehen': gehen, 'rennen': rennen, 'halt': halt})
             # kurzer Wisch: der Finger ist schon wieder weg, die Figur geht so weit, wie gewischt wurde, und bleibt dann stehen
             await pg.evaluate("ladeKarte(W.karte.id, %d, %d, 0)" % (bahn['x'], bahn['y'])); await bilder(2)
-            feld = (bx1 - bx0) / 15
+            feld = await pg.evaluate("cv.getBoundingClientRect().width * 32 / BILD.b")      # so breit ist ein Feld auf dem Schirm
+            if not voll and abs(feld - (bx1 - bx0) / 15) > 0.1: melde(False, name + ' Feldbreite', feld)
             await finger('touchStart', [(mx, my)]); await finger('touchMove', [(mx + feld * 1.5, my)]); await finger('touchMove', [(mx + feld * 3, my)]); await finger('touchEnd', [])
             await bilder(120); wisch = await pg.evaluate("({ x: W.s.x, dir: W.s.dir, geht: W.s.geht, rest: ZIEH.rest })")
             melde(wisch['x'] - bahn['x'] == 3 and wisch['dir'] == 3 and wisch['rest'] == 0, name + ' kurzer Wisch', {'felder': wisch['x'] - bahn['x']})
@@ -231,6 +245,18 @@ async def main():
                 aussen = await pg.evaluate("W.s.x"); await finger('touchEnd', []); await bilder(20)
                 melde(aussen - bahn['x'] == 2, name + ' ziehen unter dem Bild', {'felder': aussen - bahn['x']})
 
+            # Tablet: Das Bild reicht bis zum Rand, also gilt der Finger auch dort, ebenso zwischen den Tasten ganz unten. Ein Knopf bleibt ein Knopf
+            if voll:
+                for wo, fx, fy in (('am linken Rand', 6, int(h * 0.4)), ('zwischen den Tasten', int(w * 0.45), h - 30), ('oben', int(w * 0.5), 8)):
+                    await pg.evaluate("ladeKarte(W.karte.id, %d, %d, 0)" % (bahn['x'], bahn['y'])); await bilder(2)
+                    await finger('touchStart', [(fx, fy)]); await finger('touchMove', [(fx + 30, fy)]); await bilder(32)
+                    aussen = await pg.evaluate("W.s.x"); await finger('touchEnd', []); await bilder(20); melde(aussen - bahn['x'] == 2, name + ' ziehen ' + wo, {'felder': aussen - bahn['x']})
+                vor = await pg.evaluate("W.s.x"); fx, fy = (L['b'][0] + L['b'][2]) / 2, (L['b'][1] + L['b'][3]) / 2; await finger('touchStart', [(fx, fy)]); await finger('touchMove', [(fx + 30, fy)]); await bilder(32); aussen = await pg.evaluate("[W.s.x, ZIEH.dir]"); await finger('touchEnd', []); await bilder(20); melde(aussen == [vor, None], name + ' ziehen auf einem Knopf läuft nicht', aussen)
+                # mitten im Gehen drehen: Das Bild ordnet sich neu, Ort und Schritt bleiben
+                await pg.evaluate("ladeKarte(W.karte.id, %d, %d, 0)" % (bahn['x'], bahn['y'])); await bilder(2); await finger('touchStart', [(mx, my)]); await finger('touchMove', [(mx + 30, my)]); await bilder(20); await pg.set_viewport_size({'width': h, 'height': w}); await pg.wait_for_timeout(60); await bilder(12); await finger('touchEnd', []); await bilder(30)
+                g = await pg.evaluate("[T.voll().concat(T.blatt()), W.s.x, W.s.y, W.s.geht, Object.keys(gehalten).filter(k => gehalten[k]), BILD.b > BILD.h]"); await pg.set_viewport_size({'width': w, 'height': h}); await pg.wait_for_timeout(60); await bilder(3); g2 = await pg.evaluate("[T.voll().concat(T.blatt()), T.lage().bild, W.s.x]")
+                melde(not g[0] and bahn['x'] + 1 <= g[1] <= bahn['x'] + 3 and g[2] == bahn['y'] and not g[3] and not g[4] and g[5] == (h > w) and not g2[0] and g2[1] == L['bild'] and g2[2] == g[1], name + ' drehen im Gehen', [g, g2])
+
             # ---------- tippen: sprechen und weiter ----------
             wer = await pg.evaluate("(() => { for (const f of W.fig) { if (f.kampf || f.fn) continue; for (const [dx, dy, dir] of [[0, 1, 1], [0, -1, 0], [-1, 0, 3], [1, 0, 2]]) if (frei(f.x + dx, f.y + dy) && '.=:*'.includes(kachel(f.x + dx, f.y + dy))) { ladeKarte(W.karte.id, f.x + dx, f.y + dy, dir); return f.id; } } return null; })()")
             await bilder(3)
@@ -239,6 +265,12 @@ async def main():
             n = 0
             while await pg.evaluate("UI.length || sperre") and n < 40:
                 await finger('touchStart', [(mx + 20, my + 30)]); await finger('touchEnd', []); await bilder(8); n += 1
+            if voll:      # Auswahl: Ein Tipp auf die zweite Zeile wählt genau sie, mit Kreuz und ohne
+                for kreuz in ('true', 'false'):
+                    p = await pg.evaluate("(async () => { setzeKreuz(%s); window.gewaehlt = null; wahl(['Eins', 'Zwei', 'Drei'], { titel: 'Was?' }).then(v => { window.gewaehlt = v; }); await T.bilder(3); const r = cv.getBoundingClientRect(), g = r.width / BILD.gb, [x, y] = BILD.ecke(); return [r.left + (x + 215) * g, r.top + (y + 114 - 46 + 6 + 12 + 5) * g]; })()" % kreuz)
+                    m = 0
+                    while await pg.evaluate("UI.length") and m < 3: await finger('touchStart', [p]); await finger('touchEnd', []); await bilder(4); m += 1
+                    g = await pg.evaluate("window.gewaehlt"); melde(g == 1 and m <= 2, name + ' Auswahl antippen' + (' mit Kreuz' if kreuz == 'true' else ''), [p, g, m])
             melde(redet.startswith('text:') and n < 40, name + ' tippen spricht', {'wer': wer, 'text': redet[:40], 'tipps': n})
             # ein Tipp ausserhalb des Bildes zaehlt nicht
             if frei:
@@ -246,9 +278,9 @@ async def main():
                 melde(not await pg.evaluate("UI.length"), name + ' Tipp neben dem Bild', {})
 
             # ---------- Kreuz zuschalten ----------
-            await pg.evaluate("setzeKreuz(true)"); await bilder(3); L2 = await pg.evaluate("T.lage()")
+            await pg.evaluate("setzeKreuz(true)"); await bilder(3); L2 = await pg.evaluate("T.lage()"); v2 = await pg.evaluate("T.voll().concat(T.blatt())") if voll else []
             await pg.evaluate("setzeKreuz(false)"); await bilder(3)
-            melde(L2['kreuz'] and (L2['bild'][2] - L2['bild'][0]) <= (bx1 - bx0), name + ' Kreuz zuschalten', {'bildMitKreuz': [L2['bild'][2] - L2['bild'][0], L2['bild'][3] - L2['bild'][1]], 'bildOhne': [bx1 - bx0, by1 - by0]})
+            melde(L2['kreuz'] and not v2 and (L2['bild'] == L['bild'] if voll else (L2['bild'][2] - L2['bild'][0]) <= (bx1 - bx0)), name + ' Kreuz zuschalten', {'bildMitKreuz': [L2['bild'][2] - L2['bild'][0], L2['bild'][3] - L2['bild'][1]], 'bildOhne': [bx1 - bx0, by1 - by0]})
             sf = await pg.evaluate("T.fehler.splice(0)")
             if sf or fehler: melde(False, name + ' Fehler', (sf + fehler)[:4])
             await cx.close()
