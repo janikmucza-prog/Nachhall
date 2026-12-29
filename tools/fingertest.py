@@ -34,23 +34,25 @@ LAGE = """() => { const L = [], F = KS.flaeche.getBoundingClientRect(), s = KS.s
   for (const [n, e, r] of k) { if (document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2) !== e) L.push('Knopf ' + n + ' verdeckt'); if (r.left < 0 || r.top < 0 || r.right > innerWidth + .5 || r.bottom > innerHeight + .5) L.push('Knopf ' + n + ' ragt hinaus');
     for (const f of s.felder) if (!/^(reiter|lg_lager)$|:reiter$/.test(f.name) && r.left < ox + (f.x + f.w) * U && r.right > ox + f.x * U && r.top < oy + (f.y + f.h) * U && r.bottom > oy + f.y * U) L.push('Knopf ' + n + ' auf ' + f.name);
     for (const t of s.treffer) if (/^(reiter|lg_lager)$|:reiter$/.test(t.feld) && r.left < ox + (t.x + t.w) * U && r.right > ox + t.x * U && r.top < oy + (t.y + t.h) * U && r.bottom > oy + t.y * U) L.push('Knopf ' + n + ' auf ' + t.id); }
-  if ((mitKreuz && !KS.gast) !== (k.length === 7) || (KS.gast && k.length)) L.push('Knöpfe: ' + k.length); if (F.left || F.top || F.right !== innerWidth || F.bottom !== innerHeight) L.push('Karte füllt den Schirm nicht'); return { n: s.treffer.length, k: k.length, L }; }"""
+  if (k.length) L.push('Knöpfe: ' + k.length); if (F.left || F.top || F.right !== innerWidth || F.bottom !== innerHeight) L.push('Karte füllt den Schirm nicht'); return { n: s.treffer.length, k: k.length, L }; }"""
+# Mit --nur=390x844,844x390 läuft nur ein Teil der Größen, mit --kreuz oder --ohne nur eine Hälfte
+def groessen(L): nur = next((a[6:].split(',') for a in sys.argv if a.startswith('--nur=')), None); return [g for g in L if not nur or '%dx%d' % g in nur]
+def haelften(): return [k for k in (True, False) if ('--kreuz' not in sys.argv or k) and ('--ohne' not in sys.argv or not k)]
 async def karte(b, melde, bild):
-    for w, h in KLEIN:
-        for kreuz in (True, False):
+    for w, h in groessen(KLEIN):
+        for kreuz in haelften():
             name = 'Karte %dx%d %s' % (w, h, 'mit Kreuz' if kreuz else 'ohne Kreuz'); breit = min(w, h) >= 600
             cx = await b.new_context(viewport={'width': w, 'height': h}, has_touch=True, is_mobile=True, device_scale_factor=2)
             pg = await cx.new_page(); fehler = []; pg.on('pageerror', lambda e: fehler.append(str(e)[:300])); cdp = await cx.new_cdp_session(pg)
             await pg.add_init_script("window.__ohneSchleife = true;"); await pg.goto('file://' + ROOT + '/index.html'); await pg.wait_for_timeout(400); await pg.evaluate(HELFER)
             await pg.evaluate("(async () => { setzeKreuz(%s); T.neu(); SP.besucht = Object.fromEntries(Object.keys(KARTEN_ORTE).map(id => [id, 1])); AUFGABEN.slice(0, 30).forEach((q, i) => { SP.flags['q_' + q.id] = i < 20 ? 1 : 2; }); await T.bilder(3); window.vorher = JSON.stringify([T.lage().bild, W.s.x, W.s.y, W.karte.id]); ereignis(kartenMenue); await KS.bereit; await T.bilder(3); })()" % ('true' if kreuz else 'false'))
             st = lambda: pg.evaluate("KS.offen ? (({ seite, land, ort, auf, teil, info, fokus, tasten, format }) => ({ seite, land, ort, auf, teil, info, fokus, tasten, format }))(KS.stand()) : { zu: UI.length }")
-            async def tipp(id):
+            async def tipp(id, n=1):      # n = 2: zweimal schnell auf dieselbe Stelle des Schirms
                 p = await pg.evaluate("(id) => { const s = KS.stand(), t = s.treffer.find(q => q.id === id), f = t && s.felder.find(q => q.name === t.feld); if (f && f.roll) { KS.zeige(f.name, t.x - f.x + f.roll[0], t.y - f.y + f.roll[1], t.w, Math.min(t.h, f.h - 20)); KS.male(); } return KS.wo(id); }", id)
                 if not p: melde(False, name + ' Tippfläche fehlt', id); return
-                await pg.touchscreen.tap(*p); await pg.evaluate("T.bilder(3)")
-            async def druecke(t, n=1):
-                p = await pg.evaluate("(t) => { const r = document.querySelector('#steuer [data-t=' + t + ']').getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; }", t)
                 for _ in range(n): await pg.touchscreen.tap(*p); await pg.evaluate("T.bilder(3)")
+            async def druecke(t, n=1):
+                for _ in range(n): await pg.keyboard.press({'right': 'ArrowRight', 'left': 'ArrowLeft', 'up': 'ArrowUp', 'down': 'ArrowDown', 'a': 'Enter', 'b': 'Escape', 'm': 'm'}[t]); await pg.evaluate("T.bilder(3)")
             async def wisch(x, y0, y1):
                 await cdp.send('Input.dispatchTouchEvent', {'type': 'touchStart', 'touchPoints': [{'x': x, 'y': y0}]})
                 for i in range(1, 7): await cdp.send('Input.dispatchTouchEvent', {'type': 'touchMove', 'touchPoints': [{'x': x, 'y': y0 + (y1 - y0) * i / 6}]}); await pg.wait_for_timeout(12); await pg.evaluate("T.bilder(1)")
@@ -73,25 +75,24 @@ async def karte(b, melde, bild):
             melde(a['land'] == 'Grünwirr' and c['ort'] == 'lianenfurt' and weg == 'lianenfurt' and not aus and d['info'] and not e['info'] and f['land'] is None, name + ' Land, Ort, Weg und zurück', [a, c, weg, aus, d['info'], f])
             # 3. Aufgaben: Reiter, aufklappen, schieben, ohne dass der Schub etwas antippt
             if not breit: await tipp('reiter:aufgaben')
-            await lage('aufgaben'); erste = await pg.evaluate("KS.stand().treffer.find(t => /^aufgabe:[^:]+$/.test(t.id)).id"); await tipp(erste); a = await st(); await lage('auf'); await tipp(erste); c = await st()
+            await lage('aufgaben'); erste = await pg.evaluate("KS.stand().treffer.find(t => /^aufgabe:[^:]+$/.test(t.id)).id"); await tipp(erste, 2); a = await st(); await lage('auf'); await pg.wait_for_timeout(420); await tipp(erste); c = await st()
             x, y0, y1 = await pg.evaluate("(() => { const f = KS.stand().felder.find(f => f.name === 'liste'), a = KS.wo('knopf:zu'), z = KS.stand().treffer.find(t => t.id === 'knopf:zu'), ox = a[0] - (z.x + z.w / 2) * KS.U, oy = a[1] - (z.y + z.h / 2) * KS.U; return [ox + (f.x + f.w / 2) * KS.U, oy + (f.y + f.h - 12) * KS.U, oy + (f.y + 12) * KS.U]; })()")
             r = await wisch(x, y0, y1); d = await st(); melde(a['auf'] == erste[8:] and c['auf'] is None and r[0] > 20 and r[1] >= r[0] and d['auf'] is None, name + ' Aufgabe auf und zu, Schieben mit Schwung', [a, c, r, d['auf']]); await tipp('unter:erledigt'); a = await st(); melde(a['teil'] == 'erledigt' and await rolle() == 0, name + ' Erledigt', a)
-            # 4. Kreuz, A, B und Menü auf dem Bildschirm: der erste Druck zeigt nur, wo man steht. Ein Tipp nimmt den Rahmen wieder weg
-            await pg.evaluate("(async () => { KS.zu(); await T.bilder(3); ereignis(kartenMenue); await T.bilder(3); })()")
-            if kreuz:
+            # 4. Kreuz, A, B und Menü machen der Karte Platz und sind danach wieder da. Mit den Pfeiltasten: der erste Druck zeigt nur, wo man steht. Ein Tipp nimmt den Rahmen wieder weg
+            da = "[...document.querySelectorAll('#steuer .t')].filter(e => e.getBoundingClientRect().width).length"
+            await pg.evaluate("(async () => { KS.zu(); await T.bilder(3); })()"); vor = await pg.evaluate(da); await pg.evaluate("(async () => { ereignis(kartenMenue); await T.bilder(3); })()"); drin = await pg.evaluate(da); melde(vor == (7 if kreuz else 3) and drin == 0, name + ' Tasten machen Platz', [vor, drin])
+            if True:
                 await druecke('right'); a = await st(); c = a
                 for t in ('right', 'up', 'left', 'left', 'down', 'right', 'right', 'up'):      # bis ein anderes Land gewählt ist
                     await druecke(t); c = await st()
                     if c['fokus'] != a['fokus'] and c['fokus'].startswith('land:'): break
                 await druecke('a'); d = await st(); await druecke('b'); e = await st(); await druecke('b'); f = await st()
-                melde(a['tasten'] and a['fokus'].startswith('land:') and c['fokus'] != a['fokus'] and d['land'] and e['land'] is None and f == {'zu': 0}, name + ' Kreuz, A und B', [a, c, d, e, f]); await pg.evaluate("(async () => { ereignis(kartenMenue); await T.bilder(3); })()"); await druecke('m'); melde(await st() == {'zu': 0}, name + ' Menüknopf schließt', await st())
+                melde(a['tasten'] and a['fokus'].startswith('land:') and c['fokus'] != a['fokus'] and d['land'] and e['land'] is None and f == {'zu': 0}, name + ' Pfeile, Enter und Esc', [a, c, d, e, f]); await pg.evaluate("(async () => { ereignis(kartenMenue); await T.bilder(3); })()"); await druecke('m'); melde(await st() == {'zu': 0} and await pg.evaluate(da) == vor, name + ' Menütaste schließt, die Knöpfe sind wieder da', await st())
                 await pg.evaluate("(async () => { ereignis(kartenMenue); await T.bilder(3); })()"); await druecke('down'); await tipp('land:Grünwirr'); a = await st(); melde(not a['tasten'] and a['land'] == 'Grünwirr', name + ' Tipp nimmt den Rahmen weg', a)
-            else: await tipp('land:Grünwirr')
-            # 4b. Aus dem Lager auf die Karte und wieder zurück: der Knopf „Lager“, wo er keinen Platz hat (quer mit Kreuz), B
+            # 4b. Aus dem Lager auf die Karte und wieder zurück: der Knopf „Lager“
             await pg.evaluate("(async () => { KS.zu(); await T.bilder(3); ereignis(hauptMenue); await T.bilder(4); })()"); await tipp('lager:karte'); await pg.evaluate("(async () => { await KS.bereit; await T.bilder(3); })()"); a = await st(); knopf = await pg.evaluate("!!KS.wo('knopf:lager')"); await lage('lager')
             if knopf: await tipp('knopf:lager')
-            elif kreuz: await druecke('b')
-            await pg.evaluate("T.bilder(3)"); c = await pg.evaluate("[KS.offen, !!KS.gast, KS.stand().seite]"); melde(a.get('seite') == 'karte' and (knopf or kreuz) and c == [True, True, 'lager'], name + ' Lager, Karte, Lager', [a, knopf, c])
+            await pg.evaluate("T.bilder(3)"); c = await pg.evaluate("[KS.offen, !!KS.gast, KS.stand().seite]"); melde(a.get('seite') == 'karte' and knopf and c == [True, True, 'lager'], name + ' Lager, Karte, Lager', [a, knopf, c])
             await pg.evaluate("(async () => { KS.zu(); await T.bilder(3); ereignis(kartenMenue); await T.bilder(3); })()"); await tipp('land:Grünwirr')
             # 5. Drehen bei offener Karte ordnet neu und behält, was offen ist
             await pg.set_viewport_size({'width': h, 'height': w}); await pg.wait_for_timeout(60); await pg.evaluate("T.bilder(3)"); a = await st(); await lage('gedreht'); await pg.set_viewport_size({'width': w, 'height': h}); await pg.wait_for_timeout(60); await pg.evaluate("T.bilder(3)"); c = await st()
@@ -102,10 +103,10 @@ async def karte(b, melde, bild):
             if sf or fehler: melde(False, name + ' Fehler', (sf + fehler)[:4])
             await cx.close()
 
-SEITEN = [('lager', ''), ('beutel', "{ fach: 'heilung' }"), ('kreatur', '{ k: SP.team[0] }'), ('gehege', ''), ('zeichen', ''), ('ausweis', ''), ('optionen', ''), ('buecher', ''), ('truhe', ''), ('chronik', ''), ('tagebuch', "{ teil: 'ziele' }"), ('kochbuch', ''), ('fangbuch', ''), ('grabbuch', ''), ('wartbuch', ''), ('heilen', ''), ('attwahl', '{ k: SP.team[0], platz: 0 }'), ('name', '{ k: SP.team[0] }')]
+SEITEN = [('lager', ''), ('beutel', "{ fach: 'heilung' }"), ('kreatur', '{ k: SP.team[0] }'), ('gehege', ''), ('zeichen', ''), ('ausweis', ''), ('optionen', ''), ('buecher', ''), ('truhe', ''), ('chronik', ''), ('tagebuch', "{ teil: 'ziele' }"), ('kochbuch', ''), ('fangbuch', ''), ('grabbuch', ''), ('wartbuch', ''), ('heilen', ''), ('duft', "{ id: 'koch_duft' }"), ('attwahl', '{ k: SP.team[0], platz: 0 }'), ('name', '{ k: SP.team[0] }')]
 async def lager(b, melde, bild):
-    for w, h in KLEIN + [(390, 664), (750, 342)]:
-        for kreuz in (True, False):
+    for w, h in groessen(KLEIN + [(390, 664), (750, 342)]):
+        for kreuz in haelften():
             name = 'Lager %dx%d %s' % (w, h, 'mit Kreuz' if kreuz else 'ohne Kreuz')
             cx = await b.new_context(viewport={'width': w, 'height': h}, has_touch=True, is_mobile=True, device_scale_factor=2)
             pg = await cx.new_page(); fehler = []; pg.on('pageerror', lambda e: fehler.append(str(e)[:300])); cdp = await cx.new_cdp_session(pg)
@@ -183,13 +184,14 @@ async def main():
             await finger('touchStart', [(gx, gy)]); await finger('touchMove', [(gx + 60, gy)]); await bilder(40); w1 = await pg.evaluate("W.s.x"); await finger('touchEnd', []); await bilder(30); w1 = max(w1, await pg.evaluate("W.s.x"))
             r = await pg.evaluate("(() => { const b = document.querySelector('.kreuz .r').getBoundingClientRect(); return [b.left + b.width / 2, b.top + b.height / 2]; })()")
             await finger('touchStart', [r]); await bilder(40); await finger('touchEnd', []); await bilder(30); w2 = await pg.evaluate("W.s.x")
-            melde(V['kreuz'] and w1 == sx and w2 >= sx + 2, name + ' Kreuz ist Normalfall', {'gewischt': w1 - sx, 'kreuz': w2 - sx})
+            VB = V['bild']; drauf = [k for k in 'abm' if V[k] and not (V[k][2] <= VB[0] or V[k][0] >= VB[2] or V[k][3] <= VB[1] or V[k][1] >= VB[3])] + await pg.evaluate("(() => { const b = document.getElementById('bild').getBoundingClientRect(); return [...document.querySelectorAll('.kreuz .t')].filter(e => { const r = e.getBoundingClientRect(); return r.left < b.right && r.right > b.left && r.top < b.bottom && r.bottom > b.top; }).map(e => e.dataset.t); })()")
+            melde(not drauf, name + ' keine Taste liegt auf dem Bild', drauf); melde(V['kreuz'] and w1 == sx and w2 >= sx + 2, name + ' Kreuz ist Normalfall', {'gewischt': w1 - sx, 'kreuz': w2 - sx})
             await pg.evaluate("setzeKreuz(false); T.neu(); T.bilder(3)")
             L = await pg.evaluate("T.lage()")
             bx0, by0, bx1, by1 = L['bild']; tasten = [L[k] for k in 'abm' if L[k]]
             imFenster = all(t[0] >= 0 and t[1] >= 0 and t[2] <= w and t[3] <= h for t in tasten) and bx0 >= 0 and by0 >= 0 and bx1 <= w and by1 <= h
             ueberBild = [k for k in 'abm' if L[k] and not (L[k][2] <= bx0 or L[k][0] >= bx1 or L[k][3] <= by0 or L[k][1] >= by1)]
-            melde(not L['kreuz'] and len(tasten) == 3 and imFenster and (name == 'handy_quer' or not ueberBild), name + ' Aufteilung', {'bild': [bx1 - bx0, by1 - by0], 'anteil': round((bx1 - bx0) * (by1 - by0) / (w * h), 2), 'kreuz': L['kreuz'], 'tastenUeberBild': ueberBild, 'hinweis': bool(L['hinweis'])})
+            melde(not L['kreuz'] and len(tasten) == 3 and imFenster and not ueberBild, name + ' Aufteilung', {'bild': [bx1 - bx0, by1 - by0], 'anteil': round((bx1 - bx0) * (by1 - by0) / (w * h), 2), 'kreuz': L['kreuz'], 'tastenUeberBild': ueberBild, 'hinweis': bool(L['hinweis'])})
             if bild: await pg.screenshot(path=ROOT + '/shots/finger_' + name + '.png')
 
             # ---------- ziehen, rennen, wenden, loslassen ----------

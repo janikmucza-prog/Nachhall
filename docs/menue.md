@@ -7,7 +7,7 @@ Die Taste Menü öffnet ein gemaltes Lager. Jedes Ding darin ist ein Eintrag: de
 | `js/08s_grund.js` | `LG`: Seiten, Öffnen und Zurück, Aufteilung, Kopf, Malhilfen. Am Kopf der Datei steht jede Funktion |
 | `js/08s_texte.js` | `BESCHRIFTUNG`: Texte und Fächer aller Gegenstände |
 | `js/08s_lager.js` | `LAGER`: nur das Bild und seine Tippflächen |
-| `js/08s_blatt.js` | Zeile und Blatt eines Gegenstands, Geben, die Seiten `wem` und `heilen` |
+| `js/08s_blatt.js` | Zeile und Blatt eines Gegenstands, Geben, die Seiten `wem`, `duft` und `heilen` |
 | `js/08s_beutel.js` | Seite `beutel` mit sechs Fächern |
 | `js/08s_kampf_laden.js` | Seiten `kampfbeutel` und `laden`, dazu `kampfBeutel()`, `handel()` und `EREIGNIS.kraemer` |
 | `js/08s_team.js` | `kreatur`, `gehege`, `zeichen`, `ausweis`, `optionen`, `ei`, `teamwahl` und ihre Zettel |
@@ -18,7 +18,10 @@ Gemalt wird auf der Fläche der Karte (`js/08r_karte_grund.js`, siehe `docs/kart
 ## Regeln
 
 - Das X steht oben rechts und schließt alles, die Taste M auch. B und der Knopf links oben gehen eine Stufe zurück.
-- Der erste Tipp wählt, der Knopf benutzt.
+- Der erste Tipp wählt, der Knopf benutzt. Mit Tasten geht Enter auf dem schon Gewählten zum Knopf, B von dort zurück zur Liste (`LG.sprung`, `LG.zurListe`).
+- Fragt ein Zettel nach, liegt „Nein“ ganz unten: dort lag eben noch der Knopf, der ihn geöffnet hat.
+- Was etwas verbraucht oder jemanden bewegt, prüft beim Tippen, ob es ihn noch gibt, oder steht in `LG.einmal(() => ...)`. Zwei Tipps können im selben Bild kommen.
+- Ist das letzte Stück weg oder jemand gegangen, wählt erst der nächste Tipp wieder (`o.leer` in Laden und Gehege).
 - Gold heißt gewählt, Grün passt, Rot braucht Hilfe, Blass fehlt.
 - Schrift ab 13 Bildpunkten, auf dem iPad ab 15. Tippflächen ab 44 mal 44.
 - Unbekannte Kreaturen heißen „? ? ?“ und sind ein Schatten.

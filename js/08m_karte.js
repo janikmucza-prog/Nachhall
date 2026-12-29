@@ -93,22 +93,24 @@ function wegSchritt() {                               // wohin draussen der Pfei
 }; }
 
 // ---------- Was an einem Ort geht ----------
-const kartenZahl = (n) => n === 1 ? 'eine Karte' : n + ' Karten';
+const ortZahl = (n) => n === 1 ? 'ein Ort' : n + ' Orte';
 function flugNach(id) {                               // { text, l, satz } oder { text, grund }
   const nein = (grund) => ({ text: 'Hinfliegen', grund }), w = werKann('Windritt'); if (!warIn(id)) return nein('Hier warst du noch nie. Der Wind trägt dich nur dorthin, wo du schon warst.');
   if (!hatKunst('Windritt')) return nein('Dafür brauchst du den Windritt. Den bekommst du mit dem Standzeichen.'); if (!w) return nein('Im Team ist gerade niemand, der fliegt. Du brauchst einen Vogel, eine Wolke oder einen Drachen mit Flügeln.');
   if (W.karte.innen) return nein('Hier drinnen ist die Decke im Weg. Geh erst vor die Tür.'); if (W.karte.keinFlug) return nein('Etwas an diesem Ort hält den Wind fest. Geh ein Stück weiter weg.'); const hier = ortHier(); if (id === hier) return nein('Du bist schon da.');
   const L = landeplaetze(), da = L.find(l => l[1] === id); if (da) return { text: 'Hinfliegen', l: da, satz: wesenName(w) + ' bringt dich hin.' };
   const weit = (r) => r && !r.fehlt ? r.pfad.length - 1 : 99; let b = null; for (const l of L) { const n = weit(wegSuche(l[1], id)); if (n < 99 && (!b || n < b.n)) b = { n, l }; } if (!b) return nein('Hier kann niemand landen, und vom nächsten Landeplatz kennst du keinen Weg.');
-  if (b.l[1] === hier || weit(wegNach(id)) <= b.n) return nein('Hier kann niemand landen. Zu Fuß bist du schon so nah dran wie jeder Landeplatz.'); return { text: 'Zum Landeplatz', l: b.l, satz: 'Landeplatz: ' + KARTEN[b.l[1]].titel + '. Von dort noch ' + kartenZahl(b.n) + '.' };
+  if (b.l[1] === hier || weit(wegNach(id)) <= b.n) return nein('Hier kann niemand landen. Zu Fuß bist du schon so nah dran wie jeder Landeplatz.'); return { text: 'Zum Landeplatz', l: b.l, satz: 'Landeplatz: ' + KARTEN[b.l[1]].titel + '. Von dort noch ' + ortZahl(b.n) + '.' };
 }
 function wegWahl(id) {
   const r = wegNach(id), hilfe = wegHilfe(r); if (SP.wegziel === id) return { text: 'Weg ausblenden', aus: true, hilfe, satz: hilfe || 'Auf der Karte rote Punkte, draußen ein roter Pfeil zum nächsten Ausgang.' };
   const hier = ortHier(), nein = (grund) => ({ text: 'Weg zeigen', grund }); if (id === hier) return nein(W.karte.id === id ? 'Du stehst schon hier.' : 'Du bist schon da. Nur noch zur Tür hinaus.');
-  if (!r) return nein('Dorthin kennst du noch keinen Weg.'); if (r.fehlt) return nein(r.fehlt); const n = r.pfad.length - 2, e = r.pfad[1]; if (hilfe) return { text: 'Weg zeigen', hilfe, satz: 'Noch ' + kartenZahl(n + 1) + '. ' + hilfe };
-  return { text: 'Weg zeigen', satz: n ? (warIn(e) ? 'Zuerst: ' + KARTEN[e].titel : 'Zuerst dorthin, wo du noch nie warst') + '. Dann noch ' + kartenZahl(n) + '.' : 'Gleich die nächste Karte.' };
+  if (!r) return nein('Dorthin kennst du noch keinen Weg.'); if (r.fehlt) return nein(r.fehlt); const n = r.pfad.length - 2, e = r.pfad[1]; if (hilfe) return { text: 'Weg zeigen', hilfe, satz: 'Noch ' + ortZahl(n + 1) + '. ' + hilfe };
+  return { text: 'Weg zeigen', satz: n ? (warIn(e) ? 'Zuerst: ' + KARTEN[e].titel : 'Zuerst dorthin, wo du noch nie warst') + '. Dann noch ' + ortZahl(n) + '.' : 'Gleich nebenan.' };
 }
-function hierOffen(id) { const L = ZIELE.filter(z => z.da()).map(z => [z, schrittVon(z)]).filter(([, s]) => s && kartenPlatz(s.ort()) === id).map(([z]) => ({ stern: true, name: z.name })); for (const q of AUFGABEN) if (qStand(q) === 1 && kartenPlatz(qOrt(q)) === id) L.push({ name: q.name, fertig: q.fertig() }); return L; }
+function hierOffen(id) { const L = ZIELE.filter(z => z.da()).map(z => [z, schrittVon(z)]).filter(([, s]) => s && kartenPlatz(s.ort()) === id).map(([z]) => ({ stern: true, name: z.name })); for (const q of AUFGABEN) if (qStand(q) === 1 && kartenPlatz(qOrt(q)) === id) L.push({ name: q.name, fertig: qGeschafft(q) }); return L; }
+// Rasthaus und Krämer: art 'rasthaus' oder 'kraemer'. Den Weg zum nächsten Rasthaus kennt LG.rasthausWeg (js/08s_blatt.js)
+const hatHaus = (id, art) => (KARTEN[id].tore || []).some(t => String(t[2]).startsWith(art));
 const neueAufgaben = () => { const n = {}; for (const q of AUFGABEN) if (!qStand(q) && q.ab() && warIn(q.geber[0])) { const o = kartenPlatz(q.geber[0]); if (o) n[o] = (n[o] || 0) + 1; } return n; };
 function kartenPlatz(id) { const o = id && KARTEN[id] ? ortAussen(id) : null; return o && !kartenGeheim(o) ? o : null; }      // geheime Orte bleiben geheim
 

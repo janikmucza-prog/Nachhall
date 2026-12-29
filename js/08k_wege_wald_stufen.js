@@ -200,7 +200,7 @@ Object.assign(EREIGNIS, {
 });
 AUFGABEN.push({ id: 'mittag', name: 'Nur kurz mähen', geber: ['treibwiese', 'g:treibwiese6'], an: ['treibwiese', 'g:treibwiese3'], ab: () => true, ort: () => 'treibwiese',
   start: ['Mein Mann ist nur kurz die Wiese mähen gegangen. Am Dienstag.', 'Als ich ihn zum Essen rufen wollte, war die Wiese weg. Und er drauf. Er mäht ja noch.', 'Bringst du ihm seine Suppe? Und halt den Topf gerade. Er merkt so was.'],
-  text: 'Bring Wendelin seine Suppe. Er mäht die Treibwiese. Sie liegt da, wo du zuletzt ausgestiegen bist.', fertig: () => true,
+  text: 'Bring Wendelin seine Suppe. Er mäht die Treibwiese. Sie liegt da, wo du zuletzt ausgestiegen bist.', bote: 1, fertig: () => true,
   ende: ['Suppe! Dann ist es ja erst Mittag. Ich dachte schon, es wäre spät geworden.', 'Sag ihr, ich komme, sobald ich fertig bin. Es wächst nur hinter mir immer gleich nach.'], geld: 900, lohn: [['starksud', 1], ['silbersiegel', 2]],
   danach: ['„Sobald ich fertig bin“, sagt er. Das hat er vor der Hochzeit auch gesagt.', 'Solange er mäht, weiß ich wenigstens, dass er nicht im Wasser liegt.'], danachAn: ['Von hier hat man die beste Aussicht auf unser Haus. Mal von links, mal von rechts.', 'Und nicht gegen den Rand stemmen! Außer du willst wohin.'] });
 { const alt = zielHier; zielHier = function () { if (ortAussen(W.karte.id) !== 'treibwiese') return alt(); const s = schrittVon(ZIELE[1]); return s ? satzVon(s) : ''; }; }
@@ -270,7 +270,7 @@ SEITENWEG.zungengrat = { still: 1, wolkenrand: 1,
 Object.assign(EREIGNIS, { async zungengesicht() { ton(33, 0.5, 'sawtooth', 0.05); return sag(['Der Berg streckt allen die Zunge heraus. Er meint es nicht persönlich.', 'Du klopfst an die Lippe. Von ganz tief drinnen kommt ein „Aaah“.', 'Zwischen zwei Zähnen steckt ein Wanderstock. Vermutlich von jemandem, der „nur mal gucken“ wollte.'][zufall(3)]); } });
 AUFGABEN.push({ id: 'anlauf', name: 'Gedicht mit Anlauf', geber: ['zungengrat', 'g:zungengrat5'], an: ['windgrat', 'g:windgratζ'], ab: () => true, ort: () => 'windgrat',
   start: ['Ich bin vor acht Tagen hier gelandet. Zurück braucht man zwei Schritte Anlauf. ZWEI!', 'Aber nach dem ersten fällt mir jedes Mal eine Zeile ein. Und dann muss ich stehen bleiben.', 'Bring dieses Gedicht zu Wetterfrau Isobel am Windgrat. Es ist acht Tage lang und hat noch keinen Schluss.'],
-  text: 'Bring Anselms Gedicht zu Wetterfrau Isobel. Sie steht oben am Windgrat.', fertig: () => true,
+  text: 'Bring Anselms Gedicht zu Wetterfrau Isobel. Sie steht oben am Windgrat.', bote: 1, fertig: () => true,
   ende: ['„Du kommst in Schüben. Und wenn du gehst, geht mir der Hut.“ Schön. Das ist über den Wind, oder?', '...', 'Es ist nicht über den Wind. Ach du liebes bisschen. Hier, nimm das. Ich muss mich unter einen Felsen setzen.'], geld: 1100, lohn: [['starksud', 2], ['silbersiegel', 2]],
   danach: ['Sie hat es gelesen? GANZ? Auch die Stelle mit dem Hut?', 'Ich nehme sofort Anlauf. Ich ... warte. Da ist wieder eine Zeile.'], danachAn: ['Vorhersage für morgen: heiter. Frag nicht, warum.', 'Wenn er es bis hierher schafft, darf er mit unter meinen Felsen. Da geht der Wind über einen hinweg.'] });
 Object.assign(KARTEN_ORTE, { zungengrat: [112, 108, 'stufe', 1] }); KARTEN_WEGE.push(['windgrat', 'zungengrat']); KARTEN_HINWEIS.zungengrat = 'Vom Windgrat nach Süden, hinter der Wiese. Man sieht die Zunge schon von oben.';
