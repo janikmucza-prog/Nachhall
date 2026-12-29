@@ -8,12 +8,16 @@
 //   blau: 0 bis 0.4     wie blau das Wasser hier ist. glueh: [[x, y, Punkte]] Lampen, die ein warmes Loch in das Blau machen
 //   steig: [x, y]       Steigblasen, dort geht es nach oben. Wohin, steht in TAUCHEN.stellen
 //   items               { x, y, item, n, flag, text }, das Feld wird von selbst T
+//   summ: [[nr, x, y]]  Summmuscheln. Ohne Angabe liegt jede dort, wo SUMMORT sagt, man muss also nichts tun. Bild, Töne, Sätze und Lohn stehen in js/08q_unterblau.js (UBMAL.summ)
 // Zeichen: # Riff, Tang oder Fels, : Sand, = Weg, , Seegras, ^ Stein für den Wuchtstoß, S Schild, k fester Gegenstand, R W D Haus. Niemals ~ . oder * (Plan 2.5 und 2.6)
 // ===================================================================
+// Die zwölf Summmuscheln: Nummer, x, y. Das Feld wird k und bekommt die Tat ubSumm. summ: [] an der Karte lässt sie weg
+const SUMMORT = { ub_riff: [[1, 12, 14], [2, 34, 25]], ub_wiese: [[3, 13, 5], [4, 41, 4]], ub_tang: [[5, 15, 14], [6, 27, 29]], ub_schiff: [[7, 34, 23]], ub_deck2: [[8, 24, 17]], ub_stadt: [[9, 11, 28]], ub_graben: [[10, 6, 19], [11, 11, 35]], ub_grund: [[12, 29, 20]] };
 const meerKarte = (id, o) => {
   const z = o.z.map(r => typeof r === 'string' ? r.split('') : r), k = Object.assign({ musik: 'unterblau', figuren: [], schilder: {}, items: [], extras: [], taten: {}, marke: {}, tore: [] }, o, { id, z, h: z.length, w: z[0].length, region: 'unterblau', keinFlug: true, kahl: true, schmuckdicht: 0 });
   z.forEach((r, y) => { if (r.length !== k.w) throw new Error('Zeile ' + y + ' in ' + id + ' ist ' + r.length + ' statt ' + k.w); });
   for (const i of k.items) { z[i.y][i.x] = 'T'; if (!i.unter) i.unter = k.innen ? '_' : ':'; }
+  k.summ = k.summ || SUMMORT[id] || []; for (const [, x, y] of k.summ) { z[y][x] = 'k'; k.taten = k.taten || {}; k.taten[x + ',' + y] = 'ubSumm'; }
   if (k.steig) { const [x, y] = k.steig; z[y][x] = 'k'; k.taten[x + ',' + y] = 'ubSteig'; }
   return KARTEN[id] = k;
 };

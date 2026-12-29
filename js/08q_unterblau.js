@@ -9,12 +9,15 @@
 //           frei: [[x, y, w, h], ...] Felder, auf denen nichts von selbst wächst
 //   dinge   stell(bild, x, y, { dx, dy, tief, licht, s }) stellt ein Bild auf ein Feld, Mitte auf Mitte, Unterkante auf Unterkante. s: [Breite] Schatten. Für Bewegtes ist bild eine Funktion, die je Bild eines liefert
 //   boden   malt einmal in den fertigen Boden, m ist ein Malstift wie aus mal()
+//   wiege   (x, y) Stellung des Seegrases, 0 bis 3 wiegt sich, 4 und 5 drückt eine Welle um. riff(k, x, y, G) malt selbst, was auf # wächst, siehe Tangwald
 //   leben   Dinge in Bewegung: Liste von { y, z(X) }, wie bew in zeichneWelt. Fische macht UBMAL.fische(kx, ky, [x, y, Farbe, Zahl, Umkreis])
 //
 // BILDER (alle merken sich selbst, man darf sie in jedem Bild neu abrufen)
 //   UBMAL.koralle(art, farbe, nr)     art aus ARTEN: geweih faecher hirn orgel tisch kissen becher anemone finger. nr 0 bis 3 sind andere Wüchse, ab 4 dieselben in groß
+//   UBMAL.streifen(nr, m, stellung)   ein Streifen Seegras, legt teile() von selbst
 //   UBMAL.tang(nr, hoch, stellung)    Tangwedel, stellung 0 bis 3 kommt aus UBMAL.wiege(x, y). UBMAL.halme(nr, stellung, art) ein Feld Seegras, UBMAL.weich(fn, x) macht daraus ein bewegtes Bild
 //   UBMAL.muschel(nr) 0 bis 7 kleine Muscheln, Schnecken, Seesterne. UBMAL.riesenmuschel(offen 0 bis 2). UBMAL.fels(nr). UBMAL.kopie(bild), UBMAL.dunst(bild, stark) blasser und blauer, für die Ferne
+//   UBMAL.summ(nr, wach)              eine der zwölf Summmuscheln. Sie liegen von selbst da (SUMMORT in js/05m_unterblau.js). UBMAL.summ.zahl() wie viele man schon gehört hat, UBMAL.summ.war(nr) diese hier
 //   UBMAL.brocken(x, y, g, s)         rundes Felsmuster für eigene Flächen: Helligkeit -0.5 bis 0.5, danach steht in UBMAL.fuge der Abstand zur Fuge
 //   UBMAL.leiter(P)(v, x, y, stark)   Farbe aus einer Leiter mit feinem Raster. UBMAL.ganz(w, h, fn) malt ein Bild Punkt für Punkt
 // FLÄCHEN   UBMAL.boden(k, wahl) der Boden allein, UBMAL.teile(k) Boden und Dinge einer Karte. UBMAL.umgebung(art) für Räume, siehe unten. UBMAL.kampf[art]() die Kampfplätze hell, gruen, tief. Welcher gilt, sagt k.kampfplatz oder k.blau
@@ -82,6 +85,11 @@ const tang = (n, hoch, st) => { hoch = Math.round((hoch || 90) / 6) * 6; return 
   const L = []; for (let i = 0; i <= 8; i++) L.push([weg(i / 8), u - i / 8 * (hoch - 4)]); b.schlauch(L, [2.2, 1.1], P, { v: 0 }); b.rand([10, 34, 50]); return b.bild(); }); };
 const halme = (n, st, P) => stoff('ub_halme' + (n & 7) + '_' + st + (P ? hashStr(String(P)) : ''), () => { const m = mal(44, 46, (n & 7) * 9 + 3), H = P || HALM, L = []; for (let i = 0; i < 15; i++) L.push([4 + i * 2.5 + m.r() * 2, 26 + (i * 7 % 10), 12 + m.r() * 12]); L.sort((a, b) => a[1] - b[1]); for (const [x, y, l] of L) { const q = (st - 1.5) * 2.6 + (m.r() - 0.5) * 2, v = m.r() * 0.9; for (let j = 0; j < l; j++) { const t = j / l, f = H[klemm(Math.floor(t * 4.4 + v), 0, 5)]; m.re(x + q * t * t * 1.6 + Math.sin(t * 4 + x) * 0.8, y - j, t < 0.7 ? 2 : 1, 1, 'rgb(' + f + ')'); if (t < 0.7) m.re(x + q * t * t * 1.6 + Math.sin(t * 4 + x) * 0.8 + 1, y - j, 1, 1, 'rgb(' + H[klemm(Math.floor(t * 4.4 + v) - 1, 0, 5)] + ')'); } } return m.c; });
 
+// Ein Streifen Seegras, 32 Punkte breit in vier Büscheln, m sagt welche davon wachsen (1 2 4 8). So folgt das Gras dem gemalten Rand und hört nie an einer geraden Kante auf. st 0 bis 3 wiegt sich, 4 und 5 drückt eine Welle um
+const NEIG = [-3.4, -1.2, 1.2, 3.4, 8, 12.5];
+const streifen = (n, m, st, P) => stoff('ub_streif' + (n & 7) + '_' + m + '_' + st + (P ? hashStr(String(P)) : ''), () => { const b = mal(64, 40, 1), H = P || HALM, q0 = NEIG[st], hell = st > 3 ? 0.9 : 0; for (let i = 0; i < 4; i++) if (m >> i & 1) { const rand = !(m >> (i - 1) & 1 || i === 0) || !(m >> (i + 1) & 1 || i === 3); for (let j = 0; j < 4; j++) { const s = i * 4 + j + (n & 7) * 20, x = 12 + i * 8 + j * 2 + hashI(s, 1, 9) * 2.4, u = 38 - (j * 5 + n) % 6 - hashI(s, 2, 9) * 3, l = (rand ? 8 : 13) + hashI(s, 3, 9) * (rand ? 7 : 12), q = q0 + (hashI(s, 4, 9) - 0.5) * 3, v = hashI(s, 5, 9) * 0.9 + hell, flach = 1 - Math.abs(q) / 40;
+    for (let k = 0; k < l; k++) { const t = k / l, X = x + q * t * t + Math.sin(t * 4 + x) * 0.7, y = u - k * flach, c = klemm(Math.floor(t * 4.4 + v), 0, H.length - 1); b.re(X, y, t < 0.7 ? 2 : 1, 1, 'rgb(' + H[c] + ')'); if (t < 0.7) b.re(X + 1, y, 1, 1, 'rgb(' + H[Math.max(0, c - 1)] + ')'); } } } return b.c; });
+
 // ---------- Kleines am Boden ----------
 const muschel = (n) => stoff('ub_muschel' + n, () => {
   const b = new Blatt(20, 16), P = KORALLE[['creme', 'rosa', 'orange', 'creme', 'lila', 'orange', 'rot', 'creme'][n & 7]];
@@ -115,9 +123,10 @@ function fische(kx, ky, [x, y, f, n, um]) {
 const VOR = { sand: SAND, fels: FELS, dunst: DUNST, wand: 26, rasen: RASEN, halm: null, wuchs: ['rosa', 'orange', 'lila', 'gelb', 'tuerkis', 'rot'], arten: ARTEN, dicht: 0.62, polster: 0.5, tang: 0.12, frei: [], saat: 0 };
 const wahlVon = (k) => Object.assign({}, VOR, (UBMAL.karte[k.id] || {}).wahl);
 function boden(k, wahl) {
-  const w = k.w * 32, h = k.h * 32, V = Object.assign({}, VOR, wahl), H = V.wand, istFels = (c) => c === '#', F = abstand(k, istFels, 2), hat = (c) => k.z.some(r => r.includes(c)), P = hat('=') ? abstand(k, c => c === '=' || c === 'D', 2) : null, G = hat(',') ? abstand(k, c => c === ',', 2) : null, sa = V.saat * 37;
+  const w = k.w * 32, h = k.h * 32, V = Object.assign({}, VOR, wahl), H = V.wand, istFels = (c) => c === '#', F = abstand(k, istFels, 2), hat = (c) => k.z.some(r => r.includes(c)), P = hat('=') ? abstand(k, c => c === '=' || c === 'D', 2) : null, G = hat(',') ? abstand(k, c => c === ',', 3) : null, sa = V.saat * 37;
   const K70 = korn(64, 1), K30 = korn(32, 2), K9 = korn(8, 3), K4 = korn(4, 4), sandF = leiter(V.sand), felsF = leiter(V.fels), rasenF = leiter(V.rasen), POL = V.wuchs.map(n => leiter(Array.isArray(n) ? n : KORALLE[n])), D = V.dunst; k.ubF = F;
   const wob = (x, y) => K30[(y & 255) << 8 | x & 255] * 13 + K9[(y & 255) << 8 | x & 255] * 4, misch = (c, t) => [c[0] + (D[0] - c[0]) * t | 0, c[1] + (D[1] - c[1]) * t | 0, c[2] + (D[2] - c[2]) * t | 0];
+  const grasAn = (x, y) => { const o = (y & 255) << 8 | x & 255; return lies(G, x, y) + 3 + wob(x, y) * 1.2 + K9[o] * 9 + K70[((y + 50) & 255) << 8 | (x + 200) & 255] * 26; }; k.ubGras = G ? grasAn : null;      // wo Seegras wächst: weicher Rand, der in Buchten läuft
   const polster = (x, y, v, st) => { const g = K70[((y + 90 + sa) & 255) << 8 | (x + 40) & 255] + K30[((y + 9) & 255) << 8 | (x + sa) & 255] * 0.6, b = brocken(x, y, 13, 21), z = ZELL, f = UBMAL.fuge; if (g + z * 0.34 < 0.28 - V.polster * 0.44) return null; if (f < 0.09) return null; const n = Math.floor((K70[((y >> 1) + sa & 255) << 8 | (x >> 1) + 90 & 255] + 0.5) * 2.4 * POL.length + z * 1.4) % POL.length; return POL[n](v + b * 0.62 + (((x * 3 + y * 5) % 11) === 0 ? 0.18 : 0), x, y, 0.5); };
   return ganz(w, h, (x, y) => {
     const o = (y & 255) << 8 | x & 255, d = lies(F, x, y) + wob(x, y);
@@ -133,7 +142,7 @@ function boden(k, wahl) {
     if (wo > -0.06) v += (r > 0.55 ? 0.09 : r < -0.45 ? -0.07 : 0) * Math.min(1, (wo + 0.06) * 6) * (g > 0 ? 0.35 : 1);
     if (g > -3) { v += g > 0 ? 0.1 * Math.min(1, g / 7) : 0; if (g < 2 && hashI(x >> 1, y >> 1, 8) > 0.86) v += hashI(x >> 1, y >> 1, 9) > 0.5 ? 0.2 : -0.26; }
     if (d > -7) v -= 0.2 * (1 + d / 7); const sch = lies(F, x - 5, y - 13) + wob(x - 5, y - 13); if (sch > 0) v -= 0.18 * Math.min(1, sch / 5);
-    if (G) { const q = lies(G, x, y) + wob(x, y) * 1.2 + K9[o] * 12; if (q > -3) return rasenF(0.42 + K9[o] * 0.5 + K30[o] * 0.3 + (sch > 0 ? -0.16 : 0) + ((x + ((y * 3) & 7)) % 5 === 0 ? 0.14 : 0), x, y, 1); if (q > -8) v -= 0.12; }
+    if (G) { const q = grasAn(x, y); if (q > -3) return rasenF(0.42 + K9[o] * 0.5 + K30[o] * 0.3 + (sch > 0 ? -0.16 : 0) + ((x + ((y * 3) & 7)) % 5 === 0 ? 0.14 : 0), x, y, 1); if (q > -8) v -= 0.12; }
     const kr = hashI(x, y, 14); if (kr > 0.992) v += 0.26; else if (kr < 0.006) v -= 0.3; return sandF(v, x, y, 0.75);
   });
 }
@@ -142,11 +151,12 @@ function boden(k, wahl) {
 const teile = (k) => {
   const E = UBMAL.karte[k.id] || {}, V = wahlVon(k), alt = k.teile, L = [], w = k.w, at = (x, y) => (k.z[y] || [])[x] || '#', fertig = alt ? alt.boden[0] : boden(k, V), F = k.ubF, m = malAuf(fertig.getContext('2d'), hashStr(k.id), fertig); k.neu = false;
   const stell = (b, x, y, o) => { o = o || {}; const f = typeof b === 'function', e = f ? b() : b, d = { x: Math.round(x * 32 + 16 - e.width / 2 + (o.dx || 0)), t: Math.round(y * 32 + 32 - e.height + (o.dy || 0)), y: Math.round(y * 32 + 31 + (o.tief || 0)), extra: true, b: e }; if (f) regt(d, b); if (o.licht) d.licht = [].concat(o.licht).length ? [[x * 32 + 16 + (o.dx || 0), y * 32 + (o.dy || 0), 1]] : undefined; if (o.s) d.s = [x * 32 + 16 + (o.dx || 0), y * 32 + 28 + (o.dy || 0), o.s]; L.push(d); return d; };
-  const freiVon = (x, y) => V.frei.some(([a, b, c, d]) => x >= a && y >= b && x < a + c && y < b + d), tor = (x, y) => (k.tore || []).some(t => Math.abs(t[0] - x) < 2 && Math.abs(t[1] - y) < 2);
+  const freiVon = (x, y) => V.frei.some(([a, b, c, d]) => x >= a && y >= b && x < a + c && y < b + d), tor = (x, y) => (k.tore || []).some(t => Math.abs(t[0] - x) < 2 && Math.abs(t[1] - y) < 2), GRAS = k.ubGras, WG = E.wiege || wiege, nahGras = (x, y) => at(x, y) === ',' || (at(x, y) !== '#' && (at(x - 1, y) === ',' || at(x + 1, y) === ',' || at(x, y - 1) === ',' || at(x, y + 1) === ','));
   for (let y = 0; y < k.h; y++) for (let x = 0; x < w; x++) {
     const c = k.z[y][x], z = hashI(x, y, 31 + V.saat);
-    if (c === ',') { const n = (x * 5 + y * 3) & 7; L.push(regt({ x: x * 32 - 6, t: y * 32 - 13, y: y * 32 + 30, extra: true, s: 0 }, () => halme(n, wiege(x, y), V.halm))); }
-    else if (c === '^') stell(fels((x + y) & 3), x, y, { dy: 3 }); else if (c === 'T') stell(zubehoer('beutel'), x, y, { dy: -4, s: 9 }); else if (c === 'S') stell(zubehoer('schild'), x, y, { dy: -1, s: 7 });
+    if (GRAS && nahGras(x, y)) for (let r = 0; r < 2; r++) { let q = 0; for (let i = 0; i < 4; i++) { const px = x * 32 + 5 + i * 8, py = y * 32 + 13 + r * 16; if (GRAS(px, py) > 1 && lies(F, px, py) < 3) q |= 1 << i; } if (q) { const n = (x * 5 + y * 3 + r * 7) & 7, A = []; L.push(regt({ x: x * 32 - 10, t: y * 32 - 22 + r * 16, y: y * 32 + (r ? 30 : -2), extra: true, gras: 1 }, () => { const st = WG(x, y); return A[st] || (A[st] = streifen(n, q, st, V.halm)); })); } }
+    if (c === ',') continue;
+    if (c === '^') stell(fels((x + y) & 3), x, y, { dy: 3 }); else if (c === 'T') stell(zubehoer('beutel'), x, y, { dy: -4, s: 9 }); else if (c === 'S') stell(zubehoer('schild'), x, y, { dy: -1, s: 7 });
     else if (c === '#' && !freiVon(x, y) && !tor(x, y)) {      // Riffwuchs. Er ragt nach oben nie weit auf begehbare Felder hinaus, sonst verdeckt er die Leute dahinter
       for (let i = 0; i < 2; i++) { const px = x * 32 + 4 + hashI(x, y, 40 + i) * 24, py = y * 32 + 6 + i * 14 + hashI(x, y, 44 + i) * 11, d = lies(F, px, py); if (d < 7 || lies(F, px, py + V.wand) < -2 || hashI(x, y, 48 + i) > V.dicht * (d < 80 ? 1 : 0.6)) continue;
         let raum = 0; while (raum < 160 && lies(F, px, py - raum) > 0) raum += 8; raum += 7; const q = hashI(x, y, 52 + i), ferne = Math.min(0.7, Math.max(0, (d - 40) / 190)), f = V.wuchs[Math.floor(hashI(x >> 1, y >> 1, 56) * 1.7 * V.wuchs.length + q * 2.4) % V.wuchs.length];
@@ -195,14 +205,65 @@ const kampfplatz = (art) => stoff('ub_kampf' + art, () => {
 const kampf = { hell: () => kampfplatz('hell'), gruen: () => kampfplatz('gruen'), tief: () => kampfplatz('tief') };
 { const alt = kampfHintergrund; kampfHintergrund = function (n) { const k = modus !== 'titel' && W ? W.karte : null; if (!TAUCHEN.nass(k)) return alt(n); const a = k.kampfplatz || (k.innen || k.blau >= 0.2 ? 'tief' : k.bio === 'ub_tang' ? 'gruen' : 'hell'); return (kampf[a] || kampf.hell)(); }; }
 
+
+// ===================================================================
+// DIE ZWÖLF SUMMMUSCHELN: Was oben keiner mehr summt, ist hinuntergesunken und summt hier weiter
+// ===================================================================
+const TONFARBE = ['#ff8aa8', '#ffa88a', '#ffc46c', '#ffe46c', '#d8f078', '#94e88c', '#74e4bc', '#74d8ec', '#8cb8ff', '#a89cff', '#cc94f8', '#f494dc'], tonFarbe = (m) => TONFARBE[((m % 12) + 12) % 12];
+const SUMM = [null,
+  { l: [67, 64, 62, 60], w: 0.7, t: 'Ein Wiegenlied. Die zweite Strophe fehlt. Da ist wohl schon jemand eingeschlafen.', f: 'lila' },
+  { l: [79, 76, 79, 76], w: 0.25, t: 'Die Klingel von einem Laden, der längst zu ist. Kundschaft!', f: 'gelb' },
+  { l: [74, 81, 74, 81], w: 0.3, t: 'Jemand pfeift nach einem Hund. Man hört ihn schon kommen.', f: 'orange' },
+  { l: [65, 69, 72, 70], w: 0.4, t: 'Zwei üben ein Lied. Sie hören beim selben falschen Ton auf und lachen.', f: 'rosa' },
+  { l: [84, 83, 86, 83], w: 0.12, t: 'Regen auf einem Blechdach. Hier unten klingt das fast frech.', f: 'blau' },
+  { l: [72, 72, 74, 79], w: 0.22, t: 'Ein Abzählreim. Beim letzten Wort rennen alle weg.', f: 'tuerkis' },
+  { l: [76, 74, 41, 74], w: 0.35, t: 'Jemand hustet. Genau in die leiseste Stelle.', f: 'creme' },
+  { l: [77, 76, 78, 76], w: 0.1, t: 'Beifall. Er wird nicht leiser. Er wartet auf etwas.', f: 'rot' },
+  { l: [70, 58, 70, 63], w: 0.2, t: 'Ein Topfdeckel klappert. Gleich gibt es Essen.', f: 'orange' },
+  { l: [62, 60, 62, 65], w: 0.6, t: 'Jemand übt, Entschuldigung zu sagen. Beim siebten Mal ist es gut.', f: 'blau' },
+  { l: [48, 60, 67, 72], w: 0.8, t: 'Lange nichts. Dann sagt einer: Ach, DU bist es.', f: 'lila' },
+  { l: [45, 52, 57, 52], w: 1.2, t: 'Ein Atemzug. Acht Sekunden. Noch einer.', f: 'tuerkis' } ];
+const summ = (nr, wach) => stoff('ub_summ' + nr + (wach ? 'w' : ''), () => {      // ein Horn mit Windungen, die Öffnung schaut nach vorn. Wer sie gehört hat, sieht sie von innen leuchten
+  const b = new Blatt(48, 44), P = KORALLE[SUMM[nr].f], I = wach ? P3('#a4583c', '#e08c44', '#ffc468', '#ffe8a4', '#fffbe0') : P3('#2c1c4c', '#4c2c6c', '#8c4c8c', '#d48cac', '#ffd4d0'); b.schatten(24, 39, 20, 4, 0.4);
+  const ax = -0.68, ay = 0.733, G = [0, 0.1, 0.22, 0.38, 0.6, 1.02];      // Achse von der Spitze (39, 4) nach unten links, G sind die Nähte der Windungen
+  b.form(0, 0, 48, 42, (x, y) => { const u = x + 0.5 - 39, v = y + 0.5 - 3, t = (u * ax + v * ay) / 37, q = u * ay - v * ax; let i = 0; const tt = t + (q > 0 ? -1 : 1) * 0.02 + q * 0.0045; while (i < 5 && tt >= G[i]) i++; if (!i || t < 0) return null; const e = (tt - G[i - 1]) / (G[i] - G[i - 1]), w = (1.6 + 15.4 * t ** 0.92) * (0.8 + 0.24 * Math.sin(Math.min(1, e * 1.15) * 3.14)) * (t > 0.9 ? Math.sqrt(Math.max(0, 1 - ((t - 0.9) / 0.15) ** 2)) : 1), a = q / w; if (Math.abs(a) > 1) return null;
+    return tonVon(P, 0.6 - a * 0.3 + (e < 0.16 ? -0.24 : e < 0.4 ? 0.14 : 0) - Math.max(0, e - 0.7) * 0.4 + (Math.sin(a * 9 + i) > 0.62 && e > 0.3 && e < 0.8 ? 0.13 : 0), x, y, 0.5); });
+  for (const [x, y, r] of [[36, 13, 1.2], [33, 20.5, 1.6], [27.5, 28.5, 2], [19.5, 11.5, 2.2]]) b.kugel(x, y, r, r, P, { v: 0.3, rausch: 0 });
+  b.form(2, 16, 34, 43, (x, y) => { const a = (x + 0.5 - 16.5) / 11.5, q = (y + 0.5 - 30) / 10.5, e = a * 0.8 + q * 0.6, f = -a * 0.6 + q * 0.8, d = Math.hypot(e, f * 1.4); if (d > 1) return null; return d > 0.76 ? P[d > 0.9 ? 3 : 5] : tonVon(I, wach ? 0.95 - d * 0.7 : 0.1 + d * 0.9 - q * 0.1, x, y, 0.5); });
+  b.rand(RAND(P)); return b.bild();
+});
+summ.zahl = () => { let n = 0; for (let i = 1; i < 13; i++) if (fl('ub_m' + i)) n++; return n; }; summ.war = (nr) => fl('ub_m' + nr); summ.farbe = tonFarbe; summ.liste = SUMM;
+// Noten, die aufsteigen. note(x, y, Ton, dx): Feld, dann schwebt eine bunte Blase mit einer Note darin nach oben. Für alle, die etwas klingen lassen
+const noteBild = (f) => stoff('ub_note' + f, () => { const m = mal(20, 20, 1); m.x.globalAlpha = 0.34; m.el(10, 10, 9, 9, f); m.x.globalAlpha = 1; m.el(8, 13, 2.8, 2.2, '#fffdf4'); m.re(10, 5, 1.6, 8, '#fffdf4'); m.re(11, 5, 4, 2, '#fffdf4'); m.re(13, 7, 2, 2, '#fffdf4'); m.x.strokeStyle = f; m.x.lineWidth = 1.4; m.x.beginPath(); m.x.arc(10, 10, 8.6, 0, 7); m.x.stroke(); m.re(5, 4, 3, 1, '#ffffff'); return m.c; });
+const note = (x, y, t, dx) => { if (!W) return; const L = W.dinge = (W.dinge || []).filter(d => !d.ubNote || bildNr - d.ubNote < 96), t0 = bildNr, b = noteBild(tonFarbe(t)), leer = leinen(1, 1), s = hashI(x + t, y, 3) * 6; L.push({ ubNote: t0, x: -1, y: -1, tief: 40, get px() { const q = bildNr - t0; return x * TS + (dx || 0) / 2 + Math.sin(q / 13 + s) * 2; }, py: y * TS, get hoch() { return 26 + (bildNr - t0) * 0.7; }, male: () => bildNr - t0 < 92 && (bildNr - t0 < 74 || bildNr & 2) ? b : leer }); };
+const summLicht = () => stoff('ub_summlicht', () => { const c = leinen(96, 80), X = c.getContext('2d'); X.setTransform(1, 0, 0, 0.8, 0, 0); const g = X.createRadialGradient(48, 50, 4, 48, 50, 46); g.addColorStop(0, 'rgba(255,240,180,0.55)'); g.addColorStop(0.5, 'rgba(255,214,170,0.2)'); g.addColorStop(1, 'rgba(255,200,170,0)'); X.fillStyle = g; X.fillRect(0, 0, 96, 100); return c; });
+function summSetzen(k) { const L = W.dinge = W.dinge || []; for (const [nr, x, y] of k.summ || []) { const D = { x: -1, y: -1, px: x * TS, py: y * TS }, leer = leinen(1, 1);
+  L.push(Object.assign({}, D, { tief: -3, hoch: -20, male: () => summ.war(nr) || TAUCHEN.atem() > 0.2 ? summLicht() : leer }));
+  L.push(Object.assign({}, D, { ubSumm: nr, tief: -1, get hoch() { return -3 + (summ.war(nr) ? 0 : Math.round(TAUCHEN.atem() * 3)); }, male: () => summ(nr, summ.war(nr)) }));
+  if (!summ.war(nr)) L.push(Object.assign({}, D, { tief: 3, get hoch() { return 30 + TAUCHEN.takt() * 90; }, get px() { return x * TS + Math.sin(TAUCHEN.takt() * 14) * 3; }, male: () => summ.war(nr) || TAUCHEN.takt() > 0.24 ? leer : noteBild(tonFarbe(SUMM[nr].l[0])) })); } }
+{ const alt = betreten; betreten = function (id, k) { alt(id, k); if (k.summ && k.summ.length) summSetzen(k); if (id === 'ub_stadt') { k.musikTag = k.musikTag || k.musik; k.musik = fl('ub_m_alle') && nacht() ? 'titel' : k.musikTag; } }; }      // wer alle zwölf kennt, hört nachts in Mittendrin sein eigenes Lied
+Object.assign(EREIGNIS, {
+  async ubSumm(x, y) {
+    const e = (W.karte.summ || []).find(q => q[1] === x && q[2] === y); if (!e) return; const nr = e[0], S = SUMM[nr], neu = !summ.war(nr); if (neu && !summ.zahl()) await sag('Eine Muschel. Du hältst das Ohr hin. Sie räuspert sich.');
+    for (const [i, t] of S.l.entries()) { ton(t, Math.max(0.2, S.w), 'sine', 0.12); note(x, y, t, (i - 1.5) * 16); await pause(Math.round(10 + S.w * 22)); } await pause(14); await sag(S.t); if (!neu) return;
+    SP.flags['ub_m' + nr] = 1; const n = summ.zahl(); if (n === 3) await sag('Drei Muscheln, drei fremde Lieder. Irgendwer muss wissen, wer die alle vergessen hat.');
+    if (n === 4) { gib('heiltee', 3); gib('goldsiegel', 1); await klaenge([67, 72, 76], 0.3, 'triangle', 8); await sag('Vier Muscheln. Aus der letzten kullern 3 Heiltee und ein Goldsiegel. Wer lange summt, sammelt an.'); }
+    if (n === 8) { gib('flutperle', 1); await klaenge([67, 72, 76, 79], 0.3, 'triangle', 8); await sag('Acht Muscheln. Diese hier hat beim Summen eine Flutperle gemacht. Aus Versehen, sagt sie.'); }
+    if (n === 12) { SP.flags.ub_m_alle = 1; gib('ub_kamm', 1); await klaenge([60, 64, 67, 72, 76, 79], 0.4, 'triangle', 9); await sag('Alle zwölf. Sie summen jetzt gleichzeitig, und es passt. Das hat sicher keiner geplant.'); await sag('Im Sand liegt ein Muschelkamm. Er ist noch warm vom Summen.'); await sag('Muschelkamm eingesteckt. Nachts soll man in Mittendrin jetzt etwas Neues hören.'); }
+  },
+});
+ITEMS.ub_kamm = { name: 'Muschelkamm', fach: 'besonderes', preis: 0, text: 'Zwölf Zinken, zwölf Töne. Kämmen kann man sich damit auch.' };
+DING_MALER.ub_kamm = (m) => { const P = ['#8c4a6c', '#c8789c', '#f4b0c0', '#ffe0dc']; for (let i = 0; i < 12; i++) m.re(4 + i * 2, 15, 1, 9 + Math.round(Math.sin(i / 11 * 3.14) * 5), i % 2 ? P[1] : P[2]); m.el(16, 12, 14, 8, P[0]); m.el(16, 11.4, 12.8, 7, P[1]); m.el(15, 10, 11, 5, P[2]); for (let i = -4; i < 5; i++) m.li(16, 17, 16 + i * 3, 6 + Math.abs(i), i % 2 ? P[3] : P[1]); m.re(2, 14, 28, 3, P[0]); m.re(3, 14, 26, 1, P[2]); m.el(16, 14.5, 2, 2, '#ffffff'); };
+
 STREU.unterblau = [0, 1, 2, 3, 4, 5, 6, 7].map(n => () => muschel(n));      // Kleines fürs Lagerbild
-Object.assign(UBMAL, { KORALLE, ARTEN, SAND, FELS, HALM, RASEN, DUNST, WASSER, koralle, tang, halme, wiege, muschel, riesenmuschel, fels, fischBild, fische, kopie, dunst, brocken, leiter, ganz, korn, abstand, lies, boden, teile, haus, umgebung, blick, kampf, karte: {}, fuge: 0, weich: (fn, x, y) => () => fn(wiege(x, y)) });
+Object.assign(UBMAL, { KORALLE, ARTEN, SAND, FELS, HALM, RASEN, DUNST, WASSER, koralle, tang, halme, streifen, wiege, muschel, riesenmuschel, summ, note, fels, fischBild, fische, kopie, dunst, brocken, leiter, ganz, korn, abstand, lies, boden, teile, haus, umgebung, blick, kampf, karte: {}, fuge: 0, weich: (fn, x, y) => () => fn(wiege(x, y)) });
 
 // ===================================================================
 // FARBEN FÜR DAS ÜBRIGE SPIEL: Rascheln im Gras, Karte, Zubehör
 // ===================================================================
 const MEER = { gras: ['#124048', '#1a5654', '#26705c', '#3a8c64', '#5caa6e'], hoch: ['#0e3c44', '#1a5c54', '#2c8260', '#52aa68', '#8ccc78'], wasser: ['#103c78', '#1c5c9c', '#2c84bc', '#54b4d4', '#a4e4e8'], erde: ['#8c98a4', '#aab0ac', '#c6c4b0', '#dcd4b4', '#ebe2c2'], holz: ['#3c3038', '#5c4844', '#806858', '#ac9074', '#d8c09c'], stein: ['#263668', '#384e80', '#506c96', '#7090ac', '#98b6c0'], platz: ['#8c98a4', '#aab0ac', '#c6c4b0', '#dcd4b4', '#ebe2c2'], aussen: '#1e68a0', weg: '#dcd4b4', weg2: '#c6c4b0' };
-for (const id of ['unterblau', 'ub_tang', 'ub_schiff', 'ub_stadt', 'ub_tief']) landBild(id, { bio: JSON.parse(JSON.stringify(MEER)), laub: HALM, hoch: (s) => stoff('ub_hoch' + (s & 7), () => { const c = leinen(38, 44); c.getContext('2d').drawImage(halme(s, 2), -3, -1); return c; }), stimmung: (...a) => TAUCHEN.stimmung(...a) });
+const HALME = { ub_wiese: P3('#1c4c5c', '#2c7478', '#4c9c88', '#84c494', '#c4e4a8', '#f6fad4', '#ffffff'), ub_tang: P3('#26380e', '#465812', '#707c1c', '#a4a430', '#d8cc58', '#fff2a4') };      // eigene Halme je Karte, sonst HALM
+for (const id of ['unterblau', 'ub_wiese', 'ub_tang', 'ub_schiff', 'ub_stadt', 'ub_tief']) landBild(id, { bio: JSON.parse(JSON.stringify(MEER)), laub: HALM, hoch: (s, v) => stoff('ub_hoch' + id + (s & 7) + (v ? 'v' : ''), () => { const c = leinen(38, 44); if (!v) c.getContext('2d').drawImage(streifen(s, 15, 3, HALME[id]), -7, 3); return c; }), stimmung: (...a) => TAUCHEN.stimmung(...a) });      // v: das Gras vor den Füßen steht hier schon als eigener Streifen vorn
 
 // ===================================================================
 // BUNTRIFF. Muster ist die Ankunftslichtung (5..11, 6..12): ein heller Sandplatz, das Riff steht rundum dicht, was groß ist, steht hinten
