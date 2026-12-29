@@ -443,5 +443,7 @@ function senta() {
 }
 HAUSGRUSS.rasthaus_ub = 'Willkommen Zur Luft. Betten, Suppe, Atem, alles da. Früher saß ich auf einem Felsen. Hier sind die Arbeitszeiten besser.';
 
+// Werkstücke, die auch die gemalte Fassung der Stadt braucht (js/08t_stadt.js)
+MITTEN.werk = { PFLASTER, BEETE, LATERNEN, stein(x, y, g, A) { A[0] = stein(x, y, g); A[1] = STEIN; A[2] = FUGE; }, leine, bruecke, krebs, pfosten, post, beetglocke, blase, grosseBlase, scheinBild, hub };
 Object.assign(MITTEN, { HAUS, F, laterne, stand, ton, dreh, kurve, auge, armlampe, polster, blatt, lauf, RAND, stand2, F1, grosseGlocke, kette, hausBild, HEIM, KLOPF, TAG, platz, leute, uhr });
 }
