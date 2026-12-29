@@ -82,7 +82,7 @@
       '###..........................u...###',
       '##.................#..............##',
       '###..............................###',
-      '###..........n...#.......#.......###',
+      '###............n.#.......#.......###',
       '###..#.........................#.###',
       '####................u...........####',
       '####...........#........A...#...####',
@@ -120,13 +120,13 @@
   parkKarten({
     // Tor bei (47, 16), Ankunft (46, 16). Beides ist mit dem Wartplatz verabredet und bleibt, wo es ist. ^ (24, 8) ist der Hochsitz, die anderen ^ sind Strohballen
     pk_heide: { titel: 'Kornmeer', bio: 'pk_heide', musik: 'sg_wald', sgHoechst: 36, z: HEIDE, wiese: hoch(HEIDE),
-      tore: [[47, 16, 'sg_platz', 1, 9]], stellen: [[12, 13], [25, 9], [34, 24]], hochsitz: [24, 8], ballen: ['22,7', '27,23', '36,28', '37,28'], taten: { '24,8': 'pkSitz', '34,27': 'sgBank', '35,27': 'sgBank', '11,16': 'sgBank' },
+      tore: [[47, 16, 'sg_platz', 1, 9]], stellen: [[12, 13], [25, 9], [34, 24]], hochsitz: [24, 8], schmuckdicht: 0.08, ballen: ['22,7', '27,23', '36,28', '37,28'], taten: { '24,8': 'pkSitz', '34,27': 'sgBank', '35,27': 'sgBank', '11,16': 'sgBank' },
       schilder: { '45,14': 'Kornmeer. Tiefe: bis zum Hut.' },
       items: [fund(5, 5, 'ernte_tomate', 2, 'heide1', 'Am Zaun liegen zwei Tolbeeren. Der Zaun hat aufgepasst, dass keine wegrollt.'), fund(27, 30, 'silbersiegel', 1, 'heide2', 'Unter der Hecke liegt ein Silbersiegel. Eine Maus hat darin ihr Gesicht betrachtet und es dann gelassen.'), fund(43, 29, 'ernte_kuerbis', 2, 'heide3', 'Zwei Brumbeeren in einem Strohhut. Der Hut brummt mit.')],
       figuren: [wer('pk_emmerich', 'Emmerich', 42, 15, 3), wer('pk_knud', 'Knud', 33, 26, 0)] },
     // Tor bei (35, 22), Ankunft (34, 22). Beides ist mit dem Wartplatz verabredet und bleibt, wo es ist. u ist hier immer ein Versteck, ^ Felskante, Findling, Stamm oder Schneemann
     pk_schnee: { titel: 'Spurenhang', bio: 'pk_schnee', musik: 'sg_wald', sgHoechst: 40, z: SCHNEE, wiese: hoch(SCHNEE),
-      tore: [[35, 22, 'sg_platz', 1, 20]], stellen: [[9, 14], [27, 24], [18, 38]], teich: [10, 9, 4.6, 2.5], stamm: [20, 36], schneemann: [26, 37], taten: { '24,25': 'sgBank', '13,10': 'sgBank', '26,37': 'pkSchneemann' },
+      tore: [[35, 22, 'sg_platz', 1, 20]], stellen: [[9, 14], [27, 24], [18, 38]], teich: [10, 9, 4.6, 2.5], keineBluete: true, schmuckdicht: 0.07, stamm: [20, 36], schneemann: [26, 37], taten: { '24,25': 'sgBank', '15,10': 'sgBank', '26,37': 'pkSchneemann' },
       schilder: { '33,21': 'Spurenhang. Bitte daneben treten.' },
       items: [fund(5, 6, 'ernte_moehre', 2, 'schnee1', 'Zwei Beeren, tiefgekühlt. Sie klackern in der Tasche wie Murmeln.'), fund(30, 39, 'heiltee', 2, 'schnee2', 'Zwei Becher Tee im Schnee. Innen heiß, außen beleidigt.'), fund(6, 36, 'silbersiegel', 1, 'schnee3', 'Ein Silbersiegel. Die Spur dorthin ist deine. Jetzt erst recht.')],
       figuren: [wer('pk_asta', 'Asta', 31, 21, 3), wer('pk_klaas', 'Klaas', 14, 25, 2), wer('pk_jorid', 'Jorid', 25, 37, 3)] },
