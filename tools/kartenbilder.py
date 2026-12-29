@@ -27,12 +27,13 @@ ORTE = """{
   russheim: [23.5, 5.5, 10], schwefelweg: [17, 13, 11], lavafurt: [18, 14, 13], obsidianfeld: [16.5, 17.5, 11], hammerglut: [22.5, 18, 13], glutpass: [17.5, 21, 12], krater1: [17, 12.5, 14],
   phoenixnest: [8.5, 6, 11], liegeriese: [22, 9, 15], treibwiese: [19, 15, 14], zungengrat: [19.5, 8, 13], wendelstein: [60, 10, 12], zwillingsschacht: [7.5, 15, 10], schneckenmoor: [18, 13, 12],
   quallenbucht: [16, 11, 13], horchbucht: [40, 5, 10], nesthof: [13.5, 5, 10], schonung: [17, 13, 15], stillwasser: [30, 12, 13], mooshang: [20, 4, 11], krater2: [16, 12, 13], krater3: [15, 12, 13],
-  krater4: [13, 9, 13], sg_platz: [22, 17, 15], pk_heide: [24, 9, 13], pk_schnee: [13, 8.5, 14], pk_kristall: [28, 9, 13], pk_lagune: [22.5, 15, 14], pk_wueste: [38.5, 18.5, 12], pk_vulkan: [35, 12, 10]
+  krater4: [13, 9, 13], sg_platz: [22, 17, 15], pk_heide: [24, 9, 13], pk_schnee: [13, 8.5, 14], pk_kristall: [28, 9, 13], pk_lagune: [22.5, 15, 14], pk_wueste: [38.5, 18.5, 12], pk_vulkan: [35, 12, 10],
+  ub_riff: [8.5, 9.5, 12], ub_wiese: [23, 12, 14], ub_tang: [18, 17, 14], ub_lausch: [8.5, 7, 13], ub_schiff: [20, 16, 14], ub_stadt: [26, 17, 16], ub_graben: [9.5, 18.5, 13], ub_grund: [17, 13, 14]
 }"""
-# Böden: Karte und Feldzeichen, aus deren ruhigsten Stellen ein nahtloses Stück gelegt wird. 'spiegel' nimmt ein einziges Stück und spiegelt es, für grobe Muster wie Wolken
+# Böden: Karte und Feldzeichen, aus deren ruhigsten Stellen ein nahtloses Stück gelegt wird. 'spiegel' nimmt ein einziges Stück und spiegelt es, für grobe Muster wie Wolken. 'blau' färbt es wie Wasser
 BODEN = """{
   gruen: ['farnpfad', '.'], moor: ['irrweg', '.'], stufen: ['terrassen', '.'], tief: ['tropfstein', '.'], kueste: ['fundhafen', '.'], heide: ['lerchenweg', '.'], frost: ['schneepass', '.'], sand: ['duenenweg', '.'], asche: ['schwefelweg', '.'], wiese: ['sg_platz', '.'],
-  wasser: ['inselkette', '~'], moorwasser: ['schilfsee', '~'], wolke: ['windgrat', '~', 'spiegel'], lava: ['lavafurt', '~'], tiefwasser: ['unterfluss', '~'], oase: ['siebenbrunn', '~'], moos: ['mooshang', '.']
+  wasser: ['inselkette', '~'], moorwasser: ['schilfsee', '~'], wolke: ['windgrat', '~', 'spiegel'], lava: ['lavafurt', '~'], tiefwasser: ['unterfluss', '~'], oase: ['siebenbrunn', '~'], moos: ['mooshang', '.'], riff: ['ub_wiese', ':', 'blau']
 }"""
 JS = r"""async ([ORTE, BODEN, GUETE, was, nur]) => {
   // Fester Ausgangszustand, damit die Nummern der Bäume und Häuser immer dieselben sind
@@ -45,16 +46,17 @@ JS = r"""async ([ORTE, BODEN, GUETE, was, nur]) => {
     for (let i = 0; i < L.length; i++) {
       const k = KARTEN[L[i]]; let q = Q[L[i]]; if (!q) { q = [k.w / 2, k.h / 2, Math.min(14, k.w)]; A.sagt.push('Kein Ausschnitt für ' + L[i] + ', es ist die Mitte der Karte.'); }
       const vw = Math.min(q[2], k.w) * 32, vh = Math.round(vw * .75), kx = Math.max(0, Math.min(k.w * 32 - vw, Math.round(q[0] * 32 - vw / 2))), ky = k.h * 32 < vh ? 0 : Math.max(0, Math.min(k.h * 32 - vh, Math.round(q[1] * 32 - vh / 2)));
-      const m = C(vw, vh), y = m.getContext('2d'); y.imageSmoothingEnabled = false; zeichneKarte(y, k, kx, ky, vw, vh, 20, [], 0); x.drawImage(m, i % 4 * 240, Math.floor(i / 4) * 180, 240, 180); await raeume(k);
+      const m = C(vw, vh), y = m.getContext('2d'); y.imageSmoothingEnabled = false; y.fillStyle = '#081024'; y.fillRect(0, 0, vw, vh); zeichneKarte(y, k, kx, ky, vw, vh, 20, [], 0); x.drawImage(m, i % 4 * 240, Math.floor(i / 4) * 180, 240, 180); await raeume(k);
     } A.dateien[e.datei] = bogen.toDataURL('image/webp', GUETE.orte);
   }
   // Mehrere Bilder in einen Bogen legen, hohe zuerst
   const packe = (L, art) => { L.sort((a, b) => b[2] - a[2]); let x0 = 0, y0 = 0, h = 0; for (const e of L) { if (x0 + e[1] > 1024) { x0 = 0; y0 += h + 2; h = 0; } A[art][e[3]] = [x0, y0, e[1], e[2]]; x0 += e[1] + 2; h = Math.max(h, e[2]); } const c = C(1024, y0 + h), x = fein(c); for (const e of L) x.drawImage(e[0], ...A[art][e[3]]); A.dateien[art] = c.toDataURL('image/webp', GUETE[art]); };
   if (was.includes('zeug')) {                          // Bäume, Häuser, Schiff: „farnpfad0“ ist das erste der verschiedenen Dinge auf der Karte farnpfad
-    const gross = new Set(Object.values(LAND).flatMap(e => e.w.map(q => q[0]))), alle = new Set([...gross, ...ALLES.flatMap(e => (e.b || []).concat(e.drin || [])), 'aschenstrand35']), je = {}, L = []; for (const k of alle) { let n = k.length - 1; while (/\d/.test(k[n - 1]) && !KARTEN[k.slice(0, n)]) n--; const id = k.slice(0, n); if (!KARTEN[id]) { A.sagt.push('Keine Karte zu ' + k); continue; } (je[id] = je[id] || []).push(+k.slice(n)); }
-    for (const id in je) { const D = [...new Set(kartenTeile(KARTEN[id]).dinge.map(d => d.b).filter(b => b instanceof HTMLCanvasElement))]; for (const n of je[id]) { const b = D[n], k = id + n; if (!b) { A.sagt.push('Gibt es nicht: ' + k); continue; } const f = Math.min(1, (gross.has(k) ? 190 : 120) / b.height), c = C(b.width * f, b.height * f), x = fein(c); x.drawImage(b, 0, 0, c.width, c.height); L.push([c, c.width, c.height, k]);
+    const QUELLE = { korallen: () => UBMAL.landBaeume() };      // Bäume, die auf keiner Karte in fester Reihenfolge stehen
+    const gross = new Set(Object.values(LAND).flatMap(e => e.w.map(q => q[0]))), alle = new Set([...gross, ...ALLES.flatMap(e => (e.b || []).concat(e.drin || [])), 'aschenstrand35']), je = {}, L = []; for (const k of alle) { let n = k.length - 1; while (/\d/.test(k[n - 1]) && !KARTEN[k.slice(0, n)]) n--; const id = k.slice(0, n); if (!KARTEN[id] && !QUELLE[id]) { A.sagt.push('Keine Karte zu ' + k); continue; } (je[id] = je[id] || []).push(+k.slice(n)); }
+    for (const id in je) { const D = QUELLE[id] ? QUELLE[id]() : [...new Set(kartenTeile(KARTEN[id]).dinge.map(d => d.b).filter(b => b instanceof HTMLCanvasElement))]; for (const n of je[id]) { const b = D[n], k = id + n; if (!b) { A.sagt.push('Gibt es nicht: ' + k); continue; } const f = Math.min(1, (gross.has(k) ? 190 : 120) / b.height), c = C(b.width * f, b.height * f), x = fein(c); x.drawImage(b, 0, 0, c.width, c.height); L.push([c, c.width, c.height, k]);
         // Sieht das Bild noch aus wie im alten Bogen? Sonst hat sich auf der Karte die Reihenfolge geändert
-        const alt = KS.teilBild(k); if (alt) { const p = C(24, 24), q = C(24, 24), P = fein(p), R = fein(q); P.drawImage(c, 0, 0, 24, 24); R.drawImage(alt, 0, 0, 24, 24); const a = P.getImageData(0, 0, 24, 24).data, d = R.getImageData(0, 0, 24, 24).data; let s = 0; for (let i = 0; i < a.length; i++) s += Math.abs(a[i] - d[i]) / a.length; if (s > 14) A.sagt.push('Sieht anders aus als bisher, bitte ansehen: ' + k); } } await raeume(KARTEN[id]); }
+        const alt = KS.teilBild(k); if (alt) { const p = C(24, 24), q = C(24, 24), P = fein(p), R = fein(q); P.drawImage(c, 0, 0, 24, 24); R.drawImage(alt, 0, 0, 24, 24); const a = P.getImageData(0, 0, 24, 24).data, d = R.getImageData(0, 0, 24, 24).data; let s = 0; for (let i = 0; i < a.length; i++) s += Math.abs(a[i] - d[i]) / a.length; if (s > 14) A.sagt.push('Sieht anders aus als bisher, bitte ansehen: ' + k); } } if (KARTEN[id]) await raeume(KARTEN[id]); }
     packe(L, 'zeug');
   }
   if (was.includes('boden')) {
@@ -69,6 +71,7 @@ JS = r"""async ([ORTE, BODEN, GUETE, was, nur]) => {
           const f = gut[Math.floor(hashI(t, 1, 7) * gut.length)], R = 15, cx = f.x * 32 + 16, cy = f.y * 32 + 16, ox = Math.floor(hashI(t, 2, 7) * N), oy = Math.floor(hashI(t, 3, 7) * N), erst = t < 200;
           for (let v = -R; v <= R; v++) for (let u = -R; u <= R; u++) { const e = Math.hypot(u, v) / R; if (e > 1) continue; const p = ((cy + v) * b.width + cx + u) * 4, q = (((oy + v + N) % N) * N + (ox + u + N) % N) * 4, s = !d[q + 3] ? 1 : Math.min(1, (1 - e) * 2.4); for (let g = 0; g < 3; g++) d[q + g] = d[q + g] * (1 - s) + a[p + g] * s; d[q + 3] = 255; } }
         for (let i = 0; i < d.length; i += 4) if (!d[i + 3]) { d[i] = M[0]; d[i + 1] = M[1]; d[i + 2] = M[2]; d[i + 3] = 255; } x.putImageData(im, 0, 0); }
+      if (art === 'blau') { x.setTransform(1, 0, 0, 1, 0, 0); x.globalCompositeOperation = 'multiply'; x.fillStyle = 'rgb(112,188,250)'; x.fillRect(0, 0, N, N); }      // der Boden liegt unter Wasser
       L.push([c, n]); await raeume(k);
     }
     // Rundherum 8 Punkte vom gegenüberliegenden Rand: So drückt WebP keine Fuge in den Rand des Musters

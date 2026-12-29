@@ -10,7 +10,7 @@ function kurzmeldung(text) { W.meldung = { text, t: 200 }; }        // Zeile am 
 function staub(x, y, n, farben, hub) {               // x, y in Feldern
   if (!W.blaetter) W.blaetter = []; for (let i = 0; i < n; i++) W.blaetter.push({ x: x * K2 + 6 + Math.random() * 20, y: y * K2 + 14 + Math.random() * 14, vx: (Math.random() - 0.5) * 2.4, vy: -(hub || 0.6) - Math.random() * 0.9, t: 16 + Math.random() * 16, c: farben[i % farben.length] });
 }
-const NEULAND = ['heide', 'frost', 'sand', 'asche'];     // region der vier Laender
+const NEULAND = ['heide', 'frost', 'sand', 'asche', 'unterblau'];     // region der vier Laender und der Unterwasserwelt
 const wegHier = (k, x, y) => (k.wege || []).find(w => w.x === x && w.y === y && !SP.flags[w.flag]);
 
 // ---------- Felsbloecke und Steilwaende (k.wege): fest, bis die Wegkunst sie oeffnet, danach fuer immer frei ----------

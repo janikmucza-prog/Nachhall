@@ -1,7 +1,7 @@
 'use strict';
 // ===================================================================
 // NACHHALL  -  Revanchen gegen Hüter, Meister und Trainer
-// Wer einmal verloren hat, übt. Alle neun Hüter und die vier Meister wollen noch dreimal, jedes Mal klüger. Auf den Wegen
+// Wer einmal verloren hat, übt. Alle Hüter und die vier Meister wollen noch dreimal, jedes Mal klüger. Auf den Wegen
 // wollen jeden Spieltag ein paar Leute noch einmal. Niemand springt einen an: Man geht hin, sie fragen, man darf Nein sagen.
 // Alles hängt um das Vorhandene herum (ansprechen, weltSchritt, zeichneStimmung). Kein altes Gespräch geht verloren.
 // Gespeichert wird nur SP.revanche: { s: Stufe je Hüter, t: Zeitpunkt, lv: letztes Level, tr: Siege je Trainer,
@@ -14,7 +14,8 @@ const revanche = {};
   const jetzt = () => { const b = BEET.stand(); return b.uhr + Math.max(0, SP.zeit - b.sah); };      // die Uhr der Beete, bis zu diesem Augenblick gerechnet
 
   // ===================================================================
-  // DIE DREIZEHN. rang: an welcher Stelle der Geschichte man ihnen üblicherweise begegnet
+  // DIE DREIZEHN und Marianne vom Meeresgrund. rang: an welcher Stelle der Geschichte man ihnen üblicherweise begegnet
+  // spaet: kam nach dem Gruppenbild dazu. Zählt bei den Andenken mit, aber das Bild zu Hause wartet nicht darauf
   // team: [Name, Abstand zum Level der Runde, Kniffe (feste Attacken)]. Den Rest der vier Attacken wählt attacken() aus
   // ===================================================================
   const HUETER = {
@@ -173,6 +174,18 @@ const revanche = {};
         { will: ['Ich war vierzig Jahre leise, damit nichts aufwacht. Jetzt ist alles wach. Und es ist schön.', 'Heute habe ich jemanden dabei, der trommelt.'], frage: 'Machen wir Krach?', vor: ['EINS! ZWEI! DREI! VIER!'],
           nach: ['Meine Ohren pfeifen. Ist das normal? Es ist wunderbar.', 'Das ist mein Radiergummi. Er war für die letzte Seite gedacht. Ich habe ihn nie benutzt. Pass auf, dass es so bleibt.'], team: [['Frosthauch', -1, 'frost_14'], ['Bumm', 0, 'schall_14'], ['Grauwelp', 0], ['Pirsch', 0, 'schatten_15'], ['Buh', 0, 'schatten_14'], ['Stillmar', 1, 'schatten_19 traum_14']] }],
       verloren: ['Du bist ganz still. Das kenne ich. Das geht vorbei. Ich bleibe so lange sitzen.'], rueck: 'ICH WAR HIER.',
+    },
+    marianne: {                                      // nach jedem Satz eine Pause, weil sie das Echo abwartet
+      wer: 'Marianne', name: 'Hüterin Marianne Graben', look: 'marianne', flag: 'zeichen_blau', fn: 'hgMarianne', ort: 'Mittendrin', typ: 'flut', rang: 11, basis: 44, geld: 4300, lehre: 'schall_18', lohn: [['flutperle', 1], ['goldsiegel', 3]], spaet: true,
+      ding: ['Glöckchen', 'Läutet nur, wenn man nicht hinhört.'],
+      stufen: [
+        { will: ['Ach. Da bist du wieder. … Ich habe dich schon gestern gehört. Hier unten dauert das ein bisschen.'], frage: 'Magst du noch einmal? … Ich habe Zeit. Die Glocke auch.', vor: ['Schön. … Wer zuerst nach oben treibt, hat verloren.'],
+          nach: ['Verloren. … Verloren. … Das zweite war das Echo. Ich verliere hier immer doppelt.'], team: [['Plustrich', -1], ['Kräusel', -1, 'flut_14'], ['Fransolin', 0], ['Tiefglimm', 0], ['Nachhorn', 1, 'schall_14']] },
+        { will: ['Ich habe einen neuen Anzug. … Auch mit Blumen. Aber es sind andere Blumen.'], frage: 'Wollen wir ihn einweihen? … Er ist noch ganz trocken.', vor: ['Ganz in Ruhe. … Auf die Plätze. … Entschuldige, das Echo ist noch nicht fertig.'],
+          nach: ['Da ist eine Naht aufgegangen. … Macht nichts. Die Blumen wollten sowieso gegossen werden.', 'Jemand aus deinem Team soll einen Ton mitnehmen. … Davon wachen sogar die auf, die gar nicht geschlafen haben.'], team: [['Plustrich', -1, 'moder_14'], ['Prustel', -1, 'sturm_14'], ['Fransolin', 0, 'ranke_14'], ['Tiefglimm', 0], ['Nixengeist', 0], ['Nachhorn', 1, 'schall_14 flut_14']] },
+        { will: ['Ich wollte damals nur kurz nachsehen, wer hier läutet. … Das ist jetzt sechzig Jahre her.', 'Heute hat sie geläutet, kurz bevor du kamst. … Das macht sie sonst nur bei mir.'], frage: 'Bleibst du noch auf einen Kampf?', vor: ['Dann hol tief Luft. … Noch tiefer. … So ist es schön.'],
+          nach: ['Das war tief. … Und mit tief kenne ich mich aus.', 'Nimm das Glöckchen. … Es läutet nur, wenn man nicht hinhört. Beweisen kannst du das also nie.'], team: [['Plustrich', -1, 'moder_14'], ['Prustel', -1, 'sturm_14'], ['Lauschel', 0, 'schall_14'], ['Fransolin', 0, 'ranke_14'], ['Nixengeist', 0], ['Nachhorn', 1, 'flut_20 schall_14']] }],
+      verloren: ['Bleib ruhig liegen. … Hier unten fällt man sehr langsam. Das ist das Nette daran.'], rueck: 'Setz dich auf die Luft. Sie hält.',
     },
   };
   const H_IDS = Object.keys(HUETER), VON_FN = {}; for (const h of H_IDS) VON_FN[HUETER[h].fn] = h;
@@ -375,6 +388,20 @@ const revanche = {};
     schicht_kalle: ['Fünf Tonnen heute! Und dazu habe ich die ganze Zeit an dich gedacht. Nicht böse gemeint. Schaufel weg, Ärmel hoch!', 'Wenn ich so gut kämpfen würde wie schippen, lägst du jetzt im Keller.'],
     schicht_fritz: ['Ich habe die Naht verstärkt. Dreifach. Mit Schleifchen. Diesmal hält sie!', 'Gerissen. Am Schleifchen. Willst du Kuchen? Der ist innen auch Kohle.'],
     schicht_nele: ['Du bist wieder da! Mit HUT! Ich habe extra eine Seite für dich freigehalten. Los, die füllen wir!', 'Seite voll. Ich schreibe jetzt am Rand weiter. Du bist mein bestes Kapitel.'],
+    // Unterblau
+    ub_gunnar: ['Ich habe nachgezählt. Ich bin seit drei Fischen hier unten. Einer davon war allerdings zweimal da.', 'Der Fisch sagt, es waren vier. Dann fange ich noch einmal von vorn an.'],
+    ub_rosamunde: ['Gestern hat die Orgel MEIN Lied gespielt! Falsch, aber mit so viel Gefühl. Heute bist du das Vorprogramm.', 'Zugabe! Ach nein. Dann verliere ich ja noch einmal.'],
+    ub_fiete: ['Inzwischen lässt der Rochen MICH steigen. Wir wechseln uns ab. Schnell, ich bin gerade unten!', 'Angebissen. Also ich. So war das mit dem Köder nicht gemeint.'],
+    ub_tamsen: ['Ich mähe jetzt mit der Welle zusammen. Sie legt alles hin, und ich schaue, als wäre ich das gewesen.', 'Haltung! Auch im Liegen. Gerade im Liegen.'],
+    ub_wencke: ['Mein neuer Vorhang geht auf, wenn man ihn höflich bittet. Er hört nur sehr schlecht. Machen wir Krach!', 'Vorhang zu. Das war nicht ich. Das macht er immer an den traurigen Stellen.'],
+    ub_nuschel: ['Mhm hm mhmhm! Verzeihung. Da war noch Seegras. Ich sagte: Heute gewinne ich, und zwar DEUTLICH!', 'Hmpf. Das hast du jetzt sicher verstanden.'],
+    ub_sprotte: ['Schirm Nummer achtzehn! Heute hat es fast geregnet. Es war dann ein Krake. Kämpfen wir, bis er weg ist!', 'Jetzt bin ich nass. Das zählt nicht, sagt der Krake.'],
+    ub_ragnar: ['ICH HABE IMMER NOCH KEINE ANGST! Ich stehe rein zufällig neben der einzigen Lampe! KAMPF!', 'Verloren. Bleibst du noch kurz da? Nicht wegen mir. Wegen der Lampe.'],
+    ub_merle: ['Pst. Der kleine Fisch von neulich ist gewachsen. Er steht genau hinter dir. Nicht umdrehen, kämpfen!', 'Er wollte nur wissen, wie es ausgeht. Jetzt weiß er es. Er ist auf deiner Seite.'],
+    hg_ebba: ['Heute Nacht waren es im Traum VIERZEHN Schritte. Ich bin schreiend aufgewacht. Lenk mich bitte ab!', 'Dreizehn Atemzüge hat das gedauert. Ich habe mitgezählt. Vielleicht war das der Fehler.'],
+    hg_hein: ['Ich habe heute schon jemanden angesprochen! Es war eine Muschel. Du wärst Nummer zwei. Noch mal?', 'Zwei Gespräche an einem Tag. Ich muss mich kurz setzen.'],
+    hg_antje: ['Pssst. Die Große hat gestern etwas gesagt. Ich glaube, es war „Bong“. Kämpfen wir leise?', 'Hast du gehört? „Bong.“ Das galt dir. So freundlich ist sie zu mir nie.'],
+    ub_silja: ['Eine Laterne geht immer aus, sobald ich hinschaue. Also schaue ich jetzt dich an. Los!', 'Sie ist an! Sie war die ganze Zeit an! Das müssen wir öfter machen.'],
   };
 
   // ===================================================================
@@ -392,7 +419,7 @@ const revanche = {};
     if (n < 2 && weit() < Math.min(12, H.rang + [2, 5][n])) return 'weg'; return r.t[h] === undefined || jetzt() - r.t[h] < TAG ? 'zeit' : '';
   }
   const schnitt = () => { const L = SP.team.map(k => k.lv).sort((a, b) => b - a).slice(0, 3); return Math.floor(L.reduce((s, v) => s + v, 0) / Math.max(1, L.length)); };
-  const PLUS = { wege: 0, imme: [1, 1, -1], berta: [1, -1, -6], rohrbert: [3, 0, 2], wieke: [2, 0, -3], grautvornix: [4, 1, 1], granita: [2, 6, -1], zapf: [-1, -3, -3], resa: [0, -3, -4], vera: [3, -1, -6], lotte: [-1, -4, -4], spieglinde: [-1, -2, -5], fay: [4, -5, -3], saeusel: [5, 3, 1] }; // Abstand zum Team des Spielers, ausgemessen auf 60 bis 80 Prozent;
+  const PLUS = { wege: 0, imme: [1, 1, -1], berta: [1, -1, -6], rohrbert: [3, 0, 2], wieke: [2, 0, -3], grautvornix: [4, 1, 1], granita: [2, 6, -1], zapf: [-1, -3, -3], resa: [0, -3, -4], vera: [3, -1, -6], lotte: [-1, -4, -4], spieglinde: [-1, -2, -5], fay: [4, -5, -3], saeusel: [5, 3, 1], marianne: [1, 1, 2] }; // Abstand zum Team des Spielers, ausgemessen auf 60 bis 80 Prozent;
   const klein = () => Math.round(schnitt() * ([0, 0.1, 0.08, 0.06][SP.team.length] || 0));                   // wer nur mit drei oder weniger kommt, wird etwas geschont
   function rundenLevel(h, n) { const H = HUETER[h], alt = stand().lv[h] || H.basis; return Math.max(2, Math.min(97, Math.max(alt + 1, Math.max(H.basis + [1, 2, 3][n], schnitt() + ((PLUS[h] || [])[n] || 0)) - klein()))); }
 
@@ -478,8 +505,8 @@ const revanche = {};
     if (n === 0) { await klaenge([72, 76, 79], 0.2, 'triangle', 6); await sag('Du bekommst ' + H.lohn.map(([it, z]) => mengeText(it, z)).join(' und ') + '.'); }
     else if (n === 1) await lehren(h);
     else {
-      await dingZeigen(h); const alle = H_IDS.filter(q => stufe(q) >= 3).length; await sag(H.ding[0] + ' liegt jetzt in deiner Truhe, dazu 3 Goldsiegel im Beutel. ' + (alle < 13 ? alle + ' von 13 Andenken.' : 'Das waren alle dreizehn.'));
-      if (alle >= 13 && !r.bild) await rede('Geh bei Gelegenheit einmal nach Hause. Da war heute etwas los. Mehr verrate ich nicht.', H.wer);
+      await dingZeigen(h); const alle = H_IDS.filter(q => stufe(q) >= 3).length; await sag(H.ding[0] + ' liegt jetzt in deiner Truhe, dazu 3 Goldsiegel im Beutel. ' + (alle < H_IDS.length ? alle + ' von ' + H_IDS.length + ' Andenken.' : 'Das waren alle vierzehn.'));
+      if (alleDrei() && !r.bild) await rede('Geh bei Gelegenheit einmal nach Hause. Da war heute etwas los. Mehr verrate ich nicht.', H.wer);
     }
   }
   const MEHR = { silbersiegel: 'Silbersiegel', goldsiegel: 'Goldsiegel', heiltee: 'Heiltees', kraeutersud: 'Kräutersude', starksud: 'Starke Sude', klartee: 'Klartees', weckwurz: 'Weckwurzen' };
@@ -488,7 +515,7 @@ const revanche = {};
   const passt = (k, A) => WESEN[k.nr].t1 === A.typ || WESEN[k.nr].t2 === A.typ;
   async function lehren(h) {
     const H = HUETER[h], id = H.lehre, A = ATTACKEN[id], r = stand(), offen = () => SP.team.some(k => passt(k, A) && !bekannteAttacken(k).includes(id)); r.lehrTag = Object.assign({}, r.lehrTag, { [h]: tag() });
-    await sag(H.wer + ' zeigt dir ' + A.name + '. ' + TYP_NAME[A.typ] + ', Stärke ' + A.staerke + '. Lernen kann das eine Kreatur vom Typ ' + TYP_NAME[A.typ] + '.');
+    await sag(H.wer + ' zeigt dir ' + A.name + '. ' + TYP_NAME[A.typ] + (A.staerke ? ', Stärke ' + A.staerke : ', tut niemandem weh und dem ganzen Team gut') + '. Lernen kann das eine Kreatur vom Typ ' + TYP_NAME[A.typ] + '.');
     if (!offen()) return sag('Gerade passt niemand aus deinem Team dazu. Das Angebot bleibt stehen. Komm einfach mit jemandem vom Typ ' + TYP_NAME[A.typ] + ' wieder.');
     for (; ;) {
       const i = await teamListe({ titel: 'Wer lernt ' + A.name + '?', start: SP.team.findIndex(k => passt(k, A) && !bekannteAttacken(k).includes(id)) }); if (i < 0) { if (await frage('Lieber ein andermal?')) return sag('Gut. Das Angebot bleibt stehen.'); continue; } const k = SP.team[i];
@@ -547,7 +574,7 @@ const revanche = {};
   }; zeichneStimmung = neu(alt); }
 
   // ===================================================================
-  // DREIZEHN ANDENKEN, jedes ein kleines Bild (44 mal 44 feine Punkte)
+  // VIERZEHN ANDENKEN, jedes ein kleines Bild (44 mal 44 feine Punkte)
   // ===================================================================
   const DING = {
     imme(m) { m.re(7, 8, 30, 28, '#c89a5a'); m.re(8, 9, 28, 26, '#f4e6c4'); for (let i = 0; i < 28; i += 3) { m.re(8 + i, 6, 1, 3, '#e8d4a4'); m.re(8 + i, 35, 1, 3, '#e8d4a4'); } const Z = (y, c, n) => { for (let x = 11; x < 11 + n; x += 3) { m.px(x, y, c); m.px(x + 1, y + 1, c); m.px(x + 2, y, c); m.px(x, y + 1, c); } }; Z(13, '#4a8a4a', 21); Z(18, '#c89020', 18); Z(23, '#b83a34', 21); m.re(11, 30, 21, 1, '#e0cda0'); m.el(30, 30, 3, 2.4, '#e8b030'); m.re(29, 28, 1, 5, '#4a3018'); m.re(31, 28, 1, 5, '#4a3018'); m.el(29, 27, 2, 1.4, '#d8ecf4'); },
@@ -563,6 +590,13 @@ const revanche = {};
     spieglinde(m) { m.re(20, 28, 5, 13, '#8a4a58'); m.re(21, 28, 2, 13, '#e08a88'); m.el(22, 41, 4, 2.4, '#d8a038'); m.el(22, 17, 14.4, 14.4, '#8a5a18'); m.el(22, 16.6, 13.4, 13.4, '#ecb850'); m.el(21, 15, 11.4, 11, '#fce49a'); m.el(22, 17, 10.6, 10.6, '#7ab4cc'); m.el(21.6, 16.4, 9.8, 9.6, '#c0e4ec'); vieleck(m, [[15, 20], [24, 8], [28, 10], [18, 24]], '#f0fcff'); for (const [x, y] of [[21, 1], [6, 15], [36, 15]]) m.el(x + 0.5, y + 2, 2.4, 2.4, '#d85a6a'); },
     fay(m) { vieleck(m, [[9, 5], [35, 8], [33, 40], [7, 37]], '#c89858'); vieleck(m, [[10, 6], [34, 9], [32, 39], [8, 36]], '#f6e4bc'); vieleck(m, [[10, 6], [34, 9], [33, 15], [10, 12]], '#c8503a'); for (let i = 0; i < 5; i++) { m.li(12, 17 + i * 4, 31, 19 + i * 4, '#c8ac7c'); if (i < 4) for (const x of [13, 18, 23]) m.re(x + 1, 15 + i * 4, 3, 1, '#5a4638'); } m.el(25, 32, 6, 4, '#3a8a52'); m.el(25, 32, 4.8, 2.9, '#f6e4bc'); m.re(22, 31, 6, 2, '#3a8a52'); m.el(21, 9, 1.8, 1.8, '#5a2418'); },
     saeusel(m) { vieleck(m, [[5, 24], [26, 9], [40, 19], [40, 26], [19, 41], [5, 31]], '#a85068'); vieleck(m, [[5, 24], [26, 9], [40, 19], [19, 34]], '#f4b8c0'); vieleck(m, [[5, 24], [19, 34], [19, 40], [5, 30]], '#d87e90'); vieleck(m, [[40, 19], [40, 25], [19, 40], [19, 34]], '#e498a4'); vieleck(m, [[14, 17.6], [26, 9], [40, 19], [28, 27.6]], '#5a78a8'); vieleck(m, [[28, 27.6], [40, 19], [40, 25], [28, 33.6]], '#40588a'); vieleck(m, [[22, 15], [30, 20], [27, 22], [19, 17]], '#dfe8f4'); m.li(10, 24, 18, 18.6, '#fcd8dc'); },
+    marianne(m) {                                    // ein Glöckchen mit Blumen wie auf ihrem Anzug. Der Klöppel ist eine Perle, und eine Luftblase wohnt darunter
+      for (let a = 0; a < 6.3; a += 0.06) { m.px(22 + Math.cos(a) * 4, 6 + Math.sin(a) * 3.4, '#8a5a18'); m.px(22 + Math.cos(a) * 3.2, 6 + Math.sin(a) * 2.6, '#f0c050'); } m.re(20, 9, 5, 3, '#a87020');
+      for (let y = 11; y < 32; y++) { const t = (y - 11) / 21, b = 5 + Math.sin(Math.min(1, t * 1.7) * 1.57) * 5.4 + Math.pow(t, 5) * 6; m.re(Math.round(22 - b), y, Math.round(b * 2), 1, '#a87020'); m.re(Math.round(22 - b) + 1, y, Math.round(b * 2) - 2, 1, t > 0.86 ? '#d8a038' : '#ecb850'); m.re(Math.round(22 - b * 0.72), y, Math.max(2, Math.round(b * 0.42)), 1, '#fce49a'); m.re(Math.round(22 + b * 0.5), y, Math.max(1, Math.round(b * 0.42)), 1, '#d09030'); }
+      m.el(22, 32, 15.6, 2.8, '#8a5418'); m.el(22, 32, 13, 1.8, '#4a2c18'); m.el(22, 35.4, 3.4, 3.2, '#a8b4c8'); m.el(21.8, 35, 2.8, 2.6, '#f0f4fc'); m.px(20.6, 33.8, '#ffffff');
+      for (const [x, y, c] of [[16, 24, '#e0607a'], [27, 20, '#4a90c8'], [23, 27, '#ffffff'], [19, 16, '#ffffff']]) { for (const [p, q] of [[0, -2], [2, 0], [0, 2], [-2, 0]]) m.el(x + p, y + q, 1.4, 1.4, c); m.el(x, y, 1, 1, '#c87820'); }
+      m.el(36, 38, 3.6, 3.6, '#7ab8d8'); m.el(36, 38, 2.7, 2.7, '#d4f0fa'); m.re(34, 36, 2, 1, '#ffffff'); m.el(8, 37, 2.4, 2.4, '#7ab8d8'); m.el(8, 37, 1.5, 1.5, '#e4f8fe');
+    },
   };
   const dingBildR = (h) => stoff('rev_ding_' + h, () => { const m = mal(44, 44, 5); DING[h](m); return umriss(m.c, '#2a1810'); });
   function dingZeigen(h) { const H = HUETER[h]; let t = 0; for (const [i, n] of [72, 76, 79, 84].entries()) setTimeout(() => ton(n, 0.3, 'triangle', 0.07), i * 110); return fenster({ merk: 'andenken', zeichne() { t++; const q = Math.min(1, t / 14), a = 1 - Math.pow(1 - q, 3); ctx.fillStyle = 'rgba(40,24,18,' + (0.45 * a).toFixed(2) + ')'; ctx.fillRect(0, 0, 240, 160); ctx.save(); ctx.translate(0, (1 - a) * 30); ctx.globalAlpha = a; mb(pergament(292, 190, 61), 47, 29); for (let i = 0; i < 10; i++) { const w = i * 0.628 + bildNr / 160; ctx.fillStyle = 'rgba(255,214,110,0.22)'; ctx.beginPath(); ctx.moveTo(120, 62); ctx.lineTo(120 + Math.cos(w) * 34, 62 + Math.sin(w) * 26); ctx.lineTo(120 + Math.cos(w + 0.26) * 34, 62 + Math.sin(w + 0.26) * 26); ctx.fill(); } ctx.drawImage(dingBildR(h), 98, 39 + Math.sin(bildNr / 24) * 1.2, 44, 44); tx(H.ding[0], 120, 89, { a: 'center', g: 8, fett: true, c: TINTE }); umbruch(H.ding[1], 126, 7).slice(0, 2).forEach((z, i) => tx(z, 120, 99 + i * 8, { a: 'center', g: 7, c: TINTE2 })); ctx.restore(); }, tipp() { if (t > 20) { klick(); this.fertig(); } }, taste(k) { if (t > 20 && (k === 'a' || k === 'b')) { klick(); this.fertig(); } } }); }
@@ -570,7 +604,7 @@ const revanche = {};
   // ===================================================================
   // DER ABSCHLUSS: Besuch zu Hause und ein Bild an der Wand
   // ===================================================================
-  const BILD_FELD = ['5,0'], alleDrei = () => H_IDS.every(h => stufe(h) >= 3), bildReif = () => !!SP.revanche && !SP.revanche.bild && alleDrei(), bildHaengt = () => W.karte.id === 'haus_spieler' && !!(SP.revanche && SP.revanche.bild);
+  const BILD_FELD = ['5,0'], alleDrei = () => H_IDS.every(h => HUETER[h].spaet || stufe(h) >= 3), rueckseite = () => H_IDS.filter(h => !HUETER[h].spaet || stufe(h) >= 3), bildReif = () => !!SP.revanche && !SP.revanche.bild && alleDrei(), bildHaengt = () => W.karte.id === 'haus_spieler' && !!(SP.revanche && SP.revanche.bild);
   EXTRA_BILD.rev_wandbild = () => stoff('rev_wandbild', () => { const c = document.createElement('canvas'); c.width = 38; c.height = 30; const x = c.getContext('2d'); x.fillStyle = 'rgba(60,34,20,0.3)'; x.fillRect(2, 3, 36, 27); x.fillStyle = '#6a3e1c'; x.fillRect(0, 0, 36, 28); x.fillStyle = '#d8a048'; x.fillRect(1, 1, 34, 26); x.fillStyle = '#f8dc90'; x.fillRect(1, 1, 34, 1); x.fillRect(1, 1, 1, 26); x.fillStyle = '#7a4a20'; x.fillRect(3, 3, 30, 22); x.imageSmoothingEnabled = true; x.drawImage(bildMalen(), 4, 4, 28, 20); return c; });
   function bildAufhaengen(k) { const da = !!(SP.revanche && SP.revanche.bild), L = k.extras || [], war = L.some(e => e.bild === 'rev_wandbild'); if (da === war) return; if (da) (k.extras = L).push({ bild: 'rev_wandbild', x: 5.55, y: 0, mitte: 0, vor: 0 }); else k.extras = L.filter(e => e.bild !== 'rev_wandbild'); k.neu = true; k.teile = null; }
   async function besuchWarDa() {
@@ -603,9 +637,9 @@ const revanche = {};
     let hinten = false, t = 0; return fenster({ merk: 'gruppenbild', zeiger() { return hinten ? 1 : 0; }, zeichne() {
       t++; if (!hinten) { mb(holzGrund(3), 0, 0); mb(bildMalen(), 2, 4); goldRahmen(1, 3, 238, 154); const s = 'A: umdrehen'; ctx.fillStyle = 'rgba(60,34,30,0.62)'; ctx.beginPath(); ctx.roundRect(178, 142, 56, 11, 5); ctx.fill(); return void tx(s, 206, 143.6, { a: 'center', g: 7, c: '#fff2d0' }); }
       mb(holzGrund(3), 0, 0); mb(pergament(472, 304, 79), 2, 4); tx('Für ' + SP.name, 120, 9, { a: 'center', fett: true, g: 9, c: TINTE }); strich(14, 21, 212);
-      H_IDS.forEach((h, i) => { const sp = i < 7 ? 0 : 1, y = 24.5 + (i % 7) * 18, a = sp ? 124 : 12; umbruch(HUETER[h].rueck, 104, 7).slice(0, 1).forEach((z) => tx(z, a, y, { g: breite(z, 7) > 104 ? 6 : 7, c: TINTE })); const rest = umbruch(HUETER[h].rueck, 104, 7).slice(1).join(' '); if (rest) tx(rest, a, y + 7.4, { g: 7, c: TINTE }); const wer = HUETER[h].wer.replace('Kantor ', '').split(' ')[0]; tx(wer, a + 104, y + (rest || breite(HUETER[h].rueck, 7) + breite(wer, 6) > 98 ? 8 : 0.6), { a: 'right', g: 6, c: '#b0402e' }); });
+      rueckseite().forEach((h, i) => { const sp = i < 7 ? 0 : 1, y = 24.5 + (i % 7) * 18, a = sp ? 124 : 12; umbruch(HUETER[h].rueck, 104, 7).slice(0, 1).forEach((z) => tx(z, a, y, { g: breite(z, 7) > 104 ? 6 : 7, c: TINTE })); const rest = umbruch(HUETER[h].rueck, 104, 7).slice(1).join(' '); if (rest) tx(rest, a, y + 7.4, { g: 7, c: TINTE }); const wer = HUETER[h].wer.replace('Kantor ', '').split(' ')[0]; tx(wer, a + 104, y + (rest || breite(HUETER[h].rueck, 7) + breite(wer, 6) > 98 ? 8 : 0.6), { a: 'right', g: 6, c: '#b0402e' }); });
     }, tipp() { this.taste(hinten ? 'b' : 'a'); }, taste(k) { if (t < 12) return; if (k === 'a' || k === 'left' || k === 'right') { if (hinten && k === 'a') { klick(); return this.fertig(); } hinten = !hinten; klick(); } else if (k === 'b' || k === 'm') { klick(); this.fertig(); } } });
   }
 
-  Object.assign(revanche, { ANGLEICH, HUETER, TRAINER, H_IDS, PLUS, stand, fehlt, stufe, will, willHeute, schauNach, wuerfleTag, wo, hueterTeam, rundenLevel, trainerTeam, trainerLevel, trainerGeld, leute, hueterRunde, trainerRunde, gruppenBild, bildMalen, dingBildR, attacken, lehren, jetzt, marke });
+  Object.assign(revanche, { ANGLEICH, HUETER, TRAINER, H_IDS, PLUS, rueckseite, stand, fehlt, stufe, will, willHeute, schauNach, wuerfleTag, wo, hueterTeam, rundenLevel, trainerTeam, trainerLevel, trainerGeld, leute, hueterRunde, trainerRunde, gruppenBild, bildMalen, dingBildR, attacken, lehren, jetzt, marke });
 }

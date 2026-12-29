@@ -62,3 +62,21 @@ Hebt man etwas auf, setzt `kartenTeile` die Karte neu zusammen: Der Boden bleibt
 `js/06d_begleiter.js` malt beides. Der Begleiter hat kein eigenes Tempo: `partnerSchritt` teilt seinen Weg nach `W.s.geht` auf, darum bleibt er immer ein Feld dahinter. Neue Körperform? In `GANGARTEN` eintragen (`schweb`, `huepf`, `kriech`), sonst läuft sie. Wer den Begleiter versetzt, setzt `x, y, px, py`. Wer jemanden aufs Wasser setzt, setzt `W.ritt` auf die Kreatur, alles andere ergibt sich. Reiten ist so schnell wie Rennen. Prüfen: `python3 tools/schnelltest.py BG`.
 
 **Wo man schwimmt.** Überall draußen, wo echtes Wasser ist: nicht in Wolken, Lava, Trugbildern oder zwischen Eisschollen. Mit wilden Wesen im Wasser: Zeile in `RITT` (`js/08g_hallen.js`), ohne: Karte in `SCHWIMMT`. Steckt ein Rätsel im Wasser, kommt die Karte in `RITT_ZU`: ab wann es trägt und was das Wesen vorher dazu sagt. Liegt ein Schiff im Weg, `RITT_FEST`. Der Test `BW` rechnet auf jeder Karte ohne `RITT_ZU` nach, ob man schwimmend an etwas kommt, das zu Fuß noch versperrt ist, und wird dann rot. Prüfen: `python3 tools/schnelltest.py BW`.
+
+## Unter Wasser: Unterblau (Fassung 28)
+
+Unterblau ist ein Biotop ohne Land. Die drei Köpfe `js/05m_unterblau.js`, `js/08q_tauchen.js` und `js/08q_unterblau.js` erklären ihre Schnittstelle selbst, hier steht nur, wie es zusammenhängt.
+
+| Datei | Was |
+|---|---|
+| `js/05m_*.js` | Karten. Jede entsteht mit `meerKarte(kennung, {...})` |
+| `js/08q_tauchen.js` | `TAUCHEN`: Abstieg, Blase, Blau, Licht, Klang, Lieder und alle Regeln |
+| `js/08q_unterblau.js` | `UBMAL`: Boden, Riff, Korallen, Tang, Fische, Kampfplätze, Meer um die Räume |
+| `js/08q_meerkarte.js` | Orte und Wege auf der gemalten Karte |
+
+- **Eine neue Karte im Freien** ist `meerKarte` mit `#`, `:`, `=` und `,`. Riff, Kante, Bewuchs und Seegras malt `UBMAL.teile` von selbst. Eigen wird sie mit `UBMAL.karte[id] = { wahl, dinge, boden, leben }`. Muster ist das Buntriff.
+- **Dazu je Karte möglich** (alles in `UBMAL.karte[id]`): `wahl.halm` eigene Halmfarben, `wiege(x, y)` eigene Stellung des Seegrases (0 bis 3 wiegt, 4 und 5 ist eine Welle, Beispiel Wogenwiese), `riff(k, x, y, L, V)` eigener Wuchs auf `#`, gibt `true` zurück, wenn das Feld versorgt ist (Beispiel Tangwald). Summmuscheln stehen in `SUMMORT` und kommen von selbst auf die Karte.
+- **Verboten** sind `~`, `.` und `*`: Wasserfelder ließen sich angeln und reiten, Wiese und Blumen gibt es dort nicht. `TA` prüft das.
+- **Ein neuer Weg nach oben** ist eine Zeile in `TAUCHEN.stellen` und eine in `WEG_STEGE`.
+- **Trockene Räume** haben `trocken: true`, dann gibt es keine Blase, kein Blau und keinen dumpfen Klang.
+- **Prüfen:** `python3 tools/schnelltest.py TA X MA`.

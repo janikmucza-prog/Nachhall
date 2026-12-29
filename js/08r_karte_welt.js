@@ -28,16 +28,17 @@ const LAND = {
     mooshang: { g: 'moos', b: ['mooshang3', 'mooshang2', 'mooshang30', 'mooshang48', 'mooshang31', 'mooshang0', 'mooshang35'] },
     pk_heide: { g: 'heide', b: ['strohweiler0', 'pk_heide20', 'strohweiler2', 'strohweiler5', 'pk_heide23', 'strohweiler4', 'strohweiler20', 'strohweiler0', 'pk_heide20'] },
     pk_schnee: { g: 'frost', b: ['tannengrund0', 'tannengrund2', 'tannengrund6', 'tannengrund10', 'tannengrund5', 'tannengrund38', 'pk_schnee30'], ufer: 'eis', see: .6 },
-    pk_kristall: { g: 'tief', b: ['pk_kristall25', 'pk_kristall33', 'pk_kristall71', 'pk_kristall68', 'pk_kristall88', 'tropfstein3', 'tropfstein0'], nass: 'tiefwasser', see: .64, dazu: 'glimmen' },
-    pk_lagune: { g: 'kueste', b: ['horchbucht1', 'pk_lagune9', 'horchbucht4', 'pk_lagune32', 'pk_lagune59'], nass: 'oase', ufer: 'wasser', see: .32, drin: ['pk_lagune32', 'pk_lagune22', 'pk_lagune59', 'pk_lagune41', 'pk_lagune37'] },
+    pk_kristall: { g: 'tief', b: ['pk_kristall27', 'pk_kristall38', 'pk_kristall77', 'pk_kristall44', 'pk_kristall94', 'tropfstein3', 'tropfstein0'], nass: 'tiefwasser', see: .64, dazu: 'glimmen' },
+    pk_lagune: { g: 'kueste', b: ['horchbucht1', 'pk_lagune11', 'horchbucht4', 'pk_lagune38', 'pk_lagune65'], nass: 'oase', ufer: 'wasser', see: .32, drin: ['pk_lagune38', 'pk_lagune28', 'pk_lagune65', 'pk_lagune47', 'pk_lagune43'] },
     pk_wueste: { g: 'sand', b: ['treibsand9', 'treibsand11', 'treibsand5', 'treibsand16', 'pk_wueste15', 'treibsand0'], nass: 'oase', see: .72 },
     pk_vulkan: { g: 'asche', b: ['pk_vulkan19', 'pk_vulkan18', 'pk_vulkan20', 'pk_vulkan21', 'pk_vulkan14', 'obsidianfeld4', 'krater15'], nass: 'lava', see: .63, dazu: 'glut' },
   } },
   'Aschenland': { datei: 'aschenland', g: 'asche', b: ['obsidianfeld2', 'obsidianfeld4', 'obsidianfeld6', 'krater15', 'krater13', 'obsidianfeld11'], w: [['hammerglut19', 50]], h: [.83, .885], q: [.905, .86], r: .115, insel: true, nass: 'lava', see: .63, weg: ['#241a22', '#a8968e', '#c8b6aa'], dazu: 'glut' },
+  'Unterblau': { datei: 'unterblau', g: 'riff', b: ['korallen0', 'korallen1', 'korallen2', 'korallen3', 'korallen4', 'korallen5', 'korallen6', 'korallen1'], w: [], h: [.47, .92], q: [.63, .94], r: .11, insel: true, nass: 'tiefwasser', ufer: 'riff', see: .5, weg: ['#34749c', '#ece0b4', '#fbf5da'], dazu: 'blau' },
 };
 // Was klein ist: Höhe gegen einen Baum. Auf dem Weltbild und im Land gleich
 const KLEIN = { strohweiler0: .62, strohweiler2: .62, strohweiler4: .62, strohweiler5: .62, pk_heide20: .72, pk_heide23: .44, sg_platz104: .46, sg_platz105: .46, sg_platz119: .56, sg_platz129: .46, schonung20: .4, stillwasser22: .56, stillwasser24: .56, stillwasser62: .42, mooshang30: .54, mooshang31: .54, mooshang48: .6, mooshang35: .34,
-  pk_schnee30: .72, pk_kristall68: .74, pk_kristall88: .74, pk_lagune22: .52, pk_lagune32: .52, pk_lagune37: .42, pk_lagune41: .52, pk_lagune59: .52, pk_wueste15: .76 }, gross = (k) => KLEIN[k] || 1;
+  pk_schnee30: .72, pk_kristall44: .74, pk_kristall94: .74, pk_lagune28: .52, pk_lagune38: .52, pk_lagune43: .42, pk_lagune47: .52, pk_lagune65: .52, pk_wueste15: .76 }, gross = (k) => KLEIN[k] || 1;
 const EINMAL = { pk_schnee30: 1, stillwasser62: 1, pk_heide23: 2 }, einmal = (L) => { const n = {}; return L.filter(s => !EINMAL[s.k] || (n[s.k] = (n[s.k] || 0) + 1) <= EINMAL[s.k]); };      // Schneemann, Kahn und Strohballen: höchstens so oft auf einem Bild
 const ERSATZ = { datei: '', g: 'gruen', b: ['farnpfad0'], w: [], h: [.5, .5], q: [.5, .5], r: .1 }, landBildDaten = (w) => LAND[w.name] || ERSATZ;      // ein Land ohne Eintrag bleibt schlicht grün, nie ein Fehler
 // Wie ein Ufer aussieht: Saum am Wasser, flache Zone [Farbe, Breite], an Land [Farbe, Breite, Stärke], nach außen verlaufend, und die schmale Kante dazwischen
@@ -47,11 +48,12 @@ const UFER = {
   oase: { saum: [240, 253, 240], flach: [150, 238, 214, 8], land: [124, 172, 84, 10, .9], kante: [108, 120, 62] },
   moorwasser: { saum: [120, 178, 168], flach: [62, 118, 116, 7], land: [44, 58, 46, 6, .6], kante: [34, 46, 40] },
   tiefwasser: { saum: [150, 226, 246], flach: [50, 128, 190, 9], land: [92, 76, 168, 8, .5], kante: [34, 26, 76] },
+  riff: { saum: [206, 248, 244], flach: [84, 190, 206, 12], land: [150, 196, 196, 10, .7], kante: [44, 92, 140] },
   wolke: { saum: [255, 255, 255], flach: [236, 246, 255, 7], land: [86, 82, 44, 6, .55], kante: [96, 78, 48] },
   lava: { saum: [255, 240, 160], flach: [255, 196, 72, 6], land: [232, 92, 40, 15, .75], kante: [58, 26, 28] },
 };
 // Übergänge zwischen zwei Ländern, die nicht als Linie in KARTEN_WEGE stehen
-const LANDWEGE = [['schilfsee', 'nebeltreppe'], ['gipfel', 'tropfstein'], ['schwarzersee', 'klippenweg'], ['fundhafen', 'aschenstrand']];
+const LANDWEGE = [['schilfsee', 'nebeltreppe'], ['gipfel', 'tropfstein'], ['schwarzersee', 'klippenweg'], ['fundhafen', 'aschenstrand'], ['inselkette', 'ub_riff']];
 // BOGEN ANFANG (macht tools/kartenbilder.py, nicht von Hand ändern)
 const BOGEN = {
   orte: {      // je Land ein Bogen, vier Bilder nebeneinander, jedes 240 x 180
@@ -65,6 +67,7 @@ const BOGEN = {
     flimmersand: 'duenenweg siebenbrunn knochental flimmerebene tausendtor glaswueste treibsand sanduhr1 sternenoase',
     aschenland: 'aschenstrand russheim schwefelweg lavafurt obsidianfeld hammerglut glutpass krater1 krater2 krater3 krater4 phoenixnest',
     park: 'sg_platz schonung stillwasser mooshang pk_heide pk_schnee pk_kristall pk_lagune pk_wueste pk_vulkan',
+    unterblau: 'ub_riff ub_wiese ub_schiff ub_tang ub_stadt ub_graben ub_grund ub_lausch',
   },
   zeug: {      // Bäume, Häuser, Schiff in zeug.webp: x, y, Breite, Höhe
     wurzelheim29: [0, 0, 172, 190], tempelhain33: [174, 0, 188, 190], gipfel59: [364, 0, 310, 190], leuchtturm45: [676, 0, 170, 190], scheuchenfeld80: [848, 0, 136, 190], hohenfrost102: [0, 192, 98, 190],
@@ -72,7 +75,7 @@ const BOGEN = {
     stelzenried17: [102, 384, 184, 140], pilzgarten57: [288, 384, 184, 140], pilzgarten56: [474, 384, 184, 140], sg_platz1: [660, 384, 112, 120], sg_platz18: [774, 384, 112, 120], sg_platz2: [888, 384, 112, 120],
     tannengrund0: [0, 554, 104, 120], tannengrund2: [106, 554, 104, 120], tannengrund6: [212, 554, 104, 120], tannengrund5: [318, 554, 104, 120], treibsand9: [424, 554, 100, 120], treibsand11: [526, 554, 100, 120],
     treibsand0: [628, 554, 100, 120], treibsand5: [730, 554, 100, 120], treibsand19: [832, 554, 100, 120], treibsand16: [0, 676, 100, 120], stillwasser11: [102, 676, 102, 120], stillwasser9: [206, 676, 102, 120],
-    stillwasser4: [310, 676, 102, 120], pk_lagune9: [414, 676, 115, 120], pk_vulkan19: [531, 676, 114, 120], pk_vulkan18: [647, 676, 114, 120], pk_vulkan20: [763, 676, 114, 120], pk_vulkan21: [879, 676, 114, 120],
+    stillwasser4: [310, 676, 102, 120], pk_lagune11: [414, 676, 115, 120], pk_vulkan19: [531, 676, 114, 120], pk_vulkan18: [647, 676, 114, 120], pk_vulkan20: [763, 676, 114, 120], pk_vulkan21: [879, 676, 114, 120],
     pk_vulkan14: [0, 798, 114, 120], obsidianfeld4: [116, 798, 105, 120], obsidianfeld2: [223, 798, 105, 120], obsidianfeld6: [330, 798, 105, 120], obsidianfeld11: [437, 798, 105, 120], krater13: [544, 798, 105, 120],
     aschenstrand35: [651, 798, 120, 120], farnpfad2: [773, 798, 89, 119], irrweg2: [864, 798, 89, 119], farnpfad0: [0, 920, 87, 116], irrweg1: [89, 920, 87, 116], mooshang3: [178, 920, 100, 116], mooshang2: [280, 920, 100, 116],
     mooshang0: [382, 920, 100, 116], farnpfad4: [484, 920, 86, 115], schonung4: [572, 920, 88, 114], schonung0: [662, 920, 88, 114], schonung10: [752, 920, 88, 114], schonung12: [842, 920, 88, 114], schonung5: [932, 920, 88, 114],
@@ -80,18 +83,19 @@ const BOGEN = {
     nebeltreppe3: [516, 1038, 84, 112], nebeltreppe1: [602, 1038, 84, 112], nebeltreppe9: [688, 1038, 84, 112], nebeltreppe2: [774, 1038, 84, 112], tropfstein0: [860, 1038, 84, 112], tropfstein1: [0, 1152, 84, 112],
     tropfstein2: [86, 1152, 84, 112], tropfstein3: [172, 1152, 84, 112], tropfstein4: [258, 1152, 84, 112], horchbucht1: [344, 1152, 84, 112], horchbucht5: [430, 1152, 84, 112], horchbucht6: [516, 1152, 84, 112],
     horchbucht0: [602, 1152, 84, 112], horchbucht4: [688, 1152, 84, 112], horchbucht7: [774, 1152, 84, 112], strohweiler15: [860, 1152, 88, 106], strohweiler18: [0, 1266, 88, 106], irrweg3: [90, 1266, 76, 104],
-    irrweg5: [168, 1266, 76, 104], irrweg7: [246, 1266, 76, 104], strohweiler14: [324, 1266, 96, 104], strohweiler20: [422, 1266, 96, 104], tannengrund38: [520, 1266, 116, 95], tannengrund10: [638, 1266, 116, 90],
-    pk_kristall25: [756, 1266, 58, 88], pk_kristall33: [816, 1266, 58, 88], pk_kristall71: [876, 1266, 58, 88], pk_kristall88: [936, 1266, 58, 88], farnpfad6: [0, 1374, 66, 81], pk_wueste15: [68, 1374, 60, 78],
-    pk_heide20: [130, 1374, 60, 74], pk_schnee30: [192, 1374, 56, 68], strohweiler2: [250, 1374, 58, 66], strohweiler5: [310, 1374, 64, 66], pk_kristall68: [376, 1374, 58, 66], mooshang30: [436, 1374, 64, 64],
-    mooshang48: [502, 1374, 64, 64], mooshang31: [568, 1374, 64, 64], strohweiler0: [634, 1374, 70, 58], strohweiler4: [706, 1374, 58, 58], sg_platz119: [766, 1374, 60, 54], sg_platz104: [828, 1374, 60, 54],
-    sg_platz105: [890, 1374, 60, 54], sg_platz129: [952, 1374, 60, 54], stillwasser24: [0, 1457, 58, 54], stillwasser22: [60, 1457, 58, 54], krater15: [120, 1457, 64, 54], mooshang35: [186, 1457, 60, 50],
-    pk_lagune32: [248, 1457, 52, 50], pk_lagune59: [302, 1457, 52, 50], pk_lagune22: [356, 1457, 52, 50], pk_lagune41: [410, 1457, 52, 50], pk_lagune37: [464, 1457, 52, 50], schonung20: [518, 1457, 58, 48],
-    pk_heide23: [578, 1457, 52, 44], stillwasser62: [632, 1457, 74, 40],
+    irrweg5: [168, 1266, 76, 104], irrweg7: [246, 1266, 76, 104], strohweiler14: [324, 1266, 96, 104], strohweiler20: [422, 1266, 96, 104], korallen2: [520, 1266, 46, 102], tannengrund38: [568, 1266, 116, 95],
+    tannengrund10: [686, 1266, 116, 90], korallen6: [804, 1266, 46, 90], pk_kristall27: [852, 1266, 58, 88], pk_kristall38: [912, 1266, 58, 88], pk_kristall77: [0, 1374, 58, 88], pk_kristall94: [60, 1374, 58, 88],
+    korallen0: [120, 1374, 141, 83], korallen3: [263, 1374, 86, 83], farnpfad6: [351, 1374, 66, 81], korallen1: [419, 1374, 154, 80], pk_wueste15: [575, 1374, 60, 78], pk_heide20: [637, 1374, 60, 74], korallen5: [699, 1374, 106, 74],
+    pk_schnee30: [807, 1374, 56, 68], strohweiler2: [865, 1374, 58, 66], strohweiler5: [925, 1374, 64, 66], pk_kristall44: [0, 1464, 58, 66], mooshang30: [60, 1464, 64, 64], mooshang48: [126, 1464, 64, 64],
+    mooshang31: [192, 1464, 64, 64], strohweiler0: [258, 1464, 70, 58], strohweiler4: [330, 1464, 58, 58], korallen4: [390, 1464, 74, 58], sg_platz119: [466, 1464, 60, 54], sg_platz104: [528, 1464, 60, 54],
+    sg_platz105: [590, 1464, 60, 54], sg_platz129: [652, 1464, 60, 54], stillwasser24: [714, 1464, 58, 54], stillwasser22: [774, 1464, 58, 54], krater15: [834, 1464, 64, 54], mooshang35: [900, 1464, 60, 50],
+    pk_lagune38: [962, 1464, 52, 50], pk_lagune65: [0, 1532, 52, 50], pk_lagune28: [54, 1532, 52, 50], pk_lagune47: [108, 1532, 52, 50], pk_lagune43: [162, 1532, 52, 50], schonung20: [216, 1532, 58, 48],
+    pk_heide23: [276, 1532, 52, 44], stillwasser62: [330, 1532, 74, 40],
   },
   boden: {     // nahtlose Böden in boden.webp
     gruen: [8, 8, 192, 192], moor: [216, 8, 192, 192], stufen: [424, 8, 192, 192], tief: [632, 8, 192, 192], kueste: [8, 216, 192, 192], heide: [216, 216, 192, 192], frost: [424, 216, 192, 192], sand: [632, 216, 192, 192],
     asche: [8, 424, 192, 192], wiese: [216, 424, 192, 192], wasser: [424, 424, 192, 192], moorwasser: [632, 424, 192, 192], wolke: [8, 632, 192, 192], lava: [216, 632, 192, 192], tiefwasser: [424, 632, 192, 192],
-    oase: [632, 632, 192, 192], moos: [8, 840, 192, 192],
+    oase: [632, 632, 192, 192], moos: [8, 840, 192, 192], riff: [216, 840, 192, 192],
   },
 };
 // BOGEN ENDE
@@ -129,7 +133,7 @@ function rueckeAuseinander(L, w, h, SPERR, saat) {
 }
 
 // ---------- Die gemalte Landschaft ----------
-const BODENFARBE = { gruen: [70, 130, 70], moor: [52, 72, 64], tief: [44, 40, 92], frost: [214, 224, 240], heide: [168, 150, 70], sand: [226, 178, 112], stufen: [142, 140, 66], asche: [78, 68, 76], wiese: [156, 178, 74], moos: [52, 104, 62], kueste: [224, 200, 140], wasser: [34, 134, 168], moorwasser: [40, 66, 70], wolke: [214, 232, 248], lava: [250, 130, 30], tiefwasser: [24, 66, 106], oase: [40, 170, 184] };
+const BODENFARBE = { gruen: [70, 130, 70], moor: [52, 72, 64], tief: [44, 40, 92], frost: [214, 224, 240], heide: [168, 150, 70], sand: [226, 178, 112], stufen: [142, 140, 66], asche: [78, 68, 76], wiese: [156, 178, 74], moos: [52, 104, 62], kueste: [224, 200, 140], wasser: [34, 134, 168], moorwasser: [40, 66, 70], wolke: [214, 232, 248], lava: [250, 130, 30], tiefwasser: [24, 66, 106], oase: [40, 170, 184], riff: [110, 172, 196] };
 // Unentdecktes ist blass wie eine alte Zeichnung: aus der Helligkeit wird ein Ton zwischen Tinte und Papier
 const TINTE_A = [148, 112, 72], TINTE_P = [243, 228, 190], BLASS = [0, 1, 2].map(z => { const T = new Uint8Array(256); for (let i = 0; i < 256; i++) T[i] = TINTE_A[z] + (TINTE_P[z] - TINTE_A[z]) * Math.min(1, i / 255 * .75 + .32); return T; });
 const hellVon = (r, g, b) => (r * 77 + g * 141 + b * 38) >> 8;
@@ -267,6 +271,7 @@ function landBild(P, wl) {
     const viel = w * h / 1e4, mehr = BE ? 1.6 : 1;                          // Stimmung des Landes, nur wo man schon war
     const hat = (d) => E.dazu === d || (BP && BP.some(q => q.e.dazu === d)), hier = (d, px, py) => !BE || (BE.schau(px, py).i[0] >= 0 && BP[BE.i[0]].e.dazu === d && BE.rand > 14);
     if (hat('glimmen')) { x.globalCompositeOperation = 'lighter'; streu(viel * 1.6 * mehr, 1, (px, py, i) => hier('glimmen', px, py) && hauch(x, px * u, py * u, (30 + hashI(i, 1, 23) * 34) * u, ['rgba(40,150,150,.42', 'rgba(130,60,190,.42', 'rgba(50,90,200,.42'][i % 3])); x.globalCompositeOperation = 'source-over'; }
+    if (hat('blau')) { x.globalCompositeOperation = 'multiply'; streu(viel * 3, 1, (px, py, i) => hauch(x, px * u, py * u, (40 + hashI(i, 1, 23) * 50) * u, 'rgba(70,140,220,.16')); x.globalCompositeOperation = 'source-over'; streu(viel * 3, 4, (px, py, i) => { const r = (1.6 + hashI(i, 4, 23) * 3.4) * u; x.globalAlpha = .75; x.strokeStyle = '#eafcff'; x.lineWidth = u; x.beginPath(); x.arc(px * u, py * u, r, 0, 7); x.stroke(); x.globalAlpha = 1; }); }      // Unterblau: Wasser über allem, und Blasen
     if (hat('glut')) { x.globalCompositeOperation = 'lighter'; streu(viel * 2.2 * mehr, 2, (px, py, i) => { if (hier('glut', px, py) && wert(see, px, py) > -26) hauch(x, px * u, py * u, (26 + hashI(i, 2, 23) * 24) * u, 'rgba(170,56,10,.4'); }); x.globalCompositeOperation = 'source-over'; }
     stempel(c, einmal(T), u);
     if (E.dazu === 'nebel') streu(viel * 1.2, 3, (px, py, i) => hauch(x, px * u, py * u, (60 + hashI(i, 3, 23) * 60) * u, 'rgba(206,228,222,.25', .32));

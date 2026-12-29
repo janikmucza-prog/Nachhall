@@ -65,7 +65,7 @@ Solange die Karte offen ist, trägt `body` die Klasse `karteoffen`, `KS.offen` i
    | `insel` | `true`: rundum Meer, sonst wächst es mit den Nachbarn zusammen |
    | `nass`, `see`, `ufer` | Boden der Seen, wie nass es ist (.6 üblich, kleiner ist nasser), Ufer aus `UFER` |
    | `weg` | drei Farben für Rand, Fläche und Mitte der Wege |
-   | `dazu` | Stimmung: `nebel`, `glimmen`, `glut`, `stufen` |
+   | `dazu` | Stimmung: `nebel`, `glimmen`, `glut`, `stufen`, `blau` |
    | `beete` | Nur wenn ein Land aus vielen kleinen besteht: je Ort eigener Boden, siehe „Der Park“ |
 
    Fehlt der Eintrag, ist das Land schlicht grün. Ein Fehler ist das im Spiel nie, `X` meldet es.
@@ -91,16 +91,13 @@ Object.assign(KARTEN_ORTE, { sg_platz: [81, 88, 'dorf', BL], schonung: [80, 44, 
 - Auch jedes Ortsbild trägt die Farbe seines Landes: Hochsitz im Korn, Eis und Schnee, Kristalle, Korallen, der Bogen im Sand, der Flammenbaum am Rand der Asche. Die Ausschnitte stehen in `ORTE` in `tools/kartenbilder.py`. Wer eine Zone umbaut, ruft danach `python3 tools/kartenbilder.py orte park` auf, wer ihre Bäume ändert, `zeug`. Die Nummern in `b` zählen die verschiedenen Dinge auf der Karte, das Werkzeug meldet, wenn eines plötzlich anders aussieht.
 - Alle Bögen zusammen wiegen mit dem Park 808 KB, erlaubt sind 950. Für Unterblau bleiben 60 KB frei und etwas Luft.
 
-### Beispiel: Unterblau (Fassung 28)
+### Beispiel: Unterblau (seit Fassung 28)
 
-```js
-const n = BLATT.length; BLATT.push(['Blau', 'ub_riff']);
-WELT.push({ name: 'Unterblau', blatt: n, weg: 'Das Meer hat auch einen Boden. Bei der Inselkette ist das Wasser an einer Stelle dunkler.' });
-```
-
-- Orte und Wege wie im Plan, `ub_stadt` als `stadt`, `ub_lausch` als `geheim`.
-- `LANDWEGE`: `['inselkette', 'ub_riff']`. Die drei Tauchstellen gehören in `WEG_STEGE`.
-- `LAND.Unterblau`: `insel: true`, im Meer unter der Splitterküste. Zur Probe passten `h: [.47, .92]`, `q: [.63, .94]`, `r: .11`. Als Boden den Sand vom Riff neu aufnehmen (`BODEN` in `tools/kartenbilder.py`), als Bäume Korallen und Tang, `dazu: 'glimmen'`, dunkle Wege wie im Tieflicht.
+- Orte, Wege und Hinweise stehen in `js/08q_meerkarte.js`. Das Land ist `verborgen`, bis man zum ersten Mal unten war.
+- Übergang: `['inselkette', 'ub_riff']` in `LANDWEGE`, alle Tauchstellen, die Kellertreppe und das Tor zum Lauschsaal in `WEG_STEGE`. Vor dem ersten Tauchgang zeigt der Faden „Unterblau“ auf die Inselkette, danach auf das Blatt selbst.
+- Fliegen geht weder hin noch weg, `flugNach` hat dafür zwei eigene Sätze.
+- `LAND.Unterblau`: Boden `riff` ist der Sand der Wogenwiese, in `BODEN` mit `'blau'` gefärbt. Die Bäume `korallen0` bis `korallen6` stehen auf keiner Karte, sie kommen aus `UBMAL.landBaeume()` (Tabelle `QUELLE` in `tools/kartenbilder.py`). `dazu: 'blau'` legt Wasser und Blasen darüber.
+- Wer eine Unterwasserkarte umbaut, ruft danach `python3 tools/kartenbilder.py orte unterblau` auf und prüft den Ausschnitt in `ORTE`.
 
 ## Hinfliegen
 
