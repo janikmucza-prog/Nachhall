@@ -75,7 +75,7 @@
     '#############....==.,==...##############',
     '###########.###===.,,.==..###,.#########',
     '##########..###=.=.,,,,========.########',
-    '#########..====..=..,,....,,,,=.,#######',
+    '#########..====..=..,,..^.,,,,=.,#######',
     '#######...==.,,..=A...^^^^^,,,,...######',
     '#######...=,,,,,.=...^^^^^^^^...^.,#####',
     '######...==..,...=...^^....^^.......####',
@@ -120,8 +120,8 @@
     // Tor bei (20, 0), Ankunft (20, 1). Beides ist mit dem Wartplatz verabredet und bleibt, wo es ist
     // glut: vier Stellen, an denen man sich eine Glut nimmt, schale: [x, y, groß], dampf: Löcher, die im Takt pusten. Was davon ein ^ im Raster ist, malt js/08p_park_glut.js selbst, alle anderen ^ sind erstarrte Lava
     pk_vulkan: { titel: 'Glutgarten', bio: 'pk_vulkan', musik: 'sg_wald', sgHoechst: 48, z: GLUTGARTEN, wiese: gras(GLUTGARTEN),
-      glut: [[7,12],[32,10],[34,29],[9,31]], schale: [[17,14,0],[18,29,0],[24,31,0],[25,16,1],[14,22,1],[26,23,1]], dampf: [[13,12],[24,6],[36,18],[5,21],[12,29],[31,28],[22,21],[20,27],[17,10]], gross: [['rost', 27, 25]], leer: '7,12 32,10 34,29 9,31 17,14 18,29 24,31 25,16 14,22 26,23 27,25',
-      tore: [[20, 0, 'sg_platz', 11, 32]], stellen: [[16, 20], [30, 18], [21, 34]], taten: { '7,12': 'pkGlut', '32,10': 'pkGlut', '34,29': 'pkGlut', '9,31': 'pkGlut', '17,14': 'pkSchale', '18,29': 'pkSchale', '24,31': 'pkSchale', '25,16': 'pkSchale', '14,22': 'pkSchale', '26,23': 'pkSchale', '27,25': 'pkRost', '24,4': 'sgBank', '16,33': 'sgBank' },
+      glut: [[7,12],[32,10],[34,29],[9,31]], schale: [[17,14,0],[18,29,0],[24,31,0],[25,16,1],[14,22,1],[26,23,1],[24,8,0]], dampf: [[13,12],[24,6],[36,18],[5,21],[12,29],[31,28],[22,21],[20,27],[17,10]], gross: [['rost', 27, 25]], leer: '7,12 32,10 34,29 9,31 17,14 18,29 24,31 25,16 14,22 26,23 24,8 27,25',
+      tore: [[20, 0, 'sg_platz', 11, 32]], stellen: [[16, 20], [30, 18], [21, 34]], taten: { '7,12': 'pkGlut', '32,10': 'pkGlut', '34,29': 'pkGlut', '9,31': 'pkGlut', '17,14': 'pkSchale', '18,29': 'pkSchale', '24,31': 'pkSchale', '25,16': 'pkSchale', '14,22': 'pkSchale', '26,23': 'pkSchale', '24,8': 'pkSchale', '27,25': 'pkRost', '24,4': 'sgBank', '16,33': 'sgBank' },
       schilder: { '19,2': 'Glutgarten. Bitte zurückbringen, was warm ist.' },
       items: [fund(4, 20, 'ernte_tomate', 2, 4, 'Zwei Beeren auf einem warmen Stein. Sie sind schon fast Suppe und sehr zufrieden damit.'), fund(36, 20, 'silbersiegel', 1, 5, 'Ein Silbersiegel in der Asche. Jemand hat es warm gehalten und dann vergessen, für wen.'), fund(20, 37, 'starksud', 1, 6, 'Eine Flasche Sud, bis zum Hals eingegraben. Sie ist genau richtig warm. Das war Absicht.')],
       figuren: [wer('pk_brunhild', 'Brunhild', 21, 3, 0), Object.assign(wer('pk_fanni', 'Fanni', 26, 25, 0), { fn: 'pkFanni' })] },
