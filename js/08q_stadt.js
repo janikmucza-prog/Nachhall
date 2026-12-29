@@ -317,7 +317,7 @@ const LATERNEN = [[22, 3], [22, 5], [26, 7], [10, 10], [19, 10], [33, 10], [40, 
 // ===================================================================
 Object.assign(LOOK, {
   ub_onno: { haar: '#ece6da', hemd: '#3c5c94', hose: '#5a4a5c', hut: '#e0a83c' }, ub_bente: { haar: '#e8843c', hemd: '#58c0b8', hose: '#3c4c94', lang: true }, ub_ebbo: { haar: '#4a3444', hemd: '#f4ead4', hose: '#a03c44', hut: '#f8f2e4' }, ub_tida: { haar: '#5c3c94', hemd: '#f49cac', hose: '#e8dcc8', lang: true },
-  ub_kunigunde: { haar: '#c8bcd8', hemd: '#a03c68', hose: '#50388c', lang: true, hut: '#d89a2c' }, ub_silja: { haar: '#1c2c54', hemd: '#e8a43c', hose: '#26408c', lang: true }, ub_senta: { haar: '#f0f4f8', hemd: '#2c9298', hose: '#b0553e', lang: true }, ub_loreley: { haar: '#f0d070', hemd: '#c03e40', hose: '#f0e4d0', lang: true }, ub_krabbert: { haar: '#8c3c2c', hemd: '#e66e58', hose: '#5c3440', hut: '#7c3440' }, ub_theobald: { haar: '#dcdce8', hemd: '#2a2444', hose: '#1c1830' },
+  ub_kunigunde: { haar: '#c8bcd8', hemd: '#a03c68', hose: '#50388c', lang: true, hut: '#d89a2c' }, ub_silja: { haar: '#1c2c54', hemd: '#e8a43c', hose: '#26408c', lang: true }, ub_senta: { haar: '#f0f4f8', hemd: '#2c9298', hose: '#b0553e', lang: true }, ub_loreley: { haar: '#f0d070', hemd: '#c03e40', hose: '#f0e4d0', lang: true }, ub_krabbert: { haar: '#8c3c2c', hemd: '#e66e58', hose: '#5c3440', hut: '#7c3440' },
 });
 const uhr = () => { const h = (7 + (SP.zeit % 2400) / 100) % 24; return nacht() ? 3 : h >= 19 ? 2 : h >= 13 ? 1 : 0; }, F1 = (id) => SP.flags[id], stand2 = (q) => SP.flags['q_' + q] || 0;
 // Vormittag, Nachmittag, Abend, Nacht: [x, y, Blick], null heißt zu Hause

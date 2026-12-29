@@ -236,7 +236,8 @@ const aufFleck = () => { const S = W && W.ritt && !W.wechsel && stelleOben(W.kar
   if (nass(W.karte) && !W.karte.innen && !figurBei(x, y) && W.partner && W.partner.x === x && W.partner.y === y) { const w = TAUCHEN.wer(); if (!w) return; if (w !== SP.team[0]) return void ereignis(() => sag(wesenName(w) + ' macht drei Blasen. Das heißt wohl Ja.')); }
   return alt();
 }; }
-{ const alt = angekommen; angekommen = function (...a) { if (aufFleck()) { if (!W.ubGesagt) { W.ubGesagt = 1; kurzmeldung('Hier geht es tief hinunter. Drück A.'); ton(38, 1.2, 'sine', 0.07); } } else W.ubGesagt = 0; return alt(...a); }; }
+{ const alt = angekommen; angekommen = function (...a) { if (W.karte.id === 'versunken' && W.s.x === 19 && W.s.y === 8 && (W.karte.taten || {})['19,8'] === 'ubGasse') return void ereignis(() => EREIGNIS.ubGasse());      // auf die Kellertreppe treten heißt hinuntergehen
+  if (aufFleck()) { if (!W.ubGesagt) { W.ubGesagt = 1; kurzmeldung('Hier geht es tief hinunter. Drück A.'); ton(38, 1.2, 'sine', 0.07); } } else W.ubGesagt = 0; return alt(...a); }; }
 
 // ===================================================================
 // LICHT UND FARBE. Alles kommt erst auf zwei kleine Blätter und dann in zwei Zügen aufs Bild, das hält Handy und iPad ruhig
