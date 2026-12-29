@@ -32,15 +32,54 @@
       ['Öfchen', 40, 42, 1, 'immer', 'bohne', 'pilz kohl', '', 'ruhe'],
     ],
   };
-  // Platzhalter, bis die Zone ihr eigenes Raster hat: ein Rand, ein Stück Weg vom Tor herein, drei Lockstellen und eine runde Wiese in der Mitte
   const leer = (w, h, [tx, ty], steine) => { const Z = Array.from({ length: h }, (_, y) => Array.from({ length: w }, (_, x) => x < 2 || y < 2 || x > w - 3 || y > h - 3 ? '#' : '.')); const dx = tx === 0 ? 1 : tx === w - 1 ? -1 : 0, dy = ty === 0 ? 1 : ty === h - 1 ? -1 : 0; for (let i = 0; i < 7; i++) Z[ty + dy * i][tx + dx * i] = '='; for (const [x, y] of steine) Z[y][x] = 'q'; return Z.map(r => r.join('')); };
-  const rund = (cx, cy, r) => { const L = []; for (let y = -r; y <= r; y++) for (let x = -r; x <= r; x++) if (Math.hypot(x, y) < r + 0.3) L.push((cx + x) + ',' + (cy + y)); return L.join(' '); };
+  // Das Gras steht als Komma im Raster, k.wiese liest es daraus. So kann niemand eine der beiden Listen vergessen
+  const gras = (z) => z.flatMap((r, y) => [...r].flatMap((c, x) => c === ',' ? [x + ',' + y] : [])).join(' ');
+  const fund = (x, y, item, n, nr, text) => ({ x, y, item, n, flag: 'fund_pk_glut' + nr, text }), wer = (id, name, x, y, dir) => ({ id, name, x, y, dir, look: id, fn: 'sgBesucher' });
+  const LUGSAND = [
+    '########################:#########################',
+    '########################:#########################',
+    '#####################..S:...######################',
+    '###################.....:.....,.........##...#####',
+    '###....##...,,,.##..n.:::..A.^,,...........::..###',
+    '###T.......,,,,,.....::.......,....,,,...:::....##',
+    '##..........,,,.::::::............,,,,,...:...,.##',
+    '###.,,,,,....::::...........###.....,,.......,,,##',
+    '###.,,,,,,..::.......,,,....##...............,,###',
+    '####.,,,...:..A,,....,,,,.................:...,,##',
+    '#####.........,,,.##.,,,......####........::..,.##',
+    '####..........,,######....,..######.....::q:....##',
+    '####.......:...,######..,,,,,######....::::.....##',
+    '###........::...######..,,,,,,###A..:..:........##',
+    '###.......:q:.....##,,...,,,,...,,,::...........##',
+    '##........::.......,,,,.........,,::............##',
+    '##.........:.......,,,,.........,::..........,,,##',
+    '###.................,,........::::...........,####',
+    '###.............###..............###.,,,,.########',
+    '####.,.....:....###.........:....##..,,,,..#######',
+    '####,,,,...::::............::..........####.######',
+    '###,,,,,......::........:::q:........^.^###...####',
+    '###..,,...,,,..::::::.....::.....n...........^.^##',
+    '###.......,,,,.................,,...............##',
+    '###.....^....###.A,,,,........,,,,.....,,,,.....##',
+    '###......T..####..,,,,........,,,,....,,,,,,....##',
+    '####...............,,,.................,,,,,...T##',
+    '#####........#........#############............###',
+    '##################################################',
+    '##################################################'];
+  const GLUTGARTEN = leer(40, 40, [20, 0], [[16, 20], [30, 18], [21, 34]]);
   parkKarten({
     // Tor bei (24, 0), Ankunft (24, 1). Beides ist mit dem Wartplatz verabredet und bleibt, wo es ist
-    pk_wueste: { titel: 'Lugsand', bio: 'pk_wueste', musik: 'sg_wald', sgHoechst: 45, z: leer(50, 30, [24, 0], [[11, 14], [27, 21], [42, 11]]),
-      tore: [[24, 0, 'sg_platz', 33, 32]], stellen: [[11, 14], [27, 21], [42, 11]], wiese: rund(25, 15, 5), items: [], figuren: [] },
+    // kessel: [Mitte x, y, halbe Breite, halbe Höhe], lug: Lugstellen je Kessel, gross: [Bild, x, y, Versatz]. Gemalt und gespielt wird das in js/08p_park_glut.js
+    pk_wueste: { titel: 'Lugsand', bio: 'pk_wueste', musik: 'sg_wald', sgHoechst: 45, z: LUGSAND, wiese: gras(LUGSAND),
+      kessel: [[10,15,6.6,5.3],[26,20,6.8,5.3],[41,12,6.4,5.2]], lug: [[[6,13],[7,17],[9,11],[14,17],[15,13],[10,18]],[[21,18],[24,16],[29,16],[31,20],[29,24],[23,23]],[[37,10],[40,8],[45,9],[45,14],[41,15],[37,15]]],
+      gross: [['schirm', 29, 4], ['bogen', 38, 21], ['brunnen', 8, 24], ['ohren', 46, 22]], leer: '29,4 37,21 39,21 8,24 45,22 47,22',
+      tore: [[24, 0, 'sg_platz', 33, 32]], stellen: [[11, 14], [27, 21], [42, 11]], taten: { '29,4': 'pkSchirm', '20,4': 'sgBank', '33,22': 'sgBank', '8,24': 'pkBrunnen', '45,22': 'pkOhren', '47,22': 'pkOhren', '37,21': 'pkBogen', '39,21': 'pkBogen' },
+      schilder: { '23,2': 'Lugsand. Bitte nicht im Takt.' },
+      items: [fund(3, 5, 'ernte_melone', 2, 1, 'Zwei Dunbeeren im Schatten einer sehr kleinen Düne. Der Schatten ist schon weitergezogen. Sie warten auf ihn.'), fund(47, 26, 'goldsiegel', 1, 2, 'Ein Goldsiegel, halb im Sand. Es schaut heraus, ob jemand da ist.'), fund(9, 25, 'heiltee', 2, 3, 'Zwei Becher Tee am Brunnen ohne Brunnen. Irgendwo muss man ja anfangen.')],
+      figuren: [wer('pk_yusra', 'Yusra', 25, 3, 0), wer('pk_zeno', 'Zeno', 36, 21, 0)] },
     // Tor bei (20, 0), Ankunft (20, 1). Beides ist mit dem Wartplatz verabredet und bleibt, wo es ist
-    pk_vulkan: { titel: 'Glutgarten', bio: 'pk_vulkan', musik: 'sg_wald', sgHoechst: 48, z: leer(40, 40, [20, 0], [[16, 20], [30, 18], [21, 34]]),
-      tore: [[20, 0, 'sg_platz', 11, 32]], stellen: [[16, 20], [30, 18], [21, 34]], wiese: rund(20, 22, 5), items: [], figuren: [] },
+    pk_vulkan: { titel: 'Glutgarten', bio: 'pk_vulkan', musik: 'sg_wald', sgHoechst: 48, z: GLUTGARTEN,
+      tore: [[20, 0, 'sg_platz', 11, 32]], stellen: [[16, 20], [30, 18], [21, 34]], items: [], figuren: [] },
   }, ARTEN);
 }
