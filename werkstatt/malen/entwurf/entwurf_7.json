@@ -51,7 +51,7 @@
   "nr": 337,
   "name": "Knack",
   "idee": "Ein kleiner Urzeitjäger, der seine dicke Schwanzkeule stolz in die Luft reckt. Damit klopft er an jeden Stein, ob einer antwortet.",
-  "umriss": "runder Kopf vorn, dicke Steinkeule am Schwanz hoch hinten",
+  "umriss": "Saurierkind mit dicker Schwanzkeule",
   "haltung": "steht breit auf zwei Beinen, Keule erhoben",
   "farben": [
    "#E0506E",
@@ -59,8 +59,8 @@
    "#3E9FB0",
    "#FFB347"
   ],
-  "vorn": "Chubby baby dinosaur creature standing on two strong short legs, facing left, very thick raspberry red tail raised high behind its back and swelling at the tip into one big knobbly cream stone club growing out of the skin. Big round head with a clear friendly snout, two small square teeth in a wide grin, short arms, cream belly, teal stripes along back and tail. Big round golden eyes, eager stubborn look.",
-  "hinten": "Chubby baby dinosaur creature on two strong short legs, raspberry red skin, teal stripes along the back, very thick tail raised high toward the viewer ending in one big knobbly cream stone club.",
+  "vorn": "cute chubby baby dinosaur standing on two strong short legs and facing left, raspberry red skin with teal stripes, cream belly, big round head with a friendly snout, short arms, very thick tail raised behind ending in a knobbly cream club, big round golden eyes, wide smile",
+  "hinten": "cute chubby baby dinosaur on two strong short legs, raspberry red skin with teal stripes, very thick raised tail ending in a knobbly cream club",
   "hoehe": 62
  },
  {
@@ -384,17 +384,17 @@
  {
   "nr": 358,
   "name": "Uraltus",
-  "idee": "Bart und Brauen sind so lang geworden, dass die alte Walnuss darin ruht wie in einem Nest und Geschichten erzählt.",
-  "umriss": "große Walnuss im Nest aus Bart, Brauen wie Flügel",
-  "haltung": "ruht im eigenen Bart und erzählt",
+  "idee": "Niemand weiß, wie alt es ist. In seinem Bart haben schon Generationen von Vögeln gebrütet.",
+  "umriss": "uraltes rundes Nusstier mit Riesenbart",
+  "haltung": "sitzt gemütlich",
   "farben": [
    "#B093E8",
    "#DFA067",
    "#FFF2DC",
    "#6D7FD6"
   ],
-  "vorn": "A huge ancient walnut creature facing left, its whole round body one hard tan nutshell with deep curved wrinkles and a split seam on top. The face sits directly on the shell: big round nut nose, small bright blue eyes, warm crooked smile. Enormous fluffy lilac eyebrows sweep upward like two wings with cream tips, and a gigantic lilac beard flows down and curls around the body in thick swirls like a nest. Two stubby root feet peek out.",
-  "hinten": "One huge round tan walnut shell with deep curved wrinkles and a split seam, resting in a thick nest of swirling lilac beard hair, two fluffy lilac eyebrows sticking up like wings.",
+  "vorn": "ancient round animal like a giant old hamster sitting on four short feet and facing left, tan wrinkled back like a walnut shell, soft cream face with a big round nose, small bright blue eyes, enormous fluffy lilac eyebrows sweeping upward like wings and a huge fluffy lilac beard flowing to the ground, warm smile",
+  "hinten": "ancient round animal like a giant old hamster, tan wrinkled back like a walnut shell, fluffy lilac eyebrows and beard visible at the sides, short feet",
   "hoehe": 92
  },
  {
@@ -449,16 +449,16 @@
   "nr": 362,
   "name": "Altmoos",
   "idee": "Das Tier saß so lange still, dass seine Flechtenmähne den Boden berührt und Birken auf seinem Rücken wachsen.",
-  "umriss": "runder Felsblock mit Mähne und drei Bäumchen",
-  "haltung": "sitzt da und döst",
+  "umriss": "riesiger sitzender Steinbilch mit Bäumchen",
+  "haltung": "steht ruhig auf vier Beinen",
   "farben": [
    "#EBD8B6",
    "#2FB3A3",
    "#FF9A3D",
    "#FFFFFF"
   ],
-  "vorn": "A giant sleepy dormouse beast of smooth ivory cream stone, sitting facing left, round and heavy like a boulder. A thick shaggy mane of bright turquoise lichen flows from its cheeks and neck down to the ground. Three small birch trees with white trunks and round orange leaf crowns grow from its mossy back. Round stone ears, broad soft muzzle, short paws resting on its belly, thick curled tail. Half closed violet eyes, dreamy smile.",
-  "hinten": "Huge round ivory cream stone back covered with turquoise moss and frilly lichen, three small birch trees with white trunks and round orange crowns growing on it, two round stone ears, thick curled tail.",
+  "vorn": "giant gentle stone beast like a huge dormouse on four short thick legs facing left, smooth ivory cream stone body, thick shaggy mane of turquoise lichen around neck and cheeks, three small birch trees with orange leaves growing on its mossy back, round ears, thick bushy tail, half closed violet eyes, dreamy smile",
+  "hinten": "giant gentle stone beast like a huge dormouse on four short thick legs, smooth ivory cream stone body, turquoise lichen mane, three small birch trees with orange leaves on its mossy back, thick bushy tail",
   "hoehe": 106
  },
  {
@@ -481,7 +481,7 @@
   "nr": 364,
   "name": "Schriftwart",
   "idee": "Aus der einen Tafel ist ein ganzes Pfauenrad aus leuchtenden Schiefertafeln geworden.",
-  "umriss": "großes Rad aus Tafeln hinter gebogenem Hals",
+  "umriss": "großer Pfau aus Schiefer",
   "haltung": "steht ruhig mit aufgeschlagenem Rad",
   "farben": [
    "#5F82BE",
@@ -489,8 +489,8 @@
    "#FFF4DC",
    "#3C4F86"
   ],
-  "vorn": "A large elegant peacock made of smooth slate blue stone, standing calmly on two sturdy cream legs and facing left. Behind its body opens a wide round fan of seven broad slate slabs with rounded tops, every slab decorated with one big glowing golden circle and wavy golden lines. Curved thick neck, cream stone chest, small round head with a short wide cream beak and a crest of three flat pebbles. Bright golden eyes, proud kind look.",
-  "hinten": "Wide round fan of seven broad slate blue stone slabs with rounded tops, each decorated with a big glowing golden circle, thick curved neck and pebble crest above, two sturdy cream legs below.",
+  "vorn": "large elegant peacock standing on exactly two cream legs and facing left, smooth slate blue body, cream chest, small head with a crest of three round feathers, short cream beak, behind it a wide open fan tail of seven broad slate blue feathers, each with one glowing golden circle and golden lines, bright golden eyes, proud kind look",
+  "hinten": "large elegant slate blue peacock on two cream legs, wide open fan tail of seven broad slate blue feathers, each with one glowing golden circle and golden lines, small head with crest",
   "hoehe": 108
  },
  {
@@ -608,17 +608,17 @@
  {
   "nr": 372,
   "name": "Kammerton",
-  "idee": "Das Wesen ist selbst eine lebendige Stimmgabel und wippt wie ein Vogel auf einem einzigen kräftigen Bein.",
-  "umriss": "hohes U auf Tropfenkörper mit einem Bein",
-  "haltung": "balanciert auf einem Bein und singt",
+  "idee": "Wenn er die beiden Kopffedern anschlägt, erklingt ein so reiner Ton, dass ringsum alles still wird.",
+  "umriss": "schlanker Klangvogel mit Gabelschopf",
+  "haltung": "steht singend auf zwei Beinen",
   "farben": [
    "#A9C4EE",
    "#FFD35C",
    "#FFFFFF",
    "#5B7FD0"
   ],
-  "vorn": "A living tuning fork creature with a bird like teardrop body of polished silver blue metal, facing left. From the top of its round head rise two very long thick parallel metal prongs, forming a tall U shape twice as high as the body. It balances on one single strong tapered leg with a round golden foot. Two short golden fin wings, golden rings around the body, small golden beak open in song. Closed happy eyes with curved lids.",
-  "hinten": "Polished silver blue teardrop body seen from behind, two very long thick metal prongs rising in a tall U shape, golden rings, two short golden fin wings, one tapered leg with golden foot.",
+  "vorn": "Slender elegant bird like a crane standing on two long legs and facing left, silver blue feathers with a metallic shine, two long straight parallel silver head feathers rising like a tuning fork, closed golden beak, golden rings on neck and legs, golden wing tips, one large calm dark blue eye with a white highlight, long smooth tail.",
+  "hinten": "slender elegant silver blue bird like a crane on two long legs, two long straight parallel silver head feathers rising like a tuning fork, golden wing tips, long smooth tail",
   "hoehe": 100
  },
  {
@@ -673,7 +673,7 @@
   "nr": 376,
   "name": "Donnerkeil",
   "idee": "Dieser urzeitliche Tintenfisch hat einen Leib aus blankem Metall, spitz wie ein Pfeil. In seinen gezackten Fangarmen knistert ein Gewitter.",
-  "umriss": "spitzer Kegelleib mit sechs Zackenarmen vorn",
+  "umriss": "spitzer Urzeitkalmar mit Blitzlinien",
   "haltung": "schwimmt schräg, Gesicht und Arme nach links unten, Spitze nach rechts oben",
   "farben": [
    "#7F9BD8",
@@ -681,8 +681,8 @@
    "#FFFFFF",
    "#E45FA8"
   ],
-  "vorn": "a floating ancient squid creature facing left, body tilted diagonally, a long smooth cone shell of polished steel blue metal pointing up to the right. At the wide lower left end sits a soft blue head with two large magenta eyes with white sparks and a bold grin. Six thick zigzag shaped yellow crystal arms fan out from around the head, all six clearly visible. Two soft wavy pink fins grow along the shell, glowing yellow lightning lines run across it.",
-  "hinten": "long pointed cone shell of polished steel blue metal tilted diagonally, glowing yellow lightning lines across it, two soft wavy pink fins at the sides, six zigzag yellow crystal arms fanning out at the far end",
+  "vorn": "cute ancient squid creature floating to the left, long smooth pointed cone shell of steel blue metal with glowing yellow lightning lines pointing to the upper right, soft light blue head with two large magenta eyes and a bold smile, six wavy yellow tentacles hanging down from the head, two soft pink fins on the shell",
+  "hinten": "ancient squid creature floating, long smooth pointed cone shell of steel blue metal with glowing yellow lightning lines, two soft pink fins, six wavy yellow tentacles",
   "hoehe": 88
  },
  {
@@ -833,16 +833,16 @@
   "nr": 386,
   "name": "Animara",
   "idee": "Das kleine Lichtwesen hat riesige Lauschohren wie Muschelhälften und sein Schweif zieht Ringe wie ein Echo.",
-  "umriss": "zierliches Fragezeichen mit zwei großen Ohrbögen und Ringen",
-  "haltung": "schwebt eingerollt und schaut über die Schulter",
+  "umriss": "zartes weißes Mausewesen mit Muschelohren",
+  "haltung": "sitzt neugierig",
   "farben": [
    "#FFF4E6",
    "#FF9E8A",
    "#5C8FF0",
    "#FFD15C"
   ],
-  "vorn": "A small delicate mythical spirit facing left, floating with its slim body curled like a question mark, knees tucked up. Two gigantic scalloped ears shaped like open seashell halves rise from its round head, bigger than the head itself, peach pink inside. Pearl white velvety body, thin long tail passing through three floating golden light rings. Small blue drop marking on the chest. Huge bright blue eyes, soft curious smile.",
-  "hinten": "Small sitting pearl white velvety back, two gigantic scalloped ears like seashell halves with white backs, long thin white tail curling upward, thin golden light rings looping behind the body.",
+  "vorn": "small delicate mythical mouse spirit sitting upright and facing left, pearl white velvety fur, two gigantic scalloped ears like open seashells with peach pink inside, two small front paws, two hind feet, one long thin curled tail with a golden tuft, huge bright blue eyes, soft curious smile, nothing around it",
+  "hinten": "small delicate pearl white mythical mouse spirit sitting upright, two gigantic scalloped ears like seashells, one long thin curled tail with a golden tuft",
   "hoehe": 82
  }
 ]

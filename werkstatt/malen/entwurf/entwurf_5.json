@@ -51,16 +51,16 @@
   "nr": 229,
   "name": "Wirbelfuß",
   "idee": "Beim Drehen auf einer Zehenspitze öffnen sich die Hosenfedern zu einem wirbelnden Kreisel.",
-  "umriss": "schlanker Vogel auf einer Zehenspitze mit waagrechtem Federkreisel",
-  "haltung": "dreht auf einer Zehe, ein Bein waagrecht gestreckt",
+  "umriss": "hoher Laufvogel mit Federwirbel",
+  "haltung": "rennt nach links",
   "farben": [
    "#FFB81F",
    "#6FD9B8",
    "#FFF6E0",
    "#A8552E"
   ],
-  "vorn": "A tall slender marigold yellow bird spinning on the tip of one long toe, facing left, the other very long leg stretched out straight and horizontal. Long mint green feathers around its hips fly outward as a wide spiral disc. Its long neck arches backward, narrow wings raised above the head and curving together, short brown beak, cream face with a brown eye stripe, confident focused eyes, bold grin.",
-  "hinten": "Golden yellow bird back with folded wing, big plume of long curved mint green feathers sweeping upward, long narrow yellow tail feather, two pointed yellow head crests, slim brown leg with long toes.",
+  "vorn": "tall slender marigold yellow bird running to the left on two very long strong legs, both legs clearly visible, long neck, short brown beak, cream face with a brown eye stripe, long mint green feathers at the hips and tail flying up in a swirl, small yellow wings, confident eyes, bold grin",
+  "hinten": "tall slender marigold yellow bird on two very long legs, long neck, long mint green feathers at hips and tail flying up in a swirl",
   "hoehe": 106
  },
  {
@@ -243,7 +243,7 @@
   "nr": 241,
   "name": "Sternenmeer",
   "idee": "Der ausgewachsene Himmelswal ist durchscheinend, und in seinem Bauch kreist ein leuchtender Sternennebel.",
-  "umriss": "gewaltiger Wal mit Flügelflossen und wehendem Schleierschweif",
+  "umriss": "riesiger sanfter Wal voller Sterne",
   "haltung": "gleitet ruhig und breit wie ein Schiff",
   "farben": [
    "#8A86F0",
@@ -251,8 +251,8 @@
    "#FFD84D",
    "#FF8FBF"
   ],
-  "vorn": "A gigantic gentle whale creature floating toward the left, with enormous wing-like flippers spread wide. Its large rounded belly is transparent pale lilac glass, inside it a bright pink and golden spiral of tiny stars turns slowly. Periwinkle blue back, grooved white throat, tail fluke dissolving into long golden veils, small wise golden eye, soft closed smile, slow majestic movement.",
-  "hinten": "Broad periwinkle blue whale back, enormous wing-like flippers spread to both sides, edge of the round pink glass belly with stars visible below, large golden tail fluke like silk. Floating.",
+  "vorn": "gigantic gentle whale gliding to the left, smooth periwinkle blue back, the grooved belly glows in pink and violet like a galaxy with many tiny golden stars, one smooth body, two enormous wing-like side fins, tail fluke ending in long golden veils, small wise golden eye, soft closed smile",
+  "hinten": "gigantic gentle periwinkle blue whale, two enormous wing-like side fins, belly glowing pink and violet with tiny golden stars, tail fluke ending in long golden veils",
   "hoehe": 108
  },
  {
@@ -322,17 +322,17 @@
  {
   "nr": 246,
   "name": "Wirbelon",
-  "idee": "Der kleine Kreisel ist zum fröhlichen Wirbelwind geworden, dessen ganzer Unterleib sich dreht.",
-  "umriss": "dicker Streifentrichter mit Wellenschweif",
-  "haltung": "dreht sich auf einer Spitze, Pfoten ausgebreitet",
+  "idee": "Sein Schweif dreht sich so schnell, dass ein echter Wirbelwind daraus wird. Darauf reitet er von Wipfel zu Wipfel.",
+  "umriss": "großes Hörnchen mit gewaltigem Wirbelschweif",
+  "haltung": "springt nach links",
   "farben": [
    "#3FB6DE",
    "#FFF5E1",
    "#F27B2C",
    "#FFD166"
   ],
-  "vorn": "A big cheerful whirlwind squirrel animal facing left. Its whole lower body is one thick spinning funnel of fluffy fur with broad sky blue and cream spiral stripes, ending in one small point. A huge striped bushy tail curls up behind it like a wave. Round orange furry head with leaf-shaped ears swept back, cream muzzle and chest, two short orange paws spread wide, bright yellow eyes, mischievous wide smile.",
-  "hinten": "Thick spinning funnel of fluffy fur with broad sky blue and cream spiral stripes ending in one small point, huge striped bushy tail curling up, orange leaf-shaped ears, two short orange paws.",
+  "vorn": "big athletic squirrel animal running to the left on four strong legs, all four clearly visible, orange fur, cream muzzle and belly, pointed ears with tufts, an enormous bushy tail bigger than the body streaming out behind to the upper right like a flame, solid and full, with swirling sky blue and cream stripes, bright yellow eyes, mischievous smile",
+  "hinten": "big athletic squirrel animal on four legs, orange fur, pointed ears with tufts, enormous solid bushy tail streaming upward like a flame with swirling sky blue and cream stripes",
   "hoehe": 104
  },
  {
@@ -371,16 +371,16 @@
   "nr": 249,
   "name": "Gewittrax",
   "idee": "Der Gewitterelefant bäumt sich auf, seine Ohren türmen sich wie Donnerwolken und seine Stoßzähne sind gezackt wie Blitze.",
-  "umriss": "aufgebäumter Elefant mit Wolkenohren und Zackenzähnen",
-  "haltung": "bäumt sich auf und trompetet nach oben",
+  "umriss": "mächtiger Gewitterelefant",
+  "haltung": "steht mächtig auf vier Beinen",
   "farben": [
    "#A3A0DE",
    "#F5F4FF",
    "#2FA4FF",
    "#FFDD3D"
   ],
-  "vorn": "A gigantic thundercloud elephant rearing up on its hind legs, facing left, long trunk raised high in a trumpeting S curve. Two enormous towering ears made of piled billowing clouds, white on top and lavender below. Two bright electric blue tusks shaped like zigzag lightning bolts. Heavy lavender cloud body, blue lightning cracks glowing on the chest, thick raised front feet, blazing yellow eyes, mighty open mouth.",
-  "hinten": "Broad violet elephant back standing upright on two thick hind legs, two enormous white and lavender cloud ears, trunk raised high, short curled tail, thin glowing blue lightning lines on the shoulders.",
+  "vorn": "gigantic thundercloud elephant standing on four thick legs and facing left, lavender skin, long trunk raised high, two enormous ears made of soft white and lavender clouds, two electric blue tusks, glowing blue lightning lines on chest and legs, billowing cloud ridge along the back, blazing yellow eyes",
+  "hinten": "gigantic lavender thundercloud elephant on four thick legs, enormous cloud ears, billowing cloud ridge along the back, glowing blue lightning lines",
   "hoehe": 112
  },
  {
@@ -498,17 +498,17 @@
  {
   "nr": 257,
   "name": "Störgeist",
-  "idee": "Aus der verrutschten Kugel ist ein schwebender Scheibenkater geworden, der im Flackern verschwindet und wieder auftaucht.",
-  "umriss": "hohe Glocke aus fünf verrutschten Scheiben mit spitzen Ohren",
-  "haltung": "schwebt und hebt schelmisch die Pfoten",
+  "idee": "Wenn sie durch ein Zimmer schwebt, flackern die Lampen und jedes Radio knistert.",
+  "umriss": "schwebende Geisterkatze mit Blitzstreifen",
+  "haltung": "schwebt nach links",
   "farben": [
    "#8757EA",
    "#FF62AE",
    "#FFE74A",
    "#F3ECFF"
   ],
-  "vorn": "A tall floating cat-like ghost creature facing left. Its smooth bell-shaped violet body is split into five thick horizontal slices that are shifted left and right, with glowing lemon yellow light in every gap. The lowest slice ends in three soft rounded waves. Long pointed pink ears, two round mitten paws raised playfully, a curling tail made of small separate violet pieces, big oval white eyes with pink pupils, wide sly smile.",
-  "hinten": "Tall floating violet bell-shaped body split into five thick shifted slices, glowing lemon yellow light in the gaps, long pointed pink ears, curling tail of small separate violet pieces, wavy lower edge.",
+  "vorn": "graceful floating ghost cat facing left, smooth violet body with four legs tucked in as if swimming through the air, glowing lemon yellow zigzag stripes on back and tail, large pointed ears with pink inside, long curling tail that fades into violet mist, big white eyes with pink pupils, sly wide smile",
+  "hinten": "graceful floating ghost cat, smooth violet body, glowing lemon yellow zigzag stripes on back and tail, large pointed ears, long curling tail that fades into violet mist",
   "hoehe": 100
  },
  {
@@ -779,7 +779,7 @@
    "#FFE84F",
    "#2FAA98"
   ],
-  "vorn": "A graceful long-necked mushroom animal walking to the left on four slim teal root legs. Its smooth cream body is round like a bulb, and the long neck curves upward like a swan. A wide coral red mushroom cap with pale yellow dots grows on top of its head, bright lemon yellow glowing gills underneath shining on its small cream animal face. Frilly cream mushroom ring around the neck, big teal eyes, kind smile.",
+  "vorn": "Graceful long necked fawn like mushroom animal walking to the left on four slim teal legs, all four legs clearly visible. Smooth cream body, long neck curving upward like a swan. A wide coral red mushroom cap with pale yellow dots grows on top of its head like a sun hat. Frilly cream mushroom frill around the neck, short tail. Small cream deer snout with closed smiling mouth, big teal eyes.",
   "hinten": "Round smooth cream bulb body on four slim teal root legs, long curved cream neck with a frilly mushroom ring, wide coral red cap with pale yellow dots, thin lemon yellow glow below the rim.",
   "hoehe": 106
  },
@@ -802,17 +802,17 @@
  {
   "nr": 276,
   "name": "Widerhall",
-  "idee": "Der Felsbär ist innen hohl wie eine Trommel, in seiner Flanke kreisen leuchtende Ringe aus altem Klang.",
-  "umriss": "Tonnenkörper mit leuchtendem Ringloch auf vier Beinen",
-  "haltung": "steht quer und ruft mit erhobener Schnauze",
+  "idee": "Jedes Geräusch, das er hört, leuchtet als Ring in seinem Fell auf und klingt noch einmal leise nach.",
+  "umriss": "kräftiger Felsbär mit Klangringen im Fell",
+  "haltung": "steht ruhig auf vier Beinen",
   "farben": [
    "#F0AE78",
    "#7E5AD8",
    "#38CBC8",
    "#FFF0DC"
   ],
-  "vorn": "A sturdy four-legged rock bear animal standing sideways, facing left, its big barrel body hollow like a stone drum. A large round opening in the flank glows violet with bright turquoise rings one inside the other. Thick sandy peach rock plates with cream stripes, two huge funnel-shaped shell ears, broad rounded muzzle lifted up with a small round open mouth, half-closed turquoise eyes, short thick legs, calm dreamy mood.",
-  "hinten": "Broad sandy peach rock plates with cream stripes, round glowing violet opening with turquoise rings in the flank, two huge funnel-shaped shell ears, four short thick legs, small stubby stone tail.",
+  "vorn": "sturdy rock bear standing on four thick legs and facing left, sandy peach fur with cream stripes, on its shoulder and hip glowing turquoise and violet ring markings like sound waves, two very large round shell shaped ears with violet inside, broad muzzle, half closed turquoise eyes, calm dreamy smile",
+  "hinten": "sturdy rock bear on four thick legs, sandy peach fur with cream stripes, glowing turquoise and violet ring markings on hips, two very large round shell shaped ears",
   "hoehe": 88
  },
  {
@@ -835,23 +835,23 @@
   "nr": 278,
   "name": "Fahl",
   "idee": "Der blinde Bachmolch tastet sich mit langen Fransen am Kopf voran, die wie ein Schal hinter ihm wehen.",
-  "umriss": "flacher Schleicher mit Paddelschnauze und Fransenschal",
-  "haltung": "schleicht tief am Boden, eine Pfote tastend vor",
+  "umriss": "kleiner blasser Höhlenmolch",
+  "haltung": "krabbelt nach links",
   "farben": [
    "#F6F0FA",
    "#A77BEB",
    "#3CCBD3",
    "#FFC2D4"
   ],
-  "vorn": "A small cave salamander creeping low to the left, belly near the ground, one front foot stretched forward with spread round toes, feeling the way. Pearl white smooth body, broad flat duck-like snout, eyes closed as two gentle curved lines. Three long frilly violet gill ribbons stream back from each side of the head like a scarf. Row of turquoise glowing dots along the side, flat paddle tail, calm little smile.",
-  "hinten": "Low pale lilac salamander back, row of glowing turquoise dots along spine and tail, two broad frilled violet gill fans rising behind the round white head, four small legs with peach toes.",
+  "vorn": "cute small cave salamander crawling to the left on four short legs with round toes, two in front and two behind, pearl white smooth body, broad flat snout, eyes closed as gentle curved lines, three frilly violet gills on the side of the head, row of turquoise glowing dots along the side, flat paddle tail, calm little smile",
+  "hinten": "cute small pearl white cave salamander on four short legs with round toes, frilly violet gills, turquoise glowing dots, flat paddle tail",
   "hoehe": 50
  },
  {
   "nr": 279,
   "name": "Bleicholm",
   "idee": "Der bleiche Riesenolm schwebt schlafend durch die dunkle Grotte. Seine Kiemen sind zu einem verzweigten Kranz gewachsen.",
-  "umriss": "langer Olm in weiter S Kurve mit Kiemenkranz",
+  "umriss": "langer weißer Höhlenmolch mit violettem Kiemenkranz",
   "haltung": "schwebt lang ausgestreckt nach links, Schwanz geschwungen",
   "farben": [
    "#F4EEFB",
@@ -859,8 +859,8 @@
    "#2FC2CC",
    "#FFC2D4"
   ],
-  "vorn": "a very long pearl white cave salamander floating asleep to the left in side view, its smooth thick body stretched out in one open flowing S curve from head to tail. Four short legs with round toes, two behind the head and two near the tail, all four clearly visible. Six huge branching violet gills like feathery coral form a wide crown around the head. Glowing turquoise dots along the side, broad flat finned tail, closed curved eyelids, dreamy smile.",
-  "hinten": "long pearl white salamander back in an open S curve, glowing turquoise dots along the spine, four short legs, broad finned tail, crown of branching violet gills around the head",
+  "vorn": "large pearl white cave salamander walking to the left on four short legs with round toes, two in front and two behind, long smooth thick body, one broad flat finned tail stretched out straight to the right, six branching violet gills like coral branches behind the head, row of glowing turquoise dots along the side, closed curved eyelids, dreamy smile",
+  "hinten": "large pearl white cave salamander on four short legs, long smooth thick body, one broad flat finned tail, six branching violet gills behind the head, glowing turquoise dots along the sides",
   "hoehe": 100
  }
 ]

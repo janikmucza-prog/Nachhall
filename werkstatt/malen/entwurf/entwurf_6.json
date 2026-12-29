@@ -17,17 +17,17 @@
  {
   "nr": 281,
   "name": "Tiefglimm",
-  "idee": "Aus dem Stelzenfisch wird ein langer Bandfisch, unter dessen gewölbtem Bauch kräftige Leuchtfühler wie ein Vorhang hängen.",
-  "umriss": "liegender Bogen mit Fransenvorhang",
-  "haltung": "schwebend, in hohem Bogen gespannt",
+  "idee": "Tief unten, wo keine Sonne hinkommt, leuchten seine Schleierflossen wie Laternen im Nebel.",
+  "umriss": "eleganter Tiefseefisch mit leuchtenden Schleierflossen",
+  "haltung": "gleitet nach links",
   "farben": [
    "#D9468C",
    "#FFE98A",
    "#6A4BC4",
    "#FFB3CF"
   ],
-  "vorn": "a long ribbon fish creature facing left, hovering, its raspberry pink body arched high like a bridge, seven thick sturdy feeler fins hanging in a row from its belly like a curtain, each thick as a rope and ending in a big glowing yellow ball, bright yellow star spots along the side, one tall wavy violet sail fin along the whole back, forked violet tail, smooth rounded head, half closed yellow eyes, serene smile",
-  "hinten": "long arched raspberry pink fish back, tall wavy violet sail fin along the whole spine, yellow star spots on the sides, row of thick feeler fins with glowing yellow balls hanging below, forked violet tail",
+  "vorn": "elegant deep sea fish swimming to the left, streamlined raspberry pink body with bright yellow star spots along the side, tall wavy violet sail fin along the back, long flowing violet veil fins below the belly whose tips glow warm yellow, large forked violet tail, half closed yellow eyes, serene smile",
+  "hinten": "elegant raspberry pink deep sea fish with yellow star spots, tall wavy violet sail fin, long flowing violet veil fins with glowing yellow tips, large forked violet tail",
   "hoehe": 96
  },
  {
@@ -80,17 +80,17 @@
  {
   "nr": 285,
   "name": "Kettgeist",
-  "idee": "Die Eisenringe haben sich zu einer lockeren Schlange gestapelt, die wie eine Sprungfeder auf und ab wippt.",
-  "umriss": "wippende Sprungfeder aus Ringen",
-  "haltung": "aufgerichtet, schwankend",
+  "idee": "Zwischen seinen rostigen Schuppen glüht etwas Violettes. Nachts hört man es leise scheppern.",
+  "umriss": "geisterhaftes Schuppentier mit glühenden Fugen",
+  "haltung": "läuft aufrecht nach links",
   "farben": [
    "#D9623B",
    "#7E97B8",
    "#FFF2A0",
    "#5C5488"
   ],
-  "vorn": "a serpent creature facing left made of eight big thick rusty orange iron rings, stacked in a loose S-shaped curve like a bouncy coil spring, soft violet ghost body glowing in the gaps between the rings, the largest ring on top framing a round smooth violet blob face, two huge round pale yellow eyes half closed, small cheeky grin, two short chubby steel blue paws at the sides, tail end curled into a small ring on the ground",
-  "hinten": "loose S-shaped stack of big thick rusty orange iron rings, soft violet ghost body glowing in the gaps, largest ring on top, two short steel blue paws at the sides, small curled tail ring below",
+  "vorn": "ghostly pangolin creature walking to the left on two strong hind legs, soft violet body, back, head and long thick tail covered with overlapping rusty orange iron scales, violet light glowing in the gaps between the scales, two short blue paws with claws, pale yellow glowing eyes, small cheeky grin, long tail stretched out behind for balance",
+  "hinten": "ghostly pangolin creature on two strong hind legs, back, head and long thick tail covered with overlapping rusty orange iron scales, violet light glowing in the gaps",
   "hoehe": 88
  },
  {
@@ -113,15 +113,15 @@
   "nr": 287,
   "name": "Sandzwick",
   "idee": "Der Panzer dieses kleinen Krebses ist gewellt wie eine Düne, und seine Augen sitzen auf langen Stielen.",
-  "umriss": "flacher Hügel mit zwei Stielaugen",
+  "umriss": "flache Krabbe mit Dünenpanzer",
   "haltung": "flach geduckt, lauernd",
   "farben": [
    "#F0BE58",
    "#8A4FB0",
    "#3CC6C0"
   ],
-  "vorn": "a small flat crab creature facing left, wide low golden yellow shell shaped like a smooth sand dune with a curled crest on top, curved purple ripple stripes across the shell, exactly two eyes, large round and turquoise, sitting on two short thick stalks above the shell, simple smooth front with a small sneaky grin, two chubby purple pincers held open in front, six short sturdy golden legs pressed low to the ground",
-  "hinten": "wide low golden dune-shaped shell with a curled crest and curved purple ripple stripes, two short thick eye stalks rising above it, chubby purple pincers at both sides, six short golden legs",
+  "vorn": "cute small crab creature seen from the front, wide low golden yellow shell shaped like a sand dune with curved purple stripes, cream face with two big turquoise eyes and a sneaky grin, two arms at the sides with chubby purple claws, six short golden legs below, three on each side",
+  "hinten": "wide low golden yellow crab shell shaped like a sand dune with curved purple stripes, two chubby purple claws at the sides, six short golden legs",
   "hoehe": 50
  },
  {
@@ -158,17 +158,17 @@
  {
   "nr": 290,
   "name": "Eiszapf",
-  "idee": "Der Zapfenbart ist so lang geworden, dass der Eiskobold darauf herumläuft wie auf Stelzen.",
-  "umriss": "Ei auf dicken Zapfenstelzen",
-  "haltung": "auf dem eigenen Bart balancierend",
+  "idee": "In seinem Bart wachsen Eiszapfen. Im Sommer tropft er ein wenig und ist darüber sehr beleidigt.",
+  "umriss": "stämmiges Eistier mit Zapfenbart",
+  "haltung": "steht stämmig auf vier Beinen",
   "farben": [
    "#5CCBEA",
    "#2F62C4",
    "#FFE066",
    "#BFF1F5"
   ],
-  "vorn": "a round egg-shaped ice beast facing left, balancing high above the ground on its own beard, five thick long cobalt blue icicles growing from its wide rounded muzzle down to the ground like sturdy stilts, smooth aqua blue body, two small stubby feet dangling behind, short mitten paws stretched out for balance, three short frosty spikes on top of the head, big round lemon yellow eyes, wide mischievous grin",
-  "hinten": "round smooth aqua blue egg-shaped back held high above the ground, thick long cobalt blue icicle stilts below, two small stubby feet dangling, short mitten paws at the sides, three frosty spikes on the head",
+  "vorn": "stocky young ice beast like a small bear standing on four thick legs and facing left, aqua blue fur, short beard of cobalt blue icicles under the chin, row of blue ice spikes along the back, short tail with an ice tip, big lemon yellow eyes, wide mischievous grin, face completely free",
+  "hinten": "stocky young ice beast like a small bear on four thick legs, aqua blue fur, row of blue ice spikes along the back, short tail with an ice tip",
   "hoehe": 92
  },
  {
@@ -237,15 +237,15 @@
   "nr": 295,
   "name": "Watschel",
   "idee": "Der kleine Pinguin stolpert ständig über seine zwei viel zu langen Schwanzfedern.",
-  "umriss": "kippendes Ei mit zwei langen Schwanzzipfeln",
+  "umriss": "kleines flauschiges Pinguinküken mit rotem Rücken",
   "haltung": "stolpernd, nach vorn kippend",
   "farben": [
    "#C23A66",
    "#FFE3A3",
    "#35BFC4"
   ],
-  "vorn": "a clumsy baby penguin creature facing left, plump egg-shaped body with a very big round head, two long narrow tail feathers growing from its rump and curling up close behind its back, crimson red with turquoise tips, one turquoise foot lifted in a wobbly step, two short crimson flippers stretched out for balance, crimson red back and head, creamy yellow face and belly, short broad turquoise beak, wide surprised round eyes",
-  "hinten": "plump egg-shaped crimson red back with a big round head, two long narrow tail feathers curling upward from the rump with turquoise tips, two short crimson flippers stretched out, turquoise feet, one lifted",
+  "vorn": "fluffy downy seabird chick waddling to the left, round soft body with wine red feathers on back and head and a pale yellow belly and face, small turquoise beak and webbed turquoise feet, two tiny wings, two long curved tail feathers with turquoise tips, curious dark eyes",
+  "hinten": "fluffy downy seabird chick seen from behind, wine red feathers on back and head, webbed turquoise feet, two tiny wings, two long curved tail feathers with turquoise tips",
   "hoehe": 62
  },
  {
@@ -499,16 +499,16 @@
  {
   "nr": 312,
   "name": "Grauwelp",
-  "idee": "Der schüchterne Welpe hat statt Hinterbeinen eine Nebelwolke, in der er sich am liebsten versteckt.",
-  "umriss": "Welpenkopf vor runder Wolke",
-  "haltung": "geduckt, Pfoten über der Nase",
+  "idee": "Ein scheuer Welpe, dessen Schweif aus rosigem Nebel besteht. Er folgt gern, aber immer mit etwas Abstand.",
+  "umriss": "trauriger Welpe mit Nebelschweif",
+  "haltung": "sitzt scheu",
   "farben": [
    "#7488B8",
    "#FFA45C",
    "#F5D3DE"
   ],
-  "vorn": "a shy puppy creature facing left, lying low with both front paws covering its nose, whole rear body is one round puffy cloud of pale rose mist, slate blue fur, oversized head with one ear up and one ear flopped down, small orange flame-shaped patch on the forehead, big worried orange eyes peeking over the paws",
-  "hinten": "slate blue puppy lying flat, rear body made of one big puffy pale rose cloud, one ear standing up and one ear flopped down, two slate blue front paws at the sides",
+  "vorn": "shy slate blue puppy sitting and facing left, two front legs and two hind legs clearly visible, large head with one ear up and one ear flopped down, small orange flame shaped patch on the forehead, big worried orange eyes, a very big fluffy tail of pale rose mist curling up behind it",
+  "hinten": "shy slate blue puppy sitting, one ear up and one ear flopped down, very big fluffy tail of pale rose mist curling up",
   "hoehe": 56
  },
  {
@@ -733,17 +733,17 @@
  {
   "nr": 327,
   "name": "Wrackspuk",
-  "idee": "Ein großer Seegeist, dessen gewölbter Rücken aus alten Schiffsplanken gewachsen ist. Zwischen den Rippen leuchtet warmes Licht.",
-  "umriss": "buckliger Seegeist mit Plankenrücken und Tangbart",
-  "haltung": "beugt sich nach links, zwei lange Arme hängen herab",
+  "idee": "Aus dem kleinen Boot ist ein ganzes Wrack geworden. In seinem Bauch brennt noch immer das Licht der alten Laterne.",
+  "umriss": "großes Seeungeheuer mit Rücken aus Schiffsplanken",
+  "haltung": "stapft nach links",
   "farben": [
    "#B57C48",
    "#1F9C86",
    "#FFD54A",
    "#7FE0C8"
   ],
-  "vorn": "a tall stooping sea ghost creature facing left, one flowing teal green body from head to ragged seaweed hem. Along its arched back curved brown driftwood planks grow out of the skin like the plates of an armadillo, overlapping and edged with seaweed, warm amber light glowing in the narrow gaps. Long pointed snout, two big round kind amber eyes clearly visible, shaggy seaweed beard, two long slender arms with soft hands hanging down at its sides.",
-  "hinten": "tall stooping teal green sea ghost from behind, arched back covered with overlapping curved brown driftwood planks, amber light in the gaps, two long slender arms, ragged seaweed hem at the bottom",
+  "vorn": "large sea beast like a giant marine iguana walking to the left on four strong legs, teal green skin, its back covered with overlapping curved brown driftwood planks like the hull of an old ship, warm amber light glowing between the planks, shaggy mane of dark green seaweed around the neck, long tail with a seaweed fringe, kind round amber eyes",
+  "hinten": "large sea beast like a giant marine iguana on four strong legs, back covered with overlapping curved brown driftwood planks like a ship hull, amber light glowing between them, seaweed mane, long tail with seaweed fringe",
   "hoehe": 106
  },
  {
@@ -765,16 +765,16 @@
   "nr": 329,
   "name": "Korallkron",
   "idee": "Das Korallenwesen steht nun wie ein lebendes Felsentor da und trägt einen ganzen Korallenwald auf dem Rücken.",
-  "umriss": "Torbogen auf vier Säulen mit Astkrone",
-  "haltung": "breit und ruhig stehend wie eine Brücke",
+  "umriss": "großes Riffwesen mit Korallenwald",
+  "haltung": "schreitet auf vier Beinen",
   "farben": [
    "#F0552E",
    "#2FC2B8",
    "#FFE58F",
    "#A8375A"
   ],
-  "vorn": "a giant four-legged coral creature facing left, body shaped like a tall stone archway with four thick pillar legs and a wide open hollow under the belly, a dense forest of branching orange-red coral rising from the whole back like a giant crown, turquoise buds on every branch tip, winding maze grooves on the legs, broad flat head low at the front, small wise yellow eyes, gentle look",
-  "hinten": "dense round crown of branching orange red coral with small turquoise buds covering the whole back, body arched like a stone gateway, four thick pillar legs with brick-like grooves",
+  "vorn": "giant gentle reef beast walking to the left on four thick strong legs, two in front and two behind, sturdy orange red body with fine maze grooves, a dense forest of branching orange red coral with turquoise buds growing along its whole back, broad flat head with small wise yellow eyes, thick tail",
+  "hinten": "giant gentle reef beast on four thick strong legs, sturdy orange red body, dense forest of branching orange red coral with turquoise buds along its whole back, thick tail",
   "hoehe": 108
  },
  {

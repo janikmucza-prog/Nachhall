@@ -176,7 +176,7 @@
  {
   "nr": 130,
   "name": "Fuchsfunk",
-  "idee": "Es streckt eine sehr lange Rüsselschnauze in jede Ritze, während sein Schweif als glühende Kugel hinter ihm wippt.",
+  "idee": "Ein kleines Füchslein mit langer weicher Schnuppernase, dessen Schweif in einer warmen Glut endet.",
   "umriss": "lange waagerechte Schnauze, hinten eine große Leuchtkugel",
   "haltung": "trabt eifrig los, Schnauze weit nach vorn gereckt",
   "farben": [
@@ -185,8 +185,8 @@
    "#FFE9DC",
    "#5C6FA8"
   ],
-  "vorn": "Small raspberry red cub trotting eagerly to the left, one front paw lifted high, with a very long thin tube snout like a shrew stretched straight forward, longer than its head. At the end of its tail bounces one perfectly round glowing yellow ember ball, as big as its head. Pale peach cheeks, slate blue paws, wide leaf shaped ears flopping. Curious crossed eyes looking at its own nose, tiny grin.",
-  "hinten": "Small crimson red cub walking on two legs, grey blue paws, two large upright green leaf ears, orange stripe along the back, short thin tail carrying one round glowing yellow flame ball.",
+  "vorn": "Small raspberry red fox cub trotting to the left on four short legs, all four clearly visible. Long soft slightly curved snuffling snout, pale peach cheeks and belly, slate blue paws, two very wide ears. Its big bushy tail flows upward and turns into a round glowing yellow ember flame at the tip. Curious big eyes, tiny grin.",
+  "hinten": "Small raspberry red fox cub from behind on four short legs, slate blue paws, two very wide ears, big bushy tail flowing upward and turning into a round glowing yellow ember flame at the tip.",
   "hoehe": 62
  },
  {
@@ -241,16 +241,16 @@
   "nr": 134,
   "name": "Trotzflamm",
   "idee": "Ein trotziges Flämmchen mit riesigen Füßen, dessen Kopf in einer steilen Feuerlocke endet.",
-  "umriss": "Tropfen mit Zackenlocke auf zwei riesigen Füßen",
-  "haltung": "stampft auf, Ärmchen verschränkt, Kinn hoch",
+  "umriss": "kleiner trotziger Flammenkobold",
+  "haltung": "steht trotzig auf zwei Beinen",
   "farben": [
    "#F0385A",
    "#FFC928",
    "#FFF0C2",
    "#8A3E7C"
   ],
-  "vorn": "Small stubborn flame child shaped like a fat drop, its head running up into one tall curled flame lock, standing on two enormous round plum coloured feet. Facing left, one giant foot lifted to stomp, tiny arms crossed over its chest, chin raised. Bright raspberry red body, yellow flame tip, cream yellow belly glow. Puffed out cheeks, pouting mouth, thick angry eyebrows made of fire.",
-  "hinten": "Fat drop shaped raspberry red back, smooth and round, two huge round red feet below, one lifted, one tall yellow flame lock on top of the head with a curled tip.",
+  "vorn": "small stubborn fire creature standing on two short legs with plum coloured feet and facing left, round raspberry red body with a cream yellow belly, tall curled flame growing from the top of its head in red, orange and yellow, two short arms at its sides with little fists, thick angry eyebrows, puffed cheeks, pouting mouth",
+  "hinten": "small stubborn fire creature on two short legs with plum coloured feet, round raspberry red body, tall curled flame growing from its head, two short arms",
   "hoehe": 66
  },
  {
@@ -577,16 +577,16 @@
   "nr": 155,
   "name": "Zwölfender",
   "idee": "Sein Geweih ist zu zwei breiten Blattflügeln mit zwölf Spitzen gewachsen, die beim Sprung über den ganzen Körper wehen.",
-  "umriss": "springender Hirsch unter zwei riesigen Blattschwingen",
-  "haltung": "hoher weiter Sprung, Vorderbeine angezogen",
+  "umriss": "stolzer Hirsch mit riesigen Blattgeweih",
+  "haltung": "schreitet auf vier Beinen",
   "farben": [
    "#C05A98",
    "#7CCB3A",
    "#FFE57A",
    "#FFF1E2"
   ],
-  "vorn": "Noble stag in a high graceful leap to the left, front legs folded, hind legs stretched far back. Its two gigantic antlers are broad flat fans of fresh lime green leaves with twelve long pointed tips, sweeping backward over its whole body like wings. Bright rose plum coat with rows of round glowing butter yellow spots, cream chest, long beard of green moss, thin legs. Calm dignified narrow eyes.",
-  "hinten": "Leaping magenta pink stag with four slim legs and dark hooves, rows of small glowing yellow spots, two large lime green leaf wings rising from the shoulders, lime green antlers, short cream tail.",
+  "vorn": "noble stag walking to the left on exactly four slender legs, all four hooves on the ground, two gigantic antlers of fresh lime green leaves with pointed tips spreading wide above its head, rose plum coat with rows of glowing butter yellow spots, cream chest, beard of green moss, short tail, calm dignified eyes",
+  "hinten": "noble stag on four slender legs, two gigantic antlers of fresh lime green leaves, rose plum coat with rows of glowing butter yellow spots, short tail",
   "hoehe": 112
  },
  {
@@ -736,49 +736,49 @@
  {
   "nr": 165,
   "name": "Schwel",
-  "idee": "Ein schüchternes Rauchwölkchen, das sich am liebsten hinter seinem eigenen Schweif versteckt.",
-  "umriss": "runde Wolke mit Flauschohren und langem Kringelschweif",
-  "haltung": "schwebt schräg und zieht den Schweif ein",
+  "idee": "Ein scheues Waschbärchen, dessen Schweif immer ein wenig schwelt. Wenn es sich erschrickt, sieht man nur noch Rauch.",
+  "umriss": "kleiner Waschbär mit rauchigem Ringelschweif",
+  "haltung": "steht scheu auf vier Beinen",
   "farben": [
    "#F5A6A0",
    "#F2D04A",
    "#FFF5E8",
    "#2F9A9C"
   ],
-  "vorn": "Small shy floating smoke cloud creature facing left, round fluffy peach pink body like a puffy cotton ball, two soft cloud tufts like ears, two tiny puffy paws pressed together under the chin. Broad mustard yellow fluffy smoke band around the neck like a scarf. A long soft smoky tail curls up behind the back, fading to cream at the tip. Chubby face with big timid teal eyes glancing sideways, small worried mouth.",
-  "hinten": "Small floating smoke cloud creature, round fluffy peach pink body like a puffy cotton ball, two soft cloud tufts like ears, mustard yellow fluffy smoke band around the neck, long soft smoky tail curling up, cream at the tip.",
+  "vorn": "cute small raccoon cub with fluffy peach pink fur standing on four short legs and facing left, cream face with a darker rose mask around big timid teal eyes, round soft ears, big bushy tail with mustard yellow rings whose tip dissolves into a soft curl of cream smoke, small shy smile",
+  "hinten": "cute small raccoon cub with fluffy peach pink fur on four short legs, round ears, big bushy tail with mustard yellow rings whose tip dissolves into a curl of cream smoke",
   "hoehe": 56
  },
  {
   "nr": 166,
   "name": "Schwadem",
-  "idee": "Eine müde Nebelschlange, die in zwei trägen Wellen in der Luft hängt und drei Rauchringe wie Gürtel trägt.",
-  "umriss": "lange wellige Schwebeschlange mit drei dicken Ringen",
-  "haltung": "schwebt schlaff in zwei Wellen",
+  "idee": "Er schleicht träge durch die Gassen und zieht eine lange Rauchfahne hinter sich her, die nach altem Lagerfeuer riecht.",
+  "umriss": "schlanker Waschbär mit langer Rauchmähne",
+  "haltung": "schleicht nach links",
   "farben": [
    "#EC8F92",
    "#E9C233",
    "#FFF5E8",
    "#278A8E"
   ],
-  "vorn": "Long plump fog eel floating to the left in two lazy waves, its soft peach pink body as thick as its head. Three thick mustard yellow bands of fluffy smoke wrap tightly around the body like belts. Wide soft catfish head hanging low, two thick drooping cream whiskers, two small rounded paddle fins at the chest. The underside fades into a cloudy cream fringe, the tail tip curls into a smoke swirl. Sleepy half closed teal eyes, long bored mouth.",
-  "hinten": "Long plump peach pink fog eel floating in two lazy waves, three thick mustard yellow fluffy smoke bands around the body, cloudy cream fringe below, tail tip curling into a smoke swirl.",
+  "vorn": "lean raccoon creature with rose pink fur striding to the left on four legs, cream muzzle, dark rose mask around sleepy half closed teal eyes, a mane of soft billowing cream and peach smoke along the neck and back, very long thick bushy tail with mustard yellow rings trailing behind and turning into smoke at the end, bored calm look",
+  "hinten": "lean raccoon creature with rose pink fur on four legs, mane of soft billowing cream and peach smoke along neck and back, very long thick bushy tail with mustard yellow rings turning into smoke",
   "hoehe": 70
  },
  {
   "nr": 167,
   "name": "Miasmor",
-  "idee": "Eine mürrische Wolke, so groß wie ein Haus. Wo sie sich niederlässt, wird es still und trüb.",
-  "umriss": "mächtiger Wolkenberg mit breiten Tatzen und hohem Rauchkamm",
-  "haltung": "schwebt vorgebeugt, Tatzen an den Kopfseiten",
+  "idee": "Auf seinem Rücken türmt sich der Rauch wie ein Gewitter. Wer ihn verärgert, findet stundenlang den Weg nicht mehr.",
+  "umriss": "riesiger Waschbär unter einem Berg aus Rauch",
+  "haltung": "steht wuchtig auf vier Beinen",
   "farben": [
    "#E07A86",
    "#E6BC27",
    "#FFF5E8",
    "#1F7F86"
   ],
-  "vorn": "Towering floating cloud giant creature facing left, massive mountain shaped body of thick billowing peach pink clouds, darker rose at the bottom, no legs, fading into curling smoke swirls below. Two huge puffy cloud paws hanging heavy in front. Three broad mustard yellow smoke bands around neck and arms. Tall swept back smoke crest on the head like a wave, two thick drooping cream whiskers. Wide grumpy animal face with bright teal eyes and heavy brows.",
-  "hinten": "Towering floating cloud giant creature, massive mountain shaped body of thick billowing peach pink clouds, mustard yellow smoke bands around neck and arms, tall swept back smoke crest on the head, curling smoke swirls below.",
+  "vorn": "huge heavy raccoon beast like a bear, standing on four thick strong legs and facing left, deep rose pink fur, cream muzzle, dark mask around bright teal eyes with heavy brows, a gigantic billowing mane of thick peach and cream smoke clouds rising from its shoulders and back, enormous bushy tail with mustard yellow rings raised behind, grumpy proud look",
+  "hinten": "huge heavy raccoon beast on four thick legs, deep rose pink fur, gigantic billowing mane of thick peach and cream smoke clouds on shoulders and back, enormous bushy tail with mustard yellow rings raised",
   "hoehe": 112
  },
  {
@@ -848,15 +848,15 @@
   "nr": 172,
   "name": "Moorunke",
   "idee": "Wenn die große Unke singt, wellen sich ihre leuchtenden Hautfalten wie Schallwellen.",
-  "umriss": "runde aufrechte Unke mit welligen Hautfalten an der Seite und erhobenen Armen",
+  "umriss": "große Kröte mit leuchtendem Bauch",
   "haltung": "sitzt aufrecht auf zwei Hinterbeinen und singt nach oben",
   "farben": [
    "#8467DC",
    "#FF7430",
    "#FFE070"
   ],
-  "vorn": "A huge violet toad singing toward the sky, facing left, sitting upright on two strong bent hind legs with big webbed feet, two arms raised joyfully, all four limbs clearly visible. Compact round body with a blazing orange belly full of yellow spots. Three thick wavy skin folds with orange edges ripple along its side like sound waves, firmly part of the skin. Wide open mouth, bulging eyelids closed with passion.",
-  "hinten": "Broad violet toad from behind sitting on two strong bent hind legs, both arms raised, compact rounded rump, three thick wavy skin folds with orange edges along each side, two eye bumps on top.",
+  "vorn": "a huge violet toad sitting on four strong legs with big webbed feet and facing left, blazing orange belly and throat with yellow spots, wavy orange edged skin folds along its sides, big golden eyes, wide happy mouth slightly open",
+  "hinten": "a huge violet toad sitting on four strong legs with big webbed feet, wavy orange edged skin folds along its sides, yellow spots on the back",
   "hoehe": 98
  }
 ]

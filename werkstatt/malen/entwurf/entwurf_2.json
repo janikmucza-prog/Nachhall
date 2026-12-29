@@ -306,7 +306,7 @@
  {
   "nr": 83,
   "name": "Fangmaul",
-  "idee": "Ein flach liegendes Riesenmaul, auf dessen Zunge eine duftende Pflaume wächst, während der Leib sich dahinter wie ein Skorpion aufbäumt.",
+  "idee": "Ein lauerndes Pflanzentier mit riesigem Maul, dessen Blätterschweif es wie eine Palme im Gras versteckt.",
   "umriss": "offene Falle am Boden, dahinter ein hoher Bogen aus Stängel",
   "haltung": "flach lauernd, Hinterleib hoch über den Kopf gebogen",
   "farben": [
@@ -315,7 +315,7 @@
    "#7B3FB0",
    "#FFD3B8"
   ],
-  "vorn": "large predatory plant beast lying in wait and facing left, enormous flat trap jaws resting open on the floor, raspberry red inside with long curved cream bristles, one shiny violet plum growing on the tip of its tongue, thick lime green stalk body arching high above the head like a scorpion tail and ending in a fan of leaves, four gripping root legs, small cunning yellow eyes on the jaw hinge",
+  "vorn": "Large predatory plant beast like a low crocodile facing left, standing on four sturdy brown root feet, all four clearly visible. Huge open trap jaws with raspberry red inside and long curved cream teeth like a venus flytrap. Thick lime green body flowing into one single strong tail that curves up behind it and ends in a big fan of dark green leaves. Row of small leaves along the back, small cunning yellow eyes.",
   "hinten": "lime green reptile plant beast lying low on brown root feet, palm trunk with dark green leaves growing from its back, long segmented green tail arching upward",
   "hoehe": 98
  },

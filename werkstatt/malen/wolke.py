@@ -6,7 +6,7 @@ from concurrent.futures import ThreadPoolExecutor
 import requests
 HIER=os.path.dirname(os.path.abspath(__file__));KONTO,SEITE,ZAHL=sys.argv[1],sys.argv[2],int(sys.argv[3]);NUR={int(x) for x in sys.argv[4:]}
 URL=f'https://api.cloudflare.com/client/v4/accounts/{KONTO}/ai/run/@cf/black-forest-labs/flux-2-klein-4b'
-STIL=' Original whimsical fantasy creature drawn as detailed pixel art with crisp visible square pixels, side view facing left, whole body in frame with margin, strong clear silhouette, bright saturated colors, rich soft shading lit from the upper left with highlights, one clean dark outline, plain white background, no shadow, no text.'
+STIL=' Original whimsical fantasy creature drawn as detailed pixel art with crisp visible square pixels, side view facing left, whole body in frame with margin, strong clear silhouette, one coherent flowing body, bright saturated colors, rich soft shading lit from the upper left with highlights, one clean dark outline, plain white background, no shadow, no text.'
 HINTEN='Show the same creature from behind, moving away from the viewer toward the upper right, same body plan and same number of legs, seen from diagonally behind. Back of the head visible, face hidden. Same colors, same markings, same pixel art style, plain white background, no shadow. '
 GLEICH=' Keep everything else exactly the same: same creature, same face, same pose, same size, same colors, same crisp pixel art style, facing left, whole body in frame, plain white background, no shadow.'
 FLICK=json.load(open(f'{HIER}/flick.json')) # kleine Ausbesserungen am vorhandenen Bild: python wolke.py KONTO flick STARTZAHL [nr ...]
@@ -21,7 +21,7 @@ def wahl(k):  # die Vorderansicht, die im Spiel steckt, schon ohne Schatten und 
 def mal(k):
     nr=k['nr'];ziel=f'{HIER}/bilder/{nr:03d}_{"h" if SEITE=="hinten" else "v"}_{ZAHL}.png'
     if halt.is_set() or os.path.exists(ziel): return
-    f={'prompt':(None,{'vorn':lambda:k['vorn']+STIL,'hinten':lambda:HINTEN+k['hinten'],'flick':lambda:FLICK[str(nr)]+GLEICH}[SEITE]()),'width':(None,'512'),'height':(None,'512'),'seed':(None,str(ZAHL*1000+nr))}
+    f={'prompt':(None,{'vorn':lambda:k['vorn']+STIL,'hinten':lambda:HINTEN+('' if os.environ.get('OHNETEXT') else k['hinten']),'flick':lambda:FLICK[str(nr)]+GLEICH}[SEITE]()),'width':(None,'512'),'height':(None,'512'),'seed':(None,str(ZAHL*1000+nr))}
     if SEITE!='vorn':
         v=wahl(k)
         if not v: return print(nr,'keine Vorderansicht')

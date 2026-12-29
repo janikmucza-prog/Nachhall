@@ -83,7 +83,7 @@
   "nr": 178,
   "name": "Reihkönig",
   "idee": "Die eine Ringelfeder hat sich vervielfacht: Der Vogel schlägt damit ein Rad aus lauter Spiralen und stolziert wie ein König.",
-  "umriss": "kugeliger Vogel vor einem großen Fächer aus Spiralfedern, dicker Hals, ein Bein gehoben",
+  "umriss": "stolzer Vogel vor einem Fächer aus Spiralfedern",
   "haltung": "stolziert, Brust heraus, ein Bein angewinkelt",
   "farben": [
    "#1F7F9C",
@@ -91,8 +91,8 @@
    "#FF7F5C",
    "#FFD166"
   ],
-  "vorn": "Proud round teal bird creature with a gigantic fan tail of seven thick feathers, each feather curling into a big spiral with a golden center. Plump teal body, white belly, thick short neck, big round head with three golden plume tufts, long sturdy coral orange beak lifted high. Two thick coral orange legs, one knee raised in a strut. Half closed haughty white eyes, facing left, chest puffed out.",
-  "hinten": "Gigantic fan of seven thick teal feathers curling into spirals with golden centers, round teal back, big round head with three golden plume tufts, two thick coral orange legs with webbed feet.",
+  "vorn": "proud teal bird standing on two coral orange legs and facing left, plump teal body, white belly, golden crest of three plumes, long coral orange beak, a large open fan tail behind it made of seven broad teal feathers, each with a golden spiral at the end, haughty look, two feet on the ground",
+  "hinten": "proud teal bird on two coral orange legs, large open fan tail of seven broad teal feathers, each with a golden spiral at the end, golden crest of three plumes",
   "hoehe": 106
  },
  {
@@ -115,16 +115,16 @@
   "nr": 180,
   "name": "Glasflügel",
   "idee": "Die Flügel der Libelle sind zu großen, kantigen Glasscheiben gewachsen, in denen sich Licht bricht.",
-  "umriss": "vier kantige Riesenflügel im X, Schwanz als Haken eingerollt",
-  "haltung": "steht rüttelnd in der Luft, Körper zum C gebogen",
+  "umriss": "schlanke Libelle mit vier Glasflügeln",
+  "haltung": "schwebt nach links",
   "farben": [
    "#1698B5",
    "#FF9838",
    "#E3F7FF",
    "#25609E"
   ],
-  "vorn": "Elegant hunter dragonfly hovering, facing left, body bent into a C shape with the long turquoise tail curling forward under it, tail tip an open loop with two hooks. Four gigantic angular transparent wings spread in an X, like cut glass panes with blue edges and orange corner facets. Slim armored blue chest, two folded front claws, narrow slanted orange eyes, cool focused look.",
-  "hinten": "Dark blue armored dragonfly back, long pale blue angular glass wings with orange corner tips spread wide, long segmented turquoise tail curling downward into a large open hook, thin folded blue legs.",
+  "vorn": "elegant dragonfly seen from above at an angle, flying to the left, four large wings clearly separated and all fully visible, two wings above the body and two wings below the body, wings like blue cut glass with orange tips, slim armored blue chest, long straight turquoise tail, large orange eyes",
+  "hinten": "elegant dragonfly, slim armored blue chest, long straight turquoise tail, four large wings like blue cut glass with orange tips, two on each side",
   "hoehe": 98
  },
  {
@@ -146,17 +146,17 @@
  {
   "nr": 182,
   "name": "Gruselin",
-  "idee": "Die Fluse ist in die Höhe geschossen und schleicht nun auf vier langen gelben Sockenpfoten wie ein wandelnder Wischmopp.",
-  "umriss": "zotteliger Buckel auf vier langen Beinen, zwei Mondhörner, langer Quastenschwanz",
-  "haltung": "schleicht mit gehobener Vorderpfote, Rücken hoch",
+  "idee": "Ein Zotteltier mit Hörnern wie zwei Halbmonde. Es schleicht sich gern an und freut sich, wenn jemand quietscht.",
+  "umriss": "zotteliges Mondhorntier auf vier Beinen",
+  "haltung": "steht auf vier Beinen",
   "farben": [
    "#4A62C8",
    "#FFE58A",
    "#F59BBE",
    "#2F3A85"
   ],
-  "vorn": "Shaggy periwinkle blue beast sneaking on four long furry legs, back arched high like a startled cat, one big yellow front paw lifted. Long mop fringe hangs down over the eyes, wide mischievous grin with one tooth, pink cheeks, two large yellow crescent moon horns. Long messy fur hanging from the belly, long tail with a big round pink tuft raised behind. Whole fluffy animal body, facing left, playful mood.",
-  "hinten": "High arched shaggy periwinkle blue fur back on four long furry legs with yellow paws, two large yellow crescent horns, long raised tail with a big round pink tuft toward the viewer.",
+  "vorn": "shaggy periwinkle blue animal like a small yak standing on four furry legs and facing left, long soft fur hanging from its belly, two curved pale yellow crescent moon horns, animal snout with a pink nose and a mischievous smile, big yellow eyes under a short fur fringe, long tail with a fluffy pink tuft",
+  "hinten": "shaggy periwinkle blue animal like a small yak on four furry legs, long soft fur hanging from its belly, two curved pale yellow crescent moon horns, long tail with a fluffy pink tuft",
   "hoehe": 86
  },
  {
@@ -274,23 +274,23 @@
  {
   "nr": 190,
   "name": "Grimasso",
-  "idee": "Das Gummigesicht ist zu einem schiefen, wippenden Narrenball gewachsen, dessen Zacken wie eine Narrenkappe rundum abstehen.",
-  "umriss": "schiefe Birnenform mit fünf dicken, nach außen gebogenen Zipfeln, zwei kurze Beine",
-  "haltung": "lehnt sich schief zur Seite und wippt auf einem Fuß",
+  "idee": "Sein Gesicht ist weich wie Teig und kann jede Grimasse der Welt. Vor dem Spiegel erschrickt es manchmal selbst.",
+  "umriss": "rundes Maskentier mit gebogenen Hörnern",
+  "haltung": "steht breit auf vier Beinen",
   "farben": [
    "#8B4FA8",
    "#FFF0D6",
    "#FF8A3D",
    "#4CCFC0"
   ],
-  "vorn": "Big bouncy pear shaped monster, its whole round body is one cheerful cream face with a thick purple back, leaning crooked to one side like soft rubber. Five fat curved purple horns with orange tips grow around the head like a jester cap. Very wide wavy smile with orange tongue, orange striped cheeks, one huge round turquoise eye and one small winking eye. Short thick purple arms waving, two stubby purple legs, facing left.",
-  "hinten": "Crooked pear shaped smooth purple back like soft rubber, five fat curved purple horns with orange tips around the top, short thick purple arms waving, two stubby purple legs.",
+  "vorn": "stocky purple monster animal standing on four short strong legs and facing left, big round head with a cream face like a carnival mask, orange stripes on the cheeks, wide grinning mouth with an orange tongue, one big turquoise eye wide open and one winking, a crown of four fat curved purple horns with orange tips, short purple tail with an orange tip",
+  "hinten": "stocky purple monster animal on four short strong legs, big round head with a crown of four fat curved purple horns with orange tips, short purple tail with an orange tip",
   "hoehe": 98
  },
  {
   "nr": 191,
   "name": "Mucks",
-  "idee": "Ein stiller Winzling, halb Schnecke und halb Blütenknospe, der die Blätter bis über die Schnauze hochzieht.",
+  "idee": "Ein stilles kleines Blütenlamm, dessen Kragen noch eine geschlossene Knospe ist.",
   "umriss": "geschlossene Knospe mit kleinem runden Köpfchen und Ringelspross, kurzer Schneckenfuß",
   "haltung": "duckt sich in seine Blütenblätter",
   "farben": [
@@ -299,8 +299,8 @@
    "#8FE3D0",
    "#FFC857"
   ],
-  "vorn": "Tiny plant animal shaped like a closed plum pink flower bud, thick overlapping petals wrapped tightly around its round body and pulled up over its mouth. Small mint green caterpillar head peeks out above the petals, with two short leaf shaped ears and one curled sprout on top. Mint green soft foot like a snail below, short leaf tail. Huge round golden eyes, shy quiet look, facing left.",
-  "hinten": "Closed plum pink flower bud body with overlapping petals from behind, small mint green head with two leaf ears and a curled sprout above, mint green snail foot and short leaf tail.",
+  "vorn": "Tiny mint green baby plant lamb facing left, standing on four short soft legs, all four clearly visible. Round big head with two leaf shaped ears, one small curled sprout on the forehead, cream snout. A soft collar of short closed plum pink flower petals grows around its neck and flows over its shoulders. Short leaf tail. Huge round golden eyes, shy quiet look, closed little mouth.",
+  "hinten": "Tiny mint green baby plant lamb from behind on four short soft legs, two leaf ears, collar of short closed plum pink flower petals around the neck and shoulders, short leaf tail.",
   "hoehe": 60
  },
  {
@@ -683,7 +683,7 @@
    "#FFE45C",
    "#B87745"
   ],
-  "vorn": "Curious periwinkle blue snail animal stretching its thick smooth neck up high. Its one single shell is a stepped sandstone pyramid with three square tiers getting smaller toward the top, growing straight out of the snail back. A glowing yellow spiral line is carved on the shell side, glowing yellow edges on every step. Two thick eye stalks with large round yellow eyes on their tips, small smiling mouth, flat foot tail. Facing left.",
+  "vorn": "Curious periwinkle blue snail animal facing left, stretching its thick smooth neck up high. Its one single shell is a stepped sandstone pyramid with three square tiers getting smaller toward the top, growing out of the snail back, glowing yellow edges on every step. Rounded friendly head with exactly one pair of large yellow eyes in the face, two short soft blue horns on top of the head, small smiling mouth, flat foot tail.",
   "hinten": "Stepped sandstone pyramid shell with three square tiers, glowing yellow edges and one glowing yellow spiral line, two thick periwinkle blue eye stalks rising above, flat periwinkle blue foot tail toward the viewer.",
   "hoehe": 88
  },
@@ -707,7 +707,7 @@
   "nr": 217,
   "name": "Glitz",
   "idee": "Eine kleine Krabbe putzt ihre runde Schere so lange, bis sie glänzt wie ein Spiegel. Dann winkt sie damit stolz in die Sonne.",
-  "umriss": "runde Krabbe mit einer großen und einer kleinen Schere",
+  "umriss": "winzige runde Krabbe mit Spiegelscheren",
   "haltung": "steht breit, große glänzende Schere seitlich hoch erhoben",
   "farben": [
    "#F277AE",
@@ -715,15 +715,15 @@
    "#3EC6E8",
    "#FFD34D"
   ],
-  "vorn": "tiny round crab creature facing left, plump pink body like a polished pebble, standing on six short pointed legs, three on each side, all clearly visible. Two jointed arms grow from its sides, the rear one lifted high above its back with a big rounded silver claw, shiny like a mirror, the front one low with a small pink claw. Small golden crystal bump on top. Fully open face with two big sparkling cyan eyes and a sweet smile.",
-  "hinten": "plump polished pink crab body from behind, small golden crystal bump on top, six short pointed pink legs, one jointed arm lifted high with a big rounded silver claw, one small pink claw",
+  "vorn": "cute tiny crab creature seen from the front, flat wide oval pink shell polished like a pebble, cream face in the middle with two big sparkling cyan eyes and a sweet smile, two arms at the sides with small shiny silver claws, six thin pointed pink crab legs spread wide below, three legs on the left and three legs on the right, one small golden crystal on top of the shell",
+  "hinten": "tiny crab, flat wide oval polished pink shell, small golden crystal on top, two arms with small shiny silver claws at the sides, six thin pointed pink legs spread wide",
   "hoehe": 54
  },
  {
   "nr": 218,
   "name": "Blendwerk",
   "idee": "Die Krabbe ist gewachsen und hebt eine riesige, blank geschliffene Spiegelschere wie ein Schild vor sich, um Verfolger zu blenden.",
-  "umriss": "breite Krabbe mit einer riesigen Spiegelschere und Kristallzacken auf dem Panzer",
+  "umriss": "breite Krabbe mit zwei Spiegelscheren",
   "haltung": "breitbeinig, große Schere hoch erhoben",
   "farben": [
    "#F277AE",
@@ -731,8 +731,8 @@
    "#3EC6E8",
    "#FFD34D"
   ],
-  "vorn": "Broad pink crab animal with one gigantic silver mirror claw raised high on the left side, the claw shaped like two smooth curved pincers with bright polished facets. Wide rounded pink shell with a row of short cyan crystal spikes on top and one golden crystal in the middle. Small pink second claw, six short thick pointed pink legs standing wide. Two short thick eye stalks with big cyan eyes, smug little smile, facing left.",
-  "hinten": "Wide rounded pink crab shell with a row of short cyan crystal spikes and one golden crystal, gigantic silver mirror claw raised high at the left, small pink claw, six short thick pointed pink legs.",
+  "vorn": "broad proud crab creature seen from the front, wide pink shell with a crest of cyan crystals along the upper edge and one golden crystal in the middle, cream face with two cyan eyes and a smug smile, two strong arms at the sides with big mirror bright silver claws held up beside the body, six sturdy pointed pink legs below, three on each side",
+  "hinten": "broad pink crab shell with a crest of cyan crystals and one golden crystal, two strong arms with big silver claws at the sides, six sturdy pointed pink legs",
   "hoehe": 84
  },
  {
@@ -771,7 +771,7 @@
   "nr": 221,
   "name": "Sphinxa",
   "idee": "Aus dem Wachkätzchen ist eine große steinerne Rätselkatze geworden, deren doppelter Schwanz ein riesiges Fragezeichen bildet.",
-  "umriss": "große sitzende Steinkatze mit breitem Streifenkragen und riesigem Fragezeichenschwanz",
+  "umriss": "große sitzende Katze mit breitem Streifenkragen",
   "haltung": "sitzt aufrecht, Kopf schräg gelegt",
   "farben": [
    "#F0A184",
@@ -779,8 +779,8 @@
    "#FFF0D0",
    "#7A55B5"
   ],
-  "vorn": "Large majestic stone cat statue animal sitting upright on a coral pink sandstone body with neat block seams. Very wide smooth mane collar with broad turquoise and cream stripes falling over the shoulders. Gigantic thick tail rising high behind and curving like a question mark, with a round violet gem at the tip. Turquoise spiral carved on the hip, tall pointed ears, big square paws. Amused violet eyes, head tilted, tiny knowing smile, facing left.",
-  "hinten": "Large sitting coral pink sandstone cat back with block seams, very wide turquoise and cream striped mane collar, turquoise spiral on the hip, gigantic question mark tail with a round violet gem.",
+  "vorn": "large majestic sandstone coloured cat sitting upright and facing left, coral pink short fur, wide smooth mane with turquoise and cream stripes falling over the shoulders like a collar, tall pointed ears, long thick tail raised behind in a curve with a violet tip, turquoise spiral marking on the hip, amused violet eyes, tiny knowing smile",
+  "hinten": "large majestic coral pink cat sitting upright, wide smooth mane with turquoise and cream stripes, tall pointed ears, long thick raised tail with violet tip",
   "hoehe": 100
  },
  {
