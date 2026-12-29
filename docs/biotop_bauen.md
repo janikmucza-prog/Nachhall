@@ -75,6 +75,7 @@ Unterblau ist ein Biotop ohne Land. Die drei Köpfe `js/05m_unterblau.js`, `js/0
 | `js/08q_meerkarte.js` | Orte und Wege auf der gemalten Karte |
 
 - **Eine neue Karte im Freien** ist `meerKarte` mit `#`, `:`, `=` und `,`. Riff, Kante, Bewuchs und Seegras malt `UBMAL.teile` von selbst. Eigen wird sie mit `UBMAL.karte[id] = { wahl, dinge, boden, leben }`. Muster ist das Buntriff.
+- **Dazu je Karte möglich** (alles in `UBMAL.karte[id]`): `wahl.halm` eigene Halmfarben, `wiege(x, y)` eigene Stellung des Seegrases (0 bis 3 wiegt, 4 und 5 ist eine Welle, Beispiel Wogenwiese), `riff(k, x, y, L, V)` eigener Wuchs auf `#`, gibt `true` zurück, wenn das Feld versorgt ist (Beispiel Tangwald). Summmuscheln stehen in `SUMMORT` und kommen von selbst auf die Karte.
 - **Verboten** sind `~`, `.` und `*`: Wasserfelder ließen sich angeln und reiten, Wiese und Blumen gibt es dort nicht. `TA` prüft das.
 - **Ein neuer Weg nach oben** ist eine Zeile in `TAUCHEN.stellen` und eine in `WEG_STEGE`.
 - **Trockene Räume** haben `trocken: true`, dann gibt es keine Blase, kein Blau und keinen dumpfen Klang.
