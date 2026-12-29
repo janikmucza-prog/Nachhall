@@ -76,13 +76,15 @@ UBLAND.vorab = (id) => { const k = KARTEN[id]; if (k && (k.region === 'unterblau
 function entscheide(k) { if (!dabei(k)) return; const soll = UBLAND.zustand === 'da'; if (k.gemalt !== soll) { if (k.teile) bodenFrei(k); k.gemalt = soll; } }
 let BAUT, WARTET = null;                             // BAUT: die Karte, die gerade zusammengesetzt oder gezeichnet wird
 UBMAL.maler = () => { const k = BAUT || (W && W.karte); return k && k.gemalt && dabei(k) ? M : null; };
-{ const alt = kartenTeile; kartenTeile = function (k) { if (!dabei(k) || (k.teile && !k.neu)) return alt(k); if (k.gemalt === undefined) k.gemalt = UBLAND.zustand === 'da'; if (WIESE[k.id]) k.ubGras = k.gemalt ? wieseVon(k) : null; const vor = BAUT; BAUT = k; try { const t = alt(k); if (k.gemalt && !t.gemalt) { t.gemalt = 1; nacharbeit(k, t); } return t; } finally { BAUT = vor; } }; }
-{ const alt = zeichneKarte; zeichneKarte = function (X, k, ...r) { if (!dabei(k)) return alt(X, k, ...r); const vor = BAUT; BAUT = k; try { return alt(X, k, ...r); } finally { BAUT = vor; } }; }
+{ const alt = kartenTeile; kartenTeile = function (k) { if (k.teile && !k.neu) return alt(k); if (!dabei(k)) { const vor = BAUT; BAUT = k; try { return alt(k); } finally { BAUT = vor; } } if (k.gemalt === undefined) k.gemalt = UBLAND.zustand === 'da'; if (WIESE[k.id]) k.ubGras = k.gemalt ? wieseVon(k) : null; const vor = BAUT; BAUT = k; try { const t = alt(k); if (k.gemalt && !t.gemalt) { t.gemalt = 1; nacharbeit(k, t); } return t; } finally { BAUT = vor; } }; }
+{ const alt = zeichneKarte; zeichneKarte = function (X, k, ...r) { const vor = BAUT; BAUT = k; try { return alt(X, k, ...r); } finally { BAUT = vor; } }; }
 { const alt = ladeKarte; ladeKarte = function (id, ...r) { UBLAND.vorab(id); const k = KARTEN[id], wechsel = W && W.wechsel; WARTET = null; entscheide(k); const e = alt(id, ...r); if (dabei(k) && UBLAND.zustand === 'laedt' && !(wechsel && wechsel.ubGewartet)) WARTET = { k, bis: performance.now() + UBLAND.warten }; return e; }; }
 { const alt = wechselSchritt; wechselSchritt = function () { const w = W.wechsel; if (w && w.phase === 'aus' && w.t <= 1 && !w.ubGewartet && dabei(KARTEN[w.ziel])) { if (UBLAND.zustand === 'fern') UBLAND.lade(); if (UBLAND.zustand === 'laedt') { w.ubBis = w.ubBis || performance.now() + UBLAND.warten; if (performance.now() < w.ubBis) { W.fade = 12; return; } w.ubGewartet = true; } } return alt(); }; }
 { const alt = weltSchritt; weltSchritt = function () { if (WARTET) { if (W.karte === WARTET.k && UBLAND.zustand === 'laedt' && performance.now() < WARTET.bis) return; if (W.karte === WARTET.k) { entscheide(WARTET.k); W.fade = 12; } WARTET = null; } return alt(); }; }
 { const alt = zeichneWelt; zeichneWelt = function () { if (!WARTET) return alt(); ctx.fillStyle = '#0a2440'; ctx.fillRect(0, 0, LW, LH); }; }
 UBLAND.wartet = () => !!WARTET;
+// Beim Abtauchen: Die Bilder sind meist längst da. Wenn nicht, wartet der Sprung höchstens UBLAND.warten Millisekunden, dann geht es gezeichnet hinunter
+UBLAND.vorTauchen = async (id) => { UBLAND.vorab(id); if (UBLAND.zustand === 'laedt') await Promise.race([UBLAND.fertig, new Promise(r => setTimeout(r, UBLAND.warten))]); entscheide(KARTEN[id]); };
 document.addEventListener('DOMContentLoaded', () => { try { const s = laden(); if (s && s.karte) UBLAND.vorab(s.karte); } catch (e) { } });
 
 // ===================================================================
