@@ -410,9 +410,85 @@ Ein Zucken kostet ein Korn, beim zweiten ist es weg. Ein voller Halm gelingt imm
 | Schonung | bei Wind durchs Gras gehen |
 | Stillsee | im Schilf stehen, bis alle drei Stimmen wieder singen |
 | Mooshang | zum ersten Rascheln gehen, das zweite ist nur das Echo |
+| Kornmeer | sich still hinstellen, wo die Furche hinläuft (3 Körner). Wer nachläuft, wird gehört. Bei Wind hört einen niemand, vom Hochsitz sieht man das ganze Feld |
+| Spurenhang | neben einer frischen Spur hergehen und am Versteck anklopfen. Scharfe Ränder sind frisch, blasse kalt. Ein Tritt darauf kostet ein Korn, Neuschnee kommt nie, solange man folgt |
+| Glimmgang | dem Licht nach, sich an jeder Gabelung merken, wohin es fliegt. Falscher Weg, Rennen und Anstoßen kosten je ein Korn |
+| Riffgarten | ein, zwei Felder neben einem Schatten herschwimmen, bis der Halm voll ist. Wer ihn rammt, verscheucht ihn. Plansch trägt jeden, der keinen eigenen Schwimmer hat, und steht in keinem Spielstand |
+| Lugsand | drei Schritte, dann Pause (Platten sind immer leise). Wer neben der Lugstelle steht, bevor die Welle ankommt, beginnt mit drei Körnern |
+| Glutgarten | eine Glut hält 26 Schritte, Rennen kostet doppelt, Dampf gibt sechs zurück. Kleine Steine locken einen Gast, große bis zu drei |
+
+Nach drei Fehlversuchen wird es in jeder Zone leichter. In Kornmeer, Spurenhang, Lugsand und Glutgarten laufen dazu Wesen sichtbar herum, im Riffgarten schwimmen sie als Schatten. Sie sind Teil von `W.sg.z` und stehen nie im Spielstand.
+
+### Wer in den sechs neuen Zonen lebt
+Fett: läuft nirgends sonst wild herum. In Schonung, Stillsee und Mooshang kommen Pfiffel, Döser und Hügling zu den neun alten dazu.
+
+| Zone | Art | Stufe | wann | Herz | frisst auch |
+|---|---|---|---|---|---|
+| Kornmeer | Sprungohr | 20 bis 23 | immer | Huibeere | Fribeere, Nixbeere |
+| Kornmeer | Federik | 20 bis 22 | am Tag | Rubibeere | Mimbeere, Wolbeere |
+| Kornmeer | Schirmflug | 22 bis 24 | am Tag | Mimbeere | Lumbeere, Glubeere |
+| Kornmeer | Florabell | 21 bis 24 | immer | Lumbeere | Gambeere, Rubibeere |
+| Kornmeer | **Brummbass** | 22 bis 25 | immer | Brumbeere | Mimbeere, Dunbeere |
+| Kornmeer | **Liedrik** | 21 bis 24 | am Tag | Wolbeere | Glimbeere |
+| Kornmeer | Fiedelbein | 20 bis 22 | nachts | Gambeere | Wolbeere, Rubibeere |
+| Kornmeer | Samtpfot | 22 bis 24 | nachts | Glimbeere | Glubeere, Huibeere |
+| Kornmeer | **Konzertan** | 28 | immer, sehr selten, nur am Lockstein | Dunbeere | nichts |
+| Kornmeer | **Ährwin** | 22 bis 25 | immer, nur hier | Glubeere | Glimbeere, Brumbeere |
+| Spurenhang | Bibber | 24 bis 26 | immer | Glubeere | Wolbeere, Nixbeere |
+| Spurenhang | Zottel | 24 bis 26 | immer | Wolbeere | Rubibeere, Brumbeere |
+| Spurenhang | Rutschwin | 24 bis 27 | am Tag | Mimbeere | Dunbeere, Huibeere |
+| Spurenhang | **Nadelrund** | 25 bis 28 | immer | Fribeere | Glimbeere, Lumbeere |
+| Spurenhang | Polartatz | 28 bis 30 | am Tag | Dunbeere | Gambeere, Fribeere |
+| Spurenhang | Schneenas | 25 bis 27 | immer | Rubibeere | Mimbeere, Gambeere |
+| Spurenhang | **Jaulwolf** | 28 bis 30 | nachts | Brumbeere | Glubeere, Huibeere |
+| Spurenhang | Flöckchen | 24 bis 26 | nachts | Huibeere | Wolbeere, Dunbeere |
+| Spurenhang | Polarfux | 31 | immer, sehr selten, nur am Lockstein | Glimbeere | nichts |
+| Spurenhang | **Stapfel** | 26 bis 29 | immer, nur hier | Lumbeere | Huibeere, Mimbeere |
+| Glimmgang | Glitz | 26 bis 28 | immer | Mimbeere | Nixbeere, Lumbeere |
+| Glimmgang | Splitter | 26 bis 28 | immer | Huibeere | Rubibeere, Wolbeere |
+| Glimmgang | Flimmer | 27 bis 29 | am Tag | Glubeere | Dunbeere, Gambeere |
+| Glimmgang | **Treppan** | 28 bis 30 | immer | Wolbeere | Fribeere, Brumbeere |
+| Glimmgang | **Bernbrumm** | 30 bis 31 | immer | Brumbeere | Lumbeere, Glubeere |
+| Glimmgang | Leuchtan | 28 bis 30 | am Tag | Lumbeere | Glimbeere, Mimbeere |
+| Glimmgang | Flattrix | 26 bis 28 | nachts | Glimbeere | Gambeere, Huibeere |
+| Glimmgang | Mucks | 26 bis 28 | nachts | Rubibeere | Dunbeere, Fribeere |
+| Glimmgang | **Störgeist** | 34 | immer, sehr selten, nur am Lockstein | Gambeere | nichts |
+| Glimmgang | **Dimmel** | 28 bis 31 | immer, nur hier | Dunbeere | Glimbeere, Rubibeere |
+| Riffgarten | Sandstern | 30 bis 31 | immer | Huibeere | Rubibeere, Nixbeere |
+| Riffgarten | Schuppfin | 30 bis 32 | am Tag | Rubibeere | Lumbeere, Fribeere |
+| Riffgarten | Klappschal | 30 bis 32 | immer | Wolbeere | Mimbeere, Glimbeere |
+| Riffgarten | Gleitwog | 30 bis 33 | am Tag | Mimbeere | Dunbeere, Glubeere |
+| Riffgarten | Heuler | 30 bis 33 | immer | Dunbeere | Brumbeere, Wolbeere, Fribeere |
+| Riffgarten | **Korallkron** | 32 bis 34 | immer | Lumbeere | Gambeere, Huibeere |
+| Riffgarten | Tintling | 30 bis 32 | nachts | Glimbeere | Glubeere, Rubibeere |
+| Riffgarten | **Nesselkron** | 33 bis 35 | nachts | Gambeere | Mimbeere, Lumbeere |
+| Riffgarten | Perlmuta | 35 | immer, sehr selten, nur am Lockstein | Fribeere | nichts |
+| Riffgarten | **Rüschel** | 32 bis 35 | immer, nur hier | Glubeere | Gambeere, Brumbeere |
+| Lugsand | Dünenstich | 32 bis 34 | immer | Glubeere | Nixbeere, Glimbeere |
+| Lugsand | Gürtelpanz | 32 bis 34 | am Tag | Fribeere | Wolbeere, Mimbeere |
+| Lugsand | Panzwurm | 32 bis 34 | immer | Brumbeere | Lumbeere, Huibeere |
+| Lugsand | Grabbax | 33 bis 35 | immer | Rubibeere | Fribeere, Dunbeere |
+| Lugsand | **Nagbold** | 32 bis 34 | am Tag | Lumbeere | Gambeere, Glubeere |
+| Lugsand | Grottzang | 33 bis 35 | immer | Wolbeere | Rubibeere, Brumbeere |
+| Lugsand | **Spinnax** | 32 bis 34 | nachts | Glimbeere | Mimbeere, Wolbeere |
+| Lugsand | Klapperzahn | 34 bis 36 | nachts | Mimbeere | Gambeere, Dunbeere |
+| Lugsand | **Sphinxa** | 37 | immer, sehr selten, nur am Lockstein | Gambeere | nichts |
+| Lugsand | **Lugaus** | 34 bis 37 | immer, nur hier | Dunbeere | Huibeere, Mimbeere |
+| Glutgarten | Brandemse | 38 bis 40 | immer | Rubibeere | Nixbeere, Fribeere |
+| Glutgarten | Schmelzpanz | 38 bis 40 | immer | Brumbeere | Wolbeere, Lumbeere |
+| Glutgarten | Glutrute | 38 bis 40 | immer | Gambeere | Mimbeere, Huibeere |
+| Glutgarten | Lavamol | 39 bis 41 | am Tag | Wolbeere | Glimbeere, Dunbeere |
+| Glutgarten | Wutglut | 40 bis 42 | immer | Glubeere | Rubibeere, Lumbeere |
+| Glutgarten | **Lodrian** | 38 bis 41 | am Tag | Mimbeere | Huibeere, Brumbeere |
+| Glutgarten | Glutmolch | 39 bis 41 | nachts | Glimbeere | Glubeere, Mimbeere |
+| Glutgarten | Irrwisch | 38 bis 40 | nachts | Huibeere | Dunbeere, Gambeere |
+| Glutgarten | **Kratergroll** | 42 | immer, sehr selten, nur am Lockstein | Dunbeere | nichts |
+| Glutgarten | **Öfchen** | 40 bis 42 | immer, nur hier | Lumbeere | Glimbeere, Wolbeere |
+
+Die neun neuen Arten (Nr. 391 bis 399) stehen in `js/04c_parkarten.js`, ihre handgemalten Bilder und Gangarten in `js/06e_park_bild.js`. `maleGang` nimmt bei ihnen `o.tut`: `true` erzwingt die Eigenart im Stehen, `false` verhindert sie.
 
 ### Eine Zone bauen
-Die Schnittstelle steht am Kopf von `js/08p_begegnung.js`: `schonung.zone(kennung, { herein, takt, schritt, laut, unter, ueber, grundrate, fund, neu, urWort, bank, spur, kniff })` und `await schonung.begegne({ ... })`. Karten und Arten meldet `parkKarten(karten, arten)` an (`js/05k_schonung.js`), dort steht auch `wiese`. Eine weitere Art ist eine Zeile mehr in der Liste der Karte, mehr braucht es nicht. Kennt das Spiel den Namen noch nicht, wartet sie in `parkKarten.fehlt`: Wartbuch, Zähler und Gewichte rechnen mit der Länge.
+Die Schnittstelle steht am Kopf von `js/08p_begegnung.js`: `schonung.zone(kennung, { herein, takt, schritt, laut, unter, ueber, grundrate, fund, neu, urWort, bank, spur, kniff })` und `await schonung.begegne({ ... })`. Karten und Arten meldet `parkKarten(karten, arten)` an (`js/05k_schonung.js`), dort steht auch `wiese`. Eine weitere Art ist eine Zeile mehr in der Liste der Karte, dazu die Zahl in `SG` (dort sind es neun je Zone und die neue). Böden, auf denen keine Blüten schimmern sollen (Sand, Schnee, Stein, Asche), bekommen `kahl: true`. Kennt das Spiel den Namen noch nicht, wartet sie in `parkKarten.fehlt`: Wartbuch, Zähler und Gewichte rechnen mit der Länge.
 
 ### Heuhaus
 Waltraud heilt. Während eines Besuchs schläft man bis zum Abend oder bis zum Morgen, höchstens alle zwanzig Minuten nach der Uhr der Beete (`schlief`). Die Beete schlafen mit, der Rastplatz (`SP.rast`) bleibt, wo er war.
@@ -421,4 +497,4 @@ Waltraud heilt. Während eines Besuchs schläft man bis zum Abend oder bis zum M
 Zehn Seiten: neun Zonen und die Ziele. Geschlossene Zonen sind leeres Papier. Zu den acht alten Zielen kommen sieben (`schonung.ZIELE_PK`), Sohlen und Glas hängen weiter nur an den alten. Alle fünfzehn: Der Einlass kostet nie wieder etwas, und an der Bank auf dem Platz hängt ein Schild mit dem eigenen Namen.
 
 ### Prüfen
-`PK` geht durch alle elf Tore und prüft Stücke, Schlaf, alte Stände und Lohn. `PB` prüft jede Regung mit jeder Antwort und die drei Kniffe. `PL`, `PC`, `PD` und `PN` gehören den neuen Zonen und Arten.
+`PK` geht durch alle elf Tore und prüft Stücke, Schlaf, alte Stände und Lohn. `PB` prüft jede Regung mit jeder Antwort und die drei Kniffe. `PL` (Riffgarten, Glimmgang), `PC` (Kornmeer, Spurenhang) und `PD` (Lugsand, Glutgarten) spielen jeden Kniff mit echten Tasten, `PN` prüft die neun neuen Arten.
