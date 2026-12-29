@@ -58,11 +58,11 @@
     taten: { '45,10': 'ubBank', '46,10': 'ubBankRechts', '4,28': 'ubPost', '43,7': 'ubPost', '45,21': 'ubStiefel', '22,22': 'ubBrunnen', '23,22': 'ubBrunnen', '12,20': 'ubPfosten' },
     fische: [[8, 13, 'gold', 6, 2.4], [28, 33, 'rosa', 7, 3], [45, 6, 'blau', 5, 2], [40, 20, 'gelb', 5, 2.4]],
     items: [{ x: 14, y: 2, item: 'superbeere', n: 2, flag: 'ub_st1' }, { x: 46, y: 31, item: 'goldsiegel', n: 1, flag: 'ub_st2' }],
-    schilder: { '26,2': 'MITTENDRIN. Tag. Du hast Glück, es ist Suppe da.', '2,20': 'Zum Tangwald. Wer flüstert, kommt schneller durch.', '43,20': 'GLOCKENHALLE. Bitte leise eintreten. Laut wird es von allein.', '47,9': 'Nach oben. Bitte Mund zu.' },
+    schilder: { '29,2': 'MITTENDRIN. Tag. Du hast Glück, es ist Suppe da.', '2,20': 'Zum Tangwald. Wer flüstert, kommt schneller durch.', '43,20': 'GLOCKENHALLE. Bitte leise eintreten. Laut wird es von allein.', '47,9': 'Nach oben. Bitte Mund zu.' },
     z: [
       '#######################===##########################',
       '#######################===##########################',
-      '##############::::,,,::===S:::###########:##########',
+      '##############::::,,,::===:::S###########:##########',
       '#########:RRRR::::RRRRk===:RRR::::RRRR:::,,,########',
       '######RRRRRRRRRRRRRRRR:===:RRRRRRRRRRRRRRR:::#######',
       '#####:RRRRRRRRRRRRRRRRk===:RRRRRRRRRRRRRRR::::######',

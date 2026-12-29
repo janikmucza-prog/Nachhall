@@ -304,7 +304,7 @@ UBMAL.karte.ub_stadt = {
     for (let i = 0; i < 3; i++) stell(beetglocke(), 9 + i, 31, { dy: -4, tief: 2 });
     for (const [w, n, x, y] of [[176, 0, 21.5, 5], [176, 2, 21.5, 6.9], [124, 0, 18.5, 16.4], [124, 2, 10.5, 24.2], [124, 0, 24.5, 28.6], [150, 3, 24.5, 30.8], [166, 0, 37.5, 21.4], [166, 3, 37.5, 24.4], [140, 0, 30, 14.6]]) { const b = leine(w, n), D = stell(b, x + w / 64 - 0.5, y, { dy: -76, tief: 60 }); D.glut = (b.L || []).map(q => [D.x + q[0], D.t + q[1], q[2]]); }
     stell(bruecke(110), 12.5, 22, { dy: -40, tief: 70 }); stell(bruecke(120), 20.6, 14, { dy: -30, tief: 80 });
-for (const [a, f, n, x, y] of k.gewaechs.concat([['faecher', 'rosa', 5, 26, 1]])) if (a === 'tang') stell(UBMAL.weich(q => UBMAL.tang(n, f, q), x, y), x, y, { s: 9 }); else if (a === 'anemone') stell(UBMAL.weich(q => K(a, f, n, q), x, y), x, y, { dy: 2, s: 16 }); else stell(K(a, f, n), x, y, { dy: 2, s: [x * 32 + 16, y * 32 + 28, n > 3 ? 32 : 20, 7] });
+for (const [a, f, n, x, y] of k.gewaechs.concat([['faecher', 'rosa', 5, 26, 0]])) if (a === 'tang') stell(UBMAL.weich(q => UBMAL.tang(n, f, q), x, y), x, y, { s: 9 }); else if (a === 'anemone') stell(UBMAL.weich(q => K(a, f, n, q), x, y), x, y, { dy: 2, s: 16 }); else stell(K(a, f, n), x, y, { dy: 2, s: [x * 32 + 16, y * 32 + 28, n > 3 ? 32 : 20, 7] });
     for (const [a, f, n, x, y, dy] of [['becher', 'orange', 4, 23.4, 11.9, -8], ['tisch', 'rosa', 4, 29.4, 11.9, -8], ['orgel', 'tuerkis', 5, 26.4, 10.9, 0]]) stell(K(a, f, n), x, y, { dy });
   },
   boden: pflaster,
@@ -370,7 +370,7 @@ Object.assign(EREIGNIS, {
   async ubStiefel() { await sag('Das Denkmal für den ersten Stiefel. Er kam an einem Dienstag herunter, und jemand ist gleich eingezogen.'); await sag('Unten steht: „Es war eng. Aber es war ein Anfang.“'); },
   async ubBrunnen() { ton(79, 0.2, 'sine', 0.06); await sag(['Ein Brunnen, aus dem Luft läuft. Kinder halten den Kopf hinein und sprechen dann ganz hoch.', 'Du hältst den Kopf hinein. „Hallo“, sagst du. Es klingt wie eine sehr kleine Tante.', 'Auf dem Grund liegen Knöpfe. Hier wirft man Knöpfe hinein, Münzen braucht man ja noch.'][(W.ubBr = (W.ubBr || 0) + 1) % 3]); },
   async ubPfosten() { await sag('Zwei Schilder. „Straße der Menschen“ und „Straße der Kreaturen“. Beide zeigen in die Mitte.'); await sag('Darunter klein: „Gebaut haben wir nur den Anfang. Dann war es in der Mitte schon so nett.“'); },
-  async ubBankRechts() { if (!frei(46, 10) && stand2('ub_bank') === 2) return sag('Der rechte Platz. Onno sagt, der ist für später.'); return sag('Der rechte Platz ist frei. Das Kissen ist noch ganz rund.'); },
+  async ubBankRechts() { if (stand2('ub_bank') === 1 && !F1('ub_bank_wer')) return EREIGNIS.ubBank(); if (!frei(46, 10) && stand2('ub_bank') === 2) return sag('Der rechte Platz. Onno sagt, der ist für später.'); return sag('Der rechte Platz ist frei. Das Kissen ist noch ganz rund.'); },
   async ubBank() {
     if (stand2('ub_bank') === 2 || F1('ub_bank_wer')) return sag('Der mittlere Platz ist besetzt. Endlich.'); if (stand2('ub_bank') !== 1) return sag('Der mittlere Platz. Auf dem Kissen steht: „Bitte.“');
     if (!SP.team.length) return sag('Die Mitte ist frei. Aber du hast gerade niemanden dabei.'); const L = SP.team.map(k => wesenName(k)); const i = await wahl(L.concat('Noch nicht'), { x: 142, y: 20, w: 92, zh: 13, merk: 'ubbank' }); if (i < 0 || i >= L.length) return;
