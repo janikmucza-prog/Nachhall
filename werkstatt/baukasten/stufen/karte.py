@@ -54,7 +54,31 @@ B[wange]=B[wange]*.55+np.array([150,104,62])*.45
 # ---------- Wolkenmeer: grosse und kleine Baelle als Hoehenfeld, von links oben beleuchtet ----------
 R=np.random.RandomState(4);cw=np.zeros((HH,W,3));cw[:]=np.array([124,158,214.]);hz=np.zeros((HH,W))
 FW=np.array([[104,130,192],[132,158,212],[164,186,226],[194,209,236],[219,228,243],[238,238,243],[250,245,235]],float)
-for Y0 in range(-10,HH+60,17):                                               # Wolkenbaenke von hinten nach vorn, jede mit Buckeln oben und blauem Fuss
+if K_.get('wolken_tief'):                                                    # hinten klein und blaeulich, vorn gross und hell, dazwischen Loecher mit Blick weit hinunter
+    PB=K_['wendel'][0]*32 if K_.get('wendel') else 0                          # am Wendelstein wiederholt sich das Wolkenmeer je Stockwerk, damit keine Naht entsteht
+    def rw(g,s): return rausch(g,s) if not PB else nd.zoom(np.tile(np.random.RandomState(s).rand(HH//g+3,PB//g),(1,W//PB+1)),g,order=3,mode='grid-wrap',grid_mode=True)[:HH,:W].clip(0,1)
+    lo_=rw(128,131)*.7+rw(48,132)*.3
+    for _,i_,j_,_ in K_['spuren'].get('wolken',[]):                              # Schafe und Boote stehen immer auf Wolken
+        dx=np.abs(x-i_*32);dx=np.minimum(dx%PB,PB-dx%PB) if PB else dx;lo_=lo_-.6*np.exp(-(dx/58)**2-((y-j_*32+6)/40)**2)
+    loch=lo_>K_['wolken_tief'];ld=nd.distance_transform_edt(loch);v=np.clip(ld/34,0,1)[...,None];un=np.array([132,166,214.])*(1-v)+np.array([112,150,200.])*v
+    fd=rw(24,133);un=np.where((fd>.56)[...,None],un*.82+np.array([112,164,140])*.18,un);un=np.where((fd>.68)[...,None],un*.88+np.array([150,176,120])*.12,un);cw[:]=un
+    Y0=-10.
+    while Y0<HH+70:
+        g_=.62+.95*np.clip(Y0/HH,0,1);fern=np.clip(1-Y0/HH,0,1)
+        for X0,sh_ in [(X0,s_) for X0 in range(0,PB,int(58*g_)) for s_ in range(-PB,W+PB,PB)] if PB else [(X0,0) for X0 in range(-40,W+60,int(58*g_))]:
+            if not PB or sh_==-PB: X9=X0+R.randint(-26,26);Y=Y0+R.randint(-8,8);q=R.uniform(.7,1.35)*g_;n=R.randint(4,7);z9=R.randint(1<<30)
+            X=X9+sh_;R2=np.random.RandomState(z9)
+            if loch[int(np.clip(Y,0,HH-1)),int(X9%PB if PB else np.clip(X,0,W-1))]: continue
+            bu=[(X+(k-(n-1)/2)*15*q+R2.uniform(-4,4),Y-R2.uniform(0,9)*q-7*q*np.sin(np.pi*(k+.5)/n),R2.uniform(9,15)*q) for k in range(n)]
+            x0,x1,y0,y1=max(0,int(X-75*g_-8)),min(W,int(X+75*g_+8)),max(0,int(Y-46*g_-4)),min(HH,int(Y+20*g_+4))
+            if x1<=x0 or y1<=y0: continue
+            xx,yy=x[y0:y1,x0:x1],y[y0:y1,x0:x1];hoehe=np.full(xx.shape,-1.);lt=np.zeros(xx.shape)
+            for a,b,c in bu:
+                u=1-((xx-a)/c)**2-((yy-b)/c)**2;zz_=np.sqrt(u.clip(0))*c;m=(u>0)&(zz_>hoehe);hoehe[m]=zz_[m];lt[m]=(.60-(xx-a)/c*.26-(yy-b)/c*.42+zz_/c*.08)[m]
+            m=(hoehe>0)&(yy<Y+7*q);lt=lt-np.clip((yy-Y+4)/(12*q),0,1)*.46-.1*fern;lt=np.round(lt.clip(0,1)*7)/7
+            fb=np.dstack([np.interp(lt,np.linspace(0,1,7),FW[:,i]) for i in range(3)])*(1-.3*fern)+np.array([176,200,238])*.3*fern;cw[y0:y1,x0:x1][m]=fb[m]
+        Y0+=17*g_
+for Y0 in [] if K_.get('wolken_tief') else range(-10,HH+60,17):                                               # Wolkenbaenke von hinten nach vorn, jede mit Buckeln oben und blauem Fuss
     for X0 in range(-40,W+60,58):
         X=X0+R.randint(-26,26);Y=Y0+R.randint(-8,8);q=R.uniform(.7,1.35);n=R.randint(4,7);bu=[(X+(k-(n-1)/2)*15*q+R.uniform(-4,4),Y-R.uniform(0,9)*q-7*q*np.sin(np.pi*(k+.5)/n),R.uniform(9,15)*q) for k in range(n)]
         x0,x1,y0,y1=max(0,int(X-75)),min(W,int(X+75)),max(0,int(Y-46)),min(HH,int(Y+20))
@@ -81,7 +105,8 @@ du=wolke&(ab>ti)&(ab<ti+12);B[du]=B[du]*.8+np.array([110,130,180])*.2
 gk=land&~nd.binary_erosion(land,iterations=3,border_value=1);B[gk]=B[gk]*.5+np.array([196,190,92])*.5
 if SCHNEE:
     sf=rausch(64,111)*.6+rausch(18,112)*.4+(.5-y/HH)*.22+nd.gaussian_filter(fels.astype(float),24)*.25;sm=(sf>1-SCHNEE)&land&~stein;sk=(sf>1-SCHNEE-.035)&land&~stein&~sm
-    ww_=np.random.RandomState(9).rand(HH//2+1,W//2+1).repeat(2,0).repeat(2,1)[:HH,:W];q_=np.clip((sf-(1-SCHNEE-.13))/.13,0,1)*(land&~stein&~sm);B=B*(1-(q_*.42)[...,None])+np.array([222,230,242])*(q_*.42)[...,None];kr=(ww_<q_**1.6*.75)&~sm;B[kr]=np.array([234,240,249]);B[sm]=(np.array([238,243,251])*(.94+.08*rausch(40,113)[...,None]))[sm]
+    ww_=np.random.RandomState(9).rand(HH//2+1,W//2+1).repeat(2,0).repeat(2,1)[:HH,:W];q_=np.clip((sf-(1-SCHNEE-.13))/.13,0,1)*(land&~stein&~sm);B=B*(1-(q_*.42)[...,None])+np.array([222,230,242])*(q_*.42)[...,None];kr=(ww_<q_**1.6*.75)&~sm&(not K_.get('schnee_weich'));B[kr]=np.array([234,240,249]);B[sm]=(np.array([238,243,251])*(.94+.08*rausch(40,113)[...,None]))[sm]
+    if K_.get('schnee_weich'): q_=nd.gaussian_filter((sm|sk).astype(float),5)*(land&~stein);q_=(np.round((q_**1.25+(rausch(5,114)-.5)*.16*(q_>.03)).clip(0,1)*9)/9)[...,None]*(~sm)[...,None];B=B*(1-q_)+np.array([228,235,246])*q_
 rd=nd.gaussian_filter(fels.astype(float),8);B*=(1-.4*rd*(1-fels))[...,None];wald=B*(np.array([.62,.68,.78]) if SCHNEE else np.array([.5,.56,.62]));B[fels&land]=wald[fels&land]
 gr=rausch(5,33)
 for k_,ln in enumerate(LN):                                                  # durchgehende Gelaendekanten, hoechstens ein Viertelfeld hoch
@@ -143,7 +168,16 @@ for j in K_.get('teehecken',[]):
 for j in range(h):
     for i,c in enumerate(Z[j]):
         X,Y=i*32+16,j*32+30;q=r.random()
-        if c==',':
+        if c==',' and K_.get('gras_weich'):                                  # am Rand niedriger und lichter, einzelne Halme ueber die Kante, innen Luecken mit Blueten
+            nb=[(a,b) for a,b in((-1,0),(1,0),(0,-1),(0,1)) if fa(j+b,i+a)!=','];ho=1-.13*min(2,len(nb))
+            if not nb and r.random()<.12: ding(r.choice(['enzian','halme2']),X+r.randint(-5,5),Y-2);ding('hoch',X+r.choice((-11,11)),Y-12,f=.7)
+            else:
+                for a,b in((-9,-12),(8,-6),(-4,2)):
+                    if len(nb)>1 and r.random()<.34: continue
+                    ding('hoch',X+a+r.randint(-4,4),Y+b+r.randint(-3,3),f=ho*r.uniform(.8,1.),spiegel=r.random()<.5)
+            for a,b in nb:
+                if fa(j+b,i+a) in '.*' and r.random()<.7: ding(r.choice(['hoch','halme1','halme1']),X+a*r.randint(18,27)+(b!=0)*r.randint(-12,12),Y+b*r.randint(12,22)-(a!=0)*r.randint(0,12),f=r.uniform(.42,.6),spiegel=r.random()<.5)
+        elif c==',':
             for a,b in((-9,-12),(8,-6),(-4,2)): ding('hoch',X+a,Y+b,f=.9)
         elif c=='u': ding(r.choice(['busch','busch2']),X,Y)
         elif c=='Y':                                                        # Bambus am Weg zur Schonung

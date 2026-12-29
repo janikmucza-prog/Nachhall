@@ -8,3 +8,4 @@
 * `o_ernststein` ist der ernste Zustand des lachenden Steins (`o_lachstein`), gleiche Breite und gleicher Fußpunkt.
 * `zunge` [Mitte, oben, unten, Breite], `haube` (Wolke vor dem Turm), `wendel` [Breite, Zeile, Vorbild]: bis zu dieser Zeile sehen am Wendelstein alle Stockwerke gleich aus, nur knapp unter der Wolke unterscheidet sich der Turm. `fels` tauscht das Bild für `^`.
 * Fertig als Entwurf: wolkenbank, zwischenstufe, gipfeldach, zungengrat, wendelstein.
+* `gras_weich`, `wolken_tief` (Schwelle für Löcher) und `schnee_weich` gelten nur für die fünf kleineren Karten, die sechs zuerst freigegebenen bleiben damit unverändert.

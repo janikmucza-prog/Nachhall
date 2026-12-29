@@ -66,5 +66,8 @@
 12.6
 ]
 ]
-}
+},
+"gras_weich": 1,
+"schnee_weich": 1,
+"wolken_tief": 0.7
 }
