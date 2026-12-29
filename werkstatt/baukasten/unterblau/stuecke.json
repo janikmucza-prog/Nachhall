@@ -1,0 +1,719 @@
+{
+ "arten": {
+  "haus": {
+   "vorlage": [
+    "kuppel",
+    "stein"
+   ],
+   "vor": "The two pictures only show the art style of a video game: detailed pixel art, thin dark outline, soft shading with light from the upper left, straight front view, round golden glowing portholes, small arched doors. Do not copy their shapes. In this art style draw one completely different building with its own shape: ",
+   "nach": " Friendly, round, colorful, cozy. Only this one building, whole building in frame with a margin, plain pure white background, no ground, no shadow, no people, no text, no letters."
+  },
+  "ding": {
+   "vorlage": [
+    "muster"
+   ],
+   "vor": "The picture only shows the art style of a video game: detailed pixel art, thin dark outline, soft shading with light from the upper left, saturated friendly colors. Do not copy its content. In this art style draw one single object from the sea floor: ",
+   "nach": " Straight front view, the whole object in frame with a margin, plain pure white background, no ground, no water, no shadow, no people, no face, no text, no letters."
+  },
+  "flaeche": {
+   "vorlage": [
+    "wurzel"
+   ],
+   "vor": "The picture only shows the art style: detailed hand made pixel art with rich shading. Do not copy its content. In this art style draw a ground texture for a top-down adventure game, camera looks exactly straight down. ",
+   "nach": " The texture fills the whole picture evenly from edge to edge, same density everywhere, no border, no vignette, no objects, no plants larger than a few centimeters, no text."
+  },
+  "frei": {
+   "vor": "",
+   "nach": ""
+  }
+ },
+ "stuecke": {
+  "sand": {
+   "art": "flaeche",
+   "malen": [
+    768,
+    768
+   ],
+   "ziel": [
+    192,
+    192
+   ],
+   "text": "Sea floor: fine pale golden sand with soft regular wave ripples, very few tiny shell pieces, calm, slightly cool light."
+  },
+  "waldgrund": {
+   "art": "flaeche",
+   "malen": [
+    768,
+    768
+   ],
+   "ziel": [
+    192,
+    192
+   ],
+   "text": "Kelp forest floor: green golden silt with small flat olive and gold seaweed leaves and fine moss, soft, calm, low contrast."
+  },
+  "rundpflaster": {
+   "art": "flaeche",
+   "malen": [
+    768,
+    768
+   ],
+   "ziel": [
+    192,
+    192
+   ],
+   "text": "Underwater town pavement: small round cobble stones in blue grey and slate blue, closely fitted, fine sand in the gaps, soft light and shadow."
+  },
+  "bernstein": {
+   "art": "flaeche",
+   "malen": [
+    768,
+    768
+   ],
+   "ziel": [
+    192,
+    192
+   ],
+   "text": "Underwater town plaza: warm amber and honey colored polished flat stones closely fitted, thin dark gaps, soft light and shadow."
+  },
+  "schiffssand": {
+   "art": "flaeche",
+   "malen": [
+    768,
+    768
+   ],
+   "ziel": [
+    192,
+    192
+   ],
+   "text": "Sea floor: very bright cream white fine sand, almost smooth, very soft wide ripples, a few tiny splinters of old wood."
+  },
+  "tiefenfels": {
+   "art": "flaeche",
+   "malen": [
+    768,
+    768
+   ],
+   "ziel": [
+    192,
+    192
+   ],
+   "text": "Deep sea rock floor: dark blue violet smooth rock with fine cracks and a few tiny scattered glowing cyan points."
+  },
+  "blasssand": {
+   "art": "flaeche",
+   "malen": [
+    768,
+    768
+   ],
+   "ziel": [
+    192,
+    192
+   ],
+   "text": "Raked sand like in a calm stone garden: pale blue white sand with fine even parallel gently curved rake lines, very calm."
+  },
+  "riffwand": {
+   "art": "flaeche",
+   "malen": [
+    768,
+    768
+   ],
+   "ziel": [
+    192,
+    192
+   ],
+   "text": "Coral reef wall seen as a dense surface: teal and blue rounded rock lumps with small coral crusts in pink and orange, clear light and dark shapes."
+  },
+  "tangwand": {
+   "art": "flaeche",
+   "malen": [
+    768,
+    768
+   ],
+   "ziel": [
+    192,
+    192
+   ],
+   "text": "Dense dark green and olive kelp leaves overlapping like a hedge, golden edges, clear light and dark shapes."
+  },
+  "schwarzfels": {
+   "art": "flaeche",
+   "malen": [
+    768,
+    768
+   ],
+   "ziel": [
+    192,
+    192
+   ],
+   "text": "Deep sea cliff surface: dark indigo angular basalt lumps with thin violet light edges, few tiny glowing cyan spots."
+  },
+  "kor_geweih": {
+   "art": "ding",
+   "malen": [
+    704,
+    704
+   ],
+   "ziel": [
+    96,
+    92
+   ],
+   "text": "a branching staghorn coral, thick rounded branches, bright orange, dense and wide, flat base."
+  },
+  "kor_faecher": {
+   "art": "ding",
+   "malen": [
+    704,
+    704
+   ],
+   "ziel": [
+    96,
+    92
+   ],
+   "text": "a wide sea fan coral, dense net of fine branches in the shape of a round fan, violet pink, short stem."
+  },
+  "kor_hirn": {
+   "art": "ding",
+   "malen": [
+    704,
+    704
+   ],
+   "ziel": [
+    96,
+    92
+   ],
+   "text": "a big round brain coral, half dome shape with thick winding grooves, soft green."
+  },
+  "kor_orgel": {
+   "art": "ding",
+   "malen": [
+    704,
+    704
+   ],
+   "ziel": [
+    96,
+    92
+   ],
+   "text": "a dense cluster of short upright tube corals with round openings, rose red and yellow rims, flat base."
+  },
+  "kor_tisch": {
+   "art": "ding",
+   "malen": [
+    704,
+    704
+   ],
+   "ziel": [
+    96,
+    92
+   ],
+   "text": "a table coral, short stem and wide flat layered plates, turquoise with light rim."
+  },
+  "kor_kissen": {
+   "art": "ding",
+   "malen": [
+    704,
+    704
+   ],
+   "ziel": [
+    96,
+    92
+   ],
+   "text": "a cushion coral, several round soft pillow lumps grown together, golden yellow with fine dots."
+  },
+  "kor_becher": {
+   "art": "ding",
+   "malen": [
+    704,
+    704
+   ],
+   "ziel": [
+    96,
+    92
+   ],
+   "text": "a cup coral, wide wavy open bowls stacked beside each other, blue with pale rim."
+  },
+  "kor_anemone": {
+   "art": "ding",
+   "malen": [
+    704,
+    704
+   ],
+   "ziel": [
+    96,
+    92
+   ],
+   "text": "a big sea anemone, thick short stem and dense crown of rounded tentacles, pink with lilac tips."
+  },
+  "kor_finger": {
+   "art": "ding",
+   "malen": [
+    704,
+    704
+   ],
+   "ziel": [
+    96,
+    92
+   ],
+   "text": "a finger coral, dense bundle of thick upright rounded fingers, coral red with pale tips."
+  },
+  "seegras": {
+   "art": "ding",
+   "malen": [
+    640,
+    640
+   ],
+   "ziel": [
+    38,
+    38
+   ],
+   "text": "one dense bushy clump of short sea grass, many broad soft blades, fresh green with lighter tips, wide, blades swaying to the right."
+  },
+  "seegras_halme": {
+   "art": "ding",
+   "malen": [
+    704,
+    512
+   ],
+   "ziel": [
+    36,
+    18
+   ],
+   "text": "a low loose row of short sea grass blades, fresh green, wide and low."
+  },
+  "tang1": {
+   "art": "ding",
+   "malen": [
+    512,
+    960
+   ],
+   "ziel": [
+    60,
+    190
+   ],
+   "text": "a very tall kelp plant, several long wavy ribbon leaves rising straight up from one root, olive green with golden edges."
+  },
+  "tang2": {
+   "art": "ding",
+   "malen": [
+    512,
+    896
+   ],
+   "ziel": [
+    56,
+    140
+   ],
+   "text": "a tall kelp stalk with many pointed side leaves and small round golden air bladders, upright."
+  },
+  "tang3": {
+   "art": "ding",
+   "malen": [
+    640,
+    768
+   ],
+   "ziel": [
+    60,
+    84
+   ],
+   "text": "a medium wide seaweed bush with broad curly leaves, deep green with teal light."
+  },
+  "vorhang_zu": {
+   "art": "ding",
+   "malen": [
+    768,
+    704
+   ],
+   "ziel": [
+    64,
+    60
+   ],
+   "text": "a closed curtain made of dense hanging kelp ribbons side by side, olive green and gold, straight top edge, the ribbons hang down and cover everything, square shape."
+  },
+  "vorhang_offen": {
+   "art": "ding",
+   "malen": [
+    768,
+    704
+   ],
+   "ziel": [
+    64,
+    60
+   ],
+   "text": "a curtain made of kelp ribbons pulled open to the left and right side like stage curtains, empty white gap in the middle, straight kelp rope at the top, olive green and gold."
+  },
+  "kor_hirn2": {
+   "art": "ding",
+   "malen": [
+    704,
+    704
+   ],
+   "ziel": [
+    96,
+    92
+   ],
+   "text": "a brain coral: one single solid round dome like half a ball lying on the ground, its whole surface covered with winding maze grooves, green with light green ridges. No branches, no stem."
+  },
+  "kor_kissen2": {
+   "art": "ding",
+   "malen": [
+    704,
+    704
+   ],
+   "ziel": [
+    96,
+    92
+   ],
+   "text": "a low wide heap of five round smooth dome shaped coral pillows of different sizes grown together, lying flat on the ground, golden yellow with small darker dots. No stem, no branches."
+  },
+  "kor_becher2": {
+   "art": "ding",
+   "malen": [
+    704,
+    704
+   ],
+   "ziel": [
+    96,
+    92
+   ],
+   "text": "a coral made of many thin wavy ruffled leaves like an open rose or a cabbage, growing from the ground, deep blue with pale blue wavy edges. Not a bowl."
+  },
+  "kor_anemone2": {
+   "art": "ding",
+   "malen": [
+    704,
+    704
+   ],
+   "ziel": [
+    96,
+    92
+   ],
+   "text": "a sea anemone: a short very thick barrel body sitting flat on the ground and on top a very dense bushy crown of many short rounded soft tentacles, pink body, tentacles cream with lilac tips."
+  },
+  "h_muschel_rosa": {
+   "art": "haus",
+   "malen": [
+    704,
+    832
+   ],
+   "ziel": [
+    144,
+    168
+   ],
+   "text": "one giant scallop shell standing upright like a fan as the house, pink with cream ribs, a small round arched wooden door in the middle at the bottom, two small round windows."
+  },
+  "h_muschel_senf": {
+   "art": "haus",
+   "malen": [
+    832,
+    768
+   ],
+   "ziel": [
+    176,
+    168
+   ],
+   "text": "a wide house whose roof is one giant scallop shell lying like a hat, mustard yellow with cream ribs, low round walls of white coral stone, round arched teal door in the middle, two round windows."
+  },
+  "h_amphore_rot": {
+   "art": "haus",
+   "malen": [
+    704,
+    832
+   ],
+   "ziel": [
+    144,
+    168
+   ],
+   "text": "one big ancient clay amphora vase standing upright, terracotta orange with painted cream wave bands, two handles, narrow neck with a small chimney on top, small arched wooden door at the bottom left of the middle, one round window."
+  },
+  "h_amphore_tuerkis": {
+   "art": "haus",
+   "malen": [
+    832,
+    768
+   ],
+   "ziel": [
+    176,
+    168
+   ],
+   "text": "two ancient clay jars standing close together as one house, one tall and one short and fat, turquoise glaze with gold painted bands, arched wooden door in the tall jar, round windows."
+  },
+  "h_helm_patina": {
+   "art": "haus",
+   "malen": [
+    704,
+    832
+   ],
+   "ziel": [
+    176,
+    200
+   ],
+   "text": "a huge old diving helmet as a house, copper with turquoise green patina, three round windows with brass grid, a wide bolted collar at the bottom, small arched door in the middle, a little coral growing on top."
+  },
+  "h_buddel_gruen": {
+   "art": "haus",
+   "malen": [
+    704,
+    832
+   ],
+   "ziel": [
+    144,
+    168
+   ],
+   "text": "one big green glass bottle lying on its side on a wooden cradle, inside the glass a small wooden sailing ship is visible, a small round wooden door built into the cradle at the left, cork at the bottle neck."
+  },
+  "h_buddel_blau": {
+   "art": "haus",
+   "malen": [
+    704,
+    832
+   ],
+   "ziel": [
+    144,
+    168
+   ],
+   "text": "one big round blue glass bottle standing upright on a wooden base, a small sailing ship visible inside the glass, cork on top with a tiny lantern, small arched wooden door in the wooden base."
+  },
+  "h_seeigel": {
+   "art": "haus",
+   "malen": [
+    576,
+    832
+   ],
+   "ziel": [
+    144,
+    200
+   ],
+   "text": "a house shaped like one big round sea urchin shell, lilac with rows of cream dots in stripes from top to bottom, many short blunt rounded violet spines on the upper half, round arched door in the middle, two round windows."
+  },
+  "h_schnecke_blau": {
+   "art": "haus",
+   "malen": [
+    704,
+    832
+   ],
+   "ziel": [
+    144,
+    168
+   ],
+   "text": "a house shaped like one spiral sea snail shell, cream white with dark blue spiral stripes, pointed spire leaning to the right, small arched blue door on the left, one round window."
+  },
+  "h_schnecke_tuerkis": {
+   "art": "haus",
+   "malen": [
+    704,
+    832
+   ],
+   "ziel": [
+    144,
+    168
+   ],
+   "text": "a house shaped like a tall pointed cone sea shell with stacked spiral rings, turquoise and white rings, small arched wooden door at the bottom, round windows going up the spiral."
+  },
+  "h_schnecke_gross": {
+   "art": "haus",
+   "malen": [
+    832,
+    768
+   ],
+   "ziel": [
+    208,
+    200
+   ],
+   "text": "a large elegant nautilus shell house, cream with copper brown flame stripes, a wide spiral, extension with a small copper roof, arched wooden door in the middle, several round windows."
+  },
+  "h_kajuete_tuerkis": {
+   "art": "haus",
+   "malen": [
+    832,
+    768
+   ],
+   "ziel": [
+    176,
+    168
+   ],
+   "text": "the stern cabin of an old sailing ship as a house, planks painted turquoise, red window frames and red railing on the flat roof, a row of small square windows, arched red door in the middle."
+  },
+  "h_glocke": {
+   "art": "haus",
+   "malen": [
+    576,
+    832
+   ],
+   "ziel": [
+    144,
+    200
+   ],
+   "text": "a small house in the shape of an old diving bell: tall bronze dome with rivets and a thick chain ring at the top, one round window on each side, arched wooden door in the middle, some green patina."
+  },
+  "stand_rot": {
+   "art": "ding",
+   "malen": [
+    704,
+    640
+   ],
+   "ziel": [
+    72,
+    64
+   ],
+   "text": "a small market stall with a cloth roof in red and cream stripes, wooden counter with sea shells and starfish on it."
+  },
+  "stand_blau": {
+   "art": "ding",
+   "malen": [
+    704,
+    640
+   ],
+   "ziel": [
+    72,
+    64
+   ],
+   "text": "a small market stall with a cloth roof in blue and white stripes, wooden counter with colorful round jars on it."
+  },
+  "stand_gelb": {
+   "art": "ding",
+   "malen": [
+    704,
+    640
+   ],
+   "ziel": [
+    72,
+    64
+   ],
+   "text": "a small market stall, its roof is a big yellow scallop shell, wooden counter with corals and pearls on it."
+  },
+  "brunnen": {
+   "art": "ding",
+   "malen": [
+    704,
+    768
+   ],
+   "ziel": [
+    84,
+    92
+   ],
+   "text": "a fountain: three scallop shells stacked from big to small on a coral stem, round stone basin at the bottom, small round air bubbles rising."
+  },
+  "lichterkette": {
+   "art": "ding",
+   "malen": [
+    1024,
+    384
+   ],
+   "ziel": [
+    96,
+    34
+   ],
+   "text": "a garland: one thin rope hanging in a gentle curve from the upper left corner to the upper right corner, with small round glowing yellow lamps and small triangle flags in red, turquoise and yellow in turns."
+  },
+  "ortsschild": {
+   "art": "ding",
+   "malen": [
+    704,
+    640
+   ],
+   "ziel": [
+    64,
+    56
+   ],
+   "text": "a large wooden sign board hanging between two coral covered posts, the board is completely empty and blank, a scallop shell on top."
+  },
+  "schildkroete": {
+   "art": "frei",
+   "vorlage": [
+    "muster"
+   ],
+   "malen": [
+    1280,
+    896
+   ],
+   "ziel": [
+    340,
+    230
+   ],
+   "text": "The picture only shows the art style of a video game: detailed pixel art, thin dark outline, soft shading, saturated friendly colors. Do not copy its content. In this art style draw one single giant old sea turtle sleeping flat on the ground, seen exactly from above like on a map, head pointing to the right with closed eyes, four wide flippers spread out: two at the front, two at the back, short tail. On its big green brown shell grow small colorful corals, sea grass and shells like a little garden. Calm and friendly. Whole animal in frame with a margin, plain pure white background, no ground, no water, no shadow, no people, no text."
+  },
+  "webstuhl": {
+   "art": "ding",
+   "malen": [
+    1152,
+    832
+   ],
+   "ziel": [
+    230,
+    160
+   ],
+   "text": "a huge loom: a frame made of four big curved pale whale rib bones, two on the left and two on the right, a driftwood beam across the top and one across the bottom, between them tight vertical threads and a half finished carpet woven from kelp in green, gold and violet stripes, the lower half is woven, the upper half shows only threads."
+  },
+  "quelle": {
+   "art": "ding",
+   "malen": [
+    896,
+    640
+   ],
+   "ziel": [
+    80,
+    50
+   ],
+   "text": "a ring of small colorful sea shells and pebbles lying on the ground seen slightly from above, in the middle of the ring round air bubbles of different sizes rise up, light blue."
+  },
+  "schornstein": {
+   "art": "ding",
+   "malen": [
+    576,
+    960
+   ],
+   "ziel": [
+    50,
+    100
+   ],
+   "text": "one old ship funnel stump, a round tube standing upright, red with a cream white band and black top edge, slightly dented, small corals and barnacles at the bottom."
+  },
+  "leuchtspalte": {
+   "art": "ding",
+   "malen": [
+    896,
+    640
+   ],
+   "ziel": [
+    60,
+    40
+   ],
+   "text": "a crack in dark blue rock seen from above, jagged long opening with rounded dark stone rim, bright cyan light glowing out of the crack."
+  },
+  "summmuschel_zu": {
+   "art": "ding",
+   "malen": [
+    640,
+    640
+   ],
+   "ziel": [
+    32,
+    32
+   ],
+   "text": "one small closed round clam, mint green and cream ribbed shell, tightly closed."
+  },
+  "summmuschel_offen": {
+   "art": "ding",
+   "malen": [
+    640,
+    640
+   ],
+   "ziel": [
+    32,
+    32
+   ],
+   "text": "one small wide open round clam, mint green and cream ribbed shells, inside a pink glowing pearl."
+  },
+  "abgrund": {
+   "art": "ding",
+   "malen": [
+    1024,
+    704
+   ],
+   "ziel": [
+    200,
+    130
+   ],
+   "text": "a deep round blue hole in the sea floor seen from above at an angle, rim made of light rocks with colorful small corals, inside the water gets darker and darker blue towards the center."
+  }
+ }
+}

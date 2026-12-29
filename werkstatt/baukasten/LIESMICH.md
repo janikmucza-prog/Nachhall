@@ -14,3 +14,7 @@ Gemessen auf dem Rechner hier, Karte aufbauen alt gegen neu: Wurzelheim 0,82 / 0
 ## Splitterküste und Moor
 `plan.json` der Küste hat `"sand": true`: Weg und Boden sind dort beide sandfarben, `probe.js` trennt sie am Farbstich. Fundstücke im Sand (`f_*`) stehen unter `streuen`.
 Das Spiel färbt Teile für Moor und Küste nachträglich um (`umfaerben`) und ersetzt an der Küste die Häuser. `probe.js` nimmt gemalte Bilder davon aus und setzt die gemalten Häuser in derselben Reihenfolge ein.
+
+## Unterblau
+`plan.json` ordnet je Karte Boden, Wand, Rand und Kampfgras zu. Korallen heißen `kor_FORM_FARBE_GRÖSSE` (k, m, g), `licht` und `licht2` sind die leuchtenden für die Tiefe. Häuser heißen `h_*`, der Fußpunkt in `liste.json` ist die Türmitte.
+Farbfassungen entstehen beim Verkleinern: `reihe` in `wahl.json` legt die Helligkeit auf eine eigene Farbreihe, `dreh` dreht den Farbton. `klein.py NAME ...` rechnet nur diese Stücke neu.

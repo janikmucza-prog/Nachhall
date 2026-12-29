@@ -1,0 +1,112 @@
+{
+ "sand": {
+  "datei": "roh/sand_2.png",
+  "groesse": 192,
+  "ruhe": 0.55,
+  "farben": 28,
+  "ton": [
+   222,
+   206,
+   160
+  ]
+ },
+ "waldgrund": {
+  "datei": "roh/waldgrund_1.png",
+  "groesse": 192,
+  "ruhe": 0.5,
+  "farben": 28,
+  "ton": [
+   132,
+   138,
+   72
+  ]
+ },
+ "rundpflaster": {
+  "datei": "roh/rundpflaster_2.png",
+  "groesse": 192,
+  "ruhe": 0.6,
+  "farben": 28,
+  "ton": [
+   112,
+   130,
+   150
+  ]
+ },
+ "bernstein": {
+  "datei": "roh/bernstein_1.png",
+  "groesse": 192,
+  "ruhe": 0.6,
+  "farben": 28,
+  "ton": [
+   206,
+   146,
+   66
+  ]
+ },
+ "schiffssand": {
+  "datei": "roh/schiffssand_2.png",
+  "groesse": 192,
+  "ruhe": 0.8,
+  "farben": 28,
+  "ton": [
+   232,
+   226,
+   204
+  ]
+ },
+ "tiefenfels": {
+  "datei": "roh/tiefenfels_2.png",
+  "groesse": 192,
+  "ruhe": 0.95,
+  "farben": 28,
+  "ton": [
+   54,
+   52,
+   98
+  ]
+ },
+ "blasssand": {
+  "datei": "roh/blasssand_1.png",
+  "groesse": 192,
+  "ruhe": 0.45,
+  "farben": 28,
+  "ton": [
+   178,
+   204,
+   226
+  ]
+ },
+ "riffwand": {
+  "datei": "roh/riffwand_1.png",
+  "groesse": 192,
+  "ruhe": 0.85,
+  "farben": 28,
+  "ton": [
+   60,
+   132,
+   140
+  ]
+ },
+ "tangwand": {
+  "datei": "roh/tangwand_2.png",
+  "groesse": 192,
+  "ruhe": 0.95,
+  "farben": 28,
+  "ton": [
+   62,
+   84,
+   48
+  ]
+ },
+ "schwarzfels": {
+  "datei": "roh/schwarzfels_2.png",
+  "groesse": 192,
+  "ruhe": 1,
+  "farben": 28,
+  "ton": [
+   36,
+   38,
+   72
+  ]
+ }
+}

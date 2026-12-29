@@ -1,0 +1,5034 @@
+{
+"kor_geweih_orange_k": {
+"stueck": "kor_geweih",
+"datei": "roh/kor_geweih_2.png",
+"ziel": [
+34,
+32
+],
+"farben": 20
+},
+"kor_geweih_orange_m": {
+"stueck": "kor_geweih",
+"datei": "roh/kor_geweih_2.png",
+"ziel": [
+64,
+60
+],
+"farben": 20
+},
+"kor_geweih_orange_g": {
+"stueck": "kor_geweih",
+"datei": "roh/kor_geweih_2.png",
+"ziel": [
+96,
+92
+],
+"farben": 20
+},
+"kor_geweih_rosa_k": {
+"stueck": "kor_geweih",
+"datei": "roh/kor_geweih_2.png",
+"ziel": [
+34,
+32
+],
+"farben": 20,
+"reihe": [
+[
+66,
+18,
+54
+],
+[
+160,
+44,
+104
+],
+[
+230,
+98,
+146
+],
+[
+250,
+160,
+186
+],
+[
+255,
+222,
+226
+]
+]
+},
+"kor_geweih_rosa_m": {
+"stueck": "kor_geweih",
+"datei": "roh/kor_geweih_2.png",
+"ziel": [
+64,
+60
+],
+"farben": 20,
+"reihe": [
+[
+66,
+18,
+54
+],
+[
+160,
+44,
+104
+],
+[
+230,
+98,
+146
+],
+[
+250,
+160,
+186
+],
+[
+255,
+222,
+226
+]
+]
+},
+"kor_geweih_rosa_g": {
+"stueck": "kor_geweih",
+"datei": "roh/kor_geweih_2.png",
+"ziel": [
+96,
+92
+],
+"farben": 20,
+"reihe": [
+[
+66,
+18,
+54
+],
+[
+160,
+44,
+104
+],
+[
+230,
+98,
+146
+],
+[
+250,
+160,
+186
+],
+[
+255,
+222,
+226
+]
+]
+},
+"kor_geweih_gelb_k": {
+"stueck": "kor_geweih",
+"datei": "roh/kor_geweih_2.png",
+"ziel": [
+34,
+32
+],
+"farben": 20,
+"reihe": [
+[
+72,
+38,
+14
+],
+[
+164,
+98,
+22
+],
+[
+226,
+164,
+44
+],
+[
+248,
+212,
+96
+],
+[
+255,
+244,
+190
+]
+]
+},
+"kor_geweih_gelb_m": {
+"stueck": "kor_geweih",
+"datei": "roh/kor_geweih_2.png",
+"ziel": [
+64,
+60
+],
+"farben": 20,
+"reihe": [
+[
+72,
+38,
+14
+],
+[
+164,
+98,
+22
+],
+[
+226,
+164,
+44
+],
+[
+248,
+212,
+96
+],
+[
+255,
+244,
+190
+]
+]
+},
+"kor_geweih_gelb_g": {
+"stueck": "kor_geweih",
+"datei": "roh/kor_geweih_2.png",
+"ziel": [
+96,
+92
+],
+"farben": 20,
+"reihe": [
+[
+72,
+38,
+14
+],
+[
+164,
+98,
+22
+],
+[
+226,
+164,
+44
+],
+[
+248,
+212,
+96
+],
+[
+255,
+244,
+190
+]
+]
+},
+"kor_geweih_lila_k": {
+"stueck": "kor_geweih",
+"datei": "roh/kor_geweih_2.png",
+"ziel": [
+34,
+32
+],
+"farben": 20,
+"reihe": [
+[
+38,
+18,
+66
+],
+[
+92,
+46,
+140
+],
+[
+152,
+88,
+200
+],
+[
+200,
+146,
+232
+],
+[
+238,
+212,
+250
+]
+]
+},
+"kor_geweih_lila_m": {
+"stueck": "kor_geweih",
+"datei": "roh/kor_geweih_2.png",
+"ziel": [
+64,
+60
+],
+"farben": 20,
+"reihe": [
+[
+38,
+18,
+66
+],
+[
+92,
+46,
+140
+],
+[
+152,
+88,
+200
+],
+[
+200,
+146,
+232
+],
+[
+238,
+212,
+250
+]
+]
+},
+"kor_geweih_lila_g": {
+"stueck": "kor_geweih",
+"datei": "roh/kor_geweih_2.png",
+"ziel": [
+96,
+92
+],
+"farben": 20,
+"reihe": [
+[
+38,
+18,
+66
+],
+[
+92,
+46,
+140
+],
+[
+152,
+88,
+200
+],
+[
+200,
+146,
+232
+],
+[
+238,
+212,
+250
+]
+]
+},
+"kor_geweih_licht_k": {
+"stueck": "kor_geweih",
+"datei": "roh/kor_geweih_2.png",
+"ziel": [
+34,
+32
+],
+"farben": 20,
+"reihe": [
+[
+14,
+12,
+40
+],
+[
+34,
+30,
+84
+],
+[
+52,
+58,
+140
+],
+[
+60,
+150,
+205
+],
+[
+150,
+250,
+255
+]
+]
+},
+"kor_geweih_licht_m": {
+"stueck": "kor_geweih",
+"datei": "roh/kor_geweih_2.png",
+"ziel": [
+64,
+60
+],
+"farben": 20,
+"reihe": [
+[
+14,
+12,
+40
+],
+[
+34,
+30,
+84
+],
+[
+52,
+58,
+140
+],
+[
+60,
+150,
+205
+],
+[
+150,
+250,
+255
+]
+]
+},
+"kor_geweih_licht_g": {
+"stueck": "kor_geweih",
+"datei": "roh/kor_geweih_2.png",
+"ziel": [
+96,
+92
+],
+"farben": 20,
+"reihe": [
+[
+14,
+12,
+40
+],
+[
+34,
+30,
+84
+],
+[
+52,
+58,
+140
+],
+[
+60,
+150,
+205
+],
+[
+150,
+250,
+255
+]
+]
+},
+"kor_geweih_licht2_k": {
+"stueck": "kor_geweih",
+"datei": "roh/kor_geweih_2.png",
+"ziel": [
+34,
+32
+],
+"farben": 20,
+"reihe": [
+[
+20,
+10,
+44
+],
+[
+52,
+26,
+92
+],
+[
+98,
+40,
+140
+],
+[
+210,
+80,
+200
+],
+[
+255,
+190,
+245
+]
+]
+},
+"kor_geweih_licht2_m": {
+"stueck": "kor_geweih",
+"datei": "roh/kor_geweih_2.png",
+"ziel": [
+64,
+60
+],
+"farben": 20,
+"reihe": [
+[
+20,
+10,
+44
+],
+[
+52,
+26,
+92
+],
+[
+98,
+40,
+140
+],
+[
+210,
+80,
+200
+],
+[
+255,
+190,
+245
+]
+]
+},
+"kor_geweih_licht2_g": {
+"stueck": "kor_geweih",
+"datei": "roh/kor_geweih_2.png",
+"ziel": [
+96,
+92
+],
+"farben": 20,
+"reihe": [
+[
+20,
+10,
+44
+],
+[
+52,
+26,
+92
+],
+[
+98,
+40,
+140
+],
+[
+210,
+80,
+200
+],
+[
+255,
+190,
+245
+]
+]
+},
+"kor_faecher_lila_k": {
+"stueck": "kor_faecher",
+"datei": "roh/kor_faecher_1.png",
+"ziel": [
+34,
+32
+],
+"farben": 20
+},
+"kor_faecher_lila_m": {
+"stueck": "kor_faecher",
+"datei": "roh/kor_faecher_1.png",
+"ziel": [
+64,
+60
+],
+"farben": 20
+},
+"kor_faecher_lila_g": {
+"stueck": "kor_faecher",
+"datei": "roh/kor_faecher_1.png",
+"ziel": [
+96,
+92
+],
+"farben": 20
+},
+"kor_faecher_rot_k": {
+"stueck": "kor_faecher",
+"datei": "roh/kor_faecher_1.png",
+"ziel": [
+34,
+32
+],
+"farben": 20,
+"reihe": [
+[
+56,
+10,
+28
+],
+[
+146,
+28,
+44
+],
+[
+212,
+60,
+66
+],
+[
+242,
+120,
+104
+],
+[
+255,
+206,
+180
+]
+]
+},
+"kor_faecher_rot_m": {
+"stueck": "kor_faecher",
+"datei": "roh/kor_faecher_1.png",
+"ziel": [
+64,
+60
+],
+"farben": 20,
+"reihe": [
+[
+56,
+10,
+28
+],
+[
+146,
+28,
+44
+],
+[
+212,
+60,
+66
+],
+[
+242,
+120,
+104
+],
+[
+255,
+206,
+180
+]
+]
+},
+"kor_faecher_rot_g": {
+"stueck": "kor_faecher",
+"datei": "roh/kor_faecher_1.png",
+"ziel": [
+96,
+92
+],
+"farben": 20,
+"reihe": [
+[
+56,
+10,
+28
+],
+[
+146,
+28,
+44
+],
+[
+212,
+60,
+66
+],
+[
+242,
+120,
+104
+],
+[
+255,
+206,
+180
+]
+]
+},
+"kor_faecher_gelb_k": {
+"stueck": "kor_faecher",
+"datei": "roh/kor_faecher_1.png",
+"ziel": [
+34,
+32
+],
+"farben": 20,
+"reihe": [
+[
+72,
+38,
+14
+],
+[
+164,
+98,
+22
+],
+[
+226,
+164,
+44
+],
+[
+248,
+212,
+96
+],
+[
+255,
+244,
+190
+]
+]
+},
+"kor_faecher_gelb_m": {
+"stueck": "kor_faecher",
+"datei": "roh/kor_faecher_1.png",
+"ziel": [
+64,
+60
+],
+"farben": 20,
+"reihe": [
+[
+72,
+38,
+14
+],
+[
+164,
+98,
+22
+],
+[
+226,
+164,
+44
+],
+[
+248,
+212,
+96
+],
+[
+255,
+244,
+190
+]
+]
+},
+"kor_faecher_gelb_g": {
+"stueck": "kor_faecher",
+"datei": "roh/kor_faecher_1.png",
+"ziel": [
+96,
+92
+],
+"farben": 20,
+"reihe": [
+[
+72,
+38,
+14
+],
+[
+164,
+98,
+22
+],
+[
+226,
+164,
+44
+],
+[
+248,
+212,
+96
+],
+[
+255,
+244,
+190
+]
+]
+},
+"kor_faecher_rosa_k": {
+"stueck": "kor_faecher",
+"datei": "roh/kor_faecher_1.png",
+"ziel": [
+34,
+32
+],
+"farben": 20,
+"reihe": [
+[
+66,
+18,
+54
+],
+[
+160,
+44,
+104
+],
+[
+230,
+98,
+146
+],
+[
+250,
+160,
+186
+],
+[
+255,
+222,
+226
+]
+]
+},
+"kor_faecher_rosa_m": {
+"stueck": "kor_faecher",
+"datei": "roh/kor_faecher_1.png",
+"ziel": [
+64,
+60
+],
+"farben": 20,
+"reihe": [
+[
+66,
+18,
+54
+],
+[
+160,
+44,
+104
+],
+[
+230,
+98,
+146
+],
+[
+250,
+160,
+186
+],
+[
+255,
+222,
+226
+]
+]
+},
+"kor_faecher_rosa_g": {
+"stueck": "kor_faecher",
+"datei": "roh/kor_faecher_1.png",
+"ziel": [
+96,
+92
+],
+"farben": 20,
+"reihe": [
+[
+66,
+18,
+54
+],
+[
+160,
+44,
+104
+],
+[
+230,
+98,
+146
+],
+[
+250,
+160,
+186
+],
+[
+255,
+222,
+226
+]
+]
+},
+"kor_faecher_licht_k": {
+"stueck": "kor_faecher",
+"datei": "roh/kor_faecher_1.png",
+"ziel": [
+34,
+32
+],
+"farben": 20,
+"reihe": [
+[
+14,
+12,
+40
+],
+[
+34,
+30,
+84
+],
+[
+52,
+58,
+140
+],
+[
+60,
+150,
+205
+],
+[
+150,
+250,
+255
+]
+]
+},
+"kor_faecher_licht_m": {
+"stueck": "kor_faecher",
+"datei": "roh/kor_faecher_1.png",
+"ziel": [
+64,
+60
+],
+"farben": 20,
+"reihe": [
+[
+14,
+12,
+40
+],
+[
+34,
+30,
+84
+],
+[
+52,
+58,
+140
+],
+[
+60,
+150,
+205
+],
+[
+150,
+250,
+255
+]
+]
+},
+"kor_faecher_licht_g": {
+"stueck": "kor_faecher",
+"datei": "roh/kor_faecher_1.png",
+"ziel": [
+96,
+92
+],
+"farben": 20,
+"reihe": [
+[
+14,
+12,
+40
+],
+[
+34,
+30,
+84
+],
+[
+52,
+58,
+140
+],
+[
+60,
+150,
+205
+],
+[
+150,
+250,
+255
+]
+]
+},
+"kor_faecher_licht2_k": {
+"stueck": "kor_faecher",
+"datei": "roh/kor_faecher_1.png",
+"ziel": [
+34,
+32
+],
+"farben": 20,
+"reihe": [
+[
+20,
+10,
+44
+],
+[
+52,
+26,
+92
+],
+[
+98,
+40,
+140
+],
+[
+210,
+80,
+200
+],
+[
+255,
+190,
+245
+]
+]
+},
+"kor_faecher_licht2_m": {
+"stueck": "kor_faecher",
+"datei": "roh/kor_faecher_1.png",
+"ziel": [
+64,
+60
+],
+"farben": 20,
+"reihe": [
+[
+20,
+10,
+44
+],
+[
+52,
+26,
+92
+],
+[
+98,
+40,
+140
+],
+[
+210,
+80,
+200
+],
+[
+255,
+190,
+245
+]
+]
+},
+"kor_faecher_licht2_g": {
+"stueck": "kor_faecher",
+"datei": "roh/kor_faecher_1.png",
+"ziel": [
+96,
+92
+],
+"farben": 20,
+"reihe": [
+[
+20,
+10,
+44
+],
+[
+52,
+26,
+92
+],
+[
+98,
+40,
+140
+],
+[
+210,
+80,
+200
+],
+[
+255,
+190,
+245
+]
+]
+},
+"kor_hirn_gruen_k": {
+"stueck": "kor_hirn2",
+"datei": "roh/kor_hirn2_1.png",
+"ziel": [
+34,
+32
+],
+"farben": 20
+},
+"kor_hirn_gruen_m": {
+"stueck": "kor_hirn2",
+"datei": "roh/kor_hirn2_1.png",
+"ziel": [
+64,
+60
+],
+"farben": 20
+},
+"kor_hirn_gruen_g": {
+"stueck": "kor_hirn2",
+"datei": "roh/kor_hirn2_1.png",
+"ziel": [
+96,
+92
+],
+"farben": 20
+},
+"kor_hirn_rosa_k": {
+"stueck": "kor_hirn2",
+"datei": "roh/kor_hirn2_1.png",
+"ziel": [
+34,
+32
+],
+"farben": 20,
+"reihe": [
+[
+66,
+18,
+54
+],
+[
+160,
+44,
+104
+],
+[
+230,
+98,
+146
+],
+[
+250,
+160,
+186
+],
+[
+255,
+222,
+226
+]
+]
+},
+"kor_hirn_rosa_m": {
+"stueck": "kor_hirn2",
+"datei": "roh/kor_hirn2_1.png",
+"ziel": [
+64,
+60
+],
+"farben": 20,
+"reihe": [
+[
+66,
+18,
+54
+],
+[
+160,
+44,
+104
+],
+[
+230,
+98,
+146
+],
+[
+250,
+160,
+186
+],
+[
+255,
+222,
+226
+]
+]
+},
+"kor_hirn_rosa_g": {
+"stueck": "kor_hirn2",
+"datei": "roh/kor_hirn2_1.png",
+"ziel": [
+96,
+92
+],
+"farben": 20,
+"reihe": [
+[
+66,
+18,
+54
+],
+[
+160,
+44,
+104
+],
+[
+230,
+98,
+146
+],
+[
+250,
+160,
+186
+],
+[
+255,
+222,
+226
+]
+]
+},
+"kor_hirn_tuerkis_k": {
+"stueck": "kor_hirn2",
+"datei": "roh/kor_hirn2_1.png",
+"ziel": [
+34,
+32
+],
+"farben": 20,
+"reihe": [
+[
+10,
+40,
+62
+],
+[
+18,
+104,
+122
+],
+[
+42,
+170,
+172
+],
+[
+116,
+216,
+200
+],
+[
+214,
+248,
+232
+]
+]
+},
+"kor_hirn_tuerkis_m": {
+"stueck": "kor_hirn2",
+"datei": "roh/kor_hirn2_1.png",
+"ziel": [
+64,
+60
+],
+"farben": 20,
+"reihe": [
+[
+10,
+40,
+62
+],
+[
+18,
+104,
+122
+],
+[
+42,
+170,
+172
+],
+[
+116,
+216,
+200
+],
+[
+214,
+248,
+232
+]
+]
+},
+"kor_hirn_tuerkis_g": {
+"stueck": "kor_hirn2",
+"datei": "roh/kor_hirn2_1.png",
+"ziel": [
+96,
+92
+],
+"farben": 20,
+"reihe": [
+[
+10,
+40,
+62
+],
+[
+18,
+104,
+122
+],
+[
+42,
+170,
+172
+],
+[
+116,
+216,
+200
+],
+[
+214,
+248,
+232
+]
+]
+},
+"kor_hirn_licht_k": {
+"stueck": "kor_hirn2",
+"datei": "roh/kor_hirn2_1.png",
+"ziel": [
+34,
+32
+],
+"farben": 20,
+"reihe": [
+[
+14,
+12,
+40
+],
+[
+34,
+30,
+84
+],
+[
+52,
+58,
+140
+],
+[
+60,
+150,
+205
+],
+[
+150,
+250,
+255
+]
+]
+},
+"kor_hirn_licht_m": {
+"stueck": "kor_hirn2",
+"datei": "roh/kor_hirn2_1.png",
+"ziel": [
+64,
+60
+],
+"farben": 20,
+"reihe": [
+[
+14,
+12,
+40
+],
+[
+34,
+30,
+84
+],
+[
+52,
+58,
+140
+],
+[
+60,
+150,
+205
+],
+[
+150,
+250,
+255
+]
+]
+},
+"kor_hirn_licht_g": {
+"stueck": "kor_hirn2",
+"datei": "roh/kor_hirn2_1.png",
+"ziel": [
+96,
+92
+],
+"farben": 20,
+"reihe": [
+[
+14,
+12,
+40
+],
+[
+34,
+30,
+84
+],
+[
+52,
+58,
+140
+],
+[
+60,
+150,
+205
+],
+[
+150,
+250,
+255
+]
+]
+},
+"kor_hirn_licht2_k": {
+"stueck": "kor_hirn2",
+"datei": "roh/kor_hirn2_1.png",
+"ziel": [
+34,
+32
+],
+"farben": 20,
+"reihe": [
+[
+20,
+10,
+44
+],
+[
+52,
+26,
+92
+],
+[
+98,
+40,
+140
+],
+[
+210,
+80,
+200
+],
+[
+255,
+190,
+245
+]
+]
+},
+"kor_hirn_licht2_m": {
+"stueck": "kor_hirn2",
+"datei": "roh/kor_hirn2_1.png",
+"ziel": [
+64,
+60
+],
+"farben": 20,
+"reihe": [
+[
+20,
+10,
+44
+],
+[
+52,
+26,
+92
+],
+[
+98,
+40,
+140
+],
+[
+210,
+80,
+200
+],
+[
+255,
+190,
+245
+]
+]
+},
+"kor_hirn_licht2_g": {
+"stueck": "kor_hirn2",
+"datei": "roh/kor_hirn2_1.png",
+"ziel": [
+96,
+92
+],
+"farben": 20,
+"reihe": [
+[
+20,
+10,
+44
+],
+[
+52,
+26,
+92
+],
+[
+98,
+40,
+140
+],
+[
+210,
+80,
+200
+],
+[
+255,
+190,
+245
+]
+]
+},
+"kor_orgel_rot_k": {
+"stueck": "kor_orgel",
+"datei": "roh/kor_orgel_1.png",
+"ziel": [
+34,
+32
+],
+"farben": 20
+},
+"kor_orgel_rot_m": {
+"stueck": "kor_orgel",
+"datei": "roh/kor_orgel_1.png",
+"ziel": [
+64,
+60
+],
+"farben": 20
+},
+"kor_orgel_rot_g": {
+"stueck": "kor_orgel",
+"datei": "roh/kor_orgel_1.png",
+"ziel": [
+96,
+92
+],
+"farben": 20
+},
+"kor_orgel_lila_k": {
+"stueck": "kor_orgel",
+"datei": "roh/kor_orgel_1.png",
+"ziel": [
+34,
+32
+],
+"farben": 20,
+"reihe": [
+[
+38,
+18,
+66
+],
+[
+92,
+46,
+140
+],
+[
+152,
+88,
+200
+],
+[
+200,
+146,
+232
+],
+[
+238,
+212,
+250
+]
+]
+},
+"kor_orgel_lila_m": {
+"stueck": "kor_orgel",
+"datei": "roh/kor_orgel_1.png",
+"ziel": [
+64,
+60
+],
+"farben": 20,
+"reihe": [
+[
+38,
+18,
+66
+],
+[
+92,
+46,
+140
+],
+[
+152,
+88,
+200
+],
+[
+200,
+146,
+232
+],
+[
+238,
+212,
+250
+]
+]
+},
+"kor_orgel_lila_g": {
+"stueck": "kor_orgel",
+"datei": "roh/kor_orgel_1.png",
+"ziel": [
+96,
+92
+],
+"farben": 20,
+"reihe": [
+[
+38,
+18,
+66
+],
+[
+92,
+46,
+140
+],
+[
+152,
+88,
+200
+],
+[
+200,
+146,
+232
+],
+[
+238,
+212,
+250
+]
+]
+},
+"kor_orgel_orange_k": {
+"stueck": "kor_orgel",
+"datei": "roh/kor_orgel_1.png",
+"ziel": [
+34,
+32
+],
+"farben": 20,
+"reihe": [
+[
+60,
+18,
+24
+],
+[
+158,
+48,
+26
+],
+[
+232,
+110,
+36
+],
+[
+250,
+172,
+72
+],
+[
+255,
+228,
+160
+]
+]
+},
+"kor_orgel_orange_m": {
+"stueck": "kor_orgel",
+"datei": "roh/kor_orgel_1.png",
+"ziel": [
+64,
+60
+],
+"farben": 20,
+"reihe": [
+[
+60,
+18,
+24
+],
+[
+158,
+48,
+26
+],
+[
+232,
+110,
+36
+],
+[
+250,
+172,
+72
+],
+[
+255,
+228,
+160
+]
+]
+},
+"kor_orgel_orange_g": {
+"stueck": "kor_orgel",
+"datei": "roh/kor_orgel_1.png",
+"ziel": [
+96,
+92
+],
+"farben": 20,
+"reihe": [
+[
+60,
+18,
+24
+],
+[
+158,
+48,
+26
+],
+[
+232,
+110,
+36
+],
+[
+250,
+172,
+72
+],
+[
+255,
+228,
+160
+]
+]
+},
+"kor_orgel_licht_k": {
+"stueck": "kor_orgel",
+"datei": "roh/kor_orgel_1.png",
+"ziel": [
+34,
+32
+],
+"farben": 20,
+"reihe": [
+[
+14,
+12,
+40
+],
+[
+34,
+30,
+84
+],
+[
+52,
+58,
+140
+],
+[
+60,
+150,
+205
+],
+[
+150,
+250,
+255
+]
+]
+},
+"kor_orgel_licht_m": {
+"stueck": "kor_orgel",
+"datei": "roh/kor_orgel_1.png",
+"ziel": [
+64,
+60
+],
+"farben": 20,
+"reihe": [
+[
+14,
+12,
+40
+],
+[
+34,
+30,
+84
+],
+[
+52,
+58,
+140
+],
+[
+60,
+150,
+205
+],
+[
+150,
+250,
+255
+]
+]
+},
+"kor_orgel_licht_g": {
+"stueck": "kor_orgel",
+"datei": "roh/kor_orgel_1.png",
+"ziel": [
+96,
+92
+],
+"farben": 20,
+"reihe": [
+[
+14,
+12,
+40
+],
+[
+34,
+30,
+84
+],
+[
+52,
+58,
+140
+],
+[
+60,
+150,
+205
+],
+[
+150,
+250,
+255
+]
+]
+},
+"kor_orgel_licht2_k": {
+"stueck": "kor_orgel",
+"datei": "roh/kor_orgel_1.png",
+"ziel": [
+34,
+32
+],
+"farben": 20,
+"reihe": [
+[
+20,
+10,
+44
+],
+[
+52,
+26,
+92
+],
+[
+98,
+40,
+140
+],
+[
+210,
+80,
+200
+],
+[
+255,
+190,
+245
+]
+]
+},
+"kor_orgel_licht2_m": {
+"stueck": "kor_orgel",
+"datei": "roh/kor_orgel_1.png",
+"ziel": [
+64,
+60
+],
+"farben": 20,
+"reihe": [
+[
+20,
+10,
+44
+],
+[
+52,
+26,
+92
+],
+[
+98,
+40,
+140
+],
+[
+210,
+80,
+200
+],
+[
+255,
+190,
+245
+]
+]
+},
+"kor_orgel_licht2_g": {
+"stueck": "kor_orgel",
+"datei": "roh/kor_orgel_1.png",
+"ziel": [
+96,
+92
+],
+"farben": 20,
+"reihe": [
+[
+20,
+10,
+44
+],
+[
+52,
+26,
+92
+],
+[
+98,
+40,
+140
+],
+[
+210,
+80,
+200
+],
+[
+255,
+190,
+245
+]
+]
+},
+"kor_tisch_tuerkis_k": {
+"stueck": "kor_tisch",
+"datei": "roh/kor_tisch_2.png",
+"ziel": [
+34,
+32
+],
+"farben": 20
+},
+"kor_tisch_tuerkis_m": {
+"stueck": "kor_tisch",
+"datei": "roh/kor_tisch_2.png",
+"ziel": [
+64,
+60
+],
+"farben": 20
+},
+"kor_tisch_tuerkis_g": {
+"stueck": "kor_tisch",
+"datei": "roh/kor_tisch_2.png",
+"ziel": [
+96,
+92
+],
+"farben": 20
+},
+"kor_tisch_rosa_k": {
+"stueck": "kor_tisch",
+"datei": "roh/kor_tisch_2.png",
+"ziel": [
+34,
+32
+],
+"farben": 20,
+"reihe": [
+[
+66,
+18,
+54
+],
+[
+160,
+44,
+104
+],
+[
+230,
+98,
+146
+],
+[
+250,
+160,
+186
+],
+[
+255,
+222,
+226
+]
+]
+},
+"kor_tisch_rosa_m": {
+"stueck": "kor_tisch",
+"datei": "roh/kor_tisch_2.png",
+"ziel": [
+64,
+60
+],
+"farben": 20,
+"reihe": [
+[
+66,
+18,
+54
+],
+[
+160,
+44,
+104
+],
+[
+230,
+98,
+146
+],
+[
+250,
+160,
+186
+],
+[
+255,
+222,
+226
+]
+]
+},
+"kor_tisch_rosa_g": {
+"stueck": "kor_tisch",
+"datei": "roh/kor_tisch_2.png",
+"ziel": [
+96,
+92
+],
+"farben": 20,
+"reihe": [
+[
+66,
+18,
+54
+],
+[
+160,
+44,
+104
+],
+[
+230,
+98,
+146
+],
+[
+250,
+160,
+186
+],
+[
+255,
+222,
+226
+]
+]
+},
+"kor_tisch_gelb_k": {
+"stueck": "kor_tisch",
+"datei": "roh/kor_tisch_2.png",
+"ziel": [
+34,
+32
+],
+"farben": 20,
+"reihe": [
+[
+72,
+38,
+14
+],
+[
+164,
+98,
+22
+],
+[
+226,
+164,
+44
+],
+[
+248,
+212,
+96
+],
+[
+255,
+244,
+190
+]
+]
+},
+"kor_tisch_gelb_m": {
+"stueck": "kor_tisch",
+"datei": "roh/kor_tisch_2.png",
+"ziel": [
+64,
+60
+],
+"farben": 20,
+"reihe": [
+[
+72,
+38,
+14
+],
+[
+164,
+98,
+22
+],
+[
+226,
+164,
+44
+],
+[
+248,
+212,
+96
+],
+[
+255,
+244,
+190
+]
+]
+},
+"kor_tisch_gelb_g": {
+"stueck": "kor_tisch",
+"datei": "roh/kor_tisch_2.png",
+"ziel": [
+96,
+92
+],
+"farben": 20,
+"reihe": [
+[
+72,
+38,
+14
+],
+[
+164,
+98,
+22
+],
+[
+226,
+164,
+44
+],
+[
+248,
+212,
+96
+],
+[
+255,
+244,
+190
+]
+]
+},
+"kor_tisch_licht_k": {
+"stueck": "kor_tisch",
+"datei": "roh/kor_tisch_2.png",
+"ziel": [
+34,
+32
+],
+"farben": 20,
+"reihe": [
+[
+14,
+12,
+40
+],
+[
+34,
+30,
+84
+],
+[
+52,
+58,
+140
+],
+[
+60,
+150,
+205
+],
+[
+150,
+250,
+255
+]
+]
+},
+"kor_tisch_licht_m": {
+"stueck": "kor_tisch",
+"datei": "roh/kor_tisch_2.png",
+"ziel": [
+64,
+60
+],
+"farben": 20,
+"reihe": [
+[
+14,
+12,
+40
+],
+[
+34,
+30,
+84
+],
+[
+52,
+58,
+140
+],
+[
+60,
+150,
+205
+],
+[
+150,
+250,
+255
+]
+]
+},
+"kor_tisch_licht_g": {
+"stueck": "kor_tisch",
+"datei": "roh/kor_tisch_2.png",
+"ziel": [
+96,
+92
+],
+"farben": 20,
+"reihe": [
+[
+14,
+12,
+40
+],
+[
+34,
+30,
+84
+],
+[
+52,
+58,
+140
+],
+[
+60,
+150,
+205
+],
+[
+150,
+250,
+255
+]
+]
+},
+"kor_tisch_licht2_k": {
+"stueck": "kor_tisch",
+"datei": "roh/kor_tisch_2.png",
+"ziel": [
+34,
+32
+],
+"farben": 20,
+"reihe": [
+[
+20,
+10,
+44
+],
+[
+52,
+26,
+92
+],
+[
+98,
+40,
+140
+],
+[
+210,
+80,
+200
+],
+[
+255,
+190,
+245
+]
+]
+},
+"kor_tisch_licht2_m": {
+"stueck": "kor_tisch",
+"datei": "roh/kor_tisch_2.png",
+"ziel": [
+64,
+60
+],
+"farben": 20,
+"reihe": [
+[
+20,
+10,
+44
+],
+[
+52,
+26,
+92
+],
+[
+98,
+40,
+140
+],
+[
+210,
+80,
+200
+],
+[
+255,
+190,
+245
+]
+]
+},
+"kor_tisch_licht2_g": {
+"stueck": "kor_tisch",
+"datei": "roh/kor_tisch_2.png",
+"ziel": [
+96,
+92
+],
+"farben": 20,
+"reihe": [
+[
+20,
+10,
+44
+],
+[
+52,
+26,
+92
+],
+[
+98,
+40,
+140
+],
+[
+210,
+80,
+200
+],
+[
+255,
+190,
+245
+]
+]
+},
+"kor_kissen_gelb_k": {
+"stueck": "kor_kissen",
+"datei": "roh/kor_kissen_1.png",
+"ziel": [
+34,
+32
+],
+"farben": 20
+},
+"kor_kissen_gelb_m": {
+"stueck": "kor_kissen",
+"datei": "roh/kor_kissen_1.png",
+"ziel": [
+64,
+60
+],
+"farben": 20
+},
+"kor_kissen_gelb_g": {
+"stueck": "kor_kissen",
+"datei": "roh/kor_kissen_1.png",
+"ziel": [
+96,
+92
+],
+"farben": 20
+},
+"kor_kissen_orange_k": {
+"stueck": "kor_kissen",
+"datei": "roh/kor_kissen_1.png",
+"ziel": [
+34,
+32
+],
+"farben": 20,
+"reihe": [
+[
+60,
+18,
+24
+],
+[
+158,
+48,
+26
+],
+[
+232,
+110,
+36
+],
+[
+250,
+172,
+72
+],
+[
+255,
+228,
+160
+]
+]
+},
+"kor_kissen_orange_m": {
+"stueck": "kor_kissen",
+"datei": "roh/kor_kissen_1.png",
+"ziel": [
+64,
+60
+],
+"farben": 20,
+"reihe": [
+[
+60,
+18,
+24
+],
+[
+158,
+48,
+26
+],
+[
+232,
+110,
+36
+],
+[
+250,
+172,
+72
+],
+[
+255,
+228,
+160
+]
+]
+},
+"kor_kissen_orange_g": {
+"stueck": "kor_kissen",
+"datei": "roh/kor_kissen_1.png",
+"ziel": [
+96,
+92
+],
+"farben": 20,
+"reihe": [
+[
+60,
+18,
+24
+],
+[
+158,
+48,
+26
+],
+[
+232,
+110,
+36
+],
+[
+250,
+172,
+72
+],
+[
+255,
+228,
+160
+]
+]
+},
+"kor_kissen_lila_k": {
+"stueck": "kor_kissen",
+"datei": "roh/kor_kissen_1.png",
+"ziel": [
+34,
+32
+],
+"farben": 20,
+"reihe": [
+[
+38,
+18,
+66
+],
+[
+92,
+46,
+140
+],
+[
+152,
+88,
+200
+],
+[
+200,
+146,
+232
+],
+[
+238,
+212,
+250
+]
+]
+},
+"kor_kissen_lila_m": {
+"stueck": "kor_kissen",
+"datei": "roh/kor_kissen_1.png",
+"ziel": [
+64,
+60
+],
+"farben": 20,
+"reihe": [
+[
+38,
+18,
+66
+],
+[
+92,
+46,
+140
+],
+[
+152,
+88,
+200
+],
+[
+200,
+146,
+232
+],
+[
+238,
+212,
+250
+]
+]
+},
+"kor_kissen_lila_g": {
+"stueck": "kor_kissen",
+"datei": "roh/kor_kissen_1.png",
+"ziel": [
+96,
+92
+],
+"farben": 20,
+"reihe": [
+[
+38,
+18,
+66
+],
+[
+92,
+46,
+140
+],
+[
+152,
+88,
+200
+],
+[
+200,
+146,
+232
+],
+[
+238,
+212,
+250
+]
+]
+},
+"kor_kissen_licht_k": {
+"stueck": "kor_kissen",
+"datei": "roh/kor_kissen_1.png",
+"ziel": [
+34,
+32
+],
+"farben": 20,
+"reihe": [
+[
+14,
+12,
+40
+],
+[
+34,
+30,
+84
+],
+[
+52,
+58,
+140
+],
+[
+60,
+150,
+205
+],
+[
+150,
+250,
+255
+]
+]
+},
+"kor_kissen_licht_m": {
+"stueck": "kor_kissen",
+"datei": "roh/kor_kissen_1.png",
+"ziel": [
+64,
+60
+],
+"farben": 20,
+"reihe": [
+[
+14,
+12,
+40
+],
+[
+34,
+30,
+84
+],
+[
+52,
+58,
+140
+],
+[
+60,
+150,
+205
+],
+[
+150,
+250,
+255
+]
+]
+},
+"kor_kissen_licht_g": {
+"stueck": "kor_kissen",
+"datei": "roh/kor_kissen_1.png",
+"ziel": [
+96,
+92
+],
+"farben": 20,
+"reihe": [
+[
+14,
+12,
+40
+],
+[
+34,
+30,
+84
+],
+[
+52,
+58,
+140
+],
+[
+60,
+150,
+205
+],
+[
+150,
+250,
+255
+]
+]
+},
+"kor_kissen_licht2_k": {
+"stueck": "kor_kissen",
+"datei": "roh/kor_kissen_1.png",
+"ziel": [
+34,
+32
+],
+"farben": 20,
+"reihe": [
+[
+20,
+10,
+44
+],
+[
+52,
+26,
+92
+],
+[
+98,
+40,
+140
+],
+[
+210,
+80,
+200
+],
+[
+255,
+190,
+245
+]
+]
+},
+"kor_kissen_licht2_m": {
+"stueck": "kor_kissen",
+"datei": "roh/kor_kissen_1.png",
+"ziel": [
+64,
+60
+],
+"farben": 20,
+"reihe": [
+[
+20,
+10,
+44
+],
+[
+52,
+26,
+92
+],
+[
+98,
+40,
+140
+],
+[
+210,
+80,
+200
+],
+[
+255,
+190,
+245
+]
+]
+},
+"kor_kissen_licht2_g": {
+"stueck": "kor_kissen",
+"datei": "roh/kor_kissen_1.png",
+"ziel": [
+96,
+92
+],
+"farben": 20,
+"reihe": [
+[
+20,
+10,
+44
+],
+[
+52,
+26,
+92
+],
+[
+98,
+40,
+140
+],
+[
+210,
+80,
+200
+],
+[
+255,
+190,
+245
+]
+]
+},
+"kor_becher_blau_k": {
+"stueck": "kor_becher2",
+"datei": "roh/kor_becher2_1.png",
+"ziel": [
+34,
+32
+],
+"farben": 20
+},
+"kor_becher_blau_m": {
+"stueck": "kor_becher2",
+"datei": "roh/kor_becher2_1.png",
+"ziel": [
+64,
+60
+],
+"farben": 20
+},
+"kor_becher_blau_g": {
+"stueck": "kor_becher2",
+"datei": "roh/kor_becher2_1.png",
+"ziel": [
+96,
+92
+],
+"farben": 20
+},
+"kor_becher_tuerkis_k": {
+"stueck": "kor_becher2",
+"datei": "roh/kor_becher2_1.png",
+"ziel": [
+34,
+32
+],
+"farben": 20,
+"reihe": [
+[
+10,
+40,
+62
+],
+[
+18,
+104,
+122
+],
+[
+42,
+170,
+172
+],
+[
+116,
+216,
+200
+],
+[
+214,
+248,
+232
+]
+]
+},
+"kor_becher_tuerkis_m": {
+"stueck": "kor_becher2",
+"datei": "roh/kor_becher2_1.png",
+"ziel": [
+64,
+60
+],
+"farben": 20,
+"reihe": [
+[
+10,
+40,
+62
+],
+[
+18,
+104,
+122
+],
+[
+42,
+170,
+172
+],
+[
+116,
+216,
+200
+],
+[
+214,
+248,
+232
+]
+]
+},
+"kor_becher_tuerkis_g": {
+"stueck": "kor_becher2",
+"datei": "roh/kor_becher2_1.png",
+"ziel": [
+96,
+92
+],
+"farben": 20,
+"reihe": [
+[
+10,
+40,
+62
+],
+[
+18,
+104,
+122
+],
+[
+42,
+170,
+172
+],
+[
+116,
+216,
+200
+],
+[
+214,
+248,
+232
+]
+]
+},
+"kor_becher_rosa_k": {
+"stueck": "kor_becher2",
+"datei": "roh/kor_becher2_1.png",
+"ziel": [
+34,
+32
+],
+"farben": 20,
+"reihe": [
+[
+66,
+18,
+54
+],
+[
+160,
+44,
+104
+],
+[
+230,
+98,
+146
+],
+[
+250,
+160,
+186
+],
+[
+255,
+222,
+226
+]
+]
+},
+"kor_becher_rosa_m": {
+"stueck": "kor_becher2",
+"datei": "roh/kor_becher2_1.png",
+"ziel": [
+64,
+60
+],
+"farben": 20,
+"reihe": [
+[
+66,
+18,
+54
+],
+[
+160,
+44,
+104
+],
+[
+230,
+98,
+146
+],
+[
+250,
+160,
+186
+],
+[
+255,
+222,
+226
+]
+]
+},
+"kor_becher_rosa_g": {
+"stueck": "kor_becher2",
+"datei": "roh/kor_becher2_1.png",
+"ziel": [
+96,
+92
+],
+"farben": 20,
+"reihe": [
+[
+66,
+18,
+54
+],
+[
+160,
+44,
+104
+],
+[
+230,
+98,
+146
+],
+[
+250,
+160,
+186
+],
+[
+255,
+222,
+226
+]
+]
+},
+"kor_becher_licht_k": {
+"stueck": "kor_becher2",
+"datei": "roh/kor_becher2_1.png",
+"ziel": [
+34,
+32
+],
+"farben": 20,
+"reihe": [
+[
+14,
+12,
+40
+],
+[
+34,
+30,
+84
+],
+[
+52,
+58,
+140
+],
+[
+60,
+150,
+205
+],
+[
+150,
+250,
+255
+]
+]
+},
+"kor_becher_licht_m": {
+"stueck": "kor_becher2",
+"datei": "roh/kor_becher2_1.png",
+"ziel": [
+64,
+60
+],
+"farben": 20,
+"reihe": [
+[
+14,
+12,
+40
+],
+[
+34,
+30,
+84
+],
+[
+52,
+58,
+140
+],
+[
+60,
+150,
+205
+],
+[
+150,
+250,
+255
+]
+]
+},
+"kor_becher_licht_g": {
+"stueck": "kor_becher2",
+"datei": "roh/kor_becher2_1.png",
+"ziel": [
+96,
+92
+],
+"farben": 20,
+"reihe": [
+[
+14,
+12,
+40
+],
+[
+34,
+30,
+84
+],
+[
+52,
+58,
+140
+],
+[
+60,
+150,
+205
+],
+[
+150,
+250,
+255
+]
+]
+},
+"kor_becher_licht2_k": {
+"stueck": "kor_becher2",
+"datei": "roh/kor_becher2_1.png",
+"ziel": [
+34,
+32
+],
+"farben": 20,
+"reihe": [
+[
+20,
+10,
+44
+],
+[
+52,
+26,
+92
+],
+[
+98,
+40,
+140
+],
+[
+210,
+80,
+200
+],
+[
+255,
+190,
+245
+]
+]
+},
+"kor_becher_licht2_m": {
+"stueck": "kor_becher2",
+"datei": "roh/kor_becher2_1.png",
+"ziel": [
+64,
+60
+],
+"farben": 20,
+"reihe": [
+[
+20,
+10,
+44
+],
+[
+52,
+26,
+92
+],
+[
+98,
+40,
+140
+],
+[
+210,
+80,
+200
+],
+[
+255,
+190,
+245
+]
+]
+},
+"kor_becher_licht2_g": {
+"stueck": "kor_becher2",
+"datei": "roh/kor_becher2_1.png",
+"ziel": [
+96,
+92
+],
+"farben": 20,
+"reihe": [
+[
+20,
+10,
+44
+],
+[
+52,
+26,
+92
+],
+[
+98,
+40,
+140
+],
+[
+210,
+80,
+200
+],
+[
+255,
+190,
+245
+]
+]
+},
+"kor_anemone_rosa_k": {
+"stueck": "kor_anemone2",
+"datei": "roh/kor_anemone2_2.png",
+"ziel": [
+34,
+32
+],
+"farben": 20
+},
+"kor_anemone_rosa_m": {
+"stueck": "kor_anemone2",
+"datei": "roh/kor_anemone2_2.png",
+"ziel": [
+64,
+60
+],
+"farben": 20
+},
+"kor_anemone_rosa_g": {
+"stueck": "kor_anemone2",
+"datei": "roh/kor_anemone2_2.png",
+"ziel": [
+96,
+92
+],
+"farben": 20
+},
+"kor_anemone_orange_k": {
+"stueck": "kor_anemone2",
+"datei": "roh/kor_anemone2_2.png",
+"ziel": [
+34,
+32
+],
+"farben": 20,
+"reihe": [
+[
+60,
+18,
+24
+],
+[
+158,
+48,
+26
+],
+[
+232,
+110,
+36
+],
+[
+250,
+172,
+72
+],
+[
+255,
+228,
+160
+]
+]
+},
+"kor_anemone_orange_m": {
+"stueck": "kor_anemone2",
+"datei": "roh/kor_anemone2_2.png",
+"ziel": [
+64,
+60
+],
+"farben": 20,
+"reihe": [
+[
+60,
+18,
+24
+],
+[
+158,
+48,
+26
+],
+[
+232,
+110,
+36
+],
+[
+250,
+172,
+72
+],
+[
+255,
+228,
+160
+]
+]
+},
+"kor_anemone_orange_g": {
+"stueck": "kor_anemone2",
+"datei": "roh/kor_anemone2_2.png",
+"ziel": [
+96,
+92
+],
+"farben": 20,
+"reihe": [
+[
+60,
+18,
+24
+],
+[
+158,
+48,
+26
+],
+[
+232,
+110,
+36
+],
+[
+250,
+172,
+72
+],
+[
+255,
+228,
+160
+]
+]
+},
+"kor_anemone_tuerkis_k": {
+"stueck": "kor_anemone2",
+"datei": "roh/kor_anemone2_2.png",
+"ziel": [
+34,
+32
+],
+"farben": 20,
+"reihe": [
+[
+10,
+40,
+62
+],
+[
+18,
+104,
+122
+],
+[
+42,
+170,
+172
+],
+[
+116,
+216,
+200
+],
+[
+214,
+248,
+232
+]
+]
+},
+"kor_anemone_tuerkis_m": {
+"stueck": "kor_anemone2",
+"datei": "roh/kor_anemone2_2.png",
+"ziel": [
+64,
+60
+],
+"farben": 20,
+"reihe": [
+[
+10,
+40,
+62
+],
+[
+18,
+104,
+122
+],
+[
+42,
+170,
+172
+],
+[
+116,
+216,
+200
+],
+[
+214,
+248,
+232
+]
+]
+},
+"kor_anemone_tuerkis_g": {
+"stueck": "kor_anemone2",
+"datei": "roh/kor_anemone2_2.png",
+"ziel": [
+96,
+92
+],
+"farben": 20,
+"reihe": [
+[
+10,
+40,
+62
+],
+[
+18,
+104,
+122
+],
+[
+42,
+170,
+172
+],
+[
+116,
+216,
+200
+],
+[
+214,
+248,
+232
+]
+]
+},
+"kor_anemone_lila_k": {
+"stueck": "kor_anemone2",
+"datei": "roh/kor_anemone2_2.png",
+"ziel": [
+34,
+32
+],
+"farben": 20,
+"reihe": [
+[
+38,
+18,
+66
+],
+[
+92,
+46,
+140
+],
+[
+152,
+88,
+200
+],
+[
+200,
+146,
+232
+],
+[
+238,
+212,
+250
+]
+]
+},
+"kor_anemone_lila_m": {
+"stueck": "kor_anemone2",
+"datei": "roh/kor_anemone2_2.png",
+"ziel": [
+64,
+60
+],
+"farben": 20,
+"reihe": [
+[
+38,
+18,
+66
+],
+[
+92,
+46,
+140
+],
+[
+152,
+88,
+200
+],
+[
+200,
+146,
+232
+],
+[
+238,
+212,
+250
+]
+]
+},
+"kor_anemone_lila_g": {
+"stueck": "kor_anemone2",
+"datei": "roh/kor_anemone2_2.png",
+"ziel": [
+96,
+92
+],
+"farben": 20,
+"reihe": [
+[
+38,
+18,
+66
+],
+[
+92,
+46,
+140
+],
+[
+152,
+88,
+200
+],
+[
+200,
+146,
+232
+],
+[
+238,
+212,
+250
+]
+]
+},
+"kor_anemone_licht_k": {
+"stueck": "kor_anemone2",
+"datei": "roh/kor_anemone2_2.png",
+"ziel": [
+34,
+32
+],
+"farben": 20,
+"reihe": [
+[
+14,
+12,
+40
+],
+[
+34,
+30,
+84
+],
+[
+52,
+58,
+140
+],
+[
+60,
+150,
+205
+],
+[
+150,
+250,
+255
+]
+]
+},
+"kor_anemone_licht_m": {
+"stueck": "kor_anemone2",
+"datei": "roh/kor_anemone2_2.png",
+"ziel": [
+64,
+60
+],
+"farben": 20,
+"reihe": [
+[
+14,
+12,
+40
+],
+[
+34,
+30,
+84
+],
+[
+52,
+58,
+140
+],
+[
+60,
+150,
+205
+],
+[
+150,
+250,
+255
+]
+]
+},
+"kor_anemone_licht_g": {
+"stueck": "kor_anemone2",
+"datei": "roh/kor_anemone2_2.png",
+"ziel": [
+96,
+92
+],
+"farben": 20,
+"reihe": [
+[
+14,
+12,
+40
+],
+[
+34,
+30,
+84
+],
+[
+52,
+58,
+140
+],
+[
+60,
+150,
+205
+],
+[
+150,
+250,
+255
+]
+]
+},
+"kor_anemone_licht2_k": {
+"stueck": "kor_anemone2",
+"datei": "roh/kor_anemone2_2.png",
+"ziel": [
+34,
+32
+],
+"farben": 20,
+"reihe": [
+[
+20,
+10,
+44
+],
+[
+52,
+26,
+92
+],
+[
+98,
+40,
+140
+],
+[
+210,
+80,
+200
+],
+[
+255,
+190,
+245
+]
+]
+},
+"kor_anemone_licht2_m": {
+"stueck": "kor_anemone2",
+"datei": "roh/kor_anemone2_2.png",
+"ziel": [
+64,
+60
+],
+"farben": 20,
+"reihe": [
+[
+20,
+10,
+44
+],
+[
+52,
+26,
+92
+],
+[
+98,
+40,
+140
+],
+[
+210,
+80,
+200
+],
+[
+255,
+190,
+245
+]
+]
+},
+"kor_anemone_licht2_g": {
+"stueck": "kor_anemone2",
+"datei": "roh/kor_anemone2_2.png",
+"ziel": [
+96,
+92
+],
+"farben": 20,
+"reihe": [
+[
+20,
+10,
+44
+],
+[
+52,
+26,
+92
+],
+[
+98,
+40,
+140
+],
+[
+210,
+80,
+200
+],
+[
+255,
+190,
+245
+]
+]
+},
+"kor_finger_rot_k": {
+"stueck": "kor_finger",
+"datei": "roh/kor_finger_1.png",
+"ziel": [
+34,
+32
+],
+"farben": 20
+},
+"kor_finger_rot_m": {
+"stueck": "kor_finger",
+"datei": "roh/kor_finger_1.png",
+"ziel": [
+64,
+60
+],
+"farben": 20
+},
+"kor_finger_rot_g": {
+"stueck": "kor_finger",
+"datei": "roh/kor_finger_1.png",
+"ziel": [
+96,
+92
+],
+"farben": 20
+},
+"kor_finger_blau_k": {
+"stueck": "kor_finger",
+"datei": "roh/kor_finger_1.png",
+"ziel": [
+34,
+32
+],
+"farben": 20,
+"reihe": [
+[
+14,
+22,
+70
+],
+[
+28,
+62,
+150
+],
+[
+52,
+116,
+212
+],
+[
+110,
+176,
+240
+],
+[
+206,
+234,
+255
+]
+]
+},
+"kor_finger_blau_m": {
+"stueck": "kor_finger",
+"datei": "roh/kor_finger_1.png",
+"ziel": [
+64,
+60
+],
+"farben": 20,
+"reihe": [
+[
+14,
+22,
+70
+],
+[
+28,
+62,
+150
+],
+[
+52,
+116,
+212
+],
+[
+110,
+176,
+240
+],
+[
+206,
+234,
+255
+]
+]
+},
+"kor_finger_blau_g": {
+"stueck": "kor_finger",
+"datei": "roh/kor_finger_1.png",
+"ziel": [
+96,
+92
+],
+"farben": 20,
+"reihe": [
+[
+14,
+22,
+70
+],
+[
+28,
+62,
+150
+],
+[
+52,
+116,
+212
+],
+[
+110,
+176,
+240
+],
+[
+206,
+234,
+255
+]
+]
+},
+"kor_finger_gelb_k": {
+"stueck": "kor_finger",
+"datei": "roh/kor_finger_1.png",
+"ziel": [
+34,
+32
+],
+"farben": 20,
+"reihe": [
+[
+72,
+38,
+14
+],
+[
+164,
+98,
+22
+],
+[
+226,
+164,
+44
+],
+[
+248,
+212,
+96
+],
+[
+255,
+244,
+190
+]
+]
+},
+"kor_finger_gelb_m": {
+"stueck": "kor_finger",
+"datei": "roh/kor_finger_1.png",
+"ziel": [
+64,
+60
+],
+"farben": 20,
+"reihe": [
+[
+72,
+38,
+14
+],
+[
+164,
+98,
+22
+],
+[
+226,
+164,
+44
+],
+[
+248,
+212,
+96
+],
+[
+255,
+244,
+190
+]
+]
+},
+"kor_finger_gelb_g": {
+"stueck": "kor_finger",
+"datei": "roh/kor_finger_1.png",
+"ziel": [
+96,
+92
+],
+"farben": 20,
+"reihe": [
+[
+72,
+38,
+14
+],
+[
+164,
+98,
+22
+],
+[
+226,
+164,
+44
+],
+[
+248,
+212,
+96
+],
+[
+255,
+244,
+190
+]
+]
+},
+"kor_finger_lila_k": {
+"stueck": "kor_finger",
+"datei": "roh/kor_finger_1.png",
+"ziel": [
+34,
+32
+],
+"farben": 20,
+"reihe": [
+[
+38,
+18,
+66
+],
+[
+92,
+46,
+140
+],
+[
+152,
+88,
+200
+],
+[
+200,
+146,
+232
+],
+[
+238,
+212,
+250
+]
+]
+},
+"kor_finger_lila_m": {
+"stueck": "kor_finger",
+"datei": "roh/kor_finger_1.png",
+"ziel": [
+64,
+60
+],
+"farben": 20,
+"reihe": [
+[
+38,
+18,
+66
+],
+[
+92,
+46,
+140
+],
+[
+152,
+88,
+200
+],
+[
+200,
+146,
+232
+],
+[
+238,
+212,
+250
+]
+]
+},
+"kor_finger_lila_g": {
+"stueck": "kor_finger",
+"datei": "roh/kor_finger_1.png",
+"ziel": [
+96,
+92
+],
+"farben": 20,
+"reihe": [
+[
+38,
+18,
+66
+],
+[
+92,
+46,
+140
+],
+[
+152,
+88,
+200
+],
+[
+200,
+146,
+232
+],
+[
+238,
+212,
+250
+]
+]
+},
+"kor_finger_licht_k": {
+"stueck": "kor_finger",
+"datei": "roh/kor_finger_1.png",
+"ziel": [
+34,
+32
+],
+"farben": 20,
+"reihe": [
+[
+14,
+12,
+40
+],
+[
+34,
+30,
+84
+],
+[
+52,
+58,
+140
+],
+[
+60,
+150,
+205
+],
+[
+150,
+250,
+255
+]
+]
+},
+"kor_finger_licht_m": {
+"stueck": "kor_finger",
+"datei": "roh/kor_finger_1.png",
+"ziel": [
+64,
+60
+],
+"farben": 20,
+"reihe": [
+[
+14,
+12,
+40
+],
+[
+34,
+30,
+84
+],
+[
+52,
+58,
+140
+],
+[
+60,
+150,
+205
+],
+[
+150,
+250,
+255
+]
+]
+},
+"kor_finger_licht_g": {
+"stueck": "kor_finger",
+"datei": "roh/kor_finger_1.png",
+"ziel": [
+96,
+92
+],
+"farben": 20,
+"reihe": [
+[
+14,
+12,
+40
+],
+[
+34,
+30,
+84
+],
+[
+52,
+58,
+140
+],
+[
+60,
+150,
+205
+],
+[
+150,
+250,
+255
+]
+]
+},
+"kor_finger_licht2_k": {
+"stueck": "kor_finger",
+"datei": "roh/kor_finger_1.png",
+"ziel": [
+34,
+32
+],
+"farben": 20,
+"reihe": [
+[
+20,
+10,
+44
+],
+[
+52,
+26,
+92
+],
+[
+98,
+40,
+140
+],
+[
+210,
+80,
+200
+],
+[
+255,
+190,
+245
+]
+]
+},
+"kor_finger_licht2_m": {
+"stueck": "kor_finger",
+"datei": "roh/kor_finger_1.png",
+"ziel": [
+64,
+60
+],
+"farben": 20,
+"reihe": [
+[
+20,
+10,
+44
+],
+[
+52,
+26,
+92
+],
+[
+98,
+40,
+140
+],
+[
+210,
+80,
+200
+],
+[
+255,
+190,
+245
+]
+]
+},
+"kor_finger_licht2_g": {
+"stueck": "kor_finger",
+"datei": "roh/kor_finger_1.png",
+"ziel": [
+96,
+92
+],
+"farben": 20,
+"reihe": [
+[
+20,
+10,
+44
+],
+[
+52,
+26,
+92
+],
+[
+98,
+40,
+140
+],
+[
+210,
+80,
+200
+],
+[
+255,
+190,
+245
+]
+]
+},
+"seegras_gruen": {
+"stueck": "seegras",
+"datei": "roh/seegras_2.png",
+"farben": 20
+},
+"seegras_halme_gruen": {
+"stueck": "seegras_halme",
+"datei": "roh/seegras_halme_1.png",
+"farben": 20
+},
+"seegras_goldgruen": {
+"stueck": "seegras",
+"datei": "roh/seegras_2.png",
+"farben": 20,
+"reihe": [
+[
+34,
+40,
+16
+],
+[
+84,
+92,
+28
+],
+[
+146,
+148,
+44
+],
+[
+202,
+190,
+78
+],
+[
+240,
+228,
+140
+]
+]
+},
+"seegras_halme_goldgruen": {
+"stueck": "seegras_halme",
+"datei": "roh/seegras_halme_1.png",
+"farben": 20,
+"reihe": [
+[
+34,
+40,
+16
+],
+[
+84,
+92,
+28
+],
+[
+146,
+148,
+44
+],
+[
+202,
+190,
+78
+],
+[
+240,
+228,
+140
+]
+]
+},
+"seegras_golden": {
+"stueck": "seegras",
+"datei": "roh/seegras_2.png",
+"farben": 20,
+"reihe": [
+[
+66,
+38,
+14
+],
+[
+140,
+88,
+22
+],
+[
+206,
+146,
+42
+],
+[
+240,
+196,
+88
+],
+[
+255,
+236,
+166
+]
+]
+},
+"seegras_halme_golden": {
+"stueck": "seegras_halme",
+"datei": "roh/seegras_halme_1.png",
+"farben": 20,
+"reihe": [
+[
+66,
+38,
+14
+],
+[
+140,
+88,
+22
+],
+[
+206,
+146,
+42
+],
+[
+240,
+196,
+88
+],
+[
+255,
+236,
+166
+]
+]
+},
+"seegras_blau": {
+"stueck": "seegras",
+"datei": "roh/seegras_2.png",
+"farben": 20,
+"reihe": [
+[
+10,
+18,
+56
+],
+[
+18,
+58,
+120
+],
+[
+28,
+122,
+184
+],
+[
+84,
+214,
+238
+],
+[
+210,
+255,
+255
+]
+]
+},
+"seegras_halme_blau": {
+"stueck": "seegras_halme",
+"datei": "roh/seegras_halme_1.png",
+"farben": 20,
+"reihe": [
+[
+10,
+18,
+56
+],
+[
+18,
+58,
+120
+],
+[
+28,
+122,
+184
+],
+[
+84,
+214,
+238
+],
+[
+210,
+255,
+255
+]
+]
+},
+"seegras_lila": {
+"stueck": "seegras",
+"datei": "roh/seegras_2.png",
+"farben": 20,
+"reihe": [
+[
+34,
+18,
+60
+],
+[
+82,
+46,
+124
+],
+[
+138,
+88,
+180
+],
+[
+192,
+146,
+224
+],
+[
+236,
+210,
+250
+]
+]
+},
+"seegras_halme_lila": {
+"stueck": "seegras_halme",
+"datei": "roh/seegras_halme_1.png",
+"farben": 20,
+"reihe": [
+[
+34,
+18,
+60
+],
+[
+82,
+46,
+124
+],
+[
+138,
+88,
+180
+],
+[
+192,
+146,
+224
+],
+[
+236,
+210,
+250
+]
+]
+},
+"tang1_g": {
+"stueck": "tang1",
+"datei": "roh/tang1_2.png",
+"farben": 24,
+"ziel": [
+90,
+190
+]
+},
+"tang1_m": {
+"stueck": "tang1",
+"datei": "roh/tang1_2.png",
+"farben": 24,
+"ziel": [
+90,
+120
+]
+},
+"tang2_g": {
+"stueck": "tang2",
+"datei": "roh/tang2_2.png",
+"farben": 24,
+"ziel": [
+90,
+140
+]
+},
+"tang2_m": {
+"stueck": "tang2",
+"datei": "roh/tang2_2.png",
+"farben": 24,
+"ziel": [
+90,
+90
+]
+},
+"tang3_g": {
+"stueck": "tang3",
+"datei": "roh/tang3_2.png",
+"farben": 24,
+"ziel": [
+90,
+84
+]
+},
+"tang3_m": {
+"stueck": "tang3",
+"datei": "roh/tang3_2.png",
+"farben": 24,
+"ziel": [
+90,
+60
+]
+},
+"vorhang_zu": {
+"datei": "roh/vorhang_zu_1.png",
+"farben": 20
+},
+"vorhang_offen": {
+"datei": "roh/vorhang_offen_2.png",
+"farben": 20,
+"loch": false
+},
+"h_muschel_rosa": {
+"datei": "roh/h_muschel_rosa_1.png",
+"farben": 48,
+"loch": false,
+"tuer": 353
+},
+"h_muschel_senf": {
+"datei": "roh/h_muschel_senf_2.png",
+"farben": 48,
+"loch": false,
+"tuer": 420
+},
+"h_amphore_rot": {
+"datei": "roh/h_amphore_rot_2.png",
+"farben": 48,
+"loch": false,
+"tuer": 267
+},
+"h_amphore_tuerkis": {
+"datei": "roh/h_amphore_tuerkis_2.png",
+"farben": 48,
+"loch": false,
+"tuer": 301
+},
+"h_helm_patina": {
+"datei": "roh/h_helm_patina_2.png",
+"farben": 48,
+"loch": false,
+"tuer": 342
+},
+"h_buddel_gruen": {
+"datei": "roh/h_buddel_gruen_2.png",
+"farben": 48,
+"loch": false,
+"tuer": 212
+},
+"h_buddel_blau": {
+"datei": "roh/h_buddel_blau_2.png",
+"farben": 48,
+"loch": false,
+"tuer": 349
+},
+"h_seeigel": {
+"datei": "roh/h_seeigel_2.png",
+"farben": 48,
+"loch": false,
+"tuer": 279
+},
+"h_schnecke_blau": {
+"datei": "roh/h_schnecke_blau_2.png",
+"farben": 48,
+"loch": false,
+"tuer": 253
+},
+"h_schnecke_tuerkis": {
+"datei": "roh/h_schnecke_tuerkis_1.png",
+"farben": 48,
+"loch": false,
+"tuer": 360
+},
+"h_schnecke_gross": {
+"datei": "roh/h_schnecke_gross_2.png",
+"farben": 48,
+"loch": false,
+"tuer": 427
+},
+"h_kajuete_tuerkis": {
+"datei": "roh/h_kajuete_tuerkis_1.png",
+"farben": 48,
+"loch": true,
+"tuer": 416
+},
+"h_glocke": {
+"datei": "roh/h_glocke_1.png",
+"farben": 48,
+"loch": false,
+"tuer": 286
+},
+"stand_rot": {
+"datei": "roh/stand_rot_1.png",
+"farben": 32
+},
+"stand_blau": {
+"datei": "roh/stand_blau_1.png",
+"farben": 32
+},
+"stand_gelb": {
+"datei": "roh/stand_gelb_1.png",
+"farben": 32
+},
+"brunnen": {
+"datei": "roh/brunnen_2.png",
+"farben": 32
+},
+"lichterkette": {
+"datei": "roh/lichterkette_2.png",
+"farben": 32
+},
+"ortsschild": {
+"datei": "roh/ortsschild_1.png",
+"farben": 32
+},
+"schildkroete": {
+"datei": "roh/schildkroete_3.png",
+"farben": 56,
+"loch": false
+},
+"webstuhl": {
+"datei": "roh/webstuhl_1.png",
+"farben": 40,
+"ab": 8
+},
+"quelle": {
+"datei": "roh/quelle_1.png",
+"farben": 32,
+"loch": false
+},
+"schornstein": {
+"datei": "roh/schornstein_2.png",
+"farben": 32
+},
+"leuchtspalte": {
+"datei": "roh/leuchtspalte_1.png",
+"farben": 24
+},
+"summmuschel_zu": {
+"datei": "roh/summmuschel_zu_3.png",
+"farben": 16,
+"loch": false
+},
+"summmuschel_offen": {
+"datei": "roh/summmuschel_offen_2.png",
+"farben": 16,
+"loch": false
+},
+"abgrund": {
+"datei": "roh/abgrund_flach.png",
+"farben": 40,
+"loch": false
+}
+}
