@@ -110,16 +110,16 @@
  {
   "nr": 17,
   "name": "Dornwacht",
-  "idee": "Ein Wächterkäfer, der seine dornigen Panzerplatten wie ein geschlossenes Tor vor sich hält.",
-  "umriss": "breites Tor aus zwei Platten, darüber ein Hakenschwanz",
-  "haltung": "steht geduckt und breitbeinig auf sechs Beinen",
+  "idee": "Ein Wächterkäfer mit einem Panzer wie eine Burgmauer. Wer an ihm vorbeiwill, sieht zuerst seinen Dornenschwanz.",
+  "umriss": "breiter Käferbuckel, heller Kopf vorn, Schwanzdorn hoch hinten",
+  "haltung": "steht breit auf sechs Beinen, Kopf wachsam erhoben",
   "farben": [
    "#A82350",
    "#FFE9D2",
    "#3FC1C9"
   ],
-  "vorn": "a wide stocky beetle animal crouching low on six thick raspberry red legs, facing left. Two huge rounded raspberry shell plates with short blunt thorn edges close together in front of its body like a gate. A small round cream insect head peeks out above the plates with large turquoise eyes and short cream pincers, a watchful look. A thick segmented tail curves up over its back and ends in a big hooked turquoise thorn.",
-  "hinten": "domed raspberry red beetle back with short blunt thorns along the edges, thick segmented tail curving up in the foreground with a big hooked turquoise thorn, six thick legs",
+  "vorn": "Wide stocky beetle creature standing firmly on six thick raspberry red legs, facing left. High rounded raspberry back shell made of large overlapping plates, each plate ending in one short blunt cream thorn, like the wall of a castle. Big round cream head clearly in front with large turquoise eyes, short curved cream pincers and two short feelers, watchful look. Thick segmented raspberry tail curves up behind the shell and ends in one big smooth hooked turquoise thorn.",
+  "hinten": "Wide stocky beetle creature on six thick raspberry red legs, high rounded raspberry back shell of large overlapping plates with short blunt cream thorns, thick segmented tail curving up and ending in one big hooked turquoise thorn.",
   "hoehe": 82
  },
  {
@@ -149,24 +149,24 @@
    "#FF9A3D",
    "#FFF2DC"
   ],
-  "vorn": "a small slate blue dormouse creature sneaking to the left on four short legs, all four paws clearly visible on the ground. Its wide round face swells smoothly into two chubby furry cheeks, the blue fur fading softly into warm orange on the cheeks. Small round ears, dark blue stripes along the back, cream belly, slim curved tail with a fluffy cream tuft, big guilty eyes glancing sideways, small pink nose and a tight little smile.",
+  "vorn": "Small slate blue dormouse creature walking to the left on exactly four short legs, two front paws and two hind paws, all four clearly visible on the ground with space between them. Wide round face swelling smoothly into chubby furry cheeks, the blue fur fading softly into warm orange on the cheeks. Small round ears, dark blue stripes along the back, cream belly, slim curved tail with a fluffy cream tuft. Big guilty eyes glancing sideways, small pink nose, tight little smile.",
   "hinten": "round slate blue dormouse back with dark navy stripes, wide furry cheeks with orange fur bulging softly on both sides of the head, round ears, four small feet, slim tail with cream tuft",
   "hoehe": 64
  },
  {
   "nr": 20,
   "name": "Nagbold",
-  "idee": "Ein gemütlicher Hamsterer, dessen Backen wie zwei schwere Satteltaschen bis auf den Boden hängen.",
-  "umriss": "breites Dreieck aus Hängebacken, kleiner Kopf oben",
-  "haltung": "sitzt breit und umarmt seine Backen",
+  "idee": "Ein gemütlicher Hamsterer, dessen Backen so dick geworden sind wie zwei Kissen. Er schläft am liebsten im Stehen.",
+  "umriss": "runder Berg auf vier Beinen mit riesigen Backen und Streifenrücken",
+  "haltung": "steht schwer und zufrieden auf vier Beinen",
   "farben": [
    "#4F6FAE",
    "#FF9A3D",
    "#FFF2DC",
    "#2F4680"
   ],
-  "vorn": "a huge round dormouse animal sitting wide and heavy like a furry hill, with two gigantic orange cheek pouches that sag down from its face to the ground like soft pillows, lumpy from the nuts inside. Thick slate blue fur, dark navy stripes along the back, cream belly, small round pink ears, broad mouse snout with whiskers, two front teeth. Short furry paws rest on the pouches, long tail with a cream tuft, sleepy satisfied eyes, facing left.",
-  "hinten": "huge round slate blue furry back with dark navy stripes, small round pink ears, orange cheek pouches bulging out on both sides, long tail with cream tuft in the foreground, sitting",
+  "vorn": "Huge heavy dormouse beast standing on four short thick legs like a small bear, facing left. Gigantic round head as wide as its body, with one enormous puffy furry cheek bulging out below the eye, slate blue fur fading softly into bright orange on the cheek. Thick shaggy slate blue fur, dark navy stripes along the high round back, cream belly, small round pink ears, long thick tail with a big cream tuft. Two front teeth, sleepy satisfied eyes.",
+  "hinten": "Huge heavy dormouse beast on four short thick legs, thick shaggy slate blue fur, dark navy stripes along the high round back, small round pink ears, orange cheeks bulging at the sides of the head, long thick tail with a big cream tuft.",
   "hoehe": 98
  },
  {
@@ -288,8 +288,8 @@
    "#2F7D46",
    "#F0603F"
   ],
-  "vorn": "a tiny baby grasshopper creature crouching ready to jump, facing left in side view. Six legs in total, four short coral red front legs standing on the ground and two very long dark green hind legs, folded in a sharp zigzag with pointed knees rising high above its back and flat feet on the ground. Small straw yellow oval body, very big round head with exactly two feathery grass seed feelers, coral cheeks, huge sparkling eyes, mischievous smile.",
-  "hinten": "small straw yellow grasshopper from behind, two long dark green hind legs folded with pointed knees high above the back, four short coral legs, round head with two feathery feelers",
+  "vorn": "Tiny baby grasshopper creature facing left, plump straw yellow oval body, very big round head with exactly two short feathery grass seed feelers, coral cheeks, huge sparkling eyes, mischievous smile. Two pairs of short coral red front legs standing on the ground. Two big jumping hind legs like folded green grass blades, thick green thighs pointing up to a knee above the back, thin green shins coming down again to flat feet on the ground. Two short leaf green wings folded on the back.",
+  "hinten": "Tiny baby grasshopper creature, plump straw yellow oval body, two short leaf green wings folded on the back, two big folded green jumping legs with knees above the back, two short feathery feelers.",
   "hoehe": 56
  },
  {
@@ -418,16 +418,16 @@
  {
   "nr": 37,
   "name": "Sporling",
-  "idee": "Ein langbeiniges Pilztier, dem beim Niesen der Hut nach oben umklappt wie ein Schirm im Wind.",
-  "umriss": "Schale auf einem runden Körper mit vier Beinen",
-  "haltung": "niest nach links, Beine gespreizt",
+  "idee": "Ein flinkes Pilztier mit einem Hut wie ein Regenschirm. Wenn es niest, wackelt der ganze Hut.",
+  "umriss": "breiter Pilzhut über einem runden Tier auf vier Beinen",
+  "haltung": "trabt fröhlich los, Hut keck schief",
   "farben": [
    "#20A6B0",
    "#FFF3DC",
    "#FF9142"
   ],
-  "vorn": "a round cream mushroom animal on four sturdy legs, caught in a giant sneeze. Its wide turquoise mushroom cap with orange dots is flipped upward like a big open bowl above its head, showing thick bright orange folds inside. Plump cream body with pink cheeks, frilly cream collar around the neck, short round snout, eyes squeezed shut, mouth wide open to the left, legs braced apart, small puffy tail.",
-  "hinten": "plump cream body on four sturdy legs, frilly cream collar, wide turquoise cap with orange dots flipped upward like a bowl, thick orange folds inside, small puffy cream tail in the foreground",
+  "vorn": "Round cream colored mushroom animal trotting to the left on four sturdy short legs, all four clearly visible, small puffy tail. A very wide turquoise mushroom cap with big orange dots sits tilted on its head like a large hat, thick bright orange folds visible underneath the rim. Frilly cream collar around the neck, short rounded bear cub muzzle with a small orange nose, pink cheeks, big bright round orange eyes, cheerful small smile.",
+  "hinten": "Round cream colored mushroom animal on four sturdy short legs, very wide turquoise mushroom cap with big orange dots covering the head, frilly cream collar around the neck, small puffy tail.",
   "hoehe": 84
  },
  {
@@ -510,16 +510,16 @@
  {
   "nr": 43,
   "name": "Fiedelbein",
-  "idee": "Eine kräftige Grille, die ihre gezackten Hinterbeine über dem Rücken aneinander reibt.",
-  "umriss": "niedriger Körper unter zwei gekreuzten Sägebeinen",
-  "haltung": "Kopf unten, Hinterbeine hoch gekreuzt",
+  "idee": "Eine kräftige Grille, deren gezackte Hinterbeine beim Springen wie Geigen klingen.",
+  "umriss": "langer niedriger Körper, zwei riesige rote Sprungbeine mit hohen Knien",
+  "haltung": "duckt sich zum Sprung, Knie hoch über dem Rücken",
   "farben": [
    "#3D5FD9",
    "#FFE98A",
    "#FF7D6B"
   ],
-  "vorn": "a long cricket insect playing music with its two giant coral red hind legs, raised high and crossed above its back like an X, thick thighs with rounded saw teeth along the edges. Royal blue segmented body held low, four sturdy blue front legs on the ground, two pairs of round pale yellow wings with ripple rings spread to the sides. Large round head, long wavy feelers, one eye closed, happy concentrated smile, facing left.",
-  "hinten": "royal blue segmented insect body, two giant coral hind legs with saw teeth crossed high like an X in the foreground, round pale yellow wings with ripple rings spread to both sides, long wavy feelers",
+  "vorn": "Strong long cricket insect crouching to jump, facing left. Two gigantic coral red hind legs, very thick thighs with rounded saw teeth along the edge, folded in a high zigzag with the knees above the back and the feet flat on the ground. Royal blue segmented body held low, four sturdy blue front legs on the ground, round pale yellow wings with fine ripple rings lying folded along the back. Large round head with two long curved feelers, big pale yellow eyes, proud playful smile.",
+  "hinten": "Strong long cricket insect, royal blue segmented body, round pale yellow wings with fine ripple rings folded along the back, two gigantic coral red saw toothed hind legs with knees high above the back, two long curved feelers.",
   "hoehe": 84
  },
  {
@@ -541,16 +541,16 @@
  {
   "nr": 45,
   "name": "Schnurr",
-  "idee": "Eine Schattenkatze, die wie eine flüssige Pfütze daliegt und beleidigt wegschaut.",
-  "umriss": "flache Pfütze mit Lockenohren und Kringelschwanz",
-  "haltung": "hingegossen am Boden, Kinn hochnäsig erhoben",
+  "idee": "Eine junge Schattenkatze, die sich beim Dösen so breit macht, als würde sie zerfließen.",
+  "umriss": "flaches rundes Kätzchen mit Riesenohren und Kringelschwanz",
+  "haltung": "liegt flach auf dem Bauch, Kopf stolz erhoben",
   "farben": [
    "#5B93CF",
    "#FFB07A",
    "#FFF2B8"
   ],
-  "vorn": "a baby cat animal melting flat over the ground, the lower half of its dusk blue furry body spreads out into a soft wavy puddle shape, four round apricot paws poke out at the edge. Big round head with fluffy cheeks turned up proudly, two long ears rolled up tightly like snail shells with apricot inside, three pale yellow round spots on the back, thin tail curled in a loop. One eye closed, one large yellow eye peeking, facing left.",
-  "hinten": "dusk blue furry back with three pale yellow spots, body melting into a flat wavy puddle, ears rolled like snail shells, thin tail curled in a loop in the foreground, apricot paws at the edge",
+  "vorn": "Baby cat creature lying flat and lazy on its belly, facing left, plump soft dusk blue furry body spread wide like a cushion, four round apricot paws stretched out. Big round head with fluffy cheeks held up proudly, two very large ears rolled at the tips like snail shells with apricot inside, three pale yellow round spots on the back, thin tail curled up at the end. Large yellow eyes, small offended pout.",
+  "hinten": "Baby cat creature lying flat on its belly, plump soft dusk blue furry body spread wide like a cushion, three pale yellow round spots on the back, two very large ears rolled at the tips like snail shells, thin tail curled up.",
   "hoehe": 52
  },
  {
