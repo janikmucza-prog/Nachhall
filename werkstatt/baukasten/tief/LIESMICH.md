@@ -16,3 +16,5 @@ Alle elf Karten: tropfstein, pilzgarten, kristallhalle, echogrotte, unterfluss, 
 * `spiegel` (zwillingsschacht): links Türkis, rechts Violett.
 * `netz`, `hell`, `farben`: Stärke des Leuchtnetzes, der Lampen und die Bodenfarben.
 * `n_bett` (stille): steht mit dem Fuß auf Reihe 22 und wird VOR den Figuren gezeichnet (`unter` = -192), damit niemand hinter dem Kopfteil verschwindet.
+
+Lichter: `LICHTER=1 karte.py NAME ZIEL FIGUREN` schreibt `karten/NAME.licht.json` (x, y, radius in Bildpunkten, farbe). `beete` in `karten/pilzgarten.json` hält die zwei Beete aus js/08l_beete.js frei. Die Grabungsstellen (STELLEN in js/08o_graben.js) liegen auf Randfeldern, ihr Zeichen muss im Spiel über den Rand gezeichnet werden.

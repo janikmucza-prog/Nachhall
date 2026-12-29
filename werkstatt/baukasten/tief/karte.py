@@ -106,6 +106,7 @@ for j in range(h):
         if frei>1 and f<.42: n=r.choice(['p_kristall','p_fels','p_farn','p_klein']);f=min(1,(frei-.4)*32/bild(n).height)
         if fa(j,i-1)=='=': X=i*32+26;f=min(f,.7)
         if fa(j,i+1)=='=': X=i*32+6;f=min(f,.7)
+        if any(X-bild(n).width*f/2<c_*32 and X+bild(n).width*f/2>a_*32 and Y-bild(n).height*f<d_*32 and Y>b_*32 for a_,b_,c_,d_ in K_.get('beete',[])): n='p_farn';f=.45;X=min(max(X,i*32+13),i*32+19);Y=max(Y,j*32+30)     # Beete bleiben frei
         ding(n,X,Y,f=f,dunkel=min(.62,.08+.15*max(0,tief[j,i]-1)),spiegel=r.random()<.5)
         if fa(j+1,i) not in '#~=B':
             if r.random()<.6: ding(r.choice(KLEIN),i*32+r.randint(4,28),j*32+36,unter=3,f=r.uniform(.55,.75),spiegel=r.random()<.5)
@@ -149,6 +150,7 @@ for Y,b,X,T,n in sorted(D,key=lambda q:q[0]):
 # ---------- Licht: kuehle Hoehlenluft, jede Lampe und jeder Pilz gibt eigenes Licht, Sporen schweben ----------
 a=np.array(bi)[...,:3].astype(float);hell=np.zeros((HH,W,3))
 for X,Y,q,c in L: hell+=np.exp(-((x-X)**2+((y-Y)*1.15)**2)/(q*.62)**2)[...,None]*np.array(c)
+if os.environ.get('LICHTER'): json.dump([dict(x=int(X),y=int(Y),radius=round(q*.62),farbe=[round(v) for v in c]) for X,Y,q,c in L if -60<X<W+60 and -60<Y<HH+60],open(U+f'karten/{NAME}.licht.json','w'))
 hell=110*(1-np.exp(-hell/110))*K_.get('hell',1);a*=np.array(F_['luft'])*(1+hell/120);a+=hell*.32
 ne=np.clip((rausch(130,44)-.5)*3,0,1)*np.clip(np.maximum(np.abs(x-W/2)/(W/2),np.abs(y-HH/2)/(HH/2))*2.4-1.5,0,1);ne=nd.gaussian_filter(ne,10)[...,None]*.4;a=a*(1-ne)+np.array([70,84,150])*ne
 rp=np.random.RandomState(8)

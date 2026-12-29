@@ -33,17 +33,6 @@
   ]
  },
  {
-  "name": "h_halle",
-  "datei": "h_halle.png",
-  "gross": "gross/h_halle.png",
-  "breite": 213,
-  "hoehe": 232,
-  "fuss": [
-   106,
-   231
-  ]
- },
- {
   "name": "p_riese1",
   "datei": "p_riese1.png",
   "gross": "gross/p_riese1.png",
@@ -789,6 +778,17 @@
   "fuss": [
    56,
    33
+  ]
+ },
+ {
+  "name": "h_halle",
+  "datei": "h_halle.png",
+  "gross": "gross/h_halle.png",
+  "breite": 224,
+  "hoehe": 183,
+  "fuss": [
+   112,
+   182
   ]
  }
 ]
