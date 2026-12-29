@@ -417,7 +417,7 @@
   "nr": 145,
   "name": "Boxerik",
   "idee": "Ein drahtiges Hüpftier, dessen Unterarme in glatten blaugrünen Hornschalen stecken wie in Muscheln.",
-  "umriss": "aufrechtes Fell- und Hüpftier mit zwei dicken runden Hornpranken",
+  "umriss": "aufrechtes Hüpftier mit blauen Hornhandschuhen",
   "haltung": "federt auf langen Hinterfüßen, eine Pranke vorn",
   "farben": [
    "#F2A51E",
@@ -425,7 +425,7 @@
    "#FFF3D9",
    "#E0603C"
   ],
-  "vorn": "Furry golden yellow wombat animal with long springy hind feet, bouncing upright and leaning to the left. Its two front paws are huge round domes of smooth shiny teal horn, like polished mussel shells grown from the fur, one held near the chin, one stretched forward. Long cream fur flares from the wrists. Cream muzzle and shaggy cream belly, wide orange nose, small round ears, thick short tail, teal toe claws. Bright focused eyes, cheeky lopsided grin.",
+  "vorn": "athletic golden yellow wombat animal standing upright on two long strong hind legs, facing left in a boxing stance, both arms lowered in front of the chest, the forearms and paws grow into rounded shiny teal horn like natural gauntlets. The face is completely free and visible: cream muzzle, wide orange nose, bright focused eyes, cheeky grin, two small round ears. Shaggy cream belly, thick strong tail, teal toe claws.",
   "hinten": "Shaggy golden yellow back leaning forward on long springy hind feet, small round ears, thick short tail, long cream wrist fur, two huge round teal horn paws visible at the sides, teal toe claws.",
   "hoehe": 88
  },
@@ -448,40 +448,40 @@
  {
   "nr": 147,
   "name": "Klopf",
-  "idee": "Seine eine Vorderpfote ist eine blanke Stahlkugel, die so schwer ist, dass sie das ganze Dachsjunge nach vorn zieht.",
-  "umriss": "kleiner runder Dachs mit einer übergroßen Kugelpfote",
-  "haltung": "kippt über seine schwere Pfote nach vorn",
+  "idee": "Dem Dachsjungen wachsen blanke Stahlpfoten. Sie sind noch viel zu groß, darum hört man es schon von weitem klopfen.",
+  "umriss": "kleiner runder Dachs mit Stahlpfoten",
+  "haltung": "tapst auf allen Vieren",
   "farben": [
    "#D9773B",
    "#A9C7DE",
    "#FFE08A",
    "#7B4B8C"
   ],
-  "vorn": "Tiny round badger cub with copper orange fur, one front paw is a gigantic smooth ball of shiny blue grey steel, bigger than its head, resting on the ground in front. The cub tips forward over it, chubby hind legs lifted off the ground, short fluffy tail up. Facing left. Shaggy purple tuft on the head, broad cream stripe down the long pointed snout, small round ears. Big round surprised eyes, happy open mouth.",
-  "hinten": "Small round copper orange badger back tipping forward, chubby hind feet and short fluffy tail lifted, shaggy purple head tuft, small round ears, one gigantic shiny blue grey steel ball paw in front.",
+  "vorn": "cute chubby badger cub standing on four short legs and facing left, copper orange fur, broad cream stripe down the pointed snout, small round ears, fluffy purple tuft of hair on the head, cream belly, its two front paws are big, rounded and made of smooth shiny blue grey steel, clearly part of the legs, brown hind paws, short fluffy tail, big round happy eyes, small open smile, nothing in front of its face, plain white background without shadow",
+  "hinten": "cute chubby badger cub on four short legs seen from behind, copper orange fur, purple tuft on the head, big rounded blue grey steel front paws, short fluffy tail",
   "hoehe": 60
  },
  {
   "nr": 148,
   "name": "Hammerarm",
-  "idee": "Der Stahl ist das ganze Vorderbein hochgewachsen, das nun in einem breiten Block endet und den Dachs aufbäumt.",
-  "umriss": "kräftiger Dachs, der ein mächtiges Blockbein hebt",
-  "haltung": "bäumt sich auf und hebt das Stahlbein",
+  "idee": "Der Stahl ist beide Vorderbeine hochgewachsen. Wenn Hammerarm auf den Boden schlägt, hüpfen die Steine.",
+  "umriss": "kräftiger Dachs mit Stahlarmen",
+  "haltung": "läuft auf breiten Stahlarmen",
   "farben": [
    "#CC672F",
    "#94B8D4",
    "#FFD968",
    "#6D3F82"
   ],
-  "vorn": "Strong stocky badger beast rearing up on two thick hind legs, facing left. Its raised front leg is one massive pillar of shiny blue grey steel that ends in a wide flat square block, as big as its chest. The other front leg is short and furry with purple claws. Shaggy copper orange fur, long purple mane from forehead to tail, broad cream stripe down the pointed snout, small round ears. One eye narrowed to aim, excited toothy grin.",
-  "hinten": "Stocky copper orange badger back rearing on two thick hind legs, long purple mane from head to tail, one massive blue grey steel front leg with a wide flat square block raised at the side.",
+  "vorn": "strong stocky badger beast walking on all fours to the left, low hips and very broad shoulders, both front legs are thick and made of smooth shiny blue grey steel from the shoulder down, ending in wide heavy square steel fists on the ground, copper orange fur, broad cream stripe down the pointed snout, small round ears, long shaggy purple mane from the forehead along the back, furry hind legs with purple claws, bushy tail with a purple tip, narrowed bold eyes, toothy grin, face completely free",
+  "hinten": "strong stocky badger beast on all fours seen from behind, copper orange fur, long shaggy purple mane along the back, thick shiny blue grey steel front legs, bushy tail with purple tip",
   "hoehe": 98
  },
  {
   "nr": 149,
   "name": "Ambossar",
-  "idee": "Rücken und Schultern sind zu einer blanken Stahlplatte mit Spitze geworden, das ganze Tier ist ein lebender Amboss.",
-  "umriss": "schweres Tier mit flacher Stahlplatte als Rücken",
+  "idee": "Rücken und Schultern sind zu blanken Stahlplatten geworden. Wer dagegen klopft, hört einen Ton wie von einem Amboss.",
+  "umriss": "mächtiger Dachs mit glattem Stahlpanzer auf dem Rücken",
   "haltung": "steht unerschütterlich auf vier Blockbeinen",
   "farben": [
    "#8FB2CF",
@@ -489,24 +489,24 @@
    "#FFD34D",
    "#5F3678"
   ],
-  "vorn": "Mighty four legged badger beast whose whole back is one wide flat plate of polished blue grey steel, tapering into a long smooth steel point above its head on the left and ending square above the tail. Facing left, standing firm on four short steel block legs. Copper orange fur on the sides, thick purple mane and purple beard, broad cream stripe down the snout. Small glowing yellow dents shine on the plate. Calm proud amber eyes.",
-  "hinten": "Wide flat polished blue grey steel plate covering the whole back, square at the rear, long point toward the head, glowing yellow dents, copper orange fur below, purple mane, four short steel block legs.",
+  "vorn": "mighty large badger beast standing firm on four thick legs and facing left, smooth overlapping plates of polished blue grey steel grow across its shoulders, back and hips like the shell of an armadillo and follow the shape of the body, copper orange fur on face, sides and belly, thick long purple mane around the neck and a purple beard, broad cream stripe down the snout, small round ears, heavy steel paws, bushy purple tail, calm proud amber eyes. No spikes, no horns.",
+  "hinten": "mighty large badger beast on four thick legs seen from behind, smooth overlapping plates of polished blue grey steel across shoulders, back and hips, copper orange fur, purple mane, bushy purple tail",
   "hoehe": 108
  },
  {
   "nr": 150,
   "name": "Wuschel",
-  "idee": "Seine Traumwolle wächst in so langen Kringeln, dass ein Huf ständig darin feststeckt.",
-  "umriss": "runder Lockenball mit Schafsgesicht und hochgestrecktem Huf",
-  "haltung": "kippt sitzend nach hinten, ein Huf in den Locken",
+  "idee": "Seine Traumwolle wächst schneller als das ganze Lamm. Wer darin schläft, träumt von weichen Wolken.",
+  "umriss": "runder Lockenball mit Lammgesicht",
+  "haltung": "steht auf vier kurzen Beinen",
   "farben": [
    "#C9B2F2",
    "#FFC7A8",
    "#8FE0D0",
    "#F2B632"
   ],
-  "vorn": "One round lamb whose thick lilac wool grows in big soft spiral curls, forming a ball twice as wide as its face. Facing left, sitting and tipping slightly backward, one mint green hoof stuck in a long curl above its forehead, three short legs with mint hooves poking out below. Smooth peach coloured face, long floppy peach ears, two tiny golden horn buds. Watery teal eyes, indignant frown, small round bleating mouth.",
-  "hinten": "Round ball of big soft lilac spiral wool curls, floppy peach ears at both sides, short legs with mint green hooves below, one mint hoof caught in a long curl above the head.",
+  "vorn": "cute small round lamb standing on four short legs and facing left, very thick fluffy lilac wool in big soft curls forming a round ball body, a curly lilac wool tuft on the forehead, smooth peach coloured face, long floppy peach ears, two tiny golden horn buds, mint green hooves, large sleepy teal eyes, small gentle smile",
+  "hinten": "cute round lamb on four short legs seen from behind, very thick fluffy lilac wool in big soft curls, floppy peach ears, tiny golden horn buds, mint green hooves, small curly tail",
   "hoehe": 62
  },
  {
@@ -688,49 +688,49 @@
  {
   "nr": 162,
   "name": "Matsch",
-  "idee": "Ein weicher Lehmpudding, auf dessen Kopf eine schiefe Blase beim Grüßen wackelt.",
-  "umriss": "breiter Pudding mit großer schiefer Blase oben",
-  "haltung": "lehnt sich gemütlich zur Seite und winkt",
+  "idee": "Ein Büffelkalb, das am liebsten bis zum Bauch im Schlamm steht. Danach sind alle anderen auch voller Matsch.",
+  "umriss": "kleines rundes Büffelkalb",
+  "haltung": "steht gemütlich auf vier kurzen Beinen",
   "farben": [
-   "#C98A45",
+   "#B9783F",
    "#4CC9C4",
    "#9CCB3B",
    "#FFE9B8"
   ],
-  "vorn": "Cute little pudding shaped swamp creature made of smooth caramel brown clay, wide and wavy at the bottom like melting chocolate. One big shiny turquoise bubble sits crooked on top of its round head. Facing left, leaning to one side and lifting one short round flipper in a friendly wave. A tuft of bright green moss grows on its back like a small cushion. Big round cream eyes with teal pupils, wide crooked smile, glossy highlights.",
-  "hinten": "Smooth caramel brown clay pudding body, wide and wavy at the bottom, tuft of bright green moss on the back, one big shiny turquoise bubble sitting crooked on top of the head.",
+  "vorn": "cute chubby baby water buffalo standing on four short thick legs and facing left, smooth caramel brown skin, cream muzzle with a wide nose, two tiny curved turquoise horn buds, big droopy ears, a tuft of bright green moss as hair on the head, darker brown mud on the lower legs and belly, thin tail with a green tuft, big friendly turquoise eyes, wide crooked smile",
+  "hinten": "cute chubby baby water buffalo on four short thick legs seen from behind, smooth caramel brown skin, tiny curved turquoise horn buds, big droopy ears, bright green moss tuft on the head, dark mud on the legs, thin tail with green tuft",
   "hoehe": 50
  },
  {
   "nr": 163,
   "name": "Moorwatz",
-  "idee": "Fast nur ein lachendes Riesenmaul auf Stelzenbeinen, mit einem Kamm aus Blasen.",
-  "umriss": "runder Maulkörper auf zwei langen kräftigen Beinen",
-  "haltung": "macht einen riesigen Schritt nach links",
+  "idee": "Er stapft laut lachend durch jedes Moor. Auf seinem Nacken ist inzwischen eine richtige Moosmähne gewachsen.",
+  "umriss": "kräftiger junger Büffel mit Moosmähne",
+  "haltung": "stapft lachend nach links",
   "farben": [
-   "#B87535",
+   "#A5662E",
    "#3DBDBB",
    "#93C52F",
    "#FFE9B8"
   ],
-  "vorn": "Goofy round swamp creature whose whole ball shaped body is one big head with a huge laughing frog mouth, walking on two long sturdy stork legs with wide webbed feet, one leg lifted in a giant step. Facing left. Glossy caramel brown clay skin, a row of shiny turquoise bubbles growing from forehead to back like a crest, thick fringe of bright green moss around the lower body. Two little flippers, squinting happy cream eyes, pink tongue.",
-  "hinten": "Round glossy caramel brown clay body, crest of shiny turquoise bubbles from head to back, thick fringe of bright green moss around the lower body, two long sturdy stork legs with wide webbed feet.",
+  "vorn": "sturdy young water buffalo striding to the left on four strong legs, caramel brown skin with darker mud on the lower legs, a mane of bright green moss running from the forehead over the neck and shoulders, two medium long curved shiny turquoise horns sweeping sideways and back, cream muzzle with a wide nose, big ears, thin tail with a green tuft, cheerful laughing open mouth, bold bright eyes",
+  "hinten": "sturdy young water buffalo on four strong legs seen from behind, caramel brown skin, mane of bright green moss over neck and shoulders, two curved turquoise horns, dark mud on lower legs, thin tail with green tuft",
   "hoehe": 90
  },
  {
   "nr": 164,
   "name": "Sumpfgroll",
-  "idee": "Ein bemooster Moorhügel, der mit seinem endlos langen Rüssel den sicheren Weg zeigt.",
-  "umriss": "runder Mooshügel mit weit vorgestrecktem Rüssel",
-  "haltung": "sitzt breit und zeigt mit dem Rüssel nach links",
+  "idee": "Der alte Büffel trägt ein ganzes Stück Moor auf dem Rücken. Er schaut mürrisch, zeigt aber jedem den sicheren Weg.",
+  "umriss": "riesiger Büffel, bedeckt von einem Moosmantel",
+  "haltung": "steht schwer und ruhig",
   "farben": [
-   "#A5662E",
+   "#7F4E26",
    "#35B3B5",
    "#8BBE2B",
    "#FFE9B8"
   ],
-  "vorn": "Giant hill shaped swamp beast with an extremely long thick trunk stretched straight forward to the left, pointing the way with its rounded tip. Heavy round body of glossy caramel brown clay resting on four stumpy legs, wide wavy lower edge. A thick blanket of bright green moss covers its back and falls over its brow like eyebrows, several large glowing turquoise bubbles sit in the moss. Small kind turquoise eyes, drooping grumpy lower lip.",
-  "hinten": "Big round hill of thick bright green moss with several large glowing turquoise bubbles, glossy caramel brown clay sides with a wavy lower edge, stumpy legs, long thick trunk stretched forward beyond.",
+  "vorn": "gigantic old water buffalo beast standing heavy on four thick legs and facing left, dark caramel brown skin, a thick shaggy cloak of bright green moss hanging from its back and shoulders down the sides, small ferns and tiny white flowers growing in the moss, two enormous sweeping crescent shaped turquoise horns, cream muzzle with a wide nose, mossy beard, grumpy but kind small turquoise eyes",
+  "hinten": "gigantic old water buffalo beast on four thick legs seen from behind, thick shaggy cloak of bright green moss with small ferns and tiny white flowers over back and sides, two enormous sweeping turquoise horns, dark brown legs, thin tail with green tuft",
   "hoehe": 106
  },
  {
