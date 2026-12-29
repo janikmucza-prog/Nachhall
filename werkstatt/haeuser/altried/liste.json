@@ -1,0 +1,30 @@
+[
+ {
+  "name": "alte_schule",
+  "datei": "alte_schule.png",
+  "gross": "gross/alte_schule.png",
+  "breite": 184,
+  "hoehe": 152,
+  "fuss": [
+   92,
+   151
+  ],
+  "licht": [
+   [
+    42,
+    83,
+    9
+   ],
+   [
+    91,
+    79,
+    7
+   ],
+   [
+    134,
+    83,
+    9
+   ]
+  ]
+ }
+]

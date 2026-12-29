@@ -1,2 +1,35 @@
-{"gras":{"datei":"roh/gras_3.png","groesse":192,"ruhe":0.62,"farben":28,"ton":[62,84,60]},
- "weg":{"datei":"roh/weg_1.png","ausschnitt":[150,120,620,590],"groesse":128,"ruhe":0.75,"farben":20,"ton":[150,122,92]}}
+{
+ "gras": {
+  "datei": "roh/gras_3.png",
+  "groesse": 192,
+  "ruhe": 0.62,
+  "farben": 28,
+  "ton": [
+   62,
+   84,
+   60
+  ]
+ },
+ "weg": {
+  "datei": "roh/torfpfad_12.png",
+  "groesse": 192,
+  "ruhe": 0.62,
+  "farben": 28,
+  "ton": [
+   136,
+   110,
+   84
+  ]
+ },
+ "gras2": {
+  "datei": "roh/moos_3.png",
+  "groesse": 176,
+  "ruhe": 0.42,
+  "farben": 28,
+  "ton": [
+   66,
+   88,
+   54
+  ]
+ }
+}

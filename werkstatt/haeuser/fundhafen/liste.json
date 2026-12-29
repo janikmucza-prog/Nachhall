@@ -1,0 +1,203 @@
+[
+ {
+  "name": "bootshaus",
+  "datei": "bootshaus.png",
+  "gross": "gross/bootshaus.png",
+  "breite": 131,
+  "hoehe": 156,
+  "fuss": [
+   65,
+   155
+  ],
+  "licht": [
+   [
+    65,
+    68,
+    8
+   ],
+   [
+    95,
+    69,
+    6
+   ],
+   [
+    37,
+    69,
+    8
+   ],
+   [
+    26,
+    95,
+    4
+   ],
+   [
+    103,
+    95,
+    4
+   ]
+  ]
+ },
+ {
+  "name": "kraemer",
+  "datei": "kraemer.png",
+  "gross": "gross/kraemer.png",
+  "breite": 184,
+  "hoehe": 128,
+  "fuss": [
+   92,
+   127
+  ],
+  "licht": [
+   [
+    51,
+    85,
+    8
+   ],
+   [
+    129,
+    85,
+    8
+   ]
+  ]
+ },
+ {
+  "name": "rasthaus",
+  "datei": "rasthaus.png",
+  "gross": "gross/rasthaus.png",
+  "breite": 184,
+  "hoehe": 149,
+  "fuss": [
+   92,
+   148
+  ],
+  "licht": [
+   [
+    17,
+    77,
+    7
+   ],
+   [
+    165,
+    77,
+    7
+   ],
+   [
+    47,
+    105,
+    10
+   ],
+   [
+    136,
+    105,
+    10
+   ],
+   [
+    91,
+    54,
+    6
+   ]
+  ]
+ },
+ {
+  "name": "halle_fund",
+  "datei": "halle_fund.png",
+  "gross": "gross/halle_fund.png",
+  "breite": 166,
+  "hoehe": 156,
+  "fuss": [
+   83,
+   155
+  ],
+  "licht": [
+   [
+    43,
+    86,
+    11
+   ],
+   [
+    122,
+    86,
+    11
+   ],
+   [
+    43,
+    120,
+    11
+   ],
+   [
+    124,
+    120,
+    11
+   ]
+  ]
+ },
+ {
+  "name": "knopfhaus",
+  "datei": "knopfhaus.png",
+  "gross": "gross/knopfhaus.png",
+  "breite": 184,
+  "hoehe": 155,
+  "fuss": [
+   92,
+   154
+  ],
+  "licht": [
+   [
+    92,
+    82,
+    11
+   ],
+   [
+    48,
+    115,
+    10
+   ],
+   [
+    133,
+    115,
+    10
+   ]
+  ]
+ },
+ {
+  "name": "fundbuero",
+  "datei": "fundbuero.png",
+  "gross": "gross/fundbuero.png",
+  "breite": 139,
+  "hoehe": 156,
+  "fuss": [
+   69,
+   155
+  ],
+  "licht": [
+   [
+    110,
+    99,
+    9
+   ]
+  ]
+ },
+ {
+  "name": "haus_ilva",
+  "datei": "haus_ilva.png",
+  "gross": "gross/haus_ilva.png",
+  "breite": 183,
+  "hoehe": 156,
+  "fuss": [
+   91,
+   155
+  ],
+  "licht": [
+   [
+    50,
+    109,
+    10
+   ],
+   [
+    120,
+    109,
+    10
+   ]
+  ]
+ }
+]

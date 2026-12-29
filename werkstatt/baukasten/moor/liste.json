@@ -240,5 +240,60 @@
    30,
    111
   ]
+ },
+ {
+  "name": "halme1",
+  "datei": "halme1.png",
+  "gross": "gross/halme1.png",
+  "breite": 26,
+  "hoehe": 15,
+  "fuss": [
+   13,
+   14
+  ]
+ },
+ {
+  "name": "halme2",
+  "datei": "halme2.png",
+  "gross": "gross/halme2.png",
+  "breite": 30,
+  "hoehe": 15,
+  "fuss": [
+   15,
+   14
+  ]
+ },
+ {
+  "name": "wollgras",
+  "datei": "wollgras.png",
+  "gross": "gross/wollgras.png",
+  "breite": 21,
+  "hoehe": 28,
+  "fuss": [
+   10,
+   27
+  ]
+ },
+ {
+  "name": "sumpffarn",
+  "datei": "sumpffarn.png",
+  "gross": "gross/sumpffarn.png",
+  "breite": 30,
+  "hoehe": 20,
+  "fuss": [
+   15,
+   19
+  ]
+ },
+ {
+  "name": "heide",
+  "datei": "heide.png",
+  "gross": "gross/heide.png",
+  "breite": 28,
+  "hoehe": 18,
+  "fuss": [
+   14,
+   17
+  ]
  }
 ]

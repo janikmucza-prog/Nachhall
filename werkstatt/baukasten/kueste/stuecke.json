@@ -1,0 +1,404 @@
+{
+ "arten": {
+  "ding": {
+   "vorlage": [
+    "muster"
+   ],
+   "vor": "The picture only shows the art style of a video game: detailed pixel art, thin dark outline, soft shading with light from the upper left, saturated friendly colors. Do not copy its content. In this art style draw one single object from a sunny rocky sea coast with beach and driftwood: ",
+   "nach": " Sunny coast colors: warm sand, sun bleached grey wood, sea green, coral red. Straight front view, the whole object in frame with a margin, plain pure white background, no ground, no grass, no water, no shadow, no people, no face, no text, no letters."
+  },
+  "flaeche": {
+   "vorlage": [
+    "wurzel"
+   ],
+   "vor": "The picture only shows the art style: detailed hand made pixel art with rich shading. Do not copy its content. In this art style draw a ground texture for a top-down adventure game, camera looks exactly straight down. ",
+   "nach": " The texture fills the whole picture evenly from edge to edge, same density everywhere, no border, no vignette, no objects, no plants larger than a few centimeters, no text."
+  }
+ },
+ "stuecke": {
+  "palme": {
+   "art": "ding",
+   "malen": [
+    832,
+    960
+   ],
+   "ziel": [
+    96,
+    114
+   ],
+   "text": "a coconut palm leaning slightly to the right, ringed light brown trunk, big crown of long feathery green leaves, three coconuts. One single piece for the dense edge of a coast map, seen from the front, no animals."
+  },
+  "kiefer": {
+   "art": "ding",
+   "malen": [
+    832,
+    960
+   ],
+   "ziel": [
+    98,
+    108
+   ],
+   "text": "a wind bent sea pine, crooked reddish trunk, flat wide cloud shaped layers of dark blue green needles all blown to the right. One single piece for the dense edge of a coast map, seen from the front, no animals."
+  },
+  "klippe": {
+   "art": "ding",
+   "malen": [
+    832,
+    960
+   ],
+   "ziel": [
+    92,
+    108
+   ],
+   "text": "a rugged tall sea cliff rock with cracks, ledges and notches, light grey blue stone, irregular silhouette wider at the bottom, wild grass cushions and small white flowers on the ledges, flat bottom. One single natural rock formation for the edge of a coast map, seen from the front, irregular organic shape made by wind and waves, no bricks, no masonry, no stairs, no animals."
+  },
+  "klippe2": {
+   "art": "ding",
+   "malen": [
+    832,
+    896
+   ],
+   "ziel": [
+    94,
+    96
+   ],
+   "text": "a broad rugged group of three natural sea rocks of different height grown together, warm light grey stone with deep cracks, grass tufts and pink sea thrift cushions growing in the cracks, flat bottom. One single natural rock formation for the edge of a coast map, seen from the front, irregular organic shape made by wind and waves, no bricks, no masonry, no stairs, no animals."
+  },
+  "strandbusch": {
+   "art": "ding",
+   "malen": [
+    832,
+    832
+   ],
+   "ziel": [
+    92,
+    88
+   ],
+   "text": "a big dense round beach bush with silvery green leaves and many red rose hips and pink wild roses. One single piece for the dense edge of a coast map, seen from the front, no animals."
+  },
+  "busch": {
+   "art": "ding",
+   "malen": [
+    768,
+    640
+   ],
+   "ziel": [
+    36,
+    30
+   ],
+   "text": "a low silver green beach thistle bush with small blue thistle flowers."
+  },
+  "busch2": {
+   "art": "ding",
+   "malen": [
+    768,
+    640
+   ],
+   "ziel": [
+    38,
+    30
+   ],
+   "text": "a low round beach rose bush with pink blossoms."
+  },
+  "fels1": {
+   "art": "ding",
+   "malen": [
+    704,
+    576
+   ],
+   "ziel": [
+    38,
+    30
+   ],
+   "text": "one rough light grey boulder with layers, some barnacles and a small green algae spot, flat bottom."
+  },
+  "fels2": {
+   "art": "ding",
+   "malen": [
+    704,
+    576
+   ],
+   "ziel": [
+    38,
+    28
+   ],
+   "text": "three rounded sea stones in grey, blue grey and white lying together with a small starfish on one."
+  },
+  "stumpf": {
+   "art": "ding",
+   "malen": [
+    768,
+    576
+   ],
+   "ziel": [
+    40,
+    28
+   ],
+   "text": "a long sun bleached silver grey driftwood log lying flat horizontally on the ground, smooth and twisted, with two short broken branches, much wider than tall."
+  },
+  "schild": {
+   "art": "ding",
+   "malen": [
+    704,
+    704
+   ],
+   "ziel": [
+    34,
+    36
+   ],
+   "text": "a small sign made from a piece of an old boat plank with flaking turquoise paint, on a driftwood post with rope wound around, nothing written on it."
+  },
+  "bank": {
+   "art": "ding",
+   "malen": [
+    832,
+    576
+   ],
+   "ziel": [
+    50,
+    32
+   ],
+   "text": "a cozy bench made from an old turquoise and white boat board and driftwood legs, with backrest."
+  },
+  "steinlaterne": {
+   "art": "ding",
+   "malen": [
+    640,
+    832
+   ],
+   "ziel": [
+    30,
+    48
+   ],
+   "text": "a small lantern standing on a stack of round flat sea stones, a green glass fishing float glowing warm yellow in a net, small rope."
+  },
+  "kiste": {
+   "art": "ding",
+   "malen": [
+    704,
+    640
+   ],
+   "ziel": [
+    38,
+    34
+   ],
+   "text": "an old wooden sea crate with rope handles, a fishing net and a green glass ball on it."
+  },
+  "brunnen": {
+   "art": "ding",
+   "malen": [
+    768,
+    832
+   ],
+   "ziel": [
+    52,
+    60
+   ],
+   "text": "a village well made of light sea stones and white shells, two driftwood posts with a small roof from a turned over little rowing boat in turquoise, a bucket on a rope, blue water visible."
+  },
+  "hoch": {
+   "art": "ding",
+   "malen": [
+    768,
+    704
+   ],
+   "ziel": [
+    40,
+    36
+   ],
+   "text": "a dense clump of tall beach grass, dune grass, blue green blades with sandy yellow tips, wide and bushy, blades bent by the wind to the right."
+  },
+  "halme1": {
+   "art": "ding",
+   "malen": [
+    768,
+    448
+   ],
+   "ziel": [
+    28,
+    14
+   ],
+   "text": "a very low wide tuft of sparse dune grass in sandy green, wide and flat."
+  },
+  "halme2": {
+   "art": "ding",
+   "malen": [
+    768,
+    512
+   ],
+   "ziel": [
+    28,
+    15
+   ],
+   "text": "three small rounded sea pebbles with a little dry seaweed, wide and flat."
+  },
+  "strandflieder": {
+   "art": "ding",
+   "malen": [
+    704,
+    640
+   ],
+   "ziel": [
+    26,
+    22
+   ],
+   "text": "a small tuft of violet sea lavender flowers."
+  },
+  "sand": {
+   "art": "flaeche",
+   "malen": [
+    768,
+    768
+   ],
+   "ziel": [
+    192,
+    192
+   ],
+   "text": "Sunny beach sand: fine warm pale golden sand with soft wind ripples, very few tiny shell pieces and tiny pebbles, calm."
+  },
+  "duene": {
+   "art": "flaeche",
+   "malen": [
+    768,
+    768
+   ],
+   "ziel": [
+    192,
+    192
+   ],
+   "text": "Dune ground: pale sand with many short sparse dune grass blades and small sand plants in soft green, evenly spread."
+  },
+  "strandweg": {
+   "art": "flaeche",
+   "malen": [
+    768,
+    768
+   ],
+   "ziel": [
+    192,
+    192
+   ],
+   "text": "Beach village path: packed darker damp sand with flat rounded light stones, white broken shells and small pebbles pressed in, soft light and shadow around each stone."
+  },
+  "pflaster": {
+   "art": "flaeche",
+   "malen": [
+    768,
+    768
+   ],
+   "ziel": [
+    192,
+    192
+   ],
+   "text": "Harbor square: large flat rounded natural stones in pale blue grey, white and sand color closely fitted together, sand and small shells in the gaps, soft light and shadow."
+  },
+  "f_uhr": {
+   "art": "ding",
+   "malen": [
+    640,
+    640
+   ],
+   "ziel": [
+    20,
+    20
+   ],
+   "text": "a small lost thing lying on the beach: one old round brass pocket watch with a white dial, simple marks without numbers, short chain."
+  },
+  "f_schluessel": {
+   "art": "ding",
+   "malen": [
+    640,
+    640
+   ],
+   "ziel": [
+    22,
+    14
+   ],
+   "text": "a small lost thing lying on the beach: one big old golden key lying horizontally."
+  },
+  "f_ente": {
+   "art": "ding",
+   "malen": [
+    640,
+    640
+   ],
+   "ziel": [
+    20,
+    18
+   ],
+   "text": "a small lost thing lying on the beach: one yellow rubber bath duck."
+  },
+  "f_stern": {
+   "art": "ding",
+   "malen": [
+    640,
+    640
+   ],
+   "ziel": [
+    20,
+    18
+   ],
+   "text": "a small lost thing lying on the beach: one orange starfish."
+  },
+  "f_muschel": {
+   "art": "ding",
+   "malen": [
+    640,
+    640
+   ],
+   "ziel": [
+    20,
+    16
+   ],
+   "text": "a small lost thing lying on the beach: one pink scallop shell."
+  },
+  "f_schirm": {
+   "art": "ding",
+   "malen": [
+    640,
+    640
+   ],
+   "ziel": [
+    26,
+    20
+   ],
+   "text": "a small lost thing lying on the beach: one small open umbrella, dark red, lying tilted on its side."
+  },
+  "f_boje": {
+   "art": "ding",
+   "malen": [
+    640,
+    640
+   ],
+   "ziel": [
+    18,
+    24
+   ],
+   "text": "a small lost thing lying on the beach: one round fishing buoy, red and white, with a short rope."
+  },
+  "f_flasche": {
+   "art": "ding",
+   "malen": [
+    640,
+    640
+   ],
+   "ziel": [
+    24,
+    14
+   ],
+   "text": "a small lost thing lying on the beach: one green glass bottle lying on its side with a rolled paper inside, no writing."
+  },
+  "f_handschuh": {
+   "art": "ding",
+   "malen": [
+    640,
+    640
+   ],
+   "ziel": [
+    18,
+    18
+   ],
+   "text": "a small lost thing lying on the beach: one single blue knitted mitten."
+  }
+ }
+}

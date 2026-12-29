@@ -1,0 +1,98 @@
+{
+ "arten": {
+  "haus": {
+   "vorlage": [
+    "kuppel",
+    "stein"
+   ],
+   "vor": "The two pictures only show the art style of a video game: detailed pixel art, thin dark outline, soft shading with light from the upper left, straight front view, round golden glowing portholes, small arched doors. Do not copy their shapes. In this art style draw one completely different building with its own shape: ",
+   "nach": " It stands firmly and flat on the ground, the bottom edge is one straight horizontal line. Exactly one door: a big arched wooden door in the middle at the bottom, completely free and clearly visible, with a flat stone doorstep. Exact straight front view, no perspective. Sunny harbor village colors: sun bleached driftwood, turquoise, white, coral red, warm sand. Only this one building, whole building in frame with a margin, plain pure white background, no ground, no shadow, no people, no text, no letters."
+  }
+ },
+ "stuecke": {
+  "bootshaus": {
+   "art": "haus",
+   "malen": [
+    960,
+    832
+   ],
+   "ziel": [
+    184,
+    156
+   ],
+   "text": "a harbor house made from the wide stern of an old wooden sailing ship standing upright: rounded hull planks in turquoise and brown, a row of ornate stern windows with warm light under a curved wooden railing, two ship lanterns, a small anchor at the wall. Wide building, wider than tall."
+  },
+  "kraemer": {
+   "art": "haus",
+   "malen": [
+    960,
+    832
+   ],
+   "ziel": [
+    184,
+    156
+   ],
+   "text": "a cheerful little shop built from many stacked wooden sea crates and barrels, roof made of fishing nets with colorful floats over a striped coral red and white cloth, open shelves full of found things, a hanging scale. Wide building, wider than tall."
+  },
+  "rasthaus": {
+   "art": "haus",
+   "malen": [
+    960,
+    832
+   ],
+   "ziel": [
+    184,
+    156
+   ],
+   "text": "a friendly beach inn built from silver grey driftwood trunks, big white patched sail stretched as a roof with ropes, a red heart shaped sign above the door, two round lit windows, a hammock, glass float lamps. Wide building, wider than tall."
+  },
+  "halle_fund": {
+   "art": "haus",
+   "malen": [
+    960,
+    832
+   ],
+   "ziel": [
+    184,
+    156
+   ],
+   "text": "a proud hall made from a stranded upside down ship hull: the big curved keel is the roof with dark brown planks and white barnacles, front wall of light wood with a large round golden emblem of a compass star above the double door, tall round windows with golden light, two sea flags without symbols. Wide building, wider than tall."
+  },
+  "knopfhaus": {
+   "art": "haus",
+   "malen": [
+    960,
+    832
+   ],
+   "ziel": [
+    184,
+    156
+   ],
+   "text": "a cozy cottage whose light plaster wall is densely decorated with hundreds of big colorful buttons like a mosaic, a round roof of blue wooden shingles shaped like a huge flat button with four holes, two round lit windows. Wide building, wider than tall."
+  },
+  "fundbuero": {
+   "art": "haus",
+   "malen": [
+    960,
+    832
+   ],
+   "ziel": [
+    184,
+    156
+   ],
+   "text": "a funny lost property office built from many stacked old travel suitcases and trunks in brown, red, green and blue with leather straps and brass corners, a roof made of a huge open umbrella in dark green, a small brass bell beside the door, two lit windows. Wide building, wider than tall."
+  },
+  "haus_ilva": {
+   "art": "haus",
+   "malen": [
+    960,
+    832
+   ],
+   "ziel": [
+    184,
+    156
+   ],
+   "text": "a researcher's hut on a cliff built from driftwood planks, crooked roof of old boat boards, a big brass telescope sticking out of the roof window, many small paper notes pinned on the wall fluttering in the wind without any writing, a wind vane, one round lit window left and one right. Wide building, wider than tall."
+  }
+ }
+}

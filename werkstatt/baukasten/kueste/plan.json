@@ -1,0 +1,138 @@
+{
+ "sand": true,
+ "dateien": {
+  "palme_k": "palme_k.png",
+  "palme_m": "palme_m.png",
+  "palme_g": "palme_g.png",
+  "kiefer_k": "kiefer_k.png",
+  "kiefer_m": "kiefer_m.png",
+  "kiefer_g": "kiefer_g.png",
+  "klippe_k": "klippe_k.png",
+  "klippe_m": "klippe_m.png",
+  "klippe_g": "klippe_g.png",
+  "klippe2_k": "klippe2_k.png",
+  "klippe2_m": "klippe2_m.png",
+  "klippe2_g": "klippe2_g.png",
+  "strandbusch_k": "strandbusch_k.png",
+  "strandbusch_m": "strandbusch_m.png",
+  "strandbusch_g": "strandbusch_g.png",
+  "busch": "busch.png",
+  "busch2": "busch2.png",
+  "fels1": "fels1.png",
+  "fels2": "fels2.png",
+  "stumpf": "stumpf.png",
+  "schild": "schild.png",
+  "bank": "bank.png",
+  "steinlaterne": "steinlaterne.png",
+  "kiste": "kiste.png",
+  "brunnen": "brunnen.png",
+  "hoch": "hoch.png",
+  "halme1": "halme1.png",
+  "halme2": "halme2.png",
+  "strandflieder": "strandflieder.png",
+  "gras": "gras.png",
+  "gras2": "gras2.png",
+  "weg": "weg.png",
+  "platz": "platz.png",
+  "planken": "planken.png",
+  "bootshaus": "../../haeuser/fundhafen/bootshaus.png",
+  "kraemer": "../../haeuser/fundhafen/kraemer.png",
+  "rasthaus": "../../haeuser/fundhafen/rasthaus.png",
+  "halle_fund": "../../haeuser/fundhafen/halle_fund.png",
+  "knopfhaus": "../../haeuser/fundhafen/knopfhaus.png",
+  "fundbuero": "../../haeuser/fundhafen/fundbuero.png",
+  "haus_ilva": "../../haeuser/fundhafen/haus_ilva.png",
+  "f_uhr": "f_uhr.png",
+  "f_schluessel": "f_schluessel.png",
+  "f_ente": "f_ente.png",
+  "f_stern": "f_stern.png",
+  "f_muschel": "f_muschel.png",
+  "f_schirm": "f_schirm.png",
+  "f_boje": "f_boje.png",
+  "f_flasche": "f_flasche.png",
+  "f_handschuh": "f_handschuh.png"
+ },
+ "baum": [
+  "palme",
+  "klippe",
+  "kiefer",
+  "strandbusch",
+  "klippe2",
+  "kiefer",
+  "palme",
+  "klippe"
+ ],
+ "busch": [
+  "busch",
+  "busch2"
+ ],
+ "hoch": "hoch",
+ "streuen": [
+  "f_stern",
+  "f_muschel",
+  "strandflieder",
+  "f_uhr",
+  "f_schluessel",
+  "f_ente",
+  "halme1",
+  "f_schirm",
+  "f_boje",
+  "f_flasche",
+  "f_stern",
+  "f_muschel",
+  "f_handschuh",
+  "strandflieder"
+ ],
+ "streu": 0.055,
+ "halme": [
+  "halme1",
+  "halme2",
+  "halme1"
+ ],
+ "fuss": [
+  "halme1",
+  "halme2",
+  "strandflieder"
+ ],
+ "ecke": [
+  "busch2",
+  "busch"
+ ],
+ "ding": {
+  "fels": [
+   "fels1",
+   "fels2"
+  ],
+  "stumpf": [
+   "stumpf"
+  ],
+  "schild": [
+   "schild"
+  ],
+  "bank": [
+   "bank"
+  ],
+  "steinlaterne": [
+   "steinlaterne"
+  ],
+  "kiste": [
+   "kiste"
+  ],
+  "brunnen": [
+   "brunnen"
+  ]
+ },
+ "haus": {
+  "Fundhafen": {
+   "heim0": "bootshaus",
+   "kram6": "kraemer",
+   "rast9": "rasthaus",
+   "halle7": "halle_fund",
+   "heim5": "knopfhaus",
+   "heim3": "fundbuero"
+  },
+  "Kritzklippe": {
+   "*": "haus_ilva"
+  }
+ }
+}

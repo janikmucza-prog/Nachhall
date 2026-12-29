@@ -11,6 +11,13 @@
    "vorlage": [],
    "vor": "",
    "nach": ""
+  },
+  "flaeche": {
+   "vorlage": [
+    "wurzel"
+   ],
+   "vor": "The picture only shows the art style: detailed hand made pixel art with rich shading. Do not copy its content. In this art style draw a ground texture for a top-down adventure game, camera looks exactly straight down. ",
+   "nach": " The texture fills the whole picture evenly from edge to edge, same density everywhere, no border, no vignette, no objects, no plants larger than a few centimeters, no text."
   }
  },
  "stuecke": {
@@ -217,6 +224,90 @@
     192
    ],
    "text": "Dark still swamp water: deep teal blue water surface with very soft slightly lighter ripples and a few tiny duckweed leaves, very calm, low contrast. Pixel art texture for a top-down video game, seen exactly from above, fills the whole picture from edge to edge evenly, soft even light, no border, no objects, no shadows, no text."
+  },
+  "moos": {
+   "art": "flaeche",
+   "malen": [
+    768,
+    768
+   ],
+   "ziel": [
+    192,
+    192
+   ],
+   "text": "Soft misty moor ground: dense cushions of peat moss in dark green, olive and a little rust red, tiny heather sprigs, small wet gaps between the cushions."
+  },
+  "torfpfad": {
+   "art": "flaeche",
+   "malen": [
+    768,
+    768
+   ],
+   "ziel": [
+    192,
+    192
+   ],
+   "text": "Old moor trail: dark brown damp peat earth with many flat rounded grey stones of different sizes pressed in evenly everywhere, tiny pebbles, small moss patches, short dry stalks, soft light and shadow around each stone. No wood, no planks."
+  },
+  "halme1": {
+   "art": "ding",
+   "malen": [
+    768,
+    448
+   ],
+   "ziel": [
+    28,
+    15
+   ],
+   "text": "a very low wide tuft of short dry reed and moor grass in olive and straw yellow, wide and flat, for the edge of a path."
+  },
+  "halme2": {
+   "art": "ding",
+   "malen": [
+    768,
+    512
+   ],
+   "ziel": [
+    30,
+    17
+   ],
+   "text": "a very low wide cushion of green peat moss with a few thin grass blades and two small round grey pebbles, wide and flat."
+  },
+  "wollgras": {
+   "art": "ding",
+   "malen": [
+    704,
+    704
+   ],
+   "ziel": [
+    26,
+    28
+   ],
+   "text": "a small tuft of cotton grass, five thin stems with white fluffy cotton tops."
+  },
+  "sumpffarn": {
+   "art": "ding",
+   "malen": [
+    768,
+    576
+   ],
+   "ziel": [
+    30,
+    20
+   ],
+   "text": "a low flat dark green marsh fern with curled fronds, wide."
+  },
+  "heide": {
+   "art": "ding",
+   "malen": [
+    704,
+    512
+   ],
+   "ziel": [
+    28,
+    18
+   ],
+   "text": "a low small cushion of violet blooming moor heather."
   }
  }
 }

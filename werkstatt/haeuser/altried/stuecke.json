@@ -1,0 +1,26 @@
+{
+ "arten": {
+  "haus": {
+   "vorlage": [
+    "kuppel",
+    "stein"
+   ],
+   "vor": "The two pictures only show the art style of a video game: detailed pixel art, thin dark outline, soft shading with light from the upper left, straight front view, round golden glowing portholes, small arched doors. Do not copy their shapes. In this art style draw one completely different building with its own shape: ",
+   "nach": " The lower edge of the house stands in still dark water, the bottom edge is one straight horizontal line. Exactly one door: a big arched wooden door in the middle at the bottom, completely free and clearly visible, with a flat stone doorstep. Exact straight front view, no perspective. Quiet misty moor colors: weathered grey brown wood, slate blue, moss green, warm yellow light. Only this one building, whole building in frame with a margin, plain pure white background, no ground, no shadow, no people, no text, no letters."
+  }
+ },
+ "stuecke": {
+  "alte_schule": {
+   "art": "haus",
+   "malen": [
+    960,
+    832
+   ],
+   "ziel": [
+    184,
+    160
+   ],
+   "text": "an old half sunken village school house in a flooded moor, slightly leaning to one side, weathered grey brown timber walls overgrown with green algae and moss up to the windows, crooked slate blue shingle roof with a small bell turret in the middle holding a little brass bell, four tall old windows with a faint warm light, a broken gutter, water plants at the foot. Wide building, wider than tall."
+  }
+ }
+}

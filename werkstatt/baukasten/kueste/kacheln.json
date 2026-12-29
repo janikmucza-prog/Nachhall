@@ -1,0 +1,46 @@
+{
+ "gras": {
+  "datei": "roh/sand_1.png",
+  "groesse": 192,
+  "ruhe": 0.8,
+  "farben": 28,
+  "ton": [
+   232,
+   206,
+   150
+  ]
+ },
+ "gras2": {
+  "datei": "roh/duene_1.png",
+  "groesse": 176,
+  "ruhe": 0.8,
+  "farben": 28,
+  "ton": [
+   216,
+   202,
+   152
+  ]
+ },
+ "weg": {
+  "datei": "roh/strandweg_1.png",
+  "groesse": 192,
+  "ruhe": 0.6,
+  "farben": 32,
+  "ton": [
+   190,
+   158,
+   116
+  ]
+ },
+ "platz": {
+  "datei": "roh/pflaster_2.png",
+  "groesse": 192,
+  "ruhe": 0.85,
+  "farben": 32,
+  "ton": [
+   198,
+   194,
+   182
+  ]
+ }
+}

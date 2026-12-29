@@ -1,0 +1,258 @@
+{
+ "palme_k": {
+  "stueck": "palme",
+  "datei": "roh/palme_1.png",
+  "farben": 40,
+  "ziel": [
+   56,
+   60
+  ]
+ },
+ "palme_m": {
+  "stueck": "palme",
+  "datei": "roh/palme_1.png",
+  "farben": 40,
+  "ziel": [
+   76,
+   88
+  ]
+ },
+ "palme_g": {
+  "stueck": "palme",
+  "datei": "roh/palme_1.png",
+  "farben": 40,
+  "ziel": [
+   94,
+   112
+  ]
+ },
+ "kiefer_k": {
+  "stueck": "kiefer",
+  "datei": "roh/kiefer_2.png",
+  "farben": 40,
+  "ziel": [
+   56,
+   60
+  ],
+  "ton": [
+   0.84,
+   1.06,
+   0.96
+  ]
+ },
+ "kiefer_m": {
+  "stueck": "kiefer",
+  "datei": "roh/kiefer_2.png",
+  "farben": 40,
+  "ziel": [
+   76,
+   88
+  ],
+  "ton": [
+   0.84,
+   1.06,
+   0.96
+  ]
+ },
+ "kiefer_g": {
+  "stueck": "kiefer",
+  "datei": "roh/kiefer_2.png",
+  "farben": 40,
+  "ziel": [
+   94,
+   112
+  ],
+  "ton": [
+   0.84,
+   1.06,
+   0.96
+  ]
+ },
+ "klippe_k": {
+  "stueck": "klippe",
+  "datei": "roh/klippe_11.png",
+  "farben": 40,
+  "ziel": [
+   56,
+   60
+  ]
+ },
+ "klippe_m": {
+  "stueck": "klippe",
+  "datei": "roh/klippe_11.png",
+  "farben": 40,
+  "ziel": [
+   76,
+   88
+  ]
+ },
+ "klippe_g": {
+  "stueck": "klippe",
+  "datei": "roh/klippe_11.png",
+  "farben": 40,
+  "ziel": [
+   94,
+   112
+  ]
+ },
+ "klippe2_k": {
+  "stueck": "klippe2",
+  "datei": "roh/klippe2_12.png",
+  "farben": 40,
+  "ziel": [
+   56,
+   60
+  ]
+ },
+ "klippe2_m": {
+  "stueck": "klippe2",
+  "datei": "roh/klippe2_12.png",
+  "farben": 40,
+  "ziel": [
+   76,
+   88
+  ]
+ },
+ "klippe2_g": {
+  "stueck": "klippe2",
+  "datei": "roh/klippe2_12.png",
+  "farben": 40,
+  "ziel": [
+   94,
+   112
+  ]
+ },
+ "strandbusch_k": {
+  "stueck": "strandbusch",
+  "datei": "roh/strandbusch_1.png",
+  "farben": 40,
+  "ziel": [
+   56,
+   60
+  ]
+ },
+ "strandbusch_m": {
+  "stueck": "strandbusch",
+  "datei": "roh/strandbusch_1.png",
+  "farben": 40,
+  "ziel": [
+   76,
+   88
+  ]
+ },
+ "strandbusch_g": {
+  "stueck": "strandbusch",
+  "datei": "roh/strandbusch_1.png",
+  "farben": 40,
+  "ziel": [
+   94,
+   112
+  ]
+ },
+ "busch": {
+  "datei": "roh/busch_1.png",
+  "farben": 28
+ },
+ "busch2": {
+  "datei": "roh/busch2_1.png",
+  "farben": 28
+ },
+ "fels1": {
+  "datei": "roh/fels1_1.png",
+  "farben": 28
+ },
+ "fels2": {
+  "datei": "roh/fels2_1.png",
+  "farben": 28
+ },
+ "stumpf": {
+  "datei": "roh/stumpf_14.png",
+  "farben": 28
+ },
+ "schild": {
+  "datei": "roh/schild_2.png",
+  "farben": 28
+ },
+ "bank": {
+  "datei": "roh/bank_1.png",
+  "farben": 28
+ },
+ "steinlaterne": {
+  "datei": "roh/steinlaterne_1.png",
+  "farben": 28
+ },
+ "kiste": {
+  "datei": "roh/kiste_1.png",
+  "farben": 28
+ },
+ "brunnen": {
+  "datei": "roh/brunnen_2.png",
+  "farben": 28
+ },
+ "hoch": {
+  "datei": "roh/hoch_2.png",
+  "farben": 28,
+  "ton": [
+   1.25,
+   1.2,
+   0.8
+  ]
+ },
+ "halme1": {
+  "datei": "roh/halme1_2.png",
+  "farben": 28
+ },
+ "halme2": {
+  "datei": "roh/halme2_1.png",
+  "farben": 28
+ },
+ "strandflieder": {
+  "datei": "roh/strandflieder_2.png",
+  "farben": 28
+ },
+ "f_uhr": {
+  "datei": "roh/f_uhr_1.png",
+  "farben": 14,
+  "loch": false
+ },
+ "f_schluessel": {
+  "datei": "roh/f_schluessel_1.png",
+  "farben": 14,
+  "loch": false
+ },
+ "f_ente": {
+  "datei": "roh/f_ente_1.png",
+  "farben": 14,
+  "loch": false
+ },
+ "f_stern": {
+  "datei": "roh/f_stern_2.png",
+  "farben": 14,
+  "loch": false
+ },
+ "f_muschel": {
+  "datei": "roh/f_muschel_2.png",
+  "farben": 14,
+  "loch": false
+ },
+ "f_schirm": {
+  "datei": "roh/f_schirm_1.png",
+  "farben": 14,
+  "loch": false
+ },
+ "f_boje": {
+  "datei": "roh/f_boje_2.png",
+  "farben": 14,
+  "loch": false
+ },
+ "f_flasche": {
+  "datei": "roh/f_flasche_2.png",
+  "farben": 14,
+  "loch": false
+ },
+ "f_handschuh": {
+  "datei": "roh/f_handschuh_2.png",
+  "farben": 14,
+  "loch": false
+ }
+}

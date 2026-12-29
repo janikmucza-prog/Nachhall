@@ -15,5 +15,7 @@ for n in sys.argv[2:] or list(json.load(open(O+'/wahl.json'))):
             ring=nd.binary_dilation(m,iterations=max(2,round(2.5*s)))&~nd.binary_dilation(m,iterations=1)&(a[...,3]>0)
             if ring.any() and hell[ring].mean()>150: continue
             a[m]=0;z+=1
+        # Bodenstrich: wo ueber den untersten Zeilen nichts steht, ragt nur eine Linie heraus
+        o=a[...,3]>0;H=a.shape[0];d=max(3,round(9*s));frei=~o[H-d-round(6*s):H-d].any(0);a[H-d:][:,frei]=0
         Image.fromarray(a.astype(np.uint8)).save(f)
     print(n,z,end='; ')

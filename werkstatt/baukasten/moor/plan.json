@@ -26,7 +26,14 @@
   "baum4_k": "baum4_k.png",
   "baum4_m": "baum4_m.png",
   "baum4_g": "baum4_g.png",
-  "planken": "planken.png"
+  "planken": "planken.png",
+  "halme1": "halme1.png",
+  "halme2": "halme2.png",
+  "wollgras": "wollgras.png",
+  "sumpffarn": "sumpffarn.png",
+  "heide": "heide.png",
+  "gras2": "gras2.png",
+  "alte_schule": "../../haeuser/altried/alte_schule.png"
  },
  "baum": [
   "baum1",
@@ -42,9 +49,13 @@
  ],
  "hoch": "hoch",
  "streuen": [
-  "pilze"
+  "pilze",
+  "wollgras",
+  "wollgras",
+  "heide",
+  "sumpffarn"
  ],
- "streu": 0.02,
+ "streu": 0.05,
  "ding": {
   "fels": [
    "fels1",
@@ -71,5 +82,24 @@
   "stand": [
    "marktstand"
   ]
+ },
+ "halme": [
+  "halme1",
+  "halme1",
+  "halme2",
+  "sumpffarn"
+ ],
+ "fuss": [
+  "halme1",
+  "sumpffarn"
+ ],
+ "ecke": [
+  "wollgras",
+  "sumpffarn"
+ ],
+ "haus": {
+  "Altried": {
+   "*": "alte_schule"
+  }
  }
 }

@@ -1,0 +1,37 @@
+{
+ "bootshaus": {
+  "datei": "roh/bootshaus_1.png",
+  "farben": 80,
+  "loch": false
+ },
+ "kraemer": {
+  "datei": "roh/kraemer_1.png",
+  "farben": 80,
+  "loch": false
+ },
+ "rasthaus": {
+  "datei": "roh/rasthaus_3.png",
+  "farben": 80,
+  "loch": false
+ },
+ "halle_fund": {
+  "datei": "roh/halle_fund_1.png",
+  "farben": 80,
+  "loch": false
+ },
+ "knopfhaus": {
+  "datei": "roh/knopfhaus_3.png",
+  "farben": 80,
+  "loch": false
+ },
+ "fundbuero": {
+  "datei": "roh/fundbuero_3.png",
+  "farben": 80,
+  "loch": false
+ },
+ "haus_ilva": {
+  "datei": "roh/haus_ilva_3.png",
+  "farben": 80,
+  "loch": false
+ }
+}

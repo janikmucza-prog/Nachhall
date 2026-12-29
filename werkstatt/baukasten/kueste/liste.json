@@ -1,0 +1,427 @@
+[
+ {
+  "name": "palme_k",
+  "datei": "palme_k.png",
+  "gross": "gross/palme_k.png",
+  "breite": 52,
+  "hoehe": 60,
+  "fuss": [
+   26,
+   59
+  ]
+ },
+ {
+  "name": "palme_m",
+  "datei": "palme_m.png",
+  "gross": "gross/palme_m.png",
+  "breite": 75,
+  "hoehe": 88,
+  "fuss": [
+   37,
+   87
+  ]
+ },
+ {
+  "name": "palme_g",
+  "datei": "palme_g.png",
+  "gross": "gross/palme_g.png",
+  "breite": 94,
+  "hoehe": 110,
+  "fuss": [
+   47,
+   109
+  ]
+ },
+ {
+  "name": "kiefer_k",
+  "datei": "kiefer_k.png",
+  "gross": "gross/kiefer_k.png",
+  "breite": 56,
+  "hoehe": 57,
+  "fuss": [
+   28,
+   56
+  ]
+ },
+ {
+  "name": "kiefer_m",
+  "datei": "kiefer_m.png",
+  "gross": "gross/kiefer_m.png",
+  "breite": 76,
+  "hoehe": 77,
+  "fuss": [
+   38,
+   76
+  ]
+ },
+ {
+  "name": "kiefer_g",
+  "datei": "kiefer_g.png",
+  "gross": "gross/kiefer_g.png",
+  "breite": 94,
+  "hoehe": 95,
+  "fuss": [
+   47,
+   94
+  ]
+ },
+ {
+  "name": "klippe_k",
+  "datei": "klippe_k.png",
+  "gross": "gross/klippe_k.png",
+  "breite": 52,
+  "hoehe": 60,
+  "fuss": [
+   26,
+   59
+  ]
+ },
+ {
+  "name": "klippe_m",
+  "datei": "klippe_m.png",
+  "gross": "gross/klippe_m.png",
+  "breite": 76,
+  "hoehe": 87,
+  "fuss": [
+   38,
+   86
+  ]
+ },
+ {
+  "name": "klippe_g",
+  "datei": "klippe_g.png",
+  "gross": "gross/klippe_g.png",
+  "breite": 94,
+  "hoehe": 108,
+  "fuss": [
+   47,
+   107
+  ]
+ },
+ {
+  "name": "klippe2_k",
+  "datei": "klippe2_k.png",
+  "gross": "gross/klippe2_k.png",
+  "breite": 56,
+  "hoehe": 49,
+  "fuss": [
+   28,
+   48
+  ]
+ },
+ {
+  "name": "klippe2_m",
+  "datei": "klippe2_m.png",
+  "gross": "gross/klippe2_m.png",
+  "breite": 76,
+  "hoehe": 67,
+  "fuss": [
+   38,
+   66
+  ]
+ },
+ {
+  "name": "klippe2_g",
+  "datei": "klippe2_g.png",
+  "gross": "gross/klippe2_g.png",
+  "breite": 94,
+  "hoehe": 83,
+  "fuss": [
+   47,
+   82
+  ]
+ },
+ {
+  "name": "strandbusch_k",
+  "datei": "strandbusch_k.png",
+  "gross": "gross/strandbusch_k.png",
+  "breite": 56,
+  "hoehe": 55,
+  "fuss": [
+   28,
+   54
+  ]
+ },
+ {
+  "name": "strandbusch_m",
+  "datei": "strandbusch_m.png",
+  "gross": "gross/strandbusch_m.png",
+  "breite": 76,
+  "hoehe": 74,
+  "fuss": [
+   38,
+   73
+  ]
+ },
+ {
+  "name": "strandbusch_g",
+  "datei": "strandbusch_g.png",
+  "gross": "gross/strandbusch_g.png",
+  "breite": 94,
+  "hoehe": 92,
+  "fuss": [
+   47,
+   91
+  ]
+ },
+ {
+  "name": "busch",
+  "datei": "busch.png",
+  "gross": "gross/busch.png",
+  "breite": 22,
+  "hoehe": 30,
+  "fuss": [
+   11,
+   29
+  ]
+ },
+ {
+  "name": "busch2",
+  "datei": "busch2.png",
+  "gross": "gross/busch2.png",
+  "breite": 36,
+  "hoehe": 30,
+  "fuss": [
+   18,
+   29
+  ]
+ },
+ {
+  "name": "fels1",
+  "datei": "fels1.png",
+  "gross": "gross/fels1.png",
+  "breite": 38,
+  "hoehe": 26,
+  "fuss": [
+   19,
+   25
+  ]
+ },
+ {
+  "name": "fels2",
+  "datei": "fels2.png",
+  "gross": "gross/fels2.png",
+  "breite": 38,
+  "hoehe": 26,
+  "fuss": [
+   19,
+   25
+  ]
+ },
+ {
+  "name": "stumpf",
+  "datei": "stumpf.png",
+  "gross": "gross/stumpf.png",
+  "breite": 40,
+  "hoehe": 13,
+  "fuss": [
+   20,
+   12
+  ]
+ },
+ {
+  "name": "schild",
+  "datei": "schild.png",
+  "gross": "gross/schild.png",
+  "breite": 30,
+  "hoehe": 36,
+  "fuss": [
+   15,
+   35
+  ]
+ },
+ {
+  "name": "bank",
+  "datei": "bank.png",
+  "gross": "gross/bank.png",
+  "breite": 46,
+  "hoehe": 32,
+  "fuss": [
+   23,
+   31
+  ]
+ },
+ {
+  "name": "steinlaterne",
+  "datei": "steinlaterne.png",
+  "gross": "gross/steinlaterne.png",
+  "breite": 30,
+  "hoehe": 35,
+  "fuss": [
+   15,
+   34
+  ],
+  "licht": [
+   [
+    15,
+    14,
+    4
+   ]
+  ]
+ },
+ {
+  "name": "kiste",
+  "datei": "kiste.png",
+  "gross": "gross/kiste.png",
+  "breite": 36,
+  "hoehe": 34,
+  "fuss": [
+   18,
+   33
+  ]
+ },
+ {
+  "name": "brunnen",
+  "datei": "brunnen.png",
+  "gross": "gross/brunnen.png",
+  "breite": 51,
+  "hoehe": 60,
+  "fuss": [
+   25,
+   59
+  ]
+ },
+ {
+  "name": "hoch",
+  "datei": "hoch.png",
+  "gross": "gross/hoch.png",
+  "breite": 40,
+  "hoehe": 35,
+  "fuss": [
+   20,
+   34
+  ]
+ },
+ {
+  "name": "halme1",
+  "datei": "halme1.png",
+  "gross": "gross/halme1.png",
+  "breite": 20,
+  "hoehe": 14,
+  "fuss": [
+   10,
+   13
+  ]
+ },
+ {
+  "name": "halme2",
+  "datei": "halme2.png",
+  "gross": "gross/halme2.png",
+  "breite": 24,
+  "hoehe": 15,
+  "fuss": [
+   12,
+   14
+  ]
+ },
+ {
+  "name": "strandflieder",
+  "datei": "strandflieder.png",
+  "gross": "gross/strandflieder.png",
+  "breite": 11,
+  "hoehe": 22,
+  "fuss": [
+   5,
+   21
+  ]
+ },
+ {
+  "name": "f_uhr",
+  "datei": "f_uhr.png",
+  "gross": "gross/f_uhr.png",
+  "breite": 15,
+  "hoehe": 20,
+  "fuss": [
+   7,
+   19
+  ]
+ },
+ {
+  "name": "f_schluessel",
+  "datei": "f_schluessel.png",
+  "gross": "gross/f_schluessel.png",
+  "breite": 22,
+  "hoehe": 9,
+  "fuss": [
+   11,
+   8
+  ]
+ },
+ {
+  "name": "f_ente",
+  "datei": "f_ente.png",
+  "gross": "gross/f_ente.png",
+  "breite": 19,
+  "hoehe": 18,
+  "fuss": [
+   9,
+   17
+  ]
+ },
+ {
+  "name": "f_stern",
+  "datei": "f_stern.png",
+  "gross": "gross/f_stern.png",
+  "breite": 20,
+  "hoehe": 18,
+  "fuss": [
+   10,
+   17
+  ]
+ },
+ {
+  "name": "f_muschel",
+  "datei": "f_muschel.png",
+  "gross": "gross/f_muschel.png",
+  "breite": 18,
+  "hoehe": 16,
+  "fuss": [
+   9,
+   15
+  ]
+ },
+ {
+  "name": "f_schirm",
+  "datei": "f_schirm.png",
+  "gross": "gross/f_schirm.png",
+  "breite": 21,
+  "hoehe": 20,
+  "fuss": [
+   10,
+   19
+  ]
+ },
+ {
+  "name": "f_boje",
+  "datei": "f_boje.png",
+  "gross": "gross/f_boje.png",
+  "breite": 17,
+  "hoehe": 24,
+  "fuss": [
+   8,
+   23
+  ]
+ },
+ {
+  "name": "f_flasche",
+  "datei": "f_flasche.png",
+  "gross": "gross/f_flasche.png",
+  "breite": 24,
+  "hoehe": 9,
+  "fuss": [
+   12,
+   8
+  ]
+ },
+ {
+  "name": "f_handschuh",
+  "datei": "f_handschuh.png",
+  "gross": "gross/f_handschuh.png",
+  "breite": 15,
+  "hoehe": 18,
+  "fuss": [
+   7,
+   17
+  ]
+ }
+]
