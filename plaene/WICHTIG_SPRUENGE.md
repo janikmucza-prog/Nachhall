@@ -1,0 +1,3 @@
+# Für den Umbau auf Vollbild beachten
+- Wendelstein: Drei Stockwerke liegen auf einer Karte untereinander oder nebeneinander, beim Weg im Norden (Zeile 5) springt die Figur unbemerkt um 24 Felder. Gleich aussehen muss das nur im heutigen Ausschnitt (bis Zeile 11). Hochkant sieht man weiter, dann fällt der Sprung auf. Also Ausschnitt dort begrenzen (gemalte Umgebung oder Wolken darüber) oder eine kurze Wolkenblende.
+- Genauso alle anderen Karten suchen, die unbemerkt versetzen, Schleifen haben oder Dinge erst außerhalb des alten Ausschnitts umbauen (Irrwald, Spiegelräume, Treppenrätsel, Verfolger, Wesen, die am Bildrand entstehen).
