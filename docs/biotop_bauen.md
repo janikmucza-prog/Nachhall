@@ -72,6 +72,7 @@ Unterblau ist ein Biotop ohne Land. Die drei Köpfe `js/05m_unterblau.js`, `js/0
 | `js/05m_*.js` | Karten. Jede entsteht mit `meerKarte(kennung, {...})` |
 | `js/08q_tauchen.js` | `TAUCHEN`: Abstieg, Blase, Blau, Licht, Klang, Lieder und alle Regeln |
 | `js/08q_unterblau.js` | `UBMAL`: Boden, Riff, Korallen, Tang, Fische, Kampfplätze, Meer um die Räume |
+| `js/08t_unterblau.js` | `UBLAND`: die gemalten Bilder für sechs Karten, siehe unten |
 | `js/08q_meerkarte.js` | Orte und Wege auf der gemalten Karte |
 
 - **Eine neue Karte im Freien** ist `meerKarte` mit `#`, `:`, `=` und `,`. Riff, Kante, Bewuchs und Seegras malt `UBMAL.teile` von selbst. Eigen wird sie mit `UBMAL.karte[id] = { wahl, dinge, boden, leben }`. Muster ist das Buntriff.
@@ -80,3 +81,13 @@ Unterblau ist ein Biotop ohne Land. Die drei Köpfe `js/05m_unterblau.js`, `js/0
 - **Ein neuer Weg nach oben** ist eine Zeile in `TAUCHEN.stellen` und eine in `WEG_STEGE`.
 - **Trockene Räume** haben `trocken: true`, dann gibt es keine Blase, kein Blau und keinen dumpfen Klang.
 - **Prüfen:** `python3 tools/schnelltest.py TA X MA`.
+
+### Gemalt oder gezeichnet
+
+Buntriff, Wogenwiese, Tangwald, Kopfüber (außen), Schummergraben und Atemgrund sind gemalt. Alles andere unter Wasser ist gezeichnet.
+
+- **Bilder:** drei Bögen unter `grafik/land/unterblau/` (`teile`, `boden`, `kampf`). `python3 tools/unterblaubogen.py WERKSTATT` packt sie aus der Werkstatt neu und schreibt das Verzeichnis zwischen `BOGEN ANFANG` und `BOGEN ENDE` in `js/08t_unterblau.js`.
+- **Laden:** `UBLAND` holt die Bögen, sobald man eine Karte mit Tauchstelle betritt (`UBLAND.nah`). Eine neue Tauchstelle gehört dort hinein. Fehlt etwas, gilt die Zeichnung, und nichts springt um, solange man die Karte ansieht.
+- **Austauschen:** Jede Malfunktion in `js/08q_unterblau.js` fragt `UBMAL.maler()`. Der Kopf dieser Datei sagt, welche Namen es gibt. Wer eine weitere Karte malen will, trägt sie in `UBLAND.karten` ein und gibt ihr einen Eintrag in `M.wahl`.
+- **Farben:** Korallen, Tang und Gras liegen grau im Bogen und bekommen ihre Farbe im Spiel aus `FARB`. So passen sie zum Wasser jeder Karte.
+- **Prüfen:** `python3 tools/schnelltest.py UG`.
