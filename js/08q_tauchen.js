@@ -78,7 +78,7 @@ function fleckBild() {
   X.globalAlpha = 1; return c;
 }
 // Steigblasen: eine Säule, die nie aufhört, aus einer runden Muschel am Boden
-const steigMuschel = () => stoff('ub_steigmuschel', () => {
+const steigMuschel = () => UBMAL.stoff('ub_steigmuschel', () => {
   const { Blatt, P3 } = window.AR_PRUEFUNG.MALZEUG, b = new Blatt(84, 48), M = P3('#5c3a64', '#8c5a8c', '#c088ac', '#e8b8c4', '#fae0d8', '#fffaf0'), I = P3('#1c5c88', '#2c8cb4', '#5cc4d8', '#a8ecec', '#f0ffff');
   b.schatten(43, 38, 40, 9, 0.4);
   b.form(4, 6, 80, 44, (x, y) => { const a = (x + 0.5 - 42) / 37, q = (y + 0.5 - 27) / 15, d = Math.hypot(a, q), w = Math.atan2(q, a), r = 1 + 0.05 * Math.cos(w * 14); if (d > r) return null; return tonVon(M, 0.62 - q * 0.2 - a * 0.1 + Math.cos(w * 14) * 0.13 * Math.min(1, d * 1.4) - (d > r - 0.07 ? 0.22 : 0), x, y, 0.5); });
