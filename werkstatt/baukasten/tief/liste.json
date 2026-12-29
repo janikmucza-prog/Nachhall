@@ -275,6 +275,28 @@
   ]
  },
  {
+  "name": "p_gras",
+  "datei": "p_gras.png",
+  "gross": "gross/p_gras.png",
+  "breite": 37,
+  "hoehe": 38,
+  "fuss": [
+   18,
+   37
+  ]
+ },
+ {
+  "name": "p_gras2",
+  "datei": "p_gras2.png",
+  "gross": "gross/p_gras2.png",
+  "breite": 42,
+  "hoehe": 35,
+  "fuss": [
+   21,
+   34
+  ]
+ },
+ {
   "name": "k_blau",
   "datei": "k_blau.png",
   "gross": "gross/k_blau.png",
@@ -327,6 +349,17 @@
   "fuss": [
    29,
    73
+  ]
+ },
+ {
+  "name": "k_mund",
+  "datei": "k_mund.png",
+  "gross": "gross/k_mund.png",
+  "breite": 62,
+  "hoehe": 60,
+  "fuss": [
+   31,
+   59
   ]
  },
  {
@@ -396,36 +429,311 @@
   ]
  },
  {
-  "name": "p_gras",
-  "datei": "p_gras.png",
-  "gross": "gross/p_gras.png",
-  "breite": 37,
-  "hoehe": 38,
+  "name": "u_boot",
+  "datei": "u_boot.png",
+  "gross": "gross/u_boot.png",
+  "breite": 84,
+  "hoehe": 39,
   "fuss": [
-   18,
-   37
+   42,
+   38
   ]
  },
  {
-  "name": "p_gras2",
-  "datei": "p_gras2.png",
-  "gross": "gross/p_gras2.png",
-  "breite": 42,
-  "hoehe": 35,
+  "name": "u_angel",
+  "datei": "u_angel.png",
+  "gross": "gross/u_angel.png",
+  "breite": 66,
+  "hoehe": 62,
   "fuss": [
-   21,
-   34
+   33,
+   61
   ]
  },
  {
-  "name": "k_mund",
-  "datei": "k_mund.png",
-  "gross": "gross/k_mund.png",
+  "name": "u_netz",
+  "datei": "u_netz.png",
+  "gross": "gross/u_netz.png",
+  "breite": 72,
+  "hoehe": 66,
+  "fuss": [
+   36,
+   65
+  ]
+ },
+ {
+  "name": "s_faehre",
+  "datei": "s_faehre.png",
+  "gross": "gross/s_faehre.png",
+  "breite": 86,
+  "hoehe": 66,
+  "fuss": [
+   43,
+   65
+  ]
+ },
+ {
+  "name": "s_fernrohr",
+  "datei": "s_fernrohr.png",
+  "gross": "gross/s_fernrohr.png",
+  "breite": 53,
+  "hoehe": 66,
+  "fuss": [
+   26,
+   65
+  ]
+ },
+ {
+  "name": "s_taucher",
+  "datei": "s_taucher.png",
+  "gross": "gross/s_taucher.png",
+  "breite": 74,
+  "hoehe": 54,
+  "fuss": [
+   37,
+   53
+  ]
+ },
+ {
+  "name": "s_ruder",
+  "datei": "s_ruder.png",
+  "gross": "gross/s_ruder.png",
+  "breite": 58,
+  "hoehe": 72,
+  "fuss": [
+   29,
+   71
+  ]
+ },
+ {
+  "name": "n_bett",
+  "datei": "n_bett.png",
+  "gross": "gross/n_bett.png",
+  "breite": 300,
+  "hoehe": 227,
+  "fuss": [
+   150,
+   226
+  ]
+ },
+ {
+  "name": "n_schuhe",
+  "datei": "n_schuhe.png",
+  "gross": "gross/n_schuhe.png",
+  "breite": 64,
+  "hoehe": 48,
+  "fuss": [
+   32,
+   47
+  ]
+ },
+ {
+  "name": "n_ohren",
+  "datei": "n_ohren.png",
+  "gross": "gross/n_ohren.png",
+  "breite": 46,
+  "hoehe": 56,
+  "fuss": [
+   23,
+   55
+  ]
+ },
+ {
+  "name": "n_kissen",
+  "datei": "n_kissen.png",
+  "gross": "gross/n_kissen.png",
+  "breite": 52,
+  "hoehe": 30,
+  "fuss": [
+   26,
+   29
+  ]
+ },
+ {
+  "name": "n_decke",
+  "datei": "n_decke.png",
+  "gross": "gross/n_decke.png",
+  "breite": 58,
+  "hoehe": 40,
+  "fuss": [
+   29,
+   39
+  ]
+ },
+ {
+  "name": "d_box",
+  "datei": "d_box.png",
+  "gross": "gross/d_box.png",
+  "breite": 54,
+  "hoehe": 82,
+  "fuss": [
+   27,
+   81
+  ]
+ },
+ {
+  "name": "d_pult",
+  "datei": "d_pult.png",
+  "gross": "gross/d_pult.png",
+  "breite": 103,
+  "hoehe": 62,
+  "fuss": [
+   51,
+   61
+  ]
+ },
+ {
+  "name": "d_saft",
+  "datei": "d_saft.png",
+  "gross": "gross/d_saft.png",
+  "breite": 59,
+  "hoehe": 62,
+  "fuss": [
+   29,
+   61
+  ]
+ },
+ {
+  "name": "d_schuhe",
+  "datei": "d_schuhe.png",
+  "gross": "gross/d_schuhe.png",
   "breite": 62,
-  "hoehe": 60,
+  "hoehe": 30,
   "fuss": [
    31,
-   59
+   29
+  ]
+ },
+ {
+  "name": "h_herz",
+  "datei": "h_herz.png",
+  "gross": "gross/h_herz.png",
+  "breite": 124,
+  "hoehe": 156,
+  "fuss": [
+   62,
+   155
+  ]
+ },
+ {
+  "name": "h_ader",
+  "datei": "h_ader.png",
+  "gross": "gross/h_ader.png",
+  "breite": 83,
+  "hoehe": 70,
+  "fuss": [
+   41,
+   69
+  ]
+ },
+ {
+  "name": "z_falter",
+  "datei": "z_falter.png",
+  "gross": "gross/z_falter.png",
+  "breite": 148,
+  "hoehe": 130,
+  "fuss": [
+   74,
+   129
+  ]
+ },
+ {
+  "name": "z_tee",
+  "datei": "z_tee.png",
+  "gross": "gross/z_tee.png",
+  "breite": 70,
+  "hoehe": 44,
+  "fuss": [
+   35,
+   43
+  ]
+ },
+ {
+  "name": "z_uhr",
+  "datei": "z_uhr.png",
+  "gross": "gross/z_uhr.png",
+  "breite": 36,
+  "hoehe": 82,
+  "fuss": [
+   18,
+   81
+  ]
+ },
+ {
+  "name": "e_ruf",
+  "datei": "e_ruf.png",
+  "gross": "gross/e_ruf.png",
+  "breite": 45,
+  "hoehe": 58,
+  "fuss": [
+   22,
+   57
+  ]
+ },
+ {
+  "name": "e_faden",
+  "datei": "e_faden.png",
+  "gross": "gross/e_faden.png",
+  "breite": 58,
+  "hoehe": 33,
+  "fuss": [
+   29,
+   32
+  ]
+ },
+ {
+  "name": "e_lager",
+  "datei": "e_lager.png",
+  "gross": "gross/e_lager.png",
+  "breite": 78,
+  "hoehe": 27,
+  "fuss": [
+   39,
+   26
+  ]
+ },
+ {
+  "name": "w_halte",
+  "datei": "w_halte.png",
+  "gross": "gross/w_halte.png",
+  "breite": 66,
+  "hoehe": 80,
+  "fuss": [
+   33,
+   79
+  ]
+ },
+ {
+  "name": "w_brief",
+  "datei": "w_brief.png",
+  "gross": "gross/w_brief.png",
+  "breite": 65,
+  "hoehe": 50,
+  "fuss": [
+   32,
+   49
+  ]
+ },
+ {
+  "name": "w_koch",
+  "datei": "w_koch.png",
+  "gross": "gross/w_koch.png",
+  "breite": 84,
+  "hoehe": 59,
+  "fuss": [
+   42,
+   58
+  ]
+ },
+ {
+  "name": "w_messen",
+  "datei": "w_messen.png",
+  "gross": "gross/w_messen.png",
+  "breite": 72,
+  "hoehe": 55,
+  "fuss": [
+   36,
+   54
   ]
  },
  {
@@ -437,6 +745,50 @@
   "fuss": [
    105,
    184
+  ]
+ },
+ {
+  "name": "u_blase",
+  "datei": "u_blase.png",
+  "gross": "gross/u_blase.png",
+  "breite": 53,
+  "hoehe": 54,
+  "fuss": [
+   26,
+   53
+  ]
+ },
+ {
+  "name": "d_kugel",
+  "datei": "d_kugel.png",
+  "gross": "gross/d_kugel.png",
+  "breite": 62,
+  "hoehe": 96,
+  "fuss": [
+   31,
+   95
+  ]
+ },
+ {
+  "name": "w_haus",
+  "datei": "w_haus.png",
+  "gross": "gross/w_haus.png",
+  "breite": 158,
+  "hoehe": 150,
+  "fuss": [
+   79,
+   149
+  ]
+ },
+ {
+  "name": "s_kahn",
+  "datei": "s_kahn.png",
+  "gross": "gross/s_kahn.png",
+  "breite": 112,
+  "hoehe": 34,
+  "fuss": [
+   56,
+   33
   ]
  }
 ]

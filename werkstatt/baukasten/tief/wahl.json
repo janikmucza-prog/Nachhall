@@ -413,5 +413,342 @@
    72,
    54
   ]
+ },
+ "u_boot": {
+  "datei": "roh/u_boot_1.png",
+  "farben": 48,
+  "loch": true,
+  "ab": 25,
+  "ziel": [
+   84,
+   50
+  ]
+ },
+ "u_angel": {
+  "datei": "roh/u_angel_1.png",
+  "farben": 48,
+  "loch": true,
+  "ab": 25,
+  "ziel": [
+   72,
+   62
+  ]
+ },
+ "u_netz": {
+  "datei": "roh/u_netz_2.png",
+  "farben": 48,
+  "loch": true,
+  "ab": 25,
+  "ziel": [
+   82,
+   66
+  ]
+ },
+ "u_blase": {
+  "datei": "roh/u_blase_2.png",
+  "farben": 48,
+  "loch": false,
+  "ab": 25,
+  "ziel": [
+   54,
+   54
+  ],
+  "ton": [
+   0.8,
+   0.88,
+   0.9
+  ]
+ },
+ "s_kahn": {
+  "datei": "roh/s_kahn_2.png",
+  "farben": 48,
+  "loch": false,
+  "ab": 25,
+  "ziel": [
+   112,
+   50
+  ],
+  "ton": [
+   1.9,
+   1.6,
+   1.8
+  ],
+  "unten": 334
+ },
+ "s_faehre": {
+  "datei": "roh/s_faehre_2.png",
+  "farben": 48,
+  "loch": true,
+  "ab": 25,
+  "ziel": [
+   86,
+   70
+  ]
+ },
+ "s_fernrohr": {
+  "datei": "roh/s_fernrohr_2.png",
+  "farben": 48,
+  "loch": true,
+  "ab": 25,
+  "ziel": [
+   58,
+   66
+  ]
+ },
+ "s_taucher": {
+  "datei": "roh/s_taucher_2.png",
+  "farben": 48,
+  "loch": false,
+  "ab": 25,
+  "ziel": [
+   74,
+   54
+  ]
+ },
+ "s_ruder": {
+  "datei": "roh/s_ruder_2.png",
+  "farben": 48,
+  "loch": true,
+  "ab": 25,
+  "ziel": [
+   66,
+   72
+  ]
+ },
+ "n_bett": {
+  "datei": "roh/n_bett_2.png",
+  "farben": 48,
+  "loch": false,
+  "ab": 25,
+  "ziel": [
+   300,
+   232
+  ]
+ },
+ "n_schuhe": {
+  "datei": "roh/n_schuhe_2.png",
+  "farben": 48,
+  "loch": false,
+  "ab": 25,
+  "ziel": [
+   72,
+   48
+  ]
+ },
+ "n_ohren": {
+  "datei": "roh/n_ohren_1.png",
+  "farben": 48,
+  "loch": true,
+  "ab": 25,
+  "ziel": [
+   46,
+   60
+  ]
+ },
+ "n_kissen": {
+  "datei": "roh/n_kissen_1.png",
+  "farben": 48,
+  "loch": false,
+  "ab": 25,
+  "ziel": [
+   58,
+   30
+  ]
+ },
+ "n_decke": {
+  "datei": "roh/n_decke_2.png",
+  "farben": 48,
+  "loch": false,
+  "ab": 25,
+  "ziel": [
+   76,
+   40
+  ]
+ },
+ "d_box": {
+  "datei": "roh/d_box_2.png",
+  "farben": 48,
+  "loch": false,
+  "ab": 25,
+  "ziel": [
+   58,
+   82
+  ]
+ },
+ "d_pult": {
+  "datei": "roh/d_pult_2.png",
+  "farben": 48,
+  "loch": false,
+  "ab": 25,
+  "ziel": [
+   104,
+   62
+  ]
+ },
+ "d_kugel": {
+  "datei": "roh/d_kugel_2.png",
+  "farben": 48,
+  "loch": false,
+  "ab": 25,
+  "ziel": [
+   64,
+   96
+  ],
+  "ton": [
+   0.8,
+   0.8,
+   0.9
+  ]
+ },
+ "d_saft": {
+  "datei": "roh/d_saft_1.png",
+  "farben": 48,
+  "loch": false,
+  "ab": 25,
+  "ziel": [
+   82,
+   62
+  ]
+ },
+ "d_schuhe": {
+  "datei": "roh/d_schuhe_2.png",
+  "farben": 48,
+  "loch": true,
+  "ab": 25,
+  "ziel": [
+   62,
+   34
+  ]
+ },
+ "h_herz": {
+  "datei": "roh/h_herz_2.png",
+  "farben": 48,
+  "loch": false,
+  "ab": 25,
+  "ziel": [
+   132,
+   156
+  ]
+ },
+ "h_ader": {
+  "datei": "roh/h_ader_2.png",
+  "farben": 48,
+  "loch": false,
+  "ab": 25,
+  "ziel": [
+   86,
+   70
+  ]
+ },
+ "z_falter": {
+  "datei": "roh/z_falter_2.png",
+  "farben": 48,
+  "loch": false,
+  "ab": 25,
+  "ziel": [
+   150,
+   130
+  ]
+ },
+ "z_tee": {
+  "datei": "roh/z_tee_2.png",
+  "farben": 48,
+  "loch": true,
+  "ab": 25,
+  "ziel": [
+   70,
+   50
+  ]
+ },
+ "z_uhr": {
+  "datei": "roh/z_uhr_2.png",
+  "farben": 48,
+  "loch": false,
+  "ab": 25,
+  "ziel": [
+   54,
+   82
+  ]
+ },
+ "e_ruf": {
+  "datei": "roh/e_ruf_1.png",
+  "farben": 48,
+  "loch": false,
+  "ab": 25,
+  "ziel": [
+   62,
+   58
+  ]
+ },
+ "e_faden": {
+  "datei": "roh/e_faden_1.png",
+  "farben": 48,
+  "loch": false,
+  "ab": 25,
+  "ziel": [
+   58,
+   40
+  ]
+ },
+ "e_lager": {
+  "datei": "roh/e_lager_1.png",
+  "farben": 48,
+  "loch": false,
+  "ab": 25,
+  "ziel": [
+   78,
+   48
+  ]
+ },
+ "w_haus": {
+  "datei": "roh/w_haus_1.png",
+  "farben": 48,
+  "loch": false,
+  "ab": 25,
+  "ziel": [
+   176,
+   150
+  ],
+  "unten": 716
+ },
+ "w_halte": {
+  "datei": "roh/w_halte_1.png",
+  "farben": 48,
+  "loch": true,
+  "ab": 25,
+  "ziel": [
+   66,
+   84
+  ]
+ },
+ "w_brief": {
+  "datei": "roh/w_brief_1.png",
+  "farben": 48,
+  "loch": false,
+  "ab": 25,
+  "ziel": [
+   70,
+   50
+  ]
+ },
+ "w_koch": {
+  "datei": "roh/w_koch_2.png",
+  "farben": 48,
+  "loch": false,
+  "ab": 25,
+  "ziel": [
+   84,
+   62
+  ]
+ },
+ "w_messen": {
+  "datei": "roh/w_messen_3.png",
+  "farben": 48,
+  "loch": false,
+  "ab": 25,
+  "ziel": [
+   72,
+   56
+  ]
  }
 }

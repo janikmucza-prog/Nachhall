@@ -488,6 +488,390 @@
     54
    ],
    "text": "a collector's camp: a big open backpack with butterfly net, jars with glowing spores, a rolled up map and a small tripod stool. Straight front view, flat bottom, no letters."
+  },
+  "u_boot": {
+   "art": "ding",
+   "malen": [
+    960,
+    576
+   ],
+   "ziel": [
+    84,
+    50
+   ],
+   "text": "a small round wooden rowing boat pulled on the shore, a bit dented, one broken oar, wet blanket hanging over its side, a small lantern. Straight front view, flat bottom, no letters."
+  },
+  "u_angel": {
+   "art": "ding",
+   "malen": [
+    960,
+    832
+   ],
+   "ziel": [
+    72,
+    62
+   ],
+   "text": "a fisherman's waiting place: a worn folding stool, a fishing rod stuck between two stones, an empty bucket, a thermos bottle, a pile of old boots. Straight front view, flat bottom, no letters."
+  },
+  "u_netz": {
+   "art": "ding",
+   "malen": [
+    960,
+    768
+   ],
+   "ziel": [
+    82,
+    66
+   ],
+   "text": "fishing nets hung to dry over a wooden rack, with small glowing round glass floats in turquoise, a wooden barrel beside it. Straight front view, flat bottom, no letters."
+  },
+  "u_blase": {
+   "art": "ding",
+   "malen": [
+    960,
+    960
+   ],
+   "ziel": [
+    54,
+    54
+   ],
+   "text": "one big round shimmering air bubble, pale turquoise and lilac, with a small swirl of glowing wind inside. Straight front view, flat bottom, no letters."
+  },
+  "s_kahn": {
+   "art": "ding",
+   "malen": [
+    960,
+    448
+   ],
+   "ziel": [
+    92,
+    44
+   ],
+   "text": "a long slim old black wooden ferry boat seen from the side, floating, with a curled bow, a small golden lantern on the bow, a red cushion inside. Straight front view, flat bottom, no letters."
+  },
+  "s_faehre": {
+   "art": "ding",
+   "malen": [
+    960,
+    768
+   ],
+   "ziel": [
+    86,
+    70
+   ],
+   "text": "a ferry woman's waiting place: a wooden rocking chair with a knitted blanket, a small table with a teapot and two cups, a coil of rope, a bell on a post. Straight front view, flat bottom, no letters."
+  },
+  "s_fernrohr": {
+   "art": "ding",
+   "malen": [
+    832,
+    960
+   ],
+   "ziel": [
+    58,
+    66
+   ],
+   "text": "a brass telescope on a wooden tripod that points down to the ground, beside it a small stool with a cushion. Straight front view, flat bottom, no letters."
+  },
+  "s_taucher": {
+   "art": "ding",
+   "malen": [
+    960,
+    704
+   ],
+   "ziel": [
+    74,
+    54
+   ],
+   "text": "a diver's place: a wooden crate with a towel, a round brass diving helmet with a glass window, flippers, a big hourglass. Straight front view, flat bottom, no letters."
+  },
+  "s_ruder": {
+   "art": "ding",
+   "malen": [
+    896,
+    960
+   ],
+   "ziel": [
+    66,
+    72
+   ],
+   "text": "a wooden rack with four oars whose blades are wrapped in soft grey felt, neatly arranged. Straight front view, flat bottom, no letters."
+  },
+  "n_bett": {
+   "art": "ding",
+   "malen": [
+    960,
+    704
+   ],
+   "ziel": [
+    300,
+    232
+   ],
+   "text": "one gigantic soft bed as big as a house, seen from the front and slightly from above: a thick midnight blue quilt with small pale moons and stars hangs down over the front, in the middle of the front the quilt is lifted like a tent entrance and it is dark inside, huge soft cream pillows at the back, a tall carved dark wood headboard with a golden crescent moon, two round wooden bed posts. Straight front view, flat bottom, no letters."
+  },
+  "n_schuhe": {
+   "art": "ding",
+   "malen": [
+    960,
+    640
+   ],
+   "ziel": [
+    72,
+    48
+   ],
+   "text": "a low wooden shelf with six pairs of soft grey felt slippers in two rows, one pair is missing. Straight front view, flat bottom, no letters."
+  },
+  "n_ohren": {
+   "art": "ding",
+   "malen": [
+    704,
+    960
+   ],
+   "ziel": [
+    46,
+    60
+   ],
+   "text": "a small wooden stand with three pairs of soft knitted ear muffs hanging on it in grey, blue and lilac. Straight front view, flat bottom, no letters."
+  },
+  "n_kissen": {
+   "art": "ding",
+   "malen": [
+    960,
+    512
+   ],
+   "ziel": [
+    58,
+    30
+   ],
+   "text": "one big flat round soft grey felt cushion with a dent in the middle. Straight front view, flat bottom, no letters."
+  },
+  "n_decke": {
+   "art": "ding",
+   "malen": [
+    960,
+    512
+   ],
+   "ziel": [
+    76,
+    40
+   ],
+   "text": "two people wide sleeping place: a folded thick quilt, three stacked pillows and a sleeping cap. Straight front view, flat bottom, no letters."
+  },
+  "d_box": {
+   "art": "ding",
+   "malen": [
+    640,
+    960
+   ],
+   "ziel": [
+    58,
+    82
+   ],
+   "text": "a tall loudspeaker grown from a mushroom: a violet mushroom cap on top, in the thick stem two big round black speaker membranes with brass rings. Straight front view, flat bottom, no letters."
+  },
+  "d_pult": {
+   "art": "ding",
+   "malen": [
+    960,
+    576
+   ],
+   "ziel": [
+    104,
+    62
+   ],
+   "text": "a disc jockey desk grown from a wide flat orange mushroom, on it two round record players with black discs and many small glowing round buttons in different colors. Straight front view, flat bottom, no letters."
+  },
+  "d_kugel": {
+   "art": "ding",
+   "malen": [
+    640,
+    960
+   ],
+   "ziel": [
+    64,
+    96
+   ],
+   "text": "a big round mirror ball made of small crystals hanging in a slim curved mushroom stand, throwing tiny colored light dots. Straight front view, flat bottom, no letters."
+  },
+  "d_saft": {
+   "art": "ding",
+   "malen": [
+    960,
+    704
+   ],
+   "ziel": [
+    82,
+    62
+   ],
+   "text": "a small juice bar from a mushroom log with five glasses of glowing juice in green, pink, yellow, blue and orange with straws, a bowl of berries. Straight front view, flat bottom, no letters."
+  },
+  "d_schuhe": {
+   "art": "ding",
+   "malen": [
+    960,
+    512
+   ],
+   "ziel": [
+    62,
+    34
+   ],
+   "text": "three pairs of colorful dancing shoes standing neatly in a row beside a knitted handbag. Straight front view, flat bottom, no letters."
+  },
+  "h_herz": {
+   "art": "ding",
+   "malen": [
+    768,
+    960
+   ],
+   "ziel": [
+    132,
+    156
+   ],
+   "text": "one gigantic heart of glowing red crystal, made of many big ruby crystals that grow together in the shape of a rounded heart, a bright warm light in its middle, thin glowing red veins run from it into a dark rock base. Straight front view, flat bottom, no letters."
+  },
+  "h_ader": {
+   "art": "ding",
+   "malen": [
+    960,
+    768
+   ],
+   "ziel": [
+    86,
+    70
+   ],
+   "text": "a dark cave boulder with a broad glowing red crystal vein running through it like a lightning, small ruby crystals growing out of it. Straight front view, flat bottom, no letters."
+  },
+  "z_falter": {
+   "art": "ding",
+   "malen": [
+    960,
+    832
+   ],
+   "ziel": [
+    150,
+    130
+   ],
+   "text": "one gigantic butterfly made of thin clear crystal, exactly symmetrical, wings open, left wings in turquoise and right wings in violet, softly glowing, sitting on a small rock. Straight front view, flat bottom, no letters."
+  },
+  "z_tee": {
+   "art": "ding",
+   "malen": [
+    960,
+    704
+   ],
+   "ziel": [
+    70,
+    50
+   ],
+   "text": "a tiny round tea table with one single cup, a cake with exactly one half missing, and one chair. Straight front view, flat bottom, no letters."
+  },
+  "z_uhr": {
+   "art": "ding",
+   "malen": [
+    640,
+    960
+   ],
+   "ziel": [
+    54,
+    82
+   ],
+   "text": "an old tall standing clock without numbers on its face, its pendulum glows softly, dark wood. Straight front view, flat bottom, no letters."
+  },
+  "e_ruf": {
+   "art": "ding",
+   "malen": [
+    960,
+    896
+   ],
+   "ziel": [
+    62,
+    58
+   ],
+   "text": "a big brass shouting funnel on a wooden stand, below it a small stool and a glass of water. Straight front view, flat bottom, no letters."
+  },
+  "e_faden": {
+   "art": "ding",
+   "malen": [
+    960,
+    640
+   ],
+   "ziel": [
+    58,
+    40
+   ],
+   "text": "a big ball of red wool yarn lying on the ground, its thread lies in loops, beside it a small lantern and a piece of chalk. Straight front view, flat bottom, no letters."
+  },
+  "e_lager": {
+   "art": "ding",
+   "malen": [
+    960,
+    576
+   ],
+   "ziel": [
+    78,
+    48
+   ],
+   "text": "a small camp of a lost wanderer: a sleeping bag, a tiny pot on three stones with embers, a map turned upside down. Straight front view, flat bottom, no letters."
+  },
+  "w_haus": {
+   "art": "ding",
+   "malen": [
+    960,
+    832
+   ],
+   "ziel": [
+    176,
+    150
+   ],
+   "text": "a cozy house inside one gigantic old snail shell, the spiral shell in warm brown, cream and lilac stripes, round wooden door in the opening at the lower middle, two round warm glowing windows, a small chimney, moss and tiny mushrooms on the shell. Straight front view, flat bottom, no letters."
+  },
+  "w_halte": {
+   "art": "ding",
+   "malen": [
+    768,
+    960
+   ],
+   "ziel": [
+    66,
+    84
+   ],
+   "text": "a waiting stop beside the path: a wooden bench under a roof made from one big leaf, a small hourglass hanging on a post, a sleeping cap left on the bench. Straight front view, flat bottom, no letters."
+  },
+  "w_brief": {
+   "art": "ding",
+   "malen": [
+    960,
+    704
+   ],
+   "ziel": [
+    70,
+    50
+   ],
+   "text": "a messenger's break place: a big leather mail bag full of letters without writing, two worn running shoes with little wings, a cushion. Straight front view, flat bottom, no letters."
+  },
+  "w_koch": {
+   "art": "ding",
+   "malen": [
+    960,
+    704
+   ],
+   "ziel": [
+    84,
+    62
+   ],
+   "text": "a mushroom cook's place: a big black pot on a small fire with orange steam, a chopping board with sliced mushrooms, an open thick cookbook with empty pages. Straight front view, flat bottom, no letters."
+  },
+  "w_messen": {
+   "art": "ding",
+   "malen": [
+    960,
+    704
+   ],
+   "ziel": [
+    72,
+    56
+   ],
+   "text": "a researcher's place: five glass jars with shining green slime in a row on a wooden box, a rope with knots coiled on top, a pair of rubber boots beside it. Straight front view, flat bottom, no letters, no numbers."
   }
  }
 }
