@@ -105,7 +105,7 @@ async def main():
     async with async_playwright() as p:
         b = await p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox', '--disable-background-networking', '--disable-component-update', '--disable-sync', '--no-first-run', '--allow-file-access-from-files'])
         pg = await b.new_page(viewport={'width': 480, 'height': 344}); fehler = []; pg.on('pageerror', lambda e: fehler.append(str(e)[:300])); pg.on('console', lambda m: fehler.append(m.text[:300]) if m.type == 'error' else None)
-        await pg.add_init_script('window.__ohneSchleife = true;'); await pg.goto('file://' + ROOT + '/index.html'); await pg.wait_for_timeout(400); await pg.evaluate(MESSER); await pg.evaluate('(f) => { SICHT.flaggen = f; }', flaggen)
+        await pg.add_init_script('window.__ohneSchleife = true;'); await pg.goto('file://' + ROOT + '/index.html'); await pg.wait_for_timeout(400); await pg.evaluate(MESSER); await pg.evaluate('(f) => { SICHT.flaggen = f; }', flaggen); await pg.evaluate("typeof UBLAND === 'undefined' ? 0 : UBLAND.bereit().then(() => 0)")      # gemessen wird das gemalte Bild
         ids = await pg.evaluate('Object.keys(KARTEN)'); falsch = [w for w in wahl if w not in ids]
         if falsch: print('Diese Karten gibt es nicht: ' + ', '.join(falsch)); sys.exit(2)
         if wahl: ids = wahl
