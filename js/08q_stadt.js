@@ -6,6 +6,7 @@
 // ===================================================================
 const MITTEN = {};
 {
+const stoff = UBMAL.stoff;                           // jedes Bild der Stadt lässt sich später über UBMAL.maler austauschen (js/08q_unterblau.js), bis dahin gilt die Zeichnung
 const { Blatt, P3, rausch2, klemm, weich, HOLZ } = window.AR_PRUEFUNG.MALZEUG, KOR = UBMAL.KORALLE, TAU = Math.PI * 2, r2 = (x, y, g, s) => rausch2(x, y, g, s) - 0.5, mod = (a, n) => ((a % n) + n) % n;
 const lauf = (...L) => { const F = P3(...L), P = []; for (let i = 0; i < F.length - 1; i++) for (let j = 0; j < 3; j++) P.push(F[i].map((q, e) => Math.round(q + (F[i + 1][e] - q) * j / 3))); P.push(F[F.length - 1]); return P; };
 
