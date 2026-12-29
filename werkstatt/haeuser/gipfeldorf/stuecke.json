@@ -7,6 +7,17 @@
    ],
    "vor": "The two pictures only show the art style of a video game: detailed pixel art, thin dark outline, soft shading with light from the upper left, straight front view, round golden glowing portholes, small arched doors. Do not copy their shapes. In this art style draw one completely different building with its own shape: ",
    "nach": " It stands firmly and flat on the ground, the bottom edge is one straight horizontal line. Exactly one door: a big arched wooden door in the middle at the bottom, completely free and clearly visible, with a flat stone doorstep. Exact straight front view, no perspective. Sunny harbor village colors: sun bleached driftwood, turquoise, white, coral red, warm sand. Only this one building, whole building in frame with a margin, plain pure white background, no ground, no shadow, no people, no text, no letters."
+  },
+  "nach": {
+   "vor": "Picture 1 shows one structure in a mountain village. Repaint exactly this structure as rich detailed pixel art in the painting technique of picture 2: same outline, same proportions, straight front view. ",
+   "nach": " Only this one structure, no neighbours, no trees beside it, no flags. Plain pure white background, no ground, no people, no text, no letters."
+  },
+  "ding": {
+   "vorlage": [
+    "stil"
+   ],
+   "vor": "The picture only shows the art style of a video game: detailed pixel art, thin dark outline, soft shading with light from the upper left. Do not copy its content. In this art style draw one single object: ",
+   "nach": " Plain pure white background, no shadow, no text, no letters."
   }
  },
  "stuecke": {
@@ -69,6 +80,230 @@
     190
    ],
    "text": "a wide low festive hall carved into one broad rounded mountain rock, wider than tall, four thick natural stone pillars along the front, a long blue slate roof edge above the pillars, big arched wooden double door in the middle, two warm glowing round windows on the left and two on the right, a big golden star shield without writing above the door, strings of small colorful flags, moss, small pines and a little snow on top of the rock. No face, no statue."
+  },
+  "tempel": {
+   "art": "nach",
+   "vorlage": [
+    "tempel",
+    "stil"
+   ],
+   "malen": [
+    1024,
+    640
+   ],
+   "ziel": [
+    312,
+    196
+   ],
+   "text": "An ancient stepped mountain temple with four broad steps of big worn honey and grey brown stone blocks, a wide bright staircase in the middle leading up to one dark round arched gate. Above the gate one simple carved smiling line with two closed eyes. Moss and ferns hang from the ledges, thin fresh snow lies on every ledge, a small golden point at the very top."
+  },
+  "kletterwand": {
+   "art": "nach",
+   "vorlage": [
+    "kletterwand",
+    "stil"
+   ],
+   "malen": [
+    512,
+    832
+   ],
+   "ziel": [
+    78,
+    130
+   ],
+   "text": "A tall smooth climbing rock wall of warm brown stone with many small red, yellow and blue climbing holds and one rope hanging down in the middle, a bit of snow on the top edge."
+  },
+  "d_seilbahn": {
+   "art": "ding",
+   "malen": [
+    704,
+    832
+   ],
+   "ziel": [
+    74,
+    84
+   ],
+   "text": "a small old round red cable car cabin hanging low from a wooden post with a wheel, turned to the side as if it sulks, a lantern on it, snow on its roof."
+  },
+  "d_glockenguss": {
+   "art": "ding",
+   "malen": [
+    832,
+    640
+   ],
+   "ziel": [
+    86,
+    66
+   ],
+   "text": "an outdoor bell maker place: a small round brick furnace with glowing orange embers, a big shiny bronze bell standing on wooden blocks and a hammer leaning on it."
+  },
+  "d_glocken": {
+   "art": "ding",
+   "malen": [
+    832,
+    704
+   ],
+   "ziel": [
+    62,
+    56
+   ],
+   "text": "a wooden rack with three hanging bronze bells of different sizes, snow on the top beam."
+  },
+  "d_schneeberg": {
+   "art": "ding",
+   "malen": [
+    832,
+    576
+   ],
+   "ziel": [
+    64,
+    48
+   ],
+   "text": "a big pile of white snow with a red snow shovel stuck in it and a wool hat hanging on the handle."
+  },
+  "d_messlatte": {
+   "art": "ding",
+   "malen": [
+    512,
+    832
+   ],
+   "ziel": [
+    26,
+    92
+   ],
+   "text": "a very tall thin measuring pole with red and white stripes standing upright in a small pile of stones, a tape measure tied around it."
+  },
+  "d_messtisch": {
+   "art": "ding",
+   "malen": [
+    832,
+    640
+   ],
+   "ziel": [
+    62,
+    48
+   ],
+   "text": "a small wooden table of a snow researcher with a magnifying glass, a glass jar with one big snowflake inside, rolled papers and a thermometer."
+  },
+  "d_schaukelstuhl": {
+   "art": "ding",
+   "malen": [
+    704,
+    832
+   ],
+   "ziel": [
+    48,
+    54
+   ],
+   "text": "a wooden rocking chair with a thick knitted colorful blanket, a ball of wool and knitting needles in a basket next to it."
+  },
+  "d_schlitten": {
+   "art": "ding",
+   "malen": [
+    832,
+    512
+   ],
+   "ziel": [
+    56,
+    34
+   ],
+   "text": "a wooden sled with a red rope, a blanket and two little lanterns on it."
+  },
+  "d_schneemann": {
+   "art": "ding",
+   "malen": [
+    576,
+    832
+   ],
+   "ziel": [
+    42,
+    58
+   ],
+   "text": "a small funny snowman made of three snowballs with a clay pot as hat, an orange scarf and stick arms, leaning a little."
+  },
+  "d_holzstapel": {
+   "art": "ding",
+   "malen": [
+    832,
+    512
+   ],
+   "ziel": [
+    64,
+    40
+   ],
+   "text": "a neat stack of firewood logs under a small slanted roof with snow on it."
+  },
+  "d_fernrohr": {
+   "art": "ding",
+   "malen": [
+    640,
+    832
+   ],
+   "ziel": [
+    38,
+    48
+   ],
+   "text": "a brass telescope on a wooden tripod pointing to the sky, a small step stool beside it."
+  },
+  "d_ohr": {
+   "art": "ding",
+   "malen": [
+    768,
+    832
+   ],
+   "ziel": [
+    46,
+    50
+   ],
+   "text": "a big old brass ear trumpet on a wooden stand, its wide funnel bends down to the ground, a cushion next to it."
+  },
+  "d_pokal": {
+   "art": "ding",
+   "malen": [
+    704,
+    832
+   ],
+   "ziel": [
+    44,
+    52
+   ],
+   "text": "a stone pedestal with a small golden star on it and two small stone blocks, a few alpine flowers around, a bit of snow."
+  },
+  "d_bank": {
+   "art": "ding",
+   "malen": [
+    832,
+    448
+   ],
+   "ziel": [
+    62,
+    36
+   ],
+   "text": "a bench made of a half log on two stones, a sheepskin and a thermos bottle with a cup on it."
+  },
+  "d_edelweiss": {
+   "art": "ding",
+   "malen": [
+    832,
+    576
+   ],
+   "ziel": [
+    34,
+    24
+   ],
+   "text": "a small clump of white edelweiss flowers and blue gentian between two little stones."
+  },
+  "d_verwehung": {
+   "art": "ding",
+   "malen": [
+    832,
+    384
+   ],
+   "ziel": [
+    84,
+    26
+   ],
+   "text": "a low flat wide drift of fresh snow with soft rounded edges and a few grass tips sticking out."
   }
  }
 }

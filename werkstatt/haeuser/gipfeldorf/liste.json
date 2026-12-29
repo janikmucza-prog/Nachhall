@@ -1,0 +1,233 @@
+[
+ {
+  "name": "g_rasthaus",
+  "datei": "g_rasthaus.png",
+  "gross": "gross/g_rasthaus.png",
+  "breite": 183,
+  "hoehe": 150,
+  "fuss": [
+   91,
+   149
+  ]
+ },
+ {
+  "name": "g_schneeforscher",
+  "datei": "g_schneeforscher.png",
+  "gross": "gross/g_schneeforscher.png",
+  "breite": 182,
+  "hoehe": 160,
+  "fuss": [
+   91,
+   159
+  ]
+ },
+ {
+  "name": "g_aussicht",
+  "datei": "g_aussicht.png",
+  "gross": "gross/g_aussicht.png",
+  "breite": 164,
+  "hoehe": 160,
+  "fuss": [
+   82,
+   159
+  ]
+ },
+ {
+  "name": "g_halle2",
+  "datei": "g_halle2.png",
+  "gross": "gross/g_halle2.png",
+  "breite": 248,
+  "hoehe": 165,
+  "fuss": [
+   124,
+   164
+  ]
+ },
+ {
+  "name": "tempel",
+  "datei": "tempel.png",
+  "gross": "gross/tempel.png",
+  "breite": 301,
+  "hoehe": 196,
+  "fuss": [
+   150,
+   195
+  ]
+ },
+ {
+  "name": "kletterwand",
+  "datei": "kletterwand.png",
+  "gross": "gross/kletterwand.png",
+  "breite": 68,
+  "hoehe": 130,
+  "fuss": [
+   34,
+   129
+  ]
+ },
+ {
+  "name": "d_seilbahn",
+  "datei": "d_seilbahn.png",
+  "gross": "gross/d_seilbahn.png",
+  "breite": 48,
+  "hoehe": 101,
+  "fuss": [
+   24,
+   100
+  ]
+ },
+ {
+  "name": "d_glockenguss",
+  "datei": "d_glockenguss.png",
+  "gross": "gross/d_glockenguss.png",
+  "breite": 103,
+  "hoehe": 73,
+  "fuss": [
+   51,
+   72
+  ]
+ },
+ {
+  "name": "d_glocken",
+  "datei": "d_glocken.png",
+  "gross": "gross/d_glocken.png",
+  "breite": 74,
+  "hoehe": 54,
+  "fuss": [
+   37,
+   53
+  ]
+ },
+ {
+  "name": "d_schneeberg",
+  "datei": "d_schneeberg.png",
+  "gross": "gross/d_schneeberg.png",
+  "breite": 77,
+  "hoehe": 52,
+  "fuss": [
+   38,
+   51
+  ]
+ },
+ {
+  "name": "d_messlatte",
+  "datei": "d_messlatte.png",
+  "gross": "gross/d_messlatte.png",
+  "breite": 31,
+  "hoehe": 62,
+  "fuss": [
+   15,
+   61
+  ]
+ },
+ {
+  "name": "d_messtisch",
+  "datei": "d_messtisch.png",
+  "gross": "gross/d_messtisch.png",
+  "breite": 52,
+  "hoehe": 58,
+  "fuss": [
+   26,
+   57
+  ]
+ },
+ {
+  "name": "d_schaukelstuhl",
+  "datei": "d_schaukelstuhl.png",
+  "gross": "gross/d_schaukelstuhl.png",
+  "breite": 58,
+  "hoehe": 60,
+  "fuss": [
+   29,
+   59
+  ]
+ },
+ {
+  "name": "d_schlitten",
+  "datei": "d_schlitten.png",
+  "gross": "gross/d_schlitten.png",
+  "breite": 67,
+  "hoehe": 26,
+  "fuss": [
+   33,
+   25
+  ]
+ },
+ {
+  "name": "d_schneemann",
+  "datei": "d_schneemann.png",
+  "gross": "gross/d_schneemann.png",
+  "breite": 50,
+  "hoehe": 66,
+  "fuss": [
+   25,
+   65
+  ]
+ },
+ {
+  "name": "d_holzstapel",
+  "datei": "d_holzstapel.png",
+  "gross": "gross/d_holzstapel.png",
+  "breite": 55,
+  "hoehe": 48,
+  "fuss": [
+   27,
+   47
+  ]
+ },
+ {
+  "name": "d_fernrohr",
+  "datei": "d_fernrohr.png",
+  "gross": "gross/d_fernrohr.png",
+  "breite": 43,
+  "hoehe": 58,
+  "fuss": [
+   21,
+   57
+  ]
+ },
+ {
+  "name": "d_ohr",
+  "datei": "d_ohr.png",
+  "gross": "gross/d_ohr.png",
+  "breite": 55,
+  "hoehe": 55,
+  "fuss": [
+   27,
+   54
+  ]
+ },
+ {
+  "name": "d_bank",
+  "datei": "d_bank.png",
+  "gross": "gross/d_bank.png",
+  "breite": 58,
+  "hoehe": 43,
+  "fuss": [
+   29,
+   42
+  ]
+ },
+ {
+  "name": "d_edelweiss",
+  "datei": "d_edelweiss.png",
+  "gross": "gross/d_edelweiss.png",
+  "breite": 33,
+  "hoehe": 29,
+  "fuss": [
+   16,
+   28
+  ]
+ },
+ {
+  "name": "d_verwehung",
+  "datei": "d_verwehung.png",
+  "gross": "gross/d_verwehung.png",
+  "breite": 84,
+  "hoehe": 22,
+  "fuss": [
+   42,
+   21
+  ]
+ }
+]
