@@ -8,7 +8,6 @@
 //   Atemgrund       Eine runde Senke, der Sand liegt in Ringen um die Altmuschel. spalten: aus ihnen kommt der Atem
 // ===================================================================
 {
-  const neu = (name, alt) => typeof WESEN !== 'undefined' && WESEN.some(w => w && w.name === name) ? name : alt;      // die acht neuen Wesen stehen in js/04d_meerwesen.js
   const mensch = (id, name, look, x, y, dir, sicht, team, geld, vor, nach) => ({ id, name, look, x, y, dir, sicht, kampf: { name, team, geld, vor, nach } });
   // ---------- Kopfüber ----------
   { const T = [[0, 14, 'ub_wiese', 44, 10], [0, 15, 'ub_wiese', 44, 10], [0, 16, 'ub_wiese', 44, 10], [20, 18, 'ub_deck1', 4, 14]];      // das Leck ist eine Tür, D. Die Risskanten daneben sind fest, sonst liefe man im Vorbeigehen hinein
@@ -44,8 +43,8 @@
       schilder: { '14,21': 'Dampfer ZUGABE. Rettungsboote: alle weg. Fahrgäste: alle an Land. Schirme: siebzehn vergessen.' },
       taten: { '12,22': 'ubSchlot', '17,23': 'ubSchlot', '23,22': 'ubSchlot', '8,17': 'ubAnker', '27,17': 'ubBullauge', '33,12': 'ubRuder', '33,13': 'ubRuder' },
       items: [{ x: 9, y: 25, item: 'starksud', n: 1, flag: 'fund_ub_schiff1', text: 'Im Tang hängt ein Picknickkorb. Zwei Butterbrote haben nicht überlebt. Eins hat jetzt Familie.' }, { x: 7, y: 6, item: 'goldsiegel', n: 2, flag: 'fund_ub_schiff2', text: 'Hinter dem Kiel, wo sonst nie jemand hinkommt, liegt ein Koffer. „Bitte liegen lassen“ steht darauf. Hat geklappt.' }],
-      figuren: [mensch('ub_sprotte', 'Sprotte', 'ub_sprotte', 27, 20, 0, 3, [['Klabaut', 41], [neu('Lauschel', 'Klappschal'), 41], ['Zuckaal', 42]], 2100, ['Siebzehn Schirme, und hier regnet es NIE!', 'Ich warte trotzdem. Und solange ich warte, kämpfe ich.'], 'Einen Schirm habe ich gefunden. Er hat gerade Besuch. Da störe ich nicht.')],
-      wesen: { zahl: 8, arten: [[neu('Lauschel', 'Schlüpf'), 40, 42, 12], ['Klabaut', 40, 42, 14], ['Nesselkron', 41, 43, 10], ['Zuckaal', 41, 43, 12], ['Krakonos', 41, 43, 10], ['Wrackspuk', 42, 43, 8, 'nacht'], [neu('Plustrich', 'Korallkron'), 42, 43, 4, 'selten']] } }); }
+      figuren: [mensch('ub_sprotte', 'Sprotte', 'ub_sprotte', 27, 20, 0, 3, [['Klabaut', 41], ['Lauschel', 41], ['Zuckaal', 42]], 2100, ['Siebzehn Schirme, und hier regnet es NIE!', 'Ich warte trotzdem. Und solange ich warte, kämpfe ich.'], 'Einen Schirm habe ich gefunden. Er hat gerade Besuch. Da störe ich nicht.')],
+      wesen: { zahl: 8, arten: [['Lauschel', 40, 42, 12], ['Klabaut', 40, 42, 14], ['Nesselkron', 41, 43, 10], ['Zuckaal', 41, 43, 12], ['Krakonos', 41, 43, 10], ['Wrackspuk', 42, 43, 8, 'nacht'], ['Plustrich', 42, 43, 4, 'selten']] } }); }
   // ---------- Die drei Decks ----------
   { const T = [[4, 15, 'ub_schiff', 20, 19], [27, 0, 'ub_deck2', 14, 20]];
     meerKarte('ub_deck1', { titel: 'Kielgang', innen: true, musik: 'zugabe', blau: 0.05, tore: T, z: [
@@ -164,8 +163,8 @@
       items: [{ x: 3, y: 28, item: 'goldsiegel', n: 2, flag: 'fund_ub_graben1', text: 'Auf der kleinen Insel wohnt niemand. Aber es ist aufgeräumt.' }, { x: 26, y: 38, item: 'flutperle', n: 1, flag: 'fund_ub_graben2', text: 'In der Nische leuchtet eine Perle und tut so, als wäre sie es nicht gewesen.' }, { x: 5, y: 9, item: 'starksud', n: 2, flag: 'fund_ub_graben3', text: 'Zwei Flaschen Sud, halb im Sand. Auf dem Etikett steht: „Für den Rückweg.“' }],
       figuren: [
         mensch('ub_ragnar', 'Ragnar', 'ub_ragnar', 23, 5, 2, 5, [['Tiefglimm', 44], ['Ködrich', 45], ['Krakonos', 45]], 2500, ['HALT! Ich habe keine Angst im Dunkeln!', 'Ich rede nur gern laut. Zum Beispiel jetzt! KAMPF!'], 'Verloren. Na gut. Wenigstens war jemand da.'),
-        mensch('ub_merle', 'Merle', 'ub_merle', 18, 32, 3, 4, [['Tastfisch', 44], [neu('Nachhorn', 'Bleicholm'), 45], ['Tiefglimm', 45]], 2600, ['Pst. Hinter dir leuchtet etwas. Etwas Großes.', 'Nicht umdrehen. Kämpfen!'], 'Es war ein Fisch. Ein kleiner. Ich wollte es spannend machen.')],
-      wesen: { zahl: 9, arten: [['Ködrich', 43, 45, 16], ['Tiefglimm', 43, 45, 16], ['Tastfisch', 43, 44, 14], ['Bleicholm', 43, 45, 12], ['Krakonos', 44, 46, 10], ['Kiemling', 43, 45, 8], [neu('Nachhorn', 'Nixengeist'), 45, 46, 4, 'selten']] } }); }
+        mensch('ub_merle', 'Merle', 'ub_merle', 18, 32, 3, 4, [['Tastfisch', 44], ['Nachhorn', 45], ['Tiefglimm', 45]], 2600, ['Pst. Hinter dir leuchtet etwas. Etwas Großes.', 'Nicht umdrehen. Kämpfen!'], 'Es war ein Fisch. Ein kleiner. Ich wollte es spannend machen.')],
+      wesen: { zahl: 9, arten: [['Ködrich', 43, 45, 16], ['Tiefglimm', 43, 45, 16], ['Tastfisch', 43, 44, 14], ['Bleicholm', 43, 45, 12], ['Krakonos', 44, 46, 10], ['Kiemling', 43, 45, 8], ['Nachhorn', 45, 46, 4, 'selten']] } }); }
   // ---------- Atemgrund ----------
   { const T = [[19, 0, 'ub_graben', 16, 42], [20, 0, 'ub_graben', 16, 42], [21, 0, 'ub_graben', 16, 42]];
     meerKarte('ub_grund', { titel: 'Atemgrund', bio: 'ub_tief', musik: 'tiefe', blau: 0.07, kampfplatz: 'tief', netz: 0, bahnen: 0, blubb: [], tore: T, spalten: [[17, 6], [24, 8], [27, 14], [23, 19], [12, 20], [7, 14], [10, 8]], z: [
@@ -197,5 +196,5 @@
       '##################################'],
       taten: Object.assign({ '4,22': 'ubSpalt8' }, ...[[17, 6], [24, 8], [27, 14], [23, 19], [12, 20], [7, 14], [10, 8]].map(([x, y]) => ({ [x + ',' + y]: 'ubSpalt' })), ...[11, 12, 13, 14].flatMap(y => [15, 16, 17, 18, 19].map(x => ({ [x + ',' + y]: 'ubAltmuschel' })))),
       items: [{ x: 6, y: 23, item: 'frostkristall', n: 1, flag: 'fund_ub_grund1', text: 'Ein Eiskristall. Hier unten. Er schaut, als hätte er sich verlaufen und möchte nicht darüber reden.' }],
-      wesen: { zahl: 7, arten: [['Tiefglimm', 44, 46, 16], ['Nixengeist', 44, 46, 14], ['Wrackspuk', 44, 46, 12], [neu('Nachhorn', 'Krakonos'), 45, 47, 6], ['Reißkiefer', 45, 47, 6], [neu('Blubbel', 'Perlmuta'), 45, 45, 3, 'selten']] } }); }
+      wesen: { zahl: 7, arten: [['Tiefglimm', 44, 46, 16], ['Nixengeist', 44, 46, 14], ['Wrackspuk', 44, 46, 12], ['Nachhorn', 45, 47, 6], ['Reißkiefer', 45, 47, 6], ['Blubbel', 45, 45, 3, 'selten']] } }); }
 }

@@ -271,10 +271,9 @@ Object.assign(EREIGNIS, {
 for (const m of G.muscheln) KARTEN[ID].taten[m.x + ',' + m.y] = 'hgMuschel';
 
 // ===================================================================
-// WER HIER KÄMPFT. Die neuen Kreaturen des Meeres kommen von selbst hinein, sobald es sie gibt. Bis dahin springt eine alte ein
+// WER HIER KÄMPFT
 // ===================================================================
-const gibts = (n, e) => WESEN.some(w => w && w.name === n) ? n : e, MARIANNE = [['Plustrich', -1, 'Korallkron'], ['Fransolin', 0, 'Quallux'], ['Tiefglimm', 0], ['Nixengeist', 0], ['Nachhorn', 1, 'Tortugar']].map(([n, d, e]) => [e ? gibts(n, e) : n, d]);
-for (const [id, n] of [['hg_ebba', 'Kräusel'], ['hg_hein', 'Prustel'], ['hg_antje', 'Lauschel']]) { const t = KARTEN[ID].figuren.find(f => f.id === id).kampf.team[0]; t[0] = gibts(n, t[0]); }
+const MARIANNE = [['Plustrich', -1], ['Fransolin', 0], ['Tiefglimm', 0], ['Nixengeist', 0], ['Nachhorn', 1]];
 Object.assign(LOOK, { marianne: { haar: '#f4eee6', hemd: '#3c8c9c', hose: '#2c6478', haut: '#f0c8a4', lang: true }, hg_ebba: { haar: '#c85a3c', hemd: '#e07c8c', hose: '#3c4a78', haut: '#f4cca8', lang: true }, hg_hein: { haar: '#6a4a30', hemd: '#3c5cb0', hose: '#28344c', haut: '#e4b088', hut: '#e8b040' }, hg_antje: { haar: '#2c2438', hemd: '#e08c3c', hose: '#5c3c50', haut: '#c88c60', lang: true } });
 // Mariannes Taucheranzug ist geblümt
 { const alt = figurBild; let M = null; figurBild = function (look) {

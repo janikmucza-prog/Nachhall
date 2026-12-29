@@ -49,15 +49,15 @@ const GLOCKEN = {
     taten: { '13,19': 'hgHaken', '7,2': 'hgRegal', '15,2': 'hgSessel', [gx + ',' + gy]: 'hgGitter' },
     // Drei Schüler stehen neben ihrer Glocke, nie darunter. Kreaturen des Meeres, die es noch nicht gibt, setzt js/08q_halle_glocken.js ein
     figuren: [
-      { id: 'hg_ebba', x: 2, y: 14, look: 'hg_ebba', dir: 3, name: 'Ebba', kampf: { name: 'Ebba', geld: 1500, team: [['Schlüpf', 42], ['Dammwerk', 43]],
+      { id: 'hg_ebba', x: 2, y: 14, look: 'hg_ebba', dir: 3, name: 'Ebba', kampf: { name: 'Ebba', geld: 1500, team: [['Kräusel', 42], ['Dammwerk', 43]],
         frage: ['Kurzer Kampf? Du musst dabei auch nichts anfassen.', 'Schön. Wer zuerst blubbert.', 'Auch gut. Ich halte dann weiter die Luft an. Zum Vergnügen.'],
         vor: ['Ich bin Ebba. Ich zähle meine Schritte im Schlaf. Bei dreizehn wache ich auf.', 'Unter der rosa Glocke darf man reden. Dazwischen lohnt es sich nicht.'],
         nach: ['Verloren. Und dabei hatte ich noch vier Schritte Luft.', 'Die Muscheln behalten, wie du sie gedreht hast. Aber nur bis zur letzten Luft.'] } },
-      { id: 'hg_hein', x: 20, y: 14, look: 'hg_hein', dir: 2, name: 'Hein', kampf: { name: 'Hein', geld: 1500, team: [['Riffast', 42], ['Tortugar', 43]],
+      { id: 'hg_hein', x: 20, y: 14, look: 'hg_hein', dir: 2, name: 'Hein', kampf: { name: 'Hein', geld: 1500, team: [['Prustel', 42], ['Tortugar', 43]],
         frage: ['Magst du kämpfen? Marianne sagt, ich soll mehr unter Leute.', 'Oh. Ja? Dann hole ich mal eben Luft.', 'Macht nichts. Ich übe noch das Fragen.'],
         vor: ['Du bist auch zu Fuß da? Die meisten kommen getrieben.', 'Ich bin Hein. Ich drehe hier die Muscheln wieder zu, wenn keiner guckt.'],
         nach: ['Ich habe verloren, und keiner hat geläutet. Nett von allen.', 'Eine Muschel reicht nie bis ganz oben. Man muss die Blasen unterwegs umsteigen lassen.'] } },
-      { id: 'hg_antje', x: 20, y: 6, look: 'hg_antje', dir: 2, name: 'Antje', kampf: { name: 'Antje', geld: 1600, team: [['Schlüpf', 43], ['Bleicholm', 44]],
+      { id: 'hg_antje', x: 20, y: 6, look: 'hg_antje', dir: 2, name: 'Antje', kampf: { name: 'Antje', geld: 1600, team: [['Lauschel', 43], ['Bleicholm', 44]],
         frage: ['Kampf? Ich flüstere auch.', 'Pssst. Los.', 'Dann nicht. Die Große hört sowieso zu.'],
         vor: ['Leise bitte. Wenn man hier laut ist, ist man es dreimal.', 'Ich bin Antje. Ich lausche, ob die Große etwas sagt. Bis jetzt räuspert sie sich.'],
         nach: ['Dreimal verloren. Einmal ich, zweimal der Hall.', 'Die Große hat zwei Backen. Von jeder Seite muss jemand pusten.'] } },
