@@ -27,12 +27,13 @@ ORTE = """{
   russheim: [23.5, 5.5, 10], schwefelweg: [17, 13, 11], lavafurt: [18, 14, 13], obsidianfeld: [16.5, 17.5, 11], hammerglut: [22.5, 18, 13], glutpass: [17.5, 21, 12], krater1: [17, 12.5, 14],
   phoenixnest: [8.5, 6, 11], liegeriese: [22, 9, 15], treibwiese: [19, 15, 14], zungengrat: [19.5, 8, 13], wendelstein: [60, 10, 12], zwillingsschacht: [7.5, 15, 10], schneckenmoor: [18, 13, 12],
   quallenbucht: [16, 11, 13], horchbucht: [40, 5, 10], nesthof: [13.5, 5, 10], schonung: [17, 13, 15], stillwasser: [30, 12, 13], mooshang: [20, 4, 11], krater2: [16, 12, 13], krater3: [15, 12, 13],
-  krater4: [13, 9, 13], sg_platz: [22, 17, 15], pk_heide: [24, 9, 13], pk_schnee: [13, 8.5, 14], pk_kristall: [28, 9, 13], pk_lagune: [22.5, 15, 14], pk_wueste: [38.5, 18.5, 12], pk_vulkan: [35, 12, 10]
+  krater4: [13, 9, 13], sg_platz: [22, 17, 15], pk_heide: [24, 9, 13], pk_schnee: [13, 8.5, 14], pk_kristall: [28, 9, 13], pk_lagune: [22.5, 15, 14], pk_wueste: [38.5, 18.5, 12], pk_vulkan: [35, 12, 10],
+  ub_riff: [8.5, 9.5, 12], ub_wiese: [23, 12, 14], ub_tang: [18, 17, 14], ub_lausch: [8.5, 7, 13], ub_schiff: [20, 16, 14], ub_stadt: [26, 17, 16], ub_graben: [15, 20, 13], ub_grund: [17, 13, 14]
 }"""
 # Böden: Karte und Feldzeichen, aus deren ruhigsten Stellen ein nahtloses Stück gelegt wird. 'spiegel' nimmt ein einziges Stück und spiegelt es, für grobe Muster wie Wolken
 BODEN = """{
   gruen: ['farnpfad', '.'], moor: ['irrweg', '.'], stufen: ['terrassen', '.'], tief: ['tropfstein', '.'], kueste: ['fundhafen', '.'], heide: ['lerchenweg', '.'], frost: ['schneepass', '.'], sand: ['duenenweg', '.'], asche: ['schwefelweg', '.'],
-  wasser: ['inselkette', '~'], moorwasser: ['schilfsee', '~'], wolke: ['windgrat', '~', 'spiegel'], lava: ['lavafurt', '~'], tiefwasser: ['unterfluss', '~'], oase: ['siebenbrunn', '~']
+  wasser: ['inselkette', '~'], moorwasser: ['schilfsee', '~'], wolke: ['windgrat', '~', 'spiegel'], lava: ['lavafurt', '~'], tiefwasser: ['unterfluss', '~'], oase: ['siebenbrunn', '~'], riff: ['ub_wiese', ':']
 }"""
 JS = r"""async ([ORTE, BODEN, GUETE, was, nur]) => {
   // Fester Ausgangszustand, damit die Nummern der Bäume und Häuser immer dieselben sind
@@ -51,10 +52,11 @@ JS = r"""async ([ORTE, BODEN, GUETE, was, nur]) => {
   // Mehrere Bilder in einen Bogen legen, hohe zuerst
   const packe = (L, art) => { L.sort((a, b) => b[2] - a[2]); let x0 = 0, y0 = 0, h = 0; for (const e of L) { if (x0 + e[1] > 1024) { x0 = 0; y0 += h + 2; h = 0; } A[art][e[3]] = [x0, y0, e[1], e[2]]; x0 += e[1] + 2; h = Math.max(h, e[2]); } const c = C(1024, y0 + h), x = fein(c); for (const e of L) x.drawImage(e[0], ...A[art][e[3]]); A.dateien[art] = c.toDataURL('image/webp', GUETE[art]); };
   if (was.includes('zeug')) {                          // Bäume, Häuser, Schiff: „farnpfad0“ ist das erste der verschiedenen Dinge auf der Karte farnpfad
-    const gross = new Set(Object.values(LAND).flatMap(e => e.w.map(q => q[0]))), alle = new Set([...gross, ...Object.values(LAND).flatMap(e => e.b), 'aschenstrand35']), je = {}, L = []; for (const k of alle) { let n = k.length - 1; while (/\d/.test(k[n - 1]) && !KARTEN[k.slice(0, n)]) n--; const id = k.slice(0, n); if (!KARTEN[id]) { A.sagt.push('Keine Karte zu ' + k); continue; } (je[id] = je[id] || []).push(+k.slice(n)); }
-    for (const id in je) { const D = [...new Set(kartenTeile(KARTEN[id]).dinge.map(d => d.b).filter(b => b instanceof HTMLCanvasElement))]; for (const n of je[id]) { const b = D[n], k = id + n; if (!b) { A.sagt.push('Gibt es nicht: ' + k); continue; } const f = Math.min(1, (gross.has(k) ? 190 : 120) / b.height), c = C(b.width * f, b.height * f), x = fein(c); x.drawImage(b, 0, 0, c.width, c.height); L.push([c, c.width, c.height, k]);
+    const QUELLE = { korallen: () => UBMAL.landBaeume() };      // Bäume, die auf keiner Karte in fester Reihenfolge stehen
+    const gross = new Set(Object.values(LAND).flatMap(e => e.w.map(q => q[0]))), alle = new Set([...gross, ...Object.values(LAND).flatMap(e => e.b), 'aschenstrand35']), je = {}, L = []; for (const k of alle) { let n = k.length - 1; while (/\d/.test(k[n - 1]) && !KARTEN[k.slice(0, n)]) n--; const id = k.slice(0, n); if (!KARTEN[id] && !QUELLE[id]) { A.sagt.push('Keine Karte zu ' + k); continue; } (je[id] = je[id] || []).push(+k.slice(n)); }
+    for (const id in je) { const D = QUELLE[id] ? QUELLE[id]() : [...new Set(kartenTeile(KARTEN[id]).dinge.map(d => d.b).filter(b => b instanceof HTMLCanvasElement))]; for (const n of je[id]) { const b = D[n], k = id + n; if (!b) { A.sagt.push('Gibt es nicht: ' + k); continue; } const f = Math.min(1, (gross.has(k) ? 190 : 120) / b.height), c = C(b.width * f, b.height * f), x = fein(c); x.drawImage(b, 0, 0, c.width, c.height); L.push([c, c.width, c.height, k]);
         // Sieht das Bild noch aus wie im alten Bogen? Sonst hat sich auf der Karte die Reihenfolge geändert
-        const alt = KS.teilBild(k); if (alt) { const p = C(24, 24), q = C(24, 24), P = fein(p), R = fein(q); P.drawImage(c, 0, 0, 24, 24); R.drawImage(alt, 0, 0, 24, 24); const a = P.getImageData(0, 0, 24, 24).data, d = R.getImageData(0, 0, 24, 24).data; let s = 0; for (let i = 0; i < a.length; i++) s += Math.abs(a[i] - d[i]) / a.length; if (s > 14) A.sagt.push('Sieht anders aus als bisher, bitte ansehen: ' + k); } } await raeume(KARTEN[id]); }
+        const alt = KS.teilBild(k); if (alt) { const p = C(24, 24), q = C(24, 24), P = fein(p), R = fein(q); P.drawImage(c, 0, 0, 24, 24); R.drawImage(alt, 0, 0, 24, 24); const a = P.getImageData(0, 0, 24, 24).data, d = R.getImageData(0, 0, 24, 24).data; let s = 0; for (let i = 0; i < a.length; i++) s += Math.abs(a[i] - d[i]) / a.length; if (s > 14) A.sagt.push('Sieht anders aus als bisher, bitte ansehen: ' + k); } } if (KARTEN[id]) await raeume(KARTEN[id]); }
     packe(L, 'zeug');
   }
   if (was.includes('boden')) {

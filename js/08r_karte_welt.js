@@ -23,7 +23,7 @@ const LAND = {
   'Flimmersand': { datei: 'flimmersand', g: 'sand', b: ['treibsand9', 'treibsand11', 'treibsand0', 'treibsand5', 'treibsand19', 'treibsand16'], w: [['siebenbrunn42', 50], ['tausendtor98', 50]], h: [.205, .745], q: [.44, .85], r: .18, nass: 'oase', see: .68 },
   'Park': { datei: 'park', g: 'gruen', b: ['farnpfad0', 'nebeltreppe7', 'farnpfad4', 'nebeltreppe0', 'farnpfad7', 'nebeltreppe3', 'farnpfad6'], w: [], h: [.60, .27], q: [.70, .28], r: .1, nass: 'wasser', see: .66 },
   'Aschenland': { datei: 'aschenland', g: 'asche', b: ['obsidianfeld2', 'obsidianfeld4', 'obsidianfeld6', 'krater15', 'krater13', 'obsidianfeld11'], w: [['hammerglut19', 50]], h: [.83, .885], q: [.905, .86], r: .115, insel: true, nass: 'lava', see: .63, weg: ['#241a22', '#a8968e', '#c8b6aa'], dazu: 'glut' },
-  'Unterblau': { datei: 'unterblau', g: 'kueste', b: ['horchbucht1', 'horchbucht5', 'horchbucht6'], w: [], h: [.47, .92], q: [.63, .94], r: .11, insel: true, nass: 'tiefwasser', see: .5, dazu: 'glimmen' },
+  'Unterblau': { datei: 'unterblau', g: 'riff', b: ['korallen0', 'korallen1', 'korallen2', 'korallen3', 'korallen4', 'korallen5', 'korallen6', 'korallen1'], w: [], h: [.47, .92], q: [.63, .94], r: .11, insel: true, nass: 'tiefwasser', ufer: 'riff', see: .5, weg: ['#5c8ca4', '#e8dcb4', '#f8f2d6'], dazu: 'glimmen' },
 };
 const ERSATZ = { datei: '', g: 'gruen', b: ['farnpfad0'], w: [], h: [.5, .5], q: [.5, .5], r: .1 }, landBildDaten = (w) => LAND[w.name] || ERSATZ;      // ein Land ohne Eintrag bleibt schlicht grün, nie ein Fehler
 // Wie ein Ufer aussieht: Saum am Wasser, flache Zone [Farbe, Breite], an Land [Farbe, Breite, Stärke], nach außen verlaufend, und die schmale Kante dazwischen
@@ -33,6 +33,7 @@ const UFER = {
   oase: { saum: [240, 253, 240], flach: [150, 238, 214, 8], land: [124, 172, 84, 10, .9], kante: [108, 120, 62] },
   moorwasser: { saum: [120, 178, 168], flach: [62, 118, 116, 7], land: [44, 58, 46, 6, .6], kante: [34, 46, 40] },
   tiefwasser: { saum: [150, 226, 246], flach: [50, 128, 190, 9], land: [92, 76, 168, 8, .5], kante: [34, 26, 76] },
+  riff: { saum: [206, 248, 244], flach: [84, 190, 206, 12], land: [150, 196, 196, 10, .7], kante: [44, 92, 140] },
   wolke: { saum: [255, 255, 255], flach: [236, 246, 255, 7], land: [86, 82, 44, 6, .55], kante: [96, 78, 48] },
   lava: { saum: [255, 240, 160], flach: [255, 196, 72, 6], land: [232, 92, 40, 15, .75], kante: [58, 26, 28] },
 };
@@ -106,7 +107,7 @@ function rueckeAuseinander(L, w, h, SPERR, saat) {
 }
 
 // ---------- Die gemalte Landschaft ----------
-const BODENFARBE = { gruen: [70, 130, 70], moor: [52, 72, 64], tief: [44, 40, 92], frost: [214, 224, 240], heide: [168, 150, 70], sand: [226, 178, 112], stufen: [142, 140, 66], asche: [78, 68, 76], kueste: [224, 200, 140], wasser: [34, 134, 168], moorwasser: [40, 66, 70], wolke: [214, 232, 248], lava: [250, 130, 30], tiefwasser: [24, 66, 106], oase: [40, 170, 184] };
+const BODENFARBE = { gruen: [70, 130, 70], moor: [52, 72, 64], tief: [44, 40, 92], frost: [214, 224, 240], heide: [168, 150, 70], sand: [226, 178, 112], stufen: [142, 140, 66], asche: [78, 68, 76], kueste: [224, 200, 140], wasser: [34, 134, 168], moorwasser: [40, 66, 70], wolke: [214, 232, 248], lava: [250, 130, 30], tiefwasser: [24, 66, 106], oase: [40, 170, 184], riff: [206, 206, 178] };
 // Unentdecktes ist blass wie eine alte Zeichnung: aus der Helligkeit wird ein Ton zwischen Tinte und Papier
 const TINTE_A = [148, 112, 72], TINTE_P = [243, 228, 190], BLASS = [0, 1, 2].map(z => { const T = new Uint8Array(256); for (let i = 0; i < 256; i++) T[i] = TINTE_A[z] + (TINTE_P[z] - TINTE_A[z]) * Math.min(1, i / 255 * .75 + .32); return T; });
 const hellVon = (r, g, b) => (r * 77 + g * 141 + b * 38) >> 8;
