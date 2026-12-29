@@ -1,7 +1,7 @@
 # Kartenbilder: macht die Bögen in grafik/karte/ aus den Karten des Spiels und schreibt die Tabelle BOGEN in js/08r_karte_welt.js. Übersicht: docs/karte.md
 # Aufruf:  python3 tools/kartenbilder.py                 alles neu
 #          python3 tools/kartenbilder.py orte gruenwirr  nur Ortsbilder, wahlweise nur bestimmter Länder (Name des Bogens). Ebenso: zeug, boden
-#          python3 tools/kartenbilder.py pruefen         ändert nichts: Hat jeder Ort ein Bild, passen Tabelle und Dateien zusammen, sind es höchstens 700 KB
+#          python3 tools/kartenbilder.py pruefen         ändert nichts: Hat jeder Ort ein Bild, passen Tabelle und Dateien zusammen, sind es höchstens 950 KB
 #          python3 tools/kartenbilder.py zeigen <ordner> ändert nichts, legt jeden Bogen als PNG mit Namen in den Ordner
 # Ein neuer Ort braucht keine Zeile hier, dann wird die Mitte der Karte genommen. Schöner ist ein Ausschnitt in ORTE.
 import asyncio, base64, json, os, re, sys
@@ -9,7 +9,7 @@ from playwright.async_api import async_playwright
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 WELT_JS, ZIEL = ROOT + '/js/08r_karte_welt.js', ROOT + '/grafik/karte/'
 ARGS = ['--no-sandbox', '--disable-background-networking', '--disable-component-update', '--disable-sync', '--no-first-run', '--allow-file-access-from-files']
-GRENZE = 700 * 1000                                   # Bytes für alle Bögen zusammen
+GRENZE = 950 * 1000                                   # Bytes für alle Bögen zusammen
 GUETE = {'orte': .36, 'zeug': .66, 'boden': .72}
 # Ausschnitt je Ort in Feldern: Mitte x, Mitte y, Breite. Das Bild ist 4 zu 3, auf der Karte sieht man davon den mittleren Kreis
 ORTE = """{
@@ -27,16 +27,16 @@ ORTE = """{
   russheim: [23.5, 5.5, 10], schwefelweg: [17, 13, 11], lavafurt: [18, 14, 13], obsidianfeld: [16.5, 17.5, 11], hammerglut: [22.5, 18, 13], glutpass: [17.5, 21, 12], krater1: [17, 12.5, 14],
   phoenixnest: [8.5, 6, 11], liegeriese: [22, 9, 15], treibwiese: [19, 15, 14], zungengrat: [19.5, 8, 13], wendelstein: [60, 10, 12], zwillingsschacht: [7.5, 15, 10], schneckenmoor: [18, 13, 12],
   quallenbucht: [16, 11, 13], horchbucht: [40, 5, 10], nesthof: [13.5, 5, 10], schonung: [17, 13, 15], stillwasser: [30, 12, 13], mooshang: [20, 4, 11], krater2: [16, 12, 13], krater3: [15, 12, 13],
-  krater4: [13, 9, 13]
+  krater4: [13, 9, 13], sg_platz: [22, 17, 15], pk_heide: [24, 9, 13], pk_schnee: [13, 8.5, 14], pk_kristall: [28, 9, 13], pk_lagune: [22.5, 15, 14], pk_wueste: [38.5, 18.5, 12], pk_vulkan: [35, 12, 10]
 }"""
 # Böden: Karte und Feldzeichen, aus deren ruhigsten Stellen ein nahtloses Stück gelegt wird. 'spiegel' nimmt ein einziges Stück und spiegelt es, für grobe Muster wie Wolken
 BODEN = """{
-  gruen: ['farnpfad', '.'], moor: ['irrweg', '.'], stufen: ['terrassen', '.'], tief: ['tropfstein', '.'], kueste: ['fundhafen', '.'], heide: ['lerchenweg', '.'], frost: ['schneepass', '.'], sand: ['duenenweg', '.'], asche: ['schwefelweg', '.'],
-  wasser: ['inselkette', '~'], moorwasser: ['schilfsee', '~'], wolke: ['windgrat', '~', 'spiegel'], lava: ['lavafurt', '~'], tiefwasser: ['unterfluss', '~'], oase: ['siebenbrunn', '~']
+  gruen: ['farnpfad', '.'], moor: ['irrweg', '.'], stufen: ['terrassen', '.'], tief: ['tropfstein', '.'], kueste: ['fundhafen', '.'], heide: ['lerchenweg', '.'], frost: ['schneepass', '.'], sand: ['duenenweg', '.'], asche: ['schwefelweg', '.'], wiese: ['sg_platz', '.'],
+  wasser: ['inselkette', '~'], moorwasser: ['schilfsee', '~'], wolke: ['windgrat', '~', 'spiegel'], lava: ['lavafurt', '~'], tiefwasser: ['unterfluss', '~'], oase: ['siebenbrunn', '~'], moos: ['mooshang', '.']
 }"""
 JS = r"""async ([ORTE, BODEN, GUETE, was, nur]) => {
   // Fester Ausgangszustand, damit die Nummern der Bäume und Häuser immer dieselben sind
-  T.neu(30); LEUTE.still = true; baueBaeume(); await KS.ladeBilder(); const A = { dateien: {}, orte: {}, zeug: {}, boden: {}, sagt: [] }, Q = eval('(' + ORTE + ')'), G = eval('(' + BODEN + ')'), LAND = KS.LAND;
+  T.neu(30); LEUTE.still = true; baueBaeume(); await KS.ladeBilder(); const A = { dateien: {}, orte: {}, zeug: {}, boden: {}, sagt: [] }, Q = eval('(' + ORTE + ')'), G = eval('(' + BODEN + ')'), LAND = KS.LAND, ALLES = Object.values(LAND).flatMap(e => [e, ...Object.values(e.beete || {})]);      // ALLES: Länder und ihre Beete
   const C = (w, h) => { const c = document.createElement('canvas'); c.width = Math.round(w); c.height = Math.round(h); return c; }, fein = (c) => { const x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; return x; };
   const raeume = async (k) => { try { bodenFrei(k); } catch (e) { } k.teile = null; await T.weiter(); };
   if (was.includes('orte')) for (const w of WELT) {
@@ -51,7 +51,7 @@ JS = r"""async ([ORTE, BODEN, GUETE, was, nur]) => {
   // Mehrere Bilder in einen Bogen legen, hohe zuerst
   const packe = (L, art) => { L.sort((a, b) => b[2] - a[2]); let x0 = 0, y0 = 0, h = 0; for (const e of L) { if (x0 + e[1] > 1024) { x0 = 0; y0 += h + 2; h = 0; } A[art][e[3]] = [x0, y0, e[1], e[2]]; x0 += e[1] + 2; h = Math.max(h, e[2]); } const c = C(1024, y0 + h), x = fein(c); for (const e of L) x.drawImage(e[0], ...A[art][e[3]]); A.dateien[art] = c.toDataURL('image/webp', GUETE[art]); };
   if (was.includes('zeug')) {                          // Bäume, Häuser, Schiff: „farnpfad0“ ist das erste der verschiedenen Dinge auf der Karte farnpfad
-    const gross = new Set(Object.values(LAND).flatMap(e => e.w.map(q => q[0]))), alle = new Set([...gross, ...Object.values(LAND).flatMap(e => e.b), 'aschenstrand35']), je = {}, L = []; for (const k of alle) { let n = k.length - 1; while (/\d/.test(k[n - 1]) && !KARTEN[k.slice(0, n)]) n--; const id = k.slice(0, n); if (!KARTEN[id]) { A.sagt.push('Keine Karte zu ' + k); continue; } (je[id] = je[id] || []).push(+k.slice(n)); }
+    const gross = new Set(Object.values(LAND).flatMap(e => e.w.map(q => q[0]))), alle = new Set([...gross, ...ALLES.flatMap(e => (e.b || []).concat(e.drin || [])), 'aschenstrand35']), je = {}, L = []; for (const k of alle) { let n = k.length - 1; while (/\d/.test(k[n - 1]) && !KARTEN[k.slice(0, n)]) n--; const id = k.slice(0, n); if (!KARTEN[id]) { A.sagt.push('Keine Karte zu ' + k); continue; } (je[id] = je[id] || []).push(+k.slice(n)); }
     for (const id in je) { const D = [...new Set(kartenTeile(KARTEN[id]).dinge.map(d => d.b).filter(b => b instanceof HTMLCanvasElement))]; for (const n of je[id]) { const b = D[n], k = id + n; if (!b) { A.sagt.push('Gibt es nicht: ' + k); continue; } const f = Math.min(1, (gross.has(k) ? 190 : 120) / b.height), c = C(b.width * f, b.height * f), x = fein(c); x.drawImage(b, 0, 0, c.width, c.height); L.push([c, c.width, c.height, k]);
         // Sieht das Bild noch aus wie im alten Bogen? Sonst hat sich auf der Karte die Reihenfolge geändert
         const alt = KS.teilBild(k); if (alt) { const p = C(24, 24), q = C(24, 24), P = fein(p), R = fein(q); P.drawImage(c, 0, 0, 24, 24); R.drawImage(alt, 0, 0, 24, 24); const a = P.getImageData(0, 0, 24, 24).data, d = R.getImageData(0, 0, 24, 24).data; let s = 0; for (let i = 0; i < a.length; i++) s += Math.abs(a[i] - d[i]) / a.length; if (s > 14) A.sagt.push('Sieht anders aus als bisher, bitte ansehen: ' + k); } } await raeume(KARTEN[id]); }
@@ -76,7 +76,8 @@ JS = r"""async ([ORTE, BODEN, GUETE, was, nur]) => {
     A.dateien.boden = c.toDataURL('image/webp', GUETE.boden);
   } return A; }"""
 PRUEFEN = r"""async () => { const da = await KS.ladeBilder(), B = KS.BOGEN, F = []; for (const id in KARTEN_ORTE) if (!KS.hatBild(id)) F.push('Ort ohne Bild: ' + id); for (const n in B.orte) for (const id of B.orte[n].split(' ')) if (!KARTEN_ORTE[id]) F.push('Bild ohne Ort: ' + id);
-  for (const w of WELT) { const e = KS.LAND[w.name]; if (!e) { F.push('Land ohne Eintrag in LAND: ' + w.name); continue; } if (!B.orte[e.datei]) F.push('Land ohne Bogen: ' + w.name); for (const k of e.b.concat(e.w.map(q => q[0]))) if (!KS.teilBild(k)) F.push('Fehlt in zeug: ' + k); for (const k of [e.g, e.nass]) if (k && !KS.teilBild(k)) F.push('Fehlt in boden: ' + k); }
+  for (const w of WELT) { const e = KS.LAND[w.name]; if (!e) { F.push('Land ohne Eintrag in LAND: ' + w.name); continue; } if (!B.orte[e.datei]) F.push('Land ohne Bogen: ' + w.name); for (const k of e.b.concat(e.w.map(q => q[0]))) if (!KS.teilBild(k)) F.push('Fehlt in zeug: ' + k); for (const k of [e.g, e.nass]) if (k && !KS.teilBild(k)) F.push('Fehlt in boden: ' + k);
+    for (const id in e.beete || {}) { const q = e.beete[id]; if (KARTEN_ORTE[id] === undefined || biotopVon(id) !== w) F.push('Beet ohne Ort: ' + id); for (const k of (q.b || []).concat(q.drin || [])) if (!B.zeug[k]) F.push('Fehlt in zeug: ' + k); for (const k of [q.g, q.nass]) if (k && !B.boden[k]) F.push('Fehlt in boden: ' + k); } }
   const G = KS.bogenGroesse(); for (const n in B.orte) { const L = B.orte[n].split(' ').length; if (!G[n]) F.push('Datei fehlt: ' + n + '.webp'); else if (G[n][0] !== 960 || G[n][1] !== Math.ceil(L / 4) * 180) F.push('Bogen passt nicht zur Tabelle: ' + n); } return F; }"""
 ZEIGEN = r"""async (n) => { const i = new Image(); i.src = 'grafik/karte/' + n + '.webp'; await i.decode(); const c = document.createElement('canvas'), B = KS.BOGEN; c.width = i.width; c.height = i.height; const x = c.getContext('2d'); x.fillStyle = '#8a8a98'; x.fillRect(0, 0, c.width, c.height); x.drawImage(i, 0, 0); x.font = '12px sans-serif'; x.lineWidth = 3;
   const t = (s, a, b) => { x.strokeStyle = '#000'; x.strokeText(s, a, b); x.fillStyle = '#fff'; x.fillText(s, a, b); }; if (B.orte[n]) B.orte[n].split(' ').forEach((id, k) => { t(id, k % 4 * 240 + 4, Math.floor(k / 4) * 180 + 14); x.strokeStyle = 'rgba(255,255,255,.7)'; x.lineWidth = 1; x.beginPath(); x.arc(k % 4 * 240 + 120, Math.floor(k / 4) * 180 + 90, 90, 0, 7); x.stroke(); x.lineWidth = 3; }); else for (const k in B[n]) t(k, B[n][k][0] + 2, B[n][k][1] + 12); return c.toDataURL('image/png'); }"""

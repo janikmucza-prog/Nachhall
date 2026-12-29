@@ -1,0 +1,126 @@
+'use strict';
+// ===================================================================
+// NACHHALL  -  Der Park: Karten für Riffgarten und Glimmgang, zwei Zonen am Wartplatz.
+// Aussehen und Spielregel stehen in js/08p_park_meer.js, angemeldet wird mit parkKarten (js/05k_schonung.js), die Tore zum Platz stehen fest.
+// ===================================================================
+{
+  // [Name, von, bis, Gewicht, wann, Lieblingsbeere, frisst auch, was, Eigenart]. was: n = kommt übers Wasser, s = selten, u = ganz selten, nur am Lockstein und nur zur Lieblingsbeere. Eigenart: scheu, ohr, ruhe, neu.
+  // Neue Arten kommen als weitere Zeile dazu, mehr ist nicht nötig
+  const ARTEN = {
+    pk_lagune: [
+      ['Sandstern', 30, 31, 4, 'immer', 'salat', 'radieschen ohne', 'n', 'ruhe'],
+      ['Schuppfin', 30, 32, 4, 'tag', 'radieschen', 'bohne moehre', 'n', 'scheu'],
+      ['Klappschal', 30, 32, 3, 'immer', 'kohl', 'minze pilz', 'n', 'neu'],
+      ['Gleitwog', 30, 33, 3, 'tag', 'minze', 'melone tomate', 'n', 'scheu'],
+      ['Heuler', 30, 33, 3, 'immer', 'melone', 'kuerbis kohl moehre', 'n', 'neu'],
+      ['Korallkron', 32, 34, 2, 'immer', 'bohne', 'kamille salat', 'ns', 'ruhe'],
+      ['Tintling', 30, 32, 3, 'nacht', 'pilz', 'tomate radieschen', 'n', 'ohr'],
+      ['Nesselkron', 33, 35, 2, 'nacht', 'kamille', 'minze bohne', 'n', 'ohr'],
+      ['Perlmuta', 35, 35, 1, 'immer', 'moehre', '', 'nu', 'ruhe'],
+      ['Rüschel', 32, 35, 1, 'immer', 'tomate', 'kamille kuerbis', 'n', 'ruhe'],
+    ],
+    pk_kristall: [
+      ['Glitz', 26, 28, 4, 'immer', 'minze', 'ohne bohne', '', 'ruhe'],
+      ['Splitter', 26, 28, 4, 'immer', 'salat', 'radieschen kohl', '', 'neu'],
+      ['Flimmer', 27, 29, 3, 'tag', 'tomate', 'melone kamille', '', 'ohr'],
+      ['Treppan', 28, 30, 3, 'immer', 'kohl', 'moehre kuerbis', '', 'ohr'],
+      ['Bernbrumm', 30, 31, 2, 'immer', 'kuerbis', 'bohne tomate', 's', 'ruhe'],
+      ['Leuchtan', 28, 30, 2, 'tag', 'bohne', 'pilz minze', '', 'neu'],
+      ['Flattrix', 26, 28, 3, 'nacht', 'pilz', 'kamille salat', '', 'ohr'],
+      ['Mucks', 26, 28, 3, 'nacht', 'radieschen', 'melone moehre', '', 'scheu'],
+      ['Störgeist', 34, 34, 1, 'immer', 'kamille', '', 'u', 'scheu'],
+      ['Dimmel', 28, 31, 1, 'immer', 'melone', 'pilz radieschen', '', 'scheu'],
+    ],
+  };
+  // Zeichen: k gibt es als Riff, offene See, Düne und Höhlenwand, js/08p_park_meer.js malt das Passende. Y ist an der Lagune eine Palme, im Gang ein Kristall. ',' ist Strandhafer oder Leuchtgras
+  // Seegras und Leuchtgras: Kreise aus [Mitte, Mitte, Halbmesser, Halbmesser]. In der Lagune wächst es unter Wasser, dort findet man schwimmend jemanden
+  const SEEGRAS = [[27, 6.6, 3.4, 1.7], [12.5, 13, 2.4, 2.2], [13, 26, 2.6, 2.4], [37.2, 21, 1.9, 3], [23, 31.4, 4, 1.7], [27.4, 15.4, 2.1, 1.5]];
+  const felder = (Z, kreise) => { const L = []; Z.forEach((r, y) => [...r].forEach((c, x) => { if (c === ',' || (c === '~' && kreise.some(([a, b, p, q]) => Math.hypot((x - a) / p, (y - b) / q) < 1))) L.push(x + ',' + y); })); return L.join(' '); };
+  const LAGUNE = [
+    'kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk',
+    'kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk',
+    'kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk',
+    'kkkkkkkkk.....k~~~~~~~~~~~~~~~~~~kkkkkkkkkkk',
+    'kkkk...Y.....~~~~~~~~~~~~~~~~~~~~~~~kkkkkkkk',
+    'kkk.........~~~~~~~~~~~~~~~~~~~~~~~~~kkkkkkk',
+    'kkk.,,,....~~....~~~~~~~~~~~~~~~~~~~~~~kkkkk',
+    'kkk,,.,,..~~....T.~~~~~~~~~~~~~~~~~~~~~kkkkk',
+    'kkk,,,,,.~~~.u....~~~~~~~~~~~~~~~~~~~~~~kkkk',
+    'kkkY,...~~~~~....~~~~~~~~~~~~~~~~~~~~~~~~kkk',
+    'kk......~~~~~~~~~~~~~~~kk~~~~~~~~~~~~~~~~kkk',
+    'kk......~~~~~~~~~~~~~kkkkkkk~~~~~~~~~~~~~kkk',
+    'kk..q...~~~~~~~~~~~kkkkkkkkk~~~~~~~~~~~~~kkk',
+    'kk......~~~~~~~~~~kkkkk~~~kk~~~~~~~~~~~~~kkk',
+    'kkY.,,..~~~~~~~~~kkkk~~~~~~~~~~~~~~~~~~~~~kk',
+    'kk..,,,.~~~~~~~~~kkk~~~~~~~~~~~~~~~~~~~~~~kk',
+    'kk......~~~~~~~~~kkk~~~~~~~~~~~kk~~~~~~~~~kk',
+    'k.S....~~~~~~~~~~~~~~~~~~~~~~~~kkk~~~~~~~~kk',
+    '====BBBBB~~~~~~~~~~~~~~~~~~~~~~kkk~~~~~~~~kk',
+    'k.....~~~~~~~~~~~~~~~~~kAk~~~~~kkk~~~~~~~~kk',
+    'kk.n..~~~~~~~~~~~~~~~~~~~~~~~~~kkkk~~~~~~~kk',
+    'kk.....~~~~~~~~~~~~~~~~~~~~~~~~~kkk~~~~~~~kk',
+    'kk..,,.~~~~~~~~~kk~~~~~~~~~~~~~~kk~~~~~~~~kk',
+    'kk.,,,..~~~~~~~~kkk~~~~~~~~~~~~~~~~~~~~~~~kk',
+    'kk.q....~~~~~~~~~kkkk~~~~~~~~~~~~~~~~~~~~kkk',
+    'kk.......~~~~~~~~kkkkkkkkkkk~~~~~~~~~~~~~kkk',
+    'kk..,,...~~~~~~~~~~kkkkkkkkk~~~~~~~~~~~~~kkk',
+    'kkY,,,,..~~~~~~~~~~~~~~kkk~~~~~~~~~~~~~~~kkk',
+    'kkk,,,,..~~~~~~~~~~~~~~~~~~~~~~~~~..~~~~kkkk',
+    'kkk.,,...~~~~~~~~~~~~~~~~~~~~~~~......~~kkkk',
+    'kkk.T.....~~~~~~~~~~~~~~~~~~~~~~...T..~kkkkk',
+    'kkk...q,,,~~~~~~~~~~~~~~~~~~~~~~.Y....kkkkkk',
+    'kkkk...,,,,~~~~~~~~~~~~~~~~~~~~~~~..~kkkkkkk',
+    'kkkkk..,Y,..k~~~~~~~~~~~~~~~~~~~~~~kkkkkkkkk',
+    'kkkkkkkkk....kk~~~~~~~~~~~~~~~~~~kkkkkkkkkkk',
+    'kkkkkkkkkkkkkkkkkk~~~~~~~~~~~kkkkkkkkkkkkkkk',
+    'kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk',
+    'kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk'], GANG = [
+    'kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk',
+    'kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk',
+    'kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk',
+    'kkkkkkkkkkkkkkkkk..T..k....kk.....kkkkkkkkkk',
+    'kkkkkkk.kkk......,..........,,.....kkkkkkkkk',
+    'kkkk.,,,.....Y..,,,.....Yk.,,,,,....kkkkkkkk',
+    'kkkk,,,,,...kk..,,,....kkk..,,,.....kkkkkkkk',
+    'kkk.,,,,,...kkk..,.....kkk.....q......kkkkkk',
+    'kkk.,,,,.....kkkkk...kkkkkk............kkkkk',
+    'kkk.....q...kkkkkkkY..kkkkkkk....kkkY..kkkkk',
+    'kkk..........kkkkkkk...kkkkkY..kkkkkk...kkkk',
+    'kkkk.......Y...kkkkkk......k...kkkkkk...kkkk',
+    'kkkkk...kkkk...kkkkkkk..Y......kkkkkk...kkkk',
+    'kkkkk..kkkkkk..kkkkkkkkk.....kkkkkk..,,,,kkk',
+    'kkkk...kkkkkY...kkkkkkk....kkkkkkk...,,,,.kk',
+    'kkkk..kkk.......kkkkkk...kkkkkkkkk........kk',
+    'kkkk..kk.........kkkkk..kkkkkkkkkk........kk',
+    'kkkk..k..Y.kkk....kkkk...kkkkkkkkk...q....kk',
+    'kkkk.....kkkkkk.Y.........kkkkkkkk........kk',
+    'kkkkk....kkkkkkkk..,........kk..k...kk...kkk',
+    'kkkkk...kkkkkkkkk.,,,,......Y......kkkk..Ykk',
+    'kkkkk,....kkkkkkk.,,,.............kkkkkk..kk',
+    'kkkk,,,....kkkkkkk..,...........kkkkkkkk..kk',
+    'kkk.,,,,....kkkkkk........kkkk...Ykkkkk...kk',
+    'kkk..,......kkkkkk......nkkkkkk...kkk....kkk',
+    'kkk.........kkkkk...k....kkkkkk........,,kkk',
+    'kkk.T........kkk...kkkY..kkkkkkkk......,.,.k',
+    'kkkk..........Y....kk....kkkkkkkkkkk...,,,.k',
+    'kkkkkkkkkkkk.....kkk.....kkkkkkkkkkk....T..k',
+    'kkkkkkkkkkkkkkkkkkkk....kkkkkkkkkkkk......kk',
+    'kkkkkkkkkkkkkkkkkkkk..=kkkkkkkkkkkkkk...kkkk',
+    'kkkkkkkkkkkkkkkkkkkk..=Skkkkkkkkkkkkkkkkkkkk',
+    'kkkkkkkkkkkkkkkkkkkkk.=.kkkkkkkkkkkkkkkkkkkk',
+    'kkkkkkkkkkkkkkkkkkkkkk=kkkkkkkkkkkkkkkkkkkkk'];
+  parkKarten({
+    // Tor bei (0, 18), Ankunft (1, 18). Beides ist mit dem Wartplatz verabredet und bleibt, wo es ist. schwimm: hier trägt einen jedes Wasserwesen, zur Not das geliehene. Nie in RITT eintragen, sonst gäbe es Kämpfe
+    pk_lagune: { titel: 'Riffgarten', bio: 'pk_lagune', musik: 'sg_wald', sgHoechst: 44, schwimm: true, z: LAGUNE, seegras: SEEGRAS, wiese: felder(LAGUNE, SEEGRAS),
+      tore: [[0, 18, 'sg_platz', 42, 18]], stellen: [[4, 12], [3, 24], [6, 31]], taten: { '3,20': 'sgBank' },
+      schilder: { '2,17': 'RIFFGARTEN. Nebeneinander schwimmen erlaubt. Ausdrücklich.' },
+      items: [{ x: 4, y: 30, item: 'ernte_tomate', n: 2, flag: 'fund_lagune1', text: 'Zwei Beeren, in ein Badetuch gewickelt. Das Badetuch gehört niemandem. Es liegt hier nur gern.' }, { x: 16, y: 7, item: 'silbersiegel', n: 1, flag: 'fund_lagune2W', text: 'Im Sand steckt etwas Silbernes. Ein Krebs hat es bewacht und wirkt erleichtert.' }, { x: 35, y: 30, item: 'ernte_melone', n: 2, flag: 'fund_lagune3W', text: 'Zwei Beeren im Schatten der Palme. Kühler wird es hier nicht.' }],
+      figuren: [{ id: 'pk_ylva', name: 'Ylva', x: 3, y: 16, dir: 3, look: 'pk_ylva', fn: 'pkYlva' }, { id: 'pk_bosse', name: 'Bosse', x: 6, y: 26, dir: 3, look: 'pk_bosse', fn: 'pkBosse' }] },
+    // Tor bei (22, 33), Ankunft (22, 32). Beides ist mit dem Wartplatz verabredet und bleibt, wo es ist
+    pk_kristall: { titel: 'Glimmgang', bio: 'pk_kristall', musik: 'sg_wald', sgHoechst: 42, z: GANG, wiese: felder(GANG, []),
+      tore: [[22, 33, 'sg_platz', 34, 4]], stellen: [[8, 9], [31, 7], [37, 17]], taten: { '24,24': 'sgBank' },
+      schilder: { '23,31': 'GLIMMGANG. Taschenlampen bitte schlafen legen.' },
+      items: [{ x: 19, y: 3, item: 'lichtsplitter', n: 1, flag: 'fund_gang1', text: 'Ein Kiesel, der leise leuchtet. Er hat sich verlaufen und tut so, als wohne er hier.' }, { x: 40, y: 28, item: 'ernte_pilz', n: 2, flag: 'fund_gang2', text: 'Zwei Beeren in einer Mulde. Du findest sie mit dem Fuß. Entschuldigung, sagt der Fuß.' }, { x: 4, y: 26, item: 'heiltee', n: 2, flag: 'fund_gang3', text: 'Eine Kanne und zwei Becher. Im Dunkeln schmeckt jeder Tee nach dem, den man gerade braucht.' }],
+      figuren: [{ id: 'pk_ruben', name: 'Ruben', x: 21, y: 29, dir: 0, look: 'pk_ruben', fn: 'pkRuben' }, { id: 'pk_leni', name: 'Leni', x: 9, y: 23, dir: 2, look: 'pk_leni', fn: 'pkLeni' }] },
+  }, ARTEN);
+}

@@ -16,6 +16,7 @@ const WEG_TOR = {
   frostTorZu: 'Im Gletschertor steht noch eine Wand aus Eis.', ascheKraterZu: 'Vor dem Krater steht noch eine Wand aus kalter Asche.', ascheTunnelZu: 'Der Tunnel ist zu. Die Winde dafür steht am Nordufer der Lavafurt.',
   fsSeilUnten: 'Zum Treibsand hängt noch kein Seil. Das lässt man von oben herunter.', fsSeilOben: 'Am Pflock im Treibsand ist das Seil noch aufgerollt.',
 };
+Object.assign(WEG_TOR, schonung.wegTor);              // die Tore im Park, js/08p_park_platz.js
 // Uebergaenge ohne Tor: [von, nach, Ereignis an der Stelle, offen?, was sonst fehlt]. Ohne Satz ist der Uebergang einfach nicht da, solange er zu ist. Geheime Orte gelten nur, wenn man schon dort war
 const WEG_STEGE = [
   ['farnpfad', 'lichtung', 'bogen'], ['flussaue', 'grotte', 'spalt'], ['flussaue', 'geroell', 'brocken'], ['altried', 'nebelinsel', 'bootFahrt'], ['nebelinsel', 'altried', 'bootZurueck'], ['torfstich', 'stollen', 'schacht'], ['stelzenried', 'irrlichthain', 'zumHain'],

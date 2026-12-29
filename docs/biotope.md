@@ -67,7 +67,7 @@ Acht Umwege mit Belohnung, je einer am Rand eines alten Weges. Keiner führt an 
 | Liegender Riese | Flussaue | Ein Baum mit zwei Ebenen, oben drüber und unten durch |
 | Treibwiese | Torfstich | Die Wiese treibt dorthin, wo man sich gegen den Rand stemmt |
 | Zungengrat | Windgrat | Anlauf: so viele gerade Schritte, so weit der Sprung |
-| Schonung, Stillsee, Mooshang | Terrassengärten, durch das Torhaus | Locken statt kämpfen, siehe docs/nebenbei.md |
+| Park: Wartplatz mit neun Zonen, darunter Schonung, Stillsee, Mooshang | Terrassengärten, durch das Torhaus | Locken statt kämpfen, siehe docs/nebenbei.md |
 | Wendelstein | Nebeltreppe | Eine Runde um den Turm ist ein Stockwerk |
 | Doppelschacht | Kristallhalle | Das Spiegelbild braucht auch ein freies Feld. Wo nur drüben etwas im Weg steht, schimmert es auf der eigenen Seite blau |
 | Schneckenmoor | Schwarzer See, später auch Tropfsteintreppe | Nur die Schneckenspur trägt |

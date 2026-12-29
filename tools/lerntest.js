@@ -1,6 +1,6 @@
 // Prueft die Lernlisten aller Arten gegen die Regeln aus dem Dokument Attacken und Typen. Aufruf: node tools/lerntest.js
 const fs = require('fs'), path = require('path'), root = path.join(__dirname, '..');
-const src = ['00_inhalte', '01_gfx', '03_daten_wesen', '04_daten_kampf', '04b_kueken'].map(f => fs.readFileSync(path.join(root, 'js', f + '.js'), 'utf8')).join('\n');
+const src = ['00_inhalte', '01_gfx', '03_daten_wesen', '04_daten_kampf', '04b_kueken', '04c_parkarten'].map(f => fs.readFileSync(path.join(root, 'js', f + '.js'), 'utf8')).join('\n');
 const { WESEN, WESEN_ANZAHL, ATTACKEN, lernliste, schwaechen, typWirkung, TYP_STARK, entwicklungsAttacke, neueKreatur } = new Function(src + ';return {WESEN,WESEN_ANZAHL,ATTACKEN,lernliste,schwaechen,typWirkung,TYP_STARK,entwicklungsAttacke,neueKreatur};')();
 let fehler = 0, laengen = {}, ohneAntwort = [], benutzt = new Set(), ohneEntw = 0;
 for (let nr = 1; nr <= WESEN_ANZAHL; nr++) {
