@@ -5,7 +5,7 @@ const fs = require('fs'), path = require('path'), root = path.join(__dirname, '.
 const karten = [...fs.readFileSync(path.join(root, 'index.html'), 'utf8').matchAll(/src="js\/(05[^"]*)\.js"/g)].map(m => m[1]).filter(f => !/^05[bc]_/.test(f));
 const src = ['00_inhalte', '01_gfx', ...karten].map(f => fs.readFileSync(path.join(root, 'js', f + '.js'), 'utf8')).join('\n');
 const laut = console.error; console.error = () => { }; const { KARTEN, FEST, KARTEN_FEHLER } = new Function(src + ';return {KARTEN,FEST,KARTEN_FEHLER};')(); console.error = laut;
-const NEULAND = ['heide', 'frost', 'sand', 'asche'];      // hier darf ein Fund auch hinter Wasser oder Felsen liegen, in den alten Biotopen sagt das ein W am Ende der Flagge
+const NEULAND = ['heide', 'frost', 'sand', 'asche', 'unterblau'];      // hier darf ein Fund auch hinter Wasser oder Felsen liegen, in den alten Biotopen sagt das ein W am Ende der Flagge
 const nachDraussen = (id) => { const o = [id], s = new Set(o); while (o.length) { const k = KARTEN[o.pop()]; if (!k) continue; if (!k.innen) return true; for (const t of k.tore || []) if (!s.has(t[2])) { s.add(t[2]); o.push(t[2]); } } return false; };      // Innenraum, dessen Stadt noch fehlt
 const KUENSTE = fs.readFileSync(path.join(root, 'js', '08g_hallen.js'), 'utf8'), { RITT, WUCHT_NICHT } = new Function(['RITT = \\{[^]*?\\n\\}', 'WUCHT_NICHT = \\[[^\\]]*\\]'].map(r => 'const ' + new RegExp(r).exec(KUENSTE)[0]).join(';\n') + ';return {RITT,WUCHT_NICHT};')();
 let fehler = 0; const sag = (t) => { fehler++; console.log('FEHLER ' + t); }; KARTEN_FEHLER.forEach(sag);
@@ -30,6 +30,7 @@ for (const id in KARTEN) {
   for (const s in k.schilder || {}) { const [x, y] = s.split(',').map(Number); if (k.z[y][x] !== 'S') sag(id + ': Schildtext bei ' + s + ' ohne Schild'); }
   for (let y = 0; y < k.h; y++) for (let x = 0; x < k.w; x++) if (k.z[y][x] === 'S' && !(k.schilder || {})[x + ',' + y]) sag(id + ': Schild bei ' + x + ',' + y + ' ohne Text');
   for (const it of k.items || []) if (k.z[it.y][it.x] !== 'T') sag(id + ': Fund bei ' + it.x + ',' + it.y + ' ohne Zeichen T');
+  for (const it of k.items || []) if (!it.text) sag(id + ': Fund bei ' + it.x + ',' + it.y + ' ohne Text');
   for (const b of k.briefe || []) { if (!frei(k, b.x, b.y)) sag(id + ': Brief ' + b.nr + ' liegt auf "' + k.z[b.y][b.x] + '"'); if ((k.figuren || []).some(f => f.x === b.x && f.y === b.y)) sag(id + ': Brief ' + b.nr + ' liegt unter einer Figur'); if ((k.tore || []).some(t => Math.abs(t[0] - b.x) + Math.abs(t[1] - b.y) <= 1 && !(t[0] === b.x && t[1] === b.y) && false)) sag(id + ': Brief vor einem Tor'); }
   const belegt = {}; for (const f of k.figuren || []) { const key = f.x + ',' + f.y; if (belegt[key]) sag(id + ': zwei Figuren auf ' + key + ' (' + belegt[key] + ', ' + f.id + ')'); belegt[key] = f.id; }
   // alle Tore von einem Tor aus erreichbar (Ankunftsfelder der Gegenseite)

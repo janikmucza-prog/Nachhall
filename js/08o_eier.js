@@ -44,7 +44,7 @@ let eier = null;
   function glanzVon(a, b) { const n = (a.glanz ? 1 : 0) + (b.glanz ? 1 : 0), f = fremd(a.nr, b.nr); return n > 1 ? 512 : n && f ? 640 : n || f ? 1024 : 4096; }
   function vierFuer(nr, dazu) {                       // die Auswahl beim Lauschen: dieses und drei andere, deren Stimme anders klingt
     const L = [nr], geht = (q) => q && !L.includes(q) && L.every(o => anders(o, q) > 5); for (const q of dazu || []) if (L.length < 3 && geht(q)) L.push(q);
-    const alle = WESEN.filter(w => w && w.k === 0 && !EINZEL.includes(w.tier) && unterste(w.nr) === w.nr).map(w => w.nr), bekannt = alle.filter(q => SP.gesehen[q]), farbig = (T) => T.filter(q => WESEN[q].t1 === WESEN[nr].t1);
+    const alle = WESEN.filter(w => w && w.k === 0 && !w.meer && !EINZEL.includes(w.tier) && unterste(w.nr) === w.nr).map(w => w.nr), bekannt = alle.filter(q => SP.gesehen[q]), farbig = (T) => T.filter(q => WESEN[q].t1 === WESEN[nr].t1);
     for (const topf of [farbig(bekannt), farbig(alle)]) for (let v = 0; v < 40 && topf.length && !L.some(q => q !== nr && WESEN[q].t1 === WESEN[nr].t1); v++) { const q = topf[zufall(topf.length)]; if (geht(q)) L.push(q); }      // eines hat denselben Typ, sonst verriete die Schale alles
     for (const topf of [bekannt.length > 8 ? bekannt : alle, alle]) for (let v = 0; v < 80 && L.length < 4; v++) { const q = topf[zufall(topf.length)]; if (geht(q)) L.push(q); }
     for (let i = L.length - 1; i > 0; i--) { const j = zufall(i + 1); [L[i], L[j]] = [L[j], L[i]]; } return L;

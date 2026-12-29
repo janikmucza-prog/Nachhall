@@ -13,6 +13,7 @@ Regel: Jedes Biotop bekommt sechs bis sieben Zonen und einen besonderen Ort mit 
 | Frostkamm | Schneepass, Daunendorf, Tannengrund, Eisspiegel, Hohenfrost, Lawinenhang, Gletschertor | Gletscher, vier Räume | Rutschen auf Eis, Lawinen, Rufen, Antworten auf eingefrorene Fragen | Hier friert ein, was nie eine Antwort bekommen hat | gebaut |
 | Flimmersand | Dünenweg, Siebenbrunn, Flimmerebene, Knochental, Tausendtor, Glaswüste, Treibsand | Die große Sanduhr, vier Räume | Luftspiegelungen, Rippen als Trommel, Spiegelbilder ohne Vorbild, Sanduhren umdrehen | Die Zeit steht kurz vor zwölf, und eine Karawane ist seit tausend Jahren gleich da | gebaut |
 | Aschenland | Aschenstrand, Rußheim, Schwefelweg, Lavafurt, Hammerglut, Obsidianfeld, Glutpass | Krater, vier Räume | Dampf, Lavasteine, Sonnenspiegel, Glutschalen und Säulen | Der Feuervogel ist nicht erloschen, ihm hat nur keiner Holz gebracht | gebaut |
+| Unterblau | Buntriff, Wogenwiese, Tangwald, Mittendrin, Schummergraben, Atemgrund, Lauschsaal (geheim) | Der Dampfer Kopfüber, er steht auf dem Kopf | Tauchen, Strömung, Summmuscheln, fünf Kronleuchter | Was oben keiner mehr summt, sinkt hinunter und klingt dort weiter | gebaut |
 
 Geheime Orte, die erst eine Aufgabe öffnet: Wolkenbank (`horn`), Zwischenstufe (`zaehlen`), Tanzhöhle (`bass`), Kristallherz (`ader`), Mondbucht (`mond`), Flascheninsel (`flaschen`), Irrlichthain (`sechzehn`), in den vergessenen Ländern Ernteglück (einschlafen im lila Mohn), Nordlicht, Sternenoase (`fssterne`) und Phönixnest. Jeder hat ein eigenes Wesen, das sonst nirgends vorkommt.
 
@@ -26,6 +27,8 @@ Die vier vergessenen Länder hängen außen daran und sind für die Hauptgeschic
 | Frostkamm | Nordtor im Gipfeldorf, mit dem Standzeichen | 23 bis 31 | Daunendorf | Hohenfrost |
 | Flimmersand | Klippenweg landeinwärts, sobald man am Meer war | 33 bis 41 | Siebenbrunn | Tausendtor |
 | Aschenland | Schiff ab Fundhafen nach dem Finale | 41 bis 50 | Rußheim | Hammerglut |
+
+Unterblau liegt darunter. Man taucht mit dem Tauchgang (Vera in Fundhafen) an der dunklen Stelle vor der Inselkette hinunter, sobald man am Leuchtturm war. Level 38 bis 46, Stadt mit Halle ist Mittendrin. Acht Kreaturen gibt es nur dort (Daten in `js/04d_meerwesen.js`, die gemalten Bilder in `js/02e_meer_gemalt.js`, Gang und Eigenart in `js/06f_meerwesen_bild.js`): Kräusel und Fransolin, Prustel und Plustrich, Lauschel und Nachhorn, Blubbel. Girlandra ist nicht wild, sie wartet am Atemgrund, wenn die Altmuschel offen war. Bauweise: `docs/biotop_bauen.md`.
 
 
 ## Stufenland, Tieflicht, Splitterküste: Technik

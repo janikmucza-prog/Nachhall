@@ -67,7 +67,7 @@ Acht Seiten, eine je Land. Die drei Funde einer Seite bringen ein Silbersiegel, 
 
 Datei: `js/08l_revanche.js` (alles unter `revanche`), dazu der Reiter „Revanche“ im Tagebuch (`js/08s_buecher.js`) und der Abschnitt `RE` in `tools/schnelltest.py`.
 
-**Hüter und Meister.** Alle dreizehn (neun Hüter, vier Meister) fordern dich nach dem Sieg noch dreimal. Zeichen, Rat und Enden bleiben unberührt. Wer eine Runde will, trägt einen roten Kringel über dem Kopf. Man spricht ihn an, er fragt, und bei „Nein“ kommt das alte Gespräch wie immer.
+**Hüter und Meister.** Alle vierzehn (zehn Hüter, vier Meister) fordern dich nach dem Sieg noch dreimal. Zeichen, Rat und Enden bleiben unberührt. Wer eine Runde will, trägt einen roten Kringel über dem Kopf. Man spricht ihn an, er fragt, und bei „Nein“ kommt das alte Gespräch wie immer.
 
 | Runde | Wann | Belohnung |
 | --- | --- | --- |
@@ -83,7 +83,7 @@ Dazu gibt es jedes Mal Geld. Eine Niederlage kostet nichts: Das Team ist danach 
 
 **Hinweise.** Ein einziges Mal meldet eine Zeile am unteren Rand, dass der erste Hüter noch einmal will (`hinweisH`), und ein einziges Mal, was der Kringel über den Leuten bedeutet (`hinweis`). Beide warten, bis unten nichts anderes steht, der zweite auch, bis so jemand im Bild ist. Danach hängt nur noch ein kleiner Kringel am Reiter „Revanche“, solange ein Hüter wartet. Die Reiter des Tagebuchs malt `revanche.reiter(TAGEBUCH, n)`, jedes Schild so breit wie sein Wort. Es kommt mit jeder Liste zurecht, die in die Zeile passt.
 
-**Abschluss.** Nach allen dreizehn dritten Runden war bei Mama Besuch da. Danach hängt ein Bild an der Wand (ansprechen: ansehen, umdrehen), und es steht auch im Tagebuch.
+**Abschluss.** Nach allen dreizehn dritten Runden war bei Mama Besuch da. Danach hängt ein Bild an der Wand (ansprechen: ansehen, umdrehen), und es steht auch im Tagebuch. Marianne aus Unterblau trägt `spaet: true`: Ihr Andenken zählt mit (vierzehn), aber das Bild wartet nicht auf sie und zeigt weiter dreizehn. Hinten schreibt sie sich dazu, sobald ihre dritte Runde geschafft ist (`rueckseite`).
 
 **Spielstand.** `SP.revanche = { s, t, lv, tr, tag, heute, fertig, lehre, lehrTag, bild, hinweis, hinweisH, takt }`. Jedes Feld darf fehlen (`stand()` füllt auf). Bei alten Spielständen melden sich die Hüter nach und nach, alle knapp zwei Minuten einer.
 
@@ -493,6 +493,10 @@ Die neun neuen Arten (Nr. 391 bis 399) stehen in `js/04c_parkarten.js`, ihre han
 
 ### Eine Zone bauen
 Die Schnittstelle steht am Kopf von `js/08p_begegnung.js`: `schonung.zone(kennung, { herein, takt, schritt, laut, unter, ueber, grundrate, fund, neu, urWort, bank, spur, kniff })` und `await schonung.begegne({ ... })`. Karten und Arten meldet `parkKarten(karten, arten)` an (`js/05k_schonung.js`), dort steht auch `wiese`. Eine weitere Art ist eine Zeile mehr in der Liste der Karte, dazu die Zahl in `SG` (dort sind es neun je Zone und die neue). Böden, auf denen keine Blüten schimmern sollen (Sand, Schnee, Stein, Asche), bekommen `kahl: true`. Kennt das Spiel den Namen noch nicht, wartet sie in `parkKarten.fehlt`: Wartbuch, Zähler und Gewichte rechnen mit der Länge.
+
+### Das Becken
+
+Auf dem Wartplatz steht ein leeres rundes Becken um (9,23). Sobald man in Unterblau war (`warIn('ub_riff')`), ist es voll, atmet im Takt des Meeres (`TAUCHEN.takt`), und das Schild daneben sagt etwas anderes. Es ist nur gemalt (`js/08q_meerkarte.js`), knöcheltief und begehbar. Kein Tor, keine Zone, die Kreaturen aus Unterblau leben nicht im Park.
 
 ### Heuhaus
 Waltraud heilt. Während eines Besuchs schläft man bis zum Abend oder bis zum Morgen, höchstens alle zwanzig Minuten nach der Uhr der Beete (`schlief`). Die Beete schlafen mit, der Rastplatz (`SP.rast`) bleibt, wo er war.

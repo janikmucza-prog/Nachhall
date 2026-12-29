@@ -48,6 +48,10 @@ Die letzte Seite ist zerrissen: `schnipsel1` Gezeitenbecken, `schnipsel2` Inselk
 
 Die Wahl lässt sich wiederholen. Nach jedem Ende lassen sich binden: Urwurz, Gebirgon, Tiefatem, Lohgreif (Leuchtfeuer), Tiefenkron (Kahn), Animara (Insel im Nebel, ab Seite 5).
 
+## Unterblau
+
+Ein eigener Faden, für die drei Enden nicht nötig. Er steht als „Unterblau“ im Tagebuch (`ZIELE` in `js/08q_meerkarte.js`), sobald man Veras Fundzeichen hat und am Leuchtturm war: hinuntertauchen (`ub_riff`), drei der zwölf Summmuscheln hören (`ub_m1` bis `ub_m12`), Senta fragen (`ub_senta`), das Perlzeichen holen (`zeichen_blau`), auf Kopfüber den letzten Ton finden (`ub_zugabe`), am Atemgrund die Altmuschel hören (`ub_fertig`). Zeichen und Ton gehen in beliebiger Reihenfolge, die Altmuschel wartet auf beide. In ihr liegt keine Seite, sondern der Klang des ersten Tages.
+
 ## Aufgaben
 
 Eintrag in `AUFGABEN`: `geber` (Karte, Figur), optional `an` (Empfänger), `ab` (ab wann), `text`, `fertig`, `bote: 1` (Botengang zu `an`, den man jederzeit abgeben kann: Dann ist `fertig` immer wahr, und Karte wie Tagebuch zeigen die Aufgabe trotzdem als offen), `lohn`, `geld`, `dinge` (Fundstücke, liegen nur während der Aufgabe da), `geheim` (Ort, zu dem sie führt), `danach` und `danachAn` (was Auftraggeber und Empfänger sagen, wenn alles erledigt ist, sonst gilt wieder ihr alter Text). Gelbes ? heißt verfügbar, grünes ! heißt abgeben. Auftraggeber stehen immer an ihrem Platz (`istGeber`).

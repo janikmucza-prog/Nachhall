@@ -22,6 +22,10 @@ Alle Namen sind Arbeitsnamen aus dem Spielkonzept oder daraus abgeleitet.
 | Dickichtweg | Zweiter Weg. Sammler, ein erster Leiser, ein zugewachsener Nebenpfad für später. |
 | Blätterdach | Baumdorf in den Kronen. Erste Halle. |
 
+## Unterblau (Fassung 28)
+
+Das Biotop unter dem Meer. Was oben einer summt und dann vergisst, wird schwer und sinkt, und unten kommt es an. In Mittendrin wohnen Leute und Kreaturen im selben Haus, jede mit eigenem Stuhl. Warum, erklärt keiner. Senta hütet die Atemstube, Marianne Graben die Glockenhalle, Kapellmeister Theobald spielt auf dem Dampfer Kopfüber seit hundert Jahren Zugaben. Das Meer atmet alle acht Sekunden einmal, und alles richtet sich danach: Seegras, Blasen, Lampen, Musik.
+
 ## Begriffe
 
 | Funktion | Name in Nachhall |

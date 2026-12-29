@@ -28,6 +28,10 @@ const WEG_STEGE = [
   ['fundhafen', 'aschenstrand', 'ascheSchiff', () => fl('ende'), 'Zum schwarzen Strand fährt erst ein Schiff, wenn alles erzählt ist.'], ['aschenstrand', 'fundhafen', 'ascheHeim'],
   ['mohnfelder', 'ernteglueck', '', () => false, 'Dorthin kommt man nur im Schlaf. Der lila Mohn hilft dabei.'], ['ernteglueck', 'mohnfelder', 'heideErwachen'], ['eisspiegel', 'nordlicht', 'frostLeiter'], ['glaswueste', 'sternenoase', 'fsUnsichtbar'],
   ['treibsand', 'sanduhr1', '', () => fl('fs_ballast'), 'Der Strudel im Treibsand wirft dich noch hinaus. Du bist ihm zu leicht.'], ['glutpass', 'phoenixnest', 'ascheAufwind'],
+  // Unterblau: die dunklen Stellen, die Kellertreppe und die dicke Muschel (TAUCHEN.stellen in js/08q_tauchen.js)
+  ['inselkette', 'ub_riff', 'ubAbstieg', () => hatKunst('Tauchgang') && warIn('leuchtturm'), 'Dorthin geht es nur tauchend. Den Tauchgang lehrt Vera in Fundhafen.'], ['ub_riff', 'inselkette', 'ubSteig'],
+  ['wrackbucht', 'ub_schiff', 'ubAbstieg', () => fl('ub_auf_schiff')], ['ub_schiff', 'wrackbucht', 'ubSteig'], ['klippenweg', 'ub_stadt', 'ubAbstieg', () => fl('ub_auf_stadt')], ['ub_stadt', 'klippenweg', 'ubSteig'],
+  ['versunken', 'ub_tang', 'ubGasse', () => warIn('ub_stadt')], ['ub_tang', 'versunken', 'ubGasse', () => warIn('ub_stadt')], ['ub_tang', 'ub_lausch', 'ubLauschTor'],
 ];
 // Karten mit einem Raetsel zwischen den Ausgaengen: Karte: [Ausgaenge, die jeder fuer sich auf einer eigenen Seite liegen (alle uebrigen gehoeren zusammen), was man dort tut, Flagge, Satz solange sie fehlt].
 // Ohne Flagge stellt sich das Raetsel wieder zurueck: Der Weg gilt als offen, sobald man auf beiden Seiten schon war, und dabei steht, was dort wieder zu tun ist. Der Pruefabschnitt MA rechnet die Liste nach
@@ -96,7 +100,7 @@ function wegSchritt() {                               // wohin draussen der Pfei
 // ---------- Was an einem Ort geht ----------
 const ortZahl = (n) => n === 1 ? 'ein Ort' : n + ' Orte';
 function flugNach(id) {                               // { text, l, satz } oder { text, grund }
-  const nein = (grund) => ({ text: 'Hinfliegen', grund }), w = werKann('Windritt'); if (!warIn(id)) return nein('Hier warst du noch nie. Der Wind trägt dich nur dorthin, wo du schon warst.');
+  const nein = (grund) => ({ text: 'Hinfliegen', grund }), w = werKann('Windritt'); if (KARTEN[id].region === 'unterblau') return nein('Dorthin fliegt kein Vogel. Er müsste tauchen.'); if (W.karte.region === 'unterblau' && w && hatKunst('Windritt')) return nein(wesenName(w) + ' macht die Flügel auf und bekommt Wasser hinein. Erst auftauchen.'); if (!warIn(id)) return nein('Hier warst du noch nie. Der Wind trägt dich nur dorthin, wo du schon warst.');
   if (!hatKunst('Windritt')) return nein('Dafür brauchst du den Windritt. Den bekommst du mit dem Standzeichen.'); if (!w) return nein('Im Team ist gerade niemand, der fliegt. Du brauchst einen Vogel, eine Wolke oder einen Drachen mit Flügeln.');
   if (W.karte.innen) return nein('Hier drinnen ist die Decke im Weg. Geh erst vor die Tür.'); if (W.karte.keinFlug) return nein('Etwas an diesem Ort hält den Wind fest. Geh ein Stück weiter weg.'); const hier = ortHier(); if (id === hier) return nein('Du bist schon da.');
   const L = landeplaetze(), da = L.find(l => l[1] === id); if (da) return { text: 'Hinfliegen', l: da, satz: wesenName(w) + ' bringt dich hin.' };

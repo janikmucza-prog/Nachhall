@@ -15,6 +15,9 @@ Karten: `js/05e_hallen.js`. Rätsel, Hüter, Wegkünste und Rat: `js/08g_hallen.
 | Splitterküste | Wrack der Möwe Sieben vor Fundhafen, mit dem Segelboot am Steg | Lotte Lenz | Pumpen und Pegel im schiefen Schiff | ab 38 | Wellenzeichen | keine |
 | Flimmersand | Tausendtor | Spieglinde | Falsche Türen | ab 39 | Trugzeichen | keine |
 | Aschenland | Hammerglut | Fay Erabend | Schichtwechsel: Weichen, Lore und Schlacke | ab 48 | Glutzeichen | keine |
+| Unterblau | Mittendrin | Marianne Graben | Dreizehn Schritte Luft: Strudelmuscheln drehen, bis die Glocken voll sind | ab 44 | Perlzeichen | keine |
+
+Das Perlzeichen kam nach dem Finale dazu und trägt `spaet: true`: Der Rat der Hüter, Säusels Halle und das Ziel „Alle Zeichen“ zählen es nicht mit. Ein fertiger Stand bleibt fertig.
 
 ## Meister
 
@@ -33,7 +36,7 @@ Sie lehren eine Wegkunst, vergeben aber kein Zeichen.
 - **`ruht: '<Flagge des Hüters>'`** an einer Figur heißt: Hat man das Zeichen schon, springt sie einen nicht mehr an, kämpft aber, wenn man sie anspricht (`js/08l_leute.js`). Wer später Leute in eine alte Halle stellt, gibt ihnen das mit. Steht ein alter Spielstand genau auf ihrem Platz, rückt man ein Feld zur Seite.
 - Zeichen stehen mit Namen in `SP.zeichen`. Eine Wegkunst gilt, sobald ihr Zeichen dabei ist oder ihr Meister sie gelehrt hat (`kunstDa`). `STIMMEN` sind die acht Leute, die je eine Zeile des Liedes kennen, `ZEICHEN` die Hallen. Stände bis Fassung 21 können noch ein Fundzeichen tragen. Es wird beim Laden aussortiert (`KEIN_ZEICHEN`), der Tauchgang bleibt gelernt.
 - Die neuen Hallen wachsen mit: `hallenStufe(basis)` nimmt den Schnitt der drei stärksten Kreaturen minus eins, höchstens 36 über der Grundstufe.
-- Stärke, gemessen mit Teams von den Wegen des Landes (vier bis sechs Wesen auf Landeslevel, stärkste passende Attacke, ein paar Heilmittel, kein Wechsel aus Taktik): Imme 71, Grautvornix 98, Granita 88, Resa 77, Wieke 83, Zapf 81, Lotte 76, Spieglinde 82, Fay 76 von 100 Kämpfen gewonnen. Wer Typen abpasst und wechselt, gewinnt 90 und mehr, außer bei Imme (78). Ziel für neue Hüter: 55 bis 80 bei der ersten Spielweise.
+- Stärke, gemessen mit Teams von den Wegen des Landes (vier bis sechs Wesen auf Landeslevel, stärkste passende Attacke, ein paar Heilmittel, kein Wechsel aus Taktik): Imme 71, Grautvornix 98, Granita 88, Resa 77, Wieke 83, Zapf 81, Lotte 76, Spieglinde 82, Fay 76, Marianne 45 bis 76 (je nach Team, ab Level 42 bis 44) von 100 Kämpfen gewonnen. Wer Typen abpasst und wechselt, gewinnt 90 und mehr, außer bei Imme (78). Ziel für neue Hüter: 55 bis 80 bei der ersten Spielweise.
 - Wuchtstoß gilt überall außer auf Karten, in denen Felsen ein Rätsel sind (`WUCHT_NICHT`). Weggerollte Felsen merkt sich `SP.felsen`.
 - Schwimmritt gilt auf den Karten in `RITT` (dort stehen auch die Fische) und in `SCHWIMMT` (ohne Fische). Karten mit einem Rätsel im Wasser stehen zusätzlich in `RITT_ZU` und öffnen erst, wenn man es einmal ohne Schwimmen geschafft hat. Mehr dazu in `biotop_bauen.md`.
 - `wasserTore` sind Ausgänge, die nur schwimmend zu erreichen sind.
