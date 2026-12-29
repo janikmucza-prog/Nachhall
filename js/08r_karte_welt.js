@@ -52,6 +52,7 @@ const BOGEN = {
     flimmersand: 'duenenweg siebenbrunn knochental flimmerebene tausendtor glaswueste treibsand sanduhr1 sternenoase',
     aschenland: 'aschenstrand russheim schwefelweg lavafurt obsidianfeld hammerglut glutpass krater1 krater2 krater3 krater4 phoenixnest',
     park: 'sg_platz schonung stillwasser mooshang pk_heide pk_schnee pk_kristall pk_lagune pk_wueste pk_vulkan',
+    unterblau: 'ub_riff ub_wiese ub_schiff ub_tang ub_stadt ub_graben ub_grund ub_lausch',
   },
   zeug: {      // Bäume, Häuser, Schiff in zeug.webp: x, y, Breite, Höhe
     wurzelheim29: [0, 0, 172, 190], tempelhain33: [174, 0, 188, 190], gipfel59: [364, 0, 310, 190], leuchtturm45: [676, 0, 170, 190], scheuchenfeld80: [848, 0, 136, 190], hohenfrost102: [0, 192, 98, 190],
@@ -64,12 +65,14 @@ const BOGEN = {
     nebeltreppe9: [516, 770, 84, 112], nebeltreppe2: [602, 770, 84, 112], tropfstein0: [688, 770, 84, 112], tropfstein1: [774, 770, 84, 112], tropfstein2: [860, 770, 84, 112], tropfstein3: [0, 884, 84, 112],
     tropfstein4: [86, 884, 84, 112], horchbucht1: [172, 884, 84, 112], horchbucht5: [258, 884, 84, 112], horchbucht6: [344, 884, 84, 112], horchbucht0: [430, 884, 84, 112], horchbucht4: [516, 884, 84, 112],
     horchbucht7: [602, 884, 84, 112], strohweiler15: [688, 884, 88, 106], strohweiler18: [778, 884, 88, 106], irrweg3: [868, 884, 76, 104], irrweg5: [946, 884, 76, 104], irrweg7: [0, 998, 76, 104], strohweiler14: [78, 998, 96, 104],
-    strohweiler20: [176, 998, 96, 104], tannengrund38: [274, 998, 116, 95], tannengrund10: [392, 998, 116, 90], farnpfad6: [510, 998, 66, 81], strohweiler2: [578, 998, 58, 66], strohweiler5: [638, 998, 64, 66],
-    strohweiler0: [704, 998, 70, 58], strohweiler4: [776, 998, 58, 58], krater15: [836, 998, 64, 54],
+    strohweiler20: [176, 998, 96, 104], korallen2: [274, 998, 46, 102], tannengrund38: [322, 998, 116, 95], tannengrund10: [440, 998, 116, 90], korallen6: [558, 998, 46, 90], korallen0: [606, 998, 99, 83],
+    korallen3: [707, 998, 86, 83], farnpfad6: [795, 998, 66, 81], korallen1: [863, 998, 99, 80], korallen5: [0, 1104, 106, 74], strohweiler2: [108, 1104, 58, 66], strohweiler5: [168, 1104, 64, 66], strohweiler0: [234, 1104, 70, 58],
+    strohweiler4: [306, 1104, 58, 58], korallen4: [366, 1104, 74, 58], krater15: [442, 1104, 64, 54],
   },
   boden: {     // nahtlose Böden in boden.webp
     gruen: [8, 8, 192, 192], moor: [216, 8, 192, 192], stufen: [424, 8, 192, 192], tief: [632, 8, 192, 192], kueste: [8, 216, 192, 192], heide: [216, 216, 192, 192], frost: [424, 216, 192, 192], sand: [632, 216, 192, 192],
     asche: [8, 424, 192, 192], wasser: [216, 424, 192, 192], moorwasser: [424, 424, 192, 192], wolke: [632, 424, 192, 192], lava: [8, 632, 192, 192], tiefwasser: [216, 632, 192, 192], oase: [424, 632, 192, 192],
+    riff: [632, 632, 192, 192],
   },
 };
 // BOGEN ENDE
