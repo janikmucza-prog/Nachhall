@@ -44,7 +44,7 @@
       taten: { '12,22': 'ubSchlot', '17,23': 'ubSchlot', '23,22': 'ubSchlot', '8,17': 'ubAnker', '27,17': 'ubBullauge', '33,12': 'ubRuder', '33,13': 'ubRuder' },
       items: [{ x: 9, y: 25, item: 'starksud', n: 1, flag: 'fund_ub_schiff1', text: 'Im Tang hängt ein Picknickkorb. Zwei Butterbrote haben nicht überlebt. Eins hat jetzt Familie.' }, { x: 7, y: 6, item: 'goldsiegel', n: 2, flag: 'fund_ub_schiff2', text: 'Hinter dem Kiel, wo sonst nie jemand hinkommt, liegt ein Koffer. „Bitte liegen lassen“ steht darauf. Hat geklappt.' }],
       figuren: [mensch('ub_sprotte', 'Sprotte', 'ub_sprotte', 27, 20, 0, 3, [['Klabaut', 41], ['Lauschel', 41], ['Zuckaal', 42]], 2100, ['Siebzehn Schirme, und hier regnet es NIE!', 'Ich warte trotzdem. Und solange ich warte, kämpfe ich.'], 'Einen Schirm habe ich gefunden. Er hat gerade Besuch. Da störe ich nicht.')],
-      wesen: { zahl: 8, arten: [['Lauschel', 40, 42, 12], ['Klabaut', 40, 42, 14], ['Nesselkron', 41, 43, 10], ['Zuckaal', 41, 43, 12], ['Krakonos', 41, 43, 10], ['Wrackspuk', 42, 43, 8, 'nacht'], ['Plustrich', 42, 43, 4, 'selten']] } }); }
+      wesen: { zahl: 8, arten: [['Lauschel', 40, 42, 12], ['Klabaut', 40, 42, 14], ['Fünfarm', 41, 43, 10], ['Zuckaal', 41, 43, 12], ['Krakonos', 41, 43, 10], ['Wrackspuk', 42, 43, 8, 'nacht'], ['Plustrich', 42, 43, 4, 'selten']] } }); }
   // ---------- Die drei Decks ----------
   { const T = [[4, 15, 'ub_schiff', 20, 19], [27, 0, 'ub_deck2', 14, 20]];
     meerKarte('ub_deck1', { titel: 'Kielgang', innen: true, musik: 'zugabe', blau: 0.05, tore: T, z: [
