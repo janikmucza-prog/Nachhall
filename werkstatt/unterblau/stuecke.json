@@ -62,7 +62,7 @@
    "text": "one giant spiral sea snail shell, standing on the ground, cream and coral pink stripes, one big clear spiral on its side like a real sea snail, pointed tip at the upper right, the shell opening at the bottom holds an arched wooden door, two round lit windows in the shell, a small lantern beside the door, a little seaweed at the foot."
   },
   "haus_boot": {
-   "art": "haus",
+   "art": "frei",
    "malen": [
     832,
     768
@@ -71,7 +71,11 @@
     200,
     190
    ],
-   "text": "one wooden rowing boat turned upside down as the roof, side view, long curved hull with blue painted planks and the keel ridge on top, the boat roof rests on low walls of driftwood and round stones, two round lit windows, an arched door in the middle, a little stovepipe, a starfish on the hull."
+   "text": "Picture 1 is a sketch of a small cozy house whose dome shaped roof is the bottom of an old blue wooden boat turned upside down, keel beam along the top. Repaint it in the detailed pixel art style of picture 2 and keep exactly the same outline, position and layout: closed rounded blue hull with curved wooden planks as roof, brown rim along its lower edge, stone wall with arched wooden door, golden frame and round lit windows below. Add soft shading with light from the upper left, worn paint, small nails, a starfish on the hull, thin dark outline, a stone doorstep, small corals at the far left and far right foot. The boat is closed, you never see its inside. Plain pure white background, no ground, no water, no shadow, no text.",
+   "vorlage": [
+    "boot_um",
+    "muster"
+   ]
   },
   "haus_amphore": {
    "art": "haus",

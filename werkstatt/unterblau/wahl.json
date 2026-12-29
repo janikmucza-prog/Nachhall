@@ -2,7 +2,7 @@
  "grosse_glocke":{"datei": "roh/grosse_glocke_2.png", "tuer": 477},
  "glockenhalle":{"datei": "roh/glockenhalle_3.png", "tuer": 456, "farben": 72, "loch": false},
  "haus_schnecke":{"datei": "roh/haus_schnecke_5.png", "tuer": 324},
- "haus_boot":{"datei": "roh/haus_boot_2.png", "tuer": 422, "loch": false},
+ "haus_boot":{"datei": "roh/haus_boot_32.png", "tuer": 422, "loch": false},
  "haus_amphore":{"datei": "roh/haus_amphore_25.png", "tuer": 424},
  "haus_schiffsglocke":{"datei": "roh/haus_schiffsglocke_22.png", "tuer": 414},
  "haus_kram":{"datei": "roh/haus_kram_3.png", "tuer": 425},

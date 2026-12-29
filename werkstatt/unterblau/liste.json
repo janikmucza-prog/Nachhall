@@ -48,10 +48,10 @@
   "datei": "haus_boot.png",
   "gross": "gross/haus_boot.png",
   "breite": 200,
-  "hoehe": 186,
+  "hoehe": 164,
   "fuss": [
-   101,
-   185
+   100,
+   163
   ]
  },
  {
