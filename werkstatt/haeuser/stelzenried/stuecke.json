@@ -7,6 +7,22 @@
    ],
    "vor": "The two pictures only show the art style of a video game: detailed pixel art, thin dark outline, soft shading with light from the upper left, straight front view, round golden glowing portholes, small arched doors. Do not copy their shapes. In this art style draw one completely different building with its own shape: ",
    "nach": " The building sits directly on a flat low wooden plank deck, the deck is only as high as one door step, its bottom edge is one straight horizontal line and the lowest thing in the picture. No legs, no stilts, no stairs, no ramp. Exactly one door: a big arched door in the middle at the bottom, standing on the deck, completely free and clearly visible. Exact straight front view, no perspective. A bit crooked, cozy and friendly, muted colors: moss green, reed yellow, dark brown, with warm golden lit windows. Wide building, wider than tall. Only this one building with a margin on an empty plain pure white background, no grass, no ground, no water, no smoke, no shadow, no people, no text, no letters."
+  },
+  "ding": {
+   "vorlage": [
+    "muster"
+   ],
+   "vor": "The picture only shows the art style of a video game: detailed pixel art, thin dark outline, soft shading with light from the upper left, saturated friendly colors. Do not copy its content. In this art style draw one single object from a cozy foggy swamp village: ",
+   "nach": " Muted moor colors: moss green, reed yellow, dark brown. Straight front view, the whole object in frame with a margin, plain pure white background, no ground, no grass, no water, no shadow, no people, no face, no text, no letters."
+  },
+  "boden": {
+   "vorlage": [],
+   "vor": "",
+   "nach": ""
+  },
+  "frei": {
+   "vor": "",
+   "nach": ""
   }
  },
  "stuecke": {
@@ -57,6 +73,186 @@
     168
    ],
    "text": "a fisherman hut woven from reed bundles, tall pointed reed roof tied together at the top like a sheaf, woven fish traps and a net hanging on the wall at the side, a small rowing paddle, a lantern."
+  },
+  "laterne": {
+   "art": "ding",
+   "malen": [
+    576,
+    896
+   ],
+   "ziel": [
+    44,
+    72
+   ],
+   "text": "a village lantern: a crooked thick natural branch as post, bent at the top like a hook, a round iron lantern with a warm glowing candle inside hangs from it, a bit of moss at the foot. Simple big clear shapes."
+  },
+  "marktstand": {
+   "art": "ding",
+   "malen": [
+    832,
+    832
+   ],
+   "ziel": [
+    72,
+    72
+   ],
+   "text": "a small market stall: a wooden counter with baskets of mushrooms, fish and jars, a thick rounded roof of reed thatch held by four crooked branch posts, a red cloth band below the roof, a small lantern hanging at the side. Straight front view."
+  },
+  "boot": {
+   "art": "ding",
+   "malen": [
+    896,
+    512
+   ],
+   "ziel": [
+    72,
+    40
+   ],
+   "text": "a small old wooden rowing boat floating, seen from the side, with two oars, a rolled net and a small lantern at the bow, a rope at the right end."
+  },
+  "schilf": {
+   "art": "ding",
+   "malen": [
+    704,
+    832
+   ],
+   "ziel": [
+    48,
+    58
+   ],
+   "text": "a thick clump of tall swamp reeds with brown cattails, long bent green leaves."
+  },
+  "seerosen": {
+   "art": "ding",
+   "malen": [
+    832,
+    512
+   ],
+   "ziel": [
+    56,
+    30
+   ],
+   "text": "a group of five round flat green water lily leaves lying on the water, seen slightly from above, with one white and pink water lily flower."
+  },
+  "kerzen": {
+   "art": "ding",
+   "malen": [
+    704,
+    640
+   ],
+   "ziel": [
+    32,
+    30
+   ],
+   "text": "a group of four thick cream colored candles of different heights with small warm flames, melted wax drips, standing close together."
+  },
+  "reusen": {
+   "art": "ding",
+   "malen": [
+    768,
+    704
+   ],
+   "ziel": [
+    44,
+    40
+   ],
+   "text": "two woven willow fish traps, shaped like long round baskets, stacked beside a small wooden barrel, a rope on top."
+  },
+  "weide": {
+   "art": "ding",
+   "malen": [
+    896,
+    960
+   ],
+   "ziel": [
+    128,
+    140
+   ],
+   "text": "an old gnarled swamp willow tree, thick twisted trunk with a hollow, wide round crown of long hanging soft moss green branches like a curtain, roots spread out at the bottom, two tiny lanterns hanging in the branches."
+  },
+  "pfahl": {
+   "art": "ding",
+   "malen": [
+    448,
+    832
+   ],
+   "ziel": [
+    18,
+    40
+   ],
+   "text": "one thick old wooden mooring post, rounded top with a cap of moss, a thick rope tied around it, dark wet at the bottom."
+  },
+  "planken": {
+   "art": "boden",
+   "malen": [
+    1024,
+    1024
+   ],
+   "ziel": [
+    128,
+    128
+   ],
+   "text": "Detailed pixel art texture for a top-down video game: flat old wooden boardwalk seen exactly from above, long horizontal weathered planks lying side by side, warm brown and grey brown boards of slightly different width and shade, dark narrow gaps, a few nails, knots, small cracks, tiny patches of green moss in some gaps. The planks fill the whole picture from edge to edge, even soft light, no shadow, no objects, no border, no text."
+  },
+  "stelzen_rasthaus": {
+   "art": "frei",
+   "malen": [
+    960,
+    832
+   ],
+   "ziel": [
+    184,
+    158
+   ],
+   "vorlage": [
+    "st_rasthaus"
+   ],
+   "text": "Edit this picture: keep the wooden houseboat inn with thatched roof, red cloth bands and the red heart above the door, exactly the same building, same style, same colors, same high wooden stilts. Change only this: a wide straight wooden staircase with simple railings leads in the middle from the door on the deck straight down towards the viewer to the very bottom of the picture, its lowest step is as low as the feet of the stilts. The door is in the middle directly above the staircase. Remove everything else around it: no ground, no grass, no plants, no water, no shadow, no smoke. Plain pure white background, white between the stilts. No text."
+  },
+  "stelzen_stilles_haus": {
+   "art": "frei",
+   "malen": [
+    960,
+    832
+   ],
+   "ziel": [
+    184,
+    160
+   ],
+   "vorlage": [
+    "st_stilles_haus"
+   ],
+   "text": "Edit this picture: keep the dark peat stone hut with the moss roof, ferns and mushrooms, closed shutters and cobwebs. There is only one door, on the upper deck, no second door below, exactly the same building, same style, same colors, same high wooden stilts. Change only this: a wide straight wooden staircase with simple railings leads in the middle from the door on the deck straight down towards the viewer to the very bottom of the picture, its lowest step is as low as the feet of the stilts. The door is in the middle directly above the staircase. Remove everything else around it: no ground, no grass, no plants, no water, no shadow, no smoke. Plain pure white background, white between the stilts. No text."
+  },
+  "stelzen_halle_kerze": {
+   "art": "frei",
+   "malen": [
+    960,
+    832
+   ],
+   "ziel": [
+    184,
+    178
+   ],
+   "vorlage": [
+    "st_halle_kerze"
+   ],
+   "text": "Edit this picture: keep the hall shaped like a big melted candle with the glowing lantern on top, wax drips, candles on the deck and golden windows, exactly the same building, same style, same colors, same high wooden stilts. Change only this: a wide straight wooden staircase with simple railings leads in the middle from the door on the deck straight down towards the viewer to the very bottom of the picture, its lowest step is as low as the feet of the stilts. The door is in the middle directly above the staircase. Remove everything else around it: no ground, no grass, no plants, no water, no shadow, no smoke. Plain pure white background, white between the stilts. No text."
+  },
+  "stelzen_stelzenhuette": {
+   "art": "frei",
+   "malen": [
+    960,
+    832
+   ],
+   "ziel": [
+    184,
+    184
+   ],
+   "vorlage": [
+    "st_stelzenhuette"
+   ],
+   "text": "Edit this picture: keep the round reed hut with the pointed thatched roof tied together at the top, the nets, the paddle and the lantern, exactly the same building, same style, same colors, same high wooden stilts. Change only this: a wide straight wooden staircase with simple railings leads in the middle from the door on the deck straight down towards the viewer to the very bottom of the picture, its lowest step is as low as the feet of the stilts. The door is in the middle directly above the staircase. Remove everything else around it: no ground, no grass, no plants, no water, no shadow, no smoke. Plain pure white background, white between the stilts. No text."
   }
  }
 }

@@ -1,22 +1,61 @@
 {
- "rasthaus": {
-  "datei": "roh/rasthaus_12.png",
+ "laterne": {
+  "datei": "roh/laterne_3.png",
+  "farben": 40
+ },
+ "marktstand": {
+  "datei": "roh/marktstand_2.png",
+  "farben": 64
+ },
+ "boot": {
+  "datei": "roh/boot_3.png",
+  "farben": 40
+ },
+ "schilf": {
+  "datei": "roh/schilf_2.png",
+  "farben": 32
+ },
+ "seerosen": {
+  "datei": "roh/seerosen_3.png",
+  "farben": 24
+ },
+ "kerzen": {
+  "datei": "roh/kerzen_1.png",
+  "farben": 24
+ },
+ "reusen": {
+  "datei": "roh/reusen_1.png",
+  "farben": 40
+ },
+ "weide": {
+  "datei": "roh/weide_3.png",
+  "farben": 56
+ },
+ "pfahl": {
+  "datei": "roh/pfahl_3.png",
+  "farben": 24
+ },
+ "stelzen_rasthaus": {
+  "datei": "roh/stelzen_rasthaus_3.png",
+  "tuer": 492,
+  "farben": 72,
+  "ab": 8
+ },
+ "stelzen_stilles_haus": {
+  "datei": "roh/stelzen_stilles_haus_3.png",
+  "tuer": 495,
+  "farben": 72,
+  "ab": 8
+ },
+ "stelzen_halle_kerze": {
+  "datei": "roh/stelzen_halle_kerze_1.png",
   "tuer": 489,
-  "farben": 64
+  "farben": 72
  },
- "stilles_haus": {
-  "datei": "roh/stilles_haus_14.png",
+ "stelzen_stelzenhuette": {
+  "datei": "roh/stelzen_stelzenhuette_2.png",
   "tuer": 483,
-  "farben": 64
- },
- "halle_kerze": {
-  "datei": "roh/halle_kerze_12.png",
-  "tuer": 480,
-  "farben": 64
- },
- "stelzenhuette": {
-  "datei": "roh/stelzenhuette_13.png",
-  "tuer": 480,
-  "farben": 64
+  "farben": 72,
+  "ab": 8
  }
 }

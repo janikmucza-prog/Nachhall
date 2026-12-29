@@ -1,46 +1,145 @@
 [
  {
-  "name": "rasthaus",
-  "datei": "rasthaus.png",
-  "gross": "gross/rasthaus.png",
-  "breite": 184,
-  "hoehe": 121,
+  "name": "laterne",
+  "datei": "laterne.png",
+  "gross": "gross/laterne.png",
+  "breite": 37,
+  "hoehe": 72,
   "fuss": [
-   95,
-   120
+   18,
+   71
   ]
  },
  {
-  "name": "stilles_haus",
-  "datei": "stilles_haus.png",
-  "gross": "gross/stilles_haus.png",
-  "breite": 184,
-  "hoehe": 155,
+  "name": "marktstand",
+  "datei": "marktstand.png",
+  "gross": "gross/marktstand.png",
+  "breite": 72,
+  "hoehe": 64,
   "fuss": [
-   92,
-   154
+   36,
+   63
   ]
  },
  {
-  "name": "halle_kerze",
-  "datei": "halle_kerze.png",
-  "gross": "gross/halle_kerze.png",
-  "breite": 184,
-  "hoehe": 155,
+  "name": "boot",
+  "datei": "boot.png",
+  "gross": "gross/boot.png",
+  "breite": 72,
+  "hoehe": 32,
   "fuss": [
-   92,
-   154
+   36,
+   31
   ]
  },
  {
-  "name": "stelzenhuette",
-  "datei": "stelzenhuette.png",
-  "gross": "gross/stelzenhuette.png",
-  "breite": 184,
-  "hoehe": 156,
+  "name": "schilf",
+  "datei": "schilf.png",
+  "gross": "gross/schilf.png",
+  "breite": 46,
+  "hoehe": 58,
   "fuss": [
-   92,
-   155
+   23,
+   57
+  ]
+ },
+ {
+  "name": "seerosen",
+  "datei": "seerosen.png",
+  "gross": "gross/seerosen.png",
+  "breite": 52,
+  "hoehe": 30,
+  "fuss": [
+   26,
+   29
+  ]
+ },
+ {
+  "name": "kerzen",
+  "datei": "kerzen.png",
+  "gross": "gross/kerzen.png",
+  "breite": 27,
+  "hoehe": 30,
+  "fuss": [
+   13,
+   29
+  ]
+ },
+ {
+  "name": "reusen",
+  "datei": "reusen.png",
+  "gross": "gross/reusen.png",
+  "breite": 44,
+  "hoehe": 32,
+  "fuss": [
+   22,
+   31
+  ]
+ },
+ {
+  "name": "weide",
+  "datei": "weide.png",
+  "gross": "gross/weide.png",
+  "breite": 125,
+  "hoehe": 140,
+  "fuss": [
+   62,
+   139
+  ]
+ },
+ {
+  "name": "pfahl",
+  "datei": "pfahl.png",
+  "gross": "gross/pfahl.png",
+  "breite": 13,
+  "hoehe": 40,
+  "fuss": [
+   6,
+   39
+  ]
+ },
+ {
+  "name": "stelzen_rasthaus",
+  "datei": "stelzen_rasthaus.png",
+  "gross": "gross/stelzen_rasthaus.png",
+  "breite": 184,
+  "hoehe": 133,
+  "fuss": [
+   94,
+   132
+  ]
+ },
+ {
+  "name": "stelzen_stilles_haus",
+  "datei": "stelzen_stilles_haus.png",
+  "gross": "gross/stelzen_stilles_haus.png",
+  "breite": 150,
+  "hoehe": 160,
+  "fuss": [
+   76,
+   159
+  ]
+ },
+ {
+  "name": "stelzen_halle_kerze",
+  "datei": "stelzen_halle_kerze.png",
+  "gross": "gross/stelzen_halle_kerze.png",
+  "breite": 136,
+  "hoehe": 178,
+  "fuss": [
+   69,
+   177
+  ]
+ },
+ {
+  "name": "stelzen_stelzenhuette",
+  "datei": "stelzen_stelzenhuette.png",
+  "gross": "gross/stelzen_stelzenhuette.png",
+  "breite": 177,
+  "hoehe": 184,
+  "fuss": [
+   88,
+   183
   ]
  }
 ]
