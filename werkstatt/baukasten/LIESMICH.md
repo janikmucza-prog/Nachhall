@@ -10,3 +10,7 @@
 Neue Ladezeiten und Prüfungen gehören zum Einbau, `probe.js` ist nur ein Entwurf.
 Reihenfolge für die Häuser: `klein.py`, dann `haeuser/putzen.py` (nur die Häuser, die im Verlauf dort genannt sind), dann `haeuser/lichter.py`. Lichtpunkte stehen in `liste.json` unter `licht` als [x, y, halbe Breite].
 Gemessen auf dem Rechner hier, Karte aufbauen alt gegen neu: Wurzelheim 0,82 / 0,34 s, Moosgarten 0,43 / 0,63 s, Blätterdach 0,75 / 1,22 s, Liegeriese 0,96 / 1,49 s. Ein Einzelbild braucht unverändert rund 3 bis 5 ms.
+
+## Splitterküste und Moor
+`plan.json` der Küste hat `"sand": true`: Weg und Boden sind dort beide sandfarben, `probe.js` trennt sie am Farbstich. Fundstücke im Sand (`f_*`) stehen unter `streuen`.
+Das Spiel färbt Teile für Moor und Küste nachträglich um (`umfaerben`) und ersetzt an der Küste die Häuser. `probe.js` nimmt gemalte Bilder davon aus und setzt die gemalten Häuser in derselben Reihenfolge ein.
