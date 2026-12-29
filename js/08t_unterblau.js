@@ -56,7 +56,7 @@ const gemerkt = (key, fn) => S0('gem_' + key, fn);
 // ===================================================================
 // LADEN UND ENTSCHEIDEN
 // ===================================================================
-const bogen = (n) => new Promise((gut, schlecht) => { const i = new Image(); i.onload = () => (i.decode ? i.decode().then(() => gut(i), () => gut(i)) : gut(i)); i.onerror = () => schlecht(new Error('fehlt: ' + n)); i.src = 'grafik/land/unterblau/' + n + '.webp?' + UBLAND.stand; });
+const bogen = (n) => new Promise((gut, schlecht) => { const i = new Image(); i.onload = () => (i.decode ? i.decode().then(() => gut(i), () => gut(i)) : gut(i)); i.onerror = () => schlecht(new Error('fehlt: ' + n)); i.src = 'grafik/land/' + UBLAND.name + '/' + n + '.webp?' + UBLAND.stand; });
 const T = {}, BODEN = {}, KAMPF = {};
 UBLAND.lade = () => {
   if (UBLAND.zustand === 'da' || UBLAND.zustand === 'laedt') return UBLAND.fertig; UBLAND.zustand = 'laedt';
