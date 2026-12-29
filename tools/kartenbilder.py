@@ -104,7 +104,7 @@ async def main():
     async with async_playwright() as p:
         b = await p.chromium.launch(executable_path='/usr/bin/google-chrome', args=ARGS)
         async def seite():
-            s = await b.new_page(); s.on('pageerror', lambda e: print('SEITENFEHLER', str(e)[:300])); await s.add_init_script("window.__ohneSchleife = true;"); await s.goto('file://' + ROOT + '/index.html'); await s.wait_for_timeout(500); await s.evaluate(helfer); return s
+            s = await b.new_page(); s.on('pageerror', lambda e: print('SEITENFEHLER', str(e)[:300])); await s.add_init_script("window.__ohneSchleife = true;"); await s.goto('file://' + ROOT + '/index.html'); await s.wait_for_timeout(500); await s.evaluate("typeof LANDBILD === 'undefined' ? 0 : LANDBILD.bereit().then(() => 0)"); await s.evaluate(helfer); return s
         s = await seite(); schlecht = []
         if art == 'zeigen':
             for n in sorted(f[:-5] for f in os.listdir(ZIEL) if f.endswith('.webp')): open(W[1] + '/' + n + '.png', 'wb').write(base64.b64decode((await s.evaluate(ZEIGEN, n)).split(',')[1]))

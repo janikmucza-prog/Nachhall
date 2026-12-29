@@ -5,7 +5,7 @@ const path = require('path'), fs = require('fs'), { chromium } = require('playwr
   const [ordner, mass, ...ids] = process.argv.slice(2); fs.mkdirSync(ordner, { recursive: true });
   const b = await chromium.launch(), pg = await b.newPage({ viewport: { width: 1024, height: 768 } }); pg.on('pageerror', e => console.log('Seitenfehler: ' + e.message));
   pg.on('console', m => { if (m.type() === 'error') console.log('Konsole: ' + m.text().slice(0, 300)); });
-  await pg.addInitScript('window.__ohneSchleife = true;'); await pg.goto('file://' + path.join(__dirname, '..', 'index.html')); await pg.waitForTimeout(500);
+  await pg.addInitScript('window.__ohneSchleife = true;'); await pg.goto('file://' + path.join(__dirname, '..', 'index.html')); await pg.waitForTimeout(500); await pg.evaluate("typeof LANDBILD === 'undefined' ? 0 : LANDBILD.bereit().then(() => 0)");
   await pg.evaluate(() => { UI.length = 0; K = null; SP = neuerStand('Test'); SP.flags.starter = 'Zündel'; SP.flags.intro = SP.flags.boKampf = 1; SP.team = [neueKreatur(wesenNr('Zündel'), 20)]; modus = 'welt'; });
   for (const id of ids) {
     const url = await pg.evaluate(([id, mass]) => {
