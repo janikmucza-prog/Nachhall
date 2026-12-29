@@ -356,7 +356,7 @@ Object.assign(LOOK, { wieke: { haar: '#e8c070', hemd: '#4a94b8', hose: '#f0e4c8'
   }
   const altStimmung = zeichneStimmung; zeichneStimmung = function (k, kx, ky, dunkel) {
     altStimmung(k, kx, ky, dunkel); if (k.id !== 'halle_heide' && k.id !== 'halle_heide2') return; const mehl = k.id === 'halle_heide';
-    for (let i = 0; i < 26; i++) { const v = 0.1 + (i % 5) * 0.03, x = ((i * 53 + bildNr * v - kx / 2) % 250 + 250) % 250 - 5, y = ((i * 37 + bildNr * (mehl ? 0.05 : -0.02) + Math.sin(bildNr / 60 + i) * 5 - ky / 2) % 170 + 170) % 170 - 5; ctx.fillStyle = 'rgba(255,250,228,' + (0.24 + 0.2 * Math.sin(bildNr / 40 + i * 2)).toFixed(2) + ')'; const g = i % 4 ? 0.5 : 1; ctx.fillRect(x, y, mehl ? g : g * 2.4, g); }
+    for (let i = 0, N = BILD.n(26); i < N; i++) { const v = 0.1 + (i % 5) * 0.03, x = ((i * 53 + bildNr * v - kx / 2) % BILD.x(250) + BILD.x(250)) % BILD.x(250) - 5, y = ((i * 37 + bildNr * (mehl ? 0.05 : -0.02) + Math.sin(bildNr / 60 + i) * 5 - ky / 2) % BILD.y(170) + BILD.y(170)) % BILD.y(170) - 5; ctx.fillStyle = 'rgba(255,250,228,' + (0.24 + 0.2 * Math.sin(bildNr / 40 + i * 2)).toFixed(2) + ')'; const g = i % 4 ? 0.5 : 1; ctx.fillRect(x, y, mehl ? g : g * 2.4, g); }
     if (mehl && !UI.length) { const D = lauf(); if (D) scheibe(W.s.px + 8 - kx / 2 > 120 ? 40 : 200, 38, 30, D.w); else scheibe(219, 20, 15, stand() * Math.PI / 4); }
   };
 }

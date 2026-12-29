@@ -12,7 +12,7 @@ const BUCHSTABEN = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 
 function namensFeld(titel, vorher, lang) {
   lang = lang || 10; let s = vorher || '', i = 0, gross = null; const N = BUCHSTABEN.length, X = (n) => 12 + (n % 10) * 21.6, Y = (n) => 58 + Math.floor(n / 10) * 22, istGross = () => gross === null ? !s || s.endsWith(' ') : gross, zeig = (b) => b.length === 1 && b !== 'ß' ? (istGross() ? b : b.toLowerCase()) : b;
   const drueck = (f) => { const b = BUCHSTABEN[i]; if (b === 'OK') { const t = s.trim(); if (!t) return ton(44, 0.2, 'square', 0.05); klick(); return f.fertig(t); } if (b === '←') s = s.slice(0, -1); else if (b === 'abc') gross = !istGross(); else if (s.length < lang) { s += zeig(b); if (gross) gross = null; } klick(); };
-  return fenster({
+  return fenster({ buehne: true,
     merk: 'name', zeiger() { return i; },
     zeichne() {
       mb(holzGrund(1), 0, 0); mt(titel, 8, 5, { fett: true }); mb(pergament(300, 48, 91), 45, 22); for (let q = 0; q < lang; q++) { ctx.fillStyle = q === s.length ? '#b0402e' : '#c0a070'; ctx.fillRect(120 - lang * 6 + q * 12 + 1.5, 40, 9, 1); if (s[q]) tx(s[q], 120 - lang * 6 + q * 12 + 6, 28, { a: 'center', g: 10, fett: true, c: TINTE }); }

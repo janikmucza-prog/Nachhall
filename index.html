@@ -58,6 +58,17 @@
     body:not(.mitkreuz) #hinweis { display: block; left: calc(22px * var(--k)); right: calc(196px * var(--k)); top: 50%; bottom: auto; transform: translateY(-50%); white-space: normal; font-size: calc(14px * var(--k)); line-height: 1.35; }
     body:not(.mitkreuz) .ok span { display: block; margin: 7px 0; white-space: normal; }
   }
+  /* Tablet: Das Spiel füllt den ganzen Schirm (groesseVoll in js/06_spiel.js). A, B und Menü schweben unten in den Ecken, außerhalb von Uhr und Strich. Das Steuerkreuz ist 162 Punkte mal --kreuz groß */
+  body.voll.voll #rahmen { position: fixed; left: 0; right: 0; bottom: 0; top: var(--oben, 0px); width: auto; height: auto; max-height: none; margin: 0; }
+  body.voll.voll #bild { transform: none; border-radius: 0; box-shadow: none; }
+  body.voll.voll #steuer { --k: 1; --u: max(14px, env(safe-area-inset-bottom)); --l: max(16px, env(safe-area-inset-left)); --r: max(16px, env(safe-area-inset-right)); position: fixed; inset: 0; height: auto; min-height: 0; max-height: none; pointer-events: none; }
+  body.voll.voll #steuer .t { pointer-events: auto; opacity: 0.62; box-shadow: 0 1px 6px rgba(12, 10, 20, 0.45); } body.voll.voll #steuer .t.an { opacity: 0.95; }
+  body.voll.voll .rund { width: 72px; height: 72px; } body.voll.voll #ta, body.voll.voll #tb { top: auto; margin: 0; bottom: var(--u); } body.voll.voll #ta { right: var(--r); } body.voll.voll #tb { right: calc(var(--r) + 86px); }
+  body.voll.voll #tm { width: 92px; height: 48px; border-radius: 24px; font-size: 16px; top: auto; margin: 0; bottom: calc(var(--u) + 12px); left: var(--l); } body.voll.mitkreuz #tm { left: auto; right: calc(var(--r) + 172px); }
+  body.voll.voll .kreuz { --k: var(--kreuz, 1); left: var(--l); top: auto; margin: 0; bottom: var(--u); } body.voll.voll .kreuz::after { opacity: 0.62; }
+  body.voll.voll #hinweis { display: block; left: calc(var(--l) + 104px); right: calc(var(--r) + 170px); top: auto; bottom: calc(var(--u) + 20px); transform: none; font-size: 14px; line-height: 1.3; text-align: center; white-space: normal; color: #fff6dc; text-shadow: 0 1px 2px #14121c, 0 0 6px #14121c; } body.voll.voll .ok span { display: inline; margin: 0 7px; white-space: nowrap; }
+  body.voll.mitkreuz #hinweis, body.voll.kannwischen #hinweis { display: none; }      /* wer einmal gewischt hat, weiß es */
+  body.voll.voll #update { margin: calc(0px - env(safe-area-inset-top)) calc(0px - env(safe-area-inset-right)) 0 calc(0px - env(safe-area-inset-left)); padding: calc(6px + env(safe-area-inset-top)) calc(12px + env(safe-area-inset-right)) 6px calc(12px + env(safe-area-inset-left)); }
   #tastatur { display: none; position: fixed; bottom: 8px; left: 0; right: 0; text-align: center; font-size: 13px; color: #8a849c; }
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 </style>

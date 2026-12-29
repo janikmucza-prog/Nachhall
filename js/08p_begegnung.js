@@ -104,7 +104,7 @@ function zeichen(r, x, y) {
   else { const h = 1 + Math.sin(q / 12) * 0.08; el(-1.7 * h, -1 * h, 2.2 * h, 2 * h, '#d84860'); el(1.7 * h, -1 * h, 2.2 * h, 2 * h, '#d84860'); c.fillStyle = '#d84860'; c.beginPath(); c.moveTo(x - 3.7 * h, y - 0.2); c.lineTo(x + 3.7 * h, y - 0.2); c.lineTo(x, y + 4 * h); c.fill(); }
 }
 // Hochkant ist das Bild schmal: Dort sind die vier Felder höher, damit ein Daumen sie trifft
-const hoch = () => innerHeight > innerWidth, ZH = () => hoch() ? 24 : 16, PH = () => 32 + 2 * ZH(), feldY = () => 160 - PH() - 2;            // das Feld liegt immer unten, der Blick rutscht ein Stück mit, damit beide darüber stehen
+const hoch = () => !BILD.voll && innerHeight > innerWidth, ZH = () => hoch() ? 24 : 16, PH = () => 32 + 2 * ZH(), feldY = () => 160 - PH() - 2;            // das Feld liegt immer unten, der Blick rutscht ein Stück mit, damit beide darüber stehen
 function kopfzeile(g, satz) {
   const y = feldY(); kasten(3, y, 234, PH()); tx(g.name, 11, y + 5, { fett: true, c: '#2a2438' }); tx('Lv ' + g.lv, 15 + breite(g.name, 8) + 3, y + 6, { g: 7, c: '#7a6a5a' });
   const b = besuch(); ctx.drawImage(schonung.bild.siegelBild(), 214, y + 3.5, 11, 11); if (b) tx(String(b.siegel), 212, y + 5, { g: 7.5, a: 'right', c: b.siegel ? '#5a4a2a' : '#b84a38' });
@@ -168,7 +168,7 @@ async function begegne(o) { o = o || {}; if (!besuch() || !W.sg || W.sg.trifft) 
 // ---------- Unter und über den Figuren malen, zuletzt Halm und Zeichen ----------
 { const alt = zeichneKarte; zeichneKarte = function (X, k, kx, ky, vw, vh, nr, bew, dunkel, danach) { const z = k.sg && bew && ZONE[k.id]; if (z && z.unter) bew.push({ y: -9999.5, z() { X.save(); z.unter(k, kx, ky); X.restore(); } }); return alt(X, k, kx, ky, vw, vh, nr, bew, dunkel, danach); }; }
 schonung.haken = (k, kx, ky, dunkel) => {            // ruft js/08o_schonung.js in seiner Umhüllung von zeichneStimmung auf, vor Halm und Siegelanzeige
-  const S = W.sg, u = S && S.gegenueber; if (S) { const tief = u ? Math.max(W.s.py, u.py) + 16 - (ky - (S.blick || 0)) / 2 : 0, soll = u ? Math.max(0, tief - (152 - PH())) * 2 : 0; if (soll || S.blick) { S.blick = Math.abs(soll - (S.blick || 0)) < 0.6 ? soll : (S.blick || 0) + (soll - (S.blick || 0)) * 0.16; k.kamera = -Math.round(S.blick); } }
+  const S = W.sg, u = S && S.gegenueber; if (S) { const tief = u ? Math.max(W.s.py, u.py) + 16 - (ky - (S.blick || 0)) / 2 : 0, soll = u ? Math.max(0, tief - (BILD.fy + 152 - PH())) * 2 : 0; if (soll || S.blick) { S.blick = Math.abs(soll - (S.blick || 0)) < 0.6 ? soll : (S.blick || 0) + (soll - (S.blick || 0)) * 0.16; k.kamera = -Math.round(S.blick); } }
   const z = ZONE[k.id]; if (z && z.ueber) { ctx.save(); z.ueber(k, kx, ky, dunkel); ctx.restore(); } };
 schonung.halm = (kx, ky) => { const g = W.sg && W.sg.gegenueber; if (!g || g.fest || g.z === 'raschelt' || g.z === 'geht') return; const z = g.z; g.z = 'da'; maleHalm(g, kx, ky); g.z = z; const y = Math.max(20, g.py + 13 - ky / 2 - schonung.bild.kopfHoehe(g)) - 17; g.sy = g.py + 16 - ky / 2; if (!g.r) return; if (y > 8) zeichen(z === 'zuckt' ? '!' : g.r, g.hx, y); else zeichen(z === 'zuckt' ? '!' : g.r, g.hx + 30, y + 14); };
 Object.assign(schonung, { zone: (id, o) => { ZONE[id] = Object.assign({ grundrate: 9 }, ZONE[id], o); return ZONE[id]; }, begegne, waehle, neuDran, zonenZiel, kann, laeuft, schritt, REGUNG, RUNDEN });

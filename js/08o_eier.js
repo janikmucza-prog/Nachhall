@@ -240,7 +240,7 @@ let eier = null;
   function hofWahl(zu) {                                // zu: die erste Wahl steht schon, jetzt fehlt die zweite. Lv und ob es im Team ist, steht nur rechts groß: In den Kacheln wäre es auf dem Handy nicht zu lesen
     const alle = SP.team.map(k => [k, 1]).concat(SP.gehege.slice().reverse().map(k => [k, 0])).filter(([k]) => k !== zu), wert = ([k]) => zu ? passung(zu, k).n : EINZEL.includes(WESEN[k.nr].tier) ? 0 : 1; const L = zu ? alle.map((e, i) => [e, i, wert(e)]).sort((a, b) => b[2] - a[2] || a[1] - b[1]).map(e => e[0]) : alle; let i = 0; const PASST = new Map(), passtZu = (k) => { if (!PASST.has(k)) PASST.set(k, alle.filter(([o]) => passung(k, o).n).length); const z = PASST.get(k); return z ? ' Passt zu ' + (z === 1 ? 'einer Kreatur' : z + ' Kreaturen') + ' von dir.' : ' Hier passt noch niemand dazu.'; }; const n = L.length, titel = zu ? 'Wer passt zu ' + passend(wesenName(zu), 60, 8) + '?' : 'Wer kommt auf den Hof?';
     const nimm = (f) => { if (wert(L[i])) { klick(); f.fertig(L[i][0]); } else ton(44, 0.12, 'square', 0.04); };
-    return fenster({
+    return fenster({ buehne: true,
       merk: 'hofwahl', zeiger() { return i; },
       zeichne() {
         const ab = Math.floor(i / 20) * 20; mb(holzGrund(4), 0, 0); mt(titel, 8, 3, { fett: true }); mb(pergament(302, 280, 93), 4, 17); mb(pergament(156, 280, 94), 158, 17); if (n > 20) tx('Seite ' + (ab / 20 + 1) + ' von ' + Math.ceil(n / 20), 80, 146, { a: 'center', g: 6, c: TINTE2 });
@@ -259,7 +259,7 @@ let eier = null;
   const heisst = (nr) => SP.gesehen[nr] ? WESEN[nr].name : '???';
   function lauschen(e) {
     let i = e.tipp ? e.vier.indexOf(e.tipp) : 0, an = -1, bis = 0; const X = (n) => 88 + (n % 2) * 75, Y = (n) => 18 + Math.floor(n / 2) * 71, spiel = (n) => { const ms = n < 4 ? sing(e.vier[n]) : sing(e.k.nr, { dumpf: 1, zahl: hoerbar(e) }); an = n; bis = bildNr + ms / 16.7 + 10; };
-    return fenster({
+    return fenster({ buehne: true,
       merk: 'lauschen', zeiger() { return i; },
       zeichne() {
         if (an < 0) { an = 9; spiel(4); } if (bildNr > bis) an = 9; mb(holzGrund(3), 0, 0); mt('Wer summt da?', 8, 3, { fett: true }); mt(e.tipp ? 'Du bleibst dabei.' : i < 4 && !(an === 4) ? 'A: Das ist es!' : 'Welche Stimme passt?', 235, 4, { a: 'right', g: 7, c: '#d8bc94' }); mb(pergament(158, 280, 61), 4, 17);
@@ -283,7 +283,7 @@ let eier = null;
 
   // ---------- Fenster: die Schalenwand ----------
   function schalenWand() {
-    const e = stand(), L = Object.keys(e.raus).map(Number).sort((a, b) => a - b), n = L.length; let s = 0; const S1 = Math.max(1, Math.ceil(n / 15)); return fenster({
+    const e = stand(), L = Object.keys(e.raus).map(Number).sort((a, b) => a - b), n = L.length; let s = 0; const S1 = Math.max(1, Math.ceil(n / 15)); return fenster({ buehne: true,
       merk: 'schalen', zeiger() { return s; }, zeichne() {
         mb(holzGrund(3), 0, 0); mt('Hier geschlüpft', 8, 3, { fett: true }); mt(e.zahl + (e.zahl === 1 ? ' Ei, ' : ' Eier, ') + n + (n === 1 ? ' Art' : ' Arten'), 235, 4, { a: 'right', g: 7, c: '#d8bc94' }); mb(pergament(464, 280, 64), 4, 17); if (!n) umbruch('Noch liegt hier nichts. Henna hat trotzdem schon Mulden in das Bord geschnitzt. Fünfzehn Stück. Sie glaubt an dich.', 170, 8).forEach((z, q) => tx(z, 120, 60 + q * 12, { a: 'center', c: TINTE2 }));
         L.slice(s * 15, s * 15 + 15).forEach((nr, q) => { const x = 10 + (q % 5) * 44.6, y = 21 + Math.floor(q / 5) * 41, b = schalenBild(nr); ctx.fillStyle = 'rgba(255,252,236,0.6)'; ctx.fillRect(x, y, 42, 39); mb(b, x + 27.5, y + 18.5); miniMitte(nr, x + 17, y + 29, false); tx(passend(WESEN[nr].name, 40, 6), x + 21, y + 30.5, { a: 'center', g: 6, c: TINTE }); if (e.raus[nr] > 1) tx('x' + e.raus[nr], x + 40, y + 1, { a: 'right', g: 6, c: '#a8402e' }); }); if (S1 > 1) tx('Seite ' + (s + 1) + ' von ' + S1, 120, 146, { a: 'center', g: 6, c: TINTE2 });
@@ -299,7 +299,7 @@ let eier = null;
     const splitter = Array.from({ length: 26 }, (_, i) => ({ a: -Math.PI * (0.08 + 0.84 * ((i * 0.618) % 1)), v: 1 + (i % 5) * 0.34, g: 1.2 + (i % 3) * 0.7, c: i % 3 ? farbe : i % 2 ? farbe2 : '#fff6e0' })), STOSS = [30, 74, 112, 146, 176, 200, 220, 236, 248, 258], RISS = (q) => q < 112 ? 0 : q < 176 ? 1 : q < 236 ? 2 : 3;
     const schein = (r, s) => { const g = ctx.createRadialGradient(cx, 62, 2, cx, 62, r); g.addColorStop(0, '#fff0c0'); g.addColorStop(0.4, farbe); g.addColorStop(1, 'rgba(0,0,0,0)'); ctx.globalAlpha = s; ctx.fillStyle = g; ctx.fillRect(0, 0, 240, 116); ctx.globalAlpha = 1; };
     const ei = (dreh, dy, o, dx) => { const b = eiBild(k.nr, true, Object.assign({ glanz: k.glanz }, o)); ctx.save(); ctx.translate(cx + (dx || 0), bod + dy); ctx.rotate(dreh); ctx.drawImage(b, -33, -80, 66, 80); ctx.restore(); };
-    return fenster({
+    return fenster({ buehne: true,
       merk: 'schluepfen', zeichne() {
         t++; ctx.save(); ctx.beginPath(); ctx.rect(0, 0, 240, 116); ctx.clip(); const G = ctx.createLinearGradient(0, 0, 0, 116); G.addColorStop(0, '#2c1c2c'); G.addColorStop(1, '#6a4028'); ctx.fillStyle = G; ctx.fillRect(0, 0, 240, 116); for (let i = 0; i < 60; i++) { ctx.fillStyle = ['#c89a4a', '#a8763a', '#e4c070'][i % 3]; ctx.save(); ctx.translate(120 + (hashI(i, 1, 3) - 0.5) * 190, 98 + hashI(i, 2, 3) * 14); ctx.rotate((hashI(i, 3, 3) - 0.5) * 1.6); ctx.fillRect(-9, -0.6, 18, 1.2); ctx.restore(); }
         const st = STOSS.filter(q => q <= t).pop(), q0 = st === undefined ? 99 : t - st, wild = 0.05 + t / AUF * 0.09;

@@ -293,7 +293,7 @@ ABZEICHEN.perle = () => {
 const luftblase = (r) => stoff('hg_luft' + r, () => formBild(r * 2 + 3, r * 2 + 3, (x, y) => { const a = x - r - 1, b = y - r - 1, d = Math.hypot(a, b); return d > r + 0.9 ? null : d > r - 0.2 ? [16, 44, 96] : d > r - 1.4 ? (b < 0 ? [255, 255, 255] : [150, 226, 250]) : Math.hypot(a + r * 0.36, b + r * 0.36) < r * 0.3 ? [255, 255, 255] : b > r * 0.2 ? [72, 176, 230] : [116, 206, 244]; }));
 function kranz(kx, ky) {
   const H = stand(), s = W.s, X = ctx; H.zeigt += ((H.luft < G.atem || H.treib ? 1 : 0) - H.zeigt) * 0.12; if (H.luft === G.atem && H.wachs === undefined) H.wachs = G.atem; H.wachs = Math.min(H.luft, (H.wachs === undefined ? H.luft : H.wachs) + 0.6); if (H.luft < H.wachs) H.wachs = H.luft;
-  X.save(); X.setTransform(SC / 2, 0, 0, SC / 2, 0, 0); X.imageSmoothingEnabled = false; const cx = s.px * 2 + 16 - kx, cy = s.py * 2 - 4 - ky, knapp = H.luft < 4;
+  X.save(); BILD.fein(X); X.imageSmoothingEnabled = false; const cx = s.px * 2 + 16 - kx, cy = s.py * 2 - 4 - ky, knapp = H.luft < 4;
   if (H.treib) { const n = (bildNr >> 4) & 3; for (const v of [false, true]) { const b = TAUCHEN.blase_bild(64, n, v); X.drawImage(b, Math.round(cx - b.width / 2), Math.round(cy + 8 - b.height / 2)); } }
   else if (H.zeigt > 0.03) for (let i = 0; i < G.atem; i++) {
     const w = -Math.PI / 2 + i / G.atem * 6.2832, r = 33 + Math.sin(bildNr / 24 + i) * 1.2, x = cx + Math.cos(w) * r + (knapp ? Math.sin(bildNr / 3 + i * 2) : 0), y = cy + Math.sin(w) * r * 0.92; if (i < Math.floor(H.wachs)) { X.globalAlpha = H.zeigt; X.drawImage(luftblase(knapp ? 5 : 4), Math.round(x - (knapp ? 6 : 5)), Math.round(y - (knapp ? 6 : 5))); }
@@ -303,12 +303,12 @@ function kranz(kx, ky) {
   X.restore();
 }
 function drueber(k, kx, ky) {
-  const H = stand(), X = ctx; X.save(); X.setTransform(SC / 2, 0, 0, SC / 2, 0, 0); X.imageSmoothingEnabled = false;
+  const H = stand(), X = ctx; X.save(); BILD.fein(X); X.imageSmoothingEnabled = false;
   if (!offen()) {                                    // Staub im Wasser
     const wo = (n, g) => ((n % g) + g) % g;
-    X.fillStyle = '#e8fcff'; for (let i = 0; i < 24; i++) { const v = 0.8 + hashI(i, 1, 51) * 0.5; X.globalAlpha = 0.3 + 0.3 * hashI(i, 4, 51); X.fillRect(Math.round(wo(hashI(i, 2, 51) * 500 - kx * v + Math.sin(bildNr / 70 + i) * 9, 500) - 10), Math.round(wo(hashI(i, 3, 51) * 340 - ky * v + bildNr * 0.08 * v, 340) - 10), i % 4 ? 1 : 2, 1); } X.globalAlpha = 1;
+    X.fillStyle = '#e8fcff'; for (let i = 0, N = BILD.n(24); i < N; i++) { const v = 0.8 + hashI(i, 1, 51) * 0.5; X.globalAlpha = 0.3 + 0.3 * hashI(i, 4, 51); X.fillRect(Math.round(wo(hashI(i, 2, 51) * BILD.X(500) - kx * v + Math.sin(bildNr / 70 + i) * 9, BILD.X(500)) - 10), Math.round(wo(hashI(i, 3, 51) * BILD.Y(340) - ky * v + bildNr * 0.08 * v, BILD.Y(340)) - 10), i % 4 ? 1 : 2, 1); } X.globalAlpha = 1;
   }
-  if (H.flut > 0 && H.flut < 1) { X.globalAlpha = 1; TAUCHEN.schwarm(X, 240, 330, 520, 360, 90, bildNr * 3, Math.min(1, H.flut * 3), 41); X.globalAlpha = Math.sin(H.flut * Math.PI) * 0.4; X.fillStyle = '#fff4d0'; X.fillRect(0, 0, 480, 320); }
+  if (H.flut > 0 && H.flut < 1) { X.globalAlpha = 1; TAUCHEN.schwarm(X, BILD.b / 2, BILD.Y(330), BILD.X(520), BILD.Y(360), BILD.n(90), bildNr * 3, Math.min(1, H.flut * 3), 41); X.globalAlpha = Math.sin(H.flut * Math.PI) * 0.4; X.fillStyle = '#fff4d0'; X.fillRect(0, 0, BILD.b, BILD.h); }
   if (offen()) {                                     // alles tropft ein bisschen nach
     for (let i = 0; i < 9; i++) { const u = (bildNr + i * 37) % 190, n = Math.floor((bildNr + i * 37) / 190), x = 2 + Math.floor(hashI(i, n, 3) * 19), y = 6 + Math.floor(hashI(i, n, 4) * 13); if (k.z[y][x] !== '_') continue; const a = x * 32 + 16 - kx, b = y * 32 + 20 - ky; if (u < 26) { X.globalAlpha = 0.8; X.fillStyle = '#dff6ff'; X.fillRect(a, b - (26 - u) * 9, 2, 6); } else if (u < 60) { const t = (u - 26) / 34; X.globalAlpha = (1 - t) * 0.8; X.strokeStyle = '#dff6ff'; X.lineWidth = 1.5; X.beginPath(); X.ellipse(a, b + 4, 2 + t * 13, 1 + t * 7, 0, 0, 7); X.stroke(); } }
   }

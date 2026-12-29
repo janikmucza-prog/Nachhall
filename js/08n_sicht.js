@@ -25,7 +25,7 @@ const FREIE_SICHT = {
 // Der Funke aus „Licht Nummer 16“ geht nachts wirklich nicht aus: ein warmer Schein über dem Dunkel und dem Nebel
 { const alt = zeichneStimmung; zeichneStimmung = function (k, kx, ky, dunkel) {
   alt(k, kx, ky, dunkel); if (dunkel <= 0.05) return;
-  for (const e of k.extras || []) if (e.bild === 'funke') { const x = e.x * 16 + 8 - kx / 2, y = e.y * 16 + 7 - ky / 2; if (x < -30 || y < -30 || x > 270 || y > 190) continue;
+  for (const e of k.extras || []) if (e.bild === 'funke') { const x = e.x * 16 + 8 - kx / 2, y = e.y * 16 + 7 - ky / 2; if (x < -30 || y < -30 || x > BILD.x(270) || y > BILD.y(190)) continue;
     const r = 22 + Math.sin(bildNr / 22) * 1.5, g = ctx.createRadialGradient(x, y, 1, x, y, r); g.addColorStop(0, 'rgba(255,214,120,0.85)'); g.addColorStop(0.22, 'rgba(255,170,70,0.5)'); g.addColorStop(1, 'rgba(255,140,50,0)');
     ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = dunkel; ctx.fillStyle = g; ctx.fillRect(x - r, y - r, r * 2, r * 2); ctx.restore(); }
 }; }

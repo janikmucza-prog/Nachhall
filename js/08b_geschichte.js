@@ -293,7 +293,7 @@ function klangSchritt() {
 { const alt = zeichneStimmung; zeichneStimmung = function (k, kx, ky, dunkel) {
   if (k.id === 'atem') {
     const a = Math.sin(bildNr / 46), b = wesenBild(wesenNr('Urwurz'), 'f', false, false, !W.auge), g = 158, h = g * (1 + a * 0.022); ctx.drawImage(b, 120 - g / 2 - kx / 2, 84 - h - ky / 2 + 6, g, h);
-    ctx.fillStyle = 'rgba(150,240,150,' + (0.05 + 0.04 * a).toFixed(3) + ')'; ctx.fillRect(0, 0, 240, 160);
+    ctx.fillStyle = 'rgba(150,240,150,' + (0.05 + 0.04 * a).toFixed(3) + ')'; BILD.decke();
   }
   alt(k, kx, ky, dunkel);
   if (k.id === 'tempelhain' && fl('gruen_fertig')) for (let i = 0; i < 16; i++) { const p = 0.5 + 0.5 * Math.sin(bildNr / 28 + i * 1.7), x = 9 * 16 + (i * 29) % 112 - kx / 2, y = 26 + (i * 37) % 100 - ky / 2; ctx.fillStyle = 'rgba(255,216,106,' + (p * 0.25).toFixed(2) + ')'; ctx.fillRect(x - 2, y - 2, 6, 6); ctx.fillStyle = 'rgba(255,244,190,' + (p * 0.9).toFixed(2) + ')'; ctx.fillRect(x, y, 2, 2); }

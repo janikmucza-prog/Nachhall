@@ -286,7 +286,7 @@ Object.assign(EREIGNIS, {
     if (da) return; if (fl('odila_alle')) return rede(['Fertig ist ein Wort für Leute, die nicht vor die Tür gehen. Ich ziehe jeden Morgen eine Linie nach.', 'Heute deine. Du läufst übrigens nie geradeaus. Das sieht sehr hübsch aus.'], N);
     const r = rest().map(q => q.name); await rede('Mir ' + (r.length > 1 ? 'fehlen' : 'fehlt') + ' noch: ' + r.join(', ').replace(/, ([^,]*)$/, ' und $1') + '. Irgendwo da draußen klemmt so ein Fetzen und langweilt sich.', N);
   },
-  async gwKarte() { const t0 = bildNr; await fenster({ merk: 'odilakarte', zeichne() { gwKarteMalen(Math.min(1, (bildNr - t0) / 40)); }, taste(k) { if ((k === 'a' || k === 'b') && bildNr - t0 > 12) { klick(); this.fertig(); } } }); },
+  async gwKarte() { const t0 = bildNr; await fenster({ buehne: true, merk: 'odilakarte', zeichne() { gwKarteMalen(Math.min(1, (bildNr - t0) / 40)); }, taste(k) { if ((k === 'a' || k === 'b') && bildNr - t0 > 12) { klick(); this.fertig(); } } }); },
 });
 
 // ---------- Aufgaben ----------
@@ -379,14 +379,14 @@ const gwFluegel = () => heideBild('gwfluegel', 62, 190, (B) => {
 });
 const gwNabe = () => heideBild('gwnabe', 44, 44, (B) => { B.kugel(22, 22, 19, 19, HP.kupfer, { v: 0.44 }); B.kugel(20, 19, 9, 9, HP.gold, { v: 0.5 }); B.rand(0.34); });
 function gwFluegelBild(Z) {
-  const g = ctx.createLinearGradient(0, 0, 0, 160), n = gwZeit(), F = n === 3 ? ['#141a34', '#2c3458'] : n === 2 ? ['#c86a4a', '#f4c884'] : ['#7ab4d8', '#e4ecd4']; g.addColorStop(0, F[0]); g.addColorStop(1, F[1]); ctx.fillStyle = g; ctx.fillRect(0, 0, 240, 160);
+  const g = ctx.createLinearGradient(0, 0, 0, 160), n = gwZeit(), F = n === 3 ? ['#141a34', '#2c3458'] : n === 2 ? ['#c86a4a', '#f4c884'] : ['#7ab4d8', '#e4ecd4']; g.addColorStop(0, F[0]); g.addColorStop(1, F[1]); ctx.fillStyle = g; BILD.decke();
   ctx.fillStyle = n === 3 ? '#1e2848' : '#6a86c0'; ctx.beginPath(); ctx.moveTo(-8, 160); ctx.quadraticCurveTo(0, 70, 26, 58); ctx.quadraticCurveTo(52, 48, 78, 58); ctx.quadraticCurveTo(104, 72, 110, 160); ctx.fill(); ctx.fillStyle = n === 3 ? '#26345a' : '#8aa4d8'; ctx.beginPath(); ctx.moveTo(14, 160); ctx.quadraticCurveTo(18, 84, 40, 64); ctx.quadraticCurveTo(50, 90, 44, 160); ctx.fill();
   const b = gwFluegel(); for (let i = 0; i < 4; i++) { ctx.save(); ctx.translate(52, 78); ctx.rotate(Z.w + i * Math.PI / 2 + Math.sin(bildNr / 50) * 0.008); ctx.drawImage(b, -13, -84, 26, 80); ctx.restore(); } heideMalKlein(gwNabe(), 41, 67);
   if (Z.fest.length) { mb(holzTafel(248, 30, false, 5), 108, 8); mt(Z.fest.map(i => ['Achtung', 'Freude?', 'Trauer?', 'Arme auf'][i]).map((t, i) => i ? '...' : 'Es knarrt ...').join(' '), 118, 12, { g: 7 }); }
 }
 // Odilas große Karte: ein Pergament mit vier Ländern. Was fehlt, ist nur gestrichelt
 function gwKarteMalen(t) {
-  ctx.fillStyle = 'rgba(20,12,10,' + (0.6 * t).toFixed(2) + ')'; ctx.fillRect(0, 0, 240, 160); ctx.save(); ctx.globalAlpha = t; mb(pergament(420, 280, 41), 15, 10);
+  ctx.fillStyle = 'rgba(20,12,10,' + (0.6 * t).toFixed(2) + ')'; BILD.decke(); ctx.save(); ctx.globalAlpha = t; mb(pergament(420, 280, 41), 15, 10);
   const b = stoff('gwkarte' + ODILA.map(q => fl('odila_' + q.id) ? 1 : 0).join(''), () => {
     const c = document.createElement('canvas'); c.width = 420; c.height = 280; const X = c.getContext('2d'), r = mulberry(917), blob = (cx, cy, rx, ry, s) => { const P = []; for (let i = 0; i < 14; i++) { const a = i / 14 * Math.PI * 2, d = 0.86 + 0.24 * hashI(i, s, 5); P.push([cx + Math.cos(a) * rx * d, cy + Math.sin(a) * ry * d]); } X.beginPath(); for (let i = 0; i < 14; i++) { const p = P[i], q = P[(i + 1) % 14], m = [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2]; if (!i) X.moveTo((P[13][0] + p[0]) / 2, (P[13][1] + p[1]) / 2); X.quadraticCurveTo(p[0], p[1], m[0], m[1]); } X.closePath(); };
     const tinte = '#5a3a24', strich = (P, w, f) => { X.strokeStyle = f || tinte; X.lineWidth = w || 2; X.lineCap = X.lineJoin = 'round'; X.beginPath(); P.forEach((p, i) => i ? X.quadraticCurveTo(p[2] === undefined ? p[0] : p[2], p[3] === undefined ? p[1] : p[3], p[0], p[1]) : X.moveTo(p[0], p[1])); X.stroke(); };
@@ -407,7 +407,7 @@ function gwKarteMalen(t) {
 }
 // Noten steigen vom Springbrunnen auf, solange die Kapelle spielt
 { const alt = zeichneStimmung; zeichneStimmung = function (k, kx, ky, dunkel) {
-  const a = GW_ORT[k.id] ? gwAbend() * (1 - dunkel) : 0; if (a > 0) { ctx.save(); ctx.globalCompositeOperation = 'multiply'; ctx.globalAlpha = a * 0.7; const g = ctx.createLinearGradient(0, 0, 240, 160); g.addColorStop(0, '#ffd2a0'); g.addColorStop(1, '#f6b0a4'); ctx.fillStyle = g; ctx.fillRect(0, 0, 240, 160); ctx.restore(); }
+  const a = GW_ORT[k.id] ? gwAbend() * (1 - dunkel) : 0; if (a > 0) { ctx.save(); ctx.globalCompositeOperation = 'multiply'; ctx.globalAlpha = a * 0.7; const g = ctx.createLinearGradient(0, 0, 240, 160); g.addColorStop(0, '#ffd2a0'); g.addColorStop(1, '#f6b0a4'); ctx.fillStyle = g; BILD.decke(); ctx.restore(); }
   alt(k, kx, ky, dunkel); if (k.id !== 'grosswinden' || UI.length || !W.fig.some(f => f.id === 'gw_k_fidelius')) return;
-  for (let i = 0; i < 7; i++) { const f = GW_BAND[i % 4], t = ((bildNr + i * 47) % 260) / 260, x = f.x * 16 + 8 - kx / 2 + Math.sin(t * 9 + i) * 7 + (i % 3 - 1) * 5, y = f.y * 16 - 14 - ky / 2 - t * 46; if (x < -8 || x > 248 || y < -12 || y > 168) continue; ctx.save(); ctx.globalAlpha = Math.min(1, t * 6, (1 - t) * 2.4); ctx.translate(x, y); ctx.rotate(Math.sin(t * 7 + i) * 0.25); for (const [d, c] of [[0.7, '#3a2418'], [0, ['#fff0b0', '#ffc890', '#ffffff'][i % 3]]]) { ctx.fillStyle = ctx.strokeStyle = c; ctx.lineWidth = 0.9 + d; ctx.beginPath(); ctx.ellipse(0, 0, 2.2 + d, 1.6 + d, -0.4, 0, 7); ctx.fill(); ctx.beginPath(); ctx.moveTo(1.8, -0.4); ctx.lineTo(1.8, -7); ctx.quadraticCurveTo(4.6, -6, 4.4, -3.4); ctx.stroke(); } ctx.restore(); }
+  for (let i = 0, N = BILD.n(7); i < N; i++) { const f = GW_BAND[i % 4], t = ((bildNr + i * 47) % 260) / 260, x = f.x * 16 + 8 - kx / 2 + Math.sin(t * 9 + i) * 7 + (i % 3 - 1) * 5, y = f.y * 16 - 14 - ky / 2 - t * 46; if (x < -8 || x > BILD.x(248) || y < -12 || y > BILD.y(168)) continue; ctx.save(); ctx.globalAlpha = Math.min(1, t * 6, (1 - t) * 2.4); ctx.translate(x, y); ctx.rotate(Math.sin(t * 7 + i) * 0.25); for (const [d, c] of [[0.7, '#3a2418'], [0, ['#fff0b0', '#ffc890', '#ffffff'][i % 3]]]) { ctx.fillStyle = ctx.strokeStyle = c; ctx.lineWidth = 0.9 + d; ctx.beginPath(); ctx.ellipse(0, 0, 2.2 + d, 1.6 + d, -0.4, 0, 7); ctx.fill(); ctx.beginPath(); ctx.moveTo(1.8, -0.4); ctx.lineTo(1.8, -7); ctx.quadraticCurveTo(4.6, -6, 4.4, -3.4); ctx.stroke(); } ctx.restore(); }
 }; }

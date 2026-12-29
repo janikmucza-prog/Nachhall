@@ -119,6 +119,6 @@ Object.assign(EXTRA_BILD, {
 { const alt = zielOrte; zielOrte = function () { const L = alt(), q = verfolgteAufgabe(), o = q && qOrt(q); return o && !L.includes(o) ? L.concat(o) : L; }; }
 { const alt = zeichneStimmung; zeichneStimmung = function (k, kx, ky, dunkel) {
   alt(k, kx, ky, dunkel); if (!sperre && bildNr % 8 === 0) ruesteFiguren(); if (UI.length) return;
-  for (const f of W.fig) { const z = zeichenVon(f); if (!z) continue; const x = f.px + 8 - kx / 2, y = f.py - 25 - ky / 2 + Math.round(Math.sin(bildNr / 14 + f.x) * 3) / 2; if (x < -10 || x > 250 || y < -14 || y > 170) continue; mb(stoff('marke' + z, () => { const m = mal(18, 28, 1), F = z === '?' ? ['#ffd84a', '#fff4b0'] : ['#7ae068', '#dcffc8'];
+  for (const f of W.fig) { const z = zeichenVon(f); if (!z) continue; const x = f.px + 8 - kx / 2, y = f.py - 25 - ky / 2 + Math.round(Math.sin(bildNr / 14 + f.x) * 3) / 2; if (x < -10 || x > BILD.x(250) || y < -14 || y > BILD.y(170)) continue; mb(stoff('marke' + z, () => { const m = mal(18, 28, 1), F = z === '?' ? ['#ffd84a', '#fff4b0'] : ['#7ae068', '#dcffc8'];
     if (z === '?') { m.re(4, 2, 10, 4, F[0]); m.re(2, 4, 4, 6, F[0]); m.re(12, 4, 4, 7, F[0]); m.re(9, 10, 5, 4, F[0]); m.re(7, 13, 4, 5, F[0]); m.re(7, 21, 4, 4, F[0]); m.re(4, 2, 9, 1, F[1]); m.re(2, 4, 1, 5, F[1]); } else { m.re(6, 2, 6, 16, F[0]); m.re(6, 21, 6, 5, F[0]); m.re(6, 2, 2, 15, F[1]); m.re(6, 21, 2, 4, F[1]); } return umriss(m.c, '#2a1a10'); }), x - 4.5, y - 7); }
 }; }

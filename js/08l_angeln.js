@@ -397,7 +397,7 @@
 
   // ---------- Finger: gehalten zählt überall auf dem Schirm, außer auf den Tasten ----------
   const FINGER = { an: new Set(), fn: null };
-  const imBildPunkt = (e) => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * 240, (e.clientY - r.top) / r.height * 160]; };
+  const imBildPunkt = (e) => { const p = BILD.finger(e, true); return [p.x, p.y]; };
   document.addEventListener('pointerdown', (e) => { if (!FINGER.fn || (e.target && e.target.closest && e.target.closest('[data-t],#update')) || (e.pointerType === 'mouse' && e.button !== 0)) return; FINGER.an.add(e.pointerId); FINGER.fn(...imBildPunkt(e)); });
   for (const n of ['pointerup', 'pointercancel']) document.addEventListener(n, (e) => FINGER.an.delete(e.pointerId)); if (typeof addEventListener === 'function') addEventListener('blur', () => FINGER.an.clear());
   const haelt = () => !!gehalten.a || FINGER.an.size > 0;
@@ -547,7 +547,7 @@
     return fenster({
       merk: 'angelfang', id, cm, zeiger: () => i,
       zeichne() {
-        t++; ctx.fillStyle = 'rgba(30,16,12,0.4)'; ctx.fillRect(0, 0, 240, 160); kasten(36, 14, 168, 132); const g = ctx.createRadialGradient(120, 50, 4, 120, 50, 40); g.addColorStop(0, neu ? 'rgba(255,214,110,0.75)' : 'rgba(120,200,210,0.5)'); g.addColorStop(1, 'rgba(255,240,200,0)'); ctx.fillStyle = g; ctx.fillRect(42, 20, 156, 60);
+        t++; ctx.fillStyle = 'rgba(30,16,12,0.4)'; BILD.decke(); kasten(36, 14, 168, 132); const g = ctx.createRadialGradient(120, 50, 4, 120, 50, 40); g.addColorStop(0, neu ? 'rgba(255,214,110,0.75)' : 'rgba(120,200,210,0.5)'); g.addColorStop(1, 'rgba(255,240,200,0)'); ctx.fillStyle = g; ctx.fillRect(42, 20, 156, 60);
         const b = gross(id), auf = Math.min(1, t / 10), s = 1.25 + (1 - auf) * 0.4; ctx.globalAlpha = auf; ctx.drawImage(b, 120 - 48 * s / 1.25 * 0.75, 50 - 32 * s / 1.25 * 0.75 + Math.sin(bildNr / 22) * 0.8, 96 * s / 1.25 * 0.75, 64 * s / 1.25 * 0.75); ctx.globalAlpha = 1; tx(q.name, 120, 78, { a: 'center', fett: true, g: 9, c: TINTE });
         tx(fund ? q.mass : cm + ' cm, ' + gramm(gewicht(id, cm)), 120, 90, { a: 'center', g: 7, c: TINTE2 }); umbruch(q.text, 150, 7).slice(0, 2).forEach((z, n) => tx(z, 120, 101 + n * 9, { a: 'center', g: 7, c: TINTE })); if (neu || rekord) { mb(stoff('angel_neu' + (neu ? 1 : 0), () => { const m = mal(64, 22, 2); m.re(2, 2, 60, 18, '#c84438'); m.re(2, 2, 60, 2, '#ee7c5e'); m.re(2, 18, 60, 2, '#8a2a24'); return umriss(m.c, '#4a1a20'); }), 42, 19); tx(neu ? 'Neu!' : 'Größter!', 58, 20, { a: 'center', g: 7, c: '#fff6d8' }); }
         K1.forEach((z, n) => { mb(holzTafel(KW * 2, 34, n === i, n), KX(n), 124); mt(z, KX(n) + KW / 2, 128, { a: 'center', g: 7.5, c: n === i ? '#fff6d8' : '#d8bc94' }); });
@@ -584,7 +584,7 @@
   // Rute und Zubehör gehen immer im selben Schritt in den Beutel wie das, was man dafür gibt. Gezeigt wird danach. Sonst geht etwas verloren, wenn mitten in den Sätzen gespeichert und neu geladen wird
   const nimmRute = (n) => { if (!hat(n)) gib(RUTEN[n].id, 1); stand().rute = n; };
   async function bekommen(n) { nimmRute(n); await klaenge([[60, 64, 67], [60, 67, 72], [60, 67, 72, 79]][n - 1], 0.35, 'triangle', 7); await zeigeRute(n); }
-  function zeigeRute(n) { let t = 0; return fenster({ merk: 'angelrute', zeichne() { t++; ctx.fillStyle = 'rgba(30,16,12,0.4)'; ctx.fillRect(0, 0, 240, 160); kasten(36, 34, 168, 78); ctx.drawImage(ruteBild(n), 42, 40, 64, 64); tx(RUTEN[n].name, 112, 42, { fett: true, g: 9, c: TINTE }); umbruch(RUTEN[n].text, 86, 7).slice(0, 5).forEach((z, q) => tx(z, 112, 56 + q * 9.5, { g: 7, c: TINTE2 })); }, tipp() { if (t > 15) { klick(); this.fertig(); } }, taste(k) { if (t > 15 && (k === 'a' || k === 'b')) { klick(); this.fertig(); } } }); }
+  function zeigeRute(n) { let t = 0; return fenster({ merk: 'angelrute', zeichne() { t++; ctx.fillStyle = 'rgba(30,16,12,0.4)'; BILD.decke(); kasten(36, 34, 168, 78); ctx.drawImage(ruteBild(n), 42, 40, 64, 64); tx(RUTEN[n].name, 112, 42, { fett: true, g: 9, c: TINTE }); umbruch(RUTEN[n].text, 86, 7).slice(0, 5).forEach((z, q) => tx(z, 112, 56 + q * 9.5, { g: 7, c: TINTE2 })); }, tipp() { if (t > 15) { klick(); this.fertig(); } }, taste(k) { if (t > 15 && (k === 'a' || k === 'b')) { klick(); this.fertig(); } } }); }
   const alleTexte = (f) => [].concat(f.text || (f.kampf && f.kampf.nach) || []);
   async function fischer(f) {
     const N = stand().name ? 'Engelbert' : 'Fischer', a = stand();
@@ -647,7 +647,7 @@
   { const alt = istGeber; istGeber = function (ort, id) { return (ort === 'lianenfurt' && id === ENGEL) || alt(ort, id); }; }     // Er steht immer am Steg. Kundschaft kommt schließlich jederzeit
 
   // ---------- Was man am Wasser sieht: ab und zu springt etwas. Und wo es ganz still ist, glänzt es wie ein Spiegel ----------
-  const kam = () => { const k = W.karte, s = W.s, bw = k.w * 32, bh = k.h * 32; return [bw <= 480 ? -(480 - bw) / 2 : Math.max(0, Math.min(bw - 480, s.px * 2 - 224)), bh <= 320 ? -(320 - bh) / 2 : Math.max(0, Math.min(bh - 320, s.py * 2 - 144))]; };
+  const kam = () => BILD.kamera(W.karte, W.s.px, W.s.py);
   const SPRUNG = { t: 0, naechster: 120 };
   function sprungDing(q) {                           // ein Ding, das im Wasser springt, taucht und wieder von vorn beginnt
     const d = { angelsee: 1, x: -1, y: -1, px: 0, py: 0, hoch: 0, tief: 0, male() {

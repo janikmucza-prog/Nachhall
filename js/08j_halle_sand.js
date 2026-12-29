@@ -42,7 +42,7 @@
     if (W.sandK !== n.nr) { if (!sofort) kurzmeldung(KAMMER[n.plan] + (n.paar ? n.silber ? ' in Silber, das Spiegelbild' : ' in Gold, das Vorbild' : '')); W.sandK = n.nr; } return neu;
   }
   async function hinein(x, y, dir, zwischen) {
-    const s = W.s; ton(64, 0.12, 'sine', 0.06); for (let i = 1; i <= 10; i++) { W.fade = i * 1.2 + 1; await pause(1); } if (zwischen) { const f = { zeichne() { ctx.fillStyle = '#080a10'; ctx.fillRect(0, 0, 240, 160); }, taste() { } }; UI.unshift(f); try { await zwischen(); } finally { const i = UI.indexOf(f); if (i >= 0) UI.splice(i, 1); } }
+    const s = W.s; ton(64, 0.12, 'sine', 0.06); for (let i = 1; i <= 10; i++) { W.fade = i * 1.2 + 1; await pause(1); } if (zwischen) { const f = { zeichne() { ctx.fillStyle = '#080a10'; BILD.decke(); }, taste() { } }; UI.unshift(f); try { await zwischen(); } finally { const i = UI.indexOf(f); if (i >= 0) UI.splice(i, 1); } }
     s.x = x; s.y = y; s.px = x * TS; s.py = y * TS; s.dir = dir; s.vx = x; s.vy = y; Object.assign(W.partner, { x, y, px: s.px, py: s.py }); zeigKammer(x, y); W.fade = 13; ton(71, 0.14, 'sine', 0.06); await pause(3);
   }
   async function durchTuer(t) {
@@ -386,7 +386,7 @@
 
   // ---------- Bewegtes: Licht, Kuppeln, die aufgehen, Spiegelung im Becken ----------
   { const alt = zeichneKarte; zeichneKarte = function (X, k, kx, ky, vw, vh, nr, bew, dunkel, danach) {
-    if (k.id !== ID) return alt(X, k, kx, ky, vw, vh, nr, bew, dunkel, danach); const alles = ganz = vw > 480; if (!alles) { let vorrat = nr % 3 ? 0 : 1, neu = 0; const ich = kammerVon(W.s.x, W.s.y); for (const q of ich ? [ich, ...S.K] : S.K) { if (neu > 1) break; if ((nah >> q.nr) & 1 || !sichtbar(q.nr)) continue; const x = (q.c + 0.5) * K2 - 160 - breit(q) - kx, y = (q.y - 2) * K2 - 16 - ky; if (x < vw && x + 320 + breit(q) * 2 > 0 && y < vh && y + 290 > 0 || vorrat-- > 0) { nah |= 1 << q.nr; neu++; } } }
+    if (k.id !== ID) return alt(X, k, kx, ky, vw, vh, nr, bew, dunkel, danach); const alles = ganz = vw > BILD.b; if (!alles) { let vorrat = nr % 3 ? 0 : 1, neu = 0; const ich = kammerVon(W.s.x, W.s.y); for (const q of ich ? [ich, ...S.K] : S.K) { if (neu > 1) break; if ((nah >> q.nr) & 1 || !sichtbar(q.nr)) continue; const x = (q.c + 0.5) * K2 - 160 - breit(q) - kx, y = (q.y - 2) * K2 - 16 - ky; if (x < vw && x + 320 + breit(q) * 2 > 0 && y < vh && y + 290 > 0 || vorrat-- > 0) { nah |= 1 << q.nr; neu++; } } }
     const T = sandTeile(k), boden = T.boden[0], A = W.sandAuf || (W.sandAuf = S.K.map(q => sichtbar(q.nr) ? 1 : 0)), da = (n) => alles || A[n] > 0 && (nah >> n) & 1; let frisch = false;
     for (const q of S.K) { if (!alles && sichtbar(q.nr) && A[q.nr] < 1 && !(W.fade > 6)) A[q.nr] = Math.min(1, A[q.nr] + 0.04); if (!alles && sichtbar(q.nr) && A[q.nr] === 0) A[q.nr] = 0.001; if (da(q.nr) && !boden.fertig.has(q.nr)) { boden.fertig.add(q.nr); maleKammer(q, boden.getContext('2d')); frisch = true; } } if (frisch) maleKronen(boden.fertig, boden.getContext('2d'));
     const sicht = T.dinge; T.dinge = sicht.filter(o => o.kammer === undefined || da(o.kammer)); const licht = (x, y, r, f, a) => { const q = lichtBild(...f.split(',')); X.globalCompositeOperation = 'lighter'; X.globalAlpha = a; X.drawImage(q, x - r - kx, y - r * 0.78 - ky, r * 2, r * 1.56); X.globalAlpha = 1; X.globalCompositeOperation = 'source-over'; };
@@ -408,8 +408,8 @@
     for (let i = 0; i < 16; i++) { const p = (nr / 130 + hashI(i, 1, 6)) % 1, x = 390 + hashI(i, 2, 6) * 270, y = 164 + hashI(i, 3, 6) * 56; X.fillStyle = 'rgba(236,252,255,' + (Math.sin(p * Math.PI) * 0.5).toFixed(3) + ')'; X.fillRect(Math.round(x + p * 8 - kx), Math.round(y - ky), 5 + (i % 4) * 3, 1); } X.restore();
   }
   { const alt = zeichneStimmung; zeichneStimmung = function (k, kx, ky, dunkel) {
-    alt(k, kx, ky, dunkel); if (k.id !== ID) return; for (let i = 0; i < 12; i++) { const x = ((hashI(i, 1, 41) * 260 + bildNr * (0.05 + hashI(i, 3, 41) * 0.08) - kx / 2) % 260 + 260) % 260 - 10, y = ((hashI(i, 2, 41) * 180 + Math.sin(bildNr / 50 + i) * 7 - bildNr * 0.04 - ky / 2) % 180 + 180) % 180 - 10, p = 0.5 + 0.5 * Math.sin(bildNr / 28 + i * 2.3); ctx.fillStyle = 'rgba(255,232,170,' + (0.12 + p * 0.4).toFixed(2) + ')'; ctx.fillRect(x, y, 1, 1); if (p > 0.9) { ctx.fillStyle = 'rgba(255,250,220,0.5)'; ctx.fillRect(x - 1, y + 0.25, 3, 0.5); ctx.fillRect(x + 0.25, y - 1, 0.5, 3); } }
-    if (W.sandBlitz > 0) { W.sandBlitz--; ctx.fillStyle = 'rgba(226,240,255,' + (W.sandBlitz / 14 * 0.7).toFixed(2) + ')'; ctx.fillRect(0, 0, 240, 160); }
+    alt(k, kx, ky, dunkel); if (k.id !== ID) return; for (let i = 0, N = BILD.n(12); i < N; i++) { const x = ((hashI(i, 1, 41) * BILD.x(260) + bildNr * (0.05 + hashI(i, 3, 41) * 0.08) - kx / 2) % BILD.x(260) + BILD.x(260)) % BILD.x(260) - 10, y = ((hashI(i, 2, 41) * BILD.y(180) + Math.sin(bildNr / 50 + i) * 7 - bildNr * 0.04 - ky / 2) % BILD.y(180) + BILD.y(180)) % BILD.y(180) - 10, p = 0.5 + 0.5 * Math.sin(bildNr / 28 + i * 2.3); ctx.fillStyle = 'rgba(255,232,170,' + (0.12 + p * 0.4).toFixed(2) + ')'; ctx.fillRect(x, y, 1, 1); if (p > 0.9) { ctx.fillStyle = 'rgba(255,250,220,0.5)'; ctx.fillRect(x - 1, y + 0.25, 3, 0.5); ctx.fillRect(x + 0.25, y - 1, 0.5, 3); } }
+    if (W.sandBlitz > 0) { W.sandBlitz--; ctx.fillStyle = 'rgba(226,240,255,' + (W.sandBlitz / 14 * 0.7).toFixed(2) + ')'; BILD.decke(); }
   }; }
 
   // ---------- Kampfplatz: ein Flur, der nur aus Tueren besteht. Die hinteren haengen schief in der Luft ----------
