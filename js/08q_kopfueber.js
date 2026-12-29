@@ -8,6 +8,7 @@
 // ===================================================================
 // 1  WERKZEUG UND LEUTE
 // ===================================================================
+const stoff = UBMAL.stoff;                           // austauschbar, siehe UBMAL.maler in js/08q_unterblau.js
 const { RAUM, MALZEUG } = window.AR_PRUEFUNG, { Blatt, P3, rausch2, klemm, weich, raumMalen, licht } = MALZEUG, { leiter, korn, brocken, ganz, KORALLE } = UBMAL, PI = Math.PI;
 const leinen = (w, h) => { const c = document.createElement('canvas'); c.width = Math.max(1, Math.ceil(w)); c.height = Math.max(1, Math.ceil(h)); return c; }, rgb = (c) => 'rgb(' + (c[0] | 0) + ',' + (c[1] | 0) + ',' + (c[2] | 0) + ')';
 const ding = (key, w, h, fn, rand) => stoff('ko_' + key, () => { const b = new Blatt(w, h); fn(b); if (rand !== null) b.rand(rand || [22, 18, 46]); return b.bild(); });
@@ -21,8 +22,11 @@ const welle = (y, h) => { let t = TAUCHEN.takt() - (h - y) / h * 0.24; if (t < 0
 const FARBE = { blau: [70, 170, 255], tuerkis: [60, 255, 214], gruen: [140, 255, 120], gold: [255, 206, 96], rosa: [255, 110, 200], lila: [170, 110, 255], weiss: [214, 244, 255] };
 const scheibe = (f) => stoff('ko_scheibe' + f, () => { const c = leinen(128, 128), X = c.getContext('2d'), F = FARBE[f], g = X.createRadialGradient(64, 64, 0, 64, 64, 64); for (const [s, a] of [[0, 0.62], [0.16, 0.36], [0.42, 0.13], [0.72, 0.035], [1, 0]]) g.addColorStop(s, 'rgba(' + F + ',' + a + ')'); X.fillStyle = g; X.fillRect(0, 0, 128, 128); return c; });
 const LICHTER = {};                                  // id: [{ x, y in Bildpunkten, r, f, st }], entsteht mit den Teilen der Karte
-const EIGEN = {};                                    // id: Boden(k) -> Bild
-{ const alt = kartenTeile; kartenTeile = function (k) { if (EIGEN[k.id] && KARTEN[k.id] === k && !k.teile) { k.ubF = UBMAL.abstand(k, c => c === '#', 2); k.teile = { boden: [EIGEN[k.id](k)], dinge: [] }; k.neu = true; } return alt(k); }; }
+const EIGEN = {};
+// Oberfläche einer Leiter. Das Malbuch kann hier seine gemalten Kacheln einsetzen (UBMAL.maler), das Bruchmuster der Zeichnung ruht dann
+const ober = (P, art) => { const M = UBMAL.maler(); return M && M.flaeche ? M.flaeche(P, art) : leiter(P); }, bruch = () => { const M = UBMAL.maler(); return M && M.flaeche ? () => 0 : UBMAL.brocken; };
+//                                    // id: Boden(k) -> Bild
+{ const alt = kartenTeile; kartenTeile = function (k) { if (EIGEN[k.id] && KARTEN[k.id] === k && !k.teile) { k.ubF = UBMAL.abstand(k, c => c === '#', 2); const M = UBMAL.maler(), E = M && M.eigen && M.eigen[k.id] || EIGEN[k.id]; k.teile = { boden: [E(k)], dinge: [] }; k.neu = true; } return alt(k); }; }
 { const alt = zeichneKarte; zeichneKarte = function (X, k, kx, ky, vw, vh, nr, bew, dunkel, ...r) { return alt(X, k, kx, ky, vw, vh, nr, bew, EIGEN[k.id] ? 0 : dunkel, ...r); }; }      // so weit unten gibt es keinen Tag und keine Nacht
 
 // ===================================================================
@@ -33,7 +37,7 @@ EIGEN.ub_graben = (k) => {
   const w = k.w * 32, h = k.h * 32, F = UBMAL.abstand(k, c => c !== '#', 2), PW = UBMAL.abstand(k, c => c === '=', 2), K64 = korn(64, 1), K32 = korn(32, 2), K8 = korn(8, 3), K4 = korn(4, 4), M = new Uint8Array(w * h), D = new Float32Array(w * h), ob = new Uint16Array(w * h), un = new Uint16Array(w * h), hu = new Float32Array(w * h), hu2 = new Float32Array(w * h), G = UBMAL.abstand(k, c => c === ',', 2);
   for (let y = 0, i = 0; y < h; y++) for (let x = 0; x < w; x++, i++) { const o = (y & 255) << 8 | x & 255, d = UBMAL.lies(F, x, y) + K32[o] * 15 + K8[o] * 5; D[i] = d; M[i] = d > 0 ? 1 : 0; ob[i] = M[i] ? 0 : y ? Math.min(999, ob[i - w] + (M[i - w] || ob[i - w] ? 1 : 0)) || 999 : 999; hu[i] = M[i] ? Math.max(d, y ? hu[i - w] - 0.4 : 0) : y ? hu[i - w] : 0; }      // hu: wie breit der Sims darüber ist. Am Rand läuft die Wand rund aus
   for (let i = w * h - 1; i >= 0; i--) { un[i] = M[i] ? 0 : i + w < w * h ? Math.min(999, un[i + w] + 1) : 999; hu2[i] = M[i] ? Math.max(D[i], i + w < w * h ? hu2[i + w] - 0.4 : 0) : i + w < w * h ? hu2[i + w] : 0; }
-  const RA = leiter(P3('#081c4c', '#0c2c6c', '#124490', '#1c64b0', '#349ad8')), O = leiter(P3('#16324e', '#21486a', '#2f6484', '#46869c', '#6cacb4', '#a4d4cc')), U = leiter(P3('#221846', '#33265e', '#483a7c', '#64549a', '#8a7cb8', '#bcb0dc')), FO = leiter(P3('#0a1834', '#10244a', '#183660', '#244c78', '#386a90', '#5a92a8')), FU = leiter(P3('#0c0a26', '#16123a', '#221c50', '#322a68', '#483e84', '#6c60a4')), TI = leiter(P3('#03050f', '#050918', '#070e24', '#0a1532', '#0e1f44', '#143056'));
+  const brocken = bruch(), RA = ober(P3('#081c4c', '#0c2c6c', '#124490', '#1c64b0', '#349ad8'), 'gras'), O = ober(P3('#16324e', '#21486a', '#2f6484', '#46869c', '#6cacb4', '#a4d4cc'), 'sims'), U = ober(P3('#221846', '#33265e', '#483a7c', '#64549a', '#8a7cb8', '#bcb0dc'), 'tief'), FO = ober(P3('#0a1834', '#10244a', '#183660', '#244c78', '#386a90', '#5a92a8'), 'wand'), FU = ober(P3('#0c0a26', '#16123a', '#221c50', '#322a68', '#483e84', '#6c60a4'), 'wand'), TI = leiter(P3('#03050f', '#050918', '#070e24', '#0a1532', '#0e1f44', '#143056'));
   const [fx, fy, fa, fb] = FENSTER;
   return ganz(w, h, (x, y) => {
     const i = y * w + x, o = (y & 255) << 8 | x & 255, t = y / h + K64[o] * 0.16 + K4[o] * 0.05, q = (((x * 7 + y * 13) & 15) / 15 - 0.5) * 0.2, tiefer = t + q > 0.52;
@@ -163,7 +167,7 @@ const ringweite = (x, y) => Math.hypot((x - MITTE[0]) / 1.24, y - MITTE[1]);
 Object.assign(KORALLE, { feder: P3('#6470a4', '#8c9ccc', '#b8c8e8', '#dce8f8', '#f6fbff', '#ffffff'), perlrosa: P3('#7c5c94', '#a880b4', '#d4a8cc', '#f0cce0', '#ffe8f0', '#ffffff'), eistuerkis: P3('#2c6c94', '#4494b0', '#74bccc', '#acdfe4', '#dcf8f4', '#ffffff') });
 EIGEN.ub_grund = (k) => {
   const w = k.w * 32, h = k.h * 32, F = k.ubF, G = UBMAL.abstand(k, c => c === ',', 2), PW = UBMAL.abstand(k, c => c === '=', 2), K64 = korn(64, 1), K32 = korn(32, 2), K8 = korn(8, 3), K4 = korn(4, 4);
-  const S = leiter(P3('#6c78b8', '#8494cc', '#9cb0dc', '#b8cce8', '#d2e2f0', '#e8f2f4', '#f8fcf6', '#ffffff')), H = leiter(P3('#bce8ec', '#d4f4f0', '#eafcf4', '#ffffff')), R = leiter(P3('#7470b4', '#8c88c8', '#a8a4dc', '#c4c0ec')), B = leiter(P3('#3c4c90', '#5064a8', '#6c84c0', '#90a8d4', '#b8cce6', '#dceaf4', '#f8fdff')), SP8 = k.spalten.concat([[4, 22]]).map(([x, y]) => [x * 32 + 16, y * 32 + 20]);
+  const brocken = bruch(), S = ober(P3('#6c78b8', '#8494cc', '#9cb0dc', '#b8cce8', '#d2e2f0', '#e8f2f4', '#f8fcf6', '#ffffff'), 'sand'), H = ober(P3('#bce8ec', '#d4f4f0', '#eafcf4', '#ffffff'), 'weg'), R = ober(P3('#7470b4', '#8c88c8', '#a8a4dc', '#c4c0ec'), 'gras'), B = ober(P3('#3c4c90', '#5064a8', '#6c84c0', '#90a8d4', '#b8cce6', '#dceaf4', '#f8fdff'), 'stein'), SP8 = k.spalten.concat([[4, 22]]).map(([x, y]) => [x * 32 + 16, y * 32 + 20]);
   return ganz(w, h, (x, y) => {
     const o = (y & 255) << 8 | x & 255, wob = K64[o] * 34 + K32[o] * 13 + K8[o] * 4, d = UBMAL.lies(F, x, y) + wob; let nah = 1e9; for (const [a, b] of SP8) nah = Math.min(nah, Math.hypot((x - a) / 1.3, y - b));
     if (d > 0) {                                     // der Rand: runde blasse Steine, dahinter milchiges Licht
@@ -268,7 +272,7 @@ UBMAL.karte.ub_schiff = {
   wahl: { sand: P3('#8c7ca4', '#ac98ac', '#cab4a8', '#e2ceac', '#f0e0b8', '#f8eccc', '#fff8e2', '#fffdf0'), fels: P3('#2c2450', '#443468', '#644c80', '#886890', '#ac8ca0', '#d0b4b4', '#f0dccc'), dunst: [92, 128, 184], rasen: P3('#7c4424', '#a4602c', '#c88434', '#e4a83c', '#f8d060'), halm: P3('#8c4820', '#b86c24', '#e09830', '#f8c44c', '#ffe484', '#fffcd0'), wuchs: ['orange', 'creme', 'rot', 'gelb', 'creme', 'rosa'], arten: ['finger', 'becher', 'tisch', 'hirn', 'kissen', 'faecher', 'orgel'], dicht: 0.5, polster: 0.34, tang: 0.1, saat: 3, frei: SCHIRME.filter(([x, y]) => y < 25 || x < 3).map(([x, y]) => [Math.round(x) - 1, Math.round(y), 3, 2]) },
   dinge(k, stell, L) {
     for (let y = 1; y < k.h; y++) for (let x = 1; x < k.w; x++) if (k.z[y][x] === ',') { const z = hashI(x, y, 81), nr = (x * 3 + y * 5) & 7; L.push(regt({ x: x * 32 + 4 - (z * 22 | 0), t: y * 32 - 29, y: y * 32 + 13, extra: true }, () => UBMAL.halme(nr, UBMAL.wiege(x, y), UBMAL.karte.ub_schiff.wahl.halm))); }
-    L.push({ x: RX, t: RY, y: 17 * 32 + 30, b: rumpf(), extra: true, k: 1 }); stell(leck(), 20, 18, { dy: 3 }); stell(ankerkette(), 8, 17, { dx: 6, dy: -64, tief: 2 }); stell(ankerBild(), 8, 17, { dy: 14, tief: 6 }); stell(ruder(), 33, 13, { dy: 4 });
+    const RU = rumpf(); L.push({ x: RX, t: RY, y: 17 * 32 + 30, b: RU, extra: true, k: 1 }); stell(leck(), 20, 18, { dy: 3 }); stell(ankerkette(), 8, 17, { dx: 6, dy: -64, tief: 2 }); stell(ankerBild(), 8, 17, { dy: 14, tief: 6 }); stell(ruder(), 33, 13, { dy: 4 });
     [[12, 22], [17, 23], [23, 22]].forEach(([x, y], i) => stell(schlot(i), x, y, { dy: 6 })); SCHIRME.forEach(([x, y], i) => stell(() => schirm(i, UBMAL.wiege(x, y)), x, y, { dy: 2 }));
   },
   boden(m) { for (const [i, [x, y]] of SCHIRME.entries()) { void i; m.x.globalAlpha = 0.2; m.el(x * 32 + 18, y * 32 + 29, 18, 5, '#402c58'); m.x.globalAlpha = 1; } },
