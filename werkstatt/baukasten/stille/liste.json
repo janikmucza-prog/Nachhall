@@ -1,0 +1,343 @@
+[
+ {
+  "name": "b_bambus1",
+  "datei": "b_bambus1.png",
+  "gross": "gross/b_bambus1.png",
+  "breite": 90,
+  "hoehe": 132,
+  "fuss": [
+   45,
+   131
+  ]
+ },
+ {
+  "name": "b_bambus2",
+  "datei": "b_bambus2.png",
+  "gross": "gross/b_bambus2.png",
+  "breite": 86,
+  "hoehe": 140,
+  "fuss": [
+   43,
+   139
+  ]
+ },
+ {
+  "name": "b_bambus3",
+  "datei": "b_bambus3.png",
+  "gross": "gross/b_bambus3.png",
+  "breite": 77,
+  "hoehe": 92,
+  "fuss": [
+   38,
+   91
+  ]
+ },
+ {
+  "name": "b_busch",
+  "datei": "b_busch.png",
+  "gross": "gross/b_busch.png",
+  "breite": 62,
+  "hoehe": 36,
+  "fuss": [
+   31,
+   35
+  ]
+ },
+ {
+  "name": "b_bogen",
+  "datei": "b_bogen.png",
+  "gross": "gross/b_bogen.png",
+  "breite": 118,
+  "hoehe": 98,
+  "fuss": [
+   59,
+   97
+  ]
+ },
+ {
+  "name": "b_teetisch",
+  "datei": "b_teetisch.png",
+  "gross": "gross/b_teetisch.png",
+  "breite": 58,
+  "hoehe": 37,
+  "fuss": [
+   29,
+   36
+  ]
+ },
+ {
+  "name": "b_schale",
+  "datei": "b_schale.png",
+  "gross": "gross/b_schale.png",
+  "breite": 36,
+  "hoehe": 30,
+  "fuss": [
+   18,
+   29
+  ]
+ },
+ {
+  "name": "b_bank",
+  "datei": "b_bank.png",
+  "gross": "gross/b_bank.png",
+  "breite": 42,
+  "hoehe": 40,
+  "fuss": [
+   21,
+   39
+  ]
+ },
+ {
+  "name": "w_weide",
+  "datei": "w_weide.png",
+  "gross": "gross/w_weide.png",
+  "breite": 120,
+  "hoehe": 132,
+  "fuss": [
+   60,
+   131
+  ]
+ },
+ {
+  "name": "w_erle",
+  "datei": "w_erle.png",
+  "gross": "gross/w_erle.png",
+  "breite": 96,
+  "hoehe": 116,
+  "fuss": [
+   48,
+   115
+  ]
+ },
+ {
+  "name": "w_birke",
+  "datei": "w_birke.png",
+  "gross": "gross/w_birke.png",
+  "breite": 60,
+  "hoehe": 107,
+  "fuss": [
+   30,
+   106
+  ]
+ },
+ {
+  "name": "w_schilf",
+  "datei": "w_schilf.png",
+  "gross": "gross/w_schilf.png",
+  "breite": 36,
+  "hoehe": 58,
+  "fuss": [
+   18,
+   57
+  ]
+ },
+ {
+  "name": "w_ansitz",
+  "datei": "w_ansitz.png",
+  "gross": "gross/w_ansitz.png",
+  "breite": 106,
+  "hoehe": 140,
+  "fuss": [
+   53,
+   139
+  ]
+ },
+ {
+  "name": "w_kahn",
+  "datei": "w_kahn.png",
+  "gross": "gross/w_kahn.png",
+  "breite": 92,
+  "hoehe": 41,
+  "fuss": [
+   46,
+   40
+  ]
+ },
+ {
+  "name": "w_werkbank",
+  "datei": "w_werkbank.png",
+  "gross": "gross/w_werkbank.png",
+  "breite": 84,
+  "hoehe": 48,
+  "fuss": [
+   42,
+   47
+  ]
+ },
+ {
+  "name": "w_angel",
+  "datei": "w_angel.png",
+  "gross": "gross/w_angel.png",
+  "breite": 56,
+  "hoehe": 41,
+  "fuss": [
+   28,
+   40
+  ]
+ },
+ {
+  "name": "w_laterne",
+  "datei": "w_laterne.png",
+  "gross": "gross/w_laterne.png",
+  "breite": 13,
+  "hoehe": 58,
+  "fuss": [
+   6,
+   57
+  ]
+ },
+ {
+  "name": "m_tanne",
+  "datei": "m_tanne.png",
+  "gross": "gross/m_tanne.png",
+  "breite": 85,
+  "hoehe": 130,
+  "fuss": [
+   42,
+   129
+  ]
+ },
+ {
+  "name": "m_baum",
+  "datei": "m_baum.png",
+  "gross": "gross/m_baum.png",
+  "breite": 100,
+  "hoehe": 116,
+  "fuss": [
+   50,
+   115
+  ]
+ },
+ {
+  "name": "m_fels",
+  "datei": "m_fels.png",
+  "gross": "gross/m_fels.png",
+  "breite": 58,
+  "hoehe": 39,
+  "fuss": [
+   29,
+   38
+  ]
+ },
+ {
+  "name": "m_hoehle",
+  "datei": "m_hoehle.png",
+  "gross": "gross/m_hoehle.png",
+  "breite": 172,
+  "hoehe": 107,
+  "fuss": [
+   86,
+   106
+  ]
+ },
+ {
+  "name": "m_ohr",
+  "datei": "m_ohr.png",
+  "gross": "gross/m_ohr.png",
+  "breite": 224,
+  "hoehe": 161,
+  "fuss": [
+   112,
+   160
+  ]
+ },
+ {
+  "name": "m_pilzlampe",
+  "datei": "m_pilzlampe.png",
+  "gross": "gross/m_pilzlampe.png",
+  "breite": 32,
+  "hoehe": 54,
+  "fuss": [
+   16,
+   53
+  ]
+ },
+ {
+  "name": "m_lehnstuhl",
+  "datei": "m_lehnstuhl.png",
+  "gross": "gross/m_lehnstuhl.png",
+  "breite": 60,
+  "hoehe": 56,
+  "fuss": [
+   30,
+   55
+  ]
+ },
+ {
+  "name": "m_stein",
+  "datei": "m_stein.png",
+  "gross": "gross/m_stein.png",
+  "breite": 42,
+  "hoehe": 27,
+  "fuss": [
+   21,
+   26
+  ]
+ },
+ {
+  "name": "m_stufe",
+  "datei": "m_stufe.png",
+  "gross": "gross/m_stufe.png",
+  "breite": 44,
+  "hoehe": 22,
+  "fuss": [
+   22,
+   21
+  ]
+ },
+ {
+  "name": "m_wand2",
+  "datei": "m_wand2.png",
+  "gross": "gross/m_wand2.png",
+  "breite": 76,
+  "hoehe": 56,
+  "fuss": [
+   38,
+   55
+  ]
+ },
+ {
+  "name": "m_wand",
+  "datei": "m_wand.png",
+  "gross": "gross/m_wand.png",
+  "breite": 104,
+  "hoehe": 37,
+  "fuss": [
+   52,
+   36
+  ]
+ },
+ {
+  "name": "b_staffelei",
+  "datei": "b_staffelei.png",
+  "gross": "gross/b_staffelei.png",
+  "breite": 46,
+  "hoehe": 70,
+  "fuss": [
+   23,
+   69
+  ]
+ },
+ {
+  "name": "w_seerosen",
+  "datei": "w_seerosen.png",
+  "gross": "gross/w_seerosen.png",
+  "breite": 56,
+  "hoehe": 39,
+  "fuss": [
+   28,
+   38
+  ]
+ },
+ {
+  "name": "m_lehrpult",
+  "datei": "m_lehrpult.png",
+  "gross": "gross/m_lehrpult.png",
+  "breite": 51,
+  "hoehe": 46,
+  "fuss": [
+   25,
+   45
+  ]
+ }
+]

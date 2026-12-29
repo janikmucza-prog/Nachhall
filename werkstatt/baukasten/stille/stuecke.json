@@ -1,0 +1,385 @@
+{
+ "arten": {
+  "ding": {
+   "vorlage": [
+    "stil"
+   ],
+   "vor": "The picture only shows the art style of a video game: detailed pixel art, thin dark outline, soft shading with light from the upper left. Do not copy its content. In this art style draw one single object: ",
+   "nach": " Plain pure white background, no shadow, no text, no letters."
+  }
+ },
+ "stuecke": {
+  "b_bambus1": {
+   "art": "ding",
+   "malen": [
+    576,
+    832
+   ],
+   "ziel": [
+    96,
+    132
+   ],
+   "text": "a dense group of tall bamboo stems, green and yellow stalks with clear rings standing close together, a thick full crown of narrow leaves on top, small leaves at the foot. Fresh green, warm bamboo yellow and a little turquoise. Straight front view."
+  },
+  "b_bambus2": {
+   "art": "ding",
+   "malen": [
+    512,
+    832
+   ],
+   "ziel": [
+    92,
+    140
+   ],
+   "text": "a dense group of tall slim blue green bamboo stems with clear rings, thick crown of hanging narrow leaves, dark between the stems. Fresh green, warm bamboo yellow and a little turquoise. Straight front view."
+  },
+  "b_bambus3": {
+   "art": "ding",
+   "malen": [
+    768,
+    832
+   ],
+   "ziel": [
+    88,
+    92
+   ],
+   "text": "a small dense clump of young bamboo with bright yellow green stems and many narrow leaves, wide and bushy. Fresh green, warm bamboo yellow and a little turquoise. Straight front view."
+  },
+  "b_busch": {
+   "art": "ding",
+   "malen": [
+    832,
+    512
+   ],
+   "ziel": [
+    62,
+    40
+   ],
+   "text": "a low wide bush of long narrow bamboo leaves and ferns. Fresh green, warm bamboo yellow and a little turquoise. Straight front view."
+  },
+  "b_bogen": {
+   "art": "ding",
+   "malen": [
+    832,
+    768
+   ],
+   "ziel": [
+    112,
+    104
+   ],
+   "text": "two thick bamboo posts connected at the top by one curved bamboo beam, seven small round bronze bells hang on strings from the beam. Between the posts is nothing at all, no door, no fence, only white. Some leaves climb up the posts. Fresh green, warm bamboo yellow. Straight front view."
+  },
+  "b_staffelei": {
+   "art": "ding",
+   "malen": [
+    640,
+    832
+   ],
+   "ziel": [
+    56,
+    70
+   ],
+   "text": "a painter's easel with a picture that shows only empty green grass, a small stool with paint pots and brushes, rolled paper sheets beside it. Fresh green, warm bamboo yellow and a little turquoise. Straight front view."
+  },
+  "b_teetisch": {
+   "art": "ding",
+   "malen": [
+    832,
+    576
+   ],
+   "ziel": [
+    58,
+    40
+   ],
+   "text": "a very low wooden table with a steaming clay teapot and two cups, two flat round straw cushions. Fresh green, warm bamboo yellow and a little turquoise. Straight front view."
+  },
+  "b_schale": {
+   "art": "ding",
+   "malen": [
+    832,
+    576
+   ],
+   "ziel": [
+    44,
+    30
+   ],
+   "text": "a flat round wooden feeding dish made of a cut bamboo root with three colorful berries in it, standing on a flat stone. Fresh green, warm bamboo yellow and a little turquoise. Straight front view."
+  },
+  "b_bank": {
+   "art": "ding",
+   "malen": [
+    832,
+    448
+   ],
+   "ziel": [
+    62,
+    36
+   ],
+   "text": "a simple garden bench with a backrest, made of thick yellow green bamboo poles tied with rope, a flat woven straw cushion on the seat, exact straight front view, four legs on the same line."
+  },
+  "w_weide": {
+   "art": "ding",
+   "malen": [
+    704,
+    832
+   ],
+   "ziel": [
+    116,
+    132
+   ],
+   "text": "one weeping willow with a thick short trunk and very long soft hanging silver green branches like a curtain. Calm lake colors: soft silver green, reed yellow, deep teal, warm grey wood. Straight front view."
+  },
+  "w_erle": {
+   "art": "ding",
+   "malen": [
+    704,
+    832
+   ],
+   "ziel": [
+    100,
+    112
+   ],
+   "text": "one round full lakeside tree with a thick crown of soft blue green and yellow green leaf clouds and a short thick trunk that ends with a few roots. Nothing under the trunk, only white, no grass. Straight front view."
+  },
+  "w_birke": {
+   "art": "ding",
+   "malen": [
+    448,
+    832
+   ],
+   "ziel": [
+    72,
+    124
+   ],
+   "text": "two slim white birch trees with black marks on the bark and light airy yellow green leaves. Calm lake colors: soft silver green, reed yellow, deep teal, warm grey wood. Straight front view."
+  },
+  "w_schilf": {
+   "art": "ding",
+   "malen": [
+    704,
+    832
+   ],
+   "ziel": [
+    54,
+    60
+   ],
+   "text": "a dense clump of tall reeds with brown cattails and long narrow leaves. Calm lake colors: soft silver green, reed yellow, deep teal, warm grey wood. Straight front view."
+  },
+  "w_ansitz": {
+   "art": "ding",
+   "malen": [
+    640,
+    832
+   ],
+   "ziel": [
+    116,
+    140
+   ],
+   "text": "a cozy little wooden watching hut for animal observers on stilts with a thick thatched reed roof, one long narrow open viewing slot with a small warm lamp inside, a short ladder with an open round entrance below. Calm lake colors: soft silver green, reed yellow, deep teal, warm grey wood. Straight front view."
+  },
+  "w_kahn": {
+   "art": "ding",
+   "malen": [
+    832,
+    384
+   ],
+   "ziel": [
+    88,
+    40
+   ],
+   "text": "an old flat wooden rowing boat lying on the shore, reeds and flowers growing in it, one oar, side view. Calm lake colors: soft silver green, reed yellow, deep teal, warm grey wood. Straight front view."
+  },
+  "w_werkbank": {
+   "art": "ding",
+   "malen": [
+    832,
+    576
+   ],
+   "ziel": [
+    84,
+    60
+   ],
+   "text": "a carpenter's workbench with a saw, wood planks, curled wood shavings and a small wobbly wooden chair beside it. Calm lake colors: soft silver green, reed yellow, deep teal, warm grey wood. Straight front view."
+  },
+  "w_angel": {
+   "art": "ding",
+   "malen": [
+    832,
+    768
+   ],
+   "ziel": [
+    50,
+    48
+   ],
+   "text": "a small wooden folding stool with a bucket and a thick string wound on a wooden reel, a cracker tied to the string. Calm lake colors: soft silver green, reed yellow, deep teal, warm grey wood. Straight front view."
+  },
+  "w_laterne": {
+   "art": "ding",
+   "malen": [
+    448,
+    832
+   ],
+   "ziel": [
+    22,
+    58
+   ],
+   "text": "one slim wooden post with a small square paper lantern glowing warm white on top. Calm lake colors: soft silver green, reed yellow, deep teal, warm grey wood. Straight front view."
+  },
+  "m_tanne": {
+   "art": "ding",
+   "malen": [
+    576,
+    832
+   ],
+   "ziel": [
+    88,
+    128
+   ],
+   "text": "one dense dark fir tree with layered drooping branches, thick light green moss cushions on the branches, short mossy trunk. Deep moss green, slate grey rock, small glowing turquoise details. Straight front view."
+  },
+  "m_baum": {
+   "art": "ding",
+   "malen": [
+    768,
+    832
+   ],
+   "ziel": [
+    104,
+    112
+   ],
+   "text": "one very old thick gnarled tree completely covered with soft bright moss, round crown of small dark green leaves, big roots. Deep moss green, slate grey rock, small glowing turquoise details. Straight front view."
+  },
+  "m_fels": {
+   "art": "ding",
+   "malen": [
+    832,
+    576
+   ],
+   "ziel": [
+    72,
+    54
+   ],
+   "text": "three round slate grey boulders lying side by side in a row, each with a thick bright green moss cap, two small ferns between them. Straight front view."
+  },
+  "m_hoehle": {
+   "art": "ding",
+   "malen": [
+    832,
+    576
+   ],
+   "ziel": [
+    168,
+    124
+   ],
+   "text": "a big rounded mossy rock hill of layered slate with one dark arched cave entrance in the middle at the bottom, small glowing turquoise mushrooms beside the entrance, ferns and hanging moss. Deep moss green, slate grey rock, small glowing turquoise details. Straight front view."
+  },
+  "m_ohr": {
+   "art": "ding",
+   "malen": [
+    832,
+    640
+   ],
+   "ziel": [
+    216,
+    168
+   ],
+   "text": "a very big rounded mossy rock hill of layered slate, in its middle a large smooth spiral shaped hollow like a snail shell opening carved in pale stone, one small golden ring hanging at the lower edge of the hollow, ferns and hanging moss. Deep moss green, slate grey rock, small glowing turquoise details. Straight front view."
+  },
+  "m_pilzlampe": {
+   "art": "ding",
+   "malen": [
+    576,
+    832
+   ],
+   "ziel": [
+    34,
+    50
+   ],
+   "text": "one tall slender mushroom with a glowing turquoise cap like a street lamp, two tiny mushrooms at its foot, moss. Deep moss green, slate grey rock, small glowing turquoise details. Straight front view."
+  },
+  "m_lehrpult": {
+   "art": "ding",
+   "malen": [
+    832,
+    640
+   ],
+   "ziel": [
+    60,
+    48
+   ],
+   "text": "a tiny wooden school desk with an open empty notebook and a feather pen, a cushion on the ground, moss growing on the desk legs. Deep moss green, slate grey rock, small glowing turquoise details. Straight front view."
+  },
+  "m_lehnstuhl": {
+   "art": "ding",
+   "malen": [
+    704,
+    832
+   ],
+   "ziel": [
+    56,
+    62
+   ],
+   "text": "an old comfortable armchair with a knitted blanket standing in the moss, a small side table with a cup, moss growing up the chair legs. Deep moss green, slate grey rock, small glowing turquoise details. Straight front view."
+  },
+  "m_stein": {
+   "art": "ding",
+   "malen": [
+    832,
+    512
+   ],
+   "ziel": [
+    46,
+    30
+   ],
+   "text": "one flat round slate stone with a shallow bowl on top holding three glowing berries, moss around it. Deep moss green, slate grey rock, small glowing turquoise details. Straight front view."
+  },
+  "w_seerosen": {
+   "art": "ding",
+   "malen": [
+    832,
+    512
+   ],
+   "ziel": [
+    64,
+    38
+   ],
+   "text": "a group of five round flat green water lily leaves and two white water lily flowers, seen slightly from above. Only leaves and flowers."
+  },
+  "m_stufe": {
+   "art": "ding",
+   "malen": [
+    832,
+    512
+   ],
+   "ziel": [
+    46,
+    26
+   ],
+   "text": "a small old mossy fallen log lying flat, with two tiny brown mushrooms on it, side view."
+  },
+  "m_wand": {
+   "art": "ding",
+   "malen": [
+    1024,
+    640
+   ],
+   "ziel": [
+    104,
+    62
+   ],
+   "text": "a low wide natural rock ledge made of cracked layered slate slabs and boulders of different sizes, covered by one thick continuous cushion of bright moss that hangs over the edge, ferns and small roots in the cracks. Deep moss green, slate grey rock. Straight front view, irregular natural shape."
+  },
+  "m_wand2": {
+   "art": "ding",
+   "malen": [
+    832,
+    640
+   ],
+   "ziel": [
+    76,
+    60
+   ],
+   "text": "a low wide heap of cracked angular slate rocks of different sizes grown together by thick moss, a tiny fir sapling and a fern on top. Deep moss green, slate grey rock. Straight front view, irregular natural shape."
+  }
+ }
+}

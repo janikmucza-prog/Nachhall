@@ -1,0 +1,337 @@
+{
+ "b_bambus1": {
+  "datei": "roh/b_bambus1_2.png",
+  "farben": 36,
+  "loch": true,
+  "ab": 25,
+  "ziel": [
+   96,
+   132
+  ]
+ },
+ "b_bambus2": {
+  "datei": "roh/b_bambus2_2.png",
+  "farben": 36,
+  "loch": true,
+  "ab": 25,
+  "ziel": [
+   92,
+   140
+  ]
+ },
+ "b_bambus3": {
+  "datei": "roh/b_bambus3_1.png",
+  "farben": 36,
+  "loch": true,
+  "ab": 25,
+  "ziel": [
+   88,
+   92
+  ]
+ },
+ "b_busch": {
+  "datei": "roh/b_busch_2.png",
+  "farben": 36,
+  "loch": true,
+  "ab": 25,
+  "ziel": [
+   62,
+   40
+  ]
+ },
+ "b_bogen": {
+  "datei": "roh/b_bogen_tor.png",
+  "farben": 36,
+  "loch": true,
+  "ab": 25,
+  "ziel": [
+   118,
+   108
+  ]
+ },
+ "b_staffelei": {
+  "datei": "roh/b_staffelei_1.png",
+  "farben": 36,
+  "loch": false,
+  "ab": 25,
+  "ziel": [
+   56,
+   70
+  ]
+ },
+ "b_teetisch": {
+  "datei": "roh/b_teetisch_1.png",
+  "farben": 36,
+  "loch": true,
+  "ab": 25,
+  "ziel": [
+   58,
+   42
+  ]
+ },
+ "b_schale": {
+  "datei": "roh/b_schale_1.png",
+  "farben": 36,
+  "loch": true,
+  "ab": 25,
+  "ziel": [
+   40,
+   30
+  ]
+ },
+ "b_bank": {
+  "datei": "roh/b_bank_4.png",
+  "farben": 36,
+  "loch": true,
+  "ab": 25,
+  "ziel": [
+   50,
+   40
+  ]
+ },
+ "w_weide": {
+  "datei": "roh/w_weide_2.png",
+  "farben": 36,
+  "loch": false,
+  "ab": 25,
+  "ziel": [
+   120,
+   132
+  ],
+  "ton": [
+   1.0,
+   1.0,
+   0.88
+  ]
+ },
+ "w_erle": {
+  "datei": "roh/w_erle_4.png",
+  "farben": 36,
+  "loch": true,
+  "ab": 25,
+  "ziel": [
+   104,
+   116
+  ],
+  "ton": [
+   1.12,
+   1.0,
+   0.72
+  ]
+ },
+ "w_birke": {
+  "datei": "roh/w_birke_2.png",
+  "farben": 36,
+  "loch": true,
+  "ab": 25,
+  "ziel": [
+   60,
+   124
+  ]
+ },
+ "w_schilf": {
+  "datei": "roh/w_schilf_1.png",
+  "farben": 36,
+  "loch": true,
+  "ab": 25,
+  "ziel": [
+   44,
+   58
+  ]
+ },
+ "w_ansitz": {
+  "datei": "roh/w_ansitz_2.png",
+  "farben": 36,
+  "loch": true,
+  "ab": 25,
+  "ziel": [
+   112,
+   140
+  ]
+ },
+ "w_kahn": {
+  "datei": "roh/w_kahn_1.png",
+  "farben": 36,
+  "loch": true,
+  "ab": 25,
+  "ziel": [
+   92,
+   46
+  ]
+ },
+ "w_werkbank": {
+  "datei": "roh/w_werkbank_2.png",
+  "farben": 36,
+  "loch": true,
+  "ab": 25,
+  "ziel": [
+   84,
+   60
+  ]
+ },
+ "w_angel": {
+  "datei": "roh/w_angel_1.png",
+  "farben": 36,
+  "loch": true,
+  "ab": 25,
+  "ziel": [
+   56,
+   48
+  ]
+ },
+ "w_laterne": {
+  "datei": "roh/w_laterne_2.png",
+  "farben": 36,
+  "loch": false,
+  "ab": 25,
+  "ziel": [
+   14,
+   58
+  ]
+ },
+ "w_seerosen": {
+  "datei": "roh/w_seerosen_4.png",
+  "farben": 36,
+  "loch": false,
+  "ab": 25,
+  "ziel": [
+   56,
+   40
+  ]
+ },
+ "m_tanne": {
+  "datei": "roh/m_tanne_2.png",
+  "farben": 36,
+  "loch": true,
+  "ab": 25,
+  "ziel": [
+   88,
+   130
+  ],
+  "ton": [
+   1.35,
+   1.35,
+   1.2
+  ]
+ },
+ "m_baum": {
+  "datei": "roh/m_baum_1.png",
+  "farben": 36,
+  "loch": true,
+  "ab": 25,
+  "ziel": [
+   108,
+   116
+  ]
+ },
+ "m_fels": {
+  "datei": "roh/m_fels_2.png",
+  "farben": 36,
+  "loch": true,
+  "ab": 25,
+  "ziel": [
+   58,
+   42
+  ]
+ },
+ "m_hoehle": {
+  "datei": "roh/m_hoehle_1.png",
+  "farben": 48,
+  "loch": true,
+  "ab": 25,
+  "ziel": [
+   172,
+   120
+  ]
+ },
+ "m_ohr": {
+  "datei": "roh/m_ohr_1.png",
+  "farben": 56,
+  "loch": false,
+  "ab": 25,
+  "ziel": [
+   224,
+   166
+  ]
+ },
+ "m_pilzlampe": {
+  "datei": "roh/m_pilzlampe_1.png",
+  "farben": 36,
+  "loch": true,
+  "ab": 25,
+  "ziel": [
+   32,
+   54
+  ]
+ },
+ "m_lehrpult": {
+  "datei": "roh/m_lehrpult_2.png",
+  "farben": 36,
+  "loch": false,
+  "ab": 25,
+  "ziel": [
+   52,
+   46
+  ]
+ },
+ "m_lehnstuhl": {
+  "datei": "roh/m_lehnstuhl_2.png",
+  "farben": 36,
+  "loch": true,
+  "ab": 25,
+  "ziel": [
+   60,
+   60
+  ],
+  "ton": [
+   1.5,
+   1.4,
+   1.3
+  ]
+ },
+ "m_stein": {
+  "datei": "roh/m_stein_1.png",
+  "farben": 36,
+  "loch": true,
+  "ab": 25,
+  "ziel": [
+   42,
+   30
+  ]
+ },
+ "m_stufe": {
+  "datei": "roh/m_stufe_4.png",
+  "farben": 36,
+  "loch": true,
+  "ab": 25,
+  "ziel": [
+   44,
+   24
+  ]
+ },
+ "m_wand": {
+  "datei": "roh/m_wand_3.png",
+  "farben": 36,
+  "loch": true,
+  "ab": 25,
+  "ziel": [
+   104,
+   62
+  ],
+  "ton": [
+   0.85,
+   0.95,
+   0.85
+  ]
+ },
+ "m_wand2": {
+  "datei": "roh/m_wand2_1.png",
+  "farben": 36,
+  "loch": true,
+  "ab": 25,
+  "ziel": [
+   76,
+   60
+  ]
+ }
+}
