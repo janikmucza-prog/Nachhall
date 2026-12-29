@@ -139,7 +139,7 @@ SEITENWEG.pk_lagune = { ganz: (k) => { const alt = k.teile; k.neu = false; retur
 // ===================================================================
 // RIFFGARTEN: Spiel. Vier Schatten ziehen ihre Runden durchs Riff. Wer nebenher schwimmt, wird bekannt, wer hineinschwimmt, erschreckt sie
 // ===================================================================
-SCHWIMMT.push('pk_lagune'); WUCHT_NICHT.push('pk_lagune', 'pk_kristall');
+SCHWIMMT.push('pk_lagune'); WUCHT_NICHT.push('pk_lagune', 'pk_kristall'); KARTEN.pk_lagune.kahl = KARTEN.pk_kristall.kahl = true;      // kahl: keine Blütenpunkte auf dem Boden
 // Die vier Runden, in Feldern. Jede hat eigenes Tempo (Punkte je Bild, ein Feld sind 32), die große außen ist die schnellste
 const RUNDE = [
   { tempo: 1.35, p: [[15.4, 19], [19, 19.4], [20.4, 21.8], [24, 23], [28, 22.6], [30.4, 25], [30.4, 28.4], [27, 30.4], [21, 30.2], [15.4, 28], [13, 24]] },
@@ -177,7 +177,7 @@ async function auftauchen(q, ganz) {
 // Rüschel: nachts am Leuchtstein, tags unter der großen Sandbank. Kommt nur heraus, wenn schon jemand neben dir schwimmt
 const versteck = () => nacht() ? [25.9, 20.5] : [31.6, 28.6];
 function ruescheln(S, z, bei, px, py) {
-  const [a, b] = versteck(), d = Math.hypot(px / 32 - a - 0.5, py / 32 - b - 0.5), mit = bei && bei.fuell > 0.6; z.lugt = zwi((z.lugt || 0) + (d < 6.5 && (d > 3.4 || mit) ? 0.03 : -0.05), 0, 1); if (d < 3.4 && !mit && z.lugt > 0.5 && !z.lugSatz) { z.lugSatz = 1; melde('Zwei Augen. Es wartet, ob du jemanden mitbringst.'); }
+  if (!hatArt('pk_lagune', NEU_L)) return; const [a, b] = versteck(), d = Math.hypot(px / 32 - a - 0.5, py / 32 - b - 0.5), mit = bei && bei.fuell > 0.6; z.lugt = zwi((z.lugt || 0) + (d < 6.5 && (d > 3.4 || mit) ? 0.03 : -0.05), 0, 1); if (d < 3.4 && !mit && z.lugt > 0.5 && !z.lugSatz) { z.lugSatz = 1; melde('Zwei Augen. Es wartet, ob du jemanden mitbringst.'); }
   if (d > 4.4 || !mit || bei.gezeigt || !schonung.laeuft()) return; bei.gezeigt = 1; if (!hatArt('pk_lagune', NEU_L)) return; const nie = !(schonung.buch.kennt(NEU_L) || {}).n; if (!schonung.neuDran('pk_lagune') && !(nie && schonung.neuDran('pk_lagune'))) { ton(69, 0.2, 'sine', 0.04); melde('Es rüscht kurz. Dann traut es sich doch nicht.'); return; }
   bei.weg = 500; schonung.begegne({ name: NEU_L, x: Math.round(a), y: Math.round(b), zut: 3, gut: true, von: 'freund' });
 }

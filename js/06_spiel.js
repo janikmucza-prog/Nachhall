@@ -468,7 +468,7 @@ function zeichneWelt() {
     for (let y = Math.floor(ky / K2); y <= Math.floor((ky + 320) / K2); y++) for (let x = Math.floor(kx / K2); x <= Math.floor((kx + 480) / K2); x++) {
       if (y < 0 || x < 0 || y >= k.h || x >= k.w) continue;
       const ch = k.z[y][x], ox = x * K2 - kx, oy = y * K2 - ky, sway = Math.round(Math.sin(bildNr / 14 + x * 0.7 + y) * 1.5);
-      if (ch === '*' || (ch === '.' && hashI(x, y, 90) < 0.34)) { ctx.fillStyle = '#f27aa2'; ctx.fillRect(ox + 10 + sway, oy + 12, 2, 2); ctx.fillStyle = '#f8d64e'; ctx.fillRect(ox + 18 - sway, oy + 18, 2, 2); }
+      if (ch === '*' || (ch === '.' && !k.kahl && hashI(x, y, 90) < 0.34)) { ctx.fillStyle = '#f27aa2'; ctx.fillRect(ox + 10 + sway, oy + 12, 2, 2); ctx.fillStyle = '#f8d64e'; ctx.fillRect(ox + 18 - sway, oy + 18, 2, 2); }
       if (ch === '~' && hashI(x, y, 19) > 0.84) { const gx = ox + 5 + (((bildNr >> 5) + x * 2) % 16), gy = oy + 10 + ((y + (bildNr >> 6)) % 10); ctx.fillStyle = '#d4f4f2'; ctx.fillRect(gx, gy, 3, 1); }
     }
     for (const b of W.blaetter || []) { ctx.fillStyle = b.c; ctx.fillRect(Math.round(b.x - kx), Math.round(b.y - ky), 2, 2); }
