@@ -37,5 +37,86 @@
   "vorn": "a very cute tiny baby water salamander creature, cartoon proportions with a very big wide flat round head and a small body on four short legs, shiny bright blue skin, cream white chin and tummy. On each side of the head three long separate feathery orange branches like soft coral or fern fronds, six branches in total, spread out like sun rays. A long tail with one tall wavy see through light blue fin that runs along the whole back like a ribbon. Very big round shiny dark blue animal eyes far apart with one white highlight, very wide happy closed smile, two small round light blue cheek spots, tapping forward to the left.",
   "hinten": "",
   "hoehe": 60
+ },
+ {
+  "nr": 2,
+  "name": "Rankiro",
+  "idee": "Die Blütenmütze ist aufgegangen und sitzt schief wie ein Hut, die Blätter sind ein Umhang geworden, der Ringelschwanz schwingt als Ranke.",
+  "farben": [
+   "#4FA648",
+   "#E85A8A",
+   "#1F6B3A"
+  ],
+  "vorn": "a cheeky young gecko lizard creature with soft rounded cartoon proportions, big head, compact smooth body, two sturdy short springy legs and two small arms, leaping to the left, fresh green smooth skin without scales, pale lime belly. On its head a wide open pink flower with five big broad rounded petals sits like a floppy adventurer hat, tilted back, small curled green stem on top. A collar and short cape of dark green leaves around its shoulders. Long thick green vine tail in a big swinging S curve with a few small beige thorns and a pink bud at the tip. Rounded gecko snout, big slanted plum colored animal eyes, lopsided cheeky grin with one small tooth.",
+  "hinten": "",
+  "hoehe": 84
+ },
+ {
+  "nr": 3,
+  "name": "Dornhaupt",
+  "idee": "Die Blüte ist voll aufgeblüht und trägt eine Krone aus Dornen, die Blütenblätter fallen wie ein Königsmantel über den Rücken.",
+  "farben": [
+   "#2F7D45",
+   "#D93A72",
+   "#E8D3A0"
+  ],
+  "vorn": "Evolved older form of the creature in the picture: same species, same color palette, same drawing style, but a new body, new pose and bigger. A big majestic strong lizard king standing upright on two thick powerful legs with two strong arms, deep green scales, pale lime chest plates. Its head is framed by one huge fully bloomed deep pink rose blossom like a royal hood, with a crown of long curved beige thorns growing out of it. Long layered pink petals and dark green leaves fall down its back like a heavy royal cloak. Thick long tail with a row of beige thorns, ending in a curled vine. Broad lizard snout with closed mouth, narrow calm serious dark plum animal eyes, proud and wise, standing tall facing left.",
+  "hinten": "",
+  "hoehe": 104,
+  "vorlage": "bilder/001_v_16.png"
+ },
+ {
+  "nr": 5,
+  "name": "Lohfang",
+  "idee": "Ein frecher Jungwolf im Sprung, die Flammen laufen ihm als Kamm vom Kopf bis zum Rücken.",
+  "farben": [
+   "#4A4052",
+   "#FF8A1E",
+   "#F4E3C8"
+  ],
+  "vorn": "Evolved older form of the creature in the picture: same species, same color palette, same drawing style, but a new body, new pose and bigger. A lean leggy teenage wolf standing on exactly four long legs, side view, charcoal violet fluffy fur, cream white chest ruff and cream muzzle, dark paws with glowing orange toes. A crest of living orange and yellow flames runs from the forehead down the neck to the shoulders like a wild mohawk. Big pointed ears glowing orange inside, orange ember freckles on the cheeks. Long bushy cream tail that ends in a big blazing flame. Narrower amber animal eyes, cheeky daring grin with one pointed fang showing, front body lowered, ready to pounce to the left.",
+  "hinten": "",
+  "hoehe": 84,
+  "vorlage": "bilder/004_v_16.png"
+ },
+ {
+  "nr": 6,
+  "name": "Brandmähne",
+  "idee": "Ein großer ruhiger Feuerwolf, seine helle Mähne brennt an den Spitzen und weht wie ein Lagerfeuer.",
+  "farben": [
+   "#3A3142",
+   "#FF7A18",
+   "#F7E6C6"
+  ],
+  "vorn": "Evolved older form of the creature in the picture: same species, same color palette, same drawing style, but a new body, new pose and bigger. A big powerful noble adult wolf standing proudly on exactly four strong legs, side view, dark charcoal violet fur. A gigantic thick cream white mane surrounds head, neck and shoulders, all its long pointed tips turn into orange and yellow living flames blowing backwards. Large pointed ears, a few simple curved glowing orange tiger stripes on the thigh, no symbols, glowing orange claws. Huge long cream tail that burns like a torch, raised behind it. Long wolf snout, closed mouth, narrow serious calm golden animal eyes, chest out, looking to the left.",
+  "hinten": "",
+  "hoehe": 102,
+  "vorlage": "bilder/004_v_16.png"
+ },
+ {
+  "nr": 8,
+  "name": "Welluk",
+  "idee": "Ein drahtiger Wassermolch, der seine Korallenkiemen wie eine Sturmfrisur trägt und auf dem Flossenschwanz surft.",
+  "farben": [
+   "#1E90F0",
+   "#FF7A1E",
+   "#8FE8FF"
+  ],
+  "vorn": "a cheeky young salamander creature with soft rounded cartoon proportions, big wide flat head, compact chunky smooth body on exactly four sturdy short legs, side view, crouching playfully low to the left, shiny bright blue skin with a few light blue stripes on the flank, cream chin and belly. On the back of the head six long branching orange coral gills swept backwards like windblown hair. One low wavy light blue fin runs along the back and grows into a big thick tail fin that curls up like a breaking wave with a white foam tip. Wide smooth snout, big slanted dark blue animal eyes, broad cheeky smirk with one tiny tooth, light blue cheek spot. No wings.",
+  "hinten": "",
+  "hoehe": 82
+ },
+ {
+  "nr": 9,
+  "name": "Flutrion",
+  "idee": "Ein mächtiger Flussriese mit einem Geweih aus Korallen, die Rückenflosse steht wie eine Welle mit weißer Gischt.",
+  "farben": [
+   "#1463C0",
+   "#FF6E1A",
+   "#BDF3FF"
+  ],
+  "vorn": "a huge heavy mighty river salamander beast standing on exactly four thick pillar legs with webbed feet, massive broad shoulders, thick neck, broad flat head held high, side view facing left, deep royal blue shiny skin, cream throat and belly, light blue wavy stripes on the flank. A magnificent crown of big branching orange coral antlers sweeps backwards from its head. A giant translucent light blue fin rises from its back shaped like a great rolling ocean wave with white foam along the upper edge, flowing into a long thick tail with a broad fin. Closed mouth, small calm serious dark blue animal eye, heavy brow, wise old ruler of the river.",
+  "hinten": "",
+  "hoehe": 104
  }
 ]

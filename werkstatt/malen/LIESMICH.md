@@ -1,6 +1,6 @@
 # Kreaturen malen und ins Spiel bringen
 
-Alle Kreaturen außer den neun Startern werden gemalt und dann in kleine Spielbilder umgerechnet.
+Alle Kreaturen, auch die neun Starter (Nr 1 bis 9, `entwurf_8.json`), werden gemalt und dann in kleine Spielbilder umgerechnet.
 
 1. **Entwurf:** `entwurf/entwurf_1..7.json`. Je Kreatur Idee, Farben, Höhe und die englische Beschreibung für vorn und hinten.
 2. **Malen:** `KOPFDATEI=datei python wolke.py KONTO vorn|hinten STARTZAHL [nr ...]`. Malt über Cloudflare Workers AI (FLUX.2 klein 4B, Apache 2.0), wenige Sekunden je Bild. Das Gratiskontingent reicht für etwa 380 Vorderseiten oder 310 Rückseiten am Tag und beginnt um 0 Uhr UTC neu. Der Schlüssel gehört nie ins Projekt.

@@ -23,6 +23,7 @@ def mal(k):
     nr=k['nr'];ziel=f'{HIER}/bilder/{nr:03d}_{"h" if SEITE=="hinten" else "v"}_{ZAHL}.png'
     if halt.is_set() or os.path.exists(ziel): return
     f={'prompt':(None,{'vorn':lambda:k['vorn']+STIL,'hinten':lambda:DREHEN if os.environ.get('DREHEN') else HINTEN+('' if os.environ.get('OHNETEXT') else k['hinten']),'flick':lambda:FLICK[str(nr)]+GLEICH}[SEITE]()),'width':(None,'512'),'height':(None,'512'),'seed':(None,str(ZAHL*1000+nr))}
+    if SEITE=='vorn' and k.get('vorlage') and not os.environ.get('OHNEVORLAGE'): f['input_image_0']=('v.png',open(f'{HIER}/'+k['vorlage'],'rb').read(),'image/png')  # Feld vorlage: Bild der ersten Stufe, damit die Familie zusammenpasst
     if SEITE!='vorn':
         v=wahl(k)
         if not v: return print(nr,'keine Vorderansicht')
