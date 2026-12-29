@@ -148,7 +148,7 @@ async function runden(g, id, e) {
     if (w === 'weiter') return await geht('Du gehst weiter. Es schaut dir nach.'), 'weiter';
     if (w === 'still') { await mehr(r.still, SAETZE.still[g.r]); g.runde++; ruhe = 0; continue; }
     if (w === 'beere') {
-      if (!schonung.BEEREN.some(q => schonung.vorrat(q) > 0)) { await zeige(g, 'Korb leer, Beutel leer. Es schaut trotzdem in deine Hand.'); continue; } const s = await beerenWahl(id, 'Was hältst du hin?'); if (!s) continue; g.runde++; ruhe = 0;
+      if (!schonung.BEEREN.some(q => schonung.vorrat(q) > 0)) { await zeige(g, 'Korb leer, Beutel leer. Es schaut trotzdem in deine Hand.'); continue; } const s = await beerenWahl(id, 'Was hältst du hin?', 'Hinhalten'); if (!s) continue; g.runde++; ruhe = 0;
       if (r.scheu) { await zuckt(); if (g.zuckte > 1) return geht('Weg. Das war ein Schreck zu viel.'); continue; } const lieb = g.art.lieb === s; if (!lieb && !g.art.auch.includes(s)) { ton(55, 0.12, 'triangle', 0.06); await zeige(g, SAETZE.falsch); continue; }
       nimmBeere(s); e.b[s] = 1; g.sorte = s; if (lieb) { e.lieb = 1; g.lieb = 1; pruefeSechs(); } for (let q = 0; q < 3; q++) { ton(54 + q * 3, 0.05, 'triangle', 0.06); await pause(6); } await mehr(lieb ? r.lieb : r.passt, lieb ? SAETZE.lieb : SAETZE.passt); continue;
     }
