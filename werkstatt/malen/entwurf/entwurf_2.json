@@ -626,8 +626,8 @@
  {
   "nr": 103,
   "name": "Brockel",
-  "idee": "Ein wackeliger Steinturm auf vier Füßchen, bei dem jeder Stein in eine andere Richtung will.",
-  "umriss": "schiefer Steinstapel auf vier kurzen Füßen",
+  "idee": "Ein junges Steintier, dem der Rücken schneller gewachsen ist als die Beine. Es wackelt bei jedem Schritt.",
+  "umriss": "rundes Steintier mit hohem Buckel",
   "haltung": "nach links kippelnd und dabei lachend",
   "farben": [
    "#7C9FCC",
@@ -635,8 +635,8 @@
    "#EE8448",
    "#A9BF5A"
   ],
-  "vorn": "wobbly stone animal with a body of four big smooth sky blue boulders stacked into a crooked tower that leans to the left, standing on four short sturdy stone feet, a white quartz stripe around every boulder, orange lichen patches and small green moss tufts between the stones, the top boulder is a wide flat head with a broad laughing mouth and two big round dark eyes, short tail of small pebbles",
-  "hinten": "crooked leaning tower of four smooth sky blue boulders on four short stone feet, white quartz stripe around every boulder, orange lichen patches, green moss tufts between the stones, short pebble tail",
+  "vorn": "chubby stone animal walking to the left on four short thick stone legs, one single solid body of rounded sky blue rock with a high humped back like a hill, broad flat tortoise head growing out of the front with a wide laughing mouth and big round dark eyes, thick white quartz veins running across the back, orange lichen patches, a small tuft of green moss on top of the hump, short stubby stone tail",
+  "hinten": "chubby stone animal on four short thick stone legs seen from behind, one solid body of rounded sky blue rock with a high humped back, thick white quartz veins, orange lichen patches, green moss tuft on top, short stubby stone tail",
   "hoehe": 86
  },
  {
@@ -707,15 +707,15 @@
   "nr": 108,
   "name": "Glitsch",
   "idee": "Ein glitschiger kleiner Fisch, der sich wie ein Band durch jede Lücke windet.",
-  "umriss": "geschwungenes Band mit langer Rückenflosse und großem Auge",
-  "haltung": "in einer sanften S Kurve schwimmend",
+  "umriss": "kleiner langer Fisch mit Rückenflosse und großem Auge",
+  "haltung": "schwimmt nach links",
   "farben": [
    "#7FD8EA",
    "#FFFFFF",
    "#FF9340",
    "#3B7FC4"
   ],
-  "vorn": "small eel fish creature swimming to the left, one continuous sturdy ribbon shaped body bent in a gentle S curve, shiny aqua blue back and white belly, single orange stripe from cheek to tail, long wavy orange fin running along the whole back, small forked orange tail fin at the end, two tiny rounded side fins, large round head with a very big dark shiny eye, small surprised smile",
+  "vorn": "small slender fish creature swimming to the left, long sturdy body stretched out almost straight with the tail end curving gently upward, shiny aqua blue back and white belly, single orange stripe along the side from cheek to tail, long wavy orange fin along the whole back, forked orange tail fin at the right end, two rounded orange side fins, large round head with a very big dark shiny eye, small surprised smile",
   "hinten": "aqua blue ribbon shaped eel fish body in a gentle S curve, long wavy orange fin along the whole back, orange side stripe, white belly edge, small forked orange tail fin, two tiny side fins",
   "hoehe": 46
  },
@@ -763,15 +763,15 @@
    "#FFF0D5",
    "#0F6E7A"
   ],
-  "vorn": "a small round crab creature tiptoeing to the left on six pointed teal legs, three on each side, all neatly spread. Smooth domed teal shell with cream speckles, cream front with one small crooked smile. Exactly two eyes in total, large and round, sitting on top of two short thick stalks above the shell. Two coral pink claws raised at both sides, the left one big and rounded, the right one tiny. Baffled cheerful look.",
+  "vorn": "a cute small round crab creature seen from the front, wide smooth domed teal shell with cream speckles, cream face in the middle of the body with two large round dark eyes and a small crooked smile. Two arms at the left and right side of the body: at the left end a big coral pink crab claw, at the right end a tiny coral pink crab claw. Six short pointed teal legs below, three on each side. Nothing on top of the shell.",
   "hinten": "round domed teal crab shell with cream speckles from behind, six pointed teal legs, one big and one tiny coral pink claw at the sides, two short eye stalks on top",
   "hoehe": 58
  },
  {
   "nr": 112,
   "name": "Kneifzang",
-  "idee": "Die große Schere ist nun so groß wie die Krabbe selbst, und sie versteckt sich gern dahinter.",
-  "umriss": "breite Krabbe hinter einer riesigen Schere",
+  "idee": "Die große Schere ist nun so groß wie die Krabbe selbst, und sie trägt sie stolz wie einen Schild.",
+  "umriss": "breite Krabbe mit einer riesigen Schere an der Seite",
   "haltung": "standfest auf sechs Beinen, die große Schere vor dem Körper",
   "farben": [
    "#168F8E",
@@ -779,7 +779,7 @@
    "#FFF0D5",
    "#8DBB3C"
   ],
-  "vorn": "broad crab creature standing on six sturdy jointed teal legs and facing left, one gigantic rounded coral pink claw as large as its whole body raised in front, second claw small and round, domed teal shell with cream speckles and a fringe of green seaweed along the rim, cream underside, two short eye stalks with bright yellow eyes peeking over the big claw, determined expression",
+  "vorn": "broad strong crab creature seen from the front, wide domed teal shell with cream speckles and a jagged rim, cream face in the middle with two bright yellow eyes under heavy brows and a determined mouth, fully visible. At the left side one arm raised high with a gigantic coral pink crab claw as big as the body, held up beside the head. At the right side a small coral pink claw. Six sturdy jointed teal legs below, three on each side.",
   "hinten": "domed teal crab shell with cream speckles and a fringe of green seaweed along the rim, six sturdy jointed teal legs, edge of one gigantic coral pink claw at the side, two short eye stalks",
   "hoehe": 82
  },
