@@ -29,7 +29,7 @@ for (a_,b_),(c_,d_) in(((370,470),(250,556)),((620,450),(748,556)),((512,310),(5
     for q_ in np.linspace(0,1,9): fleck(a_+(c_-a_)*q_,b_+(d_-b_)*q_+np.sin(q_*3.1)*10,17,8,(158,134,84),.42,int(a_+q_*30)%89)
 BEET=[(268,398,350,446,'tee'),(596,506,676,548,'kuerbis')]
 for a_,b_,c_,d_,_ in BEET:
-    m=(x>a_+(rausch(9,71)-.5)*9)&(x<c_+(rausch(9,72)-.5)*9)&(y>b_+(rausch(9,73)-.5)*7)&(y<d_+(rausch(9,74)-.5)*7);f_=np.where(((y-b_)%14)<3,.7,np.where(((y-b_)%14)<7,1.12,.95));B[m]=(np.array([122,88,58])*f_[...,None]*(.88+.24*rausch(4,75)[...,None]))[m];m2=m&~nd.binary_erosion(m,iterations=2);B[m2]*=.7
+    m=(x>a_+(rausch(9,71)-.5)*9)&(x<c_+(rausch(9,72)-.5)*9)&(y>b_+(rausch(9,73)-.5)*7)&(y<d_+(rausch(9,74)-.5)*7);f_=np.where(((y-b_)%14)<3,.7,np.where(((y-b_)%14)<7,1.12,.95));B[m]=(np.array([146,106,70])*f_[...,None]*(.88+.24*rausch(4,75)[...,None]))[m];m2=m&~nd.binary_erosion(m,iterations=2);B[m2]*=.7
 wolke=feld('~',10,.5);fels=feld('#',9,.3);land=~wolke
 platz=feld(':w',9,.25);weg=feld('=',8,.22)|(feld('=:w',9,.25)&platz)
 sp,sw=kachel('platz'),kachel('weg');sp*=np.array([214,190,146.])/sp.mean((0,1));sw*=np.array([222,200,152.])/sw.mean((0,1))
@@ -74,6 +74,7 @@ def ding(n,X,Y,blau=0,unter=0,f=1,spiegel=0,dunkel=0):
     b=bild(n)
     if spiegel: b=b.transpose(0)
     if f!=1: b=b.resize((round(b.width*f),round(b.height*f)),Image.LANCZOS)
+    if n=='teehecke' and f<.5: a=np.array(b).astype(float);a[...,:3]=(a[...,:3]*1.35+np.array([22,34,4])).clip(0,255);b=Image.fromarray(a.astype(np.uint8))   # kleines Beet so hell wie die Hecken
     if blau or dunkel: a=np.array(b).astype(float);a[...,:3]=a[...,:3]*(1-blau)*(1-dunkel)+np.array([196,208,226])*blau+np.array([40,34,60])*dunkel;b=Image.fromarray(a.astype(np.uint8))
     D.append((Y+unter,b,int(X-b.width/2),int(Y-b.height),n))
 # ---------- Haeuser ----------
