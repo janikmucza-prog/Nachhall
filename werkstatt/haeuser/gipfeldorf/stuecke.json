@@ -1,0 +1,74 @@
+{
+ "arten": {
+  "haus": {
+   "vorlage": [
+    "kuppel",
+    "stein"
+   ],
+   "vor": "The two pictures only show the art style of a video game: detailed pixel art, thin dark outline, soft shading with light from the upper left, straight front view, round golden glowing portholes, small arched doors. Do not copy their shapes. In this art style draw one completely different building with its own shape: ",
+   "nach": " It stands firmly and flat on the ground, the bottom edge is one straight horizontal line. Exactly one door: a big arched wooden door in the middle at the bottom, completely free and clearly visible, with a flat stone doorstep. Exact straight front view, no perspective. Sunny harbor village colors: sun bleached driftwood, turquoise, white, coral red, warm sand. Only this one building, whole building in frame with a margin, plain pure white background, no ground, no shadow, no people, no text, no letters."
+  }
+ },
+ "stuecke": {
+  "g_rasthaus": {
+   "art": "haus",
+   "malen": [
+    832,
+    768
+   ],
+   "ziel": [
+    184,
+    150
+   ],
+   "text": "a mountain hut made of rough grey brown quarry stone, low wide roof of heavy flat stone slabs with small snow patches, a red heart sign without writing above the arched wooden door, small windows with warm light and red shutters, a string of small colorful flags from the roof to the ground."
+  },
+  "g_schneeforscher": {
+   "art": "haus",
+   "malen": [
+    832,
+    768
+   ],
+   "ziel": [
+    184,
+    160
+   ],
+   "text": "the house of a snow researcher: round tower and small side building of rough quarry stone, stone slab roof, a brass telescope dome on the tower, a wind wheel and a thermometer, big round window with snowflake shaped bars, blue arched door."
+  },
+  "g_aussicht": {
+   "art": "haus",
+   "malen": [
+    832,
+    768
+   ],
+   "ziel": [
+    184,
+    160
+   ],
+   "text": "a mountain house with a wide wooden viewing terrace on its flat stone roof, railing with small colorful flags and a brass telescope, walls of rough quarry stone, big panorama window with warm light, yellow arched door."
+  },
+  "g_halle": {
+   "art": "haus",
+   "malen": [
+    1024,
+    768
+   ],
+   "ziel": [
+    248,
+    190
+   ],
+   "text": "a wide festive hall carved into a big rounded mountain rock, two thick natural stone pillars, a big carved gentle stone face with closed eyes above the entrance, blue slate roof edge, big arched wooden double door in the middle, warm glowing round windows left and right, small flags, moss and a little snow on the rock."
+  },
+  "g_halle2": {
+   "art": "haus",
+   "malen": [
+    1024,
+    768
+   ],
+   "ziel": [
+    248,
+    190
+   ],
+   "text": "a wide low festive hall carved into one broad rounded mountain rock, wider than tall, four thick natural stone pillars along the front, a long blue slate roof edge above the pillars, big arched wooden double door in the middle, two warm glowing round windows on the left and two on the right, a big golden star shield without writing above the door, strings of small colorful flags, moss, small pines and a little snow on top of the rock. No face, no statue."
+  }
+ }
+}

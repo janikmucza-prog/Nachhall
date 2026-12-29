@@ -1,0 +1,356 @@
+{
+ "arten": {
+  "ding": {
+   "vorlage": [
+    "muster"
+   ],
+   "vor": "The picture only shows the art style of a video game: detailed pixel art, thin dark outline, soft shading with light from the upper left, saturated friendly colors. Do not copy its content. In this art style draw one single object from high mountain garden terraces above the clouds in autumn: ",
+   "nach": " Warm autumn colors: amber orange, moss green, honey brown stone, cream. Straight front view, the whole object in frame with a margin, plain pure white background, no ground, no grass, no water, no shadow, no people, no face, no text, no letters."
+  },
+  "flaeche": {
+   "vorlage": [
+    "wurzel"
+   ],
+   "vor": "The picture only shows the art style: detailed hand made pixel art with rich shading. Do not copy its content. In this art style draw a ground texture for a top-down adventure game, camera looks exactly straight down. ",
+   "nach": " The texture fills the whole picture evenly from edge to edge, same density everywhere, no border, no vignette, no objects, no plants larger than a few centimeters, no text."
+  }
+ },
+ "stuecke": {
+  "ahorn": {
+   "art": "ding",
+   "malen": [
+    832,
+    960
+   ],
+   "ziel": [
+    96,
+    112
+   ],
+   "text": "a big round autumn maple tree, thick short twisted trunk, full crown of layered leaf clouds in orange, amber and a little red. One single piece for the dense edge of a mountain map."
+  },
+  "ginkgo": {
+   "art": "ding",
+   "malen": [
+    832,
+    960
+   ],
+   "ziel": [
+    92,
+    110
+   ],
+   "text": "a golden yellow ginkgo tree, straight light trunk, dense fan shaped crown wider at the bottom, few leaves falling. One single piece for the dense edge of a mountain map."
+  },
+  "bergkiefer": {
+   "art": "ding",
+   "malen": [
+    832,
+    960
+   ],
+   "ziel": [
+    96,
+    108
+   ],
+   "text": "an old mountain pine with a strongly curved trunk and flat green needle cushions in layers, moss on the bark. One single piece for the dense edge of a mountain map."
+  },
+  "saeule": {
+   "art": "ding",
+   "malen": [
+    832,
+    960
+   ],
+   "ziel": [
+    86,
+    110
+   ],
+   "text": "a tall rounded stone pillar rock made of stacked natural layers, honey brown, moss cushions and small ferns on the ledges, wider at the bottom. One single piece for the dense edge of a mountain map."
+  },
+  "steingesicht": {
+   "art": "ding",
+   "malen": [
+    832,
+    896
+   ],
+   "ziel": [
+    92,
+    100
+   ],
+   "text": "a big round weathered boulder with a gentle sleepy carved stone face, closed eyes, small smile, broad nose, moss like hair on top, honey brown stone. One single piece for the dense edge of a mountain map."
+  },
+  "zypresse": {
+   "art": "ding",
+   "malen": [
+    704,
+    960
+   ],
+   "ziel": [
+    60,
+    112
+   ],
+   "text": "a slim tall dense cypress shaped like a flame, deep green with golden tips. One single piece for the dense edge of a mountain map."
+  },
+  "busch": {
+   "art": "ding",
+   "malen": [
+    768,
+    640
+   ],
+   "ziel": [
+    38,
+    30
+   ],
+   "text": "a low round tea bush, dense small shiny leaves, fresh green with light young tips."
+  },
+  "busch2": {
+   "art": "ding",
+   "malen": [
+    768,
+    640
+   ],
+   "ziel": [
+    38,
+    30
+   ],
+   "text": "a low round autumn shrub with red and orange leaves and small dark berries."
+  },
+  "fels1": {
+   "art": "ding",
+   "malen": [
+    704,
+    576
+   ],
+   "ziel": [
+    38,
+    30
+   ],
+   "text": "one rounded honey brown boulder with moss on top, flat bottom."
+  },
+  "fels2": {
+   "art": "ding",
+   "malen": [
+    704,
+    576
+   ],
+   "ziel": [
+    38,
+    28
+   ],
+   "text": "three rounded brown stones lying together, one with moss, a few orange leaves."
+  },
+  "stumpf": {
+   "art": "ding",
+   "malen": [
+    768,
+    576
+   ],
+   "ziel": [
+    38,
+    28
+   ],
+   "text": "a mossy tree stump with visible rings and a few small orange mushrooms."
+  },
+  "schild": {
+   "art": "ding",
+   "malen": [
+    704,
+    704
+   ],
+   "ziel": [
+    34,
+    36
+   ],
+   "text": "a small wooden signpost board on a post, little moss covered roof above the empty blank board."
+  },
+  "bank": {
+   "art": "ding",
+   "malen": [
+    832,
+    576
+   ],
+   "ziel": [
+    50,
+    30
+   ],
+   "text": "a simple long bench: one thick stone slab as seat on two round stone feet, a small orange cushion."
+  },
+  "steinlaterne": {
+   "art": "ding",
+   "malen": [
+    640,
+    832
+   ],
+   "ziel": [
+    30,
+    48
+   ],
+   "text": "a small stone garden lantern: round stone foot, open light box with a warm yellow light, wide mushroom shaped mossy stone cap."
+  },
+  "kiste": {
+   "art": "ding",
+   "malen": [
+    704,
+    640
+   ],
+   "ziel": [
+    38,
+    34
+   ],
+   "text": "a woven harvest basket with rope handles filled with fresh green tea leaves."
+  },
+  "brunnen": {
+   "art": "ding",
+   "malen": [
+    768,
+    832
+   ],
+   "ziel": [
+    52,
+    60
+   ],
+   "text": "a village well: round wall of honey brown natural stones, two wooden posts with a small curved green tiled roof, wooden bucket on a rope, blue water visible."
+  },
+  "hoch": {
+   "art": "ding",
+   "malen": [
+    768,
+    704
+   ],
+   "ziel": [
+    40,
+    36
+   ],
+   "text": "a dense clump of tall golden autumn mountain grass with soft feathery tips, wide and bushy, blades bent to the right."
+  },
+  "halme1": {
+   "art": "ding",
+   "malen": [
+    768,
+    448
+   ],
+   "ziel": [
+    28,
+    14
+   ],
+   "text": "a very low wide tuft of sparse olive green mountain grass, wide and flat."
+  },
+  "halme2": {
+   "art": "ding",
+   "malen": [
+    768,
+    512
+   ],
+   "ziel": [
+    28,
+    15
+   ],
+   "text": "a small flat pile of fallen orange and yellow maple leaves, wide and flat."
+  },
+  "enzian": {
+   "art": "ding",
+   "malen": [
+    704,
+    640
+   ],
+   "ziel": [
+    26,
+    22
+   ],
+   "text": "a small tuft of deep blue mountain gentian flowers with green leaves."
+  },
+  "steinturm": {
+   "art": "ding",
+   "malen": [
+    640,
+    704
+   ],
+   "ziel": [
+    24,
+    30
+   ],
+   "text": "a small stack of five flat balanced stones, big at the bottom and small on top."
+  },
+  "steine": {
+   "art": "ding",
+   "malen": [
+    768,
+    512
+   ],
+   "ziel": [
+    28,
+    14
+   ],
+   "text": "three small flat brown pebbles with a little moss, wide and flat."
+  },
+  "almwiese": {
+   "art": "flaeche",
+   "malen": [
+    768,
+    768
+   ],
+   "ziel": [
+    192,
+    192
+   ],
+   "text": "Mountain meadow: short dense olive green grass with soft tufts, tiny clover leaves, a few tiny pale flowers, calm."
+  },
+  "herbstwiese": {
+   "art": "flaeche",
+   "malen": [
+    768,
+    768
+   ],
+   "ziel": [
+    192,
+    192
+   ],
+   "text": "Mountain meadow in autumn: short moss green grass with a few small fallen orange and yellow leaves evenly spread, calm."
+  },
+  "plattenweg": {
+   "art": "flaeche",
+   "malen": [
+    768,
+    768
+   ],
+   "ziel": [
+    192,
+    192
+   ],
+   "text": "Old mountain path: large irregular flat honey and cream colored stone slabs closely fitted, worn smooth, moss in the thin gaps, soft light and shadow."
+  },
+  "hofpflaster": {
+   "art": "flaeche",
+   "malen": [
+    768,
+    768
+   ],
+   "ziel": [
+    192,
+    192
+   ],
+   "text": "Village square: rounded cream and light brown cobble stones laid in wide calm curves, moss in the gaps, soft light and shadow."
+  },
+  "steingesicht2": {
+   "art": "ding",
+   "malen": [
+    832,
+    960
+   ],
+   "ziel": [
+    90,
+    110
+   ],
+   "text": "a tall natural rock pillar standing on a wide base, honey brown weathered stone with rough layers, moss and ferns on top like a messy hat. Two simple curved lines carved into the rock as sleeping eyes and one wide simple curved line as a smile, very simple like a child drawing, no nose, no human head. One single piece for the dense edge of a mountain map."
+  },
+  "fels3": {
+   "art": "ding",
+   "malen": [
+    704,
+    576
+   ],
+   "ziel": [
+    38,
+    30
+   ],
+   "text": "one rough grey brown mountain boulder with cracks, flat edges and layers, moss and a small fern on top, flat bottom."
+  }
+ }
+}

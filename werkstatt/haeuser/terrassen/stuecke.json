@@ -1,0 +1,62 @@
+{
+ "arten": {
+  "haus": {
+   "vorlage": [
+    "kuppel",
+    "stein"
+   ],
+   "vor": "The two pictures only show the art style of a video game: detailed pixel art, thin dark outline, soft shading with light from the upper left, straight front view, round golden glowing portholes, small arched doors. Do not copy their shapes. In this art style draw one completely different building with its own shape: ",
+   "nach": " It stands firmly and flat on the ground, the bottom edge is one straight horizontal line. Exactly one door: a big arched wooden door in the middle at the bottom, completely free and clearly visible, with a flat stone doorstep. Exact straight front view, no perspective. Sunny harbor village colors: sun bleached driftwood, turquoise, white, coral red, warm sand. Only this one building, whole building in frame with a margin, plain pure white background, no ground, no shadow, no people, no text, no letters."
+  }
+ },
+ "stuecke": {
+  "t_rasthaus": {
+   "art": "haus",
+   "malen": [
+    832,
+    768
+   ],
+   "ziel": [
+    184,
+    150
+   ],
+   "text": "a cozy mountain inn made of honey brown natural stone, wide soft curved roof covered with green moss and grass, a second small floor with wooden balcony, a red heart sign without writing above the round arched door, warm glowing windows, a tea kettle shaped chimney with a little steam."
+  },
+  "t_kraemer": {
+   "art": "haus",
+   "malen": [
+    832,
+    768
+   ],
+   "ziel": [
+    184,
+    150
+   ],
+   "text": "a small mountain shop standing on three wide stone steps, walls of light plaster and dark wood beams, roof of green glazed tiles with rounded corners, an open wooden window counter with tea jars, baskets and round paper lamps, a round golden coin sign without writing, arched door."
+  },
+  "t_stapel": {
+   "art": "haus",
+   "malen": [
+    704,
+    960
+   ],
+   "ziel": [
+    140,
+    196
+   ],
+   "text": "a very narrow tall funny house made of eleven small floors stacked on top of each other a little crooked, every floor in a different warm color and slightly different width, tiny round windows, tiny green tiled roofs between the floors, small arched door at the bottom."
+  },
+  "t_schief": {
+   "art": "haus",
+   "malen": [
+    832,
+    768
+   ],
+   "ziel": [
+    184,
+    156
+   ],
+   "text": "a small stone and timber house that is clearly tilted to the right as if the ground had slipped, propped up by two wooden beams on the right side, crooked round windows, crooked chimney, orange tiled roof with moss, arched door."
+  }
+ }
+}
