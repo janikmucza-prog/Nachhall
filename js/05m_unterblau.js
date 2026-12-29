@@ -30,8 +30,27 @@ meerKarte.raum = (w, h, tore) => {
 };
 {
   // ---------- Buntriff ----------
-  { const T = [[39, 14, 'ub_wiese', 1, 12], [18, 29, 'ub_tang', 20, 1]];
-    meerKarte('ub_riff', { titel: 'Buntriff', blau: 0.08, tore: T, steig: [8, 9], z: meerKarte.leer(40, 30, T) }); }
+  // Fertig ist die Ankunftslichtung links oben (js/08q_unterblau.js, UBMAL.karte.ub_riff), der Rest ist Platzhalter
+  { const T = [[39, 14, 'ub_wiese', 1, 12], [18, 29, 'ub_tang', 20, 1]], z = meerKarte.leer(40, 30, T); [
+      '##################',
+      '##################',
+      '##################',
+      '##################',
+      '##################',
+      '#######:::########',
+      '#####:::::,,######',
+      '####:::::,,,:#####',
+      '####::::::,::#####',
+      '####::::k:S:::####',
+      '####:::====:::::==',
+      '####::::::=======:',
+      '####,,:::::k:#####',
+      '#####,,,:::#######',
+      '######,,::########',
+      '########::########',
+      '##################',
+    ].forEach((r, y) => { for (let x = 0; x < 18; x++) z[y][x] = r[x]; });
+    meerKarte('ub_riff', { titel: 'Buntriff', blau: 0.08, tore: T, steig: [8, 9], z, schilder: { '10,9': 'BUNTRIFF. Bitte nichts anfassen. Es fasst sonst zurück.' }, taten: { '11,12': 'ubRiesenmuschel' }, fische: [[10, 7, 'gold', 6, 2], [6, 12, 'blau', 5, 2]] }); }
   // ---------- Wogenwiese ----------
   { const T = [[0, 12, 'ub_riff', 38, 14], [45, 10, 'ub_schiff', 1, 15], [30, 23, 'ub_stadt', 24, 1]];
     meerKarte('ub_wiese', { titel: 'Wogenwiese', blau: 0.10, tore: T, z: meerKarte.leer(46, 24, T) }); }
