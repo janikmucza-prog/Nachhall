@@ -304,7 +304,7 @@ UBMAL.karte.ub_stadt = {
     for (let i = 0; i < 3; i++) stell(beetglocke(), 9 + i, 31, { dy: -4, tief: 2 });
     for (const [w, n, x, y] of [[176, 0, 21.5, 5], [176, 2, 21.5, 6.9], [124, 0, 18.5, 16.4], [124, 2, 10.5, 24.2], [124, 0, 24.5, 28.6], [150, 3, 24.5, 30.8], [166, 0, 37.5, 21.4], [166, 3, 37.5, 24.4], [140, 0, 30, 14.6]]) { const b = leine(w, n), D = stell(b, x + w / 64 - 0.5, y, { dy: -76, tief: 60 }); D.glut = (b.L || []).map(q => [D.x + q[0], D.t + q[1], q[2]]); }
     stell(bruecke(110), 12.5, 22, { dy: -40, tief: 70 }); stell(bruecke(120), 20.6, 14, { dy: -30, tief: 80 });
-for (const [a, f, n, x, y] of k.gewaechs) if (a === 'tang') stell(UBMAL.weich(q => UBMAL.tang(n, f, q), x, y), x, y, { s: 9 }); else if (a === 'anemone') stell(UBMAL.weich(q => K(a, f, n, q), x, y), x, y, { dy: 2, s: 16 }); else stell(K(a, f, n), x, y, { dy: 2, s: [x * 32 + 16, y * 32 + 28, n > 3 ? 32 : 20, 7] });
+for (const [a, f, n, x, y] of k.gewaechs.concat([['faecher', 'rosa', 5, 26, 1]])) if (a === 'tang') stell(UBMAL.weich(q => UBMAL.tang(n, f, q), x, y), x, y, { s: 9 }); else if (a === 'anemone') stell(UBMAL.weich(q => K(a, f, n, q), x, y), x, y, { dy: 2, s: 16 }); else stell(K(a, f, n), x, y, { dy: 2, s: [x * 32 + 16, y * 32 + 28, n > 3 ? 32 : 20, 7] });
     for (const [a, f, n, x, y, dy] of [['becher', 'orange', 4, 23.4, 11.9, -8], ['tisch', 'rosa', 4, 29.4, 11.9, -8], ['orgel', 'tuerkis', 5, 26.4, 10.9, 0]]) stell(K(a, f, n), x, y, { dy });
   },
   boden: pflaster,
