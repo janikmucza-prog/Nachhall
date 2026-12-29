@@ -1,0 +1,41 @@
+[
+ {
+  "nr": 1,
+  "name": "Knospel",
+  "idee": "Eine kleine Keimechse auf zwei Beinen. Die rosa Knospe sitzt wie eine zu große Mütze auf dem Kopf, um den Hals ein Kragen aus Blättern.",
+  "farben": [
+   "#3E9B58",
+   "#DCEBA0",
+   "#E8507A"
+  ],
+  "vorn": "a very cute tiny baby gecko sprout creature walking upright on two short chubby legs with two small arms, plain fresh green smooth skin without any spots, pale lime front. One huge closed pink flower bud sits upside down over its big round head like a much too large bonnet, the layered petals hang down over the forehead, a small curled green stem on the top of the bud. Around the neck a collar of four pointed dark green leaves like a little cape. Long thick tail curled up into a spiral that ends in a tiny pink bud. Short rounded gecko snout, no ears, very big round shiny plum colored animal eyes with one white highlight peeking out under the petals, tiny shy smile, arms balancing to both sides.",
+  "hinten": "",
+  "hoehe": 64
+ },
+ {
+  "nr": 4,
+  "name": "Zündel",
+  "idee": "Ein tapsiger Glutwelpe mitten im Hüpfer, ein Ohr klappt um, der Schwanz ist eine weiße Flamme.",
+  "farben": [
+   "#3A3140",
+   "#FF8A2B",
+   "#F4EDE4"
+  ],
+  "vorn": "a very cute tiny round fluffy baby fire wolf, cartoon proportions with a very big head and a small body on four short legs, extremely fluffy charcoal violet fur with soft tufts. One big ear stands up, the other big ear is folded down, inside of the ears glowing orange. A tuft of living orange and yellow flame grows between the ears like a messy hairdo, glowing ember freckles on the cheeks, huge cream white fluffy chest ruff as wide as the head, big bushy cream white tail shaped like a flame with glowing orange tip. Tiny snout with small black nose, very big round shiny amber animal eyes with one white highlight, cheeky happy open mouth with one tiny tooth, jumping playfully to the left with both front paws in the air.",
+  "hinten": "",
+  "hoehe": 62
+ },
+ {
+  "nr": 7,
+  "name": "Plitsch",
+  "idee": "Ein nasser kleiner Wassermolch, der so breit grinst, dass die Federkiemen flattern, mit einer großen Flosse als Schwanz.",
+  "farben": [
+   "#2F7FD0",
+   "#DDF3FA",
+   "#FF8A3D"
+  ],
+  "vorn": "a very cute tiny baby water salamander creature, cartoon proportions with a very big wide flat round head and a small body on four short legs, shiny bright blue skin, cream white chin and tummy. On each side of the head three long separate feathery orange branches like soft coral or fern fronds, six branches in total, spread out like sun rays. A long tail with one tall wavy see through light blue fin that runs along the whole back like a ribbon. Very big round shiny dark blue animal eyes far apart with one white highlight, very wide happy closed smile, two small round light blue cheek spots, tapping forward to the left.",
+  "hinten": "",
+  "hoehe": 60
+ }
+]
