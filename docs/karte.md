@@ -70,21 +70,21 @@ Solange die Karte offen ist, trägt `body` die Klasse `karteoffen`, `KS.offen` i
 6. **Verschlossenes:** `WEG_TOR`, `WEG_STEGE`, `WEG_RIEGEL`, siehe unten.
 7. **Prüfen:** `python3 tools/schnelltest.py X MA`, danach `python3 tools/fingertest.py --karte`, und das Land in allen vier Aufteilungen ansehen.
 
-### Beispiel: der Park (Fassung 27)
+### Beispiel: der Park (seit Fassung 27)
 
-Wartplatz und neun Zonen liegen hinter den Terrassengärten, bekommen aber ein eigenes kleines Land, damit das Stufenland nicht überläuft. Ihre Region bleibt `stufen`, denn auf der Karte zählt nur das Blatt.
+Wartplatz und neun Zonen liegen hinter den Terrassengärten, haben aber ein eigenes kleines Land, damit das Stufenland nicht überläuft. Ihre Region bleibt `stufen`, denn auf der Karte zählt nur das Blatt. Alles steht am Ende von `js/08p_park_platz.js`:
 
 ```js
-const n = BLATT.length; BLATT.push(['Park', 'sg_platz']);
-WELT.push({ name: 'Park', blatt: n, ohneHalle: true, weg: 'Hinter dem Torhaus in den Terrassengärten.' });
-Object.assign(KARTEN_ORTE, { sg_platz: [81, 84, 'dorf', n], schonung: [81, 40, 'wild', n], /* die übrigen Zonen im Kreis darum */ });
-KARTEN_WEGE.push(['terrassen', 'sg_platz'], ['sg_platz', 'schonung'] /* und jede weitere Zone */);
+const BL = BLATT.length; BLATT.push(['Park', 'sg_platz']);
+WELT.push({ name: 'Park', blatt: BL, ohneHalle: true, weg: '...', verborgen: () => ... });
+Object.assign(KARTEN_ORTE, { sg_platz: [81, 88, 'dorf', BL], schonung: [80, 44, 'wild', BL], /* die übrigen acht im Kreis darum */ });
 ```
 
-- `schonung`, `stillwasser` und `mooshang` wechseln vom Stufenland in den Park: ihre alten Zeilen in `KARTEN_ORTE` und ihre Linien in `KARTEN_WEGE` ersetzen, nicht doppelt eintragen.
-- `LAND.Park`: `datei: 'park'`, `g: 'gruen'`, Bäume aus Grünwirr und Stufenland gemischt, `nass: 'wasser'`, `see: .66`. Zur Probe eingesetzt lag er mit `h: [.60, .27]`, `q: [.70, .28]`, `r: .1` gut zwischen Frostkamm und Stufenland.
+- `schonung`, `stillwasser` und `mooshang` sind vom Stufenland in den Park gewechselt: ihre Zeilen in `KARTEN_ORTE` und ihre Linien in `KARTEN_WEGE` sind ersetzt, nicht doppelt.
+- `LAND.Park` nutzt `g: 'gruen'`, Bäume aus Grünwirr und Stufenland gemischt, `nass: 'wasser'`, und liegt zwischen Frostkamm und Stufenland.
 - `verborgen: () => true` in der Zeile von `WELT` lässt ein Land ganz weg, auch in der Liste und an den Schildern. Der Park ist verborgen, solange man weder Torhaus noch Platz kennt. Gezählt und gemalt werden nur `KS.laender()`.
-- `python3 tools/kartenbilder.py orte park stufenland`, denn auch der Bogen des Stufenlands verliert drei Bilder.
+- Der Boden ist für alle gleich grün, darum trägt jedes Bild die Farbe seines Landes: Hochsitz im Korn, Eis und Schnee, Kristalle, Korallen, der Bogen im Sand, der Flammenbaum am Rand der Asche. Die Ausschnitte stehen in `ORTE` in `tools/kartenbilder.py`. Wer eine Zone umbaut, ruft danach `python3 tools/kartenbilder.py orte park` auf.
+- Alle Bögen zusammen wiegen mit dem Park 697 KB, erlaubt sind 950.
 
 ### Beispiel: Unterblau (Fassung 28)
 

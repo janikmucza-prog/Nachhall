@@ -27,7 +27,7 @@ ORTE = """{
   russheim: [23.5, 5.5, 10], schwefelweg: [17, 13, 11], lavafurt: [18, 14, 13], obsidianfeld: [16.5, 17.5, 11], hammerglut: [22.5, 18, 13], glutpass: [17.5, 21, 12], krater1: [17, 12.5, 14],
   phoenixnest: [8.5, 6, 11], liegeriese: [22, 9, 15], treibwiese: [19, 15, 14], zungengrat: [19.5, 8, 13], wendelstein: [60, 10, 12], zwillingsschacht: [7.5, 15, 10], schneckenmoor: [18, 13, 12],
   quallenbucht: [16, 11, 13], horchbucht: [40, 5, 10], nesthof: [13.5, 5, 10], schonung: [17, 13, 15], stillwasser: [30, 12, 13], mooshang: [20, 4, 11], krater2: [16, 12, 13], krater3: [15, 12, 13],
-  krater4: [13, 9, 13], sg_platz: [22, 17, 15], pk_heide: [24, 17, 14], pk_schnee: [18, 22, 14], pk_kristall: [22, 17, 14], pk_lagune: [22, 19, 14], pk_wueste: [25, 15, 14], pk_vulkan: [20, 20, 14]
+  krater4: [13, 9, 13], sg_platz: [22, 17, 15], pk_heide: [24, 9, 13], pk_schnee: [13, 8.5, 14], pk_kristall: [28, 9, 13], pk_lagune: [22.5, 15, 14], pk_wueste: [38.5, 18.5, 12], pk_vulkan: [35, 12, 10]
 }"""
 # Böden: Karte und Feldzeichen, aus deren ruhigsten Stellen ein nahtloses Stück gelegt wird. 'spiegel' nimmt ein einziges Stück und spiegelt es, für grobe Muster wie Wolken
 BODEN = """{
