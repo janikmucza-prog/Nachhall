@@ -11,7 +11,7 @@ def mal(n):
     k=ST['stuecke'][n];a=A[k['art']];z=f'{H}/roh/{n}_{ZAHL}.png'
     if halt.is_set() or os.path.exists(z): return
     f={'prompt':(None,a['vor']+k['text']+a['nach']),'width':(None,str(k['malen'][0])),'height':(None,str(k['malen'][1])),'seed':(None,str(ZAHL*100+list(ST['stuecke']).index(n)))}
-    for i,v in enumerate(k.get('vorlage',a.get('vorlage',[]))): f[f'input_image_{i}']=(v+'.png',open(f'{HIER}/vorlage/{v}.png','rb').read(),'image/png')
+    for i,v in enumerate(k.get('vorlage',a.get('vorlage',[]))): f[f'input_image_{i}']=(v+'.png',open(next(p for p in(f'{H}/vorlage/{v}.png',f'{HIER}/vorlage/{v}.png') if os.path.exists(p)),'rb').read(),'image/png')
     try:
         r=requests.post(URL,files=f,headers=KOPF,timeout=170)
         if r.status_code!=200:

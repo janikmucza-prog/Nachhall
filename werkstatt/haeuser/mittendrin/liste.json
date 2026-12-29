@@ -1,0 +1,299 @@
+[
+ {
+  "name": "muschel_rosa",
+  "datei": "muschel_rosa.png",
+  "gross": "gross/muschel_rosa.png",
+  "breite": 148,
+  "hoehe": 167,
+  "fuss": [
+   74,
+   166
+  ]
+ },
+ {
+  "name": "glocke",
+  "datei": "glocke.png",
+  "gross": "gross/glocke.png",
+  "breite": 148,
+  "hoehe": 204,
+  "fuss": [
+   74,
+   203
+  ]
+ },
+ {
+  "name": "amphore_ton",
+  "datei": "amphore_ton.png",
+  "gross": "gross/amphore_ton.png",
+  "breite": 148,
+  "hoehe": 159,
+  "fuss": [
+   74,
+   158
+  ]
+ },
+ {
+  "name": "helm_kupfer",
+  "datei": "helm_kupfer.png",
+  "gross": "gross/helm_kupfer.png",
+  "breite": 148,
+  "hoehe": 184,
+  "fuss": [
+   74,
+   183
+  ]
+ },
+ {
+  "name": "boje",
+  "datei": "boje.png",
+  "gross": "gross/boje.png",
+  "breite": 116,
+  "hoehe": 190,
+  "fuss": [
+   58,
+   189
+  ]
+ },
+ {
+  "name": "buddel_gruen",
+  "datei": "buddel_gruen.png",
+  "gross": "gross/buddel_gruen.png",
+  "breite": 148,
+  "hoehe": 153,
+  "fuss": [
+   74,
+   152
+  ]
+ },
+ {
+  "name": "seeigel",
+  "datei": "seeigel.png",
+  "gross": "gross/seeigel.png",
+  "breite": 148,
+  "hoehe": 162,
+  "fuss": [
+   74,
+   161
+  ]
+ },
+ {
+  "name": "schnecke_blau",
+  "datei": "schnecke_blau.png",
+  "gross": "gross/schnecke_blau.png",
+  "breite": 148,
+  "hoehe": 136,
+  "fuss": [
+   74,
+   135
+  ]
+ },
+ {
+  "name": "schnecke_tuerkis",
+  "datei": "schnecke_tuerkis.png",
+  "gross": "gross/schnecke_tuerkis.png",
+  "breite": 148,
+  "hoehe": 130,
+  "fuss": [
+   74,
+   129
+  ]
+ },
+ {
+  "name": "kajuete_tuerkis",
+  "datei": "kajuete_tuerkis.png",
+  "gross": "gross/kajuete_tuerkis.png",
+  "breite": 175,
+  "hoehe": 168,
+  "fuss": [
+   87,
+   167
+  ]
+ },
+ {
+  "name": "rasthaus",
+  "datei": "rasthaus.png",
+  "gross": "gross/rasthaus.png",
+  "breite": 212,
+  "hoehe": 178,
+  "fuss": [
+   106,
+   177
+  ]
+ },
+ {
+  "name": "helm_patina",
+  "datei": "helm_patina.png",
+  "gross": "gross/helm_patina.png",
+  "breite": 180,
+  "hoehe": 195,
+  "fuss": [
+   90,
+   194
+  ]
+ },
+ {
+  "name": "glockenhalle",
+  "datei": "glockenhalle.png",
+  "gross": "gross/glockenhalle.png",
+  "breite": 256,
+  "hoehe": 232,
+  "fuss": [
+   128,
+   231
+  ]
+ },
+ {
+  "name": "grosse_glocke",
+  "datei": "grosse_glocke.png",
+  "gross": "gross/grosse_glocke.png",
+  "breite": 305,
+  "hoehe": 384,
+  "fuss": [
+   152,
+   383
+  ]
+ },
+ {
+  "name": "boot",
+  "datei": "boot.png",
+  "gross": "gross/boot.png",
+  "breite": 212,
+  "hoehe": 180,
+  "fuss": [
+   106,
+   179
+  ]
+ },
+ {
+  "name": "muschel_senf",
+  "datei": "muschel_senf.png",
+  "gross": "gross/muschel_senf.png",
+  "breite": 180,
+  "hoehe": 159,
+  "fuss": [
+   90,
+   158
+  ]
+ },
+ {
+  "name": "schnecke_gross",
+  "datei": "schnecke_gross.png",
+  "gross": "gross/schnecke_gross.png",
+  "breite": 212,
+  "hoehe": 185,
+  "fuss": [
+   106,
+   184
+  ]
+ },
+ {
+  "name": "buddel_blau",
+  "datei": "buddel_blau.png",
+  "gross": "gross/buddel_blau.png",
+  "breite": 148,
+  "hoehe": 149,
+  "fuss": [
+   74,
+   148
+  ]
+ },
+ {
+  "name": "amphore_tuerkis",
+  "datei": "amphore_tuerkis.png",
+  "gross": "gross/amphore_tuerkis.png",
+  "breite": 177,
+  "hoehe": 168,
+  "fuss": [
+   88,
+   167
+  ]
+ },
+ {
+  "name": "kajuete_rot",
+  "datei": "kajuete_rot.png",
+  "gross": "gross/kajuete_rot.png",
+  "breite": 174,
+  "hoehe": 168,
+  "fuss": [
+   87,
+   167
+  ]
+ },
+ {
+  "name": "kramladen",
+  "datei": "kramladen.png",
+  "gross": "gross/kramladen.png",
+  "breite": 180,
+  "hoehe": 200,
+  "fuss": [
+   90,
+   199
+  ]
+ },
+ {
+  "name": "truhe",
+  "datei": "truhe.png",
+  "gross": "gross/truhe.png",
+  "breite": 212,
+  "hoehe": 200,
+  "fuss": [
+   106,
+   199
+  ]
+ },
+ {
+  "name": "kette",
+  "datei": "kette.png",
+  "gross": "gross/kette.png",
+  "breite": 21,
+  "hoehe": 150,
+  "fuss": [
+   10,
+   149
+  ]
+ },
+ {
+  "name": "fische",
+  "datei": "fische.png",
+  "gross": "gross/fische.png",
+  "breite": 72,
+  "hoehe": 26,
+  "fuss": [
+   36,
+   25
+  ]
+ },
+ {
+  "name": "stand_a",
+  "datei": "stand_a.png",
+  "gross": "gross/stand_a.png",
+  "breite": 84,
+  "hoehe": 88,
+  "fuss": [
+   42,
+   87
+  ]
+ },
+ {
+  "name": "stand_b",
+  "datei": "stand_b.png",
+  "gross": "gross/stand_b.png",
+  "breite": 77,
+  "hoehe": 88,
+  "fuss": [
+   38,
+   87
+  ]
+ },
+ {
+  "name": "stand_c",
+  "datei": "stand_c.png",
+  "gross": "gross/stand_c.png",
+  "breite": 84,
+  "hoehe": 82,
+  "fuss": [
+   42,
+   81
+  ]
+ }
+]

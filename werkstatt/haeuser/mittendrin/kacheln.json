@@ -1,0 +1,13 @@
+{
+ "seepflaster": {
+  "datei": "roh/seepflaster_6.png",
+  "groesse": 92,
+  "ruhe": 1.15,
+  "farben": 24,
+  "ton": [
+   176,
+   170,
+   168
+  ]
+ }
+}

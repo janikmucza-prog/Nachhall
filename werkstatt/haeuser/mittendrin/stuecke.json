@@ -1,0 +1,683 @@
+{
+ "arten": {
+  "haus": {
+   "vor": "Picture 1 shows one building in an underwater town. Repaint exactly this building as rich detailed pixel art in the painting technique of picture 2: same outline, same proportions, same size, same position of the door and the windows, whole building. Bright and friendly, light soft pastel materials as described, softly lit from the upper left, gentle cool blue shadows on the lower right, fine worn surface details. Strong color only on the small arched door. Windows glow warm amber. At the foot and in the corners grow a few small corals, sea moss and tiny shells, a little pale sand drifted against the wall. The building is: ",
+   "nach": " Only this one building, nothing else from picture 1, no neighbours, no lamp posts, no street. Plain pure white background, no ground, no people, no text, no letters."
+  },
+  "flaeche": {
+   "vorlage": [
+    "wurzel"
+   ],
+   "vor": "The picture only shows the art style: detailed hand made pixel art with rich shading. Do not copy its content. In this art style draw a ground for a top-down adventure game, camera looks exactly straight down. ",
+   "nach": " No houses, no plants, no people, no text."
+  },
+  "ding": {
+   "vorlage": [
+    "muster"
+   ],
+   "vor": "The picture only shows the art style of a video game: detailed pixel art, thin dark outline, soft shading with light from the upper left. Do not copy its content. In this art style draw one single object: ",
+   "nach": " Plain pure white background, no shadow, no text."
+  }
+ },
+ "stuecke": {
+  "muschel_rosa": {
+   "art": "haus",
+   "vorlage": [
+    "muschel_rosa",
+    "stein"
+   ],
+   "malen": [
+    768,
+    896
+   ],
+   "ziel": [
+    148,
+    168
+   ],
+   "feld": [
+    6,
+    4,
+    9,
+    7,
+    8
+   ],
+   "text": "a house whose roof is one upright scallop shell, mother of pearl cream with pale rose ribs, low wall of sandstone blocks."
+  },
+  "glocke": {
+   "art": "haus",
+   "vorlage": [
+    "glocke",
+    "stein"
+   ],
+   "malen": [
+    640,
+    896
+   ],
+   "ziel": [
+    148,
+    206
+   ],
+   "feld": [
+    10,
+    3,
+    13,
+    7,
+    12
+   ],
+   "text": "a house shaped like an old tall diving bell of aged copper with soft green patina and a thin carved wave band."
+  },
+  "amphore_ton": {
+   "art": "haus",
+   "vorlage": [
+    "amphore_ton",
+    "stein"
+   ],
+   "malen": [
+    768,
+    896
+   ],
+   "ziel": [
+    148,
+    168
+   ],
+   "feld": [
+    14,
+    4,
+    17,
+    7,
+    15
+   ],
+   "text": "a house shaped like an upright clay amphora with two handles, faded terracotta and cream with a painted band of little fish."
+  },
+  "helm_kupfer": {
+   "art": "haus",
+   "vorlage": [
+    "helm_kupfer",
+    "stein"
+   ],
+   "malen": [
+    640,
+    896
+   ],
+   "ziel": [
+    148,
+    200
+   ],
+   "feld": [
+    18,
+    3,
+    21,
+    7,
+    20
+   ],
+   "text": "a house shaped like an old diving helmet of warm aged copper with brass rings and a big round window."
+  },
+  "boje": {
+   "art": "haus",
+   "vorlage": [
+    "boje",
+    "stein"
+   ],
+   "malen": [
+    512,
+    896
+   ],
+   "ziel": [
+    116,
+    200
+   ],
+   "feld": [
+    27,
+    3,
+    29,
+    7,
+    28
+   ],
+   "text": "a slim house shaped like a sea buoy with a small lantern room on top, faded coral red and cream bands."
+  },
+  "buddel_gruen": {
+   "art": "haus",
+   "vorlage": [
+    "buddel_gruen",
+    "stein"
+   ],
+   "malen": [
+    768,
+    896
+   ],
+   "ziel": [
+    148,
+    168
+   ],
+   "feld": [
+    30,
+    4,
+    33,
+    7,
+    31
+   ],
+   "text": "a house made from a big old green glass bottle lying on a dark wooden base, a little ship inside the glass."
+  },
+  "seeigel": {
+   "art": "haus",
+   "vorlage": [
+    "seeigel",
+    "stein"
+   ],
+   "malen": [
+    640,
+    896
+   ],
+   "ziel": [
+    148,
+    200
+   ],
+   "feld": [
+    34,
+    3,
+    37,
+    7,
+    36
+   ],
+   "text": "a house shaped like a round sea urchin shell without spines, pale lilac mother of pearl with rows of cream dots."
+  },
+  "schnecke_blau": {
+   "art": "haus",
+   "vorlage": [
+    "schnecke_blau",
+    "stein"
+   ],
+   "malen": [
+    768,
+    896
+   ],
+   "ziel": [
+    148,
+    168
+   ],
+   "feld": [
+    38,
+    4,
+    41,
+    7,
+    39
+   ],
+   "text": "a house shaped like a round spiral sea snail shell, cream mother of pearl with soft blue stripes."
+  },
+  "schnecke_tuerkis": {
+   "art": "haus",
+   "vorlage": [
+    "schnecke_tuerkis",
+    "stein"
+   ],
+   "malen": [
+    768,
+    896
+   ],
+   "ziel": [
+    148,
+    168
+   ],
+   "feld": [
+    2,
+    11,
+    5,
+    14,
+    4
+   ],
+   "text": "a house shaped like a round spiral snail shell, pale sea green mother of pearl."
+  },
+  "kajuete_tuerkis": {
+   "art": "haus",
+   "vorlage": [
+    "kajuete_tuerkis",
+    "stein"
+   ],
+   "malen": [
+    896,
+    832
+   ],
+   "ziel": [
+    180,
+    168
+   ],
+   "feld": [
+    9,
+    12,
+    13,
+    15,
+    11
+   ],
+   "text": "a house made from the deck cabin of an old steamship, cream painted planks with one sea green stripe, short striped funnel, small lifebelt."
+  },
+  "rasthaus": {
+   "art": "haus",
+   "vorlage": [
+    "rasthaus",
+    "stein"
+   ],
+   "malen": [
+    896,
+    832
+   ],
+   "ziel": [
+    212,
+    200
+   ],
+   "feld": [
+    14,
+    11,
+    19,
+    15,
+    16
+   ],
+   "text": "an inn made from one very large clay amphora lying on its side, warm terracotta with dark painted waves, round windows, a small hanging sign without writing."
+  },
+  "helm_patina": {
+   "art": "haus",
+   "vorlage": [
+    "helm_patina",
+    "stein"
+   ],
+   "malen": [
+    832,
+    896
+   ],
+   "ziel": [
+    180,
+    200
+   ],
+   "feld": [
+    33,
+    12,
+    37,
+    16,
+    35
+   ],
+   "text": "a house shaped like a large old diving helmet, copper covered with soft green patina, brass rings, one very big round window."
+  },
+  "glockenhalle": {
+   "art": "haus",
+   "vorlage": [
+    "glockenhalle",
+    "stein"
+   ],
+   "malen": [
+    896,
+    768
+   ],
+   "ziel": [
+    276,
+    232
+   ],
+   "feld": [
+    38,
+    11,
+    45,
+    16,
+    41
+   ],
+   "text": "a festive hall, its roof is one wide open scallop shell of cream, pale rose and pale lilac mother of pearl, below white columns with small golden and copper bells hanging between them, arched door in the middle."
+  },
+  "grosse_glocke": {
+   "art": "haus",
+   "vorlage": [
+    "grosse_glocke",
+    "stein"
+   ],
+   "malen": [
+    896,
+    832
+   ],
+   "ziel": [
+    308,
+    290
+   ],
+   "feld": [
+    22,
+    13,
+    30,
+    19,
+    26
+   ],
+   "text": "the huge main landmark: a giant old copper diving bell with rivets, bands of green patina, a golden carved wave band near the bottom, round golden glowing windows, a big ring at the top, arched door at the bottom middle."
+  },
+  "boot": {
+   "art": "haus",
+   "vorlage": [
+    "boot",
+    "stein"
+   ],
+   "malen": [
+    896,
+    832
+   ],
+   "ziel": [
+    212,
+    200
+   ],
+   "feld": [
+    6,
+    21,
+    11,
+    25,
+    8
+   ],
+   "text": "a house whose roof is an old wooden rowing boat turned upside down, warm brown planks, low wall of sandstone blocks."
+  },
+  "muschel_senf": {
+   "art": "haus",
+   "vorlage": [
+    "muschel_senf",
+    "stein"
+   ],
+   "malen": [
+    896,
+    832
+   ],
+   "ziel": [
+    180,
+    168
+   ],
+   "feld": [
+    14,
+    21,
+    18,
+    24,
+    16
+   ],
+   "text": "a house whose roof is one upright scallop shell in pale honey yellow mother of pearl, low wall of sandstone blocks."
+  },
+  "schnecke_gross": {
+   "art": "haus",
+   "vorlage": [
+    "schnecke_gross",
+    "stein"
+   ],
+   "malen": [
+    896,
+    832
+   ],
+   "ziel": [
+    212,
+    200
+   ],
+   "feld": [
+    15,
+    26,
+    20,
+    30,
+    17
+   ],
+   "text": "a large house shaped like a round nautilus shell, cream mother of pearl with copper brown flame stripes."
+  },
+  "buddel_blau": {
+   "art": "haus",
+   "vorlage": [
+    "buddel_blau",
+    "stein"
+   ],
+   "malen": [
+    768,
+    896
+   ],
+   "ziel": [
+    148,
+    168
+   ],
+   "feld": [
+    21,
+    27,
+    24,
+    30,
+    22
+   ],
+   "text": "a house made from a big old blue glass bottle lying on a dark wooden base, a little ship inside the glass."
+  },
+  "amphore_tuerkis": {
+   "art": "haus",
+   "vorlage": [
+    "amphore_tuerkis",
+    "stein"
+   ],
+   "malen": [
+    896,
+    832
+   ],
+   "ziel": [
+    180,
+    168
+   ],
+   "feld": [
+    28,
+    28,
+    32,
+    31,
+    30
+   ],
+   "text": "a house shaped like a wide round clay jar with two small handles, sea green glaze worn off at the edges, dark painted fish band."
+  },
+  "kajuete_rot": {
+   "art": "haus",
+   "vorlage": [
+    "kajuete_rot",
+    "stein"
+   ],
+   "malen": [
+    896,
+    832
+   ],
+   "ziel": [
+    180,
+    168
+   ],
+   "feld": [
+    33,
+    28,
+    37,
+    31,
+    35
+   ],
+   "text": "a house made from the deck cabin of an old steamship, cream painted planks with one faded coral red stripe, short striped funnel."
+  },
+  "kramladen": {
+   "art": "haus",
+   "vorlage": [
+    "kramladen",
+    "stein"
+   ],
+   "malen": [
+    832,
+    896
+   ],
+   "ziel": [
+    180,
+    200
+   ],
+   "feld": [
+    33,
+    21,
+    37,
+    25,
+    35
+   ],
+   "text": "a shop shaped like a tall pointed tower snail shell, cream and pale lilac spiral, at the bottom an open shop front with a striped cloth awning and small goods."
+  },
+  "truhe": {
+   "art": "haus",
+   "vorlage": [
+    "truhe",
+    "stein"
+   ],
+   "malen": [
+    896,
+    832
+   ],
+   "ziel": [
+    212,
+    200
+   ],
+   "feld": [
+    42,
+    24,
+    47,
+    28,
+    44
+   ],
+   "text": "a museum shaped like a large old wooden treasure chest, dark red brown wood with worn brass bands and a big lock."
+  },
+  "grosse_glocke2": {
+   "art": "haus",
+   "vorlage": [
+    "grosse_glocke2",
+    "stein"
+   ],
+   "malen": [
+    896,
+    1088
+   ],
+   "ziel": [
+    320,
+    384
+   ],
+   "feld": [
+    22,
+    13,
+    30,
+    19,
+    26
+   ],
+   "text": "the huge main landmark: a giant old diving bell of warm glowing copper with rivets, some soft green patina running down, a green band with a golden wave line near the bottom, five round golden glowing windows, one big golden ring at the very top, arched door at the bottom middle. No chain, no ropes, no lamps."
+  },
+  "boot2": {
+   "art": "haus",
+   "vorlage": [
+    "boot",
+    "stein"
+   ],
+   "malen": [
+    896,
+    832
+   ],
+   "ziel": [
+    212,
+    200
+   ],
+   "feld": [
+    6,
+    21,
+    11,
+    25,
+    8
+   ],
+   "text": "a house whose roof is an old wooden rowing boat turned upside down, light honey brown planks with a cream painted stripe, low wall of light sandstone blocks, one small stove pipe. No ropes, no laundry."
+  },
+  "platz_rund": {
+   "art": "flaeche",
+   "malen": [
+    1024,
+    1024
+   ],
+   "ziel": [
+    640,
+    460
+   ],
+   "text": "One big round village square seen exactly from above: many concentric rings of small worn honey colored and sandstone cobble stones around the center, one thin ring of pale blue white stones near the outside, the outer edge is irregular with single loose stones, sand in the gaps. The round square fills the picture, plain pure white background outside the circle."
+  },
+  "seepflaster": {
+   "art": "flaeche",
+   "malen": [
+    768,
+    768
+   ],
+   "ziel": [
+    192,
+    192
+   ],
+   "text": "Old street paving under water: irregular flat rounded stone slabs of different sizes, pale grey sandstone, wide gaps filled with fine pale sand, worn smooth, calm, evenly filling the whole picture from edge to edge."
+  },
+  "kette": {
+   "art": "ding",
+   "malen": [
+    512,
+    1024
+   ],
+   "ziel": [
+    26,
+    120
+   ],
+   "text": "one straight vertical heavy old ship chain with five big links, dark blue iron with some green moss, running from the top edge to the bottom edge of the picture."
+  },
+  "fische": {
+   "art": "ding",
+   "malen": [
+    832,
+    512
+   ],
+   "ziel": [
+    72,
+    34
+   ],
+   "text": "a small loose swarm of seven tiny cute orange and white fish swimming to the right, side view."
+  },
+  "glockenhalle2": {
+   "art": "haus",
+   "vorlage": [
+    "glockenhalle",
+    "stein"
+   ],
+   "malen": [
+    896,
+    768
+   ],
+   "ziel": [
+    276,
+    232
+   ],
+   "feld": [
+    38,
+    11,
+    45,
+    16,
+    41
+   ],
+   "text": "a festive hall, its roof is one wide open scallop shell in soft rose and apricot at the outside, cream in the middle and lilac at the center, with a golden rim and a clear dark outline all around. Below the roof cream sandstone columns, behind the columns a dark navy blue room, golden and copper bells hang between the columns, arched lilac door in the middle."
+  },
+  "stand_a": {
+   "art": "ding",
+   "malen": [
+    704,
+    704
+   ],
+   "ziel": [
+    84,
+    88
+   ],
+   "text": "a small market stall with a gently curved cloth roof in faded rose and cream stripes, a scallop hem, a dark wooden counter with round colorful fruits in shells, a small warm lamp at the side, straight front view."
+  },
+  "stand_b": {
+   "art": "ding",
+   "malen": [
+    704,
+    704
+   ],
+   "ziel": [
+    84,
+    88
+   ],
+   "text": "a small market stall with a gently curved cloth roof in sea green and cream stripes, a scallop hem, a dark wooden counter with colorful glass bottles, a small warm lamp at the side, straight front view."
+  },
+  "stand_c": {
+   "art": "ding",
+   "malen": [
+    704,
+    704
+   ],
+   "ziel": [
+    84,
+    88
+   ],
+   "text": "a small market stall with a gently curved cloth roof in honey yellow and coral stripes, a scallop hem, a dark wooden counter with pearls, corals and shells, a small warm lamp at the side, straight front view."
+  }
+ }
+}

@@ -1,0 +1,183 @@
+{
+ "muschel_rosa": {
+  "stueck": "muschel_rosa",
+  "datei": "roh/muschel_rosa_3.png",
+  "farben": 64,
+  "loch": false,
+  "nur": true
+ },
+ "glocke": {
+  "stueck": "glocke",
+  "datei": "roh/glocke_4.png",
+  "farben": 64,
+  "loch": true,
+  "nur": true
+ },
+ "amphore_ton": {
+  "stueck": "amphore_ton",
+  "datei": "roh/amphore_ton_3.png",
+  "farben": 64,
+  "loch": true,
+  "nur": true,
+  "ab": 40
+ },
+ "helm_kupfer": {
+  "stueck": "helm_kupfer",
+  "datei": "roh/helm_kupfer_3.png",
+  "farben": 64,
+  "loch": false,
+  "nur": true
+ },
+ "boje": {
+  "stueck": "boje",
+  "datei": "roh/boje_3.png",
+  "farben": 64,
+  "loch": false,
+  "nur": true
+ },
+ "buddel_gruen": {
+  "stueck": "buddel_gruen",
+  "datei": "roh/buddel_gruen_3.png",
+  "farben": 64,
+  "loch": false,
+  "nur": true
+ },
+ "seeigel": {
+  "stueck": "seeigel",
+  "datei": "roh/seeigel_3.png",
+  "farben": 64,
+  "loch": false,
+  "nur": true
+ },
+ "schnecke_blau": {
+  "stueck": "schnecke_blau",
+  "datei": "roh/schnecke_blau_4.png",
+  "farben": 64,
+  "loch": false,
+  "nur": true
+ },
+ "schnecke_tuerkis": {
+  "stueck": "schnecke_tuerkis",
+  "datei": "roh/schnecke_tuerkis_4.png",
+  "farben": 64,
+  "loch": false,
+  "nur": true
+ },
+ "kajuete_tuerkis": {
+  "stueck": "kajuete_tuerkis",
+  "datei": "roh/kajuete_tuerkis_2.png",
+  "farben": 64,
+  "loch": false,
+  "nur": true
+ },
+ "rasthaus": {
+  "stueck": "rasthaus",
+  "datei": "roh/rasthaus_4.png",
+  "farben": 64,
+  "loch": false,
+  "nur": true
+ },
+ "helm_patina": {
+  "stueck": "helm_patina",
+  "datei": "roh/helm_patina_2.png",
+  "farben": 64,
+  "loch": false,
+  "nur": true
+ },
+ "glockenhalle": {
+  "stueck": "glockenhalle2",
+  "datei": "roh/glockenhalle2_9.png",
+  "farben": 64,
+  "loch": false,
+  "nur": true
+ },
+ "grosse_glocke": {
+  "stueck": "grosse_glocke2",
+  "datei": "roh/grosse_glocke2_5.png",
+  "farben": 64,
+  "loch": true,
+  "nur": true,
+  "ab": 40
+ },
+ "boot": {
+  "stueck": "boot2",
+  "datei": "roh/boot2_5.png",
+  "farben": 64,
+  "loch": true,
+  "nur": true
+ },
+ "muschel_senf": {
+  "stueck": "muschel_senf",
+  "datei": "roh/muschel_senf_4.png",
+  "farben": 64,
+  "loch": false,
+  "nur": true
+ },
+ "schnecke_gross": {
+  "stueck": "schnecke_gross",
+  "datei": "roh/schnecke_gross_4.png",
+  "farben": 64,
+  "loch": false,
+  "nur": true
+ },
+ "buddel_blau": {
+  "stueck": "buddel_blau",
+  "datei": "roh/buddel_blau_4.png",
+  "farben": 64,
+  "loch": false,
+  "nur": true
+ },
+ "amphore_tuerkis": {
+  "stueck": "amphore_tuerkis",
+  "datei": "roh/amphore_tuerkis_3.png",
+  "farben": 64,
+  "loch": true,
+  "nur": true,
+  "ab": 40
+ },
+ "kajuete_rot": {
+  "stueck": "kajuete_rot",
+  "datei": "roh/kajuete_rot_3.png",
+  "farben": 64,
+  "loch": false,
+  "nur": true
+ },
+ "kramladen": {
+  "stueck": "kramladen",
+  "datei": "roh/kramladen_4.png",
+  "farben": 64,
+  "loch": false,
+  "nur": true
+ },
+ "truhe": {
+  "stueck": "truhe",
+  "datei": "roh/truhe_3.png",
+  "farben": 64,
+  "loch": false,
+  "nur": true
+ },
+ "kette": {
+  "datei": "roh/kette_7.png",
+  "farben": 20,
+  "ziel": [
+   24,
+   150
+  ]
+ },
+ "fische": {
+  "datei": "roh/fische_7.png",
+  "farben": 20
+ },
+ "stand_a": {
+  "datei": "roh/stand_a_10.png",
+  "farben": 32
+ },
+ "stand_b": {
+  "datei": "roh/stand_b_10.png",
+  "farben": 32
+ },
+ "stand_c": {
+  "datei": "roh/stand_c_10.png",
+  "farben": 32
+ }
+}
