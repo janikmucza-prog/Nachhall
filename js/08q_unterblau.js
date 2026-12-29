@@ -37,7 +37,7 @@ function abstand(k, ist, rund) {
 }
 const lies = (F, x, y) => { const a = klemm((x - 3.5) / ZELLE, 0, F.w - 1.001), b = klemm((y - 3.5) / ZELLE, 0, F.h - 1.001), i = a | 0, j = b | 0, p = a - i, q = b - j, o = j * F.w + i, V = F.v; return (V[o] * (1 - p) + V[o + 1] * p) * (1 - q) + (V[o + F.w] * (1 - p) + V[o + F.w + 1] * p) * q; };
 // Runde Brocken: jede Zelle eine Kuppel, Licht von links oben. ZELL sagt danach, welche Zelle es war
-let ZELL = 0; const STREU = {}, streu = (s) => STREU[s] || (STREU[s] = (() => { const T = new Float32Array(64 * 64 * 3); for (let i = 0; i < 4096; i++) { T[i * 3] = hashI(i & 63, i >> 6, s) * 0.8 + 0.1; T[i * 3 + 1] = hashI(i & 63, i >> 6, s + 1) * 0.8 + 0.1; T[i * 3 + 2] = hashI(i & 63, i >> 6, s + 2); } return T; })());
+let ZELL = 0; const FUGEN = {}, streu = (s) => FUGEN[s] || (FUGEN[s] = (() => { const T = new Float32Array(64 * 64 * 3); for (let i = 0; i < 4096; i++) { T[i * 3] = hashI(i & 63, i >> 6, s) * 0.8 + 0.1; T[i * 3 + 1] = hashI(i & 63, i >> 6, s + 1) * 0.8 + 0.1; T[i * 3 + 2] = hashI(i & 63, i >> 6, s + 2); } return T; })());
 function brocken(x, y, g, s) {
   const T = streu(s || 3), u = x / g, v = y / (g * 0.8), i = Math.floor(u), j = Math.floor(v); let a = 9, b = 9, dx = 0, dy = 0, z = 0;
   for (let q = -1; q < 2; q++) for (let p = -1; p < 2; p++) { const n = ((j + q) & 63) * 64 + ((i + p) & 63), e = u - i - p - T[n * 3], f = v - j - q - T[n * 3 + 1], d = e * e + f * f; if (d < a) { b = a; a = d; dx = e; dy = f; z = T[n * 3 + 2]; } else if (d < b) b = d; }
@@ -192,6 +192,7 @@ const kampfplatz = (art) => stoff('ub_kampf' + art, () => {
 const kampf = { hell: () => kampfplatz('hell'), gruen: () => kampfplatz('gruen'), tief: () => kampfplatz('tief') };
 { const alt = kampfHintergrund; kampfHintergrund = function (n) { const k = modus !== 'titel' && W ? W.karte : null; if (!TAUCHEN.nass(k)) return alt(n); const a = k.kampfplatz || (k.innen || k.blau >= 0.2 ? 'tief' : k.bio === 'ub_tang' ? 'gruen' : 'hell'); return (kampf[a] || kampf.hell)(); }; }
 
+STREU.unterblau = [0, 1, 2, 3, 4, 5, 6, 7].map(n => () => muschel(n));      // Kleines fürs Lagerbild
 Object.assign(UBMAL, { KORALLE, ARTEN, SAND, FELS, HALM, RASEN, DUNST, WASSER, koralle, tang, halme, wiege, muschel, riesenmuschel, fels, fischBild, fische, kopie, dunst, brocken, leiter, ganz, korn, abstand, lies, boden, teile, haus, umgebung, blick, kampf, karte: {}, fuge: 0, weich: (fn, x, y) => () => fn(wiege(x, y)) });
 
 // ===================================================================
