@@ -8,7 +8,7 @@ function baukasten(L, B, P) {
   const aH = hochBild; hochBild = function (s, vorn) { if (!da()) return aH(s, vorn); const q = B[P.hoch], c = document.createElement('canvas'); c.width = 38; c.height = 38; const h = vorn ? Math.round(q.height * 0.55) : q.height; c.getContext('2d').drawImage(q, 0, q.height - h, q.width, h, (38 - q.width) >> 1, 38 - h, q.width, h); return c; };
   if (P.haus) { const aA = hausBild; hausBild = function (...a) { const o = aA(...a), n = da() && (P.haus[a[5]] || {})[a[0] + a[4]]; if (!n) return o; const q = B[n], w = o.c.width, h = Math.max(o.c.height, q.height), c = document.createElement('canvas'); c.width = w; c.height = h; const Y = c.getContext('2d'); Y.drawImage(q, (w - q.width) >> 1, h - q.height); Y.globalCompositeOperation = 'source-atop'; for (const [n, d] of [[16, 0.1], [9, 0.14], [4, 0.2]]) { Y.fillStyle = `rgba(18,30,14,${d})`; Y.fillRect(0, h - n, w, n); } return { c, fenster: [], licht: o.licht }; }; }
   if (P.riese) { const aR = riesenwurzelBild; riesenwurzelBild = function () { return da() ? B[P.riese] : aR(); }; }
-  const px = (c) => c.getContext('2d').getImageData(0, 0, c.width, c.height), G = px(B.gras), E = px(B.weg), H = B.planken && px(B.planken), S = B.platz && px(B.platz);
+  const px = (c) => { const n = document.createElement('canvas'); n.width = c.width; n.height = c.height; const X = n.getContext('2d', { willReadFrequently: true }); X.drawImage(c, 0, 0); return { width: c.width, height: c.height, data: X.getImageData(0, 0, c.width, c.height).data }; }, G = px(B.gras), E = px(B.weg), H = B.planken && px(B.planken), S = B.platz && px(B.platz);
   const G2 = B.gras2 && px(B.gras2);
   // Boden: Wiese in zwei Sorten, Weg mit Steinen, ausgefranster Rand mit Halmen, Schatten an Haus und Wald. Was nicht Gras, Weg, Platz oder Steg ist (Wasser, Eis), bleibt
   function bodenMalen(teile, k, t) {
@@ -22,15 +22,19 @@ function baukasten(L, B, P) {
     const haeuser = t.dinge.filter(o => o.b && !o.baum && o.b.width >= 100 && (!o.extra || o.b === B[P.riese])).map(o => { const u = o.t + o.b.height, r0 = Math.min(k.h - 1, (u - 2) >> 5); let tx = -1; for (let x = Math.max(0, o.x >> 5); x <= (o.x + o.b.width) >> 5; x++) if ('DO'.includes((k.z[r0] || [])[x] || '#')) tx = x * 32 + 16; return { o, u, tx: tx < 0 ? o.x + (o.b.width >> 1) : tx }; });
     for (const { u, tx } of haeuser) for (let j = -4; j < 34; j++) { const b = 25 + rausch2(j * 3, tx, 9, 2) * 8 - (j > 14 ? (j - 14) * 1.1 : 0); if (j > 14 && [2, 4].includes(art[(u + j) * w + tx])) break; for (let i = -b; i < b; i++) { const p = (u + j) * w + ((tx + i) | 0); if (art[p] === 1) art[p] = 2; } }
     // Abstand zum Rand: im Weg bis zum Gras, im Gras bis zum Weg, dazu Naehe zum Wasser
-    const abst = (von) => { const e = new Uint8Array(N).fill(20); for (let p = 0; p < N; p++) if (von(art[p])) e[p] = 0; for (let p = w; p < N; p++) e[p] = Math.min(e[p], e[p - 1] + 1, e[p - w] + 1); for (let p = N - w - 1; p >= 0; p--) e[p] = Math.min(e[p], e[p + 1] + 1, e[p + w] + 1); return e; }, zG = abst(a => a === 1), zW = abst(a => a === 2 || a === 4), zN = abst(a => a === 0), m1 = sum[1] / zahl[1];
-    const pick = (K, x, y) => ((y % K.height) * K.width + x % K.width) * 4;
-    for (let i = 0, p = 0; p < N; i += 4, p++) {
-      const a = art[p]; if (!a) continue; const x = p % w, y = (p / w) | 0; let K = a === 1 ? G : a === 2 ? E : a === 4 ? S : H, o = pick(K, x, y), v = 1;
-      if (a === 1) {
-        const f = (y >> 2) * rw + (x >> 2), n = F1[f] * 0.72 + F2[f] * 0.28, l = G2 ? G2.data[pick(G2, x, y) + 1] / 255 : 0; if (G2 && n + l * 0.16 > 0.68) { K = G2; o = pick(K, x, y); }
-        v = 0.9 + Math.round(F3[f] * 5) / 5 * 0.2; if (zN[p] < 14 && hell[p] < m1 * 0.86) v *= 0.4 + 0.6 * hell[p] / m1; if (zW[p] <= 2) v *= 0.74; else if (zW[p] <= 5) v *= 1.1;
-      } else if (a !== 3) { const e = zG[p], oben = y > 9 && art[p - 7 * w] === 1; v = e <= 1 ? 0.42 : e <= 3 ? 0.68 : e <= 6 ? 0.86 : 1; if (oben && e > 1) v *= 0.84; v *= 0.95 + Math.round(F4[(y >> 2) * rw + (x >> 2)] * 4) / 4 * 0.1; }
-      for (let q = 0; q < 3; q++) d[i + q] = K.data[o + q] * v;
+    const abst = (A, C) => { const e = new Uint8Array(N); let v = 20; for (let p = 0; p < N; p++) { const a = art[p]; if (a === A || a === C) v = 0; else { if (v < 20) v++; if (p >= w && e[p - w] < v) v = e[p - w] + 1; } e[p] = v; } v = 20; for (let p = N - 1; p >= 0; p--) { let q = e[p]; if (v + 1 < q) q = v + 1; if (p < N - w && e[p + w] + 1 < q) q = e[p + w] + 1; e[p] = v = q; } return e; }, zG = abst(1, 1), zW = abst(2, 4), zN = abst(0, 0), m1 = sum[1] / zahl[1];
+    const D1 = G.data, D2 = G2 && G2.data, stufe = (F, a, b, s) => F.map(v => a + Math.round(v * s) / s * b), V1 = stufe(F3, 0.9, 0.2, 5), V2 = stufe(F4, 0.95, 0.1, 4), M = F1.map((v, i) => v * 0.72 + F2[i] * 0.28), m2 = m1 * 0.86, KW = [1.1, 0.74, 0.74, 1.1, 1.1, 1.1];
+    for (let y = 0, p = 0, i = 0; y < h; y++) {
+      const zeile = K => K ? (y % K.height) * K.width : 0, z1 = zeile(G), z2 = zeile(G2), z3 = zeile(E), z4 = zeile(S), z5 = zeile(H), fz = (y >> 2) * rw;
+      for (let x = 0; x < w; x++, p++, i += 4) {
+        const a = art[p]; if (!a) continue; const f = fz + (x >> 2); let D, o, v = 1;
+        if (a === 1) {
+          D = D1; o = (z1 + x % G.width) * 4; if (D2) { const m = M[f]; if (m > 0.52) { const o2 = (z2 + x % G2.width) * 4; if (m + D2[o2 + 1] * 0.000627 > 0.68) { D = D2; o = o2; } } }
+          v = V1[f]; if (zN[p] < 14 && hell[p] < m2) v *= 0.4 + 0.6 * hell[p] / m1; const e = zW[p]; if (e < 6) v *= e ? KW[e] : 1;
+        } else if (a === 3) { D = H.data; o = (z5 + x % H.width) * 4; }
+        else { const K = a === 2 ? E : S, e = zG[p]; D = K.data; o = ((a === 2 ? z3 : z4) + x % K.width) * 4; v = e <= 1 ? 0.42 : e <= 3 ? 0.68 : e <= 6 ? 0.86 : 1; if (e > 1 && y > 9 && art[p - 7 * w] === 1) v *= 0.84; v *= V2[f]; }
+        d[i] = D[o] * v; d[i + 1] = D[o + 1] * v; d[i + 2] = D[o + 2] * v;
+      }
     }
     // Schatten: unter dem Waldrand und am Fuss der Haeuser
     const dunkel = (x, y, f) => { if (x < 0 || y < 0 || x >= w || y >= h) return; const p = y * w + x; if (!art[p]) return; const i = p * 4; d[i] *= f; d[i + 1] *= f + (1 - f) * 0.15; d[i + 2] *= f + (1 - f) * 0.3; };

@@ -8,3 +8,5 @@
 `gruenwirr/` enthält Bananenstauden, Urwaldriesen mit Lianen, Riesenblätter, Palmen und Blüten. Die Häuser liegen in `werkstatt/haeuser/wurzelheim`, `lianenfurt` und `blaetterdach`, die Zuordnung steht in `plan.json` unter `haus` (Ortsname, dann Hausart und Saat).
 `probe.js` verlegt den Boden: zwei Wiesensorten, Weg mit Steinen und ausgefranstem Rand, Halme am Weg. Häuser bekommen Schatten nach rechts, einen dunklen Fuß, Pflanzen vor der Wand und einen Trampelfleck vor der Tür. Blätterdach liegt in den Kronen und bekommt überall Stege.
 Neue Ladezeiten und Prüfungen gehören zum Einbau, `probe.js` ist nur ein Entwurf.
+Reihenfolge für die Häuser: `klein.py`, dann `haeuser/putzen.py` (nur die Häuser, die im Verlauf dort genannt sind), dann `haeuser/lichter.py`. Lichtpunkte stehen in `liste.json` unter `licht` als [x, y, halbe Breite].
+Gemessen auf dem Rechner hier, Karte aufbauen alt gegen neu: Wurzelheim 0,82 / 0,34 s, Moosgarten 0,43 / 0,63 s, Blätterdach 0,75 / 1,22 s, Liegeriese 0,96 / 1,49 s. Ein Einzelbild braucht unverändert rund 3 bis 5 ms.
