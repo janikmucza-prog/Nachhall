@@ -66,8 +66,8 @@
  {
   "nr": 68,
   "name": "Fangfürst",
-  "idee": "Aus den Schulterblättern sind zwei riesige gezackte Fellflossen geworden, die mit der Mähne zu einem flammenden Kamm verwachsen.",
-  "umriss": "stolze große Katze mit zwei hohen gezackten Rückenflossen",
+  "idee": "Seine Mähne ist zu einem riesigen gezackten Fellkamm geworden, der wie eine Flamme vom Kopf bis über die Schultern läuft.",
+  "umriss": "stolze große Katze mit hohem gezacktem Fellkamm",
   "haltung": "hoch aufgerichtet auf vier Beinen stehend, Schwanz erhoben",
   "farben": [
    "#DE6243",
@@ -75,8 +75,8 @@
    "#17848C",
    "#F4B54A"
   ],
-  "vorn": "majestic large wildcat animal standing tall on four strong legs and facing left, two huge jagged fins of stiff fur growing out of its shoulder blades and flowing into a spiky mane along the neck, orange red fur with bold turquoise tiger stripes on back, legs and fins, cream chest and muzzle, long bushy tail with turquoise rings raised in a curve, large heavy paws, narrow golden eyes, calm proud feline face",
-  "hinten": "large orange red wildcat on four legs, bold turquoise tiger stripes, two huge jagged striped fur fins rising from the shoulder blades, spiky mane, long bushy tail with turquoise rings raised high",
+  "vorn": "majestic large wildcat standing tall on four strong legs and facing left, a huge jagged flame shaped mane of long fur running from the head down the neck and over the shoulders, orange red fur with bold turquoise tiger stripes on back and legs, cream chest and muzzle, one single long bushy tail with turquoise rings raised in a curve behind it, large heavy paws, narrow golden eyes, calm proud feline face",
+  "hinten": "large orange red wildcat on four legs seen from behind, bold turquoise tiger stripes, huge jagged flame shaped mane over head and shoulders, one single long bushy tail with turquoise rings raised high",
   "hoehe": 102
  },
  {
@@ -98,8 +98,8 @@
  {
   "nr": 70,
   "name": "Honigtatz",
-  "idee": "Der junge Bär ist durch so viele Bienennester gestapft, dass goldener Honig seine Pfoten wie Stiefel überzieht und erste Waben aus seinem Fell wachsen.",
-  "umriss": "runder Bär auf allen Vieren mit tropfenden Honigpfoten",
+  "idee": "Der junge Bär ist durch so viele Bienennester gestapft, dass sein Fell an Pfoten und Bauch honiggold geworden ist.",
+  "umriss": "runder Bär auf allen Vieren mit goldenen Pfoten",
   "haltung": "neugierig auf allen Vieren tapsend",
   "farben": [
    "#5673D1",
@@ -107,8 +107,8 @@
    "#FFF1D0",
    "#35418A"
   ],
-  "vorn": "chubby young bear animal walking on all fours to the left, thick shiny golden honey covering all four paws like boots, a small patch of glowing hexagon honeycomb cells growing out of the fur on its shoulders and back, blueberry blue fluffy fur, one honey yellow band around the belly, big cream muzzle with a drop of honey, round ears with small curled feelers, short round tail, bright curious brown eyes, happy smile",
-  "hinten": "chubby blueberry blue bear on all fours, patch of glowing golden honeycomb cells on the shoulders and back, yellow band around the belly, paws covered in shiny golden honey, round tail, two curled feelers",
+  "vorn": "chubby young bear cub walking on all fours to the left, fluffy blueberry blue fur that fades softly into warm honey golden fur on all four lower legs and paws, golden honeycomb pattern in the fur on its back, big cream muzzle with a black nose, closed smiling mouth, round ears with cream inside, short round golden tail, bright curious brown eyes",
+  "hinten": "chubby blueberry blue bear cub on all fours seen from behind, golden honeycomb pattern in the fur on its back, lower legs and paws fading into honey golden fur, short round golden tail, round ears",
   "hoehe": 92
  },
  {
@@ -386,8 +386,8 @@
  {
   "nr": 88,
   "name": "Rüsselhorn",
-  "idee": "Der Rüssel öffnet sich vorn zu einem goldenen Blütentrichter, mit dem es angeberisch durchs Tal ruft.",
-  "umriss": "hochbeiniger Elefant mit erhobenem Trichterrüssel und Haarkamm",
+  "idee": "Mit hoch erhobenem Rüssel ruft es angeberisch durchs Tal, und sein roter Haarkamm stellt sich dabei auf wie Herbstlaub.",
+  "umriss": "hochbeiniger Elefant mit erhobenem Rüssel und Haarkamm",
   "haltung": "mit erhobenem Rüssel stolz schreitend",
   "farben": [
    "#F08E58",
@@ -395,8 +395,8 @@
    "#B92F4C",
    "#FFD061"
   ],
-  "vorn": "young elephant creature walking proudly to the left on four long sturdy legs, raised trunk curving upward and opening at the tip into a wide golden bell like a trumpet flower, crimson rings along the trunk, peach orange skin, tall crest of spiky crimson hair running from the forehead down the neck, big ears shaped like autumn leaves, two short cream tusks, tail with a crimson tassel, closed happy eyes, confident smile",
-  "hinten": "peach orange elephant on four long legs, tall crest of spiky crimson hair down the neck, leaf shaped ears, raised trunk with crimson rings and golden bell shaped tip, tail with crimson tassel",
+  "vorn": "young elephant creature walking proudly to the left on four long sturdy legs, long trunk raised high in a smooth S curve with a slightly flared golden yellow tip that is part of the skin, dark red stripes across the trunk, peach orange skin, tall crest of spiky crimson hair running from the forehead down the neck, big ears shaped like autumn leaves, two short cream tusks, tail with a crimson tassel, bright confident blue eyes, happy smile",
+  "hinten": "peach orange elephant on four long legs seen from behind, tall crest of spiky crimson hair down the neck, leaf shaped ears, long raised trunk with dark red stripes and golden yellow tip, tail with crimson tassel",
   "hoehe": 92
  },
  {
