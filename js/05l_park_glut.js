@@ -16,10 +16,6 @@
       ['Grottzang', 33, 35, 2, 'immer', 'kohl', 'radieschen kuerbis', '', 'ruhe'],
       ['Spinnax', 32, 34, 3, 'nacht', 'pilz', 'minze kohl', '', 'ohr'],
       ['Klapperzahn', 34, 36, 2, 'nacht', 'minze', 'kamille melone', '', 'ohr'],
-      ['Wirbelon', 33, 35, 3, 'tag', 'salat', 'radieschen bohne', '', 'neu'],
-      ['Haubenzahn', 34, 36, 2, 'immer', 'ohne', 'pilz kuerbis', '', 'ohr'],
-      ['Weitsatz', 32, 34, 3, 'immer', 'minze', 'salat moehre', '', 'scheu'],
-      ['Sonnenmähn', 36, 37, 1, 'tag', 'kuerbis', 'melone tomate', 's', 'ruhe'],
       ['Sphinxa', 37, 37, 1, 'immer', 'kamille', '', 'u', 'ruhe'],
       ['Lugaus', 34, 37, 1, 'immer', 'melone', 'salat minze', '', 'neu'],
     ],
@@ -32,10 +28,6 @@
       ['Lodrian', 38, 41, 2, 'tag', 'minze', 'salat kuerbis', '', 'scheu'],
       ['Glutmolch', 39, 41, 3, 'nacht', 'pilz', 'tomate minze', '', 'ohr'],
       ['Irrwisch', 38, 40, 3, 'nacht', 'salat', 'melone kamille', '', 'scheu'],
-      ['Magmawurm', 39, 41, 3, 'immer', 'moehre', 'bohne kuerbis', '', 'ruhe'],
-      ['Keilrich', 38, 40, 3, 'tag', 'ohne', 'radieschen kohl', '', 'neu'],
-      ['Laternix', 39, 41, 2, 'nacht', 'melone', 'salat tomate', '', 'ohr'],
-      ['Phönax', 42, 42, 1, 'tag', 'tomate', 'minze kamille', 's', 'scheu'],
       ['Kratergroll', 42, 42, 1, 'immer', 'melone', '', 'u', 'ruhe'],
       ['Öfchen', 40, 42, 1, 'immer', 'bohne', 'pilz kohl', '', 'ruhe'],
     ],
@@ -44,7 +36,7 @@
   const gras = (z) => z.flatMap((r, y) => [...r].flatMap((c, x) => c === ',' ? [x + ',' + y] : [])).join(' ');
   const fund = (x, y, item, n, nr, text) => ({ x, y, item, n, flag: 'fund_pk_glut' + nr, text }), wer = (id, name, x, y, dir) => ({ id, name, x, y, dir, look: id, fn: 'sgBesucher' });
   const LUGSAND = [
-    '########################:#########################',
+    '########################=#########################',
     '########################:#########################',
     '#####################..S:...######################',
     '###################.....:.....,.........##...#####',
