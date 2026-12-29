@@ -62,7 +62,7 @@
    "text": "one giant spiral sea snail shell, standing on the ground, cream and coral pink stripes, one big clear spiral on its side like a real sea snail, pointed tip at the upper right, the shell opening at the bottom holds an arched wooden door, two round lit windows in the shell, a small lantern beside the door, a little seaweed at the foot."
   },
   "haus_boot": {
-   "art": "frei",
+   "art": "haus",
    "malen": [
     832,
     768
@@ -71,11 +71,7 @@
     200,
     190
    ],
-   "text": "Picture 1 is a sketch of a small cozy house whose dome shaped roof is the bottom of an old blue wooden boat turned upside down, keel beam along the top. Repaint it in the detailed pixel art style of picture 2 and keep exactly the same outline, position and layout: closed rounded blue hull with curved wooden planks as roof, brown rim along its lower edge, stone wall with arched wooden door, golden frame and round lit windows below. Add soft shading with light from the upper left, worn paint, small nails, a starfish on the hull, thin dark outline, a stone doorstep, small corals at the far left and far right foot. The boat is closed, you never see its inside. Plain pure white background, no ground, no water, no shadow, no text.",
-   "vorlage": [
-    "boot_um",
-    "muster"
-   ]
+   "text": "one wooden rowing boat turned upside down as the roof, side view, long curved hull with blue painted planks and the keel ridge on top, the boat roof rests on low walls of driftwood and round stones, two round lit windows, an arched door in the middle, a little stovepipe, a starfish on the hull."
   },
   "haus_amphore": {
    "art": "haus",
@@ -234,7 +230,7 @@
    "text": "a glowing deep sea coral bush, dark indigo branches with bright glowing cyan and magenta round tips."
   },
   "rippenbogen": {
-   "art": "ding",
+   "art": "frei",
    "malen": [
     1024,
     704
@@ -243,19 +239,23 @@
     300,
     200
    ],
-   "text": "the old rib bones of an ancient giant sea animal as an archway, five pairs of tall curved pale ribs standing upright in a row like a tunnel, spine at the top, overgrown with softly glowing turquoise moss, friendly, not scary, no skull."
+   "text": "Picture 1 is a sketch of the ribs of an ancient whale standing on the sea floor, four pairs of separate curved pale bones one behind the other, like a tunnel seen from the front. Repaint it in the detailed pixel art style of picture 2 and keep exactly the same outline, position and layout: every rib is a single smooth curved bone, thick at the foot, pointed at the top, white empty gaps between the ribs, the passage in the middle stays empty. Add soft shading with light from the upper left, fine cracks, some green algae and small shells on the outer ribs, small pink corals at the feet left and right, soft pale turquoise glow on the inner ribs, thin dark outline. Plain pure white background, no ground, no water, no shadow, no text.",
+   "vorlage": [
+    "rippen_um",
+    "muster"
+   ]
   },
   "laterne": {
    "art": "ding",
    "malen": [
-    512,
-    832
+    576,
+    896
    ],
    "ziel": [
-    36,
+    40,
     64
    ],
-   "text": "a small street lantern, a green glass fishing float as glowing lamp in a rope net, hanging on a crooked driftwood post."
+   "text": "a street lantern: one big round green glass ball glowing softly, held in a simple brown rope net, hanging from the hook at the top of a simple dark iron pole shaped like a shepherd's crook, small round foot. Very simple clear big shapes."
   },
   "briefkasten": {
    "art": "ding",
@@ -279,7 +279,7 @@
     64,
     42
    ],
-   "text": "a small park bench, seat and back made from a long wooden ship plank, the legs are two spiral shells."
+   "text": "a small bench: one single thick wooden plank as seat, lying on two big upright spiral snail shells as legs, left one pink, right one cream, the shells stand on the ground. A curved piece of blue ship plank as backrest. No wheels, no cart."
   },
   "wegweiser": {
    "art": "ding",
@@ -304,6 +304,66 @@
     64
    ],
    "text": "a small round flower bed under a clear glass dome, inside green plants and yellow flowers, a brass ring at the bottom."
+  },
+  "haus_muschelturm": {
+   "art": "haus",
+   "malen": [
+    704,
+    832
+   ],
+   "ziel": [
+    165,
+    200
+   ],
+   "text": "a narrow tower house built from four big different sea shells stacked on top of each other, each smaller than the one below: coral pink scallop, cream, lilac, and a pointed turquoise spiral shell as the tip. Small round lit windows in every floor, golden rings between the floors. It stands firmly and flat on the ground, the bottom edge is one straight horizontal line. A big arched door in the middle at the bottom, completely free and clearly visible, its bottom ends exactly at the ground, with a flat stone doorstep."
+  },
+  "haus_kajuete": {
+   "art": "haus",
+   "malen": [
+    832,
+    768
+   ],
+   "ziel": [
+    195,
+    180
+   ],
+   "text": "a house made from the wheelhouse cabin of an old sailing ship: dark red wooden walls, a slightly curved deck roof with a white railing, a big wooden ship steering wheel mounted on the front wall above the door, square lit windows with golden frames left and right, a short broken mast with a tiny rolled sail on the roof. It stands firmly and flat on the ground, the bottom edge is one straight horizontal line. A big arched door in the middle at the bottom, completely free and clearly visible, its bottom ends exactly at the ground, with a flat stone doorstep."
+  },
+  "haus_koffer": {
+   "art": "haus",
+   "malen": [
+    832,
+    704
+   ],
+   "ziel": [
+    190,
+    160
+   ],
+   "text": "a house made from one giant old leather travel suitcase standing upright on its long side, warm brown leather, two dark straps with golden buckles, golden corner caps, a big curved carrying handle on top, round lit windows left and right of the door, small corals at the foot. It stands firmly and flat on the ground, the bottom edge is one straight horizontal line. A big arched door in the middle at the bottom, completely free and clearly visible, its bottom ends exactly at the ground, with a flat stone doorstep."
+  },
+  "haus_leuchtturm": {
+   "art": "haus",
+   "malen": [
+    704,
+    832
+   ],
+   "ziel": [
+    165,
+    195
+   ],
+   "text": "a house made from the sunken top of an old lighthouse: a short wide round tower stump with red and white stripes, above it a gallery with railing and the round glass lantern room shining bright warm yellow, a small dark green dome roof with a ball on top, small round windows, seaweed at the foot. It stands firmly and flat on the ground, the bottom edge is one straight horizontal line. A big arched door in the middle at the bottom, completely free and clearly visible, its bottom ends exactly at the ground, with a flat stone doorstep."
+  },
+  "haus_fass": {
+   "art": "haus",
+   "malen": [
+    832,
+    768
+   ],
+   "ziel": [
+    190,
+    175
+   ],
+   "text": "a house made from two giant wooden wine barrels: a big barrel lying on its side with its round end facing the viewer, the arched door in the middle of the round end, dark iron hoops, a small second barrel standing on top as an attic with a round lit window and a little shingle roof, round lit windows left and right of the door. It stands firmly and flat on the ground, the bottom edge is one straight horizontal line. A big arched door in the middle at the bottom, completely free and clearly visible, its bottom ends exactly at the ground, with a flat stone doorstep."
   }
  }
 }

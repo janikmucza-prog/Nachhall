@@ -4,8 +4,11 @@ import numpy as np
 from PIL import Image
 from scipy import ndimage as nd
 H=os.path.dirname(os.path.abspath(__file__));ST=json.load(open(f'{H}/stuecke.json'))['stuecke'];W=json.load(open(f'{H}/wahl.json'))
-def frei(p,loecher=True):
-    a=np.array(Image.open(p).convert('RGB')).astype(float);hell=a.min(-1)>228;bunt=a.max(-1)-a.min(-1)<16
+def frei(p,loecher=True,unten=None,schein=False):
+    a=np.array(Image.open(p).convert('RGB')).astype(float)
+    if unten: a[unten:]=a[2,2]                                            # Bodenbrett abschneiden
+    if schein: a[(a[...,1]>205)&(a[...,2]>205)]=a[2,2]                     # heller Schein zwischen den Teilen weg
+    hell=a.min(-1)>228;bunt=a.max(-1)-a.min(-1)<16
     weiss=hell&bunt;F,n=nd.label(weiss);rand=set(np.unique(np.r_[F[0],F[-1],F[:,0],F[:,-1]]))-{0};grund=np.isin(F,list(rand))
     ton=np.median(a[grund],0);innen,k=nd.label((np.abs(a-ton).max(-1)<7)&~grund)      # eingeschlossene Stellen in genau der Grundfarbe sind Loecher
     for i,s in enumerate(nd.find_objects(innen)):
@@ -38,7 +41,7 @@ def klein(a,m,ziel,farben):
 if __name__=='__main__':
     os.makedirs(f'{H}/gross',exist_ok=True);liste=[]
     for n,w in W.items():
-        k=ST[n];a,m=frei(f'{H}/{w["datei"]}',w.get('loch',True));o=klein(a,m,k['ziel'],w.get('farben',56));Image.fromarray(o).save(f'{H}/{n}.png')
+        k=ST[n];a,m=frei(f'{H}/{w["datei"]}',w.get('loch',True),w.get('unten'),w.get('schein'));o=klein(a,m,k['ziel'],w.get('farben',56));Image.fromarray(o).save(f'{H}/{n}.png')
         g=np.dstack([a.astype(np.uint8),(m*255).astype(np.uint8)]);ys,xs=np.where(m);Image.fromarray(g[ys.min():ys.max()+1,xs.min():xs.max()+1]).save(f'{H}/gross/{n}.png')
         h,b=o.shape[:2];tuer=w.get('tuer');x=round((tuer-xs.min())/(xs.max()+1-xs.min())*(b-2)+1) if tuer else b//2
         liste.append(dict(name=n,datei=n+'.png',gross=f'gross/{n}.png',breite=b,hoehe=h,fuss=[x,h-1]));print(n,b,h,x)

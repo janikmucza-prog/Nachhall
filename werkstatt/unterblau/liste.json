@@ -48,10 +48,10 @@
   "datei": "haus_boot.png",
   "gross": "gross/haus_boot.png",
   "breite": 200,
-  "hoehe": 164,
+  "hoehe": 186,
   "fuss": [
-   100,
-   163
+   101,
+   185
   ]
  },
  {
@@ -190,22 +190,22 @@
   "name": "rippenbogen",
   "datei": "rippenbogen.png",
   "gross": "gross/rippenbogen.png",
-  "breite": 290,
-  "hoehe": 200,
+  "breite": 300,
+  "hoehe": 199,
   "fuss": [
-   145,
-   199
+   150,
+   198
   ]
  },
  {
   "name": "laterne",
   "datei": "laterne.png",
   "gross": "gross/laterne.png",
-  "breite": 36,
-  "hoehe": 58,
+  "breite": 27,
+  "hoehe": 64,
   "fuss": [
-   18,
-   57
+   13,
+   63
   ]
  },
  {
@@ -224,10 +224,10 @@
   "datei": "bank.png",
   "gross": "gross/bank.png",
   "breite": 64,
-  "hoehe": 41,
+  "hoehe": 42,
   "fuss": [
    32,
-   40
+   41
   ]
  },
  {
@@ -250,6 +250,61 @@
   "fuss": [
    28,
    63
+  ]
+ },
+ {
+  "name": "haus_muschelturm",
+  "datei": "haus_muschelturm.png",
+  "gross": "gross/haus_muschelturm.png",
+  "breite": 125,
+  "hoehe": 200,
+  "fuss": [
+   62,
+   199
+  ]
+ },
+ {
+  "name": "haus_kajuete",
+  "datei": "haus_kajuete.png",
+  "gross": "gross/haus_kajuete.png",
+  "breite": 153,
+  "hoehe": 180,
+  "fuss": [
+   76,
+   179
+  ]
+ },
+ {
+  "name": "haus_koffer",
+  "datei": "haus_koffer.png",
+  "gross": "gross/haus_koffer.png",
+  "breite": 115,
+  "hoehe": 160,
+  "fuss": [
+   57,
+   159
+  ]
+ },
+ {
+  "name": "haus_leuchtturm",
+  "datei": "haus_leuchtturm.png",
+  "gross": "gross/haus_leuchtturm.png",
+  "breite": 153,
+  "hoehe": 195,
+  "fuss": [
+   76,
+   194
+  ]
+ },
+ {
+  "name": "haus_fass",
+  "datei": "haus_fass.png",
+  "gross": "gross/haus_fass.png",
+  "breite": 140,
+  "hoehe": 175,
+  "fuss": [
+   68,
+   174
   ]
  }
 ]
