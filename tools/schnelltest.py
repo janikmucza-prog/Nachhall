@@ -30,7 +30,7 @@ window.T = {
   team() { return SP.team.map(k => WESEN[k.nr].name + ' Lv' + k.lv + ' KP' + k.kp + '/' + maxKP(k)); },
 };
 const origErr = console.error; console.error = function () { T.fehler.push(([].map.call(arguments, a => String(a && a.stack || a)).join(' ') + ' @ ' + new Error().stack.split('\n').slice(2, 5).join(' | ')).slice(0, 600)); origErr.apply(console, arguments); };
-0;
+typeof LANDBILD === 'undefined' ? 0 : LANDBILD.bereit().then(() => 0);      // die gemalten Landschaften sind da, bevor geprüft wird. Das Laden selbst prüft LD
 """
 # Die Karte ohne Umweg bedienen und nachsehen, was wirklich gemalt wird. KT.FORM: die vier Aufteilungen mit und ohne Kreuz (KS.probe)
 KARTENHELFER = r"""
@@ -1532,6 +1532,51 @@ ABSCHNITTE['LG'] = ("Lager: jede Seite in jedem Format, Schrift, Tippflächen, Z
         for (const [seite, o] of [['kreatur', { k: T0(), reiter: 'werte' }], ['tagebuch', { teil: 'briefe' }], ['beutel', { fach: 'garten' }]]) { await KT.menue(seite, o, form); await T.taste('down', 1); const R = KT.ids('reiter:'), offen = 'reiter:' + Object.values(o).pop(), unter = st().treffer.filter(t => t.feld === st().treffer.find(q => q.id === offen).feld || !t.feld.startsWith('lg_')).filter(t => !t.id.startsWith('reiter:') && !t.id.startsWith('lager:') && t.y > st().treffer.find(q => q.id === offen).y).sort((a, b) => a.y - b.y)[0]; if (unter && R.includes(offen)) { KS.setzeFokus(unter.id); KS.male(); for (let i = 0; i < 4 && !st().fokus.startsWith('reiter:'); i++) { KS.taste('up'); KS.male(); if (st().fokus.startsWith('knopf:zu')) break; } if (st().fokus.startsWith('reiter:')) soll(form + ' ' + seite + ' hoch in die Reiter landet auf ' + st().fokus + ' statt ' + offen, st().fokus === offen); aus.reiter = (aus.reiter || 0) + 1; } await KT.schluss(); } } }
   } catch (e) { fehl.push('ABBRUCH ' + String(e && e.stack || e).slice(0, 300)); } finally { if (KS.offen) KS.zu(); await T.bilder(3); KS.probe = null; LEUTE.still = still0; K = null; UI.length = 0; sperre = 0; T.neu(30); }
   aus.ok = !fehl.length; aus.zahl = fehl.length; aus.fehl = fehl.slice(0, 400); return aus; }""")
+# LD: gemalte Landschaften (js/08t_land*.js). Laden, Rückfall bei fehlender Datei, kein Umspringen, Raster unverändert, Türen, Licht, Zeiten
+ABSCHNITTE['LD'] = ("Gemalte Landschaften", r"""async () => {
+  const aus = {}, fehl = [], soll = (n, w) => { if (!w) fehl.push(n); }, still0 = LEUTE.still; LEUTE.still = true; T.neu(20); let zahl = 0;
+  const lesen = (c) => c.getContext('2d').getImageData(0, 0, c.width, c.height).data, summe = (c) => { const d = lesen(c); let h = 7; for (let i = 0; i < d.length; i += 52) h = (Math.imul(h, 31) + d[i] + d[i + 1] * 3) | 0; return h; }, warte = (ms) => new Promise(r => setTimeout(r, ms));
+  const rein = (id) => { const k = KARTEN[id], t = (k.tore || [])[0] || [5, 5]; ladeKarte(id, Math.min(k.w - 2, Math.max(1, t[0])), Math.min(k.h - 2, Math.max(1, t[1])), 0); W.fade = 0; return k; };
+  // Alles, was zum Spiel gehört und nicht zum Aussehen
+  const raster = (k) => JSON.stringify([k.w, k.h, k.titel, k.z, k.tore, k.figuren, k.items, k.extras, k.briefe, k.schilder, k.taten, k.marken, k.schmuckdicht, k.kahl]);
+  try {
+    // 1. Geladen, vollständig, und nur die Karten, die gemeint sind
+    await LANDBILD.bereit(); for (const L of Object.values(LANDBILD.laender)) {
+      soll(L.name + ' nicht geladen: ' + L.zustand, L.zustand === 'da'); for (const id of L.karten) soll(id + ' gehört nicht dazu', LANDBILD.von(KARTEN[id]) === L);
+      const da = (n) => L.bild[n] && L.bild[n].width > 4; for (const b of L.baum) for (const g of 'kmg') soll('Baum ' + b + '_' + g, da(b + '_' + g));
+      for (const n of [L.hoch, L.steine, L.riese, ...L.busch, ...L.halme, ...L.blumen, ...L.streuen, ...L.fuss, ...L.ecke, ...L.unterholz, ...Object.values(L.ding).flat()].filter(Boolean)) soll('Bild fehlt: ' + n, da(n)); for (const n of ['gras', 'gras2', 'weg', 'platz', 'planken']) soll('Kachel fehlt: ' + n, L.kachel[L[n]]);
+    }
+    for (const id in KARTEN) { const k = KARTEN[id]; if (k.innen || k.sg || k.meerKarte || k.region === 'Unterblau') soll(id + ' darf nicht gemalt sein', !LANDBILD.von(k)); }
+    // 2. Jede Karte einmal alt, einmal gemalt: Das Raster bleibt, der Boden ist anders und gleich groß, die Zeiten stimmen
+    aus.bau = {}; let bildMax = 0; for (const L of Object.values(LANDBILD.laender)) for (const id of L.karten) {
+      const k = KARTEN[id]; zahl++; L.zustand = 'laedt'; rein(id); const vor = raster(k), alt = summe(kartenTeile(k).boden[0]); soll(id + ' schon gemalt', k.gemalt === false); L.zustand = 'da'; rein(id); soll(id + ' ist nicht gemalt', k.gemalt === true); bodenFrei(k);
+      const a = performance.now(), t = kartenTeile(k), ms = Math.round(performance.now() - a); aus.bau[id] = ms; soll(id + ' baut ' + ms + ' ms', ms < 1200); soll(id + ' Raster verändert', raster(k) === vor); soll(id + ' Boden noch alt', summe(t.boden[0]) !== alt); soll(id + ' Boden falsch groß', t.boden.every(c => c.width === k.w * K2 && c.height === k.h * K2));
+      const d = lesen(t.boden[0]); let loch = 0; for (let i = 3; i < d.length; i += 4) if (d[i] < 255) loch++; soll(id + ' Löcher im Boden: ' + loch, !loch); const nochmal = summe(t.boden[0]); bodenFrei(k); soll(id + ' sieht jedes Mal anders aus', summe(kartenTeile(k).boden[0]) === nochmal);
+      // Ein Bild in iPad-Größe, 1180 Punkte breit. Der Rechner prüft nebenbei anderes, darum zählt das ruhigste Drittel
+      const c = document.createElement('canvas'); c.width = 1180; c.height = 787; const X = c.getContext('2d', { willReadFrequently: true }), Z = []; X.imageSmoothingEnabled = false; X.setTransform(2.458, 0, 0, 2.458, 0, 0); for (let i = 0; i < 30; i++) { const b = performance.now(); zeichneKarte(X, k, 64, 48, 480, 320, i * 4, [], i % 2, null); X.getImageData(0, 0, 1, 1); Z.push(performance.now() - b); } Z.sort((a, b) => a - b); bildMax = Math.max(bildMax, Z[9]);
+      // 3. Türen und Füße: Jedes Haus steht unten auf seinem Feld, seine gemalte Tür genau über dem Türfeld, und darin ist kein Loch
+      if ((L.haus || {})[id]) { const H = LANDBILD.haeuser(k, L); soll(id + ' Häuser ohne Bild: ' + H.filter(h => !h.b).map(h => h.ziel), H.every(h => h.b)); soll(id + ' Plan nennt Häuser, die es nicht gibt', Object.keys(L.haus[id]).every(z => H.some(h => h.ziel === z)));
+        for (const h of H) { const o = t.dinge.find(q => q.haus && q.haus.ziel === h.ziel); if (!o) { soll(id + ' ' + h.ziel + ' steht nicht da', false); continue; } const n = Object.keys(L.bild).find(q => L.bild[q] === h.b), mitte = o.x + ((L.tuer || {})[n] || h.b.width >> 1), c = h.b.getContext('2d').getImageData(mitte - o.x - 7, h.b.height - 26, 14, 24).data; let voll = 0; for (let i = 3; i < c.length; i += 4) if (c[i]) voll++;
+          soll(id + ' ' + h.ziel + ' Tür ' + (mitte - h.tx * K2 - 16) + ' daneben', mitte === h.tx * K2 + 16); soll(id + ' ' + h.ziel + ' Fuß', o.t + o.b.height === (h.ty + 1) * K2); soll(id + ' ' + h.ziel + ' Loch in der Tür', voll > c.length / 4 * 0.9); } }
+    }
+    aus.bild = +bildMax.toFixed(1); soll('Einzelbild ' + aus.bild + ' ms', bildMax < 12);
+    // 4. Fenster: nachts hell, am Tag matt
+    { const k = rein('wurzelheim'), o = kartenTeile(k).dinge.find(q => q.haus && q.haus.ziel === 'haus_spieler'), [lx, ly] = o.b.licht[0], hell = (dunkel) => { const c = document.createElement('canvas'); c.width = 480; c.height = 320; const X = c.getContext('2d'); zeichneKarte(X, k, o.x - 60, o.t - 20, 480, 320, 0, [], dunkel, null); const f = (x, y) => { const d = X.getImageData(x, y, 3, 3).data; return (d[0] + d[1]) / 2; }; return [f(60 + lx - 5, 20 + ly - 5), f(60 + lx + 40, 20 + ly + 60)]; }; const tag = hell(0), nacht = hell(1); aus.fenster = [tag[0], nacht[0]]; soll('Fenster nachts dunkel ' + nacht, nacht[0] > 215 && nacht[0] > nacht[1] + 100); soll('Fenster am Tag zu grell ' + tag, tag[0] < nacht[0]); }
+    // 5. Fehlt die Datei, gilt die alte Zeichnung, ohne Fehler und ohne langes Schwarz. Beim nächsten Betreten klappt es wieder
+    { const L = LANDBILD.laender.gruenwirr, name = L.name, k = KARTEN.farnpfad; L.name = 'gibt_es_nicht'; L.zustand = 'fern'; const a = performance.now(); rein('farnpfad'); soll('wartet beim Start nicht', LANDBILD.wartet()); while (LANDBILD.wartet() && performance.now() - a < 6000) { await T.bilder(1); await warte(10); } const ms = performance.now() - a; soll('zu lange dunkel: ' + ms, ms < LAND_WARTEN.start + 400); L.name = name;
+      soll('nicht als fehlend erkannt ' + L.zustand, L.zustand === 'fehlt'); soll('ohne Datei gemalt', k.gemalt === false); await T.bilder(20); soll('ohne Datei kein Bild', kartenTeile(k).boden.length > 0 && !T.fehler.length); const vorher = W.s.y; await T.taste('down', 12); soll('ohne Datei steht das Spiel', W.s.y !== vorher || W.s.dir === 0);
+      rein('farnpfad'); while (LANDBILD.wartet()) { await T.bilder(1); await warte(10); } soll('zweiter Versuch', L.zustand === 'da' && k.gemalt === true); }
+    // 6. Kommt die Datei zu spät, bleibt das Bild, wie es ist, bis man die Karte neu betritt. Beim Kartenwechsel bleibt nur die Blende zu, und nie länger als erlaubt
+    { const L = LANDBILD.laender.gruenwirr, z = Object.assign({}, LAND_WARTEN); try { LAND_WARTEN.start = 120; LAND_WARTEN.wechsel = 200; L.zustand = 'laedt'; const k = rein('farnpfad'); await warte(150); await T.bilder(2); soll('Zeit um, wartet noch', !LANDBILD.wartet() && k.gemalt === false); const b = summe(kartenTeile(k).boden[0]); L.zustand = 'da'; await T.bilder(20); soll('springt mitten im Blick um', k.gemalt === false && summe(kartenTeile(k).boden[0]) === b);
+      L.zustand = 'laedt'; const t = k.tore.find(q => q[2] === 'wurzelheim'); starteWechsel(t[2], t[3], t[4], t[5]); const a = performance.now(); let zu = 0; while (W.karte === k && performance.now() - a < 4000) { await T.bilder(1); await warte(8); zu++; } soll('Wechsel wartet nicht: ' + (performance.now() - a), performance.now() - a >= 190); soll('Wechsel hängt', W.karte.id === 'wurzelheim' && performance.now() - a < 1200); soll('zweimal gewartet', !LANDBILD.wartet()); await T.bilder(40); L.zustand = 'da'; soll('nach dem Warten steht das Spiel', !W.wechsel && KARTEN.wurzelheim.gemalt === false);
+      starteWechsel('farnpfad', 8, 3, 0); await T.bilder(60); soll('nach dem Wechsel nicht gemalt', W.karte.id === 'farnpfad' && W.karte.gemalt === true); } finally { Object.assign(LAND_WARTEN, z); L.zustand = 'da'; } }
+    // 7. Andere Karten bleiben, wie sie waren, und der Speicher räumt auf
+    { const fremd = Object.values(KARTEN).find(k => !k.innen && !LANDBILD.von(k) && k.w * k.h < 700); rein(fremd.id); kartenTeile(fremd); soll(fremd.id + ' wurde gemalt', !fremd.gemalt); for (const L of Object.values(LANDBILD.laender)) for (const id of L.karten) rein(id); const voll = Object.values(KARTEN).filter(k => k.teile && !k.innen && k !== W.karte).reduce((n, k) => n + bildFelder(k), 0); soll('Speicher wächst: ' + voll, voll <= FELDER_MAX); }
+    // 8. Kampfplatz: gemalt in der Landschaft, sonst der alte
+    { rein('farnpfad'); const a = kampfHintergrund(false); W.karte.gemalt = false; const b = kampfHintergrund(false); W.karte.gemalt = true; soll('Kampfplatz', a !== b && a.width === 480 && a.height === b.height); }
+  } catch (e) { fehl.push('ABBRUCH ' + String(e && e.stack || e).slice(0, 300)); } finally { for (const L of Object.values(LANDBILD.laender)) L.zustand = 'da'; LEUTE.still = still0; T.neu(20); }
+  aus.karten = zahl; aus.ok = !fehl.length; aus.fehl = fehl.slice(0, 14); return aus; }""")
+
 async def main():
     wahl = [a for a in sys.argv[1:] if a in ABSCHNITTE] or list(ABSCHNITTE)
     async with async_playwright() as p:
