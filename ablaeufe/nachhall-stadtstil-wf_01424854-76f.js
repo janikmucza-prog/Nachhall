@@ -1,0 +1,33 @@
+export const meta = {
+  name: 'nachhall-stadtstil',
+  description: 'Vier unverwechselbare, weiche Stadtstile gestalten, nebeneinander prüfen, nachbessern',
+  phases: [{ title: 'Gestalten' }, { title: 'Vergleichen' }, { title: 'Verfeinern' }],
+}
+const S = '/tmp/claude-0/s/377240241359/scratchpad'
+const LAENDER = [
+  { r: 'heide', stadt: 'grosswinden', name: 'Großwinden', dorf: 'Strohweiler', basis: 'js/08h_land_bild_a.js' },
+  { r: 'frost', stadt: 'hohenfrost', name: 'Hohenfrost', dorf: 'Daunendorf', basis: 'js/08h_land_bild_a.js' },
+  { r: 'sand', stadt: 'tausendtor', name: 'Tausendtor', dorf: 'Siebenbrunn', basis: 'js/08h_land_bild_b.js' },
+  { r: 'asche', stadt: 'hammerglut', name: 'Hammerglut', dorf: 'Rußheim', basis: 'js/08h_land_bild_b.js' },
+]
+const kopf = l => `Du gestaltest für das deutsche Browser-Spiel Nachhall (/home/user/Nachhall, klassische Skripte, Canvas-Pixelkunst, kein Build) das Land mit der Stadt ${l.name}. Lies ZUERST ${S}/BAUPLAN.md vollständig; der letzte Abschnitt „NEUE VORGABE DES BESITZERS“ geht allem vor.
+Deine einzige Projektdatei: js/08h_stil_${l.r}.js (ist schon eingebunden, lädt nach ${l.basis}). Dort überschreibst du für LAND.${l.r} (Dorf und Wege) und LAND.${l.r}stadt (Stadt) die Eigenschaften haus, feld, baum, nieder, ding, STREU usw. und ergänzt per Umhüllung von EXTRA_BILD-Einträgen Stadtmöbel, die nur bei bioVon(W.karte) deines Landes anders aussehen (springbrunnen, marktbude, stadtlaterne, parkbank, blumenkuebel, wegweiser, denkmal, uhrturm; js/08h_stadt_bild.js wird gleichzeitig von einem anderen Helfer bearbeitet, nur lesen). Achte auf Zwischenspeicher (stoff-Schlüssel mit Landkürzel). Alles in einem { }-Block kapseln, damit keine Namen kollidieren. Kein git. Andere Dateien nicht ändern.
+Technik: haus(w, h, T, art, seed) liefert ein Canvas w x h (w = Breite in Feldern mal 32 plus 24), T = Türmitte in Pixeln, Tür unten; Eigenschaften fensterlicht und rauch wie in ${l.basis} beschrieben. art: '', 'rast', 'kram', 'halle' (schildchen verwenden). Breiten 4 bis 10, R-Reihen 2 bis 5. Transparente Ränder sind erlaubt, also freie Umrisse. Kollision ist der ganze Block, darum soll der Fuß des Hauses den Block gut füllen.
+Rechenzeit: ein Hausbild unter etwa 40 ms.`
+const probe = l => `Probebild: schreibe ${S}/entwurf/${l.stadt}.js, das eine Karte als reine Daten enthält (module.exports = { z: [...Zeilen], deko: [...], tore: [...] }) und den im Bauplan beschriebenen EIGENEN Grundriss der Stadt umsetzt (46 bis 56 breit, 38 bis 46 hoch, mindestens 14 Häuser verschiedener Größe, Hauptplatz, Viertel, Wasser oder Lava, Möbel, Höhenkanten L, Bäume, kein Schachbrett, keine zwei parallelen Hauptstraßen). Das wird die Grundlage der echten Stadtkarte. Ebenso ${S}/entwurf/${l.stadt}_dorf.js für ${l.dorf} (32 bis 40 breit). Rendern mit einem eigenen Skript nach dem Muster ${S}/vorschau/stadt.js (dieses Skript nicht verändern) nach ${S}/entwurf/${l.stadt}.png und _dorf.png in voller Größe (32 Pixel je Feld). Jede Runde das Bild mit Read ansehen, auch einen Ausschnitt in Spielgröße (480 x 320 Pixel, zweifach vergrößert), und hart urteilen: Ist jede Form weich? Gibt es irgendwo ein Fensterraster, ein Lineal, schwarze Umrisse? Sieht man in einer Sekunde, wo man ist?`
+phase('Gestalten')
+const erst = await parallel(LAENDER.map(l => () => agent(`${kopf(l)}
+${probe(l)}
+Arbeite in mindestens vier Runden: erst die Bauformen einzeln auf einer Tafel (mindestens sechs wirklich verschiedene Wohnbauten, dazu Rasthaus, Laden, Halle und Dorfhäuser), dann Boden, dann Möbel, dann die ganze Stadt. Letzte Nachricht: kurzer Bericht, Bauformen und ihre Auswahl nach Breite/Höhe/seed, Pfade der Bilder.`, { label: 'stil ' + l.name, phase: 'Gestalten' })))
+phase('Vergleichen')
+const URTEIL = { type: 'object', required: ['laender', 'gesamt'], properties: { gesamt: { type: 'string' }, laender: { type: 'array', items: { type: 'object', required: ['land', 'note', 'maengel', 'auftrag'], properties: { land: { type: 'string', enum: ['heide', 'frost', 'sand', 'asche'] }, note: { type: 'integer', description: '1 bis 10' }, maengel: { type: 'array', items: { type: 'string' } }, auftrag: { type: 'string', description: 'konkrete Änderungen, wichtigste zuerst' } } } } } }
+const urteil = await agent(`Du bist ein strenger Artdirector. Ein Spielbesitzer hat vier Stadtansichten abgelehnt: „Die Städte sehen ja gar nicht unterschiedlich aus, soll ja schon divers sein und die Region einen anderen Flair haben mit passenden Gebäuden zum Biotop, und das Ganze soll auch etwas weicher und runder aussehen in den Texturen.“ Die abgelehnten Bilder: ${S}/vorschau/heidestadt.png, froststadt.png, sandstadt.png, aschestadt.png. Die Zielvorgabe steht am Ende von ${S}/BAUPLAN.md.
+Neue Entwürfe: ${LAENDER.map(l => `${S}/entwurf/${l.stadt}.png und ${S}/entwurf/${l.stadt}_dorf.png (${l.r})`).join('; ')}. Sieh dir ALLE Bilder mit Read an, dazu je Stadt zwei Ausschnitte in Spielgröße (mit Python PIL oder node/Playwright ausschneiden, 480x320, nach ${S}/entwurf/pruefung/). Mache außerdem aus jedem Stadtbild eine Graustufenfassung und vergleiche, ob die Städte auch ohne Farbe verschieden sind. Beurteile: Verschiedenheit der Bauformen und Grundrisse, Bezug zum Biotop, Weichheit und Rundung der Texturen, Lesbarkeit (Wege, Türen, was ist begehbar), Lebendigkeit, leere Flächen, Baumreihen am Rand. Keine Datei im Projekt ändern. Sei konkret (Ort im Bild, was stattdessen).`, { label: 'Bildvergleich', phase: 'Vergleichen', schema: URTEIL })
+log('Noten: ' + ((urteil && urteil.laender) || []).map(u => u.land + ' ' + u.note).join(', '))
+phase('Verfeinern')
+const zweit = await parallel(LAENDER.map((l, i) => () => { const u = ((urteil && urteil.laender) || []).find(q => q.land === l.r) || {}; return agent(`${kopf(l)}
+Der erste Entwurf steht schon in deiner Datei und unter ${S}/entwurf/${l.stadt}.js/.png. Bericht des Vorgängers: ${String(erst[i]).slice(0, 5000)}
+Urteil des Artdirectors (Note ${u.note} von 10): ${JSON.stringify({ gesamt: urteil && urteil.gesamt, maengel: u.maengel, auftrag: u.auftrag })}
+Setze das um, wichtigste Punkte zuerst, und verfeinere danach selbst weiter, bis du eine 9 geben würdest. ${probe(l)}
+Zum Schluss: node --check, die Seite lädt ohne Fehler, Bilder neu gerendert, Nachtansicht geprüft (fensterlicht). Letzte Nachricht: kurzer Bericht für den Kartenbauer: Bauformen und Auswahl nach Breite/Höhe/seed, Möbel, Regeln für schöne Karten in diesem Land.`, { label: 'verfeinern ' + l.name, phase: 'Verfeinern' }) }))
+return { urteil, berichte: LAENDER.map((l, i) => ({ land: l.r, bericht: zweit[i] || erst[i] })) }
