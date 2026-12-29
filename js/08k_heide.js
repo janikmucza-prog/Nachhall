@@ -61,15 +61,15 @@ const GW_TAG = {
 };
 // Leute, die erst später dazukommen, und die Kapelle
 const GW_SPAETER = [
-  { id: 'gw_dost', karte: 'grosswinden', look: 'gw_dost', name: 'Schlafloser Herr Dost', text: ['Wenn die Mühlen knarren, kann ich nicht schlafen. Wenn sie nicht knarren, horche ich.', 'Nachts sind wir zu dritt: Lutz, der Mond und ich. Der Mond sagt am wenigsten.'] },
-  { id: 'gw_ludger', karte: 'grosswinden', look: 'gw_ludger', name: 'Onkel Ludger mit Koffer', ab: () => fl('gw_ruf'), text: ['Bertram hatte mich zum Kaffee eingeladen. Dann war der Weg weg. Ich bin trotzdem jeden Sonntag los und jedes Mal wieder bei mir zu Hause angekommen.', 'Heute winkt mir eine ganze Mühle zu. Da packt man. Er hat nichts gesagt, als ich kam. Er hat nur eine Tasse mehr hingestellt.'] },
-  { id: 'sw_knecht', karte: 'strohweiler', look: 'handwerker', name: 'Knecht, zu Hause', ab: () => SP.flags.q_sw_dienstag === 2, text: ['Zzz... diesmal wirklich nur fünf Minuten... zzz... sie kann mich von der Tür aus sehen...'] },
+  { id: 'gw_dost', karte: 'grosswinden', look: 'gw_dost', name: 'Herr Dost', text: ['Wenn die Mühlen knarren, kann ich nicht schlafen. Wenn sie nicht knarren, horche ich.', 'Nachts sind wir zu dritt: Lutz, der Mond und ich. Der Mond sagt am wenigsten.'] },
+  { id: 'gw_ludger', karte: 'grosswinden', look: 'gw_ludger', name: 'Onkel Ludger', ab: () => fl('gw_ruf'), text: ['Bertram hatte mich zum Kaffee eingeladen. Dann war der Weg weg. Ich bin trotzdem jeden Sonntag los und jedes Mal wieder bei mir zu Hause angekommen.', 'Heute winkt mir eine ganze Mühle zu. Da packt man. Er hat nichts gesagt, als ich kam. Er hat nur eine Tasse mehr hingestellt.'] },
+  { id: 'sw_knecht', karte: 'strohweiler', look: 'handwerker', name: 'Knecht', ab: () => SP.flags.q_sw_dienstag === 2, text: ['Zzz... diesmal wirklich nur fünf Minuten... zzz... sie kann mich von der Tür aus sehen...'] },
 ];
 const GW_BAND = [
-  { id: 'gw_k_fidelius', x: 28, y: 30, dir: 1, look: 'hi_fidelius', name: 'Fidelius Bass', fn: 'gwKonzert' },
-  { id: 'gw_k_bertram', x: 25, y: 28, dir: 0, look: 'hi_bertram', name: 'Bertram Krume, Trompete', fn: 'gwKonzert' },
-  { id: 'gw_k_eichbert', x: 29, y: 29, dir: 0, look: 'hi_eichbert', name: 'Eichbert Reif, Pauke', fn: 'gwKonzert' },
-  { id: 'gw_k_thekla', x: 26, y: 29, dir: 0, look: 'hi_thekla', name: 'Thekla Zirkel, Dreieck', fn: 'gwKonzert' },
+  { id: 'gw_k_fidelius', x: 28, y: 30, dir: 1, look: 'hi_fidelius', name: 'Fidelius', fn: 'gwKonzert' },
+  { id: 'gw_k_bertram', x: 25, y: 28, dir: 0, look: 'hi_bertram', name: 'Bertram', fn: 'gwKonzert' },
+  { id: 'gw_k_eichbert', x: 29, y: 29, dir: 0, look: 'hi_eichbert', name: 'Eichbert', fn: 'gwKonzert' },
+  { id: 'gw_k_thekla', x: 26, y: 29, dir: 0, look: 'hi_thekla', name: 'Thekla', fn: 'gwKonzert' },
 ];
 const GW_DRAUSSEN = { gw_haus_k: ['gw_fidelius', 'Am Notenständer hängt ein Zettel: „Bin am Springbrunnen. Einatmen nicht vergessen.“'], gw_haus_e: ['gw_bertram', 'Auf dem Teig liegt ein Zettel: „Bin spielen. Geh ruhig schon mal auf.“'], gw_haus_m: ['gw_eichbert', 'An der Wand steht mit Kreide: „Esstisch und ich sind beim Konzert.“'], gw_haus_d: ['gw_thekla', 'An der Tafel steht: „Heute Abend Musik. Alle dürfen sitzen bleiben.“'] };
 
@@ -150,8 +150,8 @@ function gwVormalen() {
 // ---------- Ansehen: jedes Ding, vor dem man stehen kann ----------
 const GW_DING = {
   grosswinden: [
-    ['uhr', '20-22,9'], ['kuebel', '25,10 29,10 24,22 30,22 34,27'], ['bank1', '22,12'], ['bank2', '31,12'], ['bank3', '31,31'], ['bank4', '40,14'], ['bank5', '12,40'], ['garbe', '27,13'], ['weide', '44-46,12 45,13'], ['gaense', '44,13'],
-    ['apfel', '11,15 16,15 10,16'], ['pflaume', '53,15'], ['bienen', '13-14,15 12,16 15,16'], ['katze', '19,15'], ['linde', '21-23,15'], ['linde2', '31-33,15'], ['brotwagen', '29-30,25'], ['beet', '39-40,26'], ['huehner', '6-7,28'], ['brunnen', '26-28,28'],
+    ['uhr', '20-22,9'], ['kuebel', '25,10 29,10 24,22 30,22 34,27'], ['bank1', '24,14'], ['bank2', '30,14'], ['bank3', '31,31'], ['bank4', '40,14'], ['bank5', '12,40'], ['garbe', '27,13'], ['weide', '44-46,12 45,13'], ['gaense', '44,13'],
+    ['apfel', '11,15 17,15 10,16'], ['pflaume', '53,15'], ['bienen', '13-14,15 12,16 15,16'], ['katze', '19,15'], ['linde', '21-23,15'], ['linde2', '31-33,15'], ['brotwagen', '29-30,25'], ['beet', '39-40,26'], ['huehner', '6-7,28'], ['brunnen', '26-28,28'],
     ['gemuese', '30-31,28'], ['tauben', '22-23,31 30-31,40'], ['obst', '25-26,31'], ['kruege', '28-29,33'], ['steine', '14,34'], ['waesche', '14-16,36'], ['kraeuter', '14-15,38'], ['saecke', '18,38'], ['faesser', '29,38'], ['heu', '38-40,38'], ['scheuche', '3-7,39 7,40'],
     ['wegweiser_n', '20,3'], ['wegweiser_s', '23,40'], ['hecke', '8,41 10-11,41 13-20,41 22-23,41 27,41 29,41 32,41'],
   ],
@@ -165,7 +165,7 @@ const GW_TEXT = {
   bienen: 'fn:gwBienen', katze: 'Die Katze liegt in der Sonne. Die Sonne ist längst weitergewandert. Das sieht die Katze nicht ein.', linde: 'Die Linde summt. Man muss nur das Ohr anlegen. Danach hat man ein Blatt im Ohr.', linde2: 'In der Rinde sind zwei Buchstaben und ein Herz. Der eine Buchstabe ist zugewachsen. Das Herz nicht.',
   brotwagen: 'Brot vom Vormittag. Die Kruste knackt leise vor sich hin. Wenn du dich vorbeugst, hört sie auf.', beet: 'Ein Beet. Du lobst eine Blume, nur so im Vorbeigehen. Die daneben stellt sich sofort gerader hin.', huehner: 'Drei Hühner scharren im Kreis. Das vierte ist Vorarbeiter.', brunnen: 'fn:gwBrunnen', gemuese: 'Kohl, Lauch und Rettich. Der Rettich ist im Angebot. Er weiß es und wirkt bedrückt.',
   tauben: 'Tauben. Eine sieht dich an, als hättest DU den Brief vergessen.', obst: 'Obst in Reih und Glied. Jeder Apfel zeigt mit der schönen Seite nach vorn. Seit Jahren. Es könnte ja jemand kommen.', kruege: 'Krüge unter einem Schirm. „Handgemacht“ steht dran. „Von der linken Hand“ steht am schiefen.', steine: 'Zwei alte Mühlsteine. In den oberen ist ein Damebrett geritzt. Weiß ist am Zug. Seit Längerem.',
-  waesche: 'Ein Hemd auf der Leine winkt. Du winkst zurück. Man weiß ja nie.', kraeuter: 'Kräuter und Blumen in einem runden Beet. Eins duftet nach Zitrone, eins nach Regen. Das dritte schweigt.', saecke: 'Mehlsäcke für auswärts. Ganz oben liegt ein Lieferschein. Das Feld „Ort“ ist dreimal durchgestrichen.', faesser: 'Fässer von Eichbert Reif. Auf dem Deckel steht: „Unbewohnt.“',
+  waesche: 'Ein Hemd auf der Leine winkt. Du winkst zurück. Man weiß ja nie.', kraeuter: 'Kräuter und Blumen in einem runden Beet. Eins duftet nach Zitrone, eins nach Regen. Das dritte schweigt.', saecke: 'Mehlsäcke für auswärts. Ganz oben liegt ein Lieferschein. Das Feld „Ort“ ist dreimal durchgestrichen.', faesser: 'Fässer von Eichbert. Auf dem Deckel steht: „Unbewohnt.“',
   heu: 'Im Heu kichert es. Du hörst es ganz deutlich nicht.', scheuche: 'fn:gwScheuche', wegweiser_n: 'NACH OBEN: Alter Kanal. GROSSWINDEN: hier. Unter „hier“ hat jemand drei Striche gemacht. Der letzte hat das Brett durchbohrt.',
   wegweiser_s: ['UNTEN: Mohnfelder und Strohweiler. OBEN: Markt, Rathaus, Drehmühle. RECHTS über den Bach: Museum und Kaufhaus Allerlei.', 'LINKS: Riesenmühle. Hebel rechts neben der Tür. Nur ziehen, wenn man etwas zu sagen hat.'], hecke: 'Eine niedrige Hecke. Dahinter Dächer, dahinter Felder, dahinter lange nichts.',
   // Strohweiler
@@ -211,7 +211,7 @@ Object.assign(EREIGNIS, {
   // ---------- Windkapelle ----------
   async gwInstrument(f) {
     const T = GW_TEILE[f.id]; if (!T) return; await rede(T[1], f.name); SP.flags[T[0]] = 1; f.fn = f.altesFn; await klaenge(T[2], T[3], T[4], 9);
-    const n = ['gw_trompete', 'gw_pauke', 'gw_dreieck'].filter(q => fl(q)).length; await sag(n === 3 ? 'Alle drei machen mit. Sag Fidelius Bass im Probenhaus Bescheid.' : T[5] + ' ist dabei. Es fehlt noch: ' + gwFehlt() + '.');
+    const n = ['gw_trompete', 'gw_pauke', 'gw_dreieck'].filter(q => fl(q)).length; await sag(n === 3 ? 'Alle drei machen mit. Sag Fidelius im Probenhaus Bescheid.' : T[5] + ' ist dabei. Es fehlt noch: ' + gwFehlt() + '.');
   },
   // Wie bei Lumi in der Glaswüste: auf den Abend kann man zusammen warten
   async gwFidelius(f) {
@@ -239,7 +239,7 @@ Object.assign(EREIGNIS, {
     if (ab) return sag('Du lässt los. Die Flügel pendeln aus. Das heißt in Mühlensprache: „Ach, nichts.“');
     const [a, b, c] = Z.fest; if (a === 0 && b === 1 && c === 3) {
       SP.flags.gw_ruf = 1; await klaenge([60, 64, 67, 72, 76], 0.6, 'triangle', 11); await sag('Achtung. Freude. Offene Arme. Das Knarren läuft durch die ganze Stadt, von Dach zu Dach.'); ruettle(26, 0.02); await sag('Eine Mühle nach der anderen stellt ihre Flügel schräg. Unten auf dem Markt bleiben die Leute stehen.');
-      await pause(30); await sag('Dann ist es still. Weit draußen, hinter den Feldern, blinkt etwas zurück. Einmal.'); gib('lichtsplitter', 1); await sag('Aus dem Spalt am Hebel rollt ein Lichtsplitter. Der hat wohl gewartet, bis jemand etwas zu sagen hat.'); gwDinge(W.karte); return gwLeute(W.karte, false);
+      await pause(30); await sag('Dann ist es still. Weit draußen, hinter den Feldern, blinkt etwas zurück. Einmal.'); gib('lichtsplitter', 1); await sag('Aus dem Spalt am Hebel rollt ein Lichtkiesel. Der hat wohl gewartet, bis jemand etwas zu sagen hat.'); gwDinge(W.karte); return gwLeute(W.karte, false);
     }
     if (a === 0 && b === 2) return sag('Achtung. Trauer. Überall in der Stadt nehmen die Leute den Hut ab. Jemand stellt dir eine Suppe hin. Du sagst, es war ein Versehen. Die Suppe darfst du behalten.');
     if (a === 0 && b === 0 && c === 0) return sag('Achtung. Achtung. Achtung. In drei Häusern gehen die Fenster auf. „WAS denn?“');
@@ -291,18 +291,18 @@ Object.assign(EREIGNIS, {
 
 // ---------- Aufgaben ----------
 AUFGABEN.push(
-  { id: 'gw_post', name: 'Empfänger unbekannt', geber: ['gw_haus_f', 'gw_gurdrun'], ab: () => true, bild: 'gwbrief', wort: 'Ein Brief mit rotem Stempel: „Ort unbekannt.“ Er hat Eselsohren und wirkt trotzdem stolz, weil er gereist ist.', dinge: [['grosswinden', 47, 6], ['grosswinden', 3, 29], ['grosswinden', 33, 42]],
+  { id: 'gw_post', name: 'Unzustellbar', geber: ['gw_haus_f', 'gw_gurdrun'], ab: () => true, bild: 'gwbrief', wort: 'Ein Brief mit rotem Stempel: „Ort unbekannt.“ Er hat Eselsohren und wirkt trotzdem stolz, weil er gereist ist.', dinge: [['grosswinden', 47, 6], ['grosswinden', 3, 29], ['grosswinden', 33, 42]],
     start: ['Jeden Morgen schicke ich hundert Briefe hinaus. Jeden Abend kommen sie zurück: „Ort unbekannt.“', 'Heute sind es nur siebenundneunzig. Entweder sind drei angekommen, oder der Wind hat sie. Ich tippe auf den Wind.', 'Er lässt sie immer am Rand der Stadt fallen. Oben rechts, ganz links und unten am Kanal. Suchst du sie mir?'],
     text: 'Finde drei verwehte Briefe am Rand von Großwinden: oben rechts hinter dem Teich, ganz links und unten am Kanal.',
     ende: ['Alle drei! Warte. Der hier ist gar nicht von mir. Fremde Schrift. Fremde Marke.', '„An alle in Großwinden, falls es euch gibt. Uns gibt es auch. Viele Grüße.“ Kein Absender.', 'Das ist der erste Brief seit... Entschuldige. Es zieht hier. Es zieht hier immer so in den Augen.'], lohn: [['silbersiegel', 3]], geld: 400 },
-  { id: 'gw_honig', name: 'Ein Glas für Imme', geber: ['gw_haus_g', 'gw_melisse'], an: ['halle1', 'imme'], ab: () => fl('zeichen1'), ort: () => 'halle1', fertig: () => true,
-    start: ['Du kennst Imme? Meine Nichte, die in Blätterdach die Halle hütet? Zu jedem Geburtstag schicke ich ihr ein Glas Honig.', 'Elf Gläser sind zurückgekommen. Dieses hier geht nicht mit der Post. Dieses geht mit dir.'], text: 'Bring das Glas Honig zu Hüterin Imme in die Halle von Blätterdach.',
+  { id: 'gw_honig', name: 'Ein Glas für Imme', geber: ['gw_haus_g', 'gw_melisse'], an: ['halle1', 'imme'], ab: () => fl('zeichen1'), ort: () => 'halle1', bote: 1, fertig: () => true,
+    start: ['Du kennst Imme? Meine Nichte, die in Blätterdach die Halle hütet? Zu jedem Geburtstag schicke ich ihr ein Glas Honig.', 'Elf Gläser sind zurückgekommen. Dieses hier geht nicht mit der Post. Dieses geht mit dir.'], text: 'Bring das Glas Honig zu Hüterin Imme in ihre Halle in Blätterdach.',
     ende: ['Honig? Von Tante Melisse? ...Ich dachte, ich hätte sie mir ausgedacht. Damit wenigstens einer an meinen Geburtstag denkt.', 'Heide, Linde, ein bisschen Rauch. So hat ihre Küche gerochen. Das denkt man sich nicht aus.', 'Sag ihr, ich komme. Und sag ihr, ich bin gewachsen. Sonst näht sie mir wieder die Schürze mit den Enten.'], lohn: [['goldsiegel', 1], ['kraeutersud', 2]], geld: 500 },
-  { id: 'gw_kapelle', name: 'Drei Stimmen fehlen', geber: ['gw_haus_k', 'gw_fidelius'], ab: () => true, ort: () => 'grosswinden', fertig: () => fl('gw_trompete') && fl('gw_pauke') && fl('gw_dreieck'),
+  { id: 'gw_kapelle', name: 'Fehlende Stimmen', geber: ['gw_haus_k', 'gw_fidelius'], ab: () => true, ort: () => 'grosswinden', fertig: () => fl('gw_trompete') && fl('gw_pauke') && fl('gw_dreieck'),
     start: ['Und eins, und zwei, und... nein. Hörst du das? Da fehlen drei Stimmen. Man hört ganz deutlich, wie sie nicht spielen.', 'Bertram, Eichbert und Thekla haben ihre Instrumente noch. Sie benutzen sie nur für ANDERE Sachen.', 'Sag ihnen, dass jemand zuhört. Das glauben sie mir nicht mehr. Dir vielleicht.'],
-    text: () => fl('gw_trompete') && fl('gw_pauke') && fl('gw_dreieck') ? 'Alle drei machen mit. Sag Fidelius Bass im Probenhaus Bescheid.' : 'Überrede die fehlenden Musiker in Großwinden. Es fehlt noch: ' + gwFehlt() + '.',
+    text: () => fl('gw_trompete') && fl('gw_pauke') && fl('gw_dreieck') ? 'Alle drei machen mit. Sag Fidelius im Probenhaus Bescheid.' : 'Überrede die fehlenden Musiker in Großwinden. Es fehlt noch: ' + gwFehlt() + '.',
     ende: ['Alle drei? Mit INSTRUMENTEN? Und du hörst zu? Dann sind wir ausverkauft.', 'Heute Abend um sieben am Springbrunnen. Und morgen. Und übermorgen. Wir haben viel nachzuspielen. Und eins, und zwei...'], lohn: [['silbersiegel', 2], ['klartee', 2]], geld: 500 },
-  { id: 'sw_dienstag', name: 'Seit Dienstag', geber: ['sw_haus_a', 'sw_halma'], an: ['mohnfelder', 'g:mohnfelderζ'], ab: () => true, ort: () => 'mohnfelder', fertig: () => true,
+  { id: 'sw_dienstag', name: 'Seit Dienstag', geber: ['sw_haus_a', 'sw_halma'], an: ['mohnfelder', 'g:mohnfelderζ'], ab: () => true, ort: () => 'mohnfelder', bote: 1, fertig: () => true,
     start: ['Fünf Minuten, hat er gesagt. Am Dienstag. Ich halte sein Essen seitdem warm. Es ist jetzt sehr warm.', 'Bringst du es ihm? Er liegt in den Mohnfeldern. Geh einfach dahin, wo es schnarcht.'], text: 'Bring das warme Essen zum schlafenden Knecht in den Mohnfeldern.',
     ende: ['Zzz... es riecht nach Klößen... zzz... Moment. Ist heute Mittwoch?', 'Sie hat es WARM gehalten? Die ganze Zeit? Dann gehe ich. Gleich. Sofort. Ich nehme nur noch den Löffel mit.', 'Hier, das lag unter meinem Kopf. Ich habe mich schon gewundert, warum der Mohn so hart ist.'], lohn: [['goldsiegel', 1], ['weckwurz', 1]], geld: 300 },
 );

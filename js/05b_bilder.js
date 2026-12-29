@@ -327,6 +327,8 @@ function bodenBild(k) {
   }
   return bilder;
 }
+// Unter einem Brief geht der Weg weiter: gemalt wird das Feld darunter. Der Boden bleibt nach dem Aufheben stehen, sonst wäre dort ein Loch im Steg
+{ const alt = bodenBild; bodenBild = function (k) { const B = (k.briefe || []).filter(b => k.z[b.y][b.x] === 'E' && '=:B'.includes(b.unter)); for (const b of B) k.z[b.y][b.x] = b.unter; try { return alt(k); } finally { for (const b of B) k.z[b.y][b.x] = 'E'; } }; }
 function halmBueschel(m, x, y, gross) {
   m.px(x, y + 1, '#6db85b'); m.px(x, y + 2, '#4a9a48');
   m.px(x + 2, y, '#78c468'); m.px(x + 2, y + 1, '#56a650'); m.px(x + 2, y + 2, '#3f8a42');
@@ -1237,9 +1239,9 @@ function kartenTeile(k) {
     const hb = hausBild(art, x1 - x0 + 1, y1 - y0 + 1, tx < 0 ? (x1 - x0) >> 1 : tx - x0, (x0 * 7 + y0 * 13) % 12, k.titel);
     d.push({ y: y1 * K2 - 1, x: x0 * K2 - 12, t: (y1 + 1) * K2 - hb.c.height, b: hb.c, fenster: hb.fenster, licht: hb.licht.map(l => [x0 * K2 - 12 + l[0], (y1 + 1) * K2 - hb.c.height + l[1], 0]), s: [(x0 + x1 + 1) * 16, (y1 + 1) * K2 + 2, (x1 - x0 + 1) * 16 + 10, 9] });
   }
-  if (alt) { k.teile = { boden: alt.boden, dinge: d }; return k.teile; }
-  const kaesten = hausKaesten(k);
+  const kaesten = hausKaesten(k);                       // Bäume vor Häusern fallen auch dann weg, wenn eine schon gezeichnete Karte neu zusammengesetzt wird (Brief aufgehoben)
   for (let i = d.length - 1; i >= 0; i--) if (d[i].baum && baumTrifftHaus(d[i].tx, d[i].ty, d[i].tiefe, kaesten)) d.splice(i, 1);
+  if (alt) { k.teile = { boden: alt.boden, dinge: d, kaesten }; return k.teile; }
   const boden = bodenBild(k);
   for (const c of boden) {
     const X = c.getContext('2d');

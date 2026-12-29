@@ -6,7 +6,7 @@
 function hallenStufe(basis) {                        // wer spaeter kommt, trifft auf staerkere Hueter
   const L = SP.team.map(k => k.lv).sort((a, b) => b - a).slice(0, 3); return Math.max(basis, Math.min(basis + 36, Math.floor(L.reduce((s, v) => s + v, 0) / Math.max(1, L.length)) - 1));
 }
-function reif(name, lv) { let nr = wesenNr(name); for (let n = 0; n < 3; n++) { const e = WESEN[nr].evo; if (!e || e.art !== 'level' || lv < e.lv) break; nr++; } return neueKreatur(nr, lv); }
+function reif(name, lv) { let nr = wesenNr(name); for (let n = 0; n < 3; n++) { const e = WESEN[nr].evo; if (!e || e.art !== 'level' || lv < e.lv) break; nr = e.zu; } return neueKreatur(nr, lv); }
 const hallenTeam = (basis, L) => { const s = hallenStufe(basis); return L.map(([n, d]) => reif(n, Math.max(2, s + d))); };
 const hatKunst = (name) => { const g = WEGKUENSTE.find(q => q.name === name); return !!g && kunstDa(g); };
 const werKann = (name) => { const g = WEGKUENSTE.find(q => q.name === name), L = SP.team.filter(q => g.kann(WESEN[q.nr])); return L.find(q => q.kp > 0) || L[0] || null; };
@@ -19,7 +19,7 @@ async function zeichenBekommen(name, flag, geld, dank) {
 async function liedZeile(z) { await rede('„' + z.vers + '“', z.wer); await sag('Eine Zeile aus dem alten Lied. Du hast ' + STIMMEN.filter(hatStimme).length + ' von 8.'); }
 // Meister lehren eine Wegkunst. Ein Zeichen vergeben sie nicht, das koennen nur die Hallen
 async function kunstGelernt(wer, lohn, dank) { const z = STIMMEN.find(q => q.wer === wer), g = WEGKUENSTE.find(q => q.lehrt === wer); SP.flags[z.flag] = 1; await klaenge([67, 72, 76, 79], 0.25, 'square', 7); await sag('Neue Wegkunst: ' + g.name + '! ' + g.lang); await sag('Dazu bekommst du ' + lohn + '.'); for (const [t, w] of dank) await rede(t, w); await liedZeile(z); }
-Object.assign(EREIGNIS, { async halleZu() { await rede(['Die Tür ist zu. Von drinnen ruft jemand:', '„Erst zu Imme in die Halle nach Blätterdach! Vorher bringe ich dir nichts bei!“'], 'Stimme hinter der Tür'); } });
+Object.assign(EREIGNIS, { async halleZu() { await rede(['Die Tür ist zu. Von drinnen ruft jemand:', '„Erst zu Imme in die Halle nach Blätterdach! Vorher bringe ich dir nichts bei!“'], 'Türstimme'); } });
 
 // ---------- Dinge, die sich bewegen oder umschalten: W.dinge wird in js/06_spiel.js mitgezeichnet ----------
 const ding2 = (x, y, bild, o) => Object.assign({ x, y, px: x * TS, py: y * TS, bild }, o);
@@ -81,7 +81,7 @@ function schiebeDing(x, y, d) {
   s.schub = 0; const a = x + DX[d], c = y + DY[d]; if (!frei(a, c) || (W.karte.tore || []).some(t => t[0] === a && t[1] === c)) { ton(40, 0.12, 'square', 0.04); return true; }
   b.x = a; b.y = c; b.gleit = 16; b.gd = d; ton(34, 0.3, 'sawtooth', 0.06); s.vx = s.x; s.vy = s.y; s.x = x; s.y = y; s.geht = 16; return true;
 }
-{ const alt = frei; frei = function (x, y) { if (W && W.dinge && W.dinge.some(d => d.fest && d.x === x && d.y === y)) return false; if (W && W.ritt && kachel(x, y) === '~') return !figurBei(x, y); return alt(x, y); }; }
+{ const alt = frei; frei = function (x, y) { if (W && W.dinge && W.dinge.some(d => d.fest && d.x === x && d.y === y)) return false; if (W && W.ritt && kachel(x, y) === '~') return !figurBei(x, y) && !rittFest(W.karte.id, x, y); return alt(x, y); }; }
 
 Object.assign(EREIGNIS, {
   async hallenHebel() { if (fl('tor_halle_kraft')) return sag('Der Hebel ist jetzt nur noch Dekoration. Er wirkt erleichtert.'); if (!(await frage('Ein Hebel. „Alles auf Anfang“ steht daran. Ziehen?'))) return; ton(44, 0.4, 'sawtooth', 0.06); W.fade = 12; hallenDinge(W.karte); W.s.x = 7; W.s.y = 9; W.s.px = 7 * TS; W.s.py = 9 * TS; await sag('Rumms. Alle Steine stehen wieder, wo sie standen. Sie tun so, als wäre nichts gewesen.'); },
@@ -142,7 +142,7 @@ Object.assign(EREIGNIS, {
     const k = W.karte, [name, lv] = k.glanz, flag = 'glanz_' + k.id; if (fl(flag)) return sag('Hier hat etwas gefunkelt. Jetzt funkelt es in deinem Gehege. Oder gleich neben dir.'); await sag('Hier glitzert etwas. Es atmet.'); if (!(await frage('Näher herangehen?'))) return; const g = neueKreatur(wesenNr(name), hallenStufe(lv)), vor = SP.team.length + SP.gehege.length; g.glanz = 1; ton(88, 0.6, 'triangle', 0.08); W.blitz = 10; await kampf([g], { wild: true, lied: 'halle' }); if (SP.team.length + SP.gehege.length > vor) { SP.flags[flag] = 1; W.karte.neu = true; await sag('Ein ' + name + ' in einer Farbe, die es eigentlich gar nicht gibt. Davon hat noch nie jemand erzählt.'); } else if (W) await sag('Es huscht zurück in seine Ecke. Aber es glitzert weiter.');
   },
   async geroellSpruch() { await rede(['„Wir haben den Stein selbst davorgerollt.“', '„Nicht, damit keiner hineinkommt. Damit uns einer fragt, warum.“'], 'In den Fels gekratzt'); await sag('Darunter ist ein Händedruck in den Stein gemalt. Eine Hand und eine Pranke.'); },
-  async stollenSpruch() { await rede(['„Schicht im Schacht. Der Letzte macht das Licht aus.“', '„Und der Erste, der wiederkommt, macht es bitte wieder an.“'], 'Schild der Bergleute'); if (!fl('stollen_licht')) { SP.flags.stollen_licht = 1; gib('lichtsplitter', 1); await sag('Daran klebt eine Grubenlampe mit einem Rest Licht. Du nimmst einen Lichtsplitter heraus.'); } },
+  async stollenSpruch() { await rede(['„Schicht im Schacht. Der Letzte macht das Licht aus.“', '„Und der Erste, der wiederkommt, macht es bitte wieder an.“'], 'Schild der Bergleute'); if (!fl('stollen_licht')) { SP.flags.stollen_licht = 1; gib('lichtsplitter', 1); await sag('Daran klebt eine Grubenlampe mit einem Rest Licht. Du nimmst einen Lichtkiesel heraus.'); } },
   async wisperSpruch() { await sag('Du legst das Ohr an die Wand. Jemand wispert. Sehr viele Jemande.'); await rede([['„Hast du den Herd ausgemacht?“', '„Welchen Herd?“'], ['„Er hört zu.“', '„Wer?“ „Na ER.“ „Oh. Hallo!“'], ['„Drei waren es, und einer hat gefragt.“', '„Und was hat er gefragt?“ „Ob es weh tut.“']][zufall(3)], 'Wispern'); },
   async gassenSpruch() { await rede(['„Lichtergasse. Hier wohnten Menschen links und Kreaturen rechts.“', '„Nach dem Streit wollte keiner als Erster umziehen. Also sind alle geblieben, bis das Wasser kam.“'], 'Straßenschild'); await sag('Jemand hat später dazugeschrieben: „Beim nächsten Mal in der Mitte.“'); },
   async gassenHaus() { await sag(['Ein Dach, unter dem jetzt Fische wohnen. Sie haben die Vorhänge behalten.', 'Im Fenster steht noch eine Tasse. Darin wohnt ein Krebs. Er winkt ab.', 'An der Tür hängt ein Zettel: „Bin gleich zurück.“ Die Tinte ist nie verlaufen.', 'Der Schornstein blubbert. Irgendjemand kocht hier noch.'][(W.s.x + W.s.y) % 4]); },
@@ -173,16 +173,43 @@ async function ratsLied() {
 }
 
 // ---------- Wegkuenste in der Welt ----------
-const RITT = {                                       // auf diesen Karten traegt das Wasser. Bei den anderen steckt ein Raetsel oder ein Tor darin
+const RITT = {                                       // auf diesen Karten traegt das Wasser, und darin schwimmt jemand. Ohne Fische: SCHWIMMT. Wo ein Raetsel im Wasser steckt, geht es erst danach: RITT_ZU
   lianenfurt: [['Schuppfin', 12, 14], ['Kneifzang', 14, 15], ['Gleitpelz', 13, 14]], flussaue: [['Schuppfin', 12, 14], ['Gründel', 12, 14], ['Gleitpelz', 13, 14]], moosgarten: [['Tupfquak', 12, 14], ['Gründel', 12, 14]], quellsee: [['Gründel', 15, 17], ['Schuppfin', 15, 17], ['Paddel', 16, 17], ['Teichkeim', 15, 17]],
   schilfsee: [['Tintling', 16, 18], ['Schlüpf', 16, 18], ['Gleitwog', 17, 18]], torfstich: [['Tupfquak', 17, 19], ['Paddel', 17, 19], ['Schlüpf', 17, 19]], stelzenried: [['Quallux', 15, 17], ['Schuppfin', 15, 17], ['Tintling', 15, 17]], fundhafen: [['Zuckaal', 35, 37], ['Krakonos', 35, 37], ['Gleitwog', 35, 37], ['Brandungar', 38, 38]],
+  altried: [['Tintling', 17, 19], ['Quallux', 17, 19], ['Moorwatz', 17, 20]], nebelinsel: [['Quallux', 18, 20], ['Moorwatz', 18, 20], ['Moorunke', 20, 20]], irrlichthain: [['Tintling', 17, 19], ['Moorwatz', 17, 19]],
+  alterkanal: [['Kneifzang', 17, 20], ['Tupfquak', 17, 20], ['Glubsch', 17, 19]],
+  schwarzersee: [['Tiefglimm', 30, 32], ['Riffast', 29, 31], ['Ködrich', 29, 31], ['Tiefenlock', 32, 33]], unterfluss: [['Riffast', 29, 31], ['Stromotter', 30, 32], ['Tiefglimm', 30, 32]], schneckenmoor: [['Ködrich', 30, 32], ['Riffast', 30, 32], ['Tiefglimm', 31, 33]], tropfstein: [['Ködrich', 27, 29], ['Riffast', 27, 29]],
+  klippenweg: [['Zuckaal', 34, 36], ['Zwack', 34, 36], ['Gleitwog', 34, 36]], gezeiten: [['Zwack', 35, 37], ['Krakonos', 35, 37], ['Walrox', 35, 37]], inselkette: [['Zuckaal', 35, 37], ['Krakonos', 35, 37], ['Haifürst', 36, 38], ['Brandungar', 38, 38]], leuchtturm: [['Zuckaal', 36, 38], ['Haifürst', 36, 38], ['Korallkron', 37, 39]],
+  wrackbucht: [['Krakonos', 35, 37], ['Haifürst', 36, 38], ['Zuckaal', 35, 37]], kritzklippe: [['Zwack', 35, 37], ['Gleitwog', 35, 37], ['Krakonos', 35, 37]], horchbucht: [['Zwack', 36, 38], ['Korallkron', 36, 38], ['Gleitwog', 36, 38]], quallenbucht: [['Quallux', 36, 38], ['Nesselkron', 37, 39], ['Zuckaal', 36, 38]], flascheninsel: [['Gleitwog', 36, 38], ['Krakonos', 36, 38]], mondbucht: [['Sandstern', 35, 37], ['Krakonos', 36, 38]],
+  sternenoase: [['Teichkeim', 37, 39], ['Fünfarm', 37, 39]],
 };
+const SCHWIMMT = ['pilzgarten', 'kristallherz', 'irrweg', 'grosswinden', 'daunendorf', 'tausendtor', 'treibwiese'];       // hier traegt das Wasser auch, aber es schwimmt niemand darin herum
+for (const id of SCHWIMMT) KARTEN[id].schwimm = true;
+// Karten, deren Raetsel man sonst einfach umschwimmen wuerde: [ab wann das Wasser traegt, was vorher kommt].
+const RITT_ZU = {
+  altried: [() => fl('ebbe_altried'), (n) => n + ' schnuppert am Wasser und setzt sich wieder hin. Unter der Oberfläche liegt etwas und wartet auf einen Ton.'],
+  alterkanal: [() => fl('hahn_nass') || fl('hahn_kanal') || fl('zeichen_heide'), (n) => n + ' schaut auf die Kurbeln und dann auf dich. Schwimmen wäre gemogelt. Findet ' + n + '.'],
+  unterfluss: [() => warIn('schwarzersee'), (n) => n + ' hält die Nase hinein und zieht sie sofort zurück. Zu wild. Lass dich erst einmal von der Strömung hinübertragen, dann kennt ihr den Weg.'],
+  schneckenmoor: [() => fl('durch_schneckenmoor') || fl('ende'), (n) => n + ' will los, aber die Schnecke war zuerst da. Lauf ihr einmal bis ans andere Ufer nach. Das gehört sich so.'],
+  gezeiten: [() => warIn('inselkette'), (n) => n + ' wartet lieber, bis das Meer weiß, ob es kommt oder geht. Die Räder wissen das.'],
+  inselkette: [() => warIn('leuchtturm'), (n) => n + ' schwimmt los, stößt mit der Nase gegen einen Splitter und kommt beleidigt zurück. Erst durch die Splitter, dann durchs Wasser.'],
+  quallenbucht: [() => fl('durch_quallenbucht') || fl('ende'), (n) => n + ' sieht die Quallen an. Die Quallen sehen ' + n + ' an. Hüpf lieber erst einmal selbst hinüber und stell euch vor.'],
+  horchbucht: [() => fl('horn_kinder') || fl('ende'), (n) => n + ' legt ein Ohr aufs Wasser und schüttelt den Kopf. Hier kommt man nur mit der eigenen Stimme weiter. Schwimmen plätschert zu sehr.'],
+  daunendorf: [() => false, (n) => 'Lauter Eisschollen. ' + n + ' tippt eine an, bekommt eine Gänsehaut und schaut dich vorwurfsvoll an.'],
+  grosswinden: [() => false, (n) => 'Hinter jeder Ecke dreht sich ein Mühlrad. ' + n + ' schaut einmal mit herum, wird blass und bleibt am Ufer.'],
+  tausendtor: [() => false, (n) => 'Das Wasser gehört zur Sanduhr. Wenn ' + n + ' hier planscht, kommt die Stadt zu spät.'],
+  treibwiese: [() => false, (n) => 'Das Wasser hier ist fest mit der Wiese verabredet und trägt nur sie. ' + n + ' nimmt es persönlich.'],
+};
+const RITT_FEST = { alterkanal: [[28, 14, 32, 15]] };                  // hier liegt ein Schiff, darum herum schwimmt man: [x, y, bis x, bis y]
+const rittFest = (id, x, y) => (RITT_FEST[id] || []).some(([a, b, c, d]) => x >= a && x <= c && y >= b && y <= d);
+const rittZu = (k) => RITT_ZU[k.id] && !RITT_ZU[k.id][0]() ? RITT_ZU[k.id][1] : null, traegt = (k) => !!(k.schwimm || RITT[k.id]) && !rittZu(k);
+const landTeil = (k, x, y) => { const da = new Set([x + ',' + y]), o = [[x, y]]; while (o.length) { const [a, b] = o.pop(); for (const [c, d] of N4) { const f = (k.z[b + d] || [])[a + c], p = (a + c) + ',' + (b + d); if (f !== undefined && !FEST.includes(f) && !da.has(p)) { da.add(p); o.push([a + c, b + d]); } } } return da; };      // alles, was zu Fuss zusammenhaengt
 const WUCHT_NICHT = ['windgrat', 'spiegelhof', 'drehhof', 'gezeiten', 'inselkette', 'unterfluss', 'echogrotte', 'archiv', 'gipfeldach'];
 let rittMit = null;
 Object.assign(EREIGNIS, {
   async ritt() {
-    const w = hatKunst('Schwimmritt') && werKann('Schwimmritt'); if (!w) return sag(kunstFehlt('Schwimmritt') || 'Das Wasser ist klar und zu tief für dich.'); const s = W.s; if (!SP.flags.ritt && !(await frage('Soll ' + wesenName(w) + ' dich über das Wasser tragen?'))) return; SP.flags.ritt = 1;
-    W.ritt = w; ton(64, 0.3, 'sine', 0.09); setTimeout(() => ton(57, 0.3, 'sine', 0.06), 120); s.vx = s.x; s.vy = s.y; s.x += DX[s.dir]; s.y += DY[s.dir]; s.geht = 16; W.spritz = 14;
+    const w = hatKunst('Schwimmritt') && werKann('Schwimmritt'); if (!w) return sag(kunstFehlt('Schwimmritt') || 'Das Wasser ist klar und zu tief für dich.'); const s = W.s, zu = rittZu(W.karte); if (zu) return sag(zu(wesenName(w))); if (rittFest(W.karte.id, s.x + DX[s.dir], s.y + DY[s.dir])) return sag('Da liegt ein Kahn. ' + wesenName(w) + ' klopft höflich an die Planken. Niemand macht auf.'); if (!SP.flags.ritt && !(await frage('Soll ' + wesenName(w) + ' dich über das Wasser tragen?'))) return; SP.flags.ritt = 1;
+    await insWasser(w); W.ritt = w; W.aufsprung = true; s.vx = s.x; s.vy = s.y; s.x += DX[s.dir]; s.y += DY[s.dir]; s.geht = 16;
   },
 });
 async function felsStoss(x, y) {
@@ -194,8 +221,12 @@ async function felsStoss(x, y) {
   return sag([wesenName(w) + ' rollt den Fels weg. Darunter ist ein kleinerer Fels. Er ist erleichtert.', 'Rumms. ' + wesenName(w) + ' ist sehr stolz. Darunter war nichts, aber das macht nichts.', 'Weg ist er. Drei Käfer sehen dich an und warten auf eine Entschuldigung.', 'Der Fels rollt ins Gebüsch. Man hört ein leises „Aua“.'][(x + y * 2) % 4]);
 }
 function vergrabenOrt(k) {                           // auf jeder groesseren Karte liegt genau ein Fund, den nur der Ruf zeigt
-  if (k.innen || k.geheim || k.id === 'archiv' || fl('verg_' + k.id)) return null; const s = W.s, da = new Set([s.x + ',' + s.y]), offen = [[s.x, s.y]], L = []; while (offen.length) { const [x, y] = offen.pop(); if (k.z[y][x] === '.' && N4.filter(([a, b]) => '.,*'.includes(kachel(x + a, y + b))).length >= 3 && !(k.tore || []).some(t => Math.abs(t[0] - x) + Math.abs(t[1] - y) < 3)) L.push([hashI(x, y, k.w * 31 + k.h), x, y]); for (const [a, b] of N4) { const n = (x + a) + ',' + (y + b); if (!da.has(n) && frei(x + a, y + b) && kachel(x + a, y + b) !== '~') { da.add(n); offen.push([x + a, y + b]); } } }
-  if (!L.length) return null; L.sort((a, b) => a[0] - b[0]); return [L[0][1], L[0][2]];
+  if (k.innen || k.geheim || k.id === 'archiv' || fl('verg_' + k.id)) return null; const s = W.s, orte = (kachel(s.x, s.y) === '~' ? [] : [[s.x, s.y]]).concat((k.tore || []).length ? k.tore : [sichererPlatz(k, s.x, s.y)]);      // wer schwimmt oder auf einem Inselchen steht, hoert ihn vom Weg her
+  for (const [vx, vy] of orte) {
+    const da = new Set([vx + ',' + vy]), offen = [[vx, vy]], L = []; while (offen.length) { const [x, y] = offen.pop(); if (k.z[y][x] === '.' && N4.filter(([a, b]) => '.,*'.includes(kachel(x + a, y + b))).length >= 3 && !(k.tore || []).some(t => Math.abs(t[0] - x) + Math.abs(t[1] - y) < 3)) L.push([hashI(x, y, k.w * 31 + k.h), x, y]); for (const [a, b] of N4) { const n = (x + a) + ',' + (y + b); if (!da.has(n) && frei(x + a, y + b) && kachel(x + a, y + b) !== '~') { da.add(n); offen.push([x + a, y + b]); } } }
+    if (L.length) { L.sort((a, b) => a[0] - b[0]); return [L[0][1], L[0][2]]; }
+  }
+  return null;
 }
 async function rufen() {
   const w = werKann('Ruf'), k = W.karte; if (!w) return sag(kunstFehlt('Ruf')); if (k.innen) return sag('Hier drinnen gibt es nichts zu finden, was du nicht schon siehst.'); await klaenge([67, 72, 79, 72], 0.7, 'sine', 9); W.verg = vergrabenOrt(k); const L = []; if (W.verg) L.push(W.verg);
@@ -203,11 +234,11 @@ async function rufen() {
   W.ruf = { L, t: 1500 }; await sag(wesenName(w) + ' ruft. ' + (L.length > 1 ? L.length + ' Stimmen antworten. Die Pfeile zeigen dir eine Weile, woher.' : L.length ? 'Eine Stimme antwortet. Der Pfeil zeigt dir eine Weile, woher.' : 'Niemand antwortet. Hier hast du wirklich alles gefunden.'));
 }
 async function grabeAus() { const k = W.karte, r = k.region; SP.flags['verg_' + k.id] = 1; W.verg = null; if (W.ruf) W.ruf.L.shift(); const F = r === 'kueste' || r === 'tief' ? [['goldsiegel', 2], ['starksud', 2], ['weckwurz', 2]] : r ? [['goldsiegel', 1], ['kraeutersud', 3], ['weckwurz', 1]] : [['silbersiegel', 3], ['kraeutersud', 2], ['heiltee', 4]], [it, n] = F[Math.floor(hashI(k.w, k.h, 5) * 3)]; ton(79, 0.2, 'square', 0.05); gib(it, n); await sag('Du gräbst dort, wo es geantwortet hat. Ein Bündel! Darin: ' + (n > 1 ? n + ' mal ' : '') + ITEMS[it].name + '.'); }
-function landeplaetze() { const L = [['Wurzelheim, zu Hause', 'wurzelheim', 4, 5]]; for (const id in KARTEN) if (id.startsWith('rasthaus')) { const t = KARTEN[id].tore[0], z = KARTEN[t[2]]; if (warIn(t[2])) L.push([z.titel, t[2], t[3], t[4]]); } return L; }
+function landeplaetze() { const L = [['Wurzelheim', 'wurzelheim', 4, 5]]; for (const id in KARTEN) if (id.startsWith('rasthaus')) { const t = KARTEN[id].tore[0], z = KARTEN[t[2]]; if (warIn(t[2])) L.push([z.titel, t[2], t[3], t[4]]); } return L; }
 async function windritt() {
-  const w = werKann('Windritt'); if (!w) return sag(kunstFehlt('Windritt')); if (W.karte.innen) return sag('Hier drinnen? ' + wesenName(w) + ' zeigt auf die Decke.'); const L = landeplaetze(), n = await wahl(L.map(l => l[0]).concat(['Hier bleiben']), { x: 60, y: 14, w: 172, titel: 'Wohin soll es gehen?', sicht: 8 }); if (n < 0 || n >= L.length) return;
-  for (let i = 0; i < 10; i++) { ton(55 + i * 3, 0.12, 'triangle', 0.05); await pause(4); } W.flug = 40; await pause(24); starteWechsel(L[n][1], L[n][2], L[n][3], 0);
+  const w = werKann('Windritt'); if (!w) return sag(kunstFehlt('Windritt')); if (W.karte.innen) return sag('Hier drinnen? ' + wesenName(w) + ' zeigt auf die Decke.'); const L = landeplaetze(), n = await wahl(L.map(l => l[0]).concat(['Hier bleiben']), { x: 60, y: 14, w: 172, titel: 'Wohin soll es gehen?', sicht: 8 }); if (n < 0 || n >= L.length) return; await windFlug(L[n]);
 }
+async function windFlug(l) { for (let i = 0; i < 10; i++) { ton(55 + i * 3, 0.12, 'triangle', 0.05); await pause(4); } W.flug = 40; await pause(24); starteWechsel(l[1], l[2], l[3], 0); }      // auch von der Karte aus, js/08m_karte.js
 { const alt = ansprechen; ansprechen = function () {
   const s = W.s, k = W.karte, x = s.x + DX[s.dir], y = s.y + DY[s.dir], c = kachel(x, y); if (!(k.taten && k.taten[x + ',' + y]) && !figurBei(x, y)) { if (W.verg && W.verg[0] === x && W.verg[1] === y) return void ereignis(grabeAus); if (c === '~' && RITT[k.id] && !W.ritt) return void ereignis(() => EREIGNIS.ritt()); if (c === '^' && !k.innen && !WUCHT_NICHT.includes(k.id)) return void ereignis(() => felsStoss(x, y)); } return alt();
 }; }
@@ -224,7 +255,8 @@ const KEIN_ZEICHEN = ['Wurzelzeichen', 'Tropfenzeichen', 'Stillezeichen', 'Fundz
 const EXTRA_JE = ['flussaue', 'kristallhalle', 'geroell', 'quellsee', 'stollen', 'wispersaal', 'versunken'];
 EREIGNIS.ratGast = async function (f) { const i = Number(f.id.slice(3)), z = STIMMEN[i]; await rede(fl('rat') ? ['Der Platz steht dir gut. Du sitzt nur noch ein bisschen schief.', 'Wir haben abgestimmt. Du darfst nächstes Jahr das Feuer anmachen.', 'Es tropft hier oben gar nicht. Ich fühle mich nutzlos. Und großartig.', 'Ist das hoch. Ist das HOCH. Ich schaue nur ins Feuer.', 'Von hier fällt man am weitesten. Ich habe es nachgemessen.', 'Hörst du? Von hier oben klingt die ganze Welt wie EIN Ton.', 'Schön, dass du da bist! Wer bist du?', 'Es ist laut hier. Ich bleibe noch ein bisschen.'][i] : ['Der freie Platz? Frag das Feuer.', 'Setz dich ans Feuer, dann geht es los. Ich habe mich schon warm gerungen.', 'Vorsicht, der Tee ist heiß. Ich habe die Leitung selbst gelegt.', 'Hier oben ist es hell. Endlich mal eine Versammlung nach meinem Geschmack.', 'Ich bin hochgefallen. Frag nicht.', 'Pssst. Das Feuer stimmt sich gerade ein.', 'Bin ich hier richtig? Ist das der Strickkurs?', 'Sie reden alle gleichzeitig. Es ist schrecklich. Es ist schön.'][i], z.wer); };
 { const alt = angekommen; angekommen = function () {
-  const s = W.s, k = W.karte; if (W.ritt) { const t = (k.wasserTore || []).find(q => q[0] === s.x && q[1] === s.y); if (t) { rittMit = W.ritt; ton(60, 0.2, 'sine', 0.07); return starteWechsel(t[2], t[3], t[4]); } if (kachel(s.x, s.y) !== '~') { W.ritt = null; W.partner.x = s.vx; W.partner.y = s.vy; W.partner.px = s.vx * TS; W.partner.py = s.vy * TS; } }
+  const s = W.s, k = W.karte; if (W.ritt) { const t = (k.wasserTore || []).find(q => q[0] === s.x && q[1] === s.y); if (t) { rittMit = W.ritt; ton(60, 0.2, 'sine', 0.07); return starteWechsel(t[2], t[3], t[4]); } if (kachel(s.x, s.y) !== '~') { const bei = W.ritt === SP.team[0], p = W.partner; W.ritt = null; p.x = bei ? s.vx : s.x; p.y = bei ? s.vy : s.y; p.px = p.x * TS; p.py = p.y * TS; p.voll = 0; p.ruhe = 1; p.dir = s.dir; p.schwimmt = kachel(p.x, p.y) === '~'; } }
+  if (RITT_ZU['' + k.id] && !W.ritt && !fl('durch_' + k.id) && ['schneckenmoor', 'quallenbucht'].includes(k.id) && kachel(s.x, s.y) !== '~') { if (!W.ufer || !W.ufer.has(s.x + ',' + s.y)) { const T = landTeil(k, s.x, s.y); if ((k.tore || []).some(t => T.has(t[0] + ',' + t[1]))) { if (W.ufer) SP.flags['durch_' + k.id] = 1; else W.ufer = T; } } }      // einmal ohne Schwimmen von einem Ausgang zum anderen
   alt(); if (W.ritt && !sperre && !K && !W.wechsel) { const f = (W.fische || []).find(q => q.x === s.x && q.y === s.y); if (f) fischKampf(f); }
 }; }
 function fischKampf(f) { W.fische = W.fische.filter(q => q !== f); W.spritz = 20; ereignis(async () => { const g = neueKreatur(f.nr, f.lv); await kampf([g], { wild: true }); }); }
@@ -268,8 +300,8 @@ KARTEN_WEGE.push(['flussaue', 'geroell'], ['flussaue', 'quellsee'], ['torfstich'
 const RAT_SCHRITT = { t: 'Klettere im Gipfeldorf rechts neben dem Tempel die Steilwand hinauf und setz dich ans Feuer.', ok: () => fl('rat'), ort: () => 'gipfel' }, stimmeSchritt = (z) => ({ t: z.wo, ok: () => hatStimme(z), ort: () => z.hin ? z.hin() : z.karte });
 // Das Ziel nennt die Zeichen nach Staerke, nicht nach der Reihenfolge der Anmeldung: So schickt es niemanden mit Stufe 30 in die Goldheide
 const ZEICHEN_FOLGE = ['Wimmelzeichen', 'Böenzeichen', 'Kerzenzeichen', 'Standzeichen', 'Reifzeichen', 'Echozeichen', 'Wellenzeichen', 'Trugzeichen', 'Glutzeichen'], zeichenRang = (z) => (ZEICHEN_FOLGE.indexOf(z.name) + 100) % 100;      // unbekannte ans Ende
-ZIELE.push({ name: 'Die Zeichen der Biotope', da: () => fl('zeichen1'), fertig: 'Jedes Biotop hat dir sein Zeichen gegeben, und am Feuer ist ein Platz für dich frei.', get schritte() { return ZEICHEN.slice().sort((a, b) => zeichenRang(a) - zeichenRang(b)).map(stimmeSchritt).concat([stimmeSchritt(STIMMEN[7]), RAT_SCHRITT]); } });
-ZIELE.push({ name: 'Die Meister von Grünwirr', da: () => fl('zeichen1'), fertig: 'Berta und Rohrbert haben dir alles beigebracht, was sie wissen. Und ein bisschen mehr.', schritte: [stimmeSchritt(STIMMEN[1]), stimmeSchritt(STIMMEN[2])] });
+ZIELE.push({ name: 'Alle Zeichen', da: () => fl('zeichen1'), fertig: 'Jedes Biotop hat dir sein Zeichen gegeben, und am Feuer ist ein Platz für dich frei.', get schritte() { return ZEICHEN.slice().sort((a, b) => zeichenRang(a) - zeichenRang(b)).map(stimmeSchritt).concat([stimmeSchritt(STIMMEN[7]), RAT_SCHRITT]); } });
+ZIELE.push({ name: 'Grünwirrs Meister', da: () => fl('zeichen1'), fertig: 'Berta und Rohrbert haben dir alles beigebracht, was sie wissen. Und ein bisschen mehr.', schritte: [stimmeSchritt(STIMMEN[1]), stimmeSchritt(STIMMEN[2])] });
 { const alt = EREIGNIS.imme; EREIGNIS.imme = async function (f) { const neu = !fl('zeichen1'); await alt(f); if (neu && fl('zeichen1')) await rede(['Ach, und in deinem Dorf hat Berta Baumstark ihre Ringstube wieder aufgeschlossen. Sie bringt dir den Wuchtstoß bei. Geh mal nach Hause!', 'Und oben in Lianenfurt, wo die Karte aufhört, geht es für dich jetzt weiter. Da riecht das Nichts nach Brot. Goldheide hieß das früher.'], 'Imme'); }; }
 { const zeile = (name, flag, i) => { const alt = EREIGNIS[name]; EREIGNIS[name] = async function (f) { const neu = !fl(flag); await alt(f); if (neu && fl(flag)) { const z = STIMMEN[i], g = WEGKUENSTE.find(q => q.zeichen === z.name); await sag('Neue Wegkunst: ' + g.name + '! ' + g.lang); await liedZeile(z); } }; }; zeile('granita', 'zeichen2', 4);
   { const alt = EREIGNIS.granita; EREIGNIS.granita = async function (f) { const neu = !fl('zeichen2'); await alt(f); if (neu && fl('zeichen2')) await rede('Ach ja. Rechts neben dem Tempel geht es ins Weiße. Den Weg lasse ich dich jetzt gehen. Zieh dir etwas an, dahinter liegt der Frostkamm.', 'Granita'); }; }

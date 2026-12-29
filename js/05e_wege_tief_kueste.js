@@ -1,7 +1,7 @@
 'use strict';
 // ===================================================================
 // NACHHALL  -  Neue Routen in den alten Ländern (tief_kueste): Karten. Geladen vor js/05d_gebiete.js, das alle Tore baut.
-// Zwillingsschacht (von der Kristallhalle nach oben), Schneckenmoor (Schwarzer See zurück zur Tropfsteintreppe),
+// Doppelschacht (von der Kristallhalle nach oben), Schneckenmoor (Schwarzer See zurück zur Tropfsteintreppe),
 // Quallenbucht (Leuchtturm zurück zu den Gezeitenbecken), Horchbucht (hinter der Kritzklippe). Ablauf und Aussehen: js/08k_wege_tief_kueste.js
 // ===================================================================
 
@@ -22,7 +22,7 @@
 Object.assign(GEBIETE_MEHR, {
   // Der Berg ist hier in der Mitte gespiegelt. Drüben läuft das Spiegelbild, und beide brauchen ein freies Feld.
   zwillingsschacht: {
-    titel: 'Zwillingsschacht', region: 'tief', musik: 'tief', schmuckdicht: 0.12,
+    titel: 'Doppelschacht', region: 'tief', musik: 'tief', schmuckdicht: 0.12,
     z: [
       '###############',
       '####,,...,,####',
@@ -74,15 +74,15 @@ Object.assign(GEBIETE_MEHR, {
     marken: {
       α: { an: 'kristallhalle', marke: 'Ψ' },
       β: { figur: 'Oma Mitte', id: 'oma_mitte', look: 'oma', dir: 3, text: ['Gestern Abend bin ich kurz im Stehen eingenickt. Sie auch. Auf die Sekunde. So etwas plant man doch!', 'Geh ruhig vor. Ich lasse sie nicht aus den Augen. Geblinzelt wird erst, wenn sie blinzelt.'] },
-      κ: { figur: 'Oma Mitte, gespiegelt', id: 'oma_ettim', look: 'oma', dir: 2, text: ['Fang du nicht auch noch an. Ich stehe hier seit gestern. Sie hat angefangen, stehen zu bleiben.', 'Höflich war sie auch nicht. Sie hat nur genickt, weil ICH genickt habe.'] },
-      γ: { figur: 'Fechtmeister Otto', look: 'mann', dir: 3, sicht: 3, kampf: kf([['Nadelrund', 29], ['Grimasso', 29]], 1160, 'Ich habe mein Spiegelbild zum Duell gefordert. Es war sofort einverstanden. Es ist nur nie dran!', 'Drüben habe ich auch verloren. Das tröstet mich mehr, als es sollte.') },
-      ε: { figur: 'Kletterin Krax', look: 'dame', dir: 2, sicht: 4, kampf: kf([['Nachtsegler', 28], ['Splitter', 29]], 1140, 'Leise! Mein Spiegelbild ist schon oben. Es soll nicht merken, dass ich Pause mache. Kampf!', 'Es hat runtergewinkt. Ich habe nicht gewinkt. Ich steige jetzt lieber ab.') },
+      κ: { figur: 'ettiM amO', id: 'oma_ettim', look: 'oma', dir: 2, text: ['Fang du nicht auch noch an. Ich stehe hier seit gestern. Sie hat angefangen, stehen zu bleiben.', 'Höflich war sie auch nicht. Sie hat nur genickt, weil ICH genickt habe.'] },
+      γ: { figur: 'Otto', look: 'mann', dir: 3, sicht: 3, kampf: kf([['Nadelrund', 29], ['Grimasso', 29]], 1160, 'Ich habe mein Spiegelbild zum Duell gefordert. Es war sofort einverstanden. Es ist nur nie dran!', 'Drüben habe ich auch verloren. Das tröstet mich mehr, als es sollte.') },
+      ε: { figur: 'Krax', look: 'dame', dir: 2, sicht: 4, kampf: kf([['Nachtsegler', 28], ['Splitter', 29]], 1140, 'Leise! Mein Spiegelbild ist schon oben. Es soll nicht merken, dass ich Pause mache. Kampf!', 'Es hat runtergewinkt. Ich habe nicht gewinkt. Ich steige jetzt lieber ab.') },
       η: { figur: 'Anna Renner', look: 'frau', dir: 2, sicht: 3, kampf: kf([['Kristallon', 30], ['Trugbild', 31]], 1240, 'Anna Renner. Von vorn wie von hinten gleich. Meine Kreaturen auch, und beide Seiten beißen!', 'Nochmal von vorn? Oder von hinten? Mir ist es gleich.') },
       δ: { item: 'weckwurz', n: 2, text: 'Zwei Weckwurzeln. Im Spiegel drüben liegen keine. Da ist nur dein Gesicht, und es schaut neidisch.' },
       λ: { item: 'silbersiegel', n: 3, text: 'Drei Silbersiegel. Von der anderen Seite sah es aus, als gehörten sie deinem Spiegelbild.' },
       ζ: { item: 'goldsiegel', n: 1, text: 'Ein Goldsiegel im türkisen Gras. Hier oben hat keiner ein Spiegelbild. Man muss sich also nur mit sich selbst einigen.' },
     },
-    schildtext: ['Zwillingsschacht. Betreten nur zu zweit. Allein geht auch. Du bist dann trotzdem zu zweit.'],
+    schildtext: ['Doppelschacht. Betreten nur zu zweit. Allein geht auch. Du bist dann trotzdem zu zweit.'],
     extras: [{ bild: 'kristallfalter', x: 7, y: 4, mitte: 16 }],
     wesen: { zahl: 9, arten: [['Splitter', 28, 30, 5], ['Flimmer', 28, 30, 5], ['Glitz', 28, 30, 4], ['Taps', 28, 29, 4], ['Fratz', 29, 31, 3], ['Irrwisch', 29, 31, 4, 'nacht'], ['Trugbild', 31, 32, 1, 'selten']] },
   },
@@ -124,10 +124,10 @@ Object.assign(GEBIETE_MEHR, {
     netz: [[[11, 24], [7, 8]], [[11, 24], [5, 20]], [[11, 24], [5, 13]], [[11, 24], [9, 13]], [[11, 24], [13, 14]]],      // nur für tools/kartentest.js: wohin die Schneckenspur trägt
     marken: {
       α: { an: 'schwarzersee', marke: 'Ψ' }, β: { an: 'tropfstein', marke: 'Ψ' },
-      γ: { figur: 'Schneckenhirtin Weile', id: 'weile', look: 'baeuerin', dir: 0, text: ['Die Große heißt Rakete, die Kleine heißt Husch. Man soll Kindern Namen geben, in die sie hineinwachsen.', 'Mir ist in neun Jahren keine davongelaufen. Eine war mal kurz außer Sichtweite. Das war von Mai bis August.'] },
+      γ: { figur: 'Weile', id: 'weile', look: 'baeuerin', dir: 0, text: ['Die Große heißt Rakete, die Kleine heißt Husch. Man soll Kindern Namen geben, in die sie hineinwachsen.', 'Mir ist in neun Jahren keine davongelaufen. Eine war mal kurz außer Sichtweite. Das war von Mai bis August.'] },
       δ: { figur: 'Eilbote Hatz', look: 'bote', dir: 0, sicht: 4, kampf: kf([['Rufel', 31], ['Nachtsegler', 32]], 1260, 'Ich bin der schnellste Bote im Tieflicht. Eben hat mich eine Schnecke überholt. Kein Wort! Kampf!', 'Sie hat sich beim Überholen umgedreht. Sie hat GELÄCHELT.') },
-      ε: { figur: 'Pilzsammlerin Stiel', look: 'koch', dir: 3, sicht: 3, kampf: kf([['Dämmerpilz', 31], ['Dämmerpilz', 31], ['Harzperl', 32]], 1280, 'Halt! Du stehst auf meinem Abendessen!', 'Gut, dass du draufgetreten bist. Mein Buch sagt, der war für nach dem Testament.') },
-      ζ: { figur: 'Professor Glibber', look: 'sammler', dir: 3, sicht: 4, kampf: kf([['Tiefglimm', 32], ['Stillmar', 32]], 1300, 'Der Schleim trägt genau zwölf Schneckenlängen! Ich habe es dreizehnmal ausprobiert. Ablenkung, bitte!', 'Interessant. Ich verliere trocken genauso schnell wie nass.') },
+      ε: { figur: 'Stiel', look: 'koch', dir: 3, sicht: 3, kampf: kf([['Dämmerpilz', 31], ['Dämmerpilz', 31], ['Harzperl', 32]], 1280, 'Halt! Du stehst auf meinem Abendessen!', 'Gut, dass du draufgetreten bist. Mein Buch sagt, der war für nach dem Testament.') },
+      ζ: { figur: 'Glibber', look: 'sammler', dir: 3, sicht: 4, kampf: kf([['Tiefglimm', 32], ['Stillmar', 32]], 1300, 'Der Schleim trägt genau zwölf Schneckenlängen! Ich habe es dreizehnmal ausprobiert. Ablenkung, bitte!', 'Interessant. Ich verliere trocken genauso schnell wie nass.') },
       η: { item: 'klartee', n: 2, text: 'Zwei Beutel Klartee, trocken verpackt. Daneben ein Zettel: „Falls die Schnecke später kommt.“' },
       θ: { item: 'glutkern', n: 1, text: 'Ein Glutkern. Jemand hat hier beim Warten ein Feuer gemacht. Und noch eins. Und noch eins.' },
       ι: { item: 'goldsiegel', n: 1, text: 'Ein Goldsiegel auf der kleinsten Insel im Moor. Die Schnecke kommt hier vierzigmal am Tag vorbei und hat nie etwas gesagt.' },
@@ -175,14 +175,14 @@ Object.assign(GEBIETE_MEHR, {
     netz: [[[10, 12], [14, 12]], [[15, 13], [20, 11]], [[20, 11], [26, 17]], [[15, 13], [15, 21]], [[20, 23], [26, 23]], [[9, 23], [15, 23]]],      // nur für tools/kartentest.js: wohin die Quallen werfen
     marken: {
       α: { an: 'gezeiten', marke: 'Ψ' }, β: { an: 'leuchtturm', marke: 'Ψ' },
-      γ: { figur: 'Bademeisterin Flut', id: 'bade_flut', look: 'heilerin', dir: 3, text: ['Ohne Pfeife muss ich winken. Gestern habe ich einem Jungen das Tauchen erlaubt. Er hat zurückgewinkt und ist nach Hause gegangen.', 'Nimm dir Zeit. Nimm dir ZU VIEL Zeit! Kontrolliert ja keiner. Ich bin hier die Kontrolle.'] },
-      δ: { figur: 'Luftakrobat Salto', look: 'schueler', dir: 0, sicht: 3, kampf: kf([['Sturmmöw', 36], ['Donnerfink', 37]], 1600, 'Vierzehn Sprünge, elf Landungen! Frag nicht, wo die anderen drei sind. Kampf!', 'Zwölf Landungen. Die hier hat am meisten wehgetan.') },
+      γ: { figur: 'Flut', id: 'bade_flut', look: 'heilerin', dir: 3, text: ['Ohne Pfeife muss ich winken. Gestern habe ich einem Jungen das Tauchen erlaubt. Er hat zurückgewinkt und ist nach Hause gegangen.', 'Nimm dir Zeit. Nimm dir ZU VIEL Zeit! Kontrolliert ja keiner. Ich bin hier die Kontrolle.'] },
+      δ: { figur: 'Salto', look: 'schueler', dir: 0, sicht: 3, kampf: kf([['Sturmmöw', 36], ['Donnerfink', 37]], 1600, 'Vierzehn Sprünge, elf Landungen! Frag nicht, wo die anderen drei sind. Kampf!', 'Zwölf Landungen. Die hier hat am meisten wehgetan.') },
       ε: { figur: 'Rentner Ulf', look: 'opa', dir: 1, sicht: 0, kampf: kf([['Walrox', 37], ['Riffknack', 38]], 1660, 'Ich gehe hier nur spazieren. Seit drei Wochen. Auf dieser Insel. Endlich ein neues Gesicht, Kampf!', 'Zurück? Da müsste ich hüpfen. In meinem Alter heißt das Sturz. Auf dem Hinweg war ich noch drei Wochen jünger.') },
-      ζ: { figur: 'Quallenfischer Glas', look: 'fischer', dir: 2, sicht: 3, kampf: kf([['Tiefglimm', 37], ['Tiefglimm', 37], ['Korallkron', 38]], 1680, 'Sie hüpfen vom Haken. Sie hüpfen auf den Haken. Gestern sind sie MIT dem Haken. Ich brauche jetzt einen Sieg!', 'Weg ist er. Mein Stolz hüpft auch.') },
+      ζ: { figur: 'Glas', look: 'fischer', dir: 2, sicht: 3, kampf: kf([['Tiefglimm', 37], ['Tiefglimm', 37], ['Korallkron', 38]], 1680, 'Sie hüpfen vom Haken. Sie hüpfen auf den Haken. Gestern sind sie MIT dem Haken. Ich brauche jetzt einen Sieg!', 'Weg ist er. Mein Stolz hüpft auch.') },
       η: { item: 'flutperle', n: 1, text: 'Eine Flutperle im Seegras. Sie rollt immer dahin, wo gerade keiner hinschaut.' },
       θ: { item: 'silbersiegel', n: 3, text: 'Drei Silbersiegel und ein einzelner Badeschuh. Den Schuh lässt du da. Er wartet auf jemanden.' },
       ι: { item: 'starksud', n: 2, text: 'Zwei Flaschen Starksud in einem Rettungsring. Gerettet haben sie bisher sich selbst.' },
-      κ: { item: 'lichtsplitter', n: 1, text: 'Ein Lichtsplitter. Nachts halten ihn die Quallen für Verwandtschaft.' },
+      κ: { item: 'lichtsplitter', n: 1, text: 'Ein Lichtkiesel. Nachts halten ihn die Quallen für Verwandtschaft.' },
     },
     schildtext: ['Springen verboten! Bademeister Ebb. Darunter, in Rosa: Springen erlaubt! Bademeisterin Flut. Darunter, wieder in Blau: Dann aber langsam!', 'Rosa Quallen: drei Felder. Blaue Quallen: fünf Felder. Beschwerden bitte vor dem Absprung.', 'Hier wohnt eine Königsqualle. Sie hüpft nicht, sie lässt hüpfen.'],
     extras: [],
@@ -216,9 +216,9 @@ Object.assign(GEBIETE_MEHR, {
     marken: {
       α: { an: 'kritzklippe', marke: 'Ψ' },
       β: { figur: 'Herr Widder', id: 'widder', look: 'mann', dir: 2, text: ['Ich habe sie gefragt, ob sie wenigstens müde ist. „Ist!“, hat sie gesagt. Ich auch. Aber das sage ich ihr nicht.', 'Dann habe ich geflüstert. Sie hat zurückgeflüstert. Das war fast schön. Aufgehört hat sie natürlich nach mir.'] },
-      γ: { figur: 'Horcherin Lausch', look: 'schueler', dir: 1, sicht: 1, kampf: kf([['Heuler', 35], ['Heuler', 35]], 1540, 'Psst! In der Muschel höre ich gerade, wie jemand verliert. Klingt nach dir.', 'Jetzt höre ich es auch ohne Muschel. Das war ja ich.') },
-      δ: { figur: 'Perlentaucher Grund', look: 'handwerker', dir: 2, sicht: 4, kampf: kf([['Klappschal', 36], ['Riffknack', 36]], 1580, 'In dem Klaffer war eine Perle! Jetzt ist da mein Hut drin! Und du kommst genau richtig, ich bin sauer!', 'Den Hut trägt er jetzt. Er steht ihm. Das macht es nicht besser.') },
-      ε: { figur: 'Strandläuferin Etappe', look: 'dame', dir: 3, sicht: 2, kampf: kf([['Dünenstich', 36], ['Walrox', 37]], 1620, 'Ich laufe im Kreis, bis mein Nachhall mich einholt. Du stehst auf der Zielgeraden!', 'Er hat mich überholt. Während ich verloren habe. Er hat nicht einmal gegrüßt.') },
+      γ: { figur: 'Lausch', look: 'schueler', dir: 1, sicht: 1, kampf: kf([['Heuler', 35], ['Heuler', 35]], 1540, 'Psst! In der Muschel höre ich gerade, wie jemand verliert. Klingt nach dir.', 'Jetzt höre ich es auch ohne Muschel. Das war ja ich.') },
+      δ: { figur: 'Grund', look: 'handwerker', dir: 2, sicht: 4, kampf: kf([['Klappschal', 36], ['Riffknack', 36]], 1580, 'In dem Klaffer war eine Perle! Jetzt ist da mein Hut drin! Und du kommst genau richtig, ich bin sauer!', 'Den Hut trägt er jetzt. Er steht ihm. Das macht es nicht besser.') },
+      ε: { figur: 'Etappe', look: 'dame', dir: 3, sicht: 2, kampf: kf([['Dünenstich', 36], ['Walrox', 37]], 1620, 'Ich laufe im Kreis, bis mein Nachhall mich einholt. Du stehst auf der Zielgeraden!', 'Er hat mich überholt. Während ich verloren habe. Er hat nicht einmal gegrüßt.') },
       ζ: { item: 'goldsiegel', n: 1, text: 'Ein Goldsiegel. Dein Nachhall hat dir draußen die Tür aufgehalten, also teilt ihr gerecht. Du nimmst das Siegel, er nimmt das Klimpern.' },
       η: { item: 'kraeutersud', n: 3, text: 'Drei Kräutersud in einer angespülten Kiste. Haltbar bis zu einem Tag, den es nicht mehr gibt.' },
       θ: { item: 'flutperle', n: 1, text: 'Eine Flutperle, so groß wie ein Auge. Sie liegt genau da, wo ein Kind sie hinlegen würde.' },

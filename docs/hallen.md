@@ -13,7 +13,7 @@ Karten: `js/05e_hallen.js`. Rätsel, Hüter, Wegkünste und Rat: `js/08g_hallen.
 | Goldheide | Großwinden | Wieke Flaute | Drehmühle: Kammern drehen, bis der Weg offen ist | ab 16 | Böenzeichen | keine |
 | Frostkamm | Hohenfrost | Kantor Zapf | die gefrorene Orgel zum Klingen bringen | ab 30 | Reifzeichen | keine |
 | Splitterküste | Wrack der Möwe Sieben vor Fundhafen, mit dem Segelboot am Steg | Lotte Lenz | Pumpen und Pegel im schiefen Schiff | ab 38 | Wellenzeichen | keine |
-| Flimmersand | Tausendtor | Spieglinde | Haus der falschen Türen | ab 39 | Trugzeichen | keine |
+| Flimmersand | Tausendtor | Spieglinde | Falsche Türen | ab 39 | Trugzeichen | keine |
 | Aschenland | Hammerglut | Fay Erabend | Schichtwechsel: Weichen, Lore und Schlacke | ab 48 | Glutzeichen | keine |
 
 ## Meister
@@ -22,18 +22,20 @@ Sie lehren eine Wegkunst, vergeben aber kein Zeichen.
 
 | Ort | Meister | Rätsel | Level | Wegkunst | Neuer Ort |
 |---|---|---|---|---|---|
-| Wurzelheim, Ringstube | Berta Baumstark | Steine auf Platten schieben | ab 12 | Wuchtstoß | Kammer hinter dem Brocken |
+| Wurzelheim, Ringstube | Berta Baumstark | Steine auf Platten schieben | ab 12 | Wuchtstoß | Brockenkammer |
 | Lianenfurt, Werkstatt | Rohrbert | Rohre drehen | ab 14 | Schwimmritt | Quellsee |
-| Fundhafen, Fundbüro | Vera Gessen | Fundsachen nach Rätseln zuordnen | ab 37 | Tauchgang | Die versunkene Gasse |
+| Fundhafen, Veras Halle | Vera Gessen | Fundsachen nach Rätseln zuordnen | ab 37 | Tauchgang | Nasse Gasse |
 | Die Stille, wenn alle Zeichen da sind | Säusel | 15 Sekunden nichts drücken | ab 41 | Kletterzug | Dach der Welt |
 
 ## Regeln
 
+- **Leute vor dem Hüter.** In jeder Halle stehen drei oder vier Trainer, in den Werkstätten von Berta und Rohrbert zwei. Sie stehen auf den Karten selbst (`figuren` mit `sicht` und `kampf`), nie auf einem Feld, das ein Rätsel braucht: kein Landeplatz eines Trommelpilzes, kein Weg eines Steins, kein Ende einer Rutsche. Sie trennen auch kein Feld vom Rest seiner Fläche, sonst sitzt ein alter Spielstand dahinter fest. `MB` prüft das. Namen sind kurz, höchstens zwölf Zeichen, meist nur der Vorname. Jeder hat ein eigenes Aussehen in `LOOK`, eigene Sätze davor und danach und zwei Sätze für die Revanche in `TRAINER` (`js/08l_revanche.js`, der Test `RE` verlangt sie).
+- **`ruht: '<Flagge des Hüters>'`** an einer Figur heißt: Hat man das Zeichen schon, springt sie einen nicht mehr an, kämpft aber, wenn man sie anspricht (`js/08l_leute.js`). Wer später Leute in eine alte Halle stellt, gibt ihnen das mit. Steht ein alter Spielstand genau auf ihrem Platz, rückt man ein Feld zur Seite.
 - Zeichen stehen mit Namen in `SP.zeichen`. Eine Wegkunst gilt, sobald ihr Zeichen dabei ist oder ihr Meister sie gelehrt hat (`kunstDa`). `STIMMEN` sind die acht Leute, die je eine Zeile des Liedes kennen, `ZEICHEN` die Hallen. Stände bis Fassung 21 können noch ein Fundzeichen tragen. Es wird beim Laden aussortiert (`KEIN_ZEICHEN`), der Tauchgang bleibt gelernt.
 - Die neuen Hallen wachsen mit: `hallenStufe(basis)` nimmt den Schnitt der drei stärksten Kreaturen minus eins, höchstens 36 über der Grundstufe.
 - Stärke, gemessen mit Teams von den Wegen des Landes (vier bis sechs Wesen auf Landeslevel, stärkste passende Attacke, ein paar Heilmittel, kein Wechsel aus Taktik): Imme 71, Grautvornix 98, Granita 88, Resa 77, Wieke 83, Zapf 81, Lotte 76, Spieglinde 82, Fay 76 von 100 Kämpfen gewonnen. Wer Typen abpasst und wechselt, gewinnt 90 und mehr, außer bei Imme (78). Ziel für neue Hüter: 55 bis 80 bei der ersten Spielweise.
 - Wuchtstoß gilt überall außer auf Karten, in denen Felsen ein Rätsel sind (`WUCHT_NICHT`). Weggerollte Felsen merkt sich `SP.felsen`.
-- Schwimmritt gilt nur auf den Karten in `RITT`. Dort stehen auch die Fische. Karten mit Wasserrätseln fehlen absichtlich.
+- Schwimmritt gilt auf den Karten in `RITT` (dort stehen auch die Fische) und in `SCHWIMMT` (ohne Fische). Karten mit einem Rätsel im Wasser stehen zusätzlich in `RITT_ZU` und öffnen erst, wenn man es einmal ohne Schwimmen geschafft hat. Mehr dazu in `biotop_bauen.md`.
 - `wasserTore` sind Ausgänge, die nur schwimmend zu erreichen sind.
 - An jedem neuen Ort außer dem Dach der Welt wartet eine Kreatur mit seltenem Glanz (`glanz` in der Karte).
 - Vier Hüter (Imme, Grautvornix, Granita, Resa Nanz) und die vier Meister kennen je eine Zeile des alten Liedes. Alle acht zusammen ergeben es.

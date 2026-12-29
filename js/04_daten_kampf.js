@@ -73,7 +73,7 @@ function lernliste(w) {
   for (const id of SIGNATUR[w.name] || []) push(w.tier === 'g' || w.tier === 'y' ? 1 : 52, id);
   L.sort((a, b) => a[0] - b[0]); LERN_CACHE[w.nr] = L; return L;
 }
-// Bei jeder Entwicklung erinnert sich die Kreatur an eine Attacke, die nicht auf der Lernliste steht
+// Bei jeder Entwicklung lernt die Kreatur eine Attacke, die nicht auf der Lernliste steht
 function entwicklungsAttacke(w) {
   const hat = new Set(lernliste(w).map(e => e[1])), koerp = w.basis[1] >= w.basis[3];
   const wunsch = w.k >= 2 || w.k === w.n - 1 ? [koerp ? 'spezial_stark' : 'koerper_stark', 'schutz_schild', 'zustand_feld', 'schutz_hilfe'] : ['effekt_saugen', 'effekt_zustand', 'mehrfach', 'erstschlag', 'effekt_wert'];
@@ -94,16 +94,16 @@ const ITEMS = {
   siegel: { name: 'Siegel', fach: 'siegel', preis: 200, bind: 1, text: 'Ein kleines Versprechen. Bindet eine geschwächte Kreatur.' },
   silbersiegel: { name: 'Silbersiegel', fach: 'siegel', preis: 600, bind: 1.5, text: 'Bindet besser als ein einfaches Siegel.' },
   goldsiegel: { name: 'Goldsiegel', fach: 'siegel', preis: 1200, bind: 2, text: 'Bindet doppelt so gut wie ein einfaches Siegel.' },
-  heiltee: { name: 'Heiltee', fach: 'heilung', preis: 150, heil: 20, text: 'Heilt 20 Kraftpunkte.' },
-  kraeutersud: { name: 'Kräutersud', fach: 'heilung', preis: 400, heil: 50, text: 'Heilt 50 Kraftpunkte.' },
-  starksud: { name: 'Starker Sud', fach: 'heilung', preis: 950, heil: 130, text: 'Heilt 130 Kraftpunkte. Schmeckt nach Mut und Socken.' },
-  klartee: { name: 'Klartee', fach: 'heilung', preis: 250, klar: true, text: 'Beendet jeden Zustand.' },
+  heiltee: { name: 'Heiltee', fach: 'heilung', preis: 60, heil: 20, text: 'Heilt 20 Kraftpunkte.' },
+  kraeutersud: { name: 'Kräutersud', fach: 'heilung', preis: 200, heil: 50, text: 'Heilt 50 Kraftpunkte.' },
+  starksud: { name: 'Starker Sud', fach: 'heilung', preis: 550, heil: 130, text: 'Heilt 130 Kraftpunkte. Schmeckt nach Mut und Socken.' },
+  klartee: { name: 'Klartee', fach: 'heilung', preis: 100, klar: true, text: 'Beendet jeden Zustand.' },
   weckwurz: { name: 'Weckwurz', fach: 'heilung', preis: 900, weck: true, text: 'Holt eine besiegte Kreatur mit halben Kraftpunkten zurück.' },
-  glutkern: { name: 'Glutkern', fach: 'besonderes', preis: 2100, text: 'Lässt manche Kreaturen sich erinnern.' },
-  flutperle: { name: 'Flutperle', fach: 'besonderes', preis: 2100, text: 'Lässt manche Kreaturen sich erinnern.' },
-  lichtsplitter: { name: 'Lichtsplitter', fach: 'besonderes', preis: 2100, text: 'Lässt manche Kreaturen sich erinnern.' },
-  frostkristall: { name: 'Frostkristall', fach: 'besonderes', preis: 2100, text: 'Lässt manche Kreaturen sich erinnern.' },
-  brief: { name: 'Briefe von Ilva', fach: 'besonderes', preis: 0, text: 'Zerknitterte Briefe voller Kritzeleien.' },
+  glutkern: { name: 'Glutkern', fach: 'besonderes', preis: 2100, text: 'Damit entwickeln sich manche Kreaturen, in jedem Level.' },
+  flutperle: { name: 'Flutperle', fach: 'besonderes', preis: 2100, text: 'Damit entwickeln sich manche Kreaturen, in jedem Level.' },
+  lichtsplitter: { name: 'Lichtkiesel', fach: 'besonderes', preis: 2100, text: 'Damit entwickeln sich manche Kreaturen, in jedem Level.' },
+  frostkristall: { name: 'Eiskristall', fach: 'besonderes', preis: 2100, text: 'Damit entwickeln sich manche Kreaturen, in jedem Level.' },
+  brief: { name: 'Ilvas Briefe', fach: 'besonderes', preis: 0, text: 'Zerknitterte Briefe voller Kritzeleien.' },
 };
 
 // ---------- Rechnen ----------

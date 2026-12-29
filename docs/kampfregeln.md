@@ -74,8 +74,12 @@ Die Dokumente sagen nur „Feldeffekt für fünf Runden“. Das Spiel legt fest:
 
 ## Lernlisten
 
-Nach „Wer was lernt“: 14 Attacken je Art bis Level 60, die meisten aus den eigenen Typen, dazu eine aus einem Nebentyp, der gegen einen Schwächetyp stark ist. Keine Art lernt aus einem Typ, gegen den sie schwach ist. Bei jeder Entwicklung kommt eine Attacke dazu, die nicht auf der Lernliste steht. Signaturattacken stehen in `inhalte/signaturen.json`. `node tools/lerntest.js` prüft das für alle 386 Arten.
+Nach „Wer was lernt“: 14 Attacken je Art bis Level 60, die meisten aus den eigenen Typen, dazu eine aus einem Nebentyp, der gegen einen Schwächetyp stark ist. Keine Art lernt aus einem Typ, gegen den sie schwach ist. Bei jeder Entwicklung kommt eine Attacke dazu, die nicht auf der Lernliste steht. Signaturattacken stehen in `inhalte/signaturen.json`. `node tools/lerntest.js` prüft das für alle 390 Arten.
 
 ## Animationen
 
 Jede Attacke bringt ihr Rezept mit (`anim`): Bewegung des Anwenders, Form, Treffereffekt. Die Farbe ist die des Typs. Größe und Dauer richten sich nach der Stärke. Die Dauern sind gegenüber dem Dokument auf etwa 60 Prozent gekürzt, damit Kämpfe flott bleiben.
+
+## Erfahrung und Tauschen
+
+Erfahrung und Übung bekommt nur die Kreatur, die beim Sieg im Kampf steht. Beim Aufstieg wachsen alle sechs Werte. Bei Trainern fragt das Spiel nach jedem besiegten Gegner, ob man tauschen will, der Tausch kostet dann keine Runde. Die Frage steht auf „Bleiben“, damit niemand aus Versehen tauscht. Prüfen: `python3 tools/schnelltest.py EP`.

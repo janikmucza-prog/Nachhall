@@ -20,6 +20,7 @@ const V=(t,dx,dy)=>t.trim().split(/\s+/).map(p=>{const e=p.endsWith('!'),[x,y]=(
 const STIL={};
 for(const z of `
 spieler strubbel jacke kappe r#3f7a68 i#f4efe4
+spieler_ohne strubbel jacke r#3f7a68 i#f4efe4
 bo stachel jacke s#d8503c i#f0e6d0
 ilva zopf mantel krempe r#8a5f38 i#7a9a5a
 frau bob rock

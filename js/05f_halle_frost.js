@@ -1,6 +1,6 @@
 'use strict';
 // ===================================================================
-// NACHHALL  -  Karte: Halle von Hohenfrost: Die gefrorene Orgel
+// NACHHALL  -  Karte: Halle von Hohenfrost: Eisorgel
 // Drei Terrassen, hoch und schmal. Man rutscht (Feld %), bis etwas im Weg steht. Vier Oefen tauen, was zwei Schritte um sie herum liegt:
 // Eisbloecke verschwinden, Eis wird zu Pfuetzen, auf denen man stehen bleibt. Bild, Raetsel und Hueter: js/08j_halle_frost.js
 // ===================================================================
@@ -61,13 +61,13 @@
   });
   Object.assign(INNEN_MEHR, {
     halle_frost: {
-      titel: 'Die gefrorene Orgel', innen: true, musik: 'frostorgel', z, figuren: [], ranken: 'Ein Eisblock. Du drückst. Er drückt zurück. Ein Ofen in der Nähe hätte die besseren Argumente.',
+      titel: 'Eisorgel', innen: true, musik: 'frostorgel', z, figuren: [], ranken: 'Ein Eisblock. Du drückst. Er drückt zurück. Ein Ofen in der Nähe hätte die besseren Argumente.',
       ofenplan: { oefen: OEFEN, eis, bloecke, dinge },
       schildtext: ['Rutschen ist verboten. Geht aber nicht anders. Ein Ofen taut alles, was zwei Schritte um ihn liegt: Eisblöcke verschwinden, Pfützen bremsen.', 'Gezeichnet: der Heizer. Jeder Ofen geht auch wieder AUS. Das vergessen alle. Wer hinunter will: Der Wasserfall ist schneller als die Treppe.'],
       marken: {
-        1: { figur: 'Balgtreterin Puste', look: 'hf_balg', dir: 3, sicht: 4, kampf: { name: 'Balgtreterin Puste', team: [['Flötan', 27], ['Polartatz', 27]], geld: 1180, vor: 'Ich trete den Blasebalg. Die Orgel ist zwar eingefroren, aber Dienst ist Dienst. Du kommst mir gerade recht!', nach: 'Pfffft. Das war ich. Nicht der Balg.' } },
-        2: { figur: 'Chorknabe Falsett', look: 'hf_chor', dir: 2, sicht: 2, kampf: { name: 'Chorknabe Falsett', team: [['Jaulwolf', 28], ['Eiszapf', 28]], geld: 1220, vor: 'Ich soll das hohe C halten, bis jemand vorbeikommt. Das war im Herbst. Ceeeeeeh!', nach: 'Endlich Luft holen. Ich war schon ganz blau. Also blauer.' } },
-        3: { figur: 'Notenwenderin Adagia', look: 'hf_blatt', dir: 2, sicht: 2, kampf: { name: 'Notenwenderin Adagia', team: [['Firnella', 28], ['Polarfux', 28]], geld: 1240, vor: 'Ich blättere um. Seit elf Jahren steht dieselbe Seite da. Ich bin SEHR ausgeruht.', nach: 'Umgeblättert! Zum ersten Mal! Auf der nächsten Seite steht: Pause.' } },
+        1: { figur: 'Balgtreterin', look: 'hf_balg', dir: 3, sicht: 4, kampf: { name: 'Balgtreterin', team: [['Flötan', 27], ['Polartatz', 27]], geld: 1180, vor: 'Ich trete den Blasebalg. Die Orgel ist zwar eingefroren, aber Dienst ist Dienst. Du kommst mir gerade recht!', nach: 'Pfffft. Das war ich. Nicht der Balg.' } },
+        2: { figur: 'Falsett', look: 'hf_chor', dir: 2, sicht: 2, kampf: { name: 'Falsett', team: [['Jaulwolf', 28], ['Eiszapf', 28]], geld: 1220, vor: 'Ich soll das hohe C halten, bis jemand vorbeikommt. Das war im Herbst. Ceeeeeeh!', nach: 'Endlich Luft holen. Ich war schon ganz blau. Also blauer.' } },
+        3: { figur: 'Adagia', look: 'hf_blatt', dir: 2, sicht: 2, kampf: { name: 'Adagia', team: [['Firnella', 28], ['Polarfux', 28]], geld: 1240, vor: 'Ich blättere um. Seit elf Jahren steht dieselbe Seite da. Ich bin SEHR ausgeruht.', nach: 'Umgeblättert! Zum ersten Mal! Auf der nächsten Seite steht: Pause.' } },
         4: { figur: 'Paukist Rums', look: 'hf_pauke', dir: 2, sicht: 2, kampf: { name: 'Paukist Rums', team: [['Schlagfell', 28], ['Firnriese', 29]], geld: 1290, vor: 'In diesem Stück habe ich genau einen Schlag. Jetzt! Nein. Jetzt! Nein. JETZT!', nach: 'Zu früh. Oder elf Jahre zu spät. Beim Pauken liegt das nah beieinander.' } },
         5: { figur: 'Kantor Zapf', id: 'zapf', look: 'hf_zapf', dir: 1, fn: 'hfZapf' },
         6: { item: 'starksud', n: 1, text: 'In der Schneewehe steckt eine Thermoskanne. Kein Tee. Stärker.' },

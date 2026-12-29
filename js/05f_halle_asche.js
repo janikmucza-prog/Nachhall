@@ -1,6 +1,6 @@
 'use strict';
 // ===================================================================
-// NACHHALL  -  Karte: Halle von Hammerglut: Der Schichtwechsel
+// NACHHALL  -  Karte: Schichtwechsel: Der Schichtwechsel
 // Eine Hoehle als Hufeisen um den grossen Schmelzkessel. Der Eingang liegt im linken Fuss, die Hueterin im rechten.
 // Zeichen: g Halteplatz einer Lore (fest, liegt ueber der Lava)  x Einrichtung (was dort steht, sagt moebel)  ~ Lava
 // gleise: Strecken in Feldern, jede von der Station bis zur naechsten Weiche oder Station. Gemalt und befahren in js/08j_halle_asche.js
@@ -14,7 +14,7 @@ Object.assign(LOOK, {
 });
 Object.assign(INNEN_MEHR, {
   halle_asche: {
-    titel: 'Halle von Hammerglut', innen: true, dunkelheit: 1, musik: 'schicht', z: [
+    titel: 'Schichtwechsel', innen: true, dunkelheit: 1, musik: 'schicht', z: [
       '|||||||||||||||||||||||||||||||||||',
       '|||||||||||||||||||||||||||||||||||',
       '||||||||||||~_xx_3_x_~~||||||||||||',
@@ -45,10 +45,10 @@ Object.assign(INNEN_MEHR, {
     ],
     schildtext: ['SCHICHTPLAN. Bitte lesen, bevor etwas schmilzt.'],
     marken: {
-      1: { figur: 'Lehrling Nele Niete', id: 'schicht_nele', look: 'schicht_nele', dir: 2, sicht: 5, kampf: { team: [['Brandemse', 46], ['Glutrute', 46]], geld: 1880, vor: 'Halt! Ohne Helm darf hier keiner rein. Du hast einen Hut. Zählt das? Das klären wir im Kampf!', nach: 'Der Hut zählt. Ich schreibe es ins Heft. Unter „Helme, weiche“.' } },
-      2: { figur: 'Heizer Koks-Kalle', id: 'schicht_kalle', look: 'schicht_kalle', dir: 3, sicht: 4, kampf: { team: [['Glutmolch', 46], ['Wutglut', 47]], geld: 1920, vor: 'Ich habe heute vier Tonnen Kohle geschippt. Du bist die erste Abwechslung. Bleib!', nach: 'Danke. Jetzt tut mir etwas ANDERES weh.' } },
-      3: { figur: 'Gießerin Gunda Guss', id: 'schicht_gunda', look: 'schicht_gunda', dir: 0, sicht: 3, kampf: { team: [['Lavamol', 47], ['Schmelzpanz', 47], ['Glutmolch', 47]], geld: 1980, vor: 'Vorsicht, frisch gegossen! Das sollte eine Glocke werden. Es wurde ein Eimer. Jetzt bin ich in Stimmung.', nach: 'Du bist aus gutem Material. Wer hat dich gegossen?' } },
-      4: { figur: 'Schweißer Fritz Funke', id: 'schicht_fritz', look: 'schicht_fritz', dir: 3, sicht: 4, kampf: { team: [['Wuselblitz', 47], ['Messeraar', 47], ['Rüstspuk', 48]], geld: 2050, vor: 'Pause! Und in der Pause schweiße ich privat. Zum Beispiel deine Gewinnchancen zu.', nach: 'Die Naht hat nicht gehalten. Willst du ein Brot? Es ist nur außen Kohle.' } },
+      1: { figur: 'Nele', id: 'schicht_nele', look: 'schicht_nele', dir: 2, sicht: 5, kampf: { team: [['Brandemse', 46], ['Glutrute', 46]], geld: 1880, vor: 'Halt! Ohne Helm darf hier keiner rein. Du hast einen Hut. Zählt das? Das klären wir im Kampf!', nach: 'Der Hut zählt. Ich schreibe es ins Heft. Unter „Helme, weiche“.' } },
+      2: { figur: 'Koks-Kalle', id: 'schicht_kalle', look: 'schicht_kalle', dir: 3, sicht: 4, kampf: { team: [['Glutmolch', 46], ['Wutglut', 47]], geld: 1920, vor: 'Ich habe heute vier Tonnen Kohle geschippt. Du bist die erste Abwechslung. Bleib!', nach: 'Danke. Jetzt tut mir etwas ANDERES weh.' } },
+      3: { figur: 'Gunda', id: 'schicht_gunda', look: 'schicht_gunda', dir: 0, sicht: 3, kampf: { team: [['Lavamol', 47], ['Schmelzpanz', 47], ['Glutmolch', 47]], geld: 1980, vor: 'Vorsicht, frisch gegossen! Das sollte eine Glocke werden. Es wurde ein Eimer. Jetzt bin ich in Stimmung.', nach: 'Du bist aus gutem Material. Wer hat dich gegossen?' } },
+      4: { figur: 'Fritz', id: 'schicht_fritz', look: 'schicht_fritz', dir: 3, sicht: 4, kampf: { team: [['Wuselblitz', 47], ['Messeraar', 47], ['Rüstspuk', 48]], geld: 2050, vor: 'Pause! Und in der Pause schweiße ich privat. Zum Beispiel deine Gewinnchancen zu.', nach: 'Die Naht hat nicht gehalten. Willst du ein Brot? Es ist nur außen Kohle.' } },
       5: { item: 'starksud', n: 2, text: 'Zwei Flaschen Starker Sud, hinter der Kohle versteckt. Auf dem Zettel steht: „Gehört Kalle. Wirklich.“' },
       6: { item: 'glutkern', n: 1, text: 'Ein Glutkern, noch warm. Er lag auf der einzigen Insel ohne Geländer. Natürlich.' },
       7: { item: 'goldsiegel', n: 2, text: 'Zwei Goldsiegel in einer Brotdose. Darunter eine Gurke, die seit Jahren keine mehr ist.' },

@@ -4,6 +4,9 @@
 // kleine Geschichten der Randorte und was sich danach in der Welt aendert. Uebersicht: docs/geschichte.md
 // ===================================================================
 const fl = (n) => !!(SP && SP.flags[n]);
+// Wo noch etwas fehlt. L: [schon gefunden, 'im Irrweg'], … Solange noch gar nichts gefunden ist, bleibt es leer, dann nennt der Text alle Orte
+const undListe = (L) => L.length < 2 ? L.join('') : L.slice(0, -1).join(', ') + ' und ' + L[L.length - 1];
+const nochOffen = (L) => { const o = L.filter(e => !e[0]).map(e => e[1]); return o.length && o.length < L.length ? 'Noch offen: ' + undListe(o) + '.' : ''; };
 const HORCH_ORTE = ['moosgarten', 'flussaue', 'verwachsen'], HORCH_SPRUCH = { moosgarten: '„Einer trägt das Dorf.“', flussaue: '„Keiner hat es ihm gedankt.“', verwachsen: '„Er träumt, dass wir gehen.“' };
 function horchZahl() { return HORCH_ORTE.filter(o => fl('horch_' + o)).length; }
 const NAMEN_ORTE = [['name_gerold', 'irrweg'], ['name_edda', 'schilfsee'], ['name_linde', 'torfstich']];
@@ -19,8 +22,8 @@ const ZIELE = [
   { name: 'Grünwirr', da: () => true, fertig: 'Der Erste schläft wieder ruhig. Hinter der Sackgasse auf dem Farnpfad ist etwas aufgegangen.', schritte: [
     { t: 'Hol dir bei Ilva deine erste Kreatur. Ihr Zelt steht im Osten von Wurzelheim.', ok: () => fl('starter'), ort: () => 'wurzelheim' },
     { t: 'Verdiene dir bei Imme in Blätterdach das Wimmelzeichen.', ok: () => fl('zeichen1'), ort: () => 'blaetterdach' },
-    { t: () => 'Der Boden bebt. Drei alte Horchsteine wissen, warum: am Moosgarten, an der Flussaue und am Verwachsenen Pfad. Es klingen ' + horchZahl() + ' von 3.', ok: () => horchZahl() === 3, ort: () => HORCH_ORTE.find(o => !fl('horch_' + o)) },
-    { t: 'Die Steine rufen den Tempel. Öffne dort die Kammer der Schläfer. Denk an den Kinderreim aus Blätterdach.', ok: () => fl('krypta'), ort: () => 'tempelhain' },
+    { t: () => 'Der Boden bebt. Drei alte Horchsteine wissen, warum' + (nochOffen([[fl('horch_moosgarten'), 'am Moosgarten'], [fl('horch_flussaue'), 'an der Flussaue'], [fl('horch_verwachsen'), 'am Rankenpfad']]).replace('Noch', '. Noch') || ': am Moosgarten, an der Flussaue und am Rankenpfad.') + ' Es klingen ' + horchZahl() + ' von 3.', ok: () => horchZahl() === 3, ort: () => HORCH_ORTE.find(o => !fl('horch_' + o)) },
+    { t: 'Die Steine rufen den Tempel. Öffne dort die Schläferkammer. Denk an den Kinderreim aus Blätterdach.', ok: () => fl('krypta'), ort: () => 'tempelhain' },
     { t: 'Unten im Tempel, auf der großen Tafel, fehlt der letzte Satz. Lies ihn.', ok: () => fl('seite_gruen'), ort: () => 'tempelhain' },
     { t: 'In Wurzelheim ist eine Tür in der Riesenwurzel. Finde heraus, was darunter atmet.', ok: () => fl('atem'), ort: () => 'wurzelheim' },
     { t: 'Sprich mit der alten Frau am Brunnen. Du entscheidest, was das Dorf erfährt.', ok: () => fl('dorf'), ort: () => 'wurzelheim' } ] },
@@ -28,8 +31,8 @@ const ZIELE = [
     { t: 'Zünde im Irrweg die drei Laternen in der richtigen Reihenfolge an.', ok: () => fl('irrweg_frei'), ort: () => 'irrweg' },
     { t: () => fl('kloeppel') ? 'Häng den Klöppel in die Glocke von Altried und läute sie.' : fl('glocke_tipp') ? 'Hol den Klöppel der Glocke zurück. Ein Leiser hat ihn in den Torfstich getragen.' : 'In Altried steht eine stumme Glocke. Frag den Glöckner Tamm.', ok: () => fl('ebbe_altried'), ort: () => fl('glocke_tipp') && !fl('kloeppel') ? 'torfstich' : 'altried' },
     { t: 'Steig im Glockenturm ganz nach unten. Dort soll eine Wand voller Namen stehen.', ok: () => fl('namenwand'), ort: () => 'altried' },
-    { t: () => 'Drei Namen fehlen noch nicht lange an der Wand. Such sie im Irrweg, am Schilfsee und im Torfstich. Gefunden: ' + namenZahl() + ' von 3.', ok: () => namenZahl() === 3, ort: () => (NAMEN_ORTE.find(n => !fl(n[0])) || [])[1] },
-    { t: () => fl('moorsatz') ? 'Nenn am Lager der Leisen das Losungswort und stell dich Säusel. Es geht um eine Seite.' : 'Hinter dem Torfstich lagern die Leisen. Das Losungswort steht dort, wo Altrieds Kinder lernten.', ok: () => fl('versprechen1'), ort: () => fl('moorsatz') ? 'moorlager' : 'altried' },
+    { t: () => 'Drei Namen fehlen noch nicht lange an der Wand. ' + (nochOffen([[fl('name_gerold'), 'im Irrweg'], [fl('name_edda'), 'am Schilfsee'], [fl('name_linde'), 'im Torfstich']]) || 'Such sie im Irrweg, am Schilfsee und im Torfstich.') + ' Gefunden: ' + namenZahl() + ' von 3.', ok: () => namenZahl() === 3, ort: () => (NAMEN_ORTE.find(n => !fl(n[0])) || [])[1] },
+    { t: () => fl('moorsatz') ? 'Nenn am Leisenlager das Losungswort und stell dich Säusel. Es geht um eine Seite.' : 'Hinter dem Torfstich lagern die Leisen. Das Losungswort steht dort, wo Altrieds Kinder lernten.', ok: () => fl('versprechen1'), ort: () => fl('moorsatz') ? 'moorlager' : 'altried' },
     { t: 'Trag die Namen in der Kammer unter dem Glockenturm ein.', ok: () => fl('moor_fertig'), ort: () => 'altried' } ] },
 ];
 function schrittVon(z) { return z.schritte.find(s => !s.ok()); }
@@ -37,49 +40,7 @@ function satzVon(s) { return typeof s.t === 'function' ? s.t() : s.t; }
 function zielOrte() { return ZIELE.filter(z => z.da()).map(schrittVon).filter(Boolean).map(s => s.ort()).filter(Boolean); }
 function zielHier() { const moor = ['irrweg', 'stelzenried', 'schilfsee', 'altried', 'torfstich', 'moorlager'].includes(ortAussen(W.karte.id)), s = schrittVon(ZIELE[moor ? 1 : 0]); return s ? satzVon(s) : ''; }
 
-// ---------- Tagebuch: Ziel, Seiten, Briefe ----------
-const TAGEBUCH = ['Ziel', 'Aufgaben', 'Seiten', 'Briefe'];
-async function tagebuchMenue() {
-  const alle = () => ZIELE.filter(z => z.da()), zuL = () => { const f = alle().filter(z => !schrittVon(z)), o = alle().filter(schrittVon); return SP.zeigErledigt ? f : o; }; let ZL = zuL(), r = 0, i = Math.max(0, SEITEN.findIndex(s => s.da())), a = 0, v = 0; if (!ZL.length && !SP.zeigErledigt && alle().length) ZL = []; { const hier = zielHier(), q = hier ? ZL.findIndex(z => satzVon(schrittVon(z) || { t: '' }) === hier) : -1; if (q > 0) v = Math.max(0, Math.min(ZL.length - 2, q)); }      // aufgeschlagen wird das Ziel, das auch oben am Rand steht
-  const umschalten = () => { SP.zeigErledigt = !SP.zeigErledigt; ZL = zuL(); v = 0; a = 0; klick(); };
-  for (; ;) {
-    const was = await fenster({
-      merk: 'tagebuch', zeiger() { return r * 10 + i; },
-      zeichne() {
-        mb(holzGrund(3), 0, 0); mt('Tagebuch', 8, 4, { fett: true }); reiter(TAGEBUCH, r, 72, 3, 39);
-        if (r === 0) {
-          mb(pergament(460, 272, 71), 5, 20); let y = 26;
-          if (v > 0) tx('▲', 224, 24, { g: 6, c: '#b0402e' }); if (v + 2 < ZL.length) tx('▼', 224, 146, { g: 6, c: '#b0402e' }); if (!ZL.length) tx(SP.zeigErledigt ? 'Noch ist kein Ziel ganz geschafft.' : 'Alles geschafft! Mehr Ziele gibt es gerade nicht.', 14, 30, { g: 7, c: TINTE2 }); if (!SP.zeigErledigt && ZL.length === 1 && alle().length < 3) tx('Weiter im Süden liegt noch mehr. Sehr viel mehr.', 14, 93, { g: 7, c: TINTE2 }); if (SP.zeigErledigt || alle().some(z => !schrittVon(z))) tx(SP.zeigErledigt ? 'A: offene Ziele zeigen (' + alle().filter(schrittVon).length + ')' : 'A: erledigte Ziele zeigen (' + alle().filter(z => !schrittVon(z)).length + ')', 14, 146, { g: 6, c: '#b0402e' });
-          for (const z of ZL.slice(v, v + 2)) {
-            const s = schrittVon(z), n = z.schritte.filter(q => q.ok()).length; tx(z.name, 14, y, { fett: true, c: TINTE });
-            z.schritte.forEach((q, k) => { const x = 222 - (z.schritte.length - k) * 9; ctx.fillStyle = '#6a4426'; ctx.fillRect(x, y + 1, 7, 7); ctx.fillStyle = q.ok() ? '#5aa050' : q === s ? '#ffd04a' : '#e8d8b0'; ctx.fillRect(x + 1, y + 2, 5, 5); });
-            strich(14, y + 12, 210); umbruch(s ? satzVon(s) : z.fertig, 206, 7).slice(0, 4).forEach((t, k) => tx(t, 14, y + 16 + k * 10, { g: 7, c: s ? TINTE : '#3a7a3a' })); y += 63;
-          }
-        } else if (r === 1) maleAufgaben(Math.min(a, aufgabenListe().length)); else if (r === 2) {
-          mb(pergament(300, 272, 72), 85, 20);
-          SEITEN.forEach((s, k) => { const y = 21 + k * 26.5, an = k === i; mb(holzTafel(152, 48, an, k), 5, y); mt('Seite ' + (k + 1), 12, y + 3, { g: 7, c: an ? '#fff6d8' : '#e4caa2' }); mt(s.da() ? s.ort : 'fehlt', 12, y + 12, { g: 6, c: s.da() ? '#ffd890' : '#a08868' }); });
-          const s = SEITEN[i]; tx('Das Versprechen', 94, 27, { fett: true, c: TINTE }); strich(94, 39, 132); let y = 43;
-          if (s.da()) { for (const a of s.text) { for (const t of umbruch(a, 130, 7)) { tx(t, 94, y, { g: 7, c: TINTE }); y += 9; } y += 3; } tx(s.wer, 226, 139, { g: 6, a: 'right', c: '#b0402e' }); }
-          else umbruch(k2(i), 130, 7).forEach((t, k) => tx(t, 94, y + k * 10, { g: 7, c: TINTE2 }));
-          if (fl('seite_gruen') && fl('versprechen1')) tx('Eine von beiden lügt.', 94, 146, { g: 6, c: '#b0402e' });
-        }
-      },
-      tipp(px, py) {
-        const n = reiterBei(px, py, 4, 72, 3, 39); if (n >= 0) { klick(); if (n === 3) return this.fertig('briefe'); r = n; return; }
-        if (r === 0) return this.taste(py > 142 && px < 180 ? 'a' : py < 84 ? 'up' : 'down');
-        if (r === 1) { const L = aufgabenListe().length, ab = aufgabenAb(a, L), q = ab + Math.floor((py - 21) / 22); if (px < 90 && py >= 134) return umschalten(); if (px < 90 && py >= 21 && q < L && q < ab + 5) { a = q; klick(); } else if (px >= 92 && a < L) this.taste('a'); }
-        else if (r === 2 && px < 82 && py >= 21) { const q = Math.floor((py - 21) / 26.5); if (q < 5) { i = q; klick(); } }
-      },
-      taste(k) {
-        const L = aufgabenListe(), hoch = k === 'up', runter = k === 'down'; if (k === 'b' || k === 'm') return this.fertig(null);
-        if (k === 'left') { if (r > 0) { r--; klick(); } } else if (k === 'right') { klick(); if (r === 2) return this.fertig('briefe'); r++; }
-        else if (hoch || runter) { if (r === 0) { v = Math.max(0, Math.min(ZL.length - 2, v + (hoch ? -1 : 1))); klick(); } else if (r === 1) { const z = L.length + 1; a = (Math.min(a, L.length) + (hoch ? z - 1 : 1)) % z; klick(); } else if (r === 2) { i = (i + (hoch ? 4 : 1)) % 5; klick(); } }
-        else if (k === 'a') { if (r === 0 || (r === 1 && a >= L.length)) umschalten(); else if (r === 1 && L[a] && SP.flags['q_' + L[a].id] === 1) { SP.flags.verfolgt = SP.flags.verfolgt === L[a].id ? 0 : L[a].id; ton(79, 0.1, 'square', 0.05); } }
-      },
-    });
-    if (was !== 'briefe') return; await briefMenue();
-  }
-}
+// ---------- Tagebuch. Die Seite selbst steht in js/08s_buecher.js ----------
 function k2(i) { return i < 2 ? 'Diese Seite fehlt noch. Sie liegt irgendwo in ' + (i ? 'den Händen der Leisen im Nebelmoor.' : 'Grünwirr, an einem Ort, den jemand aus allen Karten radiert hat.') : 'Diese Seite fehlt. Der Rand ist sauber ausgerissen. Sie gehört nach ' + (i === 2 ? 'Stufenland.' : i === 3 ? 'Tieflicht.' : 'ganz am Ende.'); }
 
 // ---------- Bilder ----------
@@ -121,8 +82,8 @@ async function horchKlang(ort) {
 const MOOS_VERSTECK = [[4, 3], [14, 3], [16, 8], [5, 11], [13, 12], [16, 4]];
 Object.assign(EREIGNIS, {
   async moosGaertnerin() {
-    if (fl('horch_moosgarten')) return rede(['Er summt wieder! Seitdem wächst das Moos nach oben. Vorher wuchs es nur zur Seite.', 'Mein Mann sagt, das bilde ich mir ein. Mein Mann ist auch sehr moosig.'], 'Moosgärtnerin');
-    await rede(['Hier kommen Wesen trinken, die auf dem Farnpfad keiner sieht. Früher kamen mehr. Da hat der alte Stein noch gesungen.', 'Dann ist ihm sein Ton heruntergefallen. Lach nicht, der liegt hier irgendwo im Moos.', 'Halt dein Ohr an den Stein, dann weißt du, wie er klingt. Je näher du kommst, desto heller wird er.'], 'Moosgärtnerin');
+    if (fl('horch_moosgarten')) return rede(['Er summt wieder! Seitdem wächst das Moos nach oben. Vorher wuchs es nur zur Seite.', 'Mein Mann sagt, das bilde ich mir ein. Mein Mann ist auch sehr moosig.'], 'Moosfrau');
+    await rede(['Hier kommen Wesen trinken, die auf dem Farnpfad keiner sieht. Früher kamen mehr. Da hat der alte Stein noch gesungen.', 'Dann ist ihm sein Ton heruntergefallen. Lach nicht, der liegt hier irgendwo im Moos.', 'Halt dein Ohr an den Stein, dann weißt du, wie er klingt. Je näher du kommst, desto heller wird er.'], 'Moosfrau');
   },
   async horchMoos() {
     if (fl('horch_moosgarten')) return rede(HORCH_SPRUCH.moosgarten, 'Horchstein');
@@ -131,8 +92,8 @@ Object.assign(EREIGNIS, {
     await sag('Lauf los und hör zu. Die Balken über dir zeigen, wie nah du bist.');
   },
   async schleicherin() {
-    if (fl('horch_verwachsen')) return rede(['Du hast es geschafft. Ohne ein einziges Rascheln. Willst du nicht bei uns anfangen?', 'Nein? Schade. Du wärst sehr leise gewesen.'], 'Leise auf Zehenspitzen');
-    await rede(['Psst! Der Stein dort oben ist schreckhaft. Raschelst du im hohen Gras, stellt er sich taub.', 'Es gibt einen Weg, der kein einziges Blatt berührt. Er macht unterwegs einen Bogen nach rechts.', 'Wenn es doch raschelt: komm hierher zurück, atme aus, und noch einmal. Ich übe seit Dienstag.'], 'Leise auf Zehenspitzen');
+    if (fl('horch_verwachsen')) return rede(['Du hast es geschafft. Ohne ein einziges Rascheln. Willst du nicht bei uns anfangen?', 'Nein? Schade. Du wärst sehr leise gewesen.'], 'Schleicherin');
+    await rede(['Psst! Der Stein dort oben ist schreckhaft. Raschelst du im hohen Gras, stellt er sich taub.', 'Es gibt einen Weg, der kein einziges Blatt berührt. Er macht unterwegs einen Bogen nach rechts.', 'Wenn es doch raschelt: komm hierher zurück, atme aus, und noch einmal. Ich übe seit Dienstag.'], 'Schleicherin');
   },
   async horchStill() {
     if (fl('horch_verwachsen')) return rede(HORCH_SPRUCH.verwachsen, 'Horchstein');
@@ -148,10 +109,10 @@ Object.assign(EREIGNIS, {
     await horchKlang('flussaue');
   },
   async schuhMann() {
-    if (fl('schuh_ende') ) return rede(SP.flags.schuh_ende === 1 ? ['Barfuß merkt man viel mehr. Den Boden zum Beispiel. Der atmet, glaube ich.'] : ['Neue Schuhe. Beide rechts. Der Händler hatte nur noch rechte.'], 'Mann ohne linken Schuh');
-    await rede(['Du warst an der Flussaue? Und? Weißt du, wer meinen linken Schuh hat?'], 'Mann ohne linken Schuh'); const n = await wahl(['Ein Nagwitz und seine Jungen', 'Keine Ahnung'], { x: 60, y: 74, w: 172 });
-    if (n === 0) { SP.flags.schuh_ende = 1; await rede(['Junge? In MEINEM Schuh?', '...Schlafen sie gut darin?', 'Dann sollen sie ihn behalten. Hier, das wollte ich dem Finder geben. Du hast ja gefunden.'], 'Mann ohne linken Schuh'); gib('goldsiegel', 1); await sag('Du erhältst ein Goldsiegel.'); }
-    else { SP.flags.schuh_ende = 2; await rede(['Schade. Dann kaufe ich wieder ein Paar und werfe den linken gleich weg. Spart Zeit.'], 'Mann ohne linken Schuh'); }
+    if (fl('schuh_ende') ) return rede(SP.flags.schuh_ende === 1 ? ['Barfuß merkt man viel mehr. Den Boden zum Beispiel. Der atmet, glaube ich.'] : ['Neue Schuhe. Beide rechts. Der Händler hatte nur noch rechte.'], 'Schuhmann');
+    await rede(['Du warst an der Flussaue? Und? Weißt du, wer meinen linken Schuh hat?'], 'Schuhmann'); const n = await wahl(['Ein Nagwitz und seine Jungen', 'Keine Ahnung'], { x: 60, y: 74, w: 172 });
+    if (n === 0) { SP.flags.schuh_ende = 1; await rede(['Junge? In MEINEM Schuh?', '...Schlafen sie gut darin?', 'Dann sollen sie ihn behalten. Hier, das wollte ich dem Finder geben. Du hast ja gefunden.'], 'Schuhmann'); gib('goldsiegel', 1); await sag('Du erhältst ein Goldsiegel.'); }
+    else { SP.flags.schuh_ende = 2; await rede(['Schade. Dann kaufe ich wieder ein Paar und werfe den linken gleich weg. Spart Zeit.'], 'Schuhmann'); }
   },
   // ---------- Tempel, Riesenwurzel, Dorf ----------
   async oda(f) {
@@ -170,7 +131,7 @@ Object.assign(EREIGNIS, {
     await sag('Ein Auge geht auf. Es ist größer als deine Haustür. Es sieht dich an, lange und ohne Eile.'); await rede('„Schon wieder du.“', 'Urwurz'); W.auge = 0; await pause(30); await sag('Das Auge fällt zu. Du warst noch nie hier.');
   },
   async runhild(f) {
-    const R = 'Runhild am Brunnen';
+    const R = 'Runhild';
     if (fl('dorf')) return rede(SP.flags.dorf === 1 ? ['Alle laufen jetzt in Filzschuhen. Und nachts singt wieder jemand. Ich glaube, er mag es.', 'Wenn du uns einmal brauchst: Wir kommen. Leise, aber wir kommen.'] : ['Nur du und ich, hm? Manchmal stelle ich ihm einen Eimer Wasser an die Wurzel. Er ist morgens leer.', 'Ein Geheimnis wird nicht leichter, nur weil man es zu zweit trägt.'], R);
     if (!fl('atem')) return rede(['Du warst im Tempel, das sehe ich dir an. Du hast mich das alles schon einmal gefragt. Nein? Dann verwechsle ich dich.', 'Hier direkt neben dem Brunnen, in der Riesenwurzel, ist eine Tür. Wir reden nicht darüber. Geh hinein. Dann reden wir.'], R);
     await rede(['Du hast ihn gesehen. Dann weißt du jetzt, was ich seit sechzig Jahren weiß.', 'Meine Großmutter hat es mir gesagt und ich sollte schweigen. Aber ich bin alt, und das Beben haben alle gespürt.', 'Du hast ihn beruhigt. Du entscheidest. Soll das Dorf wissen, worauf es steht?'], R);
@@ -245,11 +206,11 @@ async function pruefeMoor() {
   await rede(SEITEN[0].text, 'Das Versprechen, Seite 1'); SP.flags.seite_gruen = 1; await sag('Du legst die Seite ins Tagebuch.'); await sag('Dahinter ist ein Hügel eingeritzt, mit einem Dorf obendrauf und einem Brunnen neben einer großen Wurzel. Du kennst diesen Brunnen.');
 }; }
 { const alt = EREIGNIS.gloeckner; EREIGNIS.gloeckner = async function (...a) {
-  if (fl('moor_fertig')) return rede(['Linde kommt jetzt jeden Abend ans Ufer. Sie ist so groß geworden! Sie hatte nur mich vergessen. Und ich sie, ehrlich gesagt.', 'Es ist wieder laut hier. Kinder, Hämmer, Streit um den Steg. Herrlich.'], 'Glöckner Tamm'); await alt(...a);
-  if (fl('name_linde')) await rede(['Was hast du da? Ein Halsband? ...Linde. Das war mein Kitz. Eines Tages stand es im Nebel, und mir fiel der Name nicht ein.', 'Ich habe gerufen. Aber ohne Namen ruft man nur ins Wasser. Bring ihn nach unten, zur Wand. Bitte.'], 'Glöckner Tamm');
+  if (fl('moor_fertig')) return rede(['Linde kommt jetzt jeden Abend ans Ufer. Sie ist so groß geworden! Sie hatte nur mich vergessen. Und ich sie, ehrlich gesagt.', 'Es ist wieder laut hier. Kinder, Hämmer, Streit um den Steg. Herrlich.'], 'Tamm'); await alt(...a);
+  if (fl('name_linde')) await rede(['Was hast du da? Ein Halsband? ...Linde. Das war mein Kitz. Eines Tages stand es im Nebel, und mir fiel der Name nicht ein.', 'Ich habe gerufen. Aber ohne Namen ruft man nur ins Wasser. Bring ihn nach unten, zur Wand. Bitte.'], 'Tamm');
 }; }
 { const alt = EREIGNIS.treppenWaechter; EREIGNIS.treppenWaechter = async function (...a) {
-  if (!fl('moor_fertig')) return alt(...a); await rede(['Fertig gezählt! 11.482 Stufen. Nein, warte. 11.483. Da ist über Nacht eine dazugekommen.', 'Und vorhin ist die ganze Treppe ein Stück nach links gerückt. Ich lasse da niemanden drauf, bis sie stillhält.'], 'Treppenwächter');
+  if (!fl('moor_fertig')) return alt(...a); await rede(['Fertig gezählt! 11.482 Stufen. Nein, warte. 11.483. Da ist über Nacht eine dazugekommen.', 'Und vorhin ist die ganze Treppe ein Stück nach links gerückt. Ich lasse da niemanden drauf, bis sie stillhält.'], 'Treppenwart');
 }; }
 
 // ---------- Kleine Spiele ----------
@@ -285,7 +246,7 @@ const DORF_SATZ = {
   1: { kind1: ['Wir spielen jetzt „Der Boden schläft“. Wer hüpft, hat verloren.'], 'd:Barfüßiger Junge': ['Ich war schon immer barfuß! Jetzt machen es alle nach.'], 'd:Schuster vor der Werkstatt': ['Filzsohlen. Alle wollen Filzsohlen. Ich habe drei Wochen nicht geschlafen, und das LEISE.'], 'd:Gärtnerin an den Wurzeln': ['Ich gieße die große Wurzel jetzt mit warmem Wasser. Man will ja nett sein.'], 'd:Bos ältere Schwester': ['Bo hat früher Löcher in den Hügel gebuddelt. Ich sage es ihm lieber nicht.'], 'd:Wäscherin mit Korb': ['Wenn er tief ausatmet, trocknet die Wäsche doppelt so schnell.'] },
   2: { kind1: ['Es bebt gar nicht mehr. Schade. Wir hatten ein Hüpfspiel dazu.'], 'd:Mürrischer Opa am Zaun': ['Das Beben? Der Wind! In meinem Alter kennt man den Wind.'], 'd:Prahlerischer Dorfjunge': ['Ich hatte überhaupt keine Angst! Ich war nur zufällig unter dem Bett.'], 'd:Schuster vor der Werkstatt': ['Runhild schaut in letzter Zeit so oft auf ihre Füße. Drücken die Schuhe?'], 'd:Gärtnerin an den Wurzeln': ['Komisch. Seit neuestem steht morgens immer ein leerer Eimer an der Wurzel.'] },
 };
-const BRUNNEN = { id: 'runhild', x: 13, y: 11, look: 'oma', dir: 0, name: 'Runhild am Brunnen', fn: 'runhild' };
+const BRUNNEN = { id: 'runhild', x: 13, y: 11, look: 'oma', dir: 0, name: 'Runhild', fn: 'runhild' };
 function dorfLeute() {
   if (W.karte.id !== 'wurzelheim') return; const S = DORF_SATZ[SP.flags.dorf]; if (!S) return;
   if (SP.flags.dorf === 1) W.fig = W.fig.filter(f => !['d:Mürrischer Opa am Zaun', 'd:Prahlerischer Dorfjunge'].includes(f.id)); for (const f of W.fig) if (S[f.id]) f.text = S[f.id];
@@ -294,6 +255,7 @@ function neuesExtra(k, bild, x, y, tat, vor, da) {      // ein Ding, das erst du
   const e = k.extras = k.extras || [], alt = e.find(q => q.bild === bild), key = x + ',' + y; if (da && !alt) { e.push({ bild, x, y, mitte: 16, vor, unter: k.z[y][x] }); k.taten = k.taten || {}; k.taten[key] = tat; if (!FEST.includes(k.z[y][x])) k.z[y][x] = 'k'; k.neu = true; }
   else if (!da && alt) { e.splice(e.indexOf(alt), 1); delete k.taten[key]; k.z[y][x] = alt.unter; k.neu = true; }
 }
+const MOOR_NAME = { 'g:stelzenried3': 'Ada', 'g:stelzenried5': 'Wilma' };      // so heißen sie wieder, wenn das Moor fertig ist. Auch die Aufgaben nennen sie dann so (geberName)
 function geschichteBetreten(id, k) {
   W.klang = null; W.raschel = 0;
   if (id === 'wurzelheim') {
@@ -303,14 +265,14 @@ function geschichteBetreten(id, k) {
   if (id === 'farnpfad') neuesExtra(k, 'bogen', 16, 6, 'bogen', 30, fl('gruen_fertig'));
   if (id === 'verwachsen') neuesExtra(k, 'tarnstein', 13, 1, 'tarnelo', 30, fl('gruen_fertig') && !SP.gebunden[wesenNr('Tarnelo')]);
   if (HORCH_ORTE.includes(id)) k.neu = true;
-  if (id === 'lianenfurt' && fl('horch_flussaue')) for (const f of W.fig) if (f.id === 'schuh') { f.fn = 'schuhMann'; f.name = 'Mann ohne linken Schuh'; }
+  if (id === 'lianenfurt' && fl('horch_flussaue')) for (const f of W.fig) if (f.id === 'schuh') { f.fn = 'schuhMann'; f.name = 'Schuhmann'; }
   const text = (fig, name, t) => { const f = W.fig.find(q => q.id === fig); if (f) { f.text = t; f.name = name; } };
-  if (id === 'stelzenried') { if (fl('moor_fertig')) { text('g:stelzenried3', 'Netzflickerin Ada', ['Ada! Mit A. Ich sticke es jetzt in jedes Netz.', 'Und der Boden ist seit gestern nicht umgezogen.']); text('g:stelzenried5', 'Irrlichtzählerin Wilma', ['Nur noch neun Lichter. Die anderen sind nach Hause gegangen, glaube ich.']); } else text('g:stelzenried3', 'Netzflickerin', ['Wir bauen auf Stelzen, weil der Boden hier manchmal umzieht.', 'Ich heiße übrigens... Moment. Es fängt mit einem Buchstaben an. Das passiert hier in letzter Zeit allen.']); }
+  if (id === 'stelzenried') { if (fl('moor_fertig')) { text('g:stelzenried3', MOOR_NAME['g:stelzenried3'], ['Ada! Mit A. Ich sticke es jetzt in jedes Netz.', 'Und der Boden ist seit gestern nicht umgezogen.']); text('g:stelzenried5', MOOR_NAME['g:stelzenried5'], ['Nur noch neun Lichter. Die anderen sind nach Hause gegangen, glaube ich.']); } else text('g:stelzenried3', 'Netzfrau', ['Wir bauen auf Stelzen, weil der Boden hier manchmal umzieht.', 'Ich heiße übrigens... Moment. Es fängt mit einem Buchstaben an. Das passiert hier in letzter Zeit allen.']); }
   const eddaDa = (ort, x, y) => { if (id === ort) W.fig.push({ id: 'edda', x, y, px: x * TS, py: y * TS, hx: x, hy: y, t: 200, geht: 0, schritt: 0, look: 'frau', dir: 0, fn: 'eddaRedet' }); }; if (fl('moor_fertig')) { if (SP.flags.edda === 1) eddaDa('altried', 21, 12); else eddaDa('schilfsee', 14, 15); }
   if (id === 'altried' && fl('ein_linde') && fl('moor_fertig')) W.geweih = 150;
 }
 EREIGNIS.eddaRedet = async function () {
-  if (SP.flags.edda === 1) { await rede(['Du hast mich eingetragen. Obwohl ich dich gebeten hatte.', 'Ich war wütend. Zwei Tage. Dann hat mich ein Kind mit Namen gegrüßt, und ich habe geweint. Beides stimmt also.'], 'Edda'); if (!fl('edda_dank')) { SP.flags.edda_dank = 1; gib('frostkristall', 1); await sag('Edda gibt dir einen Frostkristall. „Für die Entscheidung. Nicht dafür, dass sie richtig war.“'); } return; }
+  if (SP.flags.edda === 1) { await rede(['Du hast mich eingetragen. Obwohl ich dich gebeten hatte.', 'Ich war wütend. Zwei Tage. Dann hat mich ein Kind mit Namen gegrüßt, und ich habe geweint. Beides stimmt also.'], 'Edda'); if (!fl('edda_dank')) { SP.flags.edda_dank = 1; gib('frostkristall', 1); await sag('Edda gibt dir einen Eiskristall. „Für die Entscheidung. Nicht dafür, dass sie richtig war.“'); } return; }
   await rede(['Kennen wir uns? Nein? Gut.', 'Ich weiß nicht mehr, wie ich heiße, und es ist sehr ruhig in mir. Falls du etwas damit zu tun hast: Danke.'], 'Frau am See'); if (!fl('edda_dank')) { SP.flags.edda_dank = 1; gib('flutperle', 1); await sag('Sie legt dir eine Flutperle in die Hand und schaut wieder aufs Wasser.'); }
 };
 { const alt = betreten; betreten = function (id, k) { alt(id, k); geschichteBetreten(id, k); }; }
@@ -338,7 +300,7 @@ function klangSchritt() {
   if (k.id === 'altried' && fl('moor_fertig')) for (const [x, y] of [[10.6, 17], [14, 17], [13.4, 6.4], [6, 4], [21, 4]]) { const a = x * 16 + 4 - kx / 2, b = y * 16 + 2 - ky / 2; for (const [r, al] of [[16, 0.1], [9, 0.18], [4, 0.4]]) { ctx.fillStyle = 'rgba(255,206,110,' + al + ')'; ctx.beginPath(); ctx.arc(a, b, r + Math.sin(bildNr / 20 + x) * 0.7, 0, 7); ctx.fill(); } }
   if (W.klang) { const x = W.s.px + 8 - kx / 2, y = W.s.py - 14 - ky / 2; ctx.fillStyle = 'rgba(20,24,40,0.65)'; ctx.fillRect(x - 13, y - 9, 26, 11); for (let i = 0; i < 5; i++) { const an = i < W.klang.nah, h = 2 + i * 1.3; ctx.fillStyle = an ? ['#6ab0e0', '#6ad0b0', '#a8d860', '#f0c840', '#f08040'][i] : '#4a5468'; ctx.fillRect(x - 11 + i * 4.7, y - h, 3.4, h); } }
   if (W.raschelT > 0) { W.raschelT--; tx('raschel!', W.s.px + 8 - kx / 2, W.s.py - 24 - ky / 2 - (70 - W.raschelT) / 8, { a: 'center', g: 7, c: '#ffffff', schatten: '#2a3a20' }); }
-  if (W.ruettel > 0) { W.ruettel--; const r = Math.min(2.4, W.ruettel / 14); cv.style.transform = W.ruettel ? 'translate(' + ((bildNr % 2 ? r : -r)).toFixed(1) + 'px,' + ((bildNr % 3 - 1) * r * 0.7).toFixed(1) + 'px)' : ''; }
+  if (W.ruettel > 0) { W.ruettel--; const r = Math.min(2.4, W.ruettel / 14); cv.style.translate = W.ruettel ? (bildNr % 2 ? r : -r).toFixed(1) + 'px ' + ((bildNr % 3 - 1) * r * 0.7).toFixed(1) + 'px' : ''; } else if (cv.style.translate) cv.style.translate = '';      // translate und nicht transform: damit wird das Bild in die Mitte gerückt
   // Ein neues Ziel wird einmal kurz gezeigt
   if (!sperre && !UI.length && !(W.titelT > 0) && fl('starter')) { const z = zielHier(); if (z !== SP.ziel) { if (SP.ziel !== undefined && z) W.zielT = 260; SP.ziel = z; } }
   if (W.zielT > 0 && !UI.length) { W.zielT--; const y = Math.min(0, (260 - W.zielT) * 1.5 - 44, W.zielT * 1.5 - 44), L = umbruch(zielHier(), 216, 7).slice(0, 3); kasten(4, 4 + y, 232, 17 + L.length * 9, { c: '#fff7e6' }); tx('Neues Ziel', 11, 8 + y, { g: 6, c: '#8a4a2a' }); L.forEach((t, i) => tx(t, 11, 16 + y + i * 9, { g: 7, c: '#3a2618' })); }

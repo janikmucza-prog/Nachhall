@@ -31,14 +31,18 @@
   @media (orientation: portrait) { #rahmen { flex: 0 1 auto; height: calc(100vw * 2 / 3 + 14px); max-height: calc(100% - 196px); } #steuer { flex: 1 1 auto; height: auto; min-height: 190px; max-height: 420px; } }
   /* Tablet: groessere Tasten, ganz aussen fuer die Daumen */
   @media (min-width: 700px) and (min-height: 621px) { #steuer { --k: 1.3; } }
-  /* Handy quer: Bild in voller Hoehe, Tasten halb durchsichtig darueber an den Seiten */
+  /* Handy quer: links das Kreuz, rechts Menue, A und B uebereinander, dazwischen das Bild. Nichts liegt auf dem Bild */
   @media (orientation: landscape) and (max-height: 620px) {
-    #steuer { --k: 0.86; position: fixed; inset: 0; height: auto; pointer-events: none; } #steuer .t { pointer-events: auto; opacity: 0.74; } .kreuz::after { opacity: 0.74; }
-    body:not(.mitkreuz) #rahmen { margin-right: 110px; }   /* ohne Kreuz rueckt das Bild nach links, A und B liegen daneben */
-    .kreuz { left: calc(10px + env(safe-area-inset-left)); top: auto; bottom: 14px; margin: 0; } #ta { right: calc(12px + env(safe-area-inset-right)); top: auto; bottom: 74px; margin: 0; } #tb { right: calc(84px + env(safe-area-inset-right)); top: auto; bottom: 16px; margin: 0; } #tm { top: 8px; left: auto; right: calc(12px + env(safe-area-inset-right)); margin: 0; } #hinweis { display: none; }
+    :root { --q: 0.86; } #steuer { --k: var(--q); position: fixed; inset: 0; height: auto; pointer-events: none; } #steuer .t { pointer-events: auto; }
+    #rahmen { margin-right: calc(82px * var(--q) + 8px); } body.mitkreuz #rahmen { margin-left: calc(162px * var(--q) + 10px); }
+    .kreuz { left: calc(8px + env(safe-area-inset-left)); top: auto; bottom: 14px; margin: 0; } #ta, #tb { right: calc(8px + env(safe-area-inset-right)); top: auto; margin: 0; } #ta { bottom: calc(86px * var(--q) + 14px); } #tb { bottom: 14px; } #tm { width: calc(82px * var(--k)); height: 40px; border-radius: 20px; top: 8px; left: auto; right: calc(5px + env(safe-area-inset-right)); margin: 0; } #hinweis { display: none; }
   }
+  @media (orientation: landscape) and (max-height: 620px) and (max-width: 800px) { :root { --q: 0.74; } }   /* kleine Handys: Die Tasten geben dem Bild etwas ab */
+  /* Karte, Aufgaben (js/08r_karte_grund.js) und Menü (js/08s_grund.js) liegen über dem ganzen Schirm. Die Tasten auf dem Bildschirm sind so lange weg */
+  #kartenblatt { position: fixed; left: 0; top: 0; right: 0; bottom: 0; z-index: 20; background: #2a160e; touch-action: none; }
+  body.karteoffen #tastatur, body.karteoffen #hinweis { display: none !important; }
   /* Maus und Tastatur: keine Tasten auf dem Bildschirm */
-  @media (hover: hover) and (pointer: fine) { #steuer { display: none; } #rahmen { flex: 1 1 0; height: auto; max-height: none; margin-bottom: 30px; } #tastatur { display: block; } }
+  @media (hover: hover) and (pointer: fine) { #steuer { display: none; } #rahmen { flex: 1 1 0; height: auto; max-height: none; margin-bottom: 30px; } body #rahmen, body.mitkreuz #rahmen { margin-left: 0; margin-right: 0; } #tastatur { display: block; } }
   /* Ohne Steuerkreuz, der Normalfall: gelaufen wird mit dem Finger. Das Kreuz laesst sich im Menue zuschalten. */
   body:not(.mitkreuz) .kreuz, body:not(.mitkreuz) .mk, body.mitkreuz .ok { display: none; }
   .ok span { margin: 0 9px; white-space: nowrap; }
@@ -85,6 +89,7 @@
 <script src="js/02e_gemalt.js"></script>
 <script src="js/03_daten_wesen.js"></script>
 <script src="js/04_daten_kampf.js"></script>
+<script src="js/04b_kueken.js"></script>
 <script src="js/05_welt.js"></script>
 <script src="js/05a_biotope.js"></script>
 <script src="js/05e_wege_wald_stufen.js"></script>
@@ -111,12 +116,16 @@
 <script src="js/05d_gebiete.js"></script>
 <script src="js/05e_hallen.js"></script>
 <script src="js/05j_alte_haeuser.js"></script>
+<script src="js/05k_nesthof.js"></script>
+<script src="js/05k_schonung.js"></script>
 <script src="js/05b_bilder.js"></script>
 <script src="js/05b_figuren.js"></script>
 <script src="js/05c_symbole.js"></script>
 <script src="js/06_spiel.js"></script>
 <script src="js/06b_menue.js"></script>
 <script src="js/06c_gehege.js"></script>
+<script src="js/06d_begleiter.js"></script>
+<script src="js/06e_kueken_bild.js"></script>
 <script src="js/07_kampf.js"></script>
 <script src="js/08_gebiete.js"></script>
 <script src="js/08b_geschichte.js"></script>
@@ -161,6 +170,27 @@
 <script src="js/08j_umgebung_hallen.js"></script>
 <script src="js/08k_wege_wald_stufen.js"></script>
 <script src="js/08k_wege_tief_kueste.js"></script>
+<script src="js/08l_beete.js"></script>
+<script src="js/08l_angeln.js"></script>
+<script src="js/08l_revanche.js"></script>
+<script src="js/08o_eier.js"></script>
+<script src="js/08o_graben.js"></script>
+<script src="js/08o_schonung.js"></script>
+<script src="js/08m_karte.js"></script>
+<script src="js/08r_karte_grund.js"></script>
+<script src="js/08r_karte_welt.js"></script>
+<script src="js/08r_karte_liste.js"></script>
+<script src="js/08l_leute.js"></script>
+<script src="js/08n_sicht.js"></script>
+<!-- Menü als Lager: Texte, Lagerbild, dann die Seiten -->
+<script src="js/08s_texte.js"></script>
+<script src="js/08s_lager.js"></script>
+<script src="js/08s_grund.js"></script>
+<script src="js/08s_blatt.js"></script>
+<script src="js/08s_beutel.js"></script>
+<script src="js/08s_kampf_laden.js"></script>
+<script src="js/08s_team.js"></script>
+<script src="js/08s_buecher.js"></script>
 <script src="js/09_update.js"></script>
 <script>
   (function () {

@@ -1,6 +1,6 @@
 # Geschichte, Ziele und Aufgaben
 
-Code: `js/08b_geschichte.js` (Hauptgeschichte, Tagebuch, Randorte), `js/08c_aufgaben.js` (Aufgaben), `js/08e_biotope.js` (Stufenland, Tieflicht, Splitterküste, Finale), `js/08i_<land>.js` und `js/08k_<land>.js` (die vier vergessenen Länder), Karten in `js/05d_gebiete.js` und den übrigen `js/05…`-Dateien.
+Code: `js/08b_geschichte.js` (Hauptgeschichte, Tagebuch, Randorte), `js/08c_aufgaben.js` (Aufgaben), `js/08m_karte.js` und `js/08r_karte_*.js` (Karte und Aufgaben, siehe `docs/karte.md`), `js/08e_biotope.js` (Stufenland, Tieflicht, Splitterküste, Finale), `js/08i_<land>.js` und `js/08k_<land>.js` (die vier vergessenen Länder), Karten in `js/05d_gebiete.js` und den übrigen `js/05…`-Dateien.
 
 ## Grundidee
 
@@ -24,7 +24,7 @@ Beben nach dem ersten Hallenzeichen, drei Horchsteine an den Randorten, Tempelta
 
 - Moosgarten: Ton suchen, Töne und Balken zeigen die Nähe.
 - Flussaue: linke Fußspuren zum Bau des Nagwitz, zugreifen oder warten.
-- Verwachsener Pfad: Weg finden, ohne das hohe Gras zu berühren.
+- Rankenpfad: Weg finden, ohne das hohe Gras zu berühren.
 
 ## Nebelmoor
 
@@ -32,7 +32,7 @@ Drei verlorene Namen: Gerold (Irrweg), Edda (Angel am Schilfsee), Linde (Graben 
 
 ## Stufenland
 
-Drei lachende Gesichter kennen je einen Teil eines Witzes (`lach1` Spiegelhof, `lach2` Windgrat, `lach3` Drehscheibenhof). Das dritte führt ins Archiv der Leisen: Bo hat sich ihnen angeschlossen (`rivale` 1 kommt mit, 2 geht seinen Weg), Seite 3 (`seite3`), Pointe im Zettelkasten (`pointe`). Im Tempel auf dem Rückgrat bekommt Gebirgon das Ende erzählt (`stufen_fertig`). Danach wackeln keine Treppen mehr und der Weg nach unten ist offen. Halle: Granita, Standzeichen.
+Drei lachende Gesichter kennen je einen Teil eines Witzes (`lach1` Spiegelhof, `lach2` Windgrat, `lach3` Drehscheibenhof). Das dritte führt ins Leisenarchiv: Bo hat sich ihnen angeschlossen (`rivale` 1 kommt mit, 2 geht seinen Weg), Seite 3 (`seite3`), Pointe im Zettelkasten (`pointe`). Im Tempel auf dem Rückgrat bekommt Gebirgon das Ende erzählt (`stufen_fertig`). Danach wackeln keine Treppen mehr und der Weg nach unten ist offen. Halle: Granita, Standzeichen.
 
 ## Tieflicht
 
@@ -50,8 +50,10 @@ Die Wahl lässt sich wiederholen. Nach jedem Ende lassen sich binden: Urwurz, Ge
 
 ## Aufgaben
 
-Eintrag in `AUFGABEN`: `geber` (Karte, Figur), optional `an` (Empfänger), `ab` (ab wann), `text`, `fertig`, `lohn`, `geld`, `dinge` (Fundstücke, liegen nur während der Aufgabe da), `geheim` (Ort, zu dem sie führt), `danach` und `danachAn` (was Auftraggeber und Empfänger sagen, wenn alles erledigt ist, sonst gilt wieder ihr alter Text). Gelbes ? heißt verfügbar, grünes ! heißt abgeben. Auftraggeber stehen immer an ihrem Platz (`istGeber`).
+Eintrag in `AUFGABEN`: `geber` (Karte, Figur), optional `an` (Empfänger), `ab` (ab wann), `text`, `fertig`, `bote: 1` (Botengang zu `an`, den man jederzeit abgeben kann: Dann ist `fertig` immer wahr, und Karte wie Tagebuch zeigen die Aufgabe trotzdem als offen), `lohn`, `geld`, `dinge` (Fundstücke, liegen nur während der Aufgabe da), `geheim` (Ort, zu dem sie führt), `danach` und `danachAn` (was Auftraggeber und Empfänger sagen, wenn alles erledigt ist, sonst gilt wieder ihr alter Text). Gelbes ? heißt verfügbar, grünes ! heißt abgeben. Auftraggeber stehen immer an ihrem Platz (`istGeber`).
 
-Geheime Orte (`KARTEN_ORTE` mit Art `geheim`) erscheinen erst nach dem ersten Besuch auf der Karte, zum Beispiel Alte Lichtung und Insel im Nebel (siehe `docs/biotope.md`). 78 Aufgaben insgesamt.
+Geheime Orte (`KARTEN_ORTE` mit Art `geheim`) erscheinen erst nach dem ersten Besuch auf der Karte, zum Beispiel Alte Lichtung und Insel im Nebel (siehe `docs/biotope.md`). 81 Aufgaben insgesamt.
+
+Liegen Dinge an mehreren Orten, zählt der Text sie nach einem Doppelpunkt auf, in derselben Reihenfolge wie in `dinge`: „Finde drei Funken: im Irrweg, in Altried und im Leisenlager.“ Sobald ein Teil gefunden ist, macht `sammelText` daraus von allein „Noch offen: …“. Was für alle Orte gilt, steht vor dem Doppelpunkt („in der Großen Mühle: im Radkeller, …“), sonst fällt es weg, sobald der letzte Ort gefunden ist. Wer selbst zählt, nimmt `nochOffen([[gefunden, 'im Irrweg'], …])` aus `js/08b_geschichte.js`. Ob jedes Ding zu sehen ist, sagt `tools/sichttest.py`, die Ortslisten prüft Abschnitt `MC`.
 
 Prüfen: `python3 tools/schnelltest.py V Q W` spielt Geschichte, alle Aufgaben, Stufenland, Tieflicht, Splitterküste und alle drei Enden durch. Braucht eine Aufgabe Zwischenschritte vor Ort, bekommt Abschnitt Q dafür eine Zeile `if (q.id === '…')`: hingehen, ansprechen oder drücken, nicht bloß die Flagge setzen.

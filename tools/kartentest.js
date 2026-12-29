@@ -42,7 +42,7 @@ for (const id in KARTEN) {
   for (const b of k.briefe || []) if (![[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dy]) => seen.has((b.x + dx) + ',' + (b.y + dy)))) sag(id + ': Brief ' + b.nr + ' ist nicht erreichbar');
   for (const it of k.items || []) { const da = /W$/.test(it.flag) || NEULAND.includes(k.region) ? weit : seen; if (![[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dy]) => da.has((it.x + dx) + ',' + (it.y + dy)))) sag(id + ': Fund bei ' + it.x + ',' + it.y + ' ist nicht erreichbar'); }      // W am Ende: liegt im Wasser, nur schwimmend (js/05e_hallen.js)
   for (const w of k.wege || []) if (![[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dy]) => weit.has((w.x + dx) + ',' + (w.y + dy)))) sag(id + ': Wegkunststelle bei ' + w.x + ',' + w.y + ' ist nicht erreichbar');
-  const hinterRaetsel = { halle1: ['imme'] }, wesen = k.wesen ? k.wesen.arten.map(a => a[0]) : [];  // eslint-disable-line          // erst nach dem Reim erreichbar
+  const hinterRaetsel = { halle1: ['imme', 'schueler1c'] }, wesen = k.wesen ? k.wesen.arten.map(a => a[0]) : [];  // eslint-disable-line          // erst nach dem Reim erreichbar
   for (const f of k.figuren || []) if (!(hinterRaetsel[id] || []).includes(f.id) && ![[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dy]) => weit.has((f.x + dx) + ',' + (f.y + dy)))) sag(id + ': Figur ' + f.id + ' ist nicht erreichbar');
 }
 // Stroemung: von jedem Feld, auf dem sie einen absetzt, muss man wieder zu einem Ausgang kommen, notfalls mit einer anderen Stroemung

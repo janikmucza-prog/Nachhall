@@ -1,6 +1,6 @@
 'use strict';
 // ===================================================================
-// NACHHALL  -  Bild und Ablauf: Halle von Fundhafen: Der Bauch der Möwe Sieben
+// NACHHALL  -  Bild und Ablauf: Halle von Fundhafen: Möwe Sieben
 // Der ganze Raum ist ein eigenes Bild (kein Raumbaukasten): der Schiffsrumpf mit Planken, Spanten und Hoehenfeld wird einmal gemalt,
 // das Wasser liegt als eigene Schicht darueber und folgt dem Hoehenfeld. Beim Pumpen steigt und faellt es deshalb weich am Ufer entlang.
 // Karte und Schalter: js/05f_halle_kueste.js. Flaggen: moewe_pegel (0 halb, 1 voll, 2 leer), moewe_floss (Floss losgebunden), zeichen_kueste.

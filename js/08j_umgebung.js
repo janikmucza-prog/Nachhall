@@ -54,7 +54,7 @@ const pilz = (P, r, art, n) => klein(r * 2 + 4, Math.round(r * 1.42) + 6, [22, 1
 });
 MALZEUG.UMFELD.pilz = pilz;
 
-// ---------- Werkstatt für schiefe Dinge: Teeterrassen, die so schief hängen wie das Haus ----------
+// ---------- Schiefe Dinge: Teeterrassen, die so schief hängen wie das Haus ----------
 {
   const GR = P3('#434a24', '#58602c', '#6e7636', '#858a42', '#9c9c50', '#b4b066'), TE = P3('#1c3826', '#28502e', '#386a36', '#508440', '#729e50', '#9cba6c'), ST = P3('#4a4038', '#665a4c', '#847662', '#a2927a', '#beae92', '#d6c8ac'), ZI = P3('#24402c', '#335a34', '#4a783e', '#66944a', '#88ae5c', '#aec880'), OR = P3('#6a3414', '#94501c', '#bc7228', '#d8943c', '#ecb45c', '#f8d48c'), ZY = P3('#2c4424', '#445e2c', '#607a38', '#7e9648', '#a0b05e', '#c0ca80');
   const kugelbaum = (P, r, n) => klein(r * 2 + 6, r * 2 + 12, [58, 44, 26], (s) => { s.schlauch([[r + 3, r * 2 + 10], [r + 3, r]], [2.6, 2], ST, { v: -0.1 }); for (let i = 0; i < 7; i++) { const w = i * 0.9 + n, q = i ? 0.44 : 0; s.kugel(r + 3 + Math.cos(w) * r * q, r + 3 + Math.sin(w) * r * q * 0.8, r * 0.6, r * 0.54, P, { v: 0.02 - i * 0.006, rau: 0.5, rausch: 0.4, s: i + n }); } });
@@ -79,7 +79,7 @@ MALZEUG.UMFELD.pilz = pilz;
   };
 }
 
-// ---------- Haus der Schneeforscher: Schneefeld im Abendblau, verschneite Tannen, das Dach voller Schnee ----------
+// ---------- Schneeforscher: Schneefeld im Abendblau, verschneite Tannen, das Dach voller Schnee ----------
 {
   const SN = P3('#566c9c', '#6e86b2', '#8aa2c8', '#a6bcd8', '#c0d2e6', '#dae8f2'), TA = P3('#16303c', '#204650', '#2e5e60', '#44786e', '#669280', '#90b098'), HO = P3('#3a2830', '#54383a', '#745048', '#946c5a', '#b48c72', '#d0ac8c'), FE = P3('#363c5c', '#4c5474', '#666e8c', '#848ca4', '#a4aabc', '#c4cad4');
   const tanne = (h, n) => { const w = Math.round(h * 0.62) + 4; return klein(w, h + 3, [30, 44, 72], (s) => { s.re(w / 2 - 2, h - 5, 4, 7, HO[1]); for (let i = 3; i >= 0; i--) { const o = h * i * 0.19 + 1, t = h * (0.3 + i * 0.045), br = (w / 2 - 2) * (0.42 + i * 0.19); s.form(0, o, w, o + t + 4, (x, y) => { const f = (y - o) / t, a = (x + 0.5 - w / 2) / br; if (Math.abs(a) > Math.min(1, f + 0.08) || f > 1 - Math.abs(Math.sin(x * 0.9 + n)) * 0.16 - a * a * 0.12) return null; return f < 0.5 + (rausch2(x, y, 4, n + i) - 0.5) * 0.7 - a * 0.16 ? tonVon(SN, 0.86 - a * 0.22 - f * 0.2, x, y, 0.5) : tonVon(TA, 0.42 - a * 0.24 - f * 0.14, x, y, 0.5); }); } }); };
@@ -109,7 +109,7 @@ MALZEUG.UMFELD.pilz = pilz;
   };
 }
 
-// ---------- Haus mit Aussicht: es sitzt auf einem Felsgrat, und darunter ist nur noch Luft ----------
+// ---------- Schöne Aussicht: es sitzt auf einem Felsgrat, und darunter ist nur noch Luft ----------
 {
   const FE = P3('#4a4868', '#62607e', '#7e7a92', '#9c96a6', '#bab2ba', '#d6ced0'), SN = P3('#7c94c4', '#98b0d6', '#b4cae6', '#cedff0', '#e4eff8', '#f6fafd'), TI = P3('#5c7cae', '#7092bf', '#88a9cf', '#a2bfdd', '#bed4e9', '#d8e7f2'), WO = P3('#94acd2', '#acc2e0', '#c4d6ea', '#d8e6f2', '#e8f1f8', '#f6fafd');
   UMGEBUNG.haus_g2 = {

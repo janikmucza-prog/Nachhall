@@ -1,7 +1,7 @@
 'use strict';
 // ===================================================================
 // NACHHALL  -  Neue Routen in den alten Ländern (tief_kueste): Ablauf, Aufgaben und Aussehen. Karten: js/05e_wege_tief_kueste.js
-// Zwillingsschacht: das Spiegelbild läuft mit, ein Feld ist nur frei, wenn es auf beiden Seiten frei ist. An den Lücken tauscht man die Seite.
+// Doppelschacht: das Spiegelbild läuft mit, ein Feld ist nur frei, wenn es auf beiden Seiten frei ist. An den Lücken tauscht man die Seite.
 // Schneckenmoor:    zwei Schnecken ziehen eine Runde, ihre Spur trägt zwölf Felder lang. Wer stehen bleibt, landet nass am letzten Ufer.
 // Quallenbucht:     Quallen werfen einen weiter, rosa drei Felder, blaue fünf.
 // Horchbucht:       Horchmuscheln schicken den eigenen Nachhall auf die letzte Platte zurück, er hält dort den Klaffer offen.
@@ -22,7 +22,7 @@ function starren() {
 }
 
 // ===================================================================
-// 1  Zwillingsschacht
+// 1  Doppelschacht
 // ===================================================================
 const SPIEGEL = KARTEN.zwillingsschacht.spiegel, ACHSE = SPIEGEL.achse, imSpiegel = (x, y) => x !== ACHSE && y >= SPIEGEL.von && y <= SPIEGEL.bis;
 { const alt = frei; frei = function (x, y) { return alt(x, y) && (!hier('zwillingsschacht') || !imSpiegel(x, y) || alt(2 * ACHSE - x, y)); }; }
@@ -31,26 +31,50 @@ function blasseFigur(farbe, dir, fr) {
   return stoff('wtk_blass' + farbe + dir + fr, () => { const c = document.createElement('canvas'); c.width = FIG_W; c.height = FIG_H; const X = c.getContext('2d'); X.drawImage(figurBild(LOOK.spieler), (dir * FIG_FRAMES + fr) * FIG_W, 0, FIG_W, FIG_H, 0, 0, FIG_W, FIG_H); X.globalCompositeOperation = 'source-atop'; X.fillStyle = farbe; X.fillRect(0, 0, FIG_W, FIG_H); X.globalCompositeOperation = 'source-over'; return c; });
 }
 const schrittBild = (s) => s.geht > 0 ? [1, 0, 2, 0][(s.schritt >> 3) & 3] : 0;
+// Was drüben im Weg steht, sieht man auf der eigenen Seite nicht. Darum schimmert es dort in deiner Nähe als blasser Kristall auf: hier kommt dein Spiegelbild nicht mit
+const fester = (x, y) => FEST.includes(kachel(x, y)) || !!figurBei(x, y), nurDrueben = (x, y) => imSpiegel(x, y) && !fester(x, y) && fester(2 * ACHSE - x, y);
+const WAS_DRUEBEN = { '^': 'ein Brocken', A: 'eine Laterne', u: 'ein Busch', T: 'eine Kiste', '~': 'ein Teich', S: 'ein Schild' };
+const stoerer = (x, y) => { const f = figurBei(x, y); return f ? f.name || 'jemand' : WAS_DRUEBEN[kachel(x, y)] || 'die Wand'; };
+const schimmer = (n) => stoff('wtk_schimmer' + n, () => {
+  const c = document.createElement('canvas'); c.width = 32; c.height = 34; const X = c.getContext('2d'); X.globalAlpha = n / 9; X.fillStyle = 'rgba(120,214,255,0.35)'; X.beginPath(); X.ellipse(16, 27, 14, 6, 0, 0, 7); X.fill(); X.strokeStyle = 'rgba(214,246,255,0.8)'; X.lineWidth = 1; X.stroke();
+  for (const [x, w, h] of [[8, 5, 13], [24, 5, 11], [16, 7, 22]]) { const P = [[x - w / 2, 28], [x - w / 2, 28 - h * 0.7], [x, 28 - h], [x + w / 2, 28 - h * 0.7], [x + w / 2, 28]]; X.beginPath(); P.forEach(([a, b], i) => i ? X.lineTo(a, b) : X.moveTo(a, b)); X.closePath(); X.fillStyle = 'rgba(150,226,255,0.55)'; X.fill(); X.strokeStyle = 'rgba(236,252,255,0.95)'; X.stroke(); X.fillStyle = 'rgba(255,255,255,0.5)'; X.fillRect(Math.round(x - w / 2) + 1, Math.round(28 - h * 0.62), 1, Math.round(h * 0.5)); } return c;
+});
+function schimmerDinge() {
+  const L = []; for (let y = SPIEGEL.von; y <= SPIEGEL.bis; y++) for (let x = 0; x < KARTEN.zwillingsschacht.w; x++) if (x !== ACHSE && !FEST.includes(KARTEN.zwillingsschacht.z[y][x])) L.push({ x: -1, y: -1, px: x * TS, py: y * TS, tief: -6, hoch: 2, schimmer: true, male() {
+    const s = W.s, w = Math.hypot(s.px / TS - x, s.py / TS - y); if (w > 3.4 || (s.x < ACHSE) !== (x < ACHSE) || !imSpiegel(s.x, s.y) || frisch.tausch || !nurDrueben(x, y)) return null; const p = frisch.prall, stoss = p && p.x === 2 * ACHSE - x && p.y === y && bildNr - p.t < 30; return schimmer(stoss ? 9 : Math.max(1, Math.min(7, Math.ceil((3.4 - w) * 3))));
+  } }); return L;
+}
+// Dein Begleiter hat drüben auch einen
+function begleiterDrueben() {
+  return { x: -1, y: -1, px: 0, py: -99, male(d) {
+    const p = W.partner, k = SP.team[0], y = Math.round(p ? p.py / TS : 0); if (!p || !k || W.sprungW || !imSpiegel(-1, y) || !imSpiegel(-1, W.s.y) || Math.abs(p.px - ACHSE * TS) < 6) return null;
+    const c = frisch.blatt = frisch.blatt || leinwand(96, 96), X = c.getContext('2d'); X.globalCompositeOperation = 'source-over'; X.clearRect(0, 0, 96, 96); maleGang(X, 48, 80, { nr: k.nr, glanz: k.glanz, dir: [0, 1, 3, 2][p.dir], weg: p.weg, geht: !!p.voll || p.ruhe === 0, ruhe: p.ruhe || 0, froh: p.herz > 0 });
+    X.globalCompositeOperation = 'source-atop'; X.fillStyle = 'rgba(120,220,255,0.3)'; X.fillRect(0, 0, 96, 96); d.px = 2 * ACHSE * TS - p.px; d.py = p.py; d.hoch = -13; return c;
+  } };
+}
 function zwillingDing() {
   return { x: -1, y: -1, px: 0, py: -99, male(d) {
     const s = W.s; if (frisch.tausch) { d.px = frisch.tausch.zx; d.py = s.py; return blasseFigur('rgba(120,220,255,0.3)', frisch.tausch.dir, (bildNr >> 3) % 2 + 1); }
     if (!imSpiegel(s.x, s.y) && !(s.geht > 0 && imSpiegel(s.vx, s.vy))) return null;
-    d.px = 2 * ACHSE * TS - s.px; d.py = s.py; frisch.still = s.geht > 0 || UI.length ? 0 : (frisch.still || 0) + 1;
+    const p = frisch.prall, st = p && bildNr - p.t < 16 ? Math.sin((bildNr - p.t) / 16 * Math.PI) * 4 : 0; d.px = 2 * ACHSE * TS - s.px + (st ? Math.sign(p.x - (2 * ACHSE - s.x)) * st : 0); d.py = s.py + (st ? Math.sign(p.y - s.y) * st : 0); frisch.still = s.geht > 0 || UI.length ? 0 : (frisch.still || 0) + 1;
     return blasseFigur('rgba(120,220,255,0.3)', frisch.still > 420 ? (s.x < ACHSE ? 2 : 3) : [0, 1, 3, 2][s.dir], schrittBild(s));
   } };
 }
 async function seiteTauschen() {
   const s = W.s, von = s.x, nach = 2 * ACHSE - s.x; if (!fl('spiegel_tausch')) { SP.flags.spiegel_tausch = 1; await sag('Hier ist ein Spalt im Kristall. Dein Spiegelbild will auch durch. Natürlich genau jetzt.'); await sag('„Nach dir.“ Ihr sagt es gleichzeitig. Ihr geht auch gleichzeitig. Es wird kurz eng, und es riecht nach dir.'); }
-  s.dir = nach > von ? 3 : 2; frisch.tausch = { zx: nach * TS, dir: 5 - s.dir }; ton(84, 0.3, 'sine', 0.06);
-  for (let i = 1; i <= 32; i++) { s.px = (von + (nach - von) * i / 32) * TS; frisch.tausch.zx = (nach + (von - nach) * i / 32) * TS; s.geht = 8; s.schritt++; if (i === 16) ton(88, 0.4, 'sine', 0.06); await pause(1); }
-  s.geht = 0; s.vx = von; s.vy = s.y; s.x = nach; s.px = nach * TS; frisch.tausch = null; if (W.partner) Object.assign(W.partner, { x: nach, y: s.y, px: nach * TS, py: s.y * TS });
+  s.dir = nach > von ? 3 : 2; const p = W.partner, pv = p && [p.px, p.py]; if (p) Object.assign(p, { dir: s.dir, voll: 0, schwimmt: false }); frisch.tausch = { zx: nach * TS, dir: 5 - s.dir }; ton(84, 0.3, 'sine', 0.06);
+  for (let i = 1; i <= 32; i++) { s.px = (von + (nach - von) * i / 32) * TS; frisch.tausch.zx = (nach + (von - nach) * i / 32) * TS; s.geht = 8; s.schritt++; if (p) { p.px = pv[0] + (ACHSE * TS - pv[0]) * i / 32; p.py = pv[1] + (s.y * TS - pv[1]) * i / 32; p.weg = (p.weg || 0) + 1; p.ruhe = 0; } if (i === 16) ton(88, 0.4, 'sine', 0.06); await pause(1); }      // der Begleiter kommt hinterher und steht am Ende im Spalt
+  s.geht = 0; s.vx = von; s.vy = s.y; s.x = nach; s.px = nach * TS; frisch.tausch = null; if (p) Object.assign(p, { x: ACHSE, y: s.y, px: ACHSE * TS, py: s.y * TS });
 }
 const RICHTUNG = [['down', 0], ['up', 1], ['left', 2], ['right', 3]], gedrueckt = () => { const q = RICHTUNG.find(([k]) => gehalten[k] || (ZIEH.rest > 0 && ZIEH.restDir === k)); return q ? q[1] : -1; };
 function schachtSchritt() {                          // vor dem gewöhnlichen Schritt. true: heute übernimmt der Spiegel
-  const s = W.s, d = gedrueckt(); if (sperre || UI.length || s.geht > 0 || W.wechsel || d < 0 || !imSpiegel(s.x, s.y)) return false; const x = s.x + DX[d], y = s.y + DY[d];
+  const s = W.s, d = gedrueckt(); if (sperre || UI.length || s.geht > 0 || W.wechsel || d < 0 || !imSpiegel(s.x, s.y) || drehtNur(d)) return false; const x = s.x + DX[d], y = s.y + DY[d];
   if (x === ACHSE && SPIEGEL.luecken.includes(y)) { ZIEH.rest = 0; ereignis(seiteTauschen); return true; }
-  const m = 2 * ACHSE - x, fest = (a) => FEST.includes(kachel(a, y)) || !!figurBei(a, y);
-  if (imSpiegel(x, y) && !fest(x) && fest(m) && !(frisch.prall && bildNr - frisch.prall.t < 40)) { frisch.prall = { x: m, y, t: bildNr }; ton(52, 0.09, 'triangle', 0.07); if (!fl('spiegel_prall')) { SP.flags.spiegel_prall = 1; s.dir = d; ereignis(() => sag('Bei dir ist frei. Aber drüben steht deinem Spiegelbild etwas im Weg. Und ohne dein Spiegelbild gehst du nirgendwohin.')); return true; } if (bildNr - (frisch.gemeldet || -999) > 500) { frisch.gemeldet = bildNr; zeile('Drüben ist kein Platz.'); } }
+  if (nurDrueben(x, y) && !(frisch.prall && bildNr - frisch.prall.t < 40)) {
+    const m = 2 * ACHSE - x; s.dir = d; frisch.prall = { x: m, y, t: bildNr }; ton(52, 0.09, 'triangle', 0.07);
+    if (!fl('spiegel_prall')) { SP.flags.spiegel_prall = 1; ereignis(() => sag('Bei dir ist frei. Aber drüben steht deinem Spiegelbild etwas im Weg. Und ohne dein Spiegelbild gehst du nirgendwohin. Solche Stellen schimmern blau.')); return true; }
+    const was = stoerer(m, y); if (frisch.was !== was || bildNr - (frisch.gemeldet || -999) > 200) { frisch.gemeldet = bildNr; frisch.was = was; zeile('Drüben ist ' + was + ' im Weg.'); }
+  }
   return false;
 }
 
@@ -66,7 +90,7 @@ function schneckenLos() {
 }
 function stelleSchnecke(q) { const n = RUNDE.length, [x, y] = RUNDE[q.i], [u, v] = RUNDE[(q.i + 1) % n], t = q.t / TEMPO; q.dir = u > x ? 3 : u < x ? 2 : v > y ? 0 : 1; q.ding.px = (x + (u - x) * t) * TS; q.ding.py = (y + (v - y) * t) * TS; q.ding.hoch = -4; q.ding.tief = 1; q.feld = [x + ',' + y, q.t > 4 ? u + ',' + v : '']; }
 const schneckeAuf = (x, y) => (W.schnecken || []).find(q => q.feld.includes(x + ',' + y));
-{ const alt = frei; frei = function (x, y) { if (!hier('schneckenmoor') || !W.schnecken) return alt(x, y); if (schneckeAuf(x, y)) return false; return kachel(x, y) === '~' ? W.spur.get(x + ',' + y) > 0 : alt(x, y); }; }
+{ const alt = frei; frei = function (x, y) { if (!hier('schneckenmoor') || !W.schnecken) return alt(x, y); if (schneckeAuf(x, y)) return false; return kachel(x, y) === '~' && !W.ritt ? W.spur.get(x + ',' + y) > 0 : alt(x, y); }; }
 function moorSchritt() {
   if (!W.schnecken || sperre || UI.length || W.wechsel) return; const s = W.s, n = RUNDE.length;
   for (const [p, r] of W.spur) if (r <= 1) W.spur.delete(p); else W.spur.set(p, r - 1);
@@ -75,10 +99,13 @@ function moorSchritt() {
     if (im && q.t <= 4) { q.wart++; if (q.wart === 60) { ton(62, 0.3, 'triangle', 0.06); zeile(q.art === 'gross' ? 'Rakete wartet. Rakete hat Zeit.' : 'Husch stupst dich an. Ganz sanft.'); } continue; }
     q.wart = 0; if (++q.t >= TEMPO) { W.spur.set(RUNDE[q.i].join(), HALT); q.i = (q.i + 1) % n; q.t = 0; } stelleSchnecke(q);
   }
-  if (kachel(s.x, s.y) !== '~') W.festland = [s.x, s.y]; else if (s.geht <= 0 && !(W.spur.get(s.x + ',' + s.y) > 0) && !schneckeAuf(s.x, s.y)) ereignis(nasseFuesse);
+  if (kachel(s.x, s.y) !== '~') { if (!W.festland || W.festland[0] !== s.x || W.festland[1] !== s.y) { W.festland = [s.x, s.y]; SP.flags.moor_ufer = s.x + ',' + s.y; } } else if (!W.ritt && s.geht <= 0 && !(W.spur.get(s.x + ',' + s.y) > 0) && !schneckeAuf(s.x, s.y)) ereignis(nasseFuesse);
 }
+// Wer auf der Spur gespeichert hat, die beim Laden woanders liegt, kommt an sein eigenes Ufer und nicht an das naechste
+{ const alt = sichererPlatz; sichererPlatz = function (k, x, y) { if (k.id === 'schneckenmoor' && k.z[y] && k.z[y][x] === '~' && SP.flags.moor_ufer) { const [a, b] = String(SP.flags.moor_ufer).split(',').map(Number); if (kachel(a, b) !== '~' && frei(a, b)) return [a, b]; } return alt(k, x, y); }; }
 async function nasseFuesse() {
-  const s = W.s, [x, y] = W.festland || [11, 24]; ton(50, 0.25, 'sine', 0.1); ton(43, 0.3, 'triangle', 0.07); W.platsch = { x: s.x, y: s.y, t: 0 }; for (let i = 1; i < 12; i++) { W.fade = i; await pause(1); }
+  const s = W.s, [x, y] = W.festland || (SP.flags.moor_ufer ? String(SP.flags.moor_ufer).split(',').map(Number) : [11, 24]);      // wer auf der Spur speichert, kommt nach dem Laden an sein eigenes Ufer zurueck
+   ton(50, 0.25, 'sine', 0.1); ton(43, 0.3, 'triangle', 0.07); W.platsch = { x: s.x, y: s.y, t: 0 }; for (let i = 1; i < 12; i++) { W.fade = i; await pause(1); }
   Object.assign(s, { x, y, vx: x, vy: y, px: x * TS, py: y * TS, geht: 0, sprung: 0 }); if (W.partner) Object.assign(W.partner, { x, y, px: x * TS, py: y * TS }); await pause(10);
   if (!fl('moor_nass')) { SP.flags.moor_nass = 1; await sag('Die Spur ist getrocknet, das Moor nicht. Du watest zum Ufer zurück. Nasse Hosen, sonst nichts.'); } else zeile(['Platsch. Zurück ans Ufer.', 'Die Hose war fast wieder trocken.', 'Das Moor kennt dich jetzt beim Namen.'][zufall(3)]);
 }
@@ -87,19 +114,19 @@ async function nasseFuesse() {
 // 3  Quallenbucht
 // ===================================================================
 const QUALLEN = KARTEN.quallenbucht.quallen, WEIT = [3, 5], qualleAuf = (x, y) => QUALLEN.find(q => q[0] === x && q[1] === y), PFEIFE = '20,12';
-{ const alt = frei; frei = function (x, y) { return hier('quallenbucht') && qualleAuf(x, y) ? !figurBei(x, y) : alt(x, y); }; }
+{ const alt = frei; frei = function (x, y) { return hier('quallenbucht') && (qualleAuf(x, y) || (W.ritt && KOENIGIN(x, y))) ? !W.ritt && !figurBei(x, y) : alt(x, y); }; }
 function quallenLos() {
-  W.wabbel = {}; for (const [x, y, art] of QUALLEN) W.dinge.push({ x: -1, y: -1, px: x * TS, py: y * TS, tief: -20, hoch: -6, male(d) { const p = x + ',' + y, w = W.wabbel[p] || 0; if (w > 0) W.wabbel[p]--; d.hoch = -6 + Math.round(Math.sin(bildNr / 26 + x) * 1.5); return qualleBild(art, w > 12 ? 2 : w > 6 ? 0 : (W.s.x === x && W.s.y === y && !W.flug) ? 1 : 0, (bildNr >> 5) % 2); } });
+  W.wabbel = {}; for (const [x, y, art] of QUALLEN) W.dinge.push({ x: -1, y: -1, px: x * TS, py: y * TS, tief: -20, hoch: -6, male(d) { const p = x + ',' + y, w = W.wabbel[p] || 0; if (w > 0) W.wabbel[p]--; d.hoch = -6 + Math.round(Math.sin(bildNr / 26 + x) * 1.5); return qualleBild(art, w > 12 ? 2 : w > 6 ? 0 : (W.s.x === x && W.s.y === y && !W.qflug) ? 1 : 0, (bildNr >> 5) % 2); } });
   W.dinge.push({ x: -1, y: -1, px: 17.5 * TS, py: 17 * TS, tief: -34, hoch: 0, male(d) { d.hoch = Math.round(Math.sin(bildNr / 44) * 5); return koenigsqualle((bildNr >> 4) % 4); } });
 }
 function absprung(d) {                               // true: die Qualle wirft
   const s = W.s, q = qualleAuf(s.x, s.y); if (!q) return false; const n = WEIT[q[2]], x = s.x + DX[d] * n, y = s.y + DY[d] * n, land = frei(x, y) && kachel(x, y) !== '~' || !!qualleAuf(x, y) && !figurBei(x, y); s.dir = d;
   if (!land && frei(s.x + DX[d], s.y + DY[d])) return false;      // gleich daneben ist Ufer: einfach absteigen
-  W.flug = { x: s.x, y: s.y, zx: land ? x : s.x, zy: land ? y : s.y, t: 0, n: land ? 14 + n * 5 : 22, land }; W.wabbel[s.x + ',' + s.y] = 18; sperre++; ZIEH.rest = 0; ton(q[2] ? 55 : 62, 0.12, 'sine', 0.11); ton(q[2] ? 67 : 74, 0.18, 'triangle', 0.06); return true;
+  W.qflug = { x: s.x, y: s.y, zx: land ? x : s.x, zy: land ? y : s.y, t: 0, n: land ? 14 + n * 5 : 22, land }; W.wabbel[s.x + ',' + s.y] = 18; sperre++; ZIEH.rest = 0; ton(q[2] ? 55 : 62, 0.12, 'sine', 0.11); ton(q[2] ? 67 : 74, 0.18, 'triangle', 0.06); return true;
 }
 function flugSchritt() {
-  const f = W.flug, s = W.s, a = ++f.t / f.n; s.px = (f.x + (f.zx - f.x) * a) * TS; s.py = (f.y + (f.zy - f.y) * a) * TS - Math.sin(a * Math.PI) * (f.land ? 13 : 7); s.sprung = Math.max(1, Math.round(32 * (1 - a)));
-  if (f.t < f.n) return; W.flug = null; sperre--; s.vx = f.x; s.vy = f.y; s.x = f.zx; s.y = f.zy; s.px = s.x * TS; s.py = s.y * TS; s.sprung = 0; s.geht = 0; if (W.partner) Object.assign(W.partner, { x: s.x, y: s.y, px: s.px, py: s.py });
+  const f = W.qflug, s = W.s, a = ++f.t / f.n; s.px = (f.x + (f.zx - f.x) * a) * TS; s.py = (f.y + (f.zy - f.y) * a) * TS - Math.sin(a * Math.PI) * (f.land ? 13 : 7); s.sprung = Math.max(1, Math.round(32 * (1 - a)));
+  if (f.t < f.n) return; W.qflug = null; sperre--; s.vx = f.x; s.vy = f.y; s.x = f.zx; s.y = f.zy; s.px = s.x * TS; s.py = s.y * TS; s.sprung = 0; s.geht = 0; if (W.partner) Object.assign(W.partner, { x: s.x, y: s.y, px: s.px, py: s.py });
   const p = s.x + ',' + s.y; if (qualleAuf(s.x, s.y)) { W.wabbel[p] = 18; ton(50, 0.1, 'sine', 0.09); if (p === PFEIFE && SP.flags.q_pfeife === 1 && !fl('pfeife_raus')) return void ereignis(pfeifeRaus); if (!f.land && !fl('qualle_leer')) { SP.flags.qualle_leer = 1; return void ereignis(() => sag('Du hüpfst auf der Stelle. In dieser Richtung wäre nur Wasser gewesen. Die Qualle hat es vor dir gewusst.')); } } else { ton(45, 0.08, 'triangle', 0.08); staubfrei(s.x, s.y); }
   angekommen();
 }
@@ -163,15 +190,15 @@ T('horchbucht', 37, 3, 5, 3, 'riesenhorn'); T('zwillingsschacht', 6, 3, 3, 2, 'k
 WUCHT_NICHT.push('zwillingsschacht', 'horchbucht');       // hier gehören die Felsen zum Weg
 
 // ---------- Einhängen ----------
-const LOS = { zwillingsschacht: () => { W.dinge.push(zwillingDing()); for (const y of SPIEGEL.luecken) W.dinge.push({ x: -1, y: -1, px: ACHSE * TS, py: y * TS, flach: true, hoch: -2, male: () => luecke((bildNr >> 3) % 4) }); }, schneckenmoor: () => { SP.flags.weg_schnecke = 1; schneckenLos(); }, quallenbucht: () => { SP.flags.weg_qualle = 1; quallenLos(); }, horchbucht: horchLos };
+const LOS = { zwillingsschacht: () => { W.dinge.push(zwillingDing(), begleiterDrueben(), ...schimmerDinge()); for (const y of SPIEGEL.luecken) W.dinge.push({ x: -1, y: -1, px: ACHSE * TS, py: y * TS, flach: true, hoch: -2, male: () => luecke((bildNr >> 3) % 4) }); }, schneckenmoor: () => { SP.flags.weg_schnecke = 1; schneckenLos(); }, quallenbucht: () => { SP.flags.weg_qualle = 1; quallenLos(); }, horchbucht: horchLos };
 { const alt = betreten; betreten = function (id, k) { alt(id, k); for (const p in frisch) delete frisch[p]; delete KARTEN.horchbucht.kamera; if (LOS[id]) { W.dinge = W.dinge || []; LOS[id](); } }; }
 { const alt = weltSchritt; weltSchritt = function () {
   if (hier('zwillingsschacht')) {
-    if (schachtSchritt()) return; alt(); starren(); const [a, b] = ['oma_mitte', 'oma_ettim'].map(id => W.fig.find(f => f.id === id));
+    if (schachtSchritt()) return; if (!fl('spiegel_start') && !sperre && !UI.length && W.s.geht <= 0 && imSpiegel(W.s.x, W.s.y)) { SP.flags.spiegel_start = 1; return void ereignis(() => sag('Hinter dem Kristall ist jemand stehen geblieben, genau als du stehen geblieben bist. Dein Spiegelbild. Es geht nur, wenn du gehst, und du nur, wenn es geht. Wo drüben etwas im Weg steht, schimmert es bei dir blau.')); } alt(); starren(); const [a, b] = ['oma_mitte', 'oma_ettim'].map(id => W.fig.find(f => f.id === id));
     if (a && b) for (const [f, g] of [[a, b], [b, a]]) if (neben(f)) g.dir = [0, 1, 3, 2][f.dir];      // wer dich anschaut, wird drüben nachgemacht
     return;
   }
-  if (hier('quallenbucht') && W.wabbel) { if (W.flug) { alt(); if (W.flug) flugSchritt(); return; } const d = gedrueckt(); if (!sperre && !UI.length && W.s.geht <= 0 && !W.wechsel && d >= 0 && !gedr.a && !gedr.m && qualleAuf(W.s.x, W.s.y) && absprung(d)) return; const v = W.s.geht; alt(); if (v > 0 && W.s.geht <= 0 && qualleAuf(W.s.x, W.s.y)) { W.wabbel[W.s.x + ',' + W.s.y] = 18; ton(52, 0.1, 'sine', 0.09); } return; }
+  if (hier('quallenbucht') && W.wabbel) { if (W.qflug) { alt(); if (W.qflug) flugSchritt(); return; } const d = gedrueckt(); if (!sperre && !UI.length && W.s.geht <= 0 && !W.wechsel && d >= 0 && !gedr.a && !gedr.m && qualleAuf(W.s.x, W.s.y) && !drehtNur(d) && absprung(d)) return; const v = W.s.geht; alt(); if (v > 0 && W.s.geht <= 0 && qualleAuf(W.s.x, W.s.y)) { W.wabbel[W.s.x + ',' + W.s.y] = 18; ton(52, 0.1, 'sine', 0.09); } return; }
   if (hier('horchbucht')) klafferStups(); alt(); if (hier('schneckenmoor')) moorSchritt(); else if (hier('horchbucht')) { horchSchritt(); starren(); }
 }; }
 // Was man in den vier Karten außerdem ansprechen kann: Rakete und Husch, die Klaffer, die Quallen
@@ -201,7 +228,7 @@ async function schneckeStreicheln(q) {
     const n = RUNDE.length, wo = (W.s.x + ',' + W.s.y), da = (j) => RUNDE[(q.i + j + n) % n].join() === wo;
     if (da(1) || da(2)) return sag('Von vorne kommst du nicht an den Brief. Rakete schaut dich an, und du traust dich nicht.');
     if (!da(-1)) return sag('Der Brief klebt ganz hinten am Haus. Von der Seite fehlt dir ein halber Arm. Auf der Spur hinter ihr würde es gehen.');
-    SP.flags.schneckenbrief = 1; await sag('Auf Raketes Haus klebt ein Brief. Vorne steht „EILT“, hinten steht „SEHR“. Du ziehst ihn vorsichtig ab. Es macht schlürf.'); return sag('Der Umschlag ist an den Angler im Dunkeln am Unterfluss adressiert.');
+    SP.flags.schneckenbrief = 1; await sag('Auf Raketes Haus klebt ein Brief. Vorne steht „EILT“, hinten steht „SEHR“. Du ziehst ihn vorsichtig ab. Es macht schlürf.'); return sag('Der Umschlag ist an den Dunkelangler am Unterfluss adressiert.');
   }
   return sag(['Rakete fühlt sich an wie ein sehr geduldiger Pudding.', 'Rakete schaut dich an. Sie überlegt. Das Ergebnis kommt vermutlich nächste Woche.'][zufall(2)]);
 }
@@ -210,17 +237,17 @@ async function schneckeStreicheln(q) {
 // Aufgaben und was die Leute danach sagen
 // ===================================================================
 AUFGABEN.push(
-  { id: 'mitte', name: 'Wer zuerst geht', geber: ['zwillingsschacht', 'oma_mitte'], an: ['zwillingsschacht', 'oma_ettim'], ab: () => true, ort: () => 'zwillingsschacht', start: ['Ich heiße Mitte. Meine Enkel heißen Links und Rechts. Wir sind keine einfallsreiche Familie.', 'Die da drüben starrt mich seit gestern an. Ich gehe erst, wenn SIE geht. Sag ihr das. Aber höflich, sie hat meine Knie.'], text: 'Geh durch einen Spalt auf die andere Seite des Kristalls und rede mit der Oma Mitte, die dort steht.', fertig: () => true,
+  { id: 'mitte', name: 'Wer zuerst geht', geber: ['zwillingsschacht', 'oma_mitte'], an: ['zwillingsschacht', 'oma_ettim'], ab: () => true, ort: () => 'zwillingsschacht', start: ['Ich heiße Mitte. Meine Enkel heißen Links und Rechts. Wir sind keine einfallsreiche Familie.', 'Die da drüben starrt mich seit gestern an. Ich gehe erst, wenn SIE geht. Sag ihr das. Aber höflich, sie hat meine Knie.'], text: 'Geh durch einen Spalt auf die andere Seite des Kristalls und rede mit der Oma Mitte, die dort steht.', bote: 1, fertig: () => true,
     ende: ['Ach, SIE geht erst, wenn ich gehe? Das hat sie gesagt? Mit MEINEM Mund?', 'Dann eben gleichzeitig. Auf drei. Sag ihr, ich zähle. ...Sie zählt auch? Gut. Dann sind wir uns zum ersten Mal einig.', 'Hier, für deine Mühe. Von drüben bekommst du dasselbe, da musst du nur in einen Spiegel schauen.'], geld: 1200, lohn: [['heiltee', 3], ['silbersiegel', 2]],
     danach: () => ['Wir gehen auf drei. Ich bin bei zwei. Man soll nichts überstürzen.', fl('zwilling_heim') ? 'Zu Hause sagen jetzt beide Enkel, sie sind Links. Das haben sie von mir. Ich bin auch zwei.' : 'Und wenn du meinen Enkel siehst: Es gibt Nachtisch. Dann kommt der von allein.'], danachAn: ['Zwei. ...Sie ist auch bei zwei? Dann warte ich noch.', 'Drei kann jeder sagen.'] },
-  { id: 'schneckenpost', name: 'Schneckenpost, eilt', geber: ['schneckenmoor', 'weile'], an: ['unterfluss', 'g:unterflussζ'], ab: () => true, ort: () => fl('schneckenbrief') ? 'unterfluss' : 'schneckenmoor', start: ['Rakete trägt auch Post aus. Auf ihrem Haus klebt ein Brief an den Angler im Dunkeln. Eilzustellung.', 'Sie ist vor fünf Wochen damit los. Seitdem kommt sie alle naselang hier vorbei und schaut, als wäre es nicht mehr weit.', 'Nimmst du ihn ihr ab? Er klebt hinten, du musst also hinter ihr herlaufen. Und sag ihr nicht, dass es nicht eilt. Sie ist so stolz darauf.'], text: () => fl('schneckenbrief') ? 'Du hast den Brief. Bring ihn dem Angler im Dunkeln am Unterfluss.' : 'Lauf im Schneckenmoor hinter der großen Schnecke Rakete her und nimm ihr den Brief ab.', fertig: () => fl('schneckenbrief'),
+  { id: 'schneckenpost', name: 'Schneckenpost', geber: ['schneckenmoor', 'weile'], an: ['unterfluss', 'g:unterflussζ'], ab: () => true, ort: () => fl('schneckenbrief') ? 'unterfluss' : 'schneckenmoor', start: ['Rakete trägt auch Post aus. Auf ihrem Haus klebt ein Brief an den Dunkelangler. Eilzustellung.', 'Sie ist vor fünf Wochen damit los. Seitdem kommt sie alle naselang hier vorbei und schaut, als wäre es nicht mehr weit.', 'Nimmst du ihn ihr ab? Er klebt hinten, du musst also hinter ihr herlaufen. Und sag ihr nicht, dass es nicht eilt. Sie ist so stolz darauf.'], text: () => fl('schneckenbrief') ? 'Du hast den Brief. Bring ihn dem Dunkelangler am Unterfluss.' : 'Lauf im Schneckenmoor hinter der großen Schnecke Rakete her und nimm ihr den Brief ab.', fertig: () => fl('schneckenbrief'),
     ende: ['Ein Brief? Lies vor, ich sehe ja nichts. ...„Lieber Bruder, mach doch mal das Licht an. Der Schalter ist gleich neben dir.“', '...', 'Wochen. Seit WOCHEN angle ich im Dunkeln.', 'Weißt du was? Ich lasse es aus. Jetzt habe ich mich an die Überraschung gewöhnt.'], geld: 1350, lohn: [['flutperle', 1], ['starksud', 1]],
     danach: () => ['Der Brief ist da? Dann war die Eilzustellung ja doch schneller als gedacht.'].concat(fl('tief_fertig') ? ['Rakete hat schon einen neuen. Er ist an dich. Und seit der Große unten wieder atmet, hat sie Rückenwind. Gestern hat sie eine Kurve geschnitten!', 'Ich habe geklatscht. Dann war sie erst halb herum, und ich musste noch einmal klatschen.'] : ['Rakete hat schon einen neuen. Er ist an dich. Rechne im übernächsten Frühling damit.']),
     danachAn: () => { const f = AUFGABEN.find(q => q.id === 'fang'); return ['Der Schalter ist wirklich gleich neben mir. Ich habe ihn angefasst. Dann habe ich ihn in Ruhe gelassen.'].concat(SP.flags.q_fang === 2 && f ? f.danach : []); } },
-  { id: 'pfeife', name: 'Der Pfiff in der Qualle', geber: ['quallenbucht', 'bade_flut'], ab: () => true, ort: () => 'quallenbucht', start: ['Ich bin Flut. Mein Bruder Ebb verbietet drüben alles. Ich erlaube hier alles. Aber ohne Trillerpfeife hört mir keiner zu, wenn ich es erlaube.', 'Eine Qualle hat sie verschluckt. Eine blaue, irgendwo da draußen. Wenn man auf ihr landet, müsste es pfeifen.', 'Rosa wirft dich drei Felder weit, Blau fünf. Und immer in die Richtung, in die du schaust. Viel Spaß! Der ist erlaubt.'], text: () => fl('pfeife_raus') ? 'Du hast die Trillerpfeife. Bring sie Bademeisterin Flut in der Quallenbucht.' : 'Eine blaue Qualle in der Quallenbucht pfeift, wenn man auf ihr landet. Spring auf ihr herum, bis sie die Trillerpfeife hergibt.', fertig: () => fl('pfeife_raus'),
+  { id: 'pfeife', name: 'Qualle mit Pfiff', geber: ['quallenbucht', 'bade_flut'], ab: () => true, ort: () => 'quallenbucht', start: ['Ich bin Flut. Mein Bruder Ebb verbietet drüben alles. Ich erlaube hier alles. Aber ohne Trillerpfeife hört mir keiner zu, wenn ich es erlaube.', 'Eine Qualle hat sie verschluckt. Eine blaue, irgendwo da draußen. Wenn man auf ihr landet, müsste es pfeifen.', 'Rosa wirft dich drei Felder weit, Blau fünf. Und immer in die Richtung, in die du schaust. Viel Spaß! Der ist erlaubt.'], text: () => fl('pfeife_raus') ? 'Du hast die Trillerpfeife. Bring sie Bademeisterin Flut in der Quallenbucht.' : 'Eine blaue Qualle in der Quallenbucht pfeift, wenn man auf ihr landet. Spring auf ihr herum, bis sie die Trillerpfeife hergibt.', fertig: () => fl('pfeife_raus'),
     ende: ['Meine Pfeife! Sie ist glibberig! Das ist auch erlaubt!', 'PFIIIP! Alle mal herhören! RENNEN AM BECKENRAND! Mit Anlauf!', 'Hast du das gehört? Drüben hat mein Bruder „Nein!“ gerufen. Wir reden wieder miteinander.'], geld: 1550, lohn: [['klartee', 2], ['goldsiegel', 1]],
     danach: ['PFIIIP! Du da! Weitermachen!', 'Ebb hat einen Brief geschickt. Darin steht nur „Kein Pfeifen!“. Er hat ein Herz darunter gemalt und es wieder durchgestrichen.'] },
-  { id: 'widerwort', name: 'Das letzte Wort', geber: ['horchbucht', 'widder'], an: ['wrackbucht', 'g:wrackbuchtκ'], ab: () => true, ort: () => 'wrackbucht', start: ['Diese Muschel und ich streiten seit dem Frühstück. Sie hat immer das letzte Wort. IMMER.', 'Ich habe „Schluss!“ gesagt. Ich habe „Schluss, aus!“ gesagt. Ich habe nichts gesagt, und da hat sie auch noch zugestimmt!', 'In der Wrackbucht ist eine, die verkauft Muscheln. Frag sie, wie man gegen die hier gewinnt. Ich halte solange die Stellung.'], text: 'Frag die Muschelverkäuferin in der Wrackbucht, wie man gegen eine Horchmuschel das letzte Wort behält.', fertig: () => true,
+  { id: 'widerwort', name: 'Das letzte Wort', geber: ['horchbucht', 'widder'], an: ['wrackbucht', 'g:wrackbuchtκ'], ab: () => true, ort: () => 'wrackbucht', start: ['Diese Muschel und ich streiten seit dem Frühstück. Sie hat immer das letzte Wort. IMMER.', 'Ich habe „Schluss!“ gesagt. Ich habe „Schluss, aus!“ gesagt. Ich habe nichts gesagt, und da hat sie auch noch zugestimmt!', 'In der Wrackbucht ist eine, die verkauft Muscheln. Frag sie, wie man gegen die hier gewinnt. Ich halte solange die Stellung.'], text: 'Frag die Strandoma in der Wrackbucht, wie man gegen eine Horchmuschel das letzte Wort behält.', bote: 1, fertig: () => true,
     ende: ['Eine Horchmuschel? Seit dem FRÜHSTÜCK? Die Ärmste.', 'Mit denen streitet man nicht. Denen sagt man, was man selbst gern hören möchte. Dann kommt es nämlich zurück.', 'Sag ihm, er soll sagen: „Du hast recht.“ Und dann soll er zuhören. Das hier ist für den Weg, und für die Muschel ein Gruß.'], geld: 1450, lohn: [['kraeutersud', 2], ['silbersiegel', 3]],
     danach: ['„Du hast recht“, habe ich gesagt. Und weißt du, was sie gesagt hat? „RECHT!“', 'Sie gibt es ZU! Nach all den Stunden! Ich habe ihr einen Kaffee mitgebracht. Sie auch mir, sagt sie.'], danachAn: ['Und? Vertragen sie sich? Siehst du. Die meisten Leute brauchen keine Muschel. Nur jemanden, der sie ausreden lässt.'] },
 );

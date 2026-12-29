@@ -51,11 +51,11 @@ Object.assign(GEBIETE_MEHR, {
       2: { item: 'starksud', text: 'Eine Flasche im schwarzen Sand. Keine Post, nur Sud. Auch gut.' },
       3: { item: 'glutkern', text: 'Wo die Lava ins Meer läuft, liegt etwas Rundes und hustet Dampf.' },
       4: { item: 'kraeutersud', n: 2, text: 'Ein vergessener Picknickkorb. Die Brote sind Kohle, der Sud ist noch gut.' },
-      b: { figur: 'Muschelsammlerin Hiltrud', look: 'oma', dir: 1, sicht: 3, kampf: kf([['Kneifzang', 41], ['Spiralon', 41]], 1640, ['Halt! Du stehst auf meiner Sammlung.', 'Doch, der ganze Strand gehört dazu. Ich habe nur noch nicht alles eingesteckt.'], ['Gut. Nimm die Düne. Aber die da hinten bleibt meine.', 'Wenn eine Muschel rauscht, ist es das Meer. Wenn sie zischt, war es keine Muschel.']) },
-      c: { figur: 'Strandwächter Hinrich', look: 'fischer', dir: 0, sicht: 4, kampf: kf([['Tortugar', 42], ['Zuckaal', 42]], 1680, ['Baden erlaubt bis zur Boje. Es gibt keine Boje.', 'Darum hat hier noch nie jemand gegen die Regeln verstoßen. Wir üben das jetzt.'], ['Sauber. Ich trage dich ins Buch ein. Du bist der erste Eintrag seit der Boje.', 'Rechts läuft Lava ins Meer. Seit dreißig Jahren. Keiner von beiden gibt nach.']) },
-      d: { figur: 'Fahrende Händlerin Ottilie', look: 'haendlerin', dir: 0, fn: 'laden', laden: ['silbersiegel', 'goldsiegel', 'kraeutersud', 'starksud', 'klartee', 'weckwurz'], text: 'Alles feuerfest. Außer mir und dem Tee. Schau dich um.' },
+      b: { figur: 'Hiltrud', look: 'oma', dir: 1, sicht: 3, kampf: kf([['Kneifzang', 41], ['Spiralon', 41]], 1640, ['Halt! Du stehst auf meiner Sammlung.', 'Doch, der ganze Strand gehört dazu. Ich habe nur noch nicht alles eingesteckt.'], ['Gut. Nimm die Düne. Aber die da hinten bleibt meine.', 'Wenn eine Muschel rauscht, ist es das Meer. Wenn sie zischt, war es keine Muschel.']) },
+      c: { figur: 'Hinrich', look: 'fischer', dir: 0, sicht: 4, kampf: kf([['Tortugar', 42], ['Zuckaal', 42]], 1680, ['Baden erlaubt bis zur Boje. Es gibt keine Boje.', 'Darum hat hier noch nie jemand gegen die Regeln verstoßen. Wir üben das jetzt.'], ['Sauber. Ich trage dich ins Buch ein. Du bist der erste Eintrag seit der Boje.', 'Rechts läuft Lava ins Meer. Seit dreißig Jahren. Keiner von beiden gibt nach.']) },
+      d: { figur: 'Ottilie', look: 'haendlerin', dir: 0, fn: 'laden', laden: ['silbersiegel', 'goldsiegel', 'kraeutersud', 'starksud', 'klartee', 'weckwurz'], text: 'Alles feuerfest. Außer mir und dem Tee. Schau dich um.' },
       f: { figur: 'Bo', id: 'bo_asche', look: 'bo', dir: 3, fn: 'ascheBo', nurAb: 'asche_fertig' }, h: { extra: 'ascheburg', event: 'ascheDeko' },
-      e: { figur: 'Junge mit Eimer', look: 'junge', dir: 0, text: ['Ich baue eine Sandburg. Der Sand ist schwarz, darum heißt sie Sandruine.', 'Vorhin hat der Aschehaufen da drüben „Hallo“ gesagt. Ich habe höflich zurückgegrüßt und bin gerannt.'] },
+      e: { figur: 'Eimerjunge', look: 'junge', dir: 0, text: ['Ich baue eine Sandburg. Der Sand ist schwarz, darum heißt sie Sandruine.', 'Vorhin hat der Aschehaufen da drüben „Hallo“ gesagt. Ich habe höflich zurückgegrüßt und bin gerannt.'] },
     } },
   // ---------- Schwefelweg: vier Stufen, auf jeder dampfen bunte Becken. Dampfstöße heben dich eine Stufe höher ----------
   schwefelweg: { titel: 'Schwefelweg', region: 'asche', musik: 'asche', schmuckdicht: 0.03, z: [
@@ -110,12 +110,12 @@ Object.assign(GEBIETE_MEHR, {
       3: { item: 'silbersiegel', n: 3, text: 'Drei Silbersiegel. Vom Schwefel sind sie ein bisschen golden geworden. Sie halten sich jetzt für etwas Besseres.' },
       4: { item: 'weckwurz', text: 'Eine Weckwurz, gut durchgezogen. Riecht wie drei Montage.' },
       h: { extra: 'aschehandtuch', event: 'ascheDeko' },
-      a: { figur: 'Eierkoch Siegbert', id: 'ascheKoch', look: 'koch', dir: 3, text: ['Sieben Minuten im gelben Becken, dann ist das Ei wachsweich.', 'Im blauen neun. Im orangen gibt es kein Ei mehr. Im orangen gibt es Erinnerungen an ein Ei.'] },
-      b: { figur: 'Kurgast Herr Wann', look: 'opa', dir: 3, sicht: 4, kampf: kf([['Schwadem', 43], ['Schmelzpanz', 43]], 1720, ['Der Arzt hat mir Ruhe verordnet. Drei Wochen!', 'Ich halte es keine Minute länger aus. Kämpfen wir. Bitte. Leise.'], ['Ah! So entspannt war ich seit Jahren nicht.', 'Sagen Sie dem Arzt, ich war baden.']) },
-      c: { figur: 'Bademeisterin Undine', look: 'dame', dir: 3, sicht: 4, kampf: kf([['Windung', 43], ['Miasmor', 43], ['Glutrute', 43]], 1760, ['Nicht rennen! Nicht springen! Nicht ohne Kappe!', 'Du hast keine Kappe. Dann regeln wir das eben anders.'], ['In Ordnung. Du darfst ohne Kappe weiter. Sag es niemandem.', 'Die Becken blubbern im Takt. Erst links, dann rechts, dann der Dampf. Wer mitzählt, kommt hoch.']) },
-      d: { figur: 'Bergforscherin Tuff', look: 'heilerin', dir: 0, text: ['Seit alle dieses Land vergessen haben, wird der Berg jedes Jahr kälter. Ich messe nach. Mit dem großen Zeh.', 'Früher kochte die Terrasse. Jetzt sitzen Leute darin und lesen.', 'Irgendwo da oben fehlt ein Feuer. Man merkt so etwas im Zeh.'] },
-      e: { figur: 'Frau im Handtuch', look: 'frau', dir: 3, text: ['Das Becken ist belegt. Von mir. Seit Dienstag.', 'Man wird hier nicht schrumpelig, man wird Landschaft.'] },
-      f: { figur: 'Wanderer Moritz', look: 'wanderer', dir: 2, sicht: 3, kampf: kf([['Gleitzahn', 44], ['Stinkfell', 44]], 1760, ['Riechst du das?', 'Ich auch nicht mehr. Ich bin seit vier Tagen hier. Prüfen wir, was sonst noch taub ist.'], ['Der Stolz jedenfalls nicht. Der tut weh.', 'Links oben geht es zur Lava. Rechts oben zum Glas. Unten zur Seife.']) },
+      a: { figur: 'Siegbert', id: 'ascheKoch', look: 'koch', dir: 3, text: ['Sieben Minuten im gelben Becken, dann ist das Ei wachsweich.', 'Im blauen neun. Im orangen gibt es kein Ei mehr. Im orangen gibt es Erinnerungen an ein Ei.'] },
+      b: { figur: 'Herr Wann', look: 'opa', dir: 3, sicht: 4, kampf: kf([['Schwadem', 43], ['Schmelzpanz', 43]], 1720, ['Der Arzt hat mir Ruhe verordnet. Drei Wochen!', 'Ich halte es keine Minute länger aus. Kämpfen wir. Bitte. Leise.'], ['Ah! So entspannt war ich seit Jahren nicht.', 'Sagen Sie dem Arzt, ich war baden.']) },
+      c: { figur: 'Undine', look: 'dame', dir: 3, sicht: 4, kampf: kf([['Windung', 43], ['Miasmor', 43], ['Glutrute', 43]], 1760, ['Nicht rennen! Nicht springen! Nicht ohne Kappe!', 'Du hast keine Kappe. Dann regeln wir das eben anders.'], ['In Ordnung. Du darfst ohne Kappe weiter. Sag es niemandem.', 'Die Becken blubbern im Takt. Erst links, dann rechts, dann der Dampf. Wer mitzählt, kommt hoch.']) },
+      d: { figur: 'Tuff', look: 'heilerin', dir: 0, text: ['Seit alle dieses Land vergessen haben, wird der Berg jedes Jahr kälter. Ich messe nach. Mit dem großen Zeh.', 'Früher kochte die Terrasse. Jetzt sitzen Leute darin und lesen.', 'Irgendwo da oben fehlt ein Feuer. Man merkt so etwas im Zeh.'] },
+      e: { figur: 'Handtuchfrau', look: 'frau', dir: 3, text: ['Das Becken ist belegt. Von mir. Seit Dienstag.', 'Man wird hier nicht schrumpelig, man wird Landschaft.'] },
+      f: { figur: 'Moritz', look: 'wanderer', dir: 2, sicht: 3, kampf: kf([['Gleitzahn', 44], ['Stinkfell', 44]], 1760, ['Riechst du das?', 'Ich auch nicht mehr. Ich bin seit vier Tagen hier. Prüfen wir, was sonst noch taub ist.'], ['Der Stolz jedenfalls nicht. Der tut weh.', 'Links oben geht es zur Lava. Rechts oben zum Glas. Unten zur Seife.']) },
     } },
   // ---------- Lavafurt: ein breiter, ruhiger Strom. Steine tauchen auf und wieder ab ----------
   lavafurt: { titel: 'Lavafurt', region: 'asche', musik: 'asche', schmuckdicht: 0.03, z: [
@@ -159,11 +159,11 @@ Object.assign(GEBIETE_MEHR, {
       2: { item: 'starksud', text: 'Im hohen Gras steht eine Feldflasche. „Eigentum von Kalle. Finger weg.“ Kalle ist nicht da.' },
       3: { item: 'glutkern', text: 'Ein Glutkern, halb im Boden. Er brummt ein bisschen, wenn man ihn aufhebt.' },
       4: { item: 'weckwurz', text: 'Auf der Insel wächst eine Weckwurz. Sie hat sich den Platz gut überlegt.' },
-      c: { figur: 'Furtwärter Alwin', id: 'ascheFurt', look: 'opa', dir: 0, text: ['Ich passe auf den Strom auf. Er geht nirgendwohin, aber sicher ist sicher.', 'Früher hat er gerauscht. Jetzt schleicht er. Er wird kalt, weißt du. Ich lege ihm nachts eine Decke hin.'] },
-      d: { figur: 'Steinhüpferin Jola', look: 'maedchen', dir: 0, sicht: 3, kampf: kf([['Brandemse', 44], ['Lavamol', 44]], 1760, ['Ich habe jeden Stein hier schon getroffen. Mit dem Knie.', 'Wer zuerst hinfällt, verliert!'], ['Das zählt nicht, ich bin gestolpert.', 'Der Trick: Nie rennen. Und nie nach dem Wetter fragen, wenn einer untergeht.']) },
-      e: { figur: 'Kesselflicker Bruno', look: 'handwerker', dir: 2, sicht: 5, kampf: kf([['Schmelzpanz', 45], ['Tonkoloss', 45]], 1800, ['Ich angle Lava für die Stadt. Man braucht einen Eimer, eine Leine und sehr viele Eimer.', 'Du hast Zeit? Ich habe gerade keinen Eimer.'], ['Schon gut. Der Eimer wäre auch weg gewesen.', 'In Hammerglut gehen die Öfen aus, einer nach dem anderen. Keiner sagt es laut. Man hört es trotzdem.']) },
-      f: { figur: 'Lavaforscher Quirin', look: 'sammler', dir: 3, sicht: 4, kampf: kf([['Keilrich', 44], ['Glutmolch', 44], ['Magmawurm', 44]], 1840, ['Achtung, ich messe! Der Strom ist heute 40 Grad kälter als gestern.', 'Meine Laune auch. Heb sie bitte an.'], ['Messbar besser. Danke.', 'Auf der Insel links rollt eine Lavaperle herum. Man findet sie nur, wenn man zuhört. Sie schnurrt.']) },
-      g: { figur: 'Großmutter mit Pfanne', look: 'alt', dir: 1, text: ['Pfannkuchen! Der Strom ist genau richtig: außen kross, innen Verlust der Pfanne.'] },
+      c: { figur: 'Alwin', id: 'ascheFurt', look: 'opa', dir: 0, text: ['Ich passe auf den Strom auf. Er geht nirgendwohin, aber sicher ist sicher.', 'Früher hat er gerauscht. Jetzt schleicht er. Er wird kalt, weißt du. Ich lege ihm nachts eine Decke hin.'] },
+      d: { figur: 'Jola', look: 'maedchen', dir: 0, sicht: 3, kampf: kf([['Brandemse', 44], ['Lavamol', 44]], 1760, ['Ich habe jeden Stein hier schon getroffen. Mit dem Knie.', 'Wer zuerst hinfällt, verliert!'], ['Das zählt nicht, ich bin gestolpert.', 'Der Trick: Nie rennen. Und nie nach dem Wetter fragen, wenn einer untergeht.']) },
+      e: { figur: 'Bruno', look: 'handwerker', dir: 2, sicht: 5, kampf: kf([['Schmelzpanz', 45], ['Tonkoloss', 45]], 1800, ['Ich angle Lava für die Stadt. Man braucht einen Eimer, eine Leine und sehr viele Eimer.', 'Du hast Zeit? Ich habe gerade keinen Eimer.'], ['Schon gut. Der Eimer wäre auch weg gewesen.', 'In Hammerglut gehen die Öfen aus, einer nach dem anderen. Keiner sagt es laut. Man hört es trotzdem.']) },
+      f: { figur: 'Lava-Quirin', look: 'sammler', dir: 3, sicht: 4, kampf: kf([['Keilrich', 44], ['Glutmolch', 44], ['Magmawurm', 44]], 1840, ['Achtung, ich messe! Der Strom ist heute 40 Grad kälter als gestern.', 'Meine Laune auch. Heb sie bitte an.'], ['Messbar besser. Danke.', 'Auf der Insel links rollt eine Lavaperle herum. Man findet sie nur, wenn man zuhört. Sie schnurrt.']) },
+      g: { figur: 'Pfannenoma', look: 'alt', dir: 1, text: ['Pfannkuchen! Der Strom ist genau richtig: außen kross, innen Verlust der Pfanne.'] },
     } },
   // ---------- Obsidianfeld: ein Stern aus Schneisen im schwarzen Glas. Ein Sonnenfleck läuft im Kreis von Spiegel zu Spiegel, in der Mitte zeigt das Prisma ihm nach ----------
   obsidianfeld: { titel: 'Obsidianfeld', region: 'asche', musik: 'asche', schmuckdicht: 0.02, z: [
@@ -208,15 +208,15 @@ Object.assign(GEBIETE_MEHR, {
     marken: {
       α: { an: 'glutpass', marke: 'β' }, β: { an: 'schwefelweg', marke: 'γ' }, ω: { wucht: 1, grund: '.' },
       a: { extra: 'ascheprisma', event: 'ascheStern' }, w: { extra: 'aschewindspiel', event: 'ascheDeko' }, b: { extra: 'aschespiegel', event: 'ascheSpiegel' }, c: { extra: 'aschespiegel', event: 'ascheSpiegel' }, d: { extra: 'aschespiegel', event: 'ascheSpiegel' }, e: { extra: 'aschespiegel', event: 'ascheSpiegel' },
-      1: { item: 'lichtsplitter', text: 'Zwischen den Glasnadeln liegt ein Lichtsplitter. Er tut so, als wäre er nur eine Spiegelung.' },
+      1: { item: 'lichtsplitter', text: 'Zwischen den Glasnadeln liegt ein Lichtkiesel. Er tut so, als wäre er nur eine Spiegelung.' },
       2: { item: 'goldsiegel', text: 'Ein Goldsiegel. Nein, zwei. Nein, eins und sein Spiegelbild.' },
       3: { item: 'starksud', n: 2, text: 'Jemand hat zwei Flaschen Sud im Schatten kühl gestellt.' },
       4: { item: 'silbersiegel', n: 5, text: 'Hinter dem Block war eine Kammer aus Glas. Fünf Silbersiegel liegen darin und sehen aus wie hundert.' },
-      f: { figur: 'Glasbläserin Smilla', id: 'ascheSmilla', look: 'dame', dir: 2, text: ['Hier ist die Lava einmal so schnell kalt geworden, dass sie sich erschrocken hat. Daher das Glas.', 'Jedes Stück spiegelt dich ein bisschen anders. Links hinten ist eins, das schmeichelt.'] },
+      f: { figur: 'Smilla', id: 'ascheSmilla', look: 'dame', dir: 2, text: ['Hier ist die Lava einmal so schnell kalt geworden, dass sie sich erschrocken hat. Daher das Glas.', 'Jedes Stück spiegelt dich ein bisschen anders. Links hinten ist eins, das schmeichelt.'] },
       g: { figur: 'Eitler Emil', look: 'mann', dir: 0, sicht: 4, kampf: kf([['Blendwerk', 46], ['Glanzritt', 46]], 1840, ['Moment. Ich bin gleich fertig. Schau, wie mein Haar im Glas liegt!', 'Und jetzt du. Na ja. Kämpfen wir.'], ['Im Glas sah ich beim Verlieren gut aus.', 'Vorhin war der Spiegel dahinten voller Sonne. Ich sah aus wie ein Gemälde. Drei Herzschläge lang. Dann musste sie weiter.']) },
-      h: { figur: 'Scherbenläuferin Rika', look: 'schicht_nele', dir: 0, sicht: 3, kampf: kf([['Rabenschalk', 46], ['Glasflügel', 46]], 1840, ['Leise auftreten! Wenn eine Nadel umfällt, fallen alle um. Dann ist hier zwei Wochen Musik.'], ['Klirr. Das war mein Selbstvertrauen, keine Sorge.', 'Seit drei Jahren renne ich dem Sonnenfleck nach. Bin ich am Spiegel, ist er schon wieder weg. Er läuft immer in dieselbe Richtung. Ich auch.']) },
-      i: { figur: 'Steinmetz Hagen', look: 'handwerker', dir: 1, sicht: 4, kampf: kf([['Grabbax', 46], ['Gürtelpanz', 46], ['Ambossar', 46]], 1880, ['Ich haue hier einen Weg durchs Glas. Seit dreißig Jahren.', 'Dann kam jemand und sagte: Da ist doch schon einer. Ich brauche jetzt Ablenkung.'], ['Danke. Es geht wieder.', 'Ich haue trotzdem weiter. Zwei Wege sind besser als einer.']) },
-      j: { figur: 'Kind mit Sonnenbrille', look: 'kind', dir: 0, text: ['Ich spiele Verstecken mit meinem Spiegelbild. Es gewinnt immer.'] },
+      h: { figur: 'Rika', look: 'schicht_nele', dir: 0, sicht: 3, kampf: kf([['Rabenschalk', 46], ['Glasflügel', 46]], 1840, ['Leise auftreten! Wenn eine Nadel umfällt, fallen alle um. Dann ist hier zwei Wochen Musik.'], ['Klirr. Das war mein Selbstvertrauen, keine Sorge.', 'Seit drei Jahren renne ich dem Sonnenfleck nach. Bin ich am Spiegel, ist er schon wieder weg. Er läuft immer in dieselbe Richtung. Ich auch.']) },
+      i: { figur: 'Hagen', look: 'handwerker', dir: 1, sicht: 4, kampf: kf([['Grabbax', 46], ['Gürtelpanz', 46], ['Ambossar', 46]], 1880, ['Ich haue hier einen Weg durchs Glas. Seit dreißig Jahren.', 'Dann kam jemand und sagte: Da ist doch schon einer. Ich brauche jetzt Ablenkung.'], ['Danke. Es geht wieder.', 'Ich haue trotzdem weiter. Zwei Wege sind besser als einer.']) },
+      j: { figur: 'Brillenkind', look: 'kind', dir: 0, text: ['Ich spiele Verstecken mit meinem Spiegelbild. Es gewinnt immer.'] },
     } },
   // ---------- Glutpass: ein Grat, links und rechts nichts. Es regnet Asche ----------
   glutpass: { titel: 'Glutpass', region: 'asche', musik: 'asche', schmuckdicht: 0.02, z: [
@@ -273,15 +273,15 @@ Object.assign(GEBIETE_MEHR, {
       1: { item: 'goldsiegel', text: 'Am Rand liegt ein Goldsiegel. Der, dem es gehörte, hat sich sehr vorsichtig zurückgezogen.' },
       2: { item: 'starksud', n: 2, text: 'Zwei Flaschen Sud, mit einem Seil gesichert. Jemand hat hier schon einmal welche verloren.' },
       3: { item: 'weckwurz', text: 'Eine Weckwurz klammert sich an den Fels. Du nimmst sie mit, sie wirkt dankbar.' },
-      4: { item: 'frostkristall', text: 'In der windigen Nische liegt ein Frostkristall. Das einzige Kalte weit und breit. Er hat sich versteckt.' },
-      b: { figur: 'Vogelkundlerin Henrike', id: 'ascheAdele', look: 'baeuerin', dir: 3, text: ['Psst. Ich beobachte Vögel.', 'Bisher habe ich Asche beobachtet. Sie fliegt ordentlich, singt aber schlecht.'] },
-      c: { figur: 'Seiltänzer Pavel', look: 'schueler', dir: 2, sicht: 3, kampf: kf([['Gleitzahn', 47], ['Messeraar', 47]], 1880, ['Ich übe hier. Der Grat ist zwei Schritte breit, das ist ja fast ein Saal.', 'Nicht schubsen. Höflich kämpfen.'], ['Balance ist alles. Ich hatte gerade keine.', 'Je größer dein Licht, desto weiter siehst du durch die Asche. Ich sehe nichts und bin trotzdem gern hier.']) },
-      d: { figur: 'Aschefegerin Hilde', look: 'schicht_gunda', dir: 2, sicht: 3, kampf: kf([['Wutglut', 47], ['Grauschwad', 47], ['Faustram', 47]], 1920, ['Ich fege den Pass. Seit neun Jahren. Es hört nicht auf zu schneien.', 'Es ist kein Schnee? Das erklärt einiges. Kampf!'], ['Weggefegt. Ich! Nach neun Jahren!', 'Wenn der Berg wieder brennt, regnet es vielleicht nur noch Funken. Die kann man wenigstens anschauen.']) },
-      e: { figur: 'Bergsteiger Ansgar', look: 'wanderer', dir: 1, sicht: 4, kampf: kf([['Stollenherr', 48], ['Brummgrizz', 48]], 1920, ['Ich bin zum Gipfel unterwegs. Seit gestern bin ich fast da.', 'Ich vermute, ich gehe im Kreis. Auf einem geraden Weg. Das macht mich wütend!'], ['Geh vor. Ich folge dir. Ich habe sonst niemanden, der die Richtung kennt.']) },
-      f: { figur: 'Frau mit Tuch', look: 'alt', dir: 2, text: ['Meine Großmutter hat erzählt, oben sitzt ein Vogel aus Feuer.', 'Meine Mutter sagte, das sei Unsinn. Ich sage: Irgendwer hat hier jedenfalls das Licht ausgemacht.'] },
+      4: { item: 'frostkristall', text: 'In der windigen Nische liegt ein Eiskristall. Das einzige Kalte weit und breit. Er hat sich versteckt.' },
+      b: { figur: 'Henrike', id: 'ascheAdele', look: 'baeuerin', dir: 3, text: ['Psst. Ich beobachte Vögel.', 'Bisher habe ich Asche beobachtet. Sie fliegt ordentlich, singt aber schlecht.'] },
+      c: { figur: 'Pavel', look: 'schueler', dir: 2, sicht: 3, kampf: kf([['Gleitzahn', 47], ['Messeraar', 47]], 1880, ['Ich übe hier. Der Grat ist zwei Schritte breit, das ist ja fast ein Saal.', 'Nicht schubsen. Höflich kämpfen.'], ['Balance ist alles. Ich hatte gerade keine.', 'Je größer dein Licht, desto weiter siehst du durch die Asche. Ich sehe nichts und bin trotzdem gern hier.']) },
+      d: { figur: 'Hilde', look: 'schicht_gunda', dir: 2, sicht: 3, kampf: kf([['Wutglut', 47], ['Grauschwad', 47], ['Faustram', 47]], 1920, ['Ich fege den Pass. Seit neun Jahren. Es hört nicht auf zu schneien.', 'Es ist kein Schnee? Das erklärt einiges. Kampf!'], ['Weggefegt. Ich! Nach neun Jahren!', 'Wenn der Berg wieder brennt, regnet es vielleicht nur noch Funken. Die kann man wenigstens anschauen.']) },
+      e: { figur: 'Ansgar', look: 'wanderer', dir: 1, sicht: 4, kampf: kf([['Stollenherr', 48], ['Brummgrizz', 48]], 1920, ['Ich bin zum Gipfel unterwegs. Seit gestern bin ich fast da.', 'Ich vermute, ich gehe im Kreis. Auf einem geraden Weg. Das macht mich wütend!'], ['Geh vor. Ich folge dir. Ich habe sonst niemanden, der die Richtung kennt.']) },
+      f: { figur: 'Tuchoma', look: 'alt', dir: 2, text: ['Meine Großmutter hat erzählt, oben sitzt ein Vogel aus Feuer.', 'Meine Mutter sagte, das sei Unsinn. Ich sage: Irgendwer hat hier jedenfalls das Licht ausgemacht.'] },
     } },
   // ---------- Der Krater, 1: außen herum ----------
-  krater1: { titel: 'Krater, Außenring', region: 'asche', musik: 'halle', keinFlug: true, schmuckdicht: 0.02, z: [
+  krater1: { titel: 'Kraterring', region: 'asche', musik: 'halle', keinFlug: true, schmuckdicht: 0.02, z: [
     '##################################',
     '##################################',
     '#############.......##############',
@@ -319,11 +319,11 @@ Object.assign(GEBIETE_MEHR, {
       a: { extra: 'ascheschale', event: 'ascheSchale' }, b: { extra: 'ascheschale', event: 'ascheSchale' },
       1: { item: 'goldsiegel', n: 2, text: 'Neben der Schale liegen zwei Goldsiegel, ordentlich gestapelt. Ein Trinkgeld für den Heizer.' },
       2: { item: 'starksud', n: 2, text: 'Zwei Flaschen Sud im Windschatten.' },
-      c: { figur: 'Leiser mit Gießkanne', look: 'leise', dir: 0, sicht: 3, kampf: kf([['Zwielicht', 48], ['Samtpfot', 48], ['Urnengeist', 48]], 2000, ['Wir haben den Vogel damals nicht gelöscht. Wir haben nur vergessen, ihm Holz zu bringen.', 'Das ist ein Unterschied. Ich rede mir das seit Jahren ein. Halt still.'], ['Geh weiter. Ich war sowieso nur zum Gießen hier.', 'Es wächst nichts. Aber es beruhigt.']) },
-      d: { figur: 'Kratermalerin Isolde', look: 'dame', dir: 1, sicht: 3, kampf: kf([['Schriftwart', 48], ['Kratergroll', 48]], 1960, ['Ich male den Krater. Bisher habe ich ein graues Bild und ein sehr graues Bild.', 'Bring mir Farbe in den Tag!'], ['Rot! Endlich Rot! Wenn auch nur in meinem Gesicht.', 'Man kann beide Seiten herumgehen. Am Ende steht man trotzdem vor einer Säule.']) },
+      c: { figur: 'Gießleiser', look: 'leise', dir: 0, sicht: 3, kampf: kf([['Zwielicht', 48], ['Samtpfot', 48], ['Urnengeist', 48]], 2000, ['Wir haben den Vogel damals nicht gelöscht. Wir haben nur vergessen, ihm Holz zu bringen.', 'Das ist ein Unterschied. Ich rede mir das seit Jahren ein. Halt still.'], ['Geh weiter. Ich war sowieso nur zum Gießen hier.', 'Es wächst nichts. Aber es beruhigt.']) },
+      d: { figur: 'Isolde', look: 'dame', dir: 1, sicht: 3, kampf: kf([['Schriftwart', 48], ['Kratergroll', 48]], 1960, ['Ich male den Krater. Bisher habe ich ein graues Bild und ein sehr graues Bild.', 'Bring mir Farbe in den Tag!'], ['Rot! Endlich Rot! Wenn auch nur in meinem Gesicht.', 'Man kann beide Seiten herumgehen. Am Ende steht man trotzdem vor einer Säule.']) },
     } },
   // ---------- Der Krater, 2: ein halber Ring, der Rest ist hinuntergefallen ----------
-  krater2: { titel: 'Krater, Einsturz', region: 'asche', musik: 'halle', keinFlug: true, schmuckdicht: 0.02, z: [
+  krater2: { titel: 'Einsturz', region: 'asche', musik: 'halle', keinFlug: true, schmuckdicht: 0.02, z: [
     '##########################',
     '##########################',
     '##########....α###########',
@@ -365,10 +365,10 @@ Object.assign(GEBIETE_MEHR, {
       a: { extra: 'ascheschale', event: 'ascheSchale' }, b: { extra: 'ascheschale', event: 'ascheSchale' }, c: { extra: 'ascheschale', event: 'ascheSchale' },
       1: { item: 'glutkern', text: 'Auf dem letzten Stück Ring liegt ein Glutkern. Er ist nicht mit hinuntergefallen. Er ist stolz darauf.' },
       2: { item: 'weckwurz', n: 2, text: 'Zwei Weckwurzen in einem Helm. Vom Helm fehlt der Mensch.' },
-      d: { figur: 'Einsturzforscher Bröck', look: 'sammler', dir: 2, sicht: 4, kampf: kf([['Grabbax', 48], ['Tonkoloss', 48], ['Kratergroll', 49]], 2000, ['Bleib genau da stehen! Dieser Boden hält sieben Personen oder einen sehr schweren Gedanken.', 'Ich denke gerade an dich. Kampf!'], ['Er hat gehalten. Gutes Zeichen. Ich gehe trotzdem auf Zehenspitzen.', 'Drüben auf dem Brocken steht noch eine Schale. Ohne die kommst du nie wieder nach Norden, solange die erste brennt.']) },
+      d: { figur: 'Bröck', look: 'sammler', dir: 2, sicht: 4, kampf: kf([['Grabbax', 48], ['Tonkoloss', 48], ['Kratergroll', 49]], 2000, ['Bleib genau da stehen! Dieser Boden hält sieben Personen oder einen sehr schweren Gedanken.', 'Ich denke gerade an dich. Kampf!'], ['Er hat gehalten. Gutes Zeichen. Ich gehe trotzdem auf Zehenspitzen.', 'Drüben auf dem Brocken steht noch eine Schale. Ohne die kommst du nie wieder nach Norden, solange die erste brennt.']) },
     } },
   // ---------- Der Krater, 3: die Säulenhalle ----------
-  krater3: { titel: 'Krater, Säulenhalle', region: 'asche', musik: 'halle', keinFlug: true, dunkelheit: 1, schmuckdicht: 0.02, z: [
+  krater3: { titel: 'Säulenhalle', region: 'asche', musik: 'halle', keinFlug: true, dunkelheit: 1, schmuckdicht: 0.02, z: [
     '##############################',
     '##############################',
     '##############β###############',
@@ -406,7 +406,7 @@ Object.assign(GEBIETE_MEHR, {
       a: { extra: 'ascheschale', event: 'ascheSchale' }, b: { extra: 'ascheschale', event: 'ascheSchale' }, c: { extra: 'ascheschale', event: 'ascheSchale' }, d: { extra: 'ascheschale', event: 'ascheSchale' },
       1: { item: 'goldsiegel', n: 4, text: 'Die Schatzkammer der Orgel: vier Goldsiegel und ein Zettel. „Glückwunsch. Umständlicher ging es nicht.“' },
       2: { item: 'starksud', n: 2, text: 'Zwei Flaschen Sud, sorgfältig zwischen die Säulen geklemmt.' },
-      e: { figur: 'Orgelstimmer Falk', look: 'schicht_fritz', dir: 2, sicht: 3, kampf: kf([['Ambossar', 49], ['Solarion', 49], ['Schmelzpanz', 49]], 2080, ['Hörst du das? Nichts! Früher hat der ganze Berg gebrummt, in Es.', 'Ich stimme ihn seit Jahren. Er verstimmt mich zurück.'], ['Der Schlag eben, das war ein sauberes Es!', 'Geh hinein. Da hinten sitzt er. Er sieht aus wie Asche, aber er hört zu.']) },
+      e: { figur: 'Falk', look: 'schicht_fritz', dir: 2, sicht: 3, kampf: kf([['Ambossar', 49], ['Solarion', 49], ['Schmelzpanz', 49]], 2080, ['Hörst du das? Nichts! Früher hat der ganze Berg gebrummt, in Es.', 'Ich stimme ihn seit Jahren. Er verstimmt mich zurück.'], ['Der Schlag eben, das war ein sauberes Es!', 'Geh hinein. Da hinten sitzt er. Er sieht aus wie Asche, aber er hört zu.']) },
     } },
   // ---------- Der Krater, 4: das Kraterherz ----------
   krater4: { titel: 'Kraterherz', region: 'asche', musik: 'halle', keinFlug: true, schmuckdicht: 0.02, z: [
@@ -459,6 +459,6 @@ Object.assign(GEBIETE_MEHR, {
       α: { zu: ['glutpass', 7, 23] }, a: { extra: 'aschenest', event: 'ascheEi' },
       1: { item: 'glutkern', n: 2, text: 'Zwei Glutkerne, eingewickelt in Flaum. Geschenkpapier für Vögel.' },
       2: { item: 'goldsiegel', n: 3, text: 'Drei Goldsiegel. Vögel mögen, was glänzt. Du verstehst das.' },
-      3: { item: 'lichtsplitter', text: 'Ein Lichtsplitter steckt im Nest. Er gehörte zu einer Lampe, die sehr überrascht war.' },
+      3: { item: 'lichtsplitter', text: 'Ein Lichtkiesel steckt im Nest. Er gehörte zu einer Lampe, die sehr überrascht war.' },
     } },
 });

@@ -49,11 +49,11 @@ async def main():
             await t('Enter', 380)
         print('nach Kampf', await pg.evaluate("JSON.stringify({K:K===null,team:SP.team.map(k=>WESEN[k.nr].name+' Lv'+k.lv+' KP'+k.kp+' EP'+k.ep),ui:UI.length,sperre})"))
         # Menue
-        await pg.wait_for_timeout(600); await t('m', 400); await shot('menue')
-        await t('ArrowDown'); await t('Enter', 400); await shot('team'); await t('Enter', 300); await t('Enter', 400); await shot('status')
-        await t('ArrowRight', 300); await shot('status2')
-        await t('x'); await t('x'); await t('x'); await t('x'); await pg.wait_for_timeout(300)
-        await t('m', 300); await t('Enter', 400); await shot('chronik'); await t('x'); await t('x')
+        await pg.wait_for_timeout(600); await t('m', 700); await shot('lager')
+        async def auf(seite, name, o='undefined'):
+            await pg.evaluate("(q) => { LG.geh(q[0], eval('(' + q[1] + ')')); }", [seite, o]); await pg.wait_for_timeout(400); print(name, await pg.evaluate("KS.stand().seite")); await shot(name); await t('x', 300); print('zurück', await pg.evaluate("KS.stand().seite"))
+        await auf('beutel', 'beutel'); await auf('kreatur', 'kreatur', '{ k: SP.team[0] }'); await auf('buecher', 'buecher'); await auf('chronik', 'chronik')
+        await t('m', 400); print('zu', await pg.evaluate("JSON.stringify({ui:UI.length,sperre,offen:KS.offen})"))
         for l in logs[:25]: print('LOG', l)
         await b.close()
 asyncio.run(main())

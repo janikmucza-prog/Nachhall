@@ -1,0 +1,130 @@
+# Karte und Aufgaben
+
+Eine gemalte Karte in der vollen Auflösung des Bildschirms, links oder oben die Welt, daneben die Aufgaben. Sie öffnet sich über das Kartenbrett im Lager (`js/08s_grund.js`) oder über den Reiter Aufgaben im Tagebuch, beides ruft `kartenMenue(o)`. `o` darf fehlen: `{ seite: 'aufgaben' }` beginnt bei den Aufgaben, `{ land }`, `{ ort }` und `{ ort, info: true }` springen an eine Stelle. Das Lager gibt `{ lager: true }` mit, das Tagebuch `{ lager: 'Tagebuch' }`: Dann steht dort, wo sonst „Welt“ steht, der Knopf „Lager“ oder „Tagebuch“, und B führt am Ende dorthin zurück. X, M und ein Flug schließen auch das Menü.
+
+| Datei | Inhalt |
+|---|---|
+| `js/08m_karte.js` | Die Rechnung: Wege, Flug, neue Aufgaben, der rote Pfeil draußen, `kartenMenue` |
+| `js/08r_karte_grund.js` | Aufteilung je Bildschirm, Leinwand, Bedienung mit Finger, Maus und Tasten, Kopfleiste und Reiter. Am Kopf der Datei steht die Schnittstelle `KS` |
+| `js/08r_karte_welt.js` | Weltbild, Länderbilder, Orte, Nadeln, die Tabelle `LAND` |
+| `js/08r_karte_liste.js` | Ortszettel, „Dein Ziel“, die Aufgabenliste, „Was gibt es hier“ |
+| `grafik/karte/*.webp` | Bilder der Orte je Land, Bäume und Häuser (`zeug`), Böden (`boden`). Macht `tools/kartenbilder.py` |
+
+Orte, Wege und Länder stehen weiter in `KARTEN_ORTE`, `KARTEN_WEGE`, `KARTEN_HINWEIS`, `BLATT` und `WELT` (`js/08_gebiete.js`, `js/08e_biotope.js`, dazu jedes Land in seiner `js/08i_<land>.js`).
+
+## Was wo liegt
+
+| Bildschirm | Name | Aufteilung |
+|---|---|---|
+| Handy hoch | `hoch` | Zwei Reiter unten, Karte und Aufgaben. Karte: oben das Bild, darunter der Ortszettel. Aufgaben: Dein Ziel, Offen Neu Erledigt, Liste |
+| Handy quer | `quer` | Reiter links. Karte in der Mitte, rechts der Ortszettel. Aufgaben: links Dein Ziel, rechts die Liste, auf kurzen Handys untereinander |
+| iPad quer, Rechner | `breit` | Alles auf einmal: links die Karte mit dem Ortszettel, rechts die Aufgaben |
+| iPad hoch | `lang` | Alles auf einmal: oben die Karte mit dem Ortszettel, unten die Aufgaben in zwei Spalten |
+
+Sehr breite Fenster zeigen dieselbe Aufteilung wie `breit`. Beim Drehen ordnet sich alles sofort neu, was gewählt war, bleibt gewählt. In den sicheren Rändern (Notch, Balken unten) liegt Holz.
+
+Die Leinwand liegt über dem Spiel. Kreuz, A, B und Menü auf dem Bildschirm verschwinden so lange, wie im Lager auch: Getippt wird auf der Karte selbst. Beim Schließen stehen sie wieder, wo sie waren.
+
+**Doppelt getippt:** Ein zweiter Tipp auf dieselbe Stelle zählt nicht, solange noch das alte Bild steht, und nach einem Wechsel der Seite erst, wenn man die neue 400 ms lang gesehen hat (`KS.gewechselt()`). X und Zurück sind mit `sofort: 1` ausgenommen.
+
+**Karte.** Erst die Welt mit allen Ländern, unbekannte sind blass mit Fragezeichen. Ein Tipp auf ein Land öffnet es groß, die Holzschilder am Rand führen ins Nachbarland. Ein Tipp auf einen Ort füllt den Ortszettel: was dort zu tun ist, Weg zeigen, Hinfliegen, und ein Tipp auf das Bild zeigt „Was gibt es hier“ mit Wesen, Häusern und Aufgaben. Rasthaus und Krämer stehen schon auf dem Zettel (`hatHaus`). Passt ein Satz nicht ganz auf den Zettel, steht am Ende „mehr“ und führt dorthin, wo er ganz steht. Geht etwas nicht, bleibt der Knopf antippbar und sagt den Grund. Wo man gerade steht, gibt es statt der Knöpfe den Streifen „Du bist hier“. Wo man nie war und kein Weg offen ist, steht nur „Noch kein Weg dorthin“, ein Tipp nennt den Grund.
+
+**Aufgaben.** Oben Dein Ziel, darunter Offen, Neu, Erledigt. Die Liste beginnt mit dem, was fertig ist, danach kommt das Nächste. Ein Tipp klappt eine Aufgabe an Ort und Stelle auf, die Karte springt an ihren Ort. „Weg zeigen“ an einer Aufgabe merkt sie auch als verfolgte. Aufgaben ohne festen Ort haben stattdessen „Merken“. Ein Botengang zu `an`, den man jederzeit abgeben kann (`fertig: () => true`), trägt `bote: 1`: Er steht bis zuletzt unter „Noch offen“. Passt Dein Ziel nicht über die Liste, liegt es als erste Karte darin.
+
+Ein Ort, den das Ziel oder eine angenommene Aufgabe beim Namen nennt, heißt auch ungesehen so (`genannt`). Dasselbe gilt, wenn man den Namen in einem Hinweis auf dem Ortszettel gelesen hat (`SP.gehoert`). Alle anderen bleiben „? ? ?“. Geheime Orte sind erst da, wenn man dort war.
+
+## Bedienen
+
+- **Finger:** tippen, schieben mit Schwung, wo es mehr gibt als hinpasst (Liste, „Was gibt es hier“, große Länder auf kleinen Schirmen). Wer schiebt, tippt nichts an.
+- **Maus:** klicken, ziehen, Rad.
+- **Tasten:** Der goldene Rahmen erscheint erst, wenn man eine Richtung drückt, der erste Druck zeigt nur, wo man steht. Pfeile gehen zur nächsten Fläche in dieser Richtung, auch von der Karte in die Liste. Keine Zeile wird übersprungen, und in eine Reihe von Reitern kommt man auf den, der gerade offen ist (`reihe`, `offen` an `KS.tippe`). A nimmt. Ein Tipp mit dem Finger blendet den Rahmen wieder aus.
+- **Zurück (B, X, Esc):** eine Stufe nach der anderen, erst „Was gibt es hier“ oder die aufgeklappte Aufgabe, dann das Land, dann die Karte selbst. Aus dem Lager geöffnet, landet man wieder dort. M und das Kreuzchen schließen sofort.
+
+Solange die Karte offen ist, trägt `body` die Klasse `karteoffen`, `KS.offen` ist wahr, und das Spiel wird nicht gemalt. Spieluhr und Musik laufen wie in jedem Menü. Beim Schließen werden gehaltene Tasten vergessen, damit nichts von selbst läuft. Räumt ein Fehler im Spiel alle Fenster ab, schließt ein Wächter die Karte mit.
+
+## Ein Land eintragen
+
+1. **Blatt und Land**, in der eigenen Datei des Landes:
+   ```js
+   const n = BLATT.length; BLATT.push(['Kurz', '<erste Karte>']);      // die Nummer nie fest schreiben
+   WELT.push({ name: 'Name', blatt: n, weg: 'Ein Satz, der dort steht, solange man noch nie da war.' });
+   ```
+   Der Name darf auf dem Handy nicht breiter sein als „Splitterküste“, sonst wird es auf dem Weltbild eng. Ein Land ohne Halle bekommt dazu `ohneHalle: true`, sonst verlangt `X` genau eine.
+2. **Orte und Wege:** `KARTEN_ORTE.<karte> = [x, y, art, n]` für jede Karte im Freien, x von 12 bis 150, y von 20 bis 148, mindestens 13 Abstand. Das ist nur die ungefähre Lage zueinander, die Karte zieht das Land auf die ganze Fläche und rückt Namen und Bilder von selbst auseinander. Von der Art zählen `dorf` und `stadt` (größer, goldener Rand) und `geheim` (erst da, wenn man dort war). Dazu `KARTEN_WEGE.push([a, b])` und ein Satz in `KARTEN_HINWEIS`.
+3. **Übergang ins Nachbarland:** Eine Linie in `KARTEN_WEGE` zwischen zwei Orten verschiedener Länder macht auf beiden Seiten ein Schild. Boote, Treppen und Ähnliches ohne Linie gehören in `LANDWEGE` (`js/08r_karte_welt.js`).
+4. **Aussehen:** ein Eintrag in `LAND` (`js/08r_karte_welt.js`), Schlüssel ist der Name aus `WELT`:
+
+   | Feld | Bedeutung |
+   |---|---|
+   | `datei` | Name des Bogens in `grafik/karte/` |
+   | `g` | Boden, Kennung aus `BOGEN.boden` |
+   | `b` | Bäume und Steine, Kennungen aus `BOGEN.zeug`. Mehrfach heißt häufiger |
+   | `w` | bis zu zwei Wahrzeichen auf dem Weltbild, `[Kennung, Höhe]` |
+   | `h`, `q` | Mitte auf dem Weltbild, hochkant und quer, je `[x, y]` von 0 bis 1 |
+   | `r` | Größe, üblich ist .2 |
+   | `insel` | `true`: rundum Meer, sonst wächst es mit den Nachbarn zusammen |
+   | `nass`, `see`, `ufer` | Boden der Seen, wie nass es ist (.6 üblich, kleiner ist nasser), Ufer aus `UFER` |
+   | `weg` | drei Farben für Rand, Fläche und Mitte der Wege |
+   | `dazu` | Stimmung: `nebel`, `glimmen`, `glut`, `stufen` |
+
+   Fehlt der Eintrag, ist das Land schlicht grün. Ein Fehler ist das im Spiel nie, `X` meldet es.
+5. **Bilder:** Für jeden neuen Ort einen Ausschnitt in `ORTE` in `tools/kartenbilder.py` eintragen (Mitte x, Mitte y, Breite in Feldern), neue Bäume und Böden dort ebenso. Dann `python3 tools/kartenbilder.py orte <datei>`, für neue Bäume und Böden `zeug` und `boden`. Es schreibt die Bögen und die Tabelle `BOGEN` selbst. `python3 tools/kartenbilder.py pruefen` sagt, was fehlt. Alle Bögen zusammen höchstens 700 KB.
+6. **Verschlossenes:** `WEG_TOR`, `WEG_STEGE`, `WEG_RIEGEL`, siehe unten.
+7. **Prüfen:** `python3 tools/schnelltest.py X MA`, danach `python3 tools/fingertest.py --karte`, und das Land in allen vier Aufteilungen ansehen.
+
+### Beispiel: der Park (Fassung 27)
+
+Wartplatz und neun Zonen liegen hinter den Terrassengärten, bekommen aber ein eigenes kleines Land, damit das Stufenland nicht überläuft. Ihre Region bleibt `stufen`, denn auf der Karte zählt nur das Blatt.
+
+```js
+const n = BLATT.length; BLATT.push(['Park', 'sg_platz']);
+WELT.push({ name: 'Park', blatt: n, ohneHalle: true, weg: 'Hinter dem Torhaus in den Terrassengärten.' });
+Object.assign(KARTEN_ORTE, { sg_platz: [81, 84, 'dorf', n], schonung: [81, 40, 'wild', n], /* die übrigen Zonen im Kreis darum */ });
+KARTEN_WEGE.push(['terrassen', 'sg_platz'], ['sg_platz', 'schonung'] /* und jede weitere Zone */);
+```
+
+- `schonung`, `stillwasser` und `mooshang` wechseln vom Stufenland in den Park: ihre alten Zeilen in `KARTEN_ORTE` und ihre Linien in `KARTEN_WEGE` ersetzen, nicht doppelt eintragen.
+- `LAND.Park`: `datei: 'park'`, `g: 'gruen'`, Bäume aus Grünwirr und Stufenland gemischt, `nass: 'wasser'`, `see: .66`. Zur Probe eingesetzt lag er mit `h: [.60, .27]`, `q: [.70, .28]`, `r: .1` gut zwischen Frostkamm und Stufenland.
+- `python3 tools/kartenbilder.py orte park stufenland`, denn auch der Bogen des Stufenlands verliert drei Bilder.
+
+### Beispiel: Unterblau (Fassung 28)
+
+```js
+const n = BLATT.length; BLATT.push(['Blau', 'ub_riff']);
+WELT.push({ name: 'Unterblau', blatt: n, weg: 'Das Meer hat auch einen Boden. Bei der Inselkette ist das Wasser an einer Stelle dunkler.' });
+```
+
+- Orte und Wege wie im Plan, `ub_stadt` als `stadt`, `ub_lausch` als `geheim`.
+- `LANDWEGE`: `['inselkette', 'ub_riff']`. Die drei Tauchstellen gehören in `WEG_STEGE`.
+- `LAND.Unterblau`: `insel: true`, im Meer unter der Splitterküste. Zur Probe passten `h: [.47, .92]`, `q: [.63, .94]`, `r: .11`. Als Boden den Sand vom Riff neu aufnehmen (`BODEN` in `tools/kartenbilder.py`), als Bäume Korallen und Tang, `dazu: 'glimmen'`, dunkle Wege wie im Tieflicht.
+
+## Hinfliegen
+
+`flugNach(id)` fragt `landeplaetze()` und gibt entweder einen Landeplatz oder einen Grund zurück. Hat ein Ort keinen eigenen, heißt der Knopf „Zum Landeplatz“ und nennt den Ort, von dem es am wenigsten Karten sind. Ist man zu Fuß schon genauso nah, wird kein Flug angeboten.
+
+## Weg zeigen
+
+`wegSuche(von, nach)` sucht über die Ausgänge der Karten, nicht über die gemalten Linien. Offene Wege gehen vor, und unter ihnen die über bekannte Orte. Geht es nur durch etwas Verschlossenes, steht statt des Weges da, was fehlt. Geheime Orte kommen erst vor, wenn man dort war.
+
+Ein Rätsel, das sich zurückstellt, gilt als offen, sobald man auf beiden Seiten schon war. Es kostet so viel wie drei Karten, und zwar gleich viel, ob man davor steht oder erst hinkommt. Sonst wählt jede der beiden Karten einen anderen Weg, und der Pfeil läuft im Kreis. Auf der Karte steht dann statt des nächsten Orts, was dort zu tun ist („Noch 7 Karten. Im Gezeitenbecken drehst du wieder an den Rädern.“). Steht man auf der Karte und der Ausgang ist gerade nicht zu erreichen, ist der Pfeil blass, und derselbe Satz erscheint einmal am unteren Rand.
+
+Das gemerkte Ziel ist `SP.wegziel`. Draußen zeigt ein roter Pfeil auf den nächsten Ausgang (`wegSchritt`), am Bildrand oder direkt davor. Vor Leuten und ihren Zeichen wird er blass. Er verschwindet ein Feld vor dem Ausgang, in Menüs, bei Gesprächen, bei der Ankunft und mit „Weg aus“. Fehlt das Feld im Spielstand, gibt es keinen Pfeil.
+
+Drei Listen muss kennen, wer Karten baut:
+
+- `WEG_TOR`: Satz für jedes Tor mit Bedingung, nach dem Ereignis des Tors. Etwa 70 Zeichen. Er steht auf dem Ortszettel, und was dort nicht hinpasst, führt über „mehr“ zu „Was gibt es hier“.
+- `WEG_STEGE`: Übergänge ohne Tor, etwa Boote, Luken und Aufwinde: `[von, nach, ereignis, offen?, was fehlt]`.
+- `WEG_RIEGEL`: Karten, auf denen ein Rätsel Ausgänge trennt: `[Ausgänge, die jeder für sich auf einer eigenen Seite liegen, was man dort tut, Flagge, Satz solange sie fehlt]`. Alle nicht genannten Ausgänge gehören zusammen. Der Satz, was man dort tut, erscheint draußen auch als Meldung und muss in deren Breite passen (`breite(satz, 7) < 222`).
+
+Ortsnamen stehen in allen gerechneten Sätzen ungebeugt nach einem Doppelpunkt („Zuerst: Schwarzer See.“), nie hinter „nach“ oder „in“.
+
+## Prüfen
+
+`python3 tools/schnelltest.py MA X I`, einzeln aufrufen geht auch. `MA` braucht einige Minuten.
+
+- **`MA`** rechnet `WEG_RIEGEL` an den Karten nach und sucht 505 Wege. Dann lädt es jede Karte an jeder Ankunftsstelle, fragt den Pfeil nach jedem Ziel und folgt ihm bis dorthin: Keine Karte darf zweimal vorkommen, der Pfeil darf nicht verschwinden, und wo ein Ausgang nicht zu erreichen ist, muss ein Satz dazu dastehen. Es tippt jeden Ort an drei Spielständen an, öffnet jedes „Was gibt es hier“, klappt jede Aufgabe auf und stellt jedes Ziel der Geschichte ein. Dabei liest es mit, was wirklich gemalt wird: Kein Text ragt aus seinem Feld, liegt auf einem Knopf des Zettels, endet auf „...“ oder ist kleiner als 13, und jeder Grund, Hinweis und Aufgabentext ist ganz zu lesen. Es bedient die Karte nur mit Tasten und prüft, dass man von jeder Fläche zu jeder kommt. Dazu kommen Spieluhr, Musik, Stillstand nach dem Schließen und die Namen: keine zwei Leute mit gleichem Namen in einer Stadt, Empfänger heißen im Aufgabentext wie über ihrem Kopf.
+- **`X`** öffnet jedes Land und tippt jeden Ort in acht Aufteilungen an, dazu zwei Länder, die es noch nicht gibt. Jeder Ort braucht ein Bild, jedes Land einen Eintrag in `LAND`.
+- **`I`** geht vom Tagebuch zu den Aufgaben und stufenweise zurück.
+- **`python3 tools/fingertest.py --karte`** öffnet die Karte in fünfzehn Fenstergrößen mit und ohne Kreuz: echte Tipps, Doppeltipps, Schieben mit Schwung, Pfeiltasten, Drehen, nichts verdeckt, die Tasten auf dem Bildschirm weg und danach wieder da. `--nur=390x844,844x390` und `--kreuz` oder `--ohne` lassen nur einen Teil laufen. `--lager` macht dasselbe mit dem Menü. Ohne beides läuft alles samt der Steuerung draußen.
+
+Zum Nachsehen in der Konsole: `KS.stand()` gibt Zustand, Felder und Tippflächen, `KS.wo(id)` die Stelle auf dem Bildschirm, `KS.trifft(id)`, was ein Tipp dort trifft. `KS.probe = { w: 390, h: 844, kreuz: true }` rechnet mit einer gedachten Fenstergröße, bis man es wieder auf `null` setzt.

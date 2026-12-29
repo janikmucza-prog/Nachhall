@@ -1,6 +1,6 @@
 'use strict';
 // ===================================================================
-// NACHHALL  -  Bild und Ablauf: Halle von Tausendtor: Haus der falschen Türen
+// NACHHALL  -  Bild und Ablauf: Halle von Tausendtor: Falsche Türen
 // Plan und Tueren stehen in js/05f_halle_sand.js (HALLE_SAND). Hier: Raetsel, Texte, Hueterin, dann das ganze Bild.
 // Flaggen: sand_t1 bis sand_t5 (Tuer gefunden), sandDa (gesehene Kammern, je ein Bit), sandProbe (falsche Tueren mit Zettel, je ein Bit),
 //   sandFalsch (wie oft daneben), sandWarte (Paar, zu dem die Teestube zurueckfuehrt), sandTrug (die falsche Spieglinde ist fort), zeichen_sand
@@ -10,7 +10,7 @@
   const S = HALLE_SAND, ID = 'halle_sand', hier = () => W && W.karte && W.karte.id === ID;
   const offen = (p) => fl('sand_t' + p), luegt = (d) => d.falsch && !offen(S.K[d.k].paar);
   const bei = (L, x, y) => L.find(q => q.x === x && q.y === y);
-  const KAMMER = { foyer: 'Vorraum', kruege: 'Krugkammer', garten: 'Gartenkammer', lampen: 'Lampenkammer', tiere: 'Kammer der Tiere', kerzen: 'Kerzenkammer', tee: 'Teestube der Verirrten', saal: 'Spiegelsaal' };
+  const KAMMER = { foyer: 'Vorraum', kruege: 'Krugkammer', garten: 'Gartenkammer', lampen: 'Lampenkammer', tiere: 'Tierkammer', kerzen: 'Kerzenkammer', tee: 'Teekammer', saal: 'Spiegelsaal' };
   const kammerVon = (x, y) => S.K.find(k => y >= k.y - 1 && y <= k.y + 5 && x >= k.x && x < k.x + k.b);
 
   // ---------- Was man anschauen kann: [im Vorbild, als Luegner] ----------
@@ -52,10 +52,10 @@
       await sag(ERWISCHT[p]); await hinein(x, y, 1); if (p === 5) { await sag('Es wird still. Und hell. Und irgendwie doppelt.'); } return;
     }
     const alt = SP.flags.sandProbe || 0; SP.flags.sandProbe = alt | (1 << t.nr); SP.flags.sandFalsch = (SP.flags.sandFalsch || 0) + 1; SP.flags.sandWarte = p; W.sandV = W.sandV || {}; W.sandV[p] = (W.sandV[p] || 0) + 1; W.karte.neu = true; ton(55, 0.2, 'triangle', 0.07);
-    if (t.tee) { await hinein(...S.an.tee, 1); return fl('sandTee') ? undefined : (SP.flags.sandTee = 1, rede(['Ah! Falsche Tür, richtige Zeit. Der Tee ist gerade fertig.', 'Setz dich, trink etwas. Durch den Ausgang unten kommst du zu deinem Rätsel zurück.'], 'Teemeister Zimt')); }
+    if (t.tee) { await hinein(...S.an.tee, 1); return fl('sandTee') ? undefined : (SP.flags.sandTee = 1, rede(['Ah! Falsche Tür, richtige Zeit. Der Tee ist gerade fertig.', 'Setz dich, trink etwas. Durch den Ausgang unten kommst du zu deinem Rätsel zurück.'], 'Zimt')); }
     const f = S.tueren.find(q => q.paar === p && q.recht), zwilling = !t.silber && t.zu === f.zu, nr = S.tueren.filter(q => !q.recht && !q.tee && q.silber === t.silber && !(!q.silber && q.zu === S.tueren.find(r => r.paar === q.paar && r.recht).zu)).indexOf(t);
     await hinein(anfang[0], anfang[1], 1, () => sag(zwilling ? 'Dahinter steht jemand und flüstert: „Hier in Gold stimmt alles. Leider auch diese Tür. Der Lügner steht drüben im Silber.“' : (t.silber ? SILBER : GOLD)[nr] || GOLD[0]));
-    if (W.sandV[p] % 3 === 0) await rede([TIPP[p]], 'Eine Stimme aus der Wand');
+    if (W.sandV[p] % 3 === 0) await rede([TIPP[p]], 'Wandstimme');
   }
   { const alt = angekommen; angekommen = function () {
     if (!hier()) return alt(); const s = W.s, t = bei(S.tueren, s.x, s.y), r = bei(S.raus, s.x, s.y), g = S.spiegel.find(q => q[0] === s.x && q[1] === s.y), h = fl('zeichen_sand') && S.hinten.find(q => q[0] === s.x && q[1] === s.y);
@@ -73,16 +73,16 @@
   // ---------- Gespraeche ----------
   const rueck = (t) => [...t].reverse().join('');
   Object.assign(EREIGNIS, {
-    async sandTafel() { await sag('HAUS DER FALSCHEN TÜREN'); await sag('„Jede Kammer gibt es zweimal. Einmal in Gold, das ist das Vorbild. Einmal in Silber, das ist ihr Spiegelbild.“'); await sag('„Im Silber lügt genau ein Ding. Zu jedem Ding gehört eine Tür. Nimm die Tür des Lügners.“'); await sag('„Falsche Türen beißen nicht. Sie bringen dich freundlich zurück. Schuhe bitte links.“'); },
+    async sandTafel() { await sag('FALSCHE TÜREN'); await sag('„Jede Kammer gibt es zweimal. Einmal in Gold, das ist das Vorbild. Einmal in Silber, das ist ihr Spiegelbild.“'); await sag('„Im Silber lügt genau ein Ding. Zu jedem Ding gehört eine Tür. Nimm die Tür des Lügners.“'); await sag('„Falsche Türen beißen nicht. Sie bringen dich freundlich zurück. Schuhe bitte links.“'); },
     async sandKlinke() {
-      const p = [1, 2, 3, 4, 5].find(q => !offen(q)), n = SP.flags.sandFalsch || 0, wer = 'Türsteher Klinke';
+      const p = [1, 2, 3, 4, 5].find(q => !offen(q)), n = SP.flags.sandFalsch || 0, wer = 'Klinke';
       if (fl('zeichen_sand')) return rede(['Du bist durch die richtige Tür wieder heraus. Das schaffen die wenigsten.', 'Die Personaltür hinter mir ist jetzt offen. Sie führt sofort zu Spieglinde. Wir nennen sie Abkürzung, weil sie eine ist.'], wer);
       if (!fl('sandKlinke')) { SP.flags.sandKlinke = 1; await rede(['Klinke. Ich bin hier der Türsteher. Ja, der Name war zuerst da.', 'Immer zwei Kammern gehören zusammen: links und rechts, Gold und Silber. Vergleich sie in Ruhe.', 'Im Silber stimmt ein einziges Ding nicht. Jedes Ding hat seine Tür, meistens führt ein Band am Boden hin.', 'Nimm die Tür von dem Ding, das nicht stimmt. Mehr ist es nicht. Weniger leider auch nicht.'], wer); return; }
       if (!p) return rede(['Alle fünf Lügner erwischt! Dann wartet nur noch Spieglinde. Oder wie viele es heute eben sind.'], wer);
       await rede([n > 5 ? 'Schon ' + n + ' falsche Türen? Mein Rekord steht bei vierhundert. Du hast noch Luft.' : 'Gold ist echt, im Silber steckt der Fehler. Dort nimmst du die Tür, die zum Fehler gehört.'], wer); if (await frage('Soll ich dir für die ' + KAMMER[S.K.find(k => k.paar === p).plan] + ' einen Tipp geben?', wer)) await rede([TIPP[p]], wer);
     },
     async sandZimt() {
-      const wer = 'Teemeister Zimt'; await rede([fl('zeichen_sand') ? 'Mit Zeichen am Kragen schmeckt er noch besser. Setz dich!' : 'Minztee für dich, Minze für die Kreaturen. Wer sich verläuft, soll es wenigstens warm haben.'], wer); heileTeam(); for (const m of [60, 64, 67, 72]) { ton(m, 0.25, 'triangle', 0.08); await pause(9); } await sag('Dein Team ist wieder ganz bei Kräften.');
+      const wer = 'Zimt'; await rede([fl('zeichen_sand') ? 'Mit Zeichen am Kragen schmeckt er noch besser. Setz dich!' : 'Minztee für dich, Minze für die Kreaturen. Wer sich verläuft, soll es wenigstens warm haben.'], wer); heileTeam(); for (const m of [60, 64, 67, 72]) { ton(m, 0.25, 'triangle', 0.08); await pause(9); } await sag('Dein Team ist wieder ganz bei Kräften.');
       const p = [1, 2, 3, 4, 5].find(q => !offen(q)); await rede([p ? 'Man irrt sich hier nicht. Man nimmt nur einen längeren Weg zum Tee. Der Ausgang unten bringt dich zurück.' : 'Du findest jetzt immer die richtige Tür. Komm trotzdem mal wieder durch eine falsche.'], wer);
     },
     async sandDing(x, y) { const d = bei(S.dinge, x, y), T = d && (DING[d.plan] || [])[d.n]; if (T) await sag(luegt(d) ? T[1] : T[0]); },
