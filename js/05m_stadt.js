@@ -56,7 +56,7 @@
     ],
     taten: { '45,10': 'ubBank', '46,10': 'ubBankRechts', '4,28': 'ubPost', '43,7': 'ubPost', '45,21': 'ubStiefel', '22,22': 'ubBrunnen', '23,22': 'ubBrunnen', '12,20': 'ubPfosten' },
     fische: [[8, 13, 'gold', 6, 2.4], [28, 33, 'rosa', 7, 3], [45, 6, 'blau', 5, 2], [40, 20, 'gelb', 5, 2.4]],
-    items: [{ x: 14, y: 2, item: 'superbeere', n: 2, flag: 'ub_st1' }, { x: 46, y: 31, item: 'goldsiegel', n: 1, flag: 'ub_st2' }],
+    items: [{ x: 14, y: 2, item: 'kraeutersud', n: 2, flag: 'ub_st1', text: 'Hinter dem Dach stehen zwei Flaschen Kräutersud. Jemand hat sie kühl gestellt. Hier ist alles kühl gestellt.' }, { x: 46, y: 31, item: 'goldsiegel', n: 1, flag: 'ub_st2', text: 'Unter dem Geländer klemmt ein Goldsiegel. Es wollte in den Graben und hat es sich anders überlegt.' }],
     schilder: { '29,2': 'MITTENDRIN. Tag. Du hast Glück, es ist Suppe da.', '2,20': 'Zum Tangwald. Wer flüstert, kommt schneller durch.', '43,20': 'GLOCKENHALLE. Bitte leise eintreten. Laut wird es von allein.', '47,9': 'Nach oben. Bitte Mund zu.' },
     z: [
       '#######################===##########################',

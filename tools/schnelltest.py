@@ -1736,6 +1736,7 @@ ABSCHNITTE['HG'] = ("Glockenhalle: am Raster nachgerechnet, mit Tasten gelöst, 
 ABSCHNITTE['DU'] = ("Mittendrin: Tageslauf, Türen, Aufgaben, Rasten, Beete, Kessel, Blasenpost", r"""async () => {
   const aus = {}, fehl = [], still0 = LEUTE.still, soll = (t, ok) => { if (!ok) fehl.push(t); }, F = () => SP.flags, oben = () => UI[UI.length - 1] || {}, zu = async (max) => { for (let n = 0; n < (max || 500) && !T.frei(); n++) await T.taste('a', 3); }, bis = async (m, max) => { for (let n = 0; n < (max || 300) && oben().merk !== m && !(n > 6 && T.frei()); n++) await T.taste('a', 3); return oben().merk === m; };
   const neu = (h) => { T.neu(45); LEUTE.still = true; Object.assign(SP.flags, { zeichen1: 1, meer: 1, ub_getaucht: 1, irrweg_frei: 1, stufen_fertig: 1, fs_fertig: 1 }); SP.geld = 20000; SP.zeit = h; }, wach = () => { W.wesen = []; };
+  for (const id in KARTEN) for (const i of KARTEN[id].items || []) soll('Fund ' + id + ' ' + i.x + ',' + i.y, ITEMS[i.item] && i.text);
   // hinstellen, hinschauen, A drücken
   const an = async (x, y, d0) => { const D = d0 === undefined ? [1, 0, 2, 3] : [d0], d = D.find(d => frei(x - DX[d], y - DY[d])); if (d === undefined) return void fehl.push(W.karte.id + ' ' + x + ',' + y + ': kein Platz davor'); Object.assign(W.s, { x: x - DX[d], y: y - DY[d], px: (x - DX[d]) * TS, py: (y - DY[d]) * TS, dir: d, geht: 0 }); await T.bilder(3); await T.taste('a', 4); };
   const wahlweise = async (n) => { for (let i = 0; i < n; i++) await T.taste('down', 3); await T.taste('a', 4); };
