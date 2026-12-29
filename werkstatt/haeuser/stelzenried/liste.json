@@ -1,0 +1,46 @@
+[
+ {
+  "name": "rasthaus",
+  "datei": "rasthaus.png",
+  "gross": "gross/rasthaus.png",
+  "breite": 184,
+  "hoehe": 121,
+  "fuss": [
+   95,
+   120
+  ]
+ },
+ {
+  "name": "stilles_haus",
+  "datei": "stilles_haus.png",
+  "gross": "gross/stilles_haus.png",
+  "breite": 184,
+  "hoehe": 155,
+  "fuss": [
+   92,
+   154
+  ]
+ },
+ {
+  "name": "halle_kerze",
+  "datei": "halle_kerze.png",
+  "gross": "gross/halle_kerze.png",
+  "breite": 184,
+  "hoehe": 155,
+  "fuss": [
+   92,
+   154
+  ]
+ },
+ {
+  "name": "stelzenhuette",
+  "datei": "stelzenhuette.png",
+  "gross": "gross/stelzenhuette.png",
+  "breite": 184,
+  "hoehe": 156,
+  "fuss": [
+   92,
+   155
+  ]
+ }
+]

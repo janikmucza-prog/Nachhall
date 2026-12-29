@@ -1,0 +1,62 @@
+{
+ "arten": {
+  "haus": {
+   "vorlage": [
+    "kuppel",
+    "stein"
+   ],
+   "vor": "The two pictures only show the art style of a video game: detailed pixel art, thin dark outline, soft shading with light from the upper left, straight front view, round golden glowing portholes, small arched doors. Do not copy their shapes. In this art style draw one completely different building with its own shape: ",
+   "nach": " The building sits directly on a flat low wooden plank deck, the deck is only as high as one door step, its bottom edge is one straight horizontal line and the lowest thing in the picture. No legs, no stilts, no stairs, no ramp. Exactly one door: a big arched door in the middle at the bottom, standing on the deck, completely free and clearly visible. Exact straight front view, no perspective. A bit crooked, cozy and friendly, muted colors: moss green, reed yellow, dark brown, with warm golden lit windows. Wide building, wider than tall. Only this one building with a margin on an empty plain pure white background, no grass, no ground, no water, no smoke, no shadow, no people, no text, no letters."
+  }
+ },
+ "stuecke": {
+  "rasthaus": {
+   "art": "haus",
+   "malen": [
+    960,
+    832
+   ],
+   "ziel": [
+    184,
+    168
+   ],
+   "text": "a friendly inn made from an old wide wooden houseboat with a curved bow at the left and right end, big low rounded thatched roof of reed with a wide band of red cloth along the edge, a small red heart shaped wooden sign above the door, a small brick chimney, two lanterns left and right of the door."
+  },
+  "stilles_haus": {
+   "art": "haus",
+   "malen": [
+    960,
+    832
+   ],
+   "ziel": [
+    184,
+    168
+   ],
+   "text": "an empty silent old hut built from dark peat blocks, slightly leaning, thick rounded roof of moss and grass with small ferns and mushrooms growing on it, wooden shutters closed left and right of the door, only one tiny window with weak light, cobwebs, a rain barrel."
+  },
+  "halle_kerze": {
+   "art": "haus",
+   "malen": [
+    960,
+    832
+   ],
+   "ziel": [
+    184,
+    168
+   ],
+   "text": "a festive hall shaped like a huge half melted candle, thick cream colored wax walls with big soft drips running down like a roof edge, on top a big glowing golden flame inside a round glass lantern room, small burning candles on ledges left and right, tall narrow golden windows, a double door with golden frame."
+  },
+  "stelzenhuette": {
+   "art": "haus",
+   "malen": [
+    960,
+    832
+   ],
+   "ziel": [
+    184,
+    168
+   ],
+   "text": "a fisherman hut woven from reed bundles, tall pointed reed roof tied together at the top like a sheaf, woven fish traps and a net hanging on the wall at the side, a small rowing paddle, a lantern."
+  }
+ }
+}

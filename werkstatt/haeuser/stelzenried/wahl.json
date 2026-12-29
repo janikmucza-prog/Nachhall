@@ -1,0 +1,22 @@
+{
+ "rasthaus": {
+  "datei": "roh/rasthaus_12.png",
+  "tuer": 489,
+  "farben": 64
+ },
+ "stilles_haus": {
+  "datei": "roh/stilles_haus_14.png",
+  "tuer": 483,
+  "farben": 64
+ },
+ "halle_kerze": {
+  "datei": "roh/halle_kerze_12.png",
+  "tuer": 480,
+  "farben": 64
+ },
+ "stelzenhuette": {
+  "datei": "roh/stelzenhuette_13.png",
+  "tuer": 480,
+  "farben": 64
+ }
+}

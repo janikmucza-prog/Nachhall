@@ -3,7 +3,7 @@ import json,os,sys
 import numpy as np
 from PIL import Image
 from scipy import ndimage as nd
-H=os.path.dirname(os.path.abspath(__file__));ST=json.load(open(f'{H}/stuecke.json'))['stuecke'];W=json.load(open(f'{H}/wahl.json'))
+H=os.environ.get('ORDNER',os.path.dirname(os.path.abspath(__file__)));ST=json.load(open(f'{H}/stuecke.json'))['stuecke'];W=json.load(open(f'{H}/wahl.json'))
 def frei(p,loecher=True,unten=None,schein=False):
     a=np.array(Image.open(p).convert('RGB')).astype(float)
     if unten: a[unten:]=a[2,2]                                            # Bodenbrett abschneiden
