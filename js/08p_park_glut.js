@@ -99,8 +99,7 @@ function sandDinge(k) {
   D.fund = k.items.filter(i => z[i.y][i.x] === 'T').length; return k.sandDinge = D;
 }
 SEITENWEG.pk_wueste = { ganz(k) { const alt = k.teile; k.neu = false; return k.teile = { boden: alt ? alt.boden : [sandBoden(k)], dinge: sandDinge(k).slice(), kaesten: [] }; } };
-// Auf Wiesen tanzen überall kleine Blüten (zeichneWelt in js/06_spiel.js), auf Sand und Asche sähe das nach Störung aus. zeichneAtmo läuft direkt davor, zeichneStimmung direkt danach
-{ const H = hashI, atmo = zeichneAtmo, stimmung = zeichneStimmung; zeichneAtmo = function (d) { atmo(d); if (W.karte.id === 'pk_wueste' || W.karte.id === 'pk_vulkan') hashI = (x, y, n) => n === 90 ? 1 : H(x, y, n); }; zeichneStimmung = function (...a) { if (W.karte.id === 'pk_wueste' || W.karte.id === 'pk_vulkan') hashI = H; return stimmung(...a); }; }
+KARTEN.pk_wueste.kahl = KARTEN.pk_vulkan.kahl = true;      // kahl: keine Blütenpunkte auf Sand und Asche (zeichneWelt in js/06_spiel.js)
 const nichts = () => LEER;
 landBild('pk_wueste', { bio: { gras: ['#bd7058', '#dc9870', '#f0bc92', '#fbdcb8', '#fff2dc'], hoch: ['#74783e', '#a4a04c', '#d0c46c', '#f0e4a0', '#fffbe0'], wasser: ['#1a6a78', '#2f9298', '#5cbcb4', '#a8e4d4', '#f0fff8'], erde: ['#8a6460', '#b8947c', '#dcc09c', '#f4e2c2', '#fffaea'], holz: ['#5c3434', '#8a5638', '#b88450', '#e4bc84', '#fbe4bc'], stein: ['#5e3e4c', '#8a6460', '#b8947c', '#dcc09c', '#f4e2c2'], platz: ['#8a6460', '#b8947c', '#dcc09c', '#f4e2c2', '#fffaea'], aussen: '#54365e', weg: '#f6d2a0', weg2: '#e8b27c' }, laub: ['#f6d2a0'], baum: nichts, nieder: nichts,
   hoch: (s, v) => stoff('pkd_hoch' + (s & 15) + v, () => { const b = flaeche(38, 46); sandGras(b, 0, 0, s, v); return fertig(b, true); }) });
