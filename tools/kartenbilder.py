@@ -28,7 +28,7 @@ ORTE = """{
   phoenixnest: [8.5, 6, 11], liegeriese: [22, 9, 15], treibwiese: [19, 15, 14], zungengrat: [19.5, 8, 13], wendelstein: [60, 10, 12], zwillingsschacht: [7.5, 15, 10], schneckenmoor: [18, 13, 12],
   quallenbucht: [16, 11, 13], horchbucht: [40, 5, 10], nesthof: [13.5, 5, 10], schonung: [17, 13, 15], stillwasser: [30, 12, 13], mooshang: [20, 4, 11], krater2: [16, 12, 13], krater3: [15, 12, 13],
   krater4: [13, 9, 13], sg_platz: [22, 17, 15], pk_heide: [24, 9, 13], pk_schnee: [13, 8.5, 14], pk_kristall: [28, 9, 13], pk_lagune: [22.5, 15, 14], pk_wueste: [38.5, 18.5, 12], pk_vulkan: [35, 12, 10],
-  ub_riff: [8.5, 9.5, 12], ub_wiese: [23, 12, 14], ub_tang: [18, 17, 14], ub_lausch: [8.5, 7, 13], ub_schiff: [20, 16, 14], ub_stadt: [26, 17, 16], ub_graben: [15, 20, 13], ub_grund: [17, 13, 14]
+  ub_riff: [8.5, 9.5, 12], ub_wiese: [23, 12, 14], ub_tang: [18, 17, 14], ub_lausch: [8.5, 7, 13], ub_schiff: [20, 16, 14], ub_stadt: [26, 17, 16], ub_graben: [9.5, 18.5, 13], ub_grund: [17, 13, 14]
 }"""
 # Böden: Karte und Feldzeichen, aus deren ruhigsten Stellen ein nahtloses Stück gelegt wird. 'spiegel' nimmt ein einziges Stück und spiegelt es, für grobe Muster wie Wolken. 'blau' färbt es wie Wasser
 BODEN = """{
@@ -46,7 +46,7 @@ JS = r"""async ([ORTE, BODEN, GUETE, was, nur]) => {
     for (let i = 0; i < L.length; i++) {
       const k = KARTEN[L[i]]; let q = Q[L[i]]; if (!q) { q = [k.w / 2, k.h / 2, Math.min(14, k.w)]; A.sagt.push('Kein Ausschnitt für ' + L[i] + ', es ist die Mitte der Karte.'); }
       const vw = Math.min(q[2], k.w) * 32, vh = Math.round(vw * .75), kx = Math.max(0, Math.min(k.w * 32 - vw, Math.round(q[0] * 32 - vw / 2))), ky = k.h * 32 < vh ? 0 : Math.max(0, Math.min(k.h * 32 - vh, Math.round(q[1] * 32 - vh / 2)));
-      const m = C(vw, vh), y = m.getContext('2d'); y.imageSmoothingEnabled = false; zeichneKarte(y, k, kx, ky, vw, vh, 20, [], 0); x.drawImage(m, i % 4 * 240, Math.floor(i / 4) * 180, 240, 180); await raeume(k);
+      const m = C(vw, vh), y = m.getContext('2d'); y.imageSmoothingEnabled = false; y.fillStyle = '#081024'; y.fillRect(0, 0, vw, vh); zeichneKarte(y, k, kx, ky, vw, vh, 20, [], 0); x.drawImage(m, i % 4 * 240, Math.floor(i / 4) * 180, 240, 180); await raeume(k);
     } A.dateien[e.datei] = bogen.toDataURL('image/webp', GUETE.orte);
   }
   // Mehrere Bilder in einen Bogen legen, hohe zuerst
