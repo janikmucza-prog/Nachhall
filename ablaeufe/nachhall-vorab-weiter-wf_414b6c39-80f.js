@@ -1,0 +1,32 @@
+export const meta = {
+  name: 'nachhall-vorab-weiter',
+  description: 'Stufenland und Tieflicht fertig machen: vier Räume ergänzen, beide Biotope unabhängig durchspielen, Funde beheben',
+  phases: [{ title: 'Einsetzen' }, { title: 'Durchspielen' }, { title: 'Nachbessern' }],
+}
+const S = '/tmp/claude-0/s/377240241359/scratchpad'
+const R = `Browserspiel Nachhall (kein Bauschritt, klassische globale Skripte, deutsche Kommentare und Texte). Du arbeitest NUR im Ordner ${S}/vorab: Abzug von main, Fassung 19, mit neuen Räumen für Stufenland (Biotop 2) und Tieflicht (Biotop 3). In /home/user/Nachhall und ${S}/zusammen nur lesen. Kein commit, kein push; version.json, tools/version.js, js/06_spiel.js, js/07_kampf.js, js/09_update.js nicht anfassen. Eigene Hilfsdateien nach ${S}/vorab_werk.
+Stand: halle2 (Granita: Trittsteine mit Hufspur), halle3 (Resa Nanz: Schallpilze), rueckgrat3, schlaf3, haus_g1, haus_g2, haus_t1, haus_t2, haus_p sind eingesetzt (js/08j_alte_raeume.js, js/05a_biotope.js); kartentest und schnelltest C, E, H, O, R, V, W, X liefen darin grün. Spielskripte des Erbauers liegen in ${S}/vorab_werk (spiel.js, zeit.js, fertig.js).
+Regeln des Besitzers: genau eine Halle je Biotop mit einem Hüter und eigenem Rätsel; kein Raum sieht aus wie ein anderer; alte Orte im Freien bleiben unverändert; Texte und Handlung auf dem Niveau des Vorhandenen; keine Gedankenstriche; alte Spielstände laufen weiter.
+Werkzeuge: node tools/kartentest.js; tools/schnelltest.py mit ${S}/venv/bin/python3; Browserläufe über ${S}/b.sh <befehl>, unabhängige Abschnitte gleichzeitig. Tests nicht abschwächen. Ehrlich und kurz berichten.`
+const B = { type: 'object', additionalProperties: false, required: ['dateien', 'gebaut', 'pruefungen', 'offen'], properties: { dateien: { type: 'array', items: { type: 'string' } }, gebaut: { type: 'array', items: { type: 'string' } }, pruefungen: { type: 'array', items: { type: 'string' } }, offen: { type: 'array', items: { type: 'string' } } } }
+phase('Einsetzen')
+const bau = await agent(`${R}
+AUFGABE 1: Übernimm aus /home/user/Nachhall die vier neu gebauten Räume rueckgrat1, rueckgrat2 (Stufenland), schlaf1, schlaf2 (Tieflicht): Bilder, Licht, Texte, Ereignisse aus js/08j_alte_tiefen.js als js/08j_tiefen_vorab.js mit NUR diesen vier Räumen (index.html direkt nach js/08j_alte_raeume.js), Grundrisse aus js/05a_biotope.js. wrack, schule_a, haus_archiv, turm bleiben draußen. Übergänge zu rueckgrat3, schlaf3 und nach draußen müssen stimmen. Testanpassungen für W: ${S}/berichte/alte_tiefen.md und ${S}/unikat/tiefen/ersetz.py, nur die Felder dieser Räume.
+AUFGABE 2: halle3 braucht beim ersten Bildaufbau 745 ms, Ziel unter 250 ms ohne sichtbaren Unterschied. Bekannter Fehler im Tieflicht: In echogrotte versperrt der Trainer bei 21,11 den Fund bei 27,3; so beheben, dass die Karte gleich aussieht.
+AUFGABE 3: Kampfstärke der Hüter Granita und Resa Nanz mit einem normalen Team messen (4 bis 6 Wesen, etwa zwei Level unter dem Hüter, einfache Strategie, je 20 Läufe), falls noch nicht in ${S}/vorab_werk belegt. Ziel: fordernd, aber mit Vorbereitung gut schaffbar.
+PRÜFEN: node --check, kartentest, schnelltest W, R, X, E, H gleichzeitig; Gipfeldorf bis Gebirgon und Tiefatems Schlafzimmer mit Tastendrücken; alte Ladepunkte in den vier Räumen und in den schon eingesetzten führen auf freie Felder mit Ausgang. Bilder nach ${S}/vorab_bilder.`, { label: 'Vorab: Räume und Feinschliff', phase: 'Einsetzen', schema: B })
+if (!bau) return { fehler: 'Einsetzen abgebrochen' }
+phase('Durchspielen')
+const M = { type: 'object', additionalProperties: false, required: ['urteil', 'gespielt', 'maengel'], properties: { urteil: { type: 'string' }, gespielt: { type: 'array', items: { type: 'string' } }, maengel: { type: 'array', items: { type: 'object', additionalProperties: false, required: ['ort', 'schwere', 'was', 'vorschlag'], properties: { ort: { type: 'string' }, schwere: { type: 'string', enum: ['hoch', 'mittel', 'niedrig'] }, was: { type: 'string' }, vorschlag: { type: 'string' } } } } } }
+const P = (b, wo) => `${R}
+Du bist UNABHÄNGIGER SPIELTESTER und änderst nichts am Projekt. Spiele ${b} in einem Stück, mit echten Tastendrücken und einem Stand, wie ihn ein Spieler dort hat: ${wo} Alle Orte, Leute, Häuser, Aufgaben mit ? und !, Rätsel, Trainer, geheime Orte, Halle mit Hüter und Zeichen, Ende der Geschichte dieses Biotops, Übergang ins nächste. Mittendrin speichern und laden. Achte auf: Stellen, an denen man festsitzt oder nicht weiß, wohin; falsche Ziele im Bild und im Tagebuch; Türen und Ausgänge; Texte, die nicht zum Stand der Geschichte passen; Bildfehler, Figuren auf oder in Dingen; Ladezeiten. Lies die neuen Texte neben den alten. Sieh Bilder auch im iPad-Querformat an und bediene das Steuerkreuz mit Tippen. Nenne nur, was du selbst nachgestellt hast, mit Schritten dahin. Bericht des Erbauers (nachprüfen, nicht glauben): ${JSON.stringify(bau).slice(0, 6000)}`
+const test = await parallel([
+  () => agent(P('das STUFENLAND', 'Beginn im Schilfsee, Moor gerade geschafft (moor_fertig und die Merker davor), Team um Level 20 bis 24, bis zum Abstieg im Gipfeldorf.'), { label: 'Stufenland durchspielen', phase: 'Durchspielen', schema: M }),
+  () => agent(P('das TIEFLICHT', 'Beginn beim Abstieg im Gipfeldorf, stufen_fertig und die Merker davor, Team um Level 27 bis 31, bis zur Fahrt mit dem Kahn an die Splitterküste.'), { label: 'Tieflicht durchspielen', phase: 'Durchspielen', schema: M }),
+])
+phase('Nachbessern')
+const maengel = test.filter(Boolean).flatMap(t => t.maengel)
+const fix = maengel.length ? await agent(`${R}
+Behebe die berechtigten Mängel aus zwei unabhängigen Spieltests an der Ursache, auch wenn sie schon vorher auf main waren. Müsste dafür eine gesperrte Datei geändert werden oder ein alter Ort im Freien anders aussehen, dann nicht ändern, sondern unter "offen" nennen. Unberechtigtes mit Grund zurückweisen: ${JSON.stringify(maengel).slice(0, 20000)}
+Danach kartentest und alle Abschnitte des Schnelltests außer Z, Z2, Z3, Y, Y2 in drei gleichzeitigen Teilen; halle2 und halle3 noch einmal spielen; geänderte Bilder in ${S}/vorab_bilder erneuern.`, { label: 'Vorab nachbessern', phase: 'Nachbessern', schema: B }) : null
+return { bau, test, fix }
