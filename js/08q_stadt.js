@@ -235,11 +235,14 @@ const bruecke = (w) => blatt('bruecke' + w, w, 62, (b) => { const y = (x) => 30 
 // ===================================================================
 // STRASSE UND PLATZ: Kopfsteine aus Perlmutt, zur Glocke hin immer goldener, außen blau
 // ===================================================================
-const SANDS = P3('#3c4a90', '#5a6cac', '#8490c0', '#aeb0cc', '#d0c4d0', '#e8dad0', '#f8eed8', '#fffdf0'), GMX = 26.5 * 32, GMY = 19.4 * 32, KALT = lauf('#34407c', '#5464a0', '#7c8cc0', '#a8b0d4', '#d4d2e4', '#f4eef2'), WARM = lauf('#6c3c4c', '#a06454', '#cc9468', '#ecc088', '#fce4b4', '#fffbe4');
+const SANDS = P3('#3c4a90', '#5a6cac', '#8490c0', '#aeb0cc', '#d0c4d0', '#e8dad0', '#f8eed8', '#fffdf0'), GMX = 26.5 * 32, GMY = 19.4 * 32, KALT = lauf('#34407c', '#5464a0', '#7c8cc0', '#a8b0d4', '#d4d2e4', '#f4eef2'), WARM = lauf('#5c3450', '#94585c', '#c08864', '#e2b07c', '#f6d6a0', '#fff4d4');
 // Wo Pflaster liegt, steht nicht im Raster, sondern hier: ein runder Stadtkern und Straßen hinaus. So bleibt jede Kante weich
 const strich = (P, r) => (x, y) => { let m = 1e9; for (let i = 1; i < P.length; i++) { const [a, b] = P[i - 1], [c, e] = P[i], t = klemm(((x - a) * (c - a) + (y - b) * (e - b)) / ((c - a) ** 2 + (e - b) ** 2), 0, 1); m = Math.min(m, Math.hypot(x - a - (c - a) * t, y - b - (e - b) * t)); } return (r - m) * 32; }, rund = (cx, cy, rx, ry) => (x, y) => (1 - Math.hypot((x - cx) / rx, (y - cy) / ry)) * Math.min(rx, ry) * 32;
 const PFLASTER = [rund(26.6, 18, 18.6, 12), strich([[24.5, -1], [24.5, 8]], 1.9), strich([[-1, 18.6], [6, 18.4], [14, 18.6]], 1.75), strich([[37, 27], [40, 29.5], [39.2, 32.4], [40.1, 34.6], [39.3, 39]], 1.9), strich([[26, 30], [27.5, 32.6], [33, 32.9], [38, 31.4]], 1.2), strich([[26, 30], [22, 32.5], [15, 32], [10.6, 30.6], [8.4, 28.6], [8.5, 25]], 1.05), strich([[38, 9], [43.4, 8.9], [47.4, 9.8], [48.4, 14], [46, 18]], 1.3), strich([[10, 9], [6.6, 11], [6.4, 17]], 1.05), strich([[40, 27], [44.5, 29.4], [47, 29.2]], 1)];
 const BEETE = [rund(16.4, 10.4, 3.2, 0.8), rund(39.6, 10.3, 2.6, 0.7), rund(9, 11, 1.6, 0.9), rund(9.6, 26.6, 1.6, 1.4), rund(32.4, 26.7, 2.4, 0.6), rund(20.3, 25.4, 1.4, 0.6), rund(44.6, 21.6, 4, 2.2)];
+// runde Steine: jede Zelle eine Kuppel. STEIN ist danach die Zufallszahl des Steins, FUGE sein Abstand zur Fuge
+let STEIN = 0, FUGE = 0; const STREU = Array.from({ length: 4096 * 3 }, (_, i) => hashI(i % 3, i / 3 | 0, 77) * (i % 3 < 2 ? 0.8 : 1) + (i % 3 < 2 ? 0.1 : 0));
+function stein(x, y, g) { const u = x / g, v = y / (g * 0.8), i = Math.floor(u), j = Math.floor(v); let a = 9, b = 9, dx = 0, dy = 0; for (let q = -1; q < 2; q++) for (let p = -1; p < 2; p++) { const n = (((j + q) & 63) * 64 + ((i + p) & 63)) * 3, e = u - i - p - STREU[n], f = v - j - q - STREU[n + 1], d = e * e + f * f; if (d < a) { b = a; a = d; dx = e; dy = f; STEIN = STREU[n + 2]; } else if (d < b) b = d; } a = Math.sqrt(a); FUGE = Math.sqrt(b) - a; return klemm(0.16 - dx * 0.34 - dy * 0.5 - a * a * 0.42, -0.5, 0.5) - Math.max(0, 0.13 - FUGE) * 2.2; }
 function pflaster(m, k) {
   const w = k.w * 32, h = k.h * 32, X = m.x, im = X.getImageData(0, 0, w, h), d = new Uint32Array(im.data.buffer), P = { w: k.w * 4, h: k.h * 4 }, K = UBMAL.korn(32, 2), K7 = UBMAL.korn(64, 1), K9 = UBMAL.korn(8, 3), R = UBMAL.abstand(k, c => c === '#', 2);
   P.v = new Float32Array(P.w * P.h); for (let j = 0; j < P.h; j++) for (let i = 0; i < P.w; i++) { const x = (i + 0.5) / 4, y = (j + 0.5) / 4; let v = -99; for (const f of PFLASTER) v = Math.max(v, f(x, y)); v += r2(i * 8, j * 8, 90, 4) * 40; for (const f of BEETE) v = Math.min(v, -f(x, y)); P.v[j * P.w + i] = klemm(v, -99, 999); }
@@ -251,18 +254,41 @@ function pflaster(m, k) {
     if (r < 330) { const ring = r / 15, i = Math.floor(ring), n = Math.max(8, Math.round(i * 5.6)), a = Math.atan2(dy, dx) / TAU * n + (i & 1) * 0.5, j = Math.floor(a), e = Math.abs(a - j - 0.5) * 2, q = Math.abs(ring - i - 0.5) * 2; f = Math.max(e, q); z = hashI(i, mod(j, n), 7); v = 0.7 + z * 0.12 - (f > 0.82 ? 0.34 : f > 0.68 ? 0.1 : 0) + (0.5 - (ring - i)) * 0.1 * (dy > 0 ? 1 : -1); if (i % 7 === 3) v += 0.12; if (i === 21) W2 = F.perle; }
     else if (tr) { const s = (y - 1036 + Math.sin(x / 40) * 4) / 17, i = Math.floor(s), e = s - i; f = 0; z = hashI(i, 2, 3); v = 0.74 - e * 0.26 - (e > 0.9 ? 0.3 : 0) + (e < 0.12 ? 0.18 : 0) + (mod(x + i * 23, 46) < 1.4 ? -0.2 : 0) - i * 0.022; }      // Treppe hinunter zum Graben
     else if (r > 540 && r < 566) { const n = 230, a = Math.atan2(dy, dx) / TAU * n, j = Math.floor(a), e = Math.max(Math.abs(a - j - 0.5) * 2, Math.abs((r - 553) / 13)); z = 0.5; f = e; v = 0.78 - (e > 0.84 ? 0.4 : 0) + (r < 553 ? 0.06 : -0.04); W2 = j % 4 ? F.perle : WARM; }
-    else { v = 0.64 + UBMAL.brocken(x, y, 16, 13) * 0.42; f = UBMAL.fuge < 0.1 ? 1 : 0; z = hashI(x >> 4, y >> 4, 3); }
-    if (g < 9 && (f > 0.8 || hashI(x >> 3, y >> 3, 5) > g / 11)) continue; const t = klemm((r - 250) / 420, 0, 1) + (z - 0.5) * 0.4, sch = UBMAL.lies(R, x - 5, y - 13) > 0 ? 0.16 : 0, tief = klemm((r - 480) / 900, 0, 0.2), c = ton(W2 || (t < 0.5 ? WARM : KALT), v - sch - tief - (g < 9 ? 0.08 : 0) - (W2 ? 0.1 : t < 0.5 ? 0.04 : 0), x, y, 0.5); d[i0] = 0xff000000 | c[2] << 16 | c[1] << 8 | c[0];
+    else { v = 0.64 + stein(x, y, 16) * 0.42; f = FUGE < 0.1 ? 1 : 0; z = STEIN; }
+    if (g < 9 && (f > 0.8 || (z * 7.3) % 1 > g / 11)) continue; const t = klemm((r - 250) / 420, 0, 1) + (z - 0.5) * 0.4, sch = UBMAL.lies(R, x - 5, y - 13) > 0 ? 0.16 : 0, tief = klemm((r - 480) / 900, 0, 0.2), c = ton(W2 || (t < 0.5 ? WARM : KALT), v - sch - tief - (g < 9 ? 0.08 : 0) - (W2 ? 0.1 : t < 0.5 ? 0.04 : 0), x, y, 0.5); d[i0] = 0xff000000 | c[2] << 16 | c[1] << 8 | c[0];
   }
   X.putImageData(im, 0, 0);
   // unter der Glocke ist es hell: ein goldener Hof, der nie ausgeht
-  const L = X.createRadialGradient(GMX, 638, 30, GMX, 638, 190); L.addColorStop(0, 'rgba(255,206,110,0.5)'); L.addColorStop(1, 'rgba(255,190,90,0)'); X.save(); X.globalCompositeOperation = 'lighter'; X.translate(0, 638 * 0.62); X.scale(1, 0.38); X.fillStyle = L; X.fillRect(GMX - 200, 440, 400, 400); X.restore();
+  const L = X.createRadialGradient(GMX, 638, 30, GMX, 638, 190); L.addColorStop(0, 'rgba(255,206,110,0.3)'); L.addColorStop(1, 'rgba(255,190,90,0)'); X.save(); X.globalCompositeOperation = 'lighter'; X.translate(0, 638 * 0.62); X.scale(1, 0.38); X.fillStyle = L; X.fillRect(GMX - 200, 440, 400, 400); X.restore();
 }
+
+// ===================================================================
+// BEWEGUNG UND LICHT: Schornsteine blubbern, die Glocke hebt sich im Atemtakt, ein Krebs hat es eilig, abends glüht alles
+// ===================================================================
+const ROHRE = [[409, 368, 2], [1170, 872, 2], [340, 640, 1], [1499, 754, 1], [697, 98, 1], [1200, 366, 1]];      // Bildpunkte, wo Luft herauskommt, und wie viel
+const krebs = (n) => blatt('krebs' + n, 26, 20, (b) => { b.kugel(13, 11, 8, 5.4, F.rot, { v: 0.1 }); for (const q of [-1, 1]) { for (let i = 0; i < 3; i++) b.schlauch([[13 + q * 6, 12 + i], [13 + q * (9 + i), 14 + ((i + n) & 1) * 2], [13 + q * (9 + i * 1.4), 18]], [1.2, 1], F.rot); b.kugel(13 + q * 10, 6 - (n & 1 ? q : 0), 3, 3, F.rot, { v: 0.2 }); b.schlauch([[13 + q * 3, 8], [13 + q * 3, 3]], [1, 1], F.rot); b.kugel(13 + q * 3, 3, 1.8, 1.8, F.creme, { v: 0.3, rausch: 0 }); } });
+const blase = (X, r, x, y, a) => { X.globalAlpha = a; X.drawImage(TAUCHEN.blaeschen(r), Math.round(x - r), Math.round(y - r)); X.globalAlpha = 1; };
+function strassenLeben(k, X, kx, ky) {
+  const L = [], u = bildNr, da = (x, y, r) => x > kx - r && x < kx + 480 + r && y > ky - 40 && y < ky + 320 + r;
+  for (const [x, y, n] of ROHRE) if (da(x, y, 120)) L.push({ y: 5000, z(X) { for (let i = 0; i < 4 * n; i++) { const q = mod(u / 150 + i / (4 * n) + x * 0.13, 1), r = 1 + Math.floor(hashI(i, x, 4) * 3 + q * 2); blase(X, r, x - kx + Math.sin(u / 17 + i * 2) * (2 + q * 7) + (hashI(i, x, 6) - 0.5) * 8, y - ky - q * 92, Math.min(1, q * 8, (1 - q) * 3) * 0.9); } } });
+  { const x = 736, y = 672; if (da(x, y, 80)) L.push({ y: 22 * 32 + 40, z(X) { for (let i = 0; i < 16; i++) { const q = mod(u / 90 + i / 16, 1), w = i * 2.4; blase(X, 1 + (i % 3) + (q > 0.6 ? 1 : 0), x - kx + Math.cos(w) * q * 24, y - ky - 6 - Math.sin(q * 2.2) * 22 + Math.abs(Math.sin(w)) * 6, 0.95 * Math.min(1, (1 - q) * 4)); } } }); }
+  const a = TAUCHEN.atem(); if (a > 0.04 && da(GMX, 636, 170)) L.push({ y: 20 * 32 + 1, z(X) { for (let i = 0; i < 26; i++) { const q = mod(u / 80 + hashI(i, 1, 8), 1), x = GMX + (i / 25 * 2 - 1) * 140 + Math.sin(u / 11 + i) * 2; if (Math.abs(x - GMX) < 26) continue; blase(X, 1 + Math.floor(hashI(i, 2, 8) * 3.4), x - kx, 640 - ky - q * 46, a * Math.min(1, (1 - q) * 3)); } } });
+  if (da(416, 660, 80)) { const t = mod(u / 520, 2), q = t < 1 ? t : 2 - t, x = 372 + q * 88, y = 22 * 32 - 77 + 30 + Math.sin((x - 361) / 110 * Math.PI) * 16; L.push({ y: 22 * 32 + 103, z(X) { X.drawImage(krebs(q > 0.02 && q < 0.98 ? (u >> 3) & 1 : 0), Math.round(x - kx - 13), Math.round(y - ky - 19)); } }); }
+  if (W.ubPost && W.ubPost.x !== undefined) { const P = W.ubPost; L.push({ y: 6000, z(X) { const w = Math.sin(u / 9) * 2; X.save(); X.translate(P.x - kx, P.y - ky); X.scale(1 + w / 60, 1 - w / 60); X.drawImage(grosseBlase(), -36, -36); X.restore(); } }); }
+  return L;
+}
+const grosseBlase = () => stoff('ub_st_blase', () => UBMAL.ganz(72, 72, (x, y) => { const a = (x + 0.5 - 36) / 34, c = (y + 0.5 - 36) / 34, d = Math.hypot(a, c); if (d > 1) return null; const g = Math.hypot(a + 0.42, c + 0.46); return g < 0.16 ? [255, 255, 255, 0.95] : d > 0.93 ? [236, 252, 255, 0.95] : d > 0.82 ? [150, 224, 255, 0.45] : [150, 224, 255, 0.12]; }));
+const scheinBild = (r, f) => stoff('ub_st_schein' + r + f, () => { const c = document.createElement('canvas'); c.width = c.height = r * 2; const X = c.getContext('2d'), g = X.createRadialGradient(r, r, 1, r, r, r); g.addColorStop(0, 'rgba(' + f + ',0.85)'); g.addColorStop(0.35, 'rgba(' + f + ',0.32)'); g.addColorStop(1, 'rgba(' + f + ',0)'); X.fillStyle = g; X.fillRect(0, 0, r * 2, r * 2); return c; });
+{ const alt = zeichneStimmung; zeichneStimmung = function (k, kx, ky, dunkel) {
+  alt(k, kx, ky, dunkel); if (k.id !== 'ub_stadt' || !k.teile) return; const st = 0.08 + dunkel * 0.56, hb = hub(); ctx.save(); ctx.setTransform(SC / 2, 0, 0, SC / 2, 0, 0); ctx.globalCompositeOperation = 'lighter';
+  for (const D of k.leuchten || (k.leuchten = k.teile.dinge.filter(o => o.glut && o.glut.length))) { const g = D.b.width === GG.b ? hb : 0; if (D.x > kx + 540 || D.x + D.b.width < kx - 60 || D.t > ky + 380 || D.t + D.b.height < ky - 60) continue; for (const [x, y, r] of D.glut) { const R = Math.min(72, Math.round(r / 3) * 12 + 12), X0 = Math.round(x - kx - R), Y0 = Math.round(y - g - ky - R); if (X0 > 480 || Y0 > 320 || X0 < -R * 2 || Y0 < -R * 2) continue; ctx.globalAlpha = st * (0.9 + 0.1 * Math.sin(bildNr / 23 + x)); ctx.drawImage(scheinBild(R, '255,186,84'), X0, Y0); } }
+  ctx.globalAlpha = 0.04 + dunkel * 0.24 + TAUCHEN.atem() * 0.14; ctx.drawImage(scheinBild(150, '255,196,96'), Math.round(GMX - kx - 230), Math.round(648 - ky - 80), 460, 160); ctx.restore();
+}; }
 
 // ===================================================================
 // DIE KARTE
 // ===================================================================
-const hausBild = ([x0, y0, x1, y1, t, art, f, f2]) => stoff('ub_haus_' + [art, f, f2, x0, y0], () => { const w = (x1 - x0 + 1) * 32, h = (y1 - y0 + 1) * 32, rauf = art === 'halle' ? 26 : 40, b = new Blatt(w + 20, h + rauf); HAUS[art](b, F[f], 10, w, h, 10 + (t - x0) * 32 + 16, x0 * 3 + y0, f2 && { streif: F[f2] }); b.rand(RAND); const c = b.bild(); c.L = b.L; return c; });
+const hausBild = ([x0, y0, x1, y1, t, art, f, f2]) => stoff('ub_haus_' + [art, f, f2, x0, y0], () => { const w = (x1 - x0 + 1) * 32, h = (y1 - y0 + 1) * 32, rauf = 44, b = new Blatt(w + 20, h + rauf); HAUS[art](b, F[f], 10, w, h, 10 + (t - x0) * 32 + 16, x0 * 3 + y0, f2 && { streif: F[f2] }); b.rand(RAND); const c = b.bild(); c.L = b.L; return c; });
 const hub = () => Math.round(TAUCHEN.atem() * 7);
 UBMAL.karte.ub_stadt = {
   haus: false,
@@ -272,7 +298,7 @@ UBMAL.karte.ub_stadt = {
     const g = grosseGlocke(), gx = GMX - g.width / 2, gt = 20 * 32 - g.height + 3; for (const [b, x, t, G] of [[kette(), GMX - 20, gt - 322, []], [g, gx, gt, g.L]]) { const D = { x: Math.round(x), y: 19 * 32 + 30 + (b === g ? 0.1 : 0), b, extra: true, glut: G.map(q => [x + q[0], t + q[1], q[2]]) }; Object.defineProperty(D, 't', { enumerable: true, configurable: true, get: () => t - hub(), set() {} }); L.push(D); } L[L.length - 1].s = [GMX, 20 * 32 - 4, 140, 16];
     const st = (b, x, y, o) => { const D = stell(b, x, y, o), B = D.b; if (B.L) D.glut = B.L.map(q => [D.x + q[0], D.t + q[1], q[2]]); return D; }, K = UBMAL.koralle;
     for (const [x, y] of LATERNEN) st(laterne((x + y) % 4), x, y, { dy: 2, s: [x * 32 + 16, y * 32 + 28, 11, 4] });
-    st(stand(0), 19.5, 22, { dy: 2 }); st(stand(1), 30.5, 21, { dy: 2 }); st(stand(2), 29.5, 24, { dy: 2 }); st(brunnen(), 22.5, 22, { dy: 6 }); st(bank(), 45, 10, { dy: 2 }); st(pfosten(), 12, 20, { dy: 0 }); st(post(), 4, 28, { dy: 4 }); st(post(), 43, 7, { dy: 4 }); st(stiefel(), 45, 21, { dy: 2 }); st(kiste(1), 35, 10); st(kiste(0), 15, 10); st(kiste(1), 43, 9);
+    st(stand(0), 19.5, 22, { dy: 2 }); st(stand(1), 30.5, 21, { dy: 2 }); st(stand(2), 29.5, 24, { dy: 2 }); st(brunnen(), 22.5, 22, { dy: 6 }); st(bank(), 45, 10, { dy: 6, tief: -44 }); st(pfosten(), 12, 20, { dy: 0 }); st(post(), 4, 28, { dy: 4 }); st(post(), 43, 7, { dy: 4 }); st(stiefel(), 45, 21, { dy: 2 }); st(kiste(1), 35, 10); st(kiste(0), 15, 10);
     for (let i = 0; i < 3; i++) stell(beetglocke(), 9 + i, 31, { dy: -4, tief: 2 });
     for (const [w, n, x, y] of [[176, 0, 21.5, 5], [176, 2, 21.5, 6.9], [124, 0, 18.5, 16.4], [124, 2, 10.5, 24.2], [124, 0, 24.5, 28.6], [150, 3, 24.5, 30.8], [166, 0, 37.5, 21.4], [166, 3, 37.5, 24.4], [140, 0, 30, 14.6]]) { const b = leine(w, n), D = stell(b, x + w / 64 - 0.5, y, { dy: -76, tief: 60 }); D.glut = (b.L || []).map(q => [D.x + q[0], D.t + q[1], q[2]]); }
     stell(bruecke(110), 12.5, 22, { dy: -40, tief: 70 }); stell(bruecke(120), 20.6, 14, { dy: -30, tief: 80 });
@@ -280,8 +306,140 @@ for (const [a, f, n, x, y] of k.gewaechs) if (a === 'tang') stell(UBMAL.weich(q 
     for (const [a, f, n, x, y, dy] of [['becher', 'orange', 4, 23.4, 11.9, -8], ['tisch', 'rosa', 4, 29.4, 11.9, -8], ['orgel', 'tuerkis', 5, 26.4, 10.9, 0]]) stell(K(a, f, n), x, y, { dy });
   },
   boden: pflaster,
-  leben(k, X, kx, ky) { return []; },
+  leben: strassenLeben,
 };
 const LATERNEN = [[22, 3], [22, 5], [26, 7], [10, 10], [19, 10], [33, 10], [40, 10], [13, 16], [18, 16], [8, 16], [9, 20], [4, 20], [19, 20], [33, 20], [42, 20], [24, 26], [28, 27], [38, 27], [14, 30], [41, 31], [36, 34], [10, 27]];
-Object.assign(MITTEN, { HAUS, F, grosseGlocke, kette });
+// ===================================================================
+// LEUTE: Aussehen und Tageslauf. Höchstens vier sind draußen, und niemand verschwindet vor deinen Augen
+// ===================================================================
+Object.assign(LOOK, {
+  ub_onno: { haar: '#ece6da', hemd: '#3c5c94', hose: '#5a4a5c', hut: '#e0a83c' }, ub_bente: { haar: '#e8843c', hemd: '#58c0b8', hose: '#3c4c94', lang: true }, ub_ebbo: { haar: '#4a3444', hemd: '#f4ead4', hose: '#a03c44', hut: '#f8f2e4' }, ub_tida: { haar: '#5c3c94', hemd: '#f49cac', hose: '#e8dcc8', lang: true },
+  ub_kunigunde: { haar: '#c8bcd8', hemd: '#a03c68', hose: '#50388c', lang: true, hut: '#d89a2c' }, ub_silja: { haar: '#1c2c54', hemd: '#e8a43c', hose: '#26408c', lang: true }, ub_senta: { haar: '#f0f4f8', hemd: '#2c9298', hose: '#b0553e', lang: true }, ub_loreley: { haar: '#f0d070', hemd: '#c03e40', hose: '#f0e4d0', lang: true }, ub_krabbert: { haar: '#8c3c2c', hemd: '#e66e58', hose: '#5c3440', hut: '#7c3440' }, ub_theobald: { haar: '#dcdce8', hemd: '#2a2444', hose: '#1c1830' },
+});
+const uhr = () => { const h = (7 + (SP.zeit % 2400) / 100) % 24; return nacht() ? 3 : h >= 19 ? 2 : h >= 13 ? 1 : 0; }, F1 = (id) => SP.flags[id], stand2 = (q) => SP.flags['q_' + q] || 0;
+// Vormittag, Nachmittag, Abend, Nacht: [x, y, Blick], null heißt zu Hause
+const TAG = {
+  ub_onno: [[44, 10, 0], [44, 10, 0], [44, 10, 0], null], ub_bente: [[24, 23, 0], [21, 24, 1], null, null], ub_ebbo: [[31, 24, 2], [31, 24, 2], [31, 24, 2], null], ub_tida: [[24, 6, 0], null, null, null],
+  ub_kunigunde: [null, [9, 18, 0], null, null], ub_silja: [null, null, [27, 23, 0], [32, 19, 0]],
+};
+const DAHEIM = { ub_haus_a: 'ub_bente', ub_haus_b: 'ub_onno', ub_haus_c: 'ub_kunigunde' };
+const platz = (id) => { const p = TAG[id][uhr()]; return p || id !== 'ub_onno' || stand2('ub_bank') !== 1 ? p : TAG.ub_onno[0]; };      // wer eine Aufgabe laufen hat, bleibt auch nachts sitzen
+const setz = (f, p) => W.fig.push(Object.assign({}, f, { x: p[0], y: p[1], dir: p[2], px: p[0] * TS, py: p[1] * TS, t: 50 + zufall(160), geht: 0, schritt: 0 }));
+// Seit die Mitte frei gehalten hat, wer sie braucht, sitzt dort jeden Tag jemand anders
+const GAST = ['Tschilp', 'Paddel', 'Heuler', 'Glitsch', 'Watschel', 'Glubsch', 'Husch', 'Sandstern', 'Mümmel', 'Zwack'], tag = () => Math.floor(SP.zeit / 2400);
+function gast() { const n = stand2('ub_bank') === 2 ? GAST[tag() % GAST.length] : F1('ub_bank_wer') ? WESEN[F1('ub_bank_wer')].name : null; return n && { id: 'ub_gast', x: 45, y: 10, dir: 0, wesen: n, text: [n + ' sitzt in der Mitte und lässt die Beine baumeln. Auch wenn es keine hat.'] }; }
+function leute(k, sofort) {
+  if (k.id !== 'ub_stadt') { const w = DAHEIM[k.id]; if (w && platz(w)) W.fig = W.fig.filter(f => f.id !== w); return; }
+  const fern = (x, y) => sofort || Math.abs(x - W.s.x) > 9 || Math.abs(y - W.s.y) > 7; let neu = false;
+  for (const f of k.figuren) { if (!TAG[f.id]) continue; const p = platz(f.id), da = W.fig.find(q => q.id === f.id); if (da && p && (da.ort || da.x + ',' + da.y) === p[0] + ',' + p[1]) { da.ort = p[0] + ',' + p[1]; continue; } if (!da && !p || da && !fern(da.x, da.y) || p && !fern(p[0], p[1])) continue; if (da) W.fig = W.fig.filter(q => q !== da); if (p && !(W.s.x === p[0] && W.s.y === p[1])) { setz(f, p); W.fig[W.fig.length - 1].ort = p[0] + ',' + p[1]; neu = true; } }
+  { const g = gast(), da = W.fig.find(f => f.id === 'ub_gast'); if (g && (!da || da.wesen !== g.wesen) && (sofort || !da || fern(45, 10))) { W.fig = W.fig.filter(f => f !== da); setz(g, [45, 10, 0]); } }
+  if (neu && !sofort) ruesteFiguren(); worte();
+}
+// Was sie sagen, wenn sich etwas getan hat. Der erste passende Satz gilt
+const WORT = {
+  ub_bente: [[() => F1('ub_zugabe'), ['Vom Schiff kommen jetzt andere Blasen. Runde. Vorher waren die alle ein bisschen eckig.', 'Die da heißt Theobald. Weil sie so langsam geht.']], [() => W.karte.innen, ['Pscht. Ich zähle, wer heute schon da war. Neunzehn Rüdigers.', 'Mama ist mit der Leiter unterwegs. Sie macht das Dunkel gemütlich.']]],
+  ub_onno: [[() => stand2('ub_bank') === 2, () => ['Heute sitzt ' + GAST[tag() % GAST.length] + ' da. Gestern war es jemand anders. Morgen ist es wieder jemand anders.', 'Rechts ist jetzt noch frei. Aber das eilt nicht.']], [() => W.karte.innen, ['Nachts trage ich die Bank nicht herein. Ich habe es probiert. Sie passt nicht durch die Windung.', 'Setz dich. Der andere Stuhl ist besetzt. Der redet nur nicht viel.']]],
+  ub_kunigunde: [[() => W.karte.innen, ['Oben wohnt ihr GETRENNT? Ihr hier, die Kreaturen da? Und wer weckt euch dann?', 'Alles in diesem Haus ist von oben. Ich habe es selbst beschriftet. Einer muss ja Bescheid wissen.']]],
+  ub_ebbo: [[() => uhr() === 2, ['Der Rest vom Tag! Halber Preis, doppelte Gemütlichkeit!', 'Der Boden vom Topf ist das Beste. Den gebe ich nur an Leute, die fragen. Du hast nicht gefragt.']]],
+  ub_silja: [[() => fl('k_ub_silja') && uhr() === 3, ['Alle an. Jetzt gehe ich noch einmal herum und schaue, ob auch jemand hinsieht.']]],
+};
+const worte = () => { for (const f of W.fig) { const q = (WORT[f.id] || []).find(e => e[0]()); if (q) { const t = typeof q[1] === 'function' ? q[1]() : q[1]; if (f.kampf && !fl('k_' + f.id)) continue; f.text = t; } } };
+{ const alt = betreten; betreten = function (id, k) { alt(id, k); if (KARTEN[id] !== k || !/^(ub_stadt|ub_haus_[abc]|ub_glocke|ub_kram|rasthaus_ub)$/.test(id)) return; W.ubPost = null; k.leuchten = null; leute(k, true); if (MITTEN.drinnen) MITTEN.drinnen(id, k); ruesteFiguren(); worte(); }; }
+{ const alt = weltSchritt; weltSchritt = function () { alt(); if (W && W.karte && W.karte.id === 'ub_stadt' && bildNr % 90 === 0 && !W.wechsel && !sperre && !UI.length) leute(W.karte, false); }; }
+
+// ===================================================================
+// DINGE ZUM ANFASSEN
+// ===================================================================
+// Häuser ohne Raum: man klopft. Reihenfolge wie in HAEUSER, nur die ohne Tür
+const KLOPF = {
+  '8,7': ['„Moment!“ Es rumpelt. „Moment!“ Es rumpelt noch einmal. „Komm morgen wieder, ich finde die Tür nicht.“'], '12,7': ['Du klopfst. Das ganze Haus macht Gong. Drinnen sagt jemand müde: „Ja. Das ist jedes Mal so.“'], '15,7': ['„Wer ist da?“ Du sagst es. „Wer ist da?“ Ach so. Das ist nur das Echo. Amphoren sind innen sehr höflich.'], '20,7': ['Hinter dem großen Glas winkt jemand. Du winkst zurück. Es ist ein Vorhang.'],
+  '28,7': ['An der Tür hängt ein Zettel: „Bin kurz schwimmen. Seit neun Jahren. Licht bitte anlassen.“'], '31,7': ['„Vorsicht mit dem Klopfen!“, ruft es von drinnen. „Sonst kentert das Schiff wieder!“'], '36,7': ['„Zieht die Schuhe aus, wenn ihr reinkommt!“ Es kommt aber niemand rein. Es riecht nach Zimt.'], '39,7': ['Schritte. Sie laufen im Kreis nach unten, dann im Kreis nach oben. Dann sagt eine Stimme: „Zu spät, jetzt bin ich wieder im Bett.“'],
+  '4,14': ['Durchs Schlüsselloch schaut ein Auge. Es zwinkert. Du zwinkerst. Es gewinnt.'], '11,15': ['„Kapitän schläft!“, ruft jemand. „Der Koch auch!“, ruft dieselbe Stimme, etwas tiefer.'], '35,16': ['Im Helm wohnt eine Familie mit sieben Kindern. Alle sieben sagen: „Wir sind nicht da.“ Nacheinander.'],
+  '16,24': ['„Einen Augenblick, das Haus geht gerade zu.“ Es geht aber gar nicht zu. „Einen Augenblick noch.“'], '22,30': ['Auf der Fußmatte steht: „Flaschenpost bitte hier einwerfen.“ Darunter: „Nein, nicht ihr da oben. ALLE anderen.“'], '30,31': ['Es duftet nach Eintopf. Jemand singt dazu, und zwar beide Stimmen.'], '35,31': ['Ein Rettungsring hängt am Geländer. Darauf steht: „Nur ansehen.“'],
+};
+const fliegen = async (x, y) => {      // die Blasenpost trägt einen über die Dächer
+  const s = W.s, k = W.karte, P = W.ubPost = { x: s.px * 2 + 16, y: s.py * 2 + 8 }, x0 = P.x, y0 = P.y, x1 = x * 32 + 16, y1 = y * 32 + 8, n = 210; s.dir = 0; for (const m of [48, 55, 60, 67]) { ton(m, 0.16, 'sine', 0.1); await pause(5); }
+  for (let i = 1; i <= n; i++) { const t = i / n, e = weich(t), h = Math.sin(t * Math.PI) * 90; P.x = x0 + (x1 - x0) * e; P.y = y0 + (y1 - y0) * e - h; s.px = (P.x - 16) / 2; s.py = (P.y - 8) / 2; if (i % 34 === 0) ton(72 + (i / 34 | 0) * 2, 0.2, 'sine', 0.05); await pause(1); if (W.karte !== k) return; }
+  Object.assign(s, { x, y, px: x * TS, py: y * TS, vx: x, vy: y }); Object.assign(W.partner, { x, y, px: s.px, py: s.py }); W.ubPost = null; ton(84, 0.08, 'square', 0.06); staub(x, y, 10, ['#ffffff', '#c8f0ff', '#8cdcec'], 1.1);
+};
+Object.assign(EREIGNIS, {
+  async ubKlopf(x, y) { const t = KLOPF[x + ',' + y], k = W.ubKlopf = W.ubKlopf || {}; ton(43, 0.05, 'square', 0.12); await pause(9); ton(43, 0.05, 'square', 0.12); await pause(16); if (k[x + ',' + y]) return sag('Es ist noch jemand da. Man hört, wie er leise ist.'); k[x + ',' + y] = 1; for (const s of t) await sag(s); },
+  async ubPost(x) { const runter = x > 20; if (!W.ubPostWar) { W.ubPostWar = 1; await sag('BLASENPOST. Für Briefe, Päckchen und kurz Entschlossene. „Beim Fliegen bitte nicht pieksen.“'); } if (!(await frage(runter ? 'Über die Dächer in den Westgarten?' : 'Über die Dächer hinauf zu den Steigblasen?'))) return; await fliegen(runter ? 5 : 44, runter ? 28 : 8); if (!fl('ub_post')) { SP.flags.ub_post = 1; await sag('Plopp. Du bist zugestellt.'); } },
+  async ubStiefel() { await sag('Das Denkmal für den ersten Stiefel. Er kam an einem Dienstag herunter, und jemand ist gleich eingezogen.'); await sag('Unten steht: „Es war eng. Aber es war ein Anfang.“'); },
+  async ubBrunnen() { ton(79, 0.2, 'sine', 0.06); await sag(['Ein Brunnen, aus dem Luft läuft. Kinder halten den Kopf hinein und sprechen dann ganz hoch.', 'Du hältst den Kopf hinein. „Hallo“, sagst du. Es klingt wie eine sehr kleine Tante.', 'Auf dem Grund liegen Knöpfe. Hier wirft man Knöpfe hinein, Münzen braucht man ja noch.'][(W.ubBr = (W.ubBr || 0) + 1) % 3]); },
+  async ubPfosten() { await sag('Zwei Schilder. „Straße der Menschen“ und „Straße der Kreaturen“. Beide zeigen in die Mitte.'); await sag('Darunter klein: „Gebaut haben wir nur den Anfang. Dann war es in der Mitte schon so nett.“'); },
+  async ubBankRechts() { if (!frei(46, 10) && stand2('ub_bank') === 2) return sag('Der rechte Platz. Onno sagt, der ist für später.'); return sag('Der rechte Platz ist frei. Das Kissen ist noch ganz rund.'); },
+  async ubBank() {
+    if (stand2('ub_bank') === 2 || F1('ub_bank_wer')) return sag('Der mittlere Platz ist besetzt. Endlich.'); if (stand2('ub_bank') !== 1) return sag('Der mittlere Platz. Auf dem Kissen steht: „Bitte.“');
+    if (!SP.team.length) return sag('Die Mitte ist frei. Aber du hast gerade niemanden dabei.'); const L = SP.team.map(k => wesenName(k)); const i = await wahl(L.concat('Noch nicht'), { x: 142, y: 20, w: 92, zh: 13 }); if (i < 0 || i >= L.length) return;
+    SP.flags.ub_bank_wer = SP.team[i].nr; leute(W.karte, true); ton(72, 0.2, 'triangle', 0.08); await sag(L[i] + ' klettert auf das Kissen, dreht sich einmal und sitzt. Als wäre es nie anders gewesen.'); await sag('Onno schaut geradeaus. Er schaut sehr angestrengt geradeaus.');
+  },
+});
+{ const k = KARTEN.ub_stadt; for (const H of k.haeuser) { const p = H[4] + ',' + H[3]; if (KLOPF[p]) k.taten[p] = 'ubKlopf'; } }
+{ const alt = figurBei; figurBei = function (x, y) { const f = alt(x, y); return f && f.id === 'ub_gast' && stand2('ub_bank') === 1 ? null : f; }; }      // solange Onno wartet, spricht man mit ihm und nicht mit dem Gast
+
+// ===================================================================
+// AUFGABEN
+// ===================================================================
+// Heimklang: vier Klänge, vier Leute oben. [Muschel, Karte, Figur, was sie sagen]
+const HEIM = [
+  [2, 'wurzelheim', 'd:Schuster vor der Werkstatt', 'die Ladenklingel', ['Die Klingel! Das war der Laden von meinem Großvater. Drei Mal bimmeln hieß: Kundschaft. Vier Mal: Katze.', 'Ich hänge sie mir über die Tür. Falls die linken Schuhe wiederkommen, höre ich es.']],
+  [5, 'stelzenried', 'g:stelzenried3', 'den Regen', ['Das ist UNSER Blechdach! Das alte, bevor das Haus umgezogen ist.', 'Dabei bin ich immer eingeschlafen. Lass es noch einmal regnen. Nur ganz kurz.']],
+  [3, 'pilzgarten', 'g:pilzgartenδ', 'den Pfiff', ['So habe ich nach Funsel gepfiffen. Mein Hund. Der kam immer, bevor der Pfiff zu Ende war.', 'Hör mal. Da! Man hört ihn schon laufen.']],
+  [9, 'fundhafen', 'g:fundhafenθ', 'den Topfdeckel', ['Oma! Das ist Omas Topfdeckel! So hat sie gerufen, wenn das Essen fertig war.', 'Ich gehe jetzt nach Hause. Nur falls doch.']],
+];
+const heimZahl = () => HEIM.filter((_, i) => F1('ub_heim' + i)).length, heimOffen = () => HEIM.filter((_, i) => !F1('ub_heim' + i));
+const HEIM_WO = { wurzelheim: 'dem Schuster in Wurzelheim', stelzenried: 'der Netzfrau in Stelzenried', pilzgarten: 'Docht im Pilzgarten', fundhafen: 'dem Netzkind in Fundhafen' }, HEIM_WAS = ['Ladenklingel', 'Regen', 'Pfiff', 'Topfdeckel'];
+const LACH = [
+  ['Was erzählst du ihm?', ['Es war einmal ein Ziegelstein.', 'Ein Huhn geht in einen Laden.', 'Rate, wer die Suppe war.'], 0, 'Prustel hört zu. Es gähnt. Ein Eimer sinkt zurück auf den Boden.'],
+  ['Und dann?', ['Da kam eine Gurke vorbei.', 'Der Stein lag da. Lange.', 'Er rief: „Kuckuck!“'], 1, 'Prustel macht die Augen halb zu. Der Laden setzt mit einer Ecke auf.'],
+  ['Und wie geht es aus?', ['Es war gar kein Stein.', 'Alle fielen in den Teich.', 'Er lag da immer noch.'], 2, 'Prustel schläft im Sitzen ein. Rums. Der Laden steht.'],
+];
+AUFGABEN.push(
+  { id: 'ub_heim', name: 'Heimklang', geber: ['ub_glocke', 'ub_senta'], ab: () => fl('ub_senta'), ort: () => (heimOffen()[0] || [0, 'ub_glocke'])[1],
+    start: ['Manche Klänge sinken nicht, weil sie jemand vergessen hat. Sie haben sich nur verlaufen.', 'Vier kenne ich. Sie zappeln jede Nacht an der Decke. Bringst du sie hinauf, zu Leuten, die sie wiedererkennen? Hier, vier kleine Schneckenhäuser. Gut zuhalten.'],
+    text: () => { const L = heimOffen(); return L.length ? 'Bring die Klänge nach oben: ' + L.map(q => HEIM_WAS[HEIM.indexOf(q)] + ' zu ' + HEIM_WO[q[1]]).join(', ') + '.' : 'Alle vier Klänge sind zu Hause. Sag es Senta unter der Großen Glocke.'; }, fertig: () => heimZahl() === 4,
+    ende: ['Ich habe es gehört. Oben hat jemand mitgesummt, gleich vier Mal.', 'Jetzt ist an der Decke Platz. Der wird nicht lange leer bleiben. Das ist gut so.'], geld: 3200, lohn: [['goldsiegel', 3]], danach: () => senta() },
+  { id: 'ub_lach', name: 'Zu viel Luft', geber: ['ub_kram', 'ub_krabbert'], ab: () => true,
+    start: ['Merkst du es? Der Boden. Er ist weg. Eine Handbreit!', 'Mein Prustel dahinten hat einen Witz gehört. Wenn es lacht, bläst es sich auf, und dann fliegt mir der ganze Laden davon. Erzähl ihm etwas Langweiliges. Etwas SEHR Langweiliges.'],
+    text: () => F1('ub_lach_ok') ? 'Prustel schläft. Sag Krabbert im Kramladen Bescheid.' : 'Prustel darf nicht lachen. Erzähl ihm hinten im Kramladen die langweiligste Geschichte, die dir einfällt.', fertig: () => fl('ub_lach_ok'),
+    ende: ['Rums! Das schönste Geräusch der Welt. Boden!', 'Ein Ziegelstein, sagst du? Der einfach daliegt? Das muss ich mir merken. Das ist ja fürchterlich.'], geld: 1800, lohn: [['heiltee', 3], ['weckwurz', 1]], danach: ['Alles steht wieder auf dem Boden. Ich gehe trotzdem seitwärts. Aus Gewohnheit, und weil es sonst nicht geht.', 'Greif zu. Aber langsam und ohne Pointe.'] },
+  { id: 'ub_bank', name: 'Freier Platz', geber: ['ub_stadt', 'ub_onno'], ab: () => true,
+    start: ['Links sitze ich. Rechts sitzt keiner. Und die Mitte halte ich frei. Seit Jahren.', 'Fragt mich nur keiner, für wen. Weißt du, ich weiß es auch nicht. Für irgendwen eben. Bringst du mir irgendwen?'],
+    text: () => F1('ub_bank_wer') ? 'In der Mitte sitzt jetzt jemand. Sprich mit Onno auf der Bank in Mittendrin.' : 'Setz eine Kreatur auf den mittleren Platz der Bank in Mittendrin. Irgendeine.', fertig: () => !!F1('ub_bank_wer'),
+    ende: () => ['...', 'Ja. Genau so habe ich mir das vorgestellt. Nur ohne den Ellbogen.', 'Nimm ' + (F1('ub_bank_wer') ? WESEN[F1('ub_bank_wer')].name : 'es') + ' ruhig wieder mit. Jetzt wissen die anderen ja, dass man sich hinsetzen darf.'], geld: 1500, lohn: [['klartee', 2], ['goldsiegel', 1]], danach: () => ['Heute sitzt ' + GAST[tag() % GAST.length] + ' da. Gestern war es jemand anders. Morgen ist es wieder jemand anders.', 'Rechts ist jetzt noch frei. Aber das eilt nicht.'] },
+);
+{ const q = AUFGABEN.find(a => a.id === 'ub_bank'), ende = q.ende; Object.defineProperty(q, 'ende', { get: ende, enumerable: true }); }
+// Oben erkennt jemand seinen Klang wieder. Das kommt vor allem, was die Leute sonst zu sagen haben
+{ const alt = ansprechen; ansprechen = function () {
+  const k = W && W.karte; if (k && stand2('ub_heim') === 1) { const f = figurBei(W.s.x + DX[W.s.dir], W.s.y + DY[W.s.dir]), i = f ? HEIM.findIndex(q => q[1] === k.id && q[2] === f.id) : -1; if (i >= 0 && !F1('ub_heim' + i)) return void ereignis(async () => {
+    const wer = (KARTEN[k.id].figuren.find(q => q.id === f.id) || f).name || f.name; await sag('Du machst das Schneckenhaus auf und lässt ' + HEIM[i][3] + ' heraus.'); for (const t of [[76, 76, 79], [84, 81, 86, 79, 84], [72, 79, 84, 79], [60, 67, 60, 67]][i]) { ton(t, 0.24, i === 1 ? 'sine' : 'triangle', 0.1); await pause(i === 1 ? 5 : 9); }
+    await rede(HEIM[i][4], wer); SP.flags['ub_heim' + i] = 1; const n = heimZahl(); await sag(n < 4 ? 'Ein Klang ist zu Hause. Noch ' + ['', 'einer', 'zwei', 'drei'][4 - n] + '.' : 'Alle vier Klänge sind zu Hause. Senta wird es schon gehört haben.');
+  }); } return alt();
+}; }
+Object.assign(EREIGNIS, {
+  async ubPrustel() {
+    if (stand2('ub_lach') === 2 || F1('ub_lach_ok')) return sag(F1('q_ub_lach') === 2 ? 'Prustel schläft halb. Ein Mundwinkel zuckt noch. Bloß nichts sagen.' : 'Prustel schläft. Leise zu Krabbert gehen, sehr leise.'); if (stand2('ub_lach') !== 1) return sag('Prustel hat ganz dicke Backen und sagt nichts. Es sagt sehr auffällig nichts.');
+    await sag('Prustel hält sich mit beiden Flossen den Mund zu. Der Boden wackelt.');
+    for (const [fr, A, gut, satz] of LACH) { await sag(fr); const i = await wahl(A, { x: 62, y: 60, w: 172, zh: 15 }); if (i < 0) return sag('Du lässt es lieber. Prustel atmet vorsichtig aus.'); if (i !== gut) { W.ubLach = 90; for (const t of [72, 76, 79, 84, 88]) { ton(t, 0.07, 'square', 0.07); await pause(4); } await sag('PRRRUST! Prustel wird kugelrund, der Laden macht einen Satz nach oben, und drei Dosen rollen nach links.'); return sag('Das war viel zu lustig. Noch einmal von vorn, und bitte öder.'); } ton(50 - gut * 2, 0.3, 'sine', 0.1); await sag(satz); }
+    SP.flags.ub_lach_ok = 1;
+  },
+  async ubPerle() {
+    const n = tag(); if (F1('ub_perle_tag') === n + 1) return sag('Das Kissen ist leer. „Morgen wieder“, steht auf einem Schild. Darunter: „Eine am Tag. Sonst werden sie gewöhnlich.“'); await sag('Auf einem Samtkissen liegt eine Flutperle. Der Preis ist sehr klein geschrieben: 3000 Marken.');
+    if (!(await frage('Die Flutperle für 3000 Marken kaufen?'))) return; if (SP.geld < 3000) return rede('Schauen kostet nichts. Kaufen kostet dreitausend.', 'Krabbert'); SP.geld -= 3000; gib('flutperle', 1); SP.flags.ub_perle_tag = n + 1; ton(84, 0.2, 'square', 0.05); await rede('Eine gute Wahl. Es war auch die einzige.', 'Krabbert');
+  },
+  async ubLaden(f) { return handel(['silbersiegel', 'goldsiegel', 'heiltee', 'kraeutersud', 'starksud', 'klartee', 'weckwurz'].filter(i => ITEMS[i]), 'Krabbert', stand2('ub_lach') === 2 ? 'Alles steht wieder auf dem Boden. Greif zu, aber ohne Pointe.' : 'Siegel, Tee und Sud. Bitte den Bauch einziehen, der Laden ist neun Schritte lang und einen halben breit.', 'Komm wieder. Rückwärts geht es am besten hinaus.'); },
+  async ubSenta() {
+    const erst = !fl('ub_senta'); for (const t of senta()) await rede(t, 'Senta'); if (erst) { SP.flags.ub_senta = 1; ton(60, 0.6, 'sine', 0.1); await pause(20); ton(67, 0.8, 'sine', 0.08); await sag('Über euch hebt sich die Glocke eine Handbreit. Senta hält die Luft an, bis sie wieder steht. Dann lächelt sie.'); ruesteFiguren(); }
+  },
+});
+function senta() {
+  if (!fl('ub_senta')) return ['Komm herein, hier ist Luft. Das ist die Atemstube. Alles, was in der Stadt atmet, atmet von hier.', 'Du hast die Muscheln gehört, nicht? Alles, was einer summt und dann vergisst, wird schwer und sinkt.', 'Hier unten kommt es an. Meistens nachts. Man gewöhnt sich ans Klirren.', 'Und wir passen auf, dass es weiterklingt. Einer muss ja mitsummen.', 'Wenn du weiterwillst: Marianne in der Glockenhalle hat ein Zeichen für dich. Und auf dem Schiff Kopfüber hört seit hundert Jahren ein Lied nicht auf.'];
+  if (fl('ub_fertig')) return [fl('ub_mitgenommen') ? 'Du hast etwas von unten mitgenommen. Gut. Es war ja deins.' : 'Du hast es dagelassen? Dann summe ich es ab und zu mit. Ganz leise.', fl('ende') ? 'Oben ist es auch wieder besser geworden, sagt das Klirren. Es klirrt weniger.' : 'Und wir passen weiter auf, dass es klingt.'];
+  if (fl('ende')) return ['Oben ist es auch wieder besser geworden, sagt das Klirren. Es klirrt weniger.', 'Alles, was einer summt und dann vergisst, wird schwer und sinkt. Aber manches holt sich einer wieder ab.'];
+  return ['Lange kam keine Luft mehr von unten. Da haben wir geflüstert, um zu sparen.', 'Jetzt atmet er wieder, und keiner hier kann noch leise sein.'];
+}
+HAUSGRUSS.rasthaus_ub = 'Willkommen Zur Luft. Betten, Suppe, Atem, alles da. Früher saß ich auf einem Felsen. Hier sind die Arbeitszeiten besser.';
+
+Object.assign(MITTEN, { HAUS, F, grosseGlocke, kette, hausBild, HEIM, KLOPF, TAG, platz, leute, uhr });
 }
