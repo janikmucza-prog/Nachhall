@@ -293,7 +293,7 @@ function klangSchritt() {
 { const alt = zeichneStimmung; zeichneStimmung = function (k, kx, ky, dunkel) {
   if (k.id === 'atem') {
     const a = Math.sin(bildNr / 46), b = wesenBild(wesenNr('Urwurz'), 'f', false, false, !W.auge), g = 158, h = g * (1 + a * 0.022); ctx.drawImage(b, 120 - g / 2 - kx / 2, 84 - h - ky / 2 + 6, g, h);
-    ctx.fillStyle = 'rgba(150,240,150,' + (0.05 + 0.04 * a).toFixed(3) + ')'; ctx.fillRect(0, 0, 240, 160);
+    ctx.fillStyle = 'rgba(150,240,150,' + (0.05 + 0.04 * a).toFixed(3) + ')'; BILD.decke();
   }
   alt(k, kx, ky, dunkel);
   if (k.id === 'tempelhain' && fl('gruen_fertig')) for (let i = 0; i < 16; i++) { const p = 0.5 + 0.5 * Math.sin(bildNr / 28 + i * 1.7), x = 9 * 16 + (i * 29) % 112 - kx / 2, y = 26 + (i * 37) % 100 - ky / 2; ctx.fillStyle = 'rgba(255,216,106,' + (p * 0.25).toFixed(2) + ')'; ctx.fillRect(x - 2, y - 2, 6, 6); ctx.fillStyle = 'rgba(255,244,190,' + (p * 0.9).toFixed(2) + ')'; ctx.fillRect(x, y, 2, 2); }
@@ -303,5 +303,5 @@ function klangSchritt() {
   if (W.ruettel > 0) { W.ruettel--; const r = Math.min(2.4, W.ruettel / 14); cv.style.translate = W.ruettel ? (bildNr % 2 ? r : -r).toFixed(1) + 'px ' + ((bildNr % 3 - 1) * r * 0.7).toFixed(1) + 'px' : ''; } else if (cv.style.translate) cv.style.translate = '';      // translate und nicht transform: damit wird das Bild in die Mitte gerückt
   // Ein neues Ziel wird einmal kurz gezeigt
   if (!sperre && !UI.length && !(W.titelT > 0) && fl('starter')) { const z = zielHier(); if (z !== SP.ziel) { if (SP.ziel !== undefined && z) W.zielT = 260; SP.ziel = z; } }
-  if (W.zielT > 0 && !UI.length) { W.zielT--; const y = Math.min(0, (260 - W.zielT) * 1.5 - 44, W.zielT * 1.5 - 44), L = umbruch(zielHier(), 216, 7).slice(0, 3); kasten(4, 4 + y, 232, 17 + L.length * 9, { c: '#fff7e6' }); tx('Neues Ziel', 11, 8 + y, { g: 6, c: '#8a4a2a' }); L.forEach((t, i) => tx(t, 11, 16 + y + i * 9, { g: 7, c: '#3a2618' })); }
+  if (W.zielT > 0 && !UI.length) { W.zielT--; const y = Math.min(0, (260 - W.zielT) * 1.5 - 44 - BILD.o, W.zielT * 1.5 - 44 - BILD.o), L = umbruch(zielHier(), 216, 7).slice(0, 3); ctx.save(); ctx.translate((BILD.gb - 240) / 2, BILD.o); kasten(4, 4 + y, 232, 17 + L.length * 9, { c: '#fff7e6' }); tx('Neues Ziel', 11, 8 + y, { g: 6, c: '#8a4a2a' }); L.forEach((t, i) => tx(t, 11, 16 + y + i * 9, { g: 7, c: '#3a2618' })); ctx.restore(); }
 }; }

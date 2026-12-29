@@ -1260,7 +1260,9 @@ function kartenTeile(k) {
 function zeichneKarte(X, k, kx, ky, vw, vh, nr, bew, dunkel, danach) {
   baueBaeume(); const kt = kartenTeile(k), sicht = [];
   if (!k.innen) { X.fillStyle = k.titel === 'Blätterdach' ? '#0a2418' : (typeof bioFarbe === 'function' && bioFarbe(k, 'aussen')) || '#1a4a32'; X.fillRect(0, 0, vw, vh); }
-  X.drawImage(kt.boden[kt.boden.length > 1 ? (nr >> 4) % kt.boden.length : 0], -kx, -ky);
+  const boden = kt.boden[kt.boden.length > 1 ? (nr >> 4) % kt.boden.length : 0], ueber = !k.innen && BILD.voll && X === ctx && (kx < 0 || ky < 0 || kx + vw > k.w * K2 || ky + vh > k.h * K2);
+  if (ueber) BILD.weiter(X, boden, -kx, -ky, k.w * K2, k.h * K2, vw, vh, k);
+  X.drawImage(boden, -kx, -ky);
   if (k.innen && k.stil === 'halle') {
     for (let i = 0; i < 18; i++) {
       const px = ((i * 47 + nr * 2) % (k.w * K2 - 8)), py = 20 + ((i * 29 + nr) % (k.h * K2 - 40));
@@ -1272,7 +1274,7 @@ function zeichneKarte(X, k, kx, ky, vw, vh, nr, bew, dunkel, danach) {
     const holz = k.titel === 'Blätterdach';
     for (let x = 0; x < k.w; x++) {
       for (const [yy, y0] of [[0, -K2 * 2], [k.h - 1, k.h * K2]]) {
-        if (!wegZeichen(k.z[yy][x])) continue;
+        if (ueber || !wegZeichen(k.z[yy][x])) continue;      // auf dem Tablet geht der gemalte Weg selbst weiter
         X.fillStyle = holz ? '#b48448' : (typeof bioFarbe === 'function' && bioFarbe(k, 'weg')) || '#e8d4a2';
         X.fillRect(x * K2 - kx, y0 - ky, K2, K2 * 2);
         X.fillStyle = holz ? '#8a6238' : (typeof bioFarbe === 'function' && bioFarbe(k, 'weg2')) || '#d8be86';
@@ -1294,7 +1296,7 @@ function zeichneKarte(X, k, kx, ky, vw, vh, nr, bew, dunkel, danach) {
         tor(x, x1, oben); x = x1 + 1;
       }
     }
-    for (let y = Math.floor(ky / K2) - 3; y <= Math.floor((ky + vh) / K2) + 3; y++) for (let x = Math.floor(kx / K2) - 2; x <= Math.floor((kx + vw) / K2) + 2; x++) if (y < 0 || x < 0 || y >= k.h || x >= k.w) { if (amAusgang(k, x, y)) continue; const at = (a, b) => kachelAussen(k, a, b); let tiefe = 0; while (tiefe < 2 && at(x, y - 1 - tiefe) === '#') tiefe++; if (!baumTrifftHaus(x, y, tiefe, kt.kaesten || [])) sicht.push(baumDing(x, y, tiefe)); }
+    for (let y = Math.floor(ky / K2) - 3; y <= Math.floor((ky + vh) / K2) + 3; y++) for (let x = Math.floor(kx / K2) - 2; x <= Math.floor((kx + vw) / K2) + 2; x++) if (y < 0 || x < 0 || y >= k.h || x >= k.w) { if (amAusgang(k, x, y) || (ueber && k.z[Math.max(0, Math.min(k.h - 1, y))][Math.max(0, Math.min(k.w - 1, x))] !== '#')) continue; const at = (a, b) => kachelAussen(k, a, b); let tiefe = 0; while (tiefe < 2 && at(x, y - 1 - tiefe) === '#') tiefe++; if (!baumTrifftHaus(x, y, tiefe, kt.kaesten || [])) sicht.push(baumDing(x, y, tiefe)); }
     for (let y = 0; y < k.h; y++) for (let x = 0; x < k.w; x++) {
       if (k.z[y][x] !== '#') continue;
       const rand = y <= 1 || x <= 1 || y >= k.h - 2 || x >= k.w - 2;

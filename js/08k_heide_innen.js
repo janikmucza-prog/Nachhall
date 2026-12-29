@@ -709,8 +709,8 @@ HEIM.kraemer_sw = {
   worte: { '2,1': 'Vier Dinge, vier Plätze. Das Regal ist genau so groß geworden wie das Angebot.', '1,2': 'Ein Zwiebelzopf. Er ist nicht zu verkaufen, sonst müsste die Krämerin weinen.', '7,2': 'Kater Rabatt. Man bekommt ihn nur selten.', '1,4': 'Eine Truhe mit Mohnblume. Darin liegen Briefe an Häuser, die gleich nebenan stehen. Man schreibt sich hier trotzdem.', '7,4': 'Mais. Gleich hinter der Wand wächst er. Er hat es also nicht weit gehabt und sieht entsprechend ausgeruht aus.' },
 };
 // ---------- Einhängen: Bild, Umgebung, Bewegung, Licht, Worte ----------
-const raumVon = (k) => k && HEIM[k.id] && KARTEN[k.id] === k ? HEIM[k.id] : null, raender = (k) => [Math.max(16, Math.ceil((480 - k.w * 32) / 2) + 8), Math.max(16, Math.ceil((320 - k.h * 32) / 2) + 8)];
-const frisch = (k, R) => { if (R.stand) { const s = R.stand(k); if (s !== R.jetzt) { R.jetzt = s; R.hat = [...s].map(Number); R.gross = R.lauf = null; k.teile = null; } } };
+const raumVon = (k) => k && HEIM[k.id] && KARTEN[k.id] === k ? HEIM[k.id] : null, raender = (k) => BILD.saum(k, 16, 16);
+const frisch = (k, R) => { if (R.gross || R.lauf) { const [ox, oy] = raender(k); if (ox !== R.ox || oy !== R.oy) R.gross = R.lauf = null; } if (R.stand) { const s = R.stand(k); if (s !== R.jetzt) { R.jetzt = s; R.hat = [...s].map(Number); R.gross = R.lauf = null; k.teile = null; } } };
 const anfang = (k, R) => { if (R.gross || R.lauf) return; const [ox, oy] = raender(k), t = performance.now(); R.lauf = maleRaum(k, R, ox, oy); R.ox = ox; R.oy = oy; R.lauf.next(); R.zeit1 = performance.now() - t; };
 const gross = (k, R) => { if (!R.gross) { anfang(k, R); const t = performance.now(); R.gross = R.lauf.next().value; R.lauf = null; R.zeit2 = performance.now() - t; R.zeit = R.zeit1 + R.zeit2; } return R.gross; };
 { const alt = starteWechsel; starteWechsel = function (ziel, ...r) { const k = KARTEN[ziel], R = k && raumVon(k); if (R) { frisch(k, R); anfang(k, R); } return alt(ziel, ...r); }; }

@@ -570,7 +570,7 @@ const revanche = {};
   });
   { const alt = zeichneStimmung; const neu = (alt) => function (k, kx, ky, dunkel) {
     alt(k, kx, ky, dunkel); if (!W || !SP.revanche || !W.fig || K) return;
-    for (const f of W.fig) { const w = will(f); if (!w || w === 'l') continue; let x = f.px + 8 - kx / 2, y = f.py - 27 - ky / 2; if (y < 9 && y > -14) { x += 15; y = 10; } y += Math.round(Math.sin(bildNr / 16 + f.x) * 3) / 2; /* ganz oben im Bild: neben den Kopf */ if (x < -10 || x > 250 || y < -16 || y > 170) continue; mb(marke(), x - 6.5, y - 8); }
+    for (const f of W.fig) { const w = will(f); if (!w || w === 'l') continue; let x = f.px + 8 - kx / 2, y = f.py - 27 - ky / 2; if (y < 9 && y > -14) { x += 15; y = 10; } y += Math.round(Math.sin(bildNr / 16 + f.x) * 3) / 2; /* ganz oben im Bild: neben den Kopf */ if (x < -10 || x > BILD.x(250) || y < -16 || y > BILD.y(170)) continue; mb(marke(), x - 6.5, y - 8); }
   }; zeichneStimmung = neu(alt); }
 
   // ===================================================================
@@ -599,7 +599,7 @@ const revanche = {};
     },
   };
   const dingBildR = (h) => stoff('rev_ding_' + h, () => { const m = mal(44, 44, 5); DING[h](m); return umriss(m.c, '#2a1810'); });
-  function dingZeigen(h) { const H = HUETER[h]; let t = 0; for (const [i, n] of [72, 76, 79, 84].entries()) setTimeout(() => ton(n, 0.3, 'triangle', 0.07), i * 110); return fenster({ merk: 'andenken', zeichne() { t++; const q = Math.min(1, t / 14), a = 1 - Math.pow(1 - q, 3); ctx.fillStyle = 'rgba(40,24,18,' + (0.45 * a).toFixed(2) + ')'; ctx.fillRect(0, 0, 240, 160); ctx.save(); ctx.translate(0, (1 - a) * 30); ctx.globalAlpha = a; mb(pergament(292, 190, 61), 47, 29); for (let i = 0; i < 10; i++) { const w = i * 0.628 + bildNr / 160; ctx.fillStyle = 'rgba(255,214,110,0.22)'; ctx.beginPath(); ctx.moveTo(120, 62); ctx.lineTo(120 + Math.cos(w) * 34, 62 + Math.sin(w) * 26); ctx.lineTo(120 + Math.cos(w + 0.26) * 34, 62 + Math.sin(w + 0.26) * 26); ctx.fill(); } ctx.drawImage(dingBildR(h), 98, 39 + Math.sin(bildNr / 24) * 1.2, 44, 44); tx(H.ding[0], 120, 89, { a: 'center', g: 8, fett: true, c: TINTE }); umbruch(H.ding[1], 126, 7).slice(0, 2).forEach((z, i) => tx(z, 120, 99 + i * 8, { a: 'center', g: 7, c: TINTE2 })); ctx.restore(); }, tipp() { if (t > 20) { klick(); this.fertig(); } }, taste(k) { if (t > 20 && (k === 'a' || k === 'b')) { klick(); this.fertig(); } } }); }
+  function dingZeigen(h) { const H = HUETER[h]; let t = 0; for (const [i, n] of [72, 76, 79, 84].entries()) setTimeout(() => ton(n, 0.3, 'triangle', 0.07), i * 110); return fenster({ merk: 'andenken', zeichne() { t++; const q = Math.min(1, t / 14), a = 1 - Math.pow(1 - q, 3); ctx.fillStyle = 'rgba(40,24,18,' + (0.45 * a).toFixed(2) + ')'; BILD.decke(); ctx.save(); ctx.translate(0, (1 - a) * 30); ctx.globalAlpha = a; mb(pergament(292, 190, 61), 47, 29); for (let i = 0; i < 10; i++) { const w = i * 0.628 + bildNr / 160; ctx.fillStyle = 'rgba(255,214,110,0.22)'; ctx.beginPath(); ctx.moveTo(120, 62); ctx.lineTo(120 + Math.cos(w) * 34, 62 + Math.sin(w) * 26); ctx.lineTo(120 + Math.cos(w + 0.26) * 34, 62 + Math.sin(w + 0.26) * 26); ctx.fill(); } ctx.drawImage(dingBildR(h), 98, 39 + Math.sin(bildNr / 24) * 1.2, 44, 44); tx(H.ding[0], 120, 89, { a: 'center', g: 8, fett: true, c: TINTE }); umbruch(H.ding[1], 126, 7).slice(0, 2).forEach((z, i) => tx(z, 120, 99 + i * 8, { a: 'center', g: 7, c: TINTE2 })); ctx.restore(); }, tipp() { if (t > 20) { klick(); this.fertig(); } }, taste(k) { if (t > 20 && (k === 'a' || k === 'b')) { klick(); this.fertig(); } } }); }
 
   // ===================================================================
   // DER ABSCHLUSS: Besuch zu Hause und ein Bild an der Wand
@@ -634,7 +634,7 @@ const revanche = {};
     });
   }
   function gruppenBild() {                           // vorn das Bild, hinten hat jeder etwas daraufgeschrieben
-    let hinten = false, t = 0; return fenster({ merk: 'gruppenbild', zeiger() { return hinten ? 1 : 0; }, zeichne() {
+    let hinten = false, t = 0; return fenster({ buehne: true, merk: 'gruppenbild', zeiger() { return hinten ? 1 : 0; }, zeichne() {
       t++; if (!hinten) { mb(holzGrund(3), 0, 0); mb(bildMalen(), 2, 4); goldRahmen(1, 3, 238, 154); const s = 'A: umdrehen'; ctx.fillStyle = 'rgba(60,34,30,0.62)'; ctx.beginPath(); ctx.roundRect(178, 142, 56, 11, 5); ctx.fill(); return void tx(s, 206, 143.6, { a: 'center', g: 7, c: '#fff2d0' }); }
       mb(holzGrund(3), 0, 0); mb(pergament(472, 304, 79), 2, 4); tx('Für ' + SP.name, 120, 9, { a: 'center', fett: true, g: 9, c: TINTE }); strich(14, 21, 212);
       rueckseite().forEach((h, i) => { const sp = i < 7 ? 0 : 1, y = 24.5 + (i % 7) * 18, a = sp ? 124 : 12; umbruch(HUETER[h].rueck, 104, 7).slice(0, 1).forEach((z) => tx(z, a, y, { g: breite(z, 7) > 104 ? 6 : 7, c: TINTE })); const rest = umbruch(HUETER[h].rueck, 104, 7).slice(1).join(' '); if (rest) tx(rest, a, y + 7.4, { g: 7, c: TINTE }); const wer = HUETER[h].wer.replace('Kantor ', '').split(' ')[0]; tx(wer, a + 104, y + (rest || breite(HUETER[h].rueck, 7) + breite(wer, 6) > 98 ? 8 : 0.6), { a: 'right', g: 6, c: '#b0402e' }); });

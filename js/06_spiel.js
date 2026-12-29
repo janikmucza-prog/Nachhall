@@ -16,8 +16,62 @@ const ZIEH = { id: null, ax: 0, ay: 0, x: 0, y: 0, dir: null, fern: false, weit:
 let mitKreuz = true; try { mitKreuz = localStorage.getItem('nachhall_kreuz') !== '0'; } catch (e) { }       // Normalfall ist das Steuerkreuz, Wischen gibt es nur ohne
 function setzeKreuz(an) { mitKreuz = !!an; document.body.classList.toggle('mitkreuz', mitKreuz); try { localStorage.setItem('nachhall_kreuz', mitKreuz ? '1' : '0'); } catch (e) { } if (cv) groesse(); }
 // Sind die Zeilen auf diesem Bildschirm breit genug fuer den Finger, waehlt ein Tipp sofort. Sonst zeigt der erste Tipp nur hin.
-function tippGenau(zeile) { return cv ? zeile * cv.getBoundingClientRect().width / LW >= 30 : true; }
+function tippGenau(zeile) { return cv ? zeile * cv.getBoundingClientRect().width / BILD.gb >= 30 : true; }
 const zufall = (n) => Math.floor(Math.random() * n);
+
+// ---------- Bildgröße ----------
+// Wie viel Welt auf den Schirm passt. Auf Handy und Computer immer 480 x 320, auf dem Tablet füllt das Bild den ganzen Schirm. Anleitung: docs/bild.md
+// Fein sind die Punkte der Welt (Feld = 32), grob die der Fenster (Feld = 16). Fenster behalten ihr eigenes Blatt von 240 x 160, es liegt nur an einer anderen Stelle im Bild.
+const BILD = {
+  b: 480, h: 320, gb: 240, gh: 160,                  // Breite und Höhe, fein und grob
+  voll: false, punkt: 4, hinter: 0,                  // voll: das Bild füllt den Schirm. punkt: CSS-Punkte je grobem Punkt. hinter: so viele grobe Punkte liegen links und oben hinter dem Schirmrand
+  l: 0, o: 0, r: 0, u: 0,                            // was am Rand frei bleiben soll, grob (Notch, Uhr, Strich unten)
+  fx: 0, fy: 0, mx: 0, my: 0,                        // Ecke des Fensterblatts: unten über den Tasten (f) und in der Mitte (m)
+  x0: 0, y0: 0,                                      // Ecke des Blatts, auf dem gerade gemalt wird. In der Welt 0, 0
+  x: (v) => v - 240 + BILD.gb, y: (v) => v - 160 + BILD.gh, X: (v) => v - 480 + BILD.b, Y: (v) => v - 320 + BILD.h,      // ein Maß, das zu 240 (160, 480, 320) gehört und mit dem Bild wachsen soll
+  n: (v) => Math.round(v * BILD.b * BILD.h / 153600),                       // so viele Flocken, Funken, Blätter, damit es überall gleich dicht bleibt
+  get weit() { return 150 * (Math.hypot(BILD.gb, BILD.gh) / Math.hypot(240, 160)); },      // Radius einer Randabdunklung, die bei 240 x 160 bis 150 reicht
+  // Der Boden einer kleinen Karte geht über ihren Rand hinaus weiter: Das äußerste Feld wird nach außen immer wieder gespiegelt angesetzt, so läuft auch ein Weg bis an den Schirmrand. bw, bh: Größe der Karte
+  // k.saumfeld: Breite des Streifens, der sich wiederholt. k.saumtief: Farbe, in die der Rand nach außen versinkt (ein Berg, der steil abfällt)
+  weiter(X, c, x, y, bw, bh, vw, vh, k) {
+    const S = k && k.saumfeld || 32, teil = (sx, sy, w, h, zx, zy, m, n) => { if (zx >= vw || zy >= vh || zx + w <= 0 || zy + h <= 0) return; X.save(); X.translate(zx + (m ? w : 0), zy + (n ? h : 0)); X.scale(m ? -1 : 1, n ? -1 : 1); X.drawImage(c, sx, sy, w, h, 0, 0, w, h); X.restore(); };
+    const L = [], O = []; for (let i = 0; x - i * S > 0; i++) L.push([0, x - (i + 1) * S, !(i & 1)]); for (let i = 0; x + bw + i * S < vw; i++) L.push([bw - S, x + bw + i * S, !(i & 1)]); for (let i = 0; y - i * S > 0; i++) O.push([0, y - (i + 1) * S, !(i & 1)]); for (let i = 0; y + bh + i * S < vh; i++) O.push([bh - S, y + bh + i * S, !(i & 1)]);
+    for (const [sx, zx, m] of L) { teil(sx, 0, S, bh, zx, y, m, false); for (const [sy, zy, n] of O) teil(sx, sy, S, S, zx, zy, m, n); } for (const [sy, zy, n] of O) teil(0, sy, bw, S, x, zy, false, n);
+    if (k && k.saumtief) for (const [a, b, d, e, w, h] of [[0, y, 0, y - 190, vw, y], [0, y + bh, 0, y + bh + 190, vw, vh - y - bh], [x, 0, x - 190, 0, x, vh], [x + bw, 0, x + bw + 190, 0, vw - x - bw, vh]]) if (w > 0 && h > 0) { const g = X.createLinearGradient(a, b, d, e); g.addColorStop(0, 'rgba(' + k.saumtief + ',0)'); g.addColorStop(1, 'rgba(' + k.saumtief + ',0.8)'); X.fillStyle = g; X.fillRect(a > d ? 0 : a, b > e ? 0 : b, w, h); }
+  },
+  spiegel(X, c, x, y, w, h) { const W = c.width, H = c.height; w = w || BILD.b; h = h || BILD.h; for (let j = Math.floor(-y / H); y + j * H < h; j++) for (let i = Math.floor(-x / W); x + i * W < w; i++) { const m = i & 1, n = j & 1; if (!m && !n) { X.drawImage(c, x + i * W, y + j * H); continue; } X.save(); X.translate(x + (i + m) * W, y + (j + n) * H); X.scale(m ? -1 : 1, n ? -1 : 1); X.drawImage(c, 0, 0); X.restore(); } },      // ein gemaltes Bild gespiegelt weiterführen, bis der Schirm voll ist
+  blaetter: [],
+  blatt(c, teil) { BILD.blaetter.push([c, teil || 2]); c.width = BILD.b / (teil || 2); c.height = BILD.h / (teil || 2); return c; },      // eine Zwischenfläche, die immer so groß ist wie das Bild. teil 2: in groben Punkten
+  setze(b, h) { if (b === BILD.b && h === BILD.h) return; BILD.b = b; BILD.h = h; BILD.gb = b / 2; BILD.gh = h / 2; for (const [c, t] of BILD.blaetter) { c.width = b / t; c.height = h / t; } },
+  grob(X) { (X || ctx).setTransform(SC, 0, 0, SC, BILD.x0 * SC, BILD.y0 * SC); },
+  fein(X) { (X || ctx).setTransform(SC / 2, 0, 0, SC / 2, BILD.x0 * SC, BILD.y0 * SC); },
+  decke(X) { X = X || ctx; const m = X.getTransform(); X.fillRect(-m.e / m.a, -m.f / m.d, X.canvas.width / m.a, X.canvas.height / m.d); },      // den ganzen Schirm mit der eingestellten Farbe füllen, egal auf welchem Blatt man gerade malt
+  mitte: () => !!K || modus === 'titel' || UI.some(f => f.buehne),           // Kampf, Titel und ganze Bilder stehen in der Mitte, alles andere unten
+  ecke: () => BILD.mitte() ? [BILD.mx, BILD.my] : [BILD.fx, BILD.fy],
+  auf(x, y, tu) { const a = BILD.x0, b = BILD.y0; BILD.x0 = x; BILD.y0 = y; BILD.grob(); try { return tu(); } finally { BILD.x0 = a; BILD.y0 = b; BILD.grob(); } },
+  imFenster: (tu) => BILD.auf(...BILD.ecke(), tu),                          // malt auf dem Fensterblatt, auch mitten aus der Welt heraus
+  finger(e, frei) { const r = cv.getBoundingClientRect(); if (!frei && !(e.clientX >= r.left && e.clientX < r.right && e.clientY >= r.top && e.clientY < r.bottom)) return null; const [x, y] = BILD.ecke(); return { x: (e.clientX - r.left) / r.width * BILD.gb - x, y: (e.clientY - r.top) / r.height * BILD.gh - y }; },      // wo der Finger auf dem Fensterblatt liegt
+  kamera(k, px, py) {                                 // linke obere Ecke des Bildes auf der Karte, fein. Kleine Karten stehen in der Mitte
+    const bw = k.w * K2, bh = k.h * K2, B = BILD.b, H = BILD.h;
+    return [bw <= B ? -Math.floor((B - bw) / 2) : Math.round(Math.max(0, Math.min(bw - B, px * 2 + 16 - B / 2))), (bh <= H ? -Math.floor((H - bh) / 2) : Math.round(Math.max(0, Math.min(bh - H, py * 2 + 16 - H / 2)))) - (BILD.voll && bh <= H ? 0 : k.kamera || 0)];      // ist die ganze Karte zu sehen, muss der Blick nicht wandern
+  },
+  saum: (k, sx, sy) => [Math.max(sx, Math.ceil((BILD.b - k.w * K2) / 2) + 8), Math.max(sy, Math.ceil((BILD.h - k.h * K2) / 2) + 8)],      // wie weit eine gemalte Umgebung links und oben über die Karte hinausreichen muss, fein. sx, sy: mindestens
+  // Kampf und ganze Bilder haben 240 x 160. Drumherum liegt die Landschaft, in der man gerade steht, abgedunkelt wie hinter einem Bilderrahmen
+  umfeld: null,
+  buehne(wer, tu) {
+    if (!BILD.voll) return tu(); let U = BILD.umfeld; const k = W && W.karte;
+    if (!U || U.wer !== wer || U.k !== k || U.c.width !== BILD.b || U.c.height !== BILD.h) {
+      const c = document.createElement('canvas'), X = c.getContext('2d'); c.width = BILD.b; c.height = BILD.h; X.imageSmoothingEnabled = false;
+      if (k) { const [kx, ky] = BILD.kamera(k, W.s.px, W.s.py); X.fillStyle = '#14101c'; X.fillRect(0, 0, BILD.b, BILD.h); try { zeichneKarte(X, k, kx, ky, BILD.b, BILD.h, bildNr, [{ y: -1e7, z() { } }], k.innen ? 0 : nachtTiefe(), () => { }); } catch (e) { console.error(e); } }
+      X.setTransform(1, 0, 0, 1, 0, 0); X.globalAlpha = 1; X.globalCompositeOperation = 'source-over'; X.fillStyle = 'rgba(34,22,30,0.52)'; X.fillRect(0, 0, BILD.b, BILD.h); if (U) U.c.width = U.c.height = 0; U = BILD.umfeld = { wer, k, c };
+    }
+    ctx.save(); ctx.setTransform(SC / 2, 0, 0, SC / 2, 0, 0); ctx.globalAlpha = 1; ctx.drawImage(U.c, 0, 0); BILD.grob(); ctx.fillStyle = 'rgba(16,8,14,0.28)'; ctx.fillRect(-5, -3, 250, 170); for (const [d, f] of [[2.5, '#2a2438'], [2, '#d8a84a'], [1, '#2a2438']]) { ctx.fillStyle = f; ctx.fillRect(-d, -d, 240 + 2 * d, 160 + 2 * d); }
+    ctx.beginPath(); ctx.rect(0, 0, 240, 160); ctx.clip(); try { tu(); } finally { ctx.restore(); BILD.grob(); }
+  },
+};
+// Die kurze Zeile unten: Auf dem Handy rutscht sie vom Rand herein, auf dem Tablet steht sie mitten über der Welt und wird sichtbar und wieder blass
+function zeileMalen(q) { const b = breite(q.text, 7) + 16, y = 140 + (BILD.voll ? 0 : Math.max(0, 10 - q.t) * 2.4 + Math.max(0, q.t - 190) * 2.4); BILD.imFenster(() => { ctx.save(); if (BILD.voll) ctx.globalAlpha = Math.max(0, Math.min(1, q.t / 10)); kasten(120 - b / 2, y, b, 16, { c: '#fff7e6' }); tx(q.text, 120, y + 4, { a: 'center', g: 7, c: '#3a2618' }); ctx.restore(); }); }
+function nachtTiefe() { const f = (SP.zeit % 2400) / 2400; return f >= 0.65 && f < 0.95 ? 1 : f >= 0.58 && f < 0.65 ? (f - 0.58) / 0.07 : f >= 0.95 ? (1 - f) / 0.05 : 0; }      // 0 Tag, 1 Nacht
 
 // ---------- Ton ----------
 let AC = null, tonAn = true, liedId = null, liedSchritt = 0, liedZeit = null;
@@ -412,11 +466,11 @@ async function titel() {
 // ---------- Anzeige ----------
 function zeichneAtmo(dunkel) {
   if (dunkel <= 0.35) return;
-  const nachtJetzt = true, n = 14;
+  const nachtJetzt = true, n = BILD.n(14);
   for (let i = 0; i < n; i++) {
-    const drift = nachtJetzt ? 0.08 : 0.14;
-    const x = ((hashI(i, 3, 21) * 480 + bildNr * drift + Math.sin(bildNr / 46 + i * 0.9) * 10) % 480 + 480) % 480;
-    const y = ((hashI(i, 7, 29) * 320 + Math.sin(bildNr / 58 + i * 1.1) * 12 + bildNr * 0.03) % 320 + 320) % 320;
+    const drift = nachtJetzt ? 0.08 : 0.14, B = BILD.b, H = BILD.h;
+    const x = ((hashI(i, 3, 21) * B + bildNr * drift + Math.sin(bildNr / 46 + i * 0.9) * 10) % B + B) % B;
+    const y = ((hashI(i, 7, 29) * H + Math.sin(bildNr / 58 + i * 1.1) * 12 + bildNr * 0.03) % H + H) % H;
     const px = Math.round(x), py = Math.round(y);
     if (nachtJetzt) {
       const puls = 0.35 + 0.5 * (0.5 + 0.5 * Math.sin(bildNr / 11 + i * 1.7));
@@ -430,11 +484,9 @@ function zeichneAtmo(dunkel) {
   }
 }
 function zeichneWelt() {
-  const s = W.s, k = W.karte, bw = k.w * K2, bh = k.h * K2;
-  const kx = bw <= 480 ? -Math.floor((480 - bw) / 2) : Math.round(Math.max(0, Math.min(bw - 480, s.px * 2 + 16 - 240)));
-  const ky = bh <= 320 ? -Math.floor((320 - bh) / 2) : Math.round(Math.max(0, Math.min(bh - 320, s.py * 2 + 16 - 160))) - (k.kamera || 0);
-  ctx.setTransform(SC / 2, 0, 0, SC / 2, 0, 0);                    // feine Ebene: 480 x 320
-  if (k.innen) { ctx.fillStyle = '#14101c'; ctx.fillRect(0, 0, 480, 320); }
+  const s = W.s, k = W.karte, [kx, ky] = BILD.kamera(k, s.px, s.py);
+  BILD.fein();                                                     // feine Ebene: BILD.b x BILD.h
+  if (k.innen) { ctx.fillStyle = '#14101c'; ctx.fillRect(0, 0, BILD.b, BILD.h); }
   const bew = [], schatten = (x, y) => { ctx.fillStyle = 'rgba(16,24,20,0.28)'; ctx.beginPath(); ctx.ellipse(x + 16, y + 30, 12, 4.4, 0, 0, Math.PI * 2); ctx.fill(); };
   const figur = (look, dir, fr, x, y) => ctx.drawImage(figurBild(look), (dir * FIG_FRAMES + (fr || 0)) * FIG_W, 0, FIG_W, FIG_H, x - 8, y - 24, FIG_W, FIG_H);
   const grasVorn = (tx, ty) => { if (kachel(tx, ty) === ',') { const dx = Math.round(Math.sin(bildNr / 10 + tx) * 1.4); ctx.drawImage(hochBild(hochSaat(tx, ty), true), tx * K2 - 3 - kx + dx, ty * K2 - 3 - ky); } };
@@ -461,11 +513,11 @@ function zeichneWelt() {
   };
   bew.push({ y: -9997, z() { kielwasser(ctx, kx, ky); maleRing(ctx, kx, ky); maleTritte(ctx, kx, ky); } }); if (W.sprungW) bew.push({ y: s.py * 2 + (s.dir === 1 ? 0 : 2), z() { maleSprung(ctx, kx, ky); } }); if ((W.gischt || []).length) bew.push({ y: s.py * 2 + 40, z() { maleGischt(ctx, kx, ky); } });
   bew.push({ y: s.py * 2 + 1, z() { spieler(false); } });      // die eigene Figur bleibt der letzte Eintrag, darauf verlässt sich tools/sichttest.py
-  const f = (SP.zeit % 2400) / 2400, dunkel = k.innen ? 0 : f >= 0.65 && f < 0.95 ? 1 : f >= 0.58 && f < 0.65 ? (f - 0.58) / 0.07 : f >= 0.95 ? (1 - f) / 0.05 : 0;
-  zeichneKarte(ctx, k, kx, ky, 480, 320, bildNr, bew, dunkel, () => spieler(true));     // der blasse zweite Abdruck haelt die Figur hinter Kronen und Daechern sichtbar
+  const dunkel = k.innen ? 0 : nachtTiefe();
+  zeichneKarte(ctx, k, kx, ky, BILD.b, BILD.h, bildNr, bew, dunkel, () => spieler(true));     // der blasse zweite Abdruck haelt die Figur hinter Kronen und Daechern sichtbar
   if (!k.innen) {
     zeichneAtmo(dunkel);
-    for (let y = Math.floor(ky / K2); y <= Math.floor((ky + 320) / K2); y++) for (let x = Math.floor(kx / K2); x <= Math.floor((kx + 480) / K2); x++) {
+    for (let y = Math.floor(ky / K2); y <= Math.floor((ky + BILD.h) / K2); y++) for (let x = Math.floor(kx / K2); x <= Math.floor((kx + BILD.b) / K2); x++) {
       if (y < 0 || x < 0 || y >= k.h || x >= k.w) continue;
       const ch = k.z[y][x], ox = x * K2 - kx, oy = y * K2 - ky, sway = Math.round(Math.sin(bildNr / 14 + x * 0.7 + y) * 1.5);
       if (!k.kahl && (ch === '*' || (ch === '.' && hashI(x, y, 90) < 0.34))) { ctx.fillStyle = '#f27aa2'; ctx.fillRect(ox + 10 + sway, oy + 12, 2, 2); ctx.fillStyle = '#f8d64e'; ctx.fillRect(ox + 18 - sway, oy + 18, 2, 2); }
@@ -473,17 +525,23 @@ function zeichneWelt() {
     }
     for (const b of W.blaetter || []) { ctx.fillStyle = b.c; ctx.fillRect(Math.round(b.x - kx), Math.round(b.y - ky), 2, 2); }
   }
-  if (W.fade > 0) { ctx.fillStyle = 'rgba(8,10,16,' + (W.fade / 12).toFixed(3) + ')'; ctx.fillRect(0, 0, 480, 320); }
-  ctx.setTransform(SC, 0, 0, SC, 0, 0);
+  if (W.fade > 0) { ctx.fillStyle = 'rgba(8,10,16,' + (W.fade / 12).toFixed(3) + ')'; ctx.fillRect(0, 0, BILD.b, BILD.h); }
+  BILD.grob();
   if (typeof zeichneStimmung === 'function') zeichneStimmung(k, kx, ky, dunkel);
   if (W.titelT > 0 && !UI.length) {
     const ein = W.titelEin > 0 ? (18 - W.titelEin) / 18 : 1, aus = W.titelT < 28 ? W.titelT / 28 : 1, a = Math.min(ein, aus);
-    const w = breite(k.titel, 8) + 16, bx = 4 - (1 - ein) * (w + 8);
-    ctx.globalAlpha = a; kasten(bx, 4, w, 16); tx(k.titel, bx + 8, 8); ctx.globalAlpha = 1;
+    const w = breite(k.titel, 8) + 16, bx = BILD.l + 4 - (1 - ein) * (BILD.l + w + 8), by = BILD.o + 4;
+    ctx.globalAlpha = a; kasten(bx, by, w, 16); tx(k.titel, bx + 8, by + 4); ctx.globalAlpha = 1;
   }
 }
+// Der Titel auf dem ganzen Schirm: Himmel nach oben, die Landschaft gespiegelt zu den Seiten, die Wiese gespiegelt nach unten. So sieht man keine Naht
+function titelWeite(h) {
+  const l = -BILD.mx * 2, o = -BILD.my * 2, r = l + BILD.b, u = o + BILD.h, G = 72, stueck = (x, y, sy, sh, sx, kopf) => { ctx.save(); ctx.translate(x + (sx ? 480 : 0), y + (kopf ? sh : 0)); ctx.scale(sx ? -1 : 1, kopf ? -1 : 1); ctx.drawImage(h, 0, sy, 480, sh, 0, 0, 480, sh); ctx.restore(); };
+  for (let i = 0; i < 90; i++) { const x = l + hashI(i, 1, 77) * BILD.b, y = o + hashI(i, 2, 77) * (86 - o); ctx.fillStyle = i % 5 ? '#c8d0ff' : '#ffffff'; ctx.globalAlpha = 0.45 + 0.4 * Math.sin(bildNr / 40 + i * 2); ctx.fillRect(Math.round(x), Math.round(y), 1, 1); } ctx.globalAlpha = 1;
+  for (let n = -1; n < 2; n++) if (n * 480 < r && n * 480 + 480 > l) { if (n) stueck(n * 480, 88, 0, 232, true, false); for (let i = 0, y = 320; y < u; y += G, i++) stueck(n * 480, y, 232 - G, G, !!n, !(i & 1)); }
+}
 function zeichneTitel() {
-  ctx.setTransform(SC / 2, 0, 0, SC / 2, 0, 0); ctx.fillStyle = '#1a1f52'; ctx.fillRect(0, 0, 480, 320); ctx.drawImage(kampfHintergrund(true), 0, 88); ctx.setTransform(SC, 0, 0, SC, 0, 0);
+  BILD.fein(); ctx.fillStyle = '#1a1f52'; BILD.decke(); { const h = kampfHintergrund(true); if (BILD.voll) titelWeite(h); ctx.drawImage(h, 0, 88); } BILD.grob();
   for (let i = 0; i < 5; i++) { const r = ((bildNr / 2 + i * 40) % 200); ctx.strokeStyle = 'rgba(240,224,160,' + (0.3 * (1 - r / 200)).toFixed(3) + ')'; ctx.lineWidth = 0.5; ctx.beginPath(); ctx.ellipse(120, 40, r, r * 0.42, 0, 0, 7); ctx.stroke(); }
   { const titel = [...'NACHHALL'], g = 30; ctx.font = g * SGR + 'px ' + SCHRIFT; const ws = titel.map(ch => ctx.measureText(ch).width + 3); let x = 120 - ws.reduce((a, b) => a + b, 0) / 2 + 1.5;
     titel.forEach((ch, i) => { const y = 16 + Math.round(Math.sin(bildNr / 28 - i * 0.7) * 3) / 2; tx(ch, x, y + 1.5, { g, c: '#a8782c', fett: true, schatten: '#0c1030' }); tx(ch, x, y, { g, c: '#f6e6a8', fett: true }); x += ws[i]; }); }
@@ -505,21 +563,42 @@ function bild() {
   if (modus === 'welt' && W && !K) weltSchritt();
   if (WOLKE.frage && WOLKE.stand && modus === 'welt' && W && !K && !UI.length && sperre === 0) ereignis(async () => { const neu = WOLKE.stand; if (zuNeu(neu)) { WOLKE.zuNeu = true; WOLKE.bereit = false; WOLKE.frage = false; return sag('Auf einem anderen Gerät hast du schon in einer neueren Fassung gespielt. Schließ das Spiel einmal und öffne es neu, dann geht es dort weiter.'); } if (await frage('Auf einem anderen Gerät liegt ein neuerer Spielstand. Den laden?')) { SP = neu; WOLKE.geladenT = WOLKE.t; ladeKarte(SP.karte, SP.x, SP.y, SP.dir); } WOLKE.frage = false; });
   for (const k in gedr) gedr[k] = false;
-  ctx.setTransform(SC, 0, 0, SC, 0, 0); ctx.imageSmoothingEnabled = false;
-  if (modus === 'titel') zeichneTitel(); else if (K) zeichneKampf(); else if (W) zeichneWelt();
-  for (const f of UI.slice()) f.zeichne();
+  BILD.x0 = BILD.y0 = 0; BILD.grob(); ctx.imageSmoothingEnabled = false;
+  if (modus === 'titel') BILD.imFenster(zeichneTitel); else if (K) BILD.imFenster(() => BILD.buehne(K, zeichneKampf)); else { if (BILD.umfeld && !UI.some(f => f.buehne)) BILD.umfeld = null; if (W) zeichneWelt(); }
+  if (UI.length) BILD.imFenster(() => { for (const f of UI.slice()) if (f.buehne && !K) BILD.buehne(UI.find(q => q.buehne), () => f.zeichne()); else f.zeichne(); });
 }
 function druck(k, an) { if (an && !gehalten[k]) { gedr[k] = true; tonStart(); if (AC && AC.state === 'suspended') AC.resume(); } gehalten[k] = an; }
+const ANZEIGER = typeof matchMedia === 'function' ? matchMedia('(hover: hover) and (pointer: fine)') : { matches: true };
 function groesse() {
+  const seite = document.getElementById('seite'), dpr = window.devicePixelRatio || 1, voll = !ANZEIGER.matches && Math.min(innerWidth, innerHeight) >= 500;      // ein Tablet, auch mit halbem Schirm. Handys und Computer behalten ihr gerahmtes Bild
+  if (voll !== BILD.voll) { BILD.voll = voll; document.body.classList.toggle('voll', voll); }
+  if (voll) return groesseVoll(seite, dpr); BILD.setze(480, 320); BILD.l = BILD.o = BILD.r = BILD.u = BILD.fx = BILD.fy = BILD.mx = BILD.my = BILD.hinter = 0; cv.style.left = cv.style.top = '';
   // Das Bild fuellt den Rahmen. Gerechnet wird mit dem naechsten geraden Massstab darueber und dann weich verkleinert:
   // so bleiben alle Bildpunkte gleich gross, auch wenn der Bildschirm kein glattes Vielfaches hergibt.
   const r = document.getElementById('rahmen'), breit = Math.max(120, r.clientWidth - 12), hoch = Math.max(80, r.clientHeight - 12);
-  const f = Math.min(breit / LW, hoch / LH), ziel = f * (window.devicePixelRatio || 1), neu = Math.max(2, Math.min(10, 2 * Math.ceil(ziel / 2 - 0.02)));
-  cv.style.width = Math.floor(LW * f) + 'px'; cv.style.height = Math.floor(LH * f) + 'px'; cv.style.imageRendering = neu >= ziel - 0.05 ? 'auto' : 'pixelated';
-  if (neu !== SC || cv.width !== LW * neu) { SC = neu; cv.width = LW * SC; cv.height = LH * SC; }
+  const f = Math.min(breit / LW, hoch / LH), ziel = f * dpr, neu = Math.max(2, Math.min(10, 2 * Math.ceil(ziel / 2 - 0.02)));
+  cv.style.width = Math.floor(LW * f) + 'px'; cv.style.height = Math.floor(LH * f) + 'px'; cv.style.imageRendering = neu >= ziel - 0.05 ? 'auto' : 'pixelated'; BILD.punkt = f;
+  if (neu !== SC || cv.width !== LW * neu || cv.height !== LH * neu) { SC = neu; cv.width = LW * SC; cv.height = LH * SC; }
+}
+// Tablet: Das Bild füllt den Schirm. Ein feiner Punkt ist eine ganze Zahl von Bildschirmpunkten groß, so bleibt alles scharf, und es passt mehr Welt hinein
+function groesseVoll(seite, dpr) {
+  const st = getComputedStyle(seite), z = (n) => parseFloat(st[n]) || 0, up = document.getElementById('update'), leiste = up && !up.hidden ? Math.round(up.getBoundingClientRect().bottom) : 0, breit = innerWidth, hoch = innerHeight - leiste, quer = innerWidth > innerHeight;
+  const rand = { l: z('paddingLeft'), o: leiste ? 0 : z('paddingTop'), r: z('paddingRight'), u: z('paddingBottom') };
+  // So groß wäre ein feiner Punkt im gerahmten Bild von früher, in Bildschirmpunkten. Daran hängt, wie groß die Figur ist
+  const frueher = Math.min((breit - 12) / 480, (hoch - (quer ? 94 : 202)) / 320) * dpr; let n = Math.floor(frueher + 0.001), m = n;
+  if (n < frueher * 0.86) { if (n + 1 <= frueher * 1.1) n = m = n + 1; else { m = frueher * 0.9; n = Math.ceil(m); } }      // passt keine ganze Zahl, wird wie auf dem Handy eine Stufe zu groß gemalt und weich verkleinert
+  const je = m / dpr, uebern = 3, b = 2 * Math.ceil((breit + uebern * 2) / je / 2), h = 2 * Math.ceil((hoch + uebern * 2) / je / 2), c = BILD.punkt = je * 2;      // ein kleines Stück liegt hinter dem Schirmrand, damit auch ein Wackeln nichts Leeres zeigt
+  BILD.setze(b, h); BILD.hinter = uebern / c; seite.style.setProperty('--oben', leiste + 'px');
+  for (const [k, v] of Object.entries(rand)) BILD[k] = (v + uebern) / c; BILD.r += b / 2 - (breit + uebern * 2) / c; BILD.u += h / 2 - (hoch + uebern * 2) / c;
+  cv.style.width = b * je + 'px'; cv.style.height = h * je + 'px'; cv.style.left = cv.style.top = -uebern + 'px'; cv.style.imageRendering = Math.abs(n - m) < 0.001 || n > m ? 'auto' : 'pixelated';
+  if (SC !== n * 2 || cv.width !== b * n || cv.height !== h * n) { SC = n * 2; cv.width = b * n; cv.height = h * n; }
+  // Das Fensterblatt liegt unten, aber nie unter den Tasten: mit Steuerkreuz rechts daneben, sonst darüber. Reicht der Platz nicht, wird das Kreuz kleiner
+  const boden = Math.max(14, rand.u), knopf = 72, luft = 8, frei = BILD.gh - BILD.o - BILD.hinter - 160, hebe = (px) => (px + luft) / c + BILD.u - rand.u / c; let kreuz = 1, fx = (BILD.gb - 240) / 2, fy = hebe(boden + knopf);
+  if (mitKreuz) for (kreuz of [1.1, 1, 0.9, 0.8, 0.7]) { const w = 162 * kreuz, rechts = (Math.max(16, rand.l) + w + luft + uebern) / c; if (rechts + 240 <= BILD.gb - BILD.r + rand.r / c) { fx = Math.max(fx, rechts); break; } if (hebe(boden + w) <= frei || kreuz === 0.7) { fy = hebe(boden + w); break; } }
+  fy = Math.max(0, Math.min(fy, BILD.gh - 160)); BILD.fx = Math.round(fx * 2) / 2; BILD.fy = Math.round((BILD.gh - 160 - fy) * 2) / 2; BILD.mx = Math.round(BILD.gb - 240) / 2; BILD.my = Math.min(BILD.fy, Math.round(BILD.gh - 160 - fy * 0.5) / 2); seite.style.setProperty('--kreuz', kreuz);
 }
 function start(heiss) {
-  cv = document.getElementById('bild'); ctx = cv.getContext('2d'); document.body.classList.toggle('mitkreuz', mitKreuz); baueBaeume(); groesse(); addEventListener('resize', groesse); addEventListener('orientationchange', () => setTimeout(groesse, 200)); if (window.ResizeObserver) new ResizeObserver(groesse).observe(document.getElementById('rahmen'));
+  cv = document.getElementById('bild'); ctx = cv.getContext('2d'); document.body.classList.toggle('mitkreuz', mitKreuz); baueBaeume(); groesse(); addEventListener('resize', groesse); addEventListener('orientationchange', () => setTimeout(groesse, 200)); if (ANZEIGER.addEventListener) ANZEIGER.addEventListener('change', groesse); if (window.ResizeObserver) { const o = new ResizeObserver(groesse); o.observe(document.getElementById('rahmen')); o.observe(document.getElementById('update')); }
   for (const n of ['gesturestart', 'gesturechange', 'dblclick', 'contextmenu']) document.addEventListener(n, e => e.preventDefault()); document.addEventListener('touchmove', e => e.preventDefault(), { passive: false });
   const wecken = () => { tonStart(); if (AC && AC.state === 'suspended') AC.resume(); }; for (const n of ['pointerup', 'touchend', 'click', 'keydown']) addEventListener(n, wecken);
   const TASTEN = { ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'left', ArrowRight: 'right', w: 'up', s: 'down', a: 'left', d: 'right', z: 'a', y: 'a', Enter: 'a', ' ': 'a', x: 'b', Escape: 'b', Backspace: 'b', m: 'm', Shift: 'm', Tab: 'm' };
@@ -531,7 +610,7 @@ function start(heiss) {
   }
   // Finger (und Maus) ueberall ausser auf den Tasten: wischen haelt eine Richtung, ein kurzer Tipp aufs Bild waehlt
   const finger = new Map();
-  const imBild = (e) => { const r = cv.getBoundingClientRect(); return e.clientX >= r.left && e.clientX < r.right && e.clientY >= r.top && e.clientY < r.bottom ? { x: (e.clientX - r.left) / r.width * LW, y: (e.clientY - r.top) / r.height * LH } : null; };
+  const imBild = (e) => BILD.finger(e);
   const ziehe = () => {
     let dx = ZIEH.x - ZIEH.ax, dy = ZIEH.y - ZIEH.ay, d = Math.hypot(dx, dy);
     if (d > ZIEH_MAX) { const f = (d - ZIEH_MAX) / d; ZIEH.ax += dx * f; ZIEH.ay += dy * f; dx -= dx * f; dy -= dy * f; d = ZIEH_MAX; }     // der Aufsetzpunkt wandert mit, so bleibt jede Wende kurz
@@ -547,10 +626,10 @@ function start(heiss) {
   const loslassen = (id, sauber) => {
     finger.delete(id); if (id !== ZIEH.id) return;
     if (sauber && ZIEH.dir && performance.now() - ZIEH.t0 < ZIEH_KURZ) {                       // kurzer Wisch: so weit gehen, wie gewischt wurde
-      const quer = ZIEH.dir === 'left' || ZIEH.dir === 'right', feld = cv.getBoundingClientRect().width / 15, weg = Math.abs(quer ? ZIEH.x - ZIEH.sx : ZIEH.y - ZIEH.sy);
+      const quer = ZIEH.dir === 'left' || ZIEH.dir === 'right', feld = cv.getBoundingClientRect().width / BILD.b * 32, weg = Math.abs(quer ? ZIEH.x - ZIEH.sx : ZIEH.y - ZIEH.sy);
       ZIEH.restDir = ZIEH.dir; ZIEH.rest = Math.max(0, Math.max(1, Math.min(6, Math.round(weg / feld))) - ZIEH.getan);      // was schon gelaufen ist, zählt mit
     }
-    if (ZIEH.dir) druck(ZIEH.dir, false); ZIEH.id = null; ZIEH.dir = null; ZIEH.fern = ZIEH.weit = false;
+    if (sauber && ZIEH.dir) document.body.classList.add('kannwischen'); if (ZIEH.dir) druck(ZIEH.dir, false); ZIEH.id = null; ZIEH.dir = null; ZIEH.fern = ZIEH.weit = false;
   };
   document.addEventListener('pointerdown', e => {
     if ((e.target.closest && e.target.closest('[data-t],#update')) || (e.pointerType === 'mouse' && e.button !== 0)) return;

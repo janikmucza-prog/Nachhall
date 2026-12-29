@@ -439,7 +439,7 @@ Object.assign(GEBIETE_MEHR, {
       1: { item: 'glutkern', n: 2, text: 'Am Seeufer liegen zwei Glutkerne und unterhalten sich. Als du kommst, tun sie, als wären sie Steine.' },
     } },
   // ---------- Phönixnest: geheim ----------
-  phoenixnest: { titel: 'Phönixnest', region: 'asche', musik: 'traum', geheim: true, einweg: true, keinFlug: true, schmuckdicht: 0.001, z: [
+  phoenixnest: { saumfeld: 48, saumtief: '22,14,34', titel: 'Phönixnest', region: 'asche', musik: 'traum', geheim: true, einweg: true, keinFlug: true, schmuckdicht: 0.001, z: [
     'gggggggggggggggg',
     'gggggggggggggggg',
     'ggggggg..ggggggg',

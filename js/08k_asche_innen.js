@@ -770,8 +770,8 @@ AHEIM.kraemer_rh = {
 // Umgebungen ein Stück heller: dunkel darf sie sein, schwarz nicht
 for (const [id, h] of Object.entries({ hg_haus_a: 0.23, hg_haus_c: 0.19, hg_haus_d: 0.17, hg_haus_g: 0.12, hg_esse: 0.15, hg_esse_unten: 0.12, rasthaus_hg: 0.13, rh_haus_d: 0.25 })) { const a = AHEIM[id].aussen; AHEIM[id].aussen = (x, y) => { const q = a(x, y); q[1] = h + q[1] * (1 - h); return q; }; }
 // ---------- Einhängen: Bild, Umgebung, Bewegung, Licht, Worte ----------
-const raumVon = (k) => k && AHEIM[k.id] && KARTEN[k.id] === k ? AHEIM[k.id] : null, raender = (k) => [Math.max(16, Math.ceil((480 - k.w * 32) / 2) + 8), Math.max(16, Math.ceil((320 - k.h * 32) / 2) + 8)];
-const frisch = (k, R) => { if (R.stand) { const s = R.stand(k); if (s !== R.jetzt) { R.jetzt = s; R.hat = [...s].map(Number); R.gross = R.lauf = null; k.teile = null; } } };
+const raumVon = (k) => k && AHEIM[k.id] && KARTEN[k.id] === k ? AHEIM[k.id] : null, raender = (k) => BILD.saum(k, 16, 16);
+const frisch = (k, R) => { if (R.gross || R.lauf) { const [ox, oy] = raender(k); if (ox !== R.ox || oy !== R.oy) R.gross = R.lauf = null; } if (R.stand) { const s = R.stand(k); if (s !== R.jetzt) { R.jetzt = s; R.hat = [...s].map(Number); R.gross = R.lauf = null; k.teile = null; } } };
 const anfang = (k, R) => { if (R.gross || R.lauf) return; const [ox, oy] = raender(k), t = performance.now(); R.lauf = maleRaum(k, R, ox, oy); R.ox = ox; R.oy = oy; R.lauf.next(); R.zeit1 = performance.now() - t; };
 const gross = (k, R) => { if (!R.gross) { anfang(k, R); const t = performance.now(); R.gross = R.lauf.next().value; R.lauf = null; R.zeit2 = performance.now() - t; R.zeit = R.zeit1 + R.zeit2; } return R.gross; };
 { const alt = starteWechsel; starteWechsel = function (ziel, ...r) { const k = KARTEN[ziel], R = k && raumVon(k); if (R) { if (R.vorher) R.vorher(); frisch(k, R); anfang(k, R); } return alt(ziel, ...r); }; }

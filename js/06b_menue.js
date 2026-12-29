@@ -19,7 +19,7 @@ function grossMitte(nr, cx, unten, hoch, glanz, art) {
   const oben = Math.max(0, a.h - hoch * 2);          // ragt eine Kreatur heraus, faellt unten nichts weg, nur die Buehne wird voll genutzt
   ctx.drawImage(c, a.x, a.y, a.w, a.h, Math.round((cx - a.w / 4) * 2) / 2, unten - a.h / 2 + oben / 4, a.w / 2, a.h / 2);
 }
-async function mitKulisse(zeichne, fn) { const w = { zeichne, taste() { } }; UI.push(w); try { return await fn(); } finally { const i = UI.indexOf(w); if (i >= 0) UI.splice(i, 1); } }
+async function mitKulisse(zeichne, fn) { const w = { buehne: true, zeichne, taste() { } }; UI.push(w); try { return await fn(); } finally { const i = UI.indexOf(w); if (i >= 0) UI.splice(i, 1); } }
 function tageszeit() { const f = (SP.zeit % 2400) / 2400; return f < 0.15 || f >= 0.95 ? 'Morgen' : f < 0.5 ? 'Tag' : f < 0.65 ? 'Abend' : 'Nacht'; }
 
 function hauptMenue() { LG.menue(); }                 // Taste Menü: das Lager (js/08s_grund.js)
@@ -62,7 +62,7 @@ function maleBrief(nr, x, y, w, h) {
   briefZeilen(nr, w - 20).forEach((z, q) => tx(z[0], x + (z[1] ? w / 2 : 10), y + 23 + q * 9.5, { g: 7, c: z[1] ? '#b0402e' : TINTE, a: z[1] ? 'center' : 'left' }));
 }
 function zeigeBrief(nr) {
-  return fenster({ merk: 'text:Brief ' + nr, zeichne() { ctx.fillStyle = 'rgba(16,10,16,0.55)'; ctx.fillRect(0, 0, 240, 160); maleBrief(nr, 32, 6, 176, 148); mb(dingBild('brief'), 187, 132); }, taste(k) { if (k === 'a' || k === 'b') { klick(); this.fertig(); } } });
+  return fenster({ merk: 'text:Brief ' + nr, zeichne() { ctx.fillStyle = 'rgba(16,10,16,0.55)'; BILD.decke(); maleBrief(nr, 32, 6, 176, 148); mb(dingBild('brief'), 187, 132); }, taste(k) { if (k === 'a' || k === 'b') { klick(); this.fertig(); } } });
 }
 
 // ---------- Zeichen ----------

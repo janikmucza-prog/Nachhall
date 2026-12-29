@@ -90,9 +90,9 @@ function wegSchritt() {                               // wohin draussen der Pfei
   alt(k, kx, ky, dunkel); if (!SP.wegziel || UI.length || sperre || W.wechsel || W.titelT > 60) return; if (!W.weg || W.weg.ziel !== SP.wegziel || --W.weg.t <= 0) W.weg = { ziel: SP.wegziel, t: 90, p: wegSchritt() }; const p = W.weg.p; if (!p) return;
   if (p.hilfe && W.wegHilfe !== SP.wegziel && ![W.meldung, W.zeile].some(q => q && q.t > 0)) { W.wegHilfe = SP.wegziel; kurzmeldung(p.hilfe); }      // einmal je Karte, dann nur noch der blasse Pfeil
   p.da = Math.abs(p.x - W.s.x) + Math.abs(p.y - W.s.y) < 2; if (p.da) return;      // direkt vor dem Ausgang laege der Pfeil auf dem Gesicht
-  let x = p.x * 16 + 8 - kx / 2, y = p.y * 16 + 8 - ky / 2, w; const nah = x > 7 && x < 233 && y > 7 && y < 153, h = Math.sin(bildNr / 13) * 1.5;
+  let x = p.x * 16 + 8 - kx / 2, y = p.y * 16 + 8 - ky / 2, w; const nah = x > 7 + BILD.l && x < BILD.gb - 7 - BILD.r && y > 7 + BILD.o && y < BILD.gh - 7 - BILD.u, h = Math.sin(bildNr / 13) * 1.5;
   if (nah) { w = p.y === 0 ? -Math.PI / 2 : p.x === 0 && k.w > 1 ? Math.PI : p.x === k.w - 1 ? 0 : Math.PI / 2; if (w === Math.PI / 2 && p.y !== k.h - 1) y -= 17; x += Math.cos(w) * h; y += Math.sin(w) * h; }
-  else { w = Math.atan2(y - 80, x - 120); const q = Math.min(Math.abs((110 + h) / (Math.cos(w) || 1e-6)), Math.abs((68 + h) / (Math.sin(w) || 1e-6))); x = 120 + Math.cos(w) * q; y = 80 + Math.sin(w) * q; }
+  else { const A = BILD.gb / 2, B = BILD.gh / 2, ax = A - 10 - Math.max(BILD.l, BILD.r), ay = B - 12 - Math.max(BILD.o, BILD.u); w = Math.atan2(y - B, x - A); const q = Math.min(Math.abs((ax + h) / (Math.cos(w) || 1e-6)), Math.abs((ay + h) / (Math.sin(w) || 1e-6))); x = A + Math.cos(w) * q; y = B + Math.sin(w) * q; }
   const drauf = W.fig.some(f => Math.abs(f.px + 8 - kx / 2 - x) < 11 && y > f.py - 28 - ky / 2 && y < f.py + 20 - ky / 2);      // vor Leuten und ihren Zeichen wird er blass
   ctx.save(); ctx.globalAlpha = (p.frei ? 0.86 : 0.42) * (drauf ? 0.4 : 1); ctx.translate(x, y); ctx.rotate(w); ctx.lineJoin = 'round'; for (const [f, d] of [['#fff4dc', 2.6], ['#d8402e', 0]]) { ctx.fillStyle = ctx.strokeStyle = f; ctx.lineWidth = d || 0.1; ctx.beginPath(); ctx.moveTo(5.5, 0); ctx.lineTo(-3.5, -4.6); ctx.lineTo(-1.6, 0); ctx.lineTo(-3.5, 4.6); ctx.closePath(); if (d) ctx.stroke(); ctx.fill(); } ctx.restore();
 }; }

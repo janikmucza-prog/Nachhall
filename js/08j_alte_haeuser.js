@@ -136,7 +136,7 @@ const blatt = (b, x, y, l, w, P, v) => b.form(x - l, y - l, x + l, y + l, (a, c)
       return D;
     },
     stimmung(k, kx, ky) {
-      const p2 = Math.sin(bildNr / 13) * Math.sin(bildNr / 29); ctx.fillStyle = 'rgba(20,8,24,0.2)'; ctx.fillRect(0, 0, 240, 160); schein(90 - kx / 2, 122 - ky / 2, 74 + p2 * 2, 66 + p2 * 2, '255,206,110', 0.42); schein(90 - kx / 2, 116 - ky / 2, 24, 20, '255,244,190', 0.3);
+      const p2 = Math.sin(bildNr / 13) * Math.sin(bildNr / 29); ctx.fillStyle = 'rgba(20,8,24,0.2)'; BILD.decke(); schein(90 - kx / 2, 122 - ky / 2, 74 + p2 * 2, 66 + p2 * 2, '255,206,110', 0.42); schein(90 - kx / 2, 116 - ky / 2, 24, 20, '255,244,190', 0.3);
       for (let i = 0; i < 16; i++) { const t = (bildNr * 0.0012 * (1 + i % 3 * 0.5) + hashI(i, 1, 5)) % 1, x = 86 + hashI(i, 2, 5) * 76 + Math.sin(bildNr / 60 + i) * 4, y = 128 + hashI(i, 3, 5) * 64 - t * 26; ctx.fillStyle = 'rgba(255,240,190,' + (Math.sin(t * Math.PI) * 0.6).toFixed(2) + ')'; ctx.fillRect(x - kx / 2, y - ky / 2, 1, 1); }
     },
     worte: {},

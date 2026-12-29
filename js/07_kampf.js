@@ -39,7 +39,7 @@ function vergleichAttacke(k, id) {
     mb(pergament(280, h * 2, 81 + (y >> 5)), 98, y); tx(kopf, 232, y + 4, { a: 'right', g: 6, c: '#b0402e' }); mb(typMuenze(A.typ), 103, y + 5); tx(passend(A.name, 84, 8), 115, y + 3, { fett: true, c: TINTE }); const eigen = A.staerke && A.typ !== 'schlicht' && (A.typ === w.t1 || A.typ === w.t2); tx(TYP_NAME[A.typ] + ', ' + (A.art === 'zustand' ? 'Zustand' : A.art === 'koerperlich' ? 'körperlich' : 'speziell') + (eigen ? ', eigener Typ +50 %' : ''), 104, y + 14, { g: 6, c: TINTE2 });
     [['Stärke', A.staerke || 0, B && (B.staerke || 0), A.staerke || 'keine'], ['Genau', A.genauigkeit || 101, B && (B.genauigkeit || 101), A.genauigkeit || 'immer'], ['Einsätze', A.einsaetze, B && B.einsaetze, A.einsaetze]].forEach((v, q) => { const x = 104 + q * 43; tx(v[0], x, y + 23, { g: 6, c: TINTE2 }); tx(String(v[3]), x, y + 30, { g: 9, fett: true, c: B && v[1] > v[2] ? '#2e8a3c' : B && v[1] < v[2] ? '#b83a2c' : TINTE }); }); strich(104, y + 42, 126); { const T7 = umbruch(attackenText(A), 126, 7), g = T7.length > 3 ? 6 : 7, zh = g + 2; (g === 7 ? T7 : umbruch(attackenText(A), 126, 6)).slice(0, Math.floor((h - 46) / zh)).forEach((t, q) => tx(t, 104, y + 44 + q * zh, { g, c: TINTE })); }
   };
-  return fenster({
+  return fenster({ buehne: true,
     merk: 'vergleich', zeiger() { return i; },
     zeichne() {
       mb(holzGrund(2), 0, 0); mt(passend(wesenName(k), 88, 8), 6, 4, { fett: true }); mt('Welche darf gehen?', 6, 16, { g: 6.5, c: '#e4caa2' });
@@ -332,7 +332,7 @@ function entwicklungsSzene(alt, neu, glanz) {
   const gestalt = (b, m, deck) => { ctx.globalAlpha = deck; ctx.drawImage(b, 80, 12, 80, 80); if (m) { ctx.globalAlpha = m; ctx.drawImage(kampfMaske(b, '#fffbe8'), 80, 12, 80, 80); } ctx.globalAlpha = 1; };
   const schein = (r, staerke) => { const g = ctx.createRadialGradient(120, 56, 2, 120, 56, r); g.addColorStop(0, farbe); g.addColorStop(1, 'rgba(0,0,0,0)'); ctx.globalAlpha = staerke; ctx.fillStyle = g; ctx.fillRect(0, 0, 240, 116); ctx.globalAlpha = 1; };
   const strahlen = (n, dreh, deck, lang) => { ctx.globalAlpha = deck; ctx.fillStyle = '#fff2c0'; for (let i = 0; i < n; i++) { const a = dreh + i * Math.PI * 2 / n; ctx.beginPath(); ctx.moveTo(120, 56); ctx.lineTo(120 + Math.cos(a - 0.07) * lang, 56 + Math.sin(a - 0.07) * lang); ctx.lineTo(120 + Math.cos(a + 0.07) * lang, 56 + Math.sin(a + 0.07) * lang); ctx.fill(); } ctx.globalAlpha = 1; };
-  return fenster({
+  return fenster({ buehne: true,
     zeichne() {
       t++; ctx.save(); ctx.beginPath(); ctx.rect(0, 0, 240, 116); ctx.clip(); ctx.fillStyle = '#141024'; ctx.fillRect(0, 0, 240, 116); ctx.globalAlpha = 0.35; ctx.fillStyle = '#2c2450'; for (let i = 0; i < 6; i++) ctx.fillRect(0, 92 + i * 4, 240, 2); ctx.globalAlpha = 1;
       if (t < BLITZ) {
@@ -394,7 +394,7 @@ function zeichneKampf() {
   if (anim) anim.t++;
   const gr = anim ? (anim.a.art === 'zustand' ? 1 : anim.a.staerke <= 45 ? 1 : anim.a.staerke <= 70 ? 1.25 : anim.a.staerke <= 95 ? 1.5 : 1.9) : 1, trifft = anim && !anim.selbst && anim.a.art !== 'zustand' && p > 0.72;
   let bebX = 0, bebY = 0; if (anim && ((an.treffer === 'beben' && trifft) || (an.bewegung === 'stampfen' && p > 0.3 && p < 0.5))) { bebX = ((anim.t >> 1) & 1 ? 1 : -1) * gr; bebY = ((anim.t >> 2) & 1 ? 1 : -1) * 0.5 * gr; }
-  ctx.setTransform(SC / 2, 0, 0, SC / 2, bebX * SC, bebY * SC); ctx.drawImage(kampfHintergrund(nacht()), 0, 0); ctx.setTransform(SC, 0, 0, SC, bebX * SC, bebY * SC);
+  ctx.setTransform(SC / 2, 0, 0, SC / 2, (BILD.x0 + bebX) * SC, (BILD.y0 + bebY) * SC); ctx.drawImage(kampfHintergrund(nacht()), 0, 0); ctx.setTransform(SC, 0, 0, SC, (BILD.x0 + bebX) * SC, (BILD.y0 + bebY) * SC);
   if (K.ein > 0) K.ein -= 2;
   const mitte = (seite) => seite.eigen ? [60, 78] : [178, 36];
   for (const seite of [K.er, K.ich]) {
@@ -427,7 +427,7 @@ function zeichneKampf() {
   }
   if (anim) zeichneForm(anim, an, p, gr, mitte(anim.von), mitte(anim.ziel));
   if (anim && an.treffer === 'verdunkeln' && trifft) { ctx.fillStyle = 'rgba(10,8,30,0.4)'; ctx.fillRect(-4, -4, 248, 124); }
-  ctx.setTransform(SC, 0, 0, SC, 0, 0);
+  BILD.grob();
   for (const seite of [K.er, K.ich]) {
     const k = seite.k, bx = seite.eigen ? 124 : 6, by = seite.eigen ? 80 : 8; kasten(bx, by, 110, seite.eigen ? 34 : 26, { c: '#fff7e6' });
     tx(wesenName(k), bx + 6, by + 4, { fett: true }); tx('Lv ' + k.lv, bx + 104, by + 5, { a: 'right', g: 7 }); balken(bx + 30, by + 17, 72, seite.zeig / maxKP(k)); tx('KP', bx + 8, by + 14, { g: 7, c: '#c87020' });
