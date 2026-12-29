@@ -1,0 +1,11 @@
+export const meta = {
+  name: 'nachhall-vorab-vier-raeume',
+  description: 'Vier umgebaute Räume (Rückgrat, Schlafzimmer) in die Vorabversion von Stufenland und Tieflicht setzen',
+  phases: [{ title: 'Einsetzen' }],
+}
+const S = '/tmp/claude-0/s/377240241359/scratchpad'
+phase('Einsetzen')
+return await agent(`Browserspiel Nachhall (kein Bauschritt, klassische globale Skripte, deutsche Kommentare und Texte). Du arbeitest NUR in ${S}/vorab (Abzug von main, Fassung 19, mit bereits eingesetzten neuen Räumen halle2, halle3, rueckgrat3, schlaf3, Häusern). Dort arbeitet ein zweiter Helfer an js/08j_alte_raeume.js und den Tests, danach spielen Tester: ändere nur mit kleinen gezielten Ersetzungen, nie eine ganze Datei neu schreiben, js/08j_alte_raeume.js gar nicht. Kein commit, version.json, js/06_spiel.js, js/07_kampf.js, js/09_update.js nicht anfassen. In /home/user/Nachhall nur lesen.
+AUFGABE: Übernimm aus /home/user/Nachhall die vier neu gebauten Räume rueckgrat1, rueckgrat2 (Stufenland), schlaf1, schlaf2 (Tieflicht): Bilder, Licht, Texte und Ereignisse aus js/08j_alte_tiefen.js als js/08j_tiefen_vorab.js mit NUR diesen vier Räumen (in index.html direkt nach js/08j_alte_raeume.js), Grundrisse aus js/05a_biotope.js. wrack, schule_a, haus_archiv, turm bleiben draußen. Prüfe, ob das benötigte Drumherum (AR_PRUEFUNG.RAUM, Helfer) in ${S}/vorab vorhanden ist. Die vier Übergänge zu rueckgrat3 und schlaf3 und zurück nach draußen müssen stimmen.
+Bericht des Erbauers mit den nötigen Testanpassungen (Abschnitt W): ${S}/berichte/alte_tiefen.md, vollständige Ersetzungen in ${S}/unikat/tiefen/ersetz.py. In tools/schnelltest.py nur die Felder dieser vier Räume umstellen, nichts abschwächen.
+PRÜFEN: node --check, node tools/kartentest.js, schnelltest W, R, X, E mit ${S}/venv/bin/python3 (gleichzeitig, über ${S}/b.sh), die Folge Gipfeldorf bis Gebirgon und das ganze Schlafzimmer von Tiefatem mit Tastendrücken (Trittplatten, falsche und richtige Traumtür, Vorhang, Schluss), alte Ladepunkte in den vier Räumen führen auf freie Felder mit Ausgang. Bilder nach ${S}/vorab_bilder. Berichte kurz: Dateien, Ergebnis jeder Prüfung, Offenes.`, { label: 'Vier Räume vorab einsetzen', phase: 'Einsetzen' })
