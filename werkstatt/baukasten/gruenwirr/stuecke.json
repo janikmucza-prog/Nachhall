@@ -1,0 +1,565 @@
+{
+ "arten": {
+  "ding": {
+   "vorlage": [
+    "muster"
+   ],
+   "vor": "The picture only shows the art style of a video game: detailed pixel art, thin dark outline, soft shading with light from the upper left, saturated friendly colors. Do not copy its content. In this art style draw one single object from a sunny lush green jungle forest: ",
+   "nach": " Fresh saturated colors: juicy leaf green, warm brown. Straight front view, the whole object in frame with a margin, plain pure white background, no ground, no grass, no water, no shadow, no people, no face, no text, no letters."
+  },
+  "boden": {
+   "vorlage": [],
+   "vor": "",
+   "nach": ""
+  },
+  "flaeche": {
+   "vorlage": [
+    "wurzel"
+   ],
+   "vor": "The picture only shows the art style: detailed hand made pixel art with rich shading. Do not copy its content. In this art style draw a ground texture for a top-down adventure game, camera looks exactly straight down. ",
+   "nach": " The texture fills the whole picture evenly from edge to edge, same density everywhere, no border, no vignette, no objects, no plants larger than a few centimeters, no text."
+  }
+ },
+ "stuecke": {
+  "baum1": {
+   "art": "ding",
+   "malen": [
+    832,
+    960
+   ],
+   "ziel": [
+    92,
+    114
+   ],
+   "text": "a round bushy leaf tree with a thick crown of many leaf clusters in juicy medium green, lighter yellow green leaves at the upper left, short brown trunk. One single tree for a dense forest edge, seen from the front, whole tree with short trunk at the bottom, no fruit basket, no animals."
+  },
+  "baum2": {
+   "art": "ding",
+   "malen": [
+    832,
+    960
+   ],
+   "ziel": [
+    92,
+    114
+   ],
+   "text": "a jungle tree with very broad big leaves, deep emerald green, a few hanging lianas and small orange blossoms, thick trunk with roots. One single tree for a dense forest edge, seen from the front, whole tree with short trunk at the bottom, no fruit basket, no animals."
+  },
+  "baum3": {
+   "art": "ding",
+   "malen": [
+    832,
+    960
+   ],
+   "ziel": [
+    92,
+    108
+   ],
+   "text": "a giant tree fern like a palm, slim brown fibrous trunk, a wide crown of long feathery bright green fern leaves. One single tree for a dense forest edge, seen from the front, whole tree with short trunk at the bottom, no fruit basket, no animals."
+  },
+  "baum4": {
+   "art": "ding",
+   "malen": [
+    832,
+    960
+   ],
+   "ziel": [
+    90,
+    114
+   ],
+   "text": "a wide old jungle tree with a flat layered crown of many small dark bluish green leaf clusters, some clusters with tiny pink blossoms, two hanging lianas, short thick trunk. The crown is made of clearly visible leaf bunches. One single tree for a dense forest edge, seen from the front, whole tree with short trunk at the bottom."
+  },
+  "busch": {
+   "art": "ding",
+   "malen": [
+    768,
+    640
+   ],
+   "ziel": [
+    36,
+    32
+   ],
+   "text": "a low round bush with glossy green leaves and small red berries."
+  },
+  "busch2": {
+   "art": "ding",
+   "malen": [
+    768,
+    640
+   ],
+   "ziel": [
+    38,
+    32
+   ],
+   "text": "a low jungle fern bush, big curled fern fronds, bright green."
+  },
+  "fels1": {
+   "art": "ding",
+   "malen": [
+    704,
+    576
+   ],
+   "ziel": [
+    38,
+    32
+   ],
+   "text": "one natural rough grey rock boulder, irregular angular shape wider than tall, flat bottom, a patch of green moss on top, small cracks."
+  },
+  "fels2": {
+   "art": "ding",
+   "malen": [
+    704,
+    576
+   ],
+   "ziel": [
+    36,
+    28
+   ],
+   "text": "a small pile of three rough grey rocks, irregular shapes, flat bottom, a small green fern growing beside them, moss spots."
+  },
+  "stumpf": {
+   "art": "ding",
+   "malen": [
+    704,
+    640
+   ],
+   "ziel": [
+    34,
+    30
+   ],
+   "text": "an old wide tree stump with visible rings, two small red mushrooms with white dots at the side."
+  },
+  "schild": {
+   "art": "ding",
+   "malen": [
+    704,
+    704
+   ],
+   "ziel": [
+    34,
+    36
+   ],
+   "text": "a small wooden sign, one round branch post holding one blank light wooden board, a green vine with one leaf around the post, nothing written on it."
+  },
+  "bank": {
+   "art": "ding",
+   "malen": [
+    832,
+    576
+   ],
+   "ziel": [
+    50,
+    32
+   ],
+   "text": "a small cozy park bench made of round light brown branches with a backrest."
+  },
+  "steinlaterne": {
+   "art": "ding",
+   "malen": [
+    640,
+    832
+   ],
+   "ziel": [
+    30,
+    48
+   ],
+   "text": "a small stone lantern with a little roof, light grey stone with some ivy, warm golden light glowing inside."
+  },
+  "laterne": {
+   "art": "ding",
+   "malen": [
+    576,
+    896
+   ],
+   "ziel": [
+    34,
+    60
+   ],
+   "text": "a village lantern: a straight wooden post with a vine around it, a hook at the top and a hanging lantern shaped like a glowing golden blossom."
+  },
+  "kiste": {
+   "art": "ding",
+   "malen": [
+    704,
+    640
+   ],
+   "ziel": [
+    36,
+    32
+   ],
+   "text": "a light wooden crate filled with fruit and a small barrel beside it."
+  },
+  "post": {
+   "art": "ding",
+   "malen": [
+    576,
+    704
+   ],
+   "ziel": [
+    24,
+    36
+   ],
+   "text": "a small red mailbox with a round top on a wooden post, a little flag at the side, nothing written on it."
+  },
+  "brunnen": {
+   "art": "ding",
+   "malen": [
+    768,
+    832
+   ],
+   "ziel": [
+    52,
+    60
+   ],
+   "text": "a village well, round wall of light grey stones, two wooden posts with a small roof made of big green leaves, a bucket on a rope, blue water visible."
+  },
+  "stand": {
+   "art": "ding",
+   "malen": [
+    768,
+    768
+   ],
+   "ziel": [
+    56,
+    56
+   ],
+   "text": "a small market stall with a light wooden counter full of colorful fruit, roof made of big green banana leaves, two bamboo posts."
+  },
+  "bambus": {
+   "art": "ding",
+   "malen": [
+    640,
+    896
+   ],
+   "ziel": [
+    38,
+    60
+   ],
+   "text": "a cluster of five tall green bamboo canes with some leaves."
+  },
+  "ranken": {
+   "art": "ding",
+   "malen": [
+    704,
+    768
+   ],
+   "ziel": [
+    38,
+    46
+   ],
+   "text": "a thick wall of tangled thorny green vines, dense knot, a few purple blossoms."
+  },
+  "hoch": {
+   "art": "ding",
+   "malen": [
+    768,
+    704
+   ],
+   "ziel": [
+    40,
+    36
+   ],
+   "text": "a dense clump of tall wild grass, deep emerald green blades with lighter green tips, wide and bushy, blades bend to both sides."
+  },
+  "blume1": {
+   "art": "ding",
+   "malen": [
+    640,
+    576
+   ],
+   "ziel": [
+    22,
+    18
+   ],
+   "text": "a small tuft of grass with three tiny yellow and white flowers."
+  },
+  "blume2": {
+   "art": "ding",
+   "malen": [
+    640,
+    576
+   ],
+   "ziel": [
+    24,
+    20
+   ],
+   "text": "a small group of blue bell flowers with green leaves."
+  },
+  "blume3": {
+   "art": "ding",
+   "malen": [
+    640,
+    576
+   ],
+   "ziel": [
+    22,
+    18
+   ],
+   "text": "three small brown mushrooms with a tuft of moss."
+  },
+  "gras": {
+   "art": "boden",
+   "malen": [
+    768,
+    768
+   ],
+   "ziel": [
+    192,
+    192
+   ],
+   "text": "Sunny forest meadow ground: fresh green short grass, small tufts, tiny clover leaves, a few tiny white flowers, calm and quiet, low contrast. Pixel art texture for a top-down video game, seen exactly from above, fills the whole picture from edge to edge evenly, soft even light, no border, no objects, no shadows, no text."
+  },
+  "weg": {
+   "art": "boden",
+   "malen": [
+    768,
+    768
+   ],
+   "ziel": [
+    192,
+    192
+   ],
+   "text": "Forest footpath ground: packed warm light sand with small flat pebbles, plain and calm, low contrast. Pixel art texture for a top-down video game, seen exactly from above, fills the whole picture from edge to edge evenly, soft even light, no border, no objects, no shadows, no text."
+  },
+  "platz": {
+   "art": "boden",
+   "malen": [
+    768,
+    768
+   ],
+   "ziel": [
+    192,
+    192
+   ],
+   "text": "Village square ground: light beige rounded cobblestones fitted together, a bit of moss in the gaps, calm, low contrast. Pixel art texture for a top-down video game, seen exactly from above, fills the whole picture from edge to edge evenly, soft even light, no border, no objects, no shadows, no text."
+  },
+  "wiese": {
+   "art": "flaeche",
+   "malen": [
+    768,
+    768
+   ],
+   "ziel": [
+    192,
+    192
+   ],
+   "text": "Lush forest meadow: dense short grass made of many small clearly visible curved blades in three shades of warm green, light tips lit from the upper left, darker gaps between the tufts."
+  },
+  "wiese2": {
+   "art": "flaeche",
+   "malen": [
+    768,
+    768
+   ],
+   "ziel": [
+    192,
+    192
+   ],
+   "text": "Lush forest floor: dense low clover leaves, moss and small round leaves in deeper green shades, a few light tips, darker gaps between the leaves."
+  },
+  "pfad": {
+   "art": "flaeche",
+   "malen": [
+    768,
+    768
+   ],
+   "ziel": [
+    192,
+    192
+   ],
+   "text": "Old trodden forest path: warm brown earth with embedded flat rounded stones of different sizes, small pebbles, fine cracks, soft light and shadow around each stone, a few tiny leaves."
+  },
+  "pflaster": {
+   "art": "flaeche",
+   "malen": [
+    768,
+    768
+   ],
+   "ziel": [
+    192,
+    192
+   ],
+   "text": "Old village square: large flat rounded natural stones in warm grey and beige closely fitted together, moss in the gaps, soft light and shadow on each stone."
+  },
+  "halme1": {
+   "art": "ding",
+   "malen": [
+    768,
+    448
+   ],
+   "ziel": [
+    26,
+    13
+   ],
+   "text": "a very low wide tuft of short fresh green grass blades, wide and flat, for the edge of a path."
+  },
+  "halme2": {
+   "art": "ding",
+   "malen": [
+    768,
+    512
+   ],
+   "ziel": [
+    30,
+    17
+   ],
+   "text": "a very low wide tuft of short green grass with two small round grey pebbles in front, wide and flat, for the edge of a path."
+  },
+  "halme3": {
+   "art": "ding",
+   "malen": [
+    768,
+    512
+   ],
+   "ziel": [
+    28,
+    17
+   ],
+   "text": "a very low wide clump of clover leaves and grass with three tiny white daisies, wide and flat, for the edge of a path."
+  },
+  "steine": {
+   "art": "ding",
+   "malen": [
+    768,
+    448
+   ],
+   "ziel": [
+    24,
+    11
+   ],
+   "text": "four small rounded grey brown pebbles of different size lying flat side by side on nothing."
+  },
+  "banane": {
+   "art": "ding",
+   "malen": [
+    832,
+    960
+   ],
+   "ziel": [
+    92,
+    112
+   ],
+   "text": "a tall banana plant with huge long torn bright green leaves arching to all sides, thick pale green trunk, one bunch of yellow bananas and a dark red banana blossom. One single plant for a dense tropical jungle edge, seen from the front, whole plant, trunk at the bottom, no animals."
+  },
+  "urwald": {
+   "art": "ding",
+   "malen": [
+    832,
+    960
+   ],
+   "ziel": [
+    96,
+    116
+   ],
+   "text": "a jungle giant tree with wide flat umbrella crown of dense dark tropical leaves, many long hanging lianas all around, tall buttress roots, red orchids growing on the trunk. One single plant for a dense tropical jungle edge, seen from the front, whole plant, trunk at the bottom, no animals."
+  },
+  "riesenblatt": {
+   "art": "ding",
+   "malen": [
+    832,
+    960
+   ],
+   "ziel": [
+    92,
+    108
+   ],
+   "text": "a giant monstera plant as big as a tree, very large glossy leaves with deep slits and holes, several layers, air roots hanging down, short thick stem. One single plant for a dense tropical jungle edge, seen from the front, whole plant, trunk at the bottom, no animals."
+  },
+  "bluetenbaum": {
+   "art": "ding",
+   "malen": [
+    832,
+    960
+   ],
+   "ziel": [
+    92,
+    112
+   ],
+   "text": "a tropical tree with broad shiny leaves and several very large pink and orange hibiscus blossoms, twisted trunk wrapped by a thick green vine. One single plant for a dense tropical jungle edge, seen from the front, whole plant, trunk at the bottom, no animals."
+  },
+  "monstera": {
+   "art": "ding",
+   "malen": [
+    768,
+    640
+   ],
+   "ziel": [
+    38,
+    34
+   ],
+   "text": "a low jungle plant with six big glossy monstera leaves with slits, low and wide, growing from the ground."
+  },
+  "paradies": {
+   "art": "ding",
+   "malen": [
+    768,
+    768
+   ],
+   "ziel": [
+    28,
+    32
+   ],
+   "text": "a small bird of paradise flower plant, two orange and blue tropical blossoms, long green leaves."
+  },
+  "orchidee": {
+   "art": "ding",
+   "malen": [
+    704,
+    640
+   ],
+   "ziel": [
+    26,
+    24
+   ],
+   "text": "a small group of magenta orchids with round green leaves."
+  },
+  "farn": {
+   "art": "ding",
+   "malen": [
+    768,
+    576
+   ],
+   "ziel": [
+    30,
+    20
+   ],
+   "text": "a low flat jungle fern with curled young fronds, wide, bright green."
+  },
+  "kokos": {
+   "art": "ding",
+   "malen": [
+    640,
+    512
+   ],
+   "ziel": [
+    20,
+    14
+   ],
+   "text": "one brown coconut lying on the ground beside a small fallen palm leaf."
+  },
+  "dschungel": {
+   "art": "flaeche",
+   "malen": [
+    768,
+    768
+   ],
+   "ziel": [
+    192,
+    192
+   ],
+   "text": "Tropical jungle floor: soft bright moss, small round jungle leaves and tiny ferns in saturated emerald and yellow green shades, a few fallen leaves, darker gaps between them."
+  },
+  "urpfad": {
+   "art": "flaeche",
+   "malen": [
+    768,
+    768
+   ],
+   "ziel": [
+    192,
+    192
+   ],
+   "text": "Humid jungle trail: reddish brown packed earth with flat mossy stones of different sizes, thin roots crossing, green moss patches, a few fallen leaves, soft light and shadow around each stone."
+  }
+ }
+}

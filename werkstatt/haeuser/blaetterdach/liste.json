@@ -1,0 +1,46 @@
+[
+ {
+  "name": "haus_b",
+  "datei": "haus_b.png",
+  "gross": "gross/haus_b.png",
+  "breite": 180,
+  "hoehe": 158,
+  "fuss": [
+   90,
+   157
+  ]
+ },
+ {
+  "name": "haus_b2",
+  "datei": "haus_b2.png",
+  "gross": "gross/haus_b2.png",
+  "breite": 184,
+  "hoehe": 153,
+  "fuss": [
+   92,
+   152
+  ]
+ },
+ {
+  "name": "rasthaus_b",
+  "datei": "rasthaus_b.png",
+  "gross": "gross/rasthaus_b.png",
+  "breite": 179,
+  "hoehe": 158,
+  "fuss": [
+   89,
+   157
+  ]
+ },
+ {
+  "name": "halle1",
+  "datei": "halle1.png",
+  "gross": "gross/halle1.png",
+  "breite": 280,
+  "hoehe": 193,
+  "fuss": [
+   140,
+   192
+  ]
+ }
+]

@@ -1,0 +1,177 @@
+{
+ "dateien": {
+  "baum2_k": "baum2_k.png",
+  "baum2_m": "baum2_m.png",
+  "baum2_g": "baum2_g.png",
+  "baum3_k": "baum3_k.png",
+  "baum3_m": "baum3_m.png",
+  "baum3_g": "baum3_g.png",
+  "busch": "busch.png",
+  "busch2": "busch2.png",
+  "fels1": "fels1.png",
+  "fels2": "fels2.png",
+  "stumpf": "stumpf.png",
+  "schild": "schild.png",
+  "bank": "bank.png",
+  "steinlaterne": "steinlaterne.png",
+  "laterne": "laterne.png",
+  "kiste": "kiste.png",
+  "post": "post.png",
+  "brunnen": "brunnen.png",
+  "stand": "stand.png",
+  "bambus": "bambus.png",
+  "ranken": "ranken.png",
+  "hoch": "hoch.png",
+  "blume1": "blume1.png",
+  "blume2": "blume2.png",
+  "blume3": "blume3.png",
+  "gras": "gras.png",
+  "weg": "weg.png",
+  "platz": "platz.png",
+  "planken": "planken.png",
+  "haus_spieler": "../../haeuser/wurzelheim/haus_spieler.png",
+  "haus_bo": "../../haeuser/wurzelheim/haus_bo.png",
+  "halle_kraft": "../../haeuser/wurzelheim/halle_kraft.png",
+  "huette_stamm": "../../haeuser/wurzelheim/huette_stamm.png",
+  "zelt": "../../haeuser/wurzelheim/zelt.png",
+  "riesenbaum": "../../haeuser/wurzelheim/riesenbaum.png",
+  "gras2": "gras2.png",
+  "halme1": "halme1.png",
+  "halme2": "halme2.png",
+  "halme3": "halme3.png",
+  "steine": "steine.png",
+  "l_rasthaus": "../../haeuser/lianenfurt/rasthaus.png",
+  "l_kraemer": "../../haeuser/lianenfurt/kraemer.png",
+  "l_haus": "../../haeuser/lianenfurt/haus.png",
+  "l_halle_flut": "../../haeuser/lianenfurt/halle_flut.png",
+  "b_haus_b": "../../haeuser/blaetterdach/haus_b.png",
+  "b_haus_b2": "../../haeuser/blaetterdach/haus_b2.png",
+  "b_rasthaus_b": "../../haeuser/blaetterdach/rasthaus_b.png",
+  "b_halle1": "../../haeuser/blaetterdach/halle1.png",
+  "banane_k": "banane_k.png",
+  "banane_m": "banane_m.png",
+  "banane_g": "banane_g.png",
+  "urwald_k": "urwald_k.png",
+  "urwald_m": "urwald_m.png",
+  "urwald_g": "urwald_g.png",
+  "riesenblatt_k": "riesenblatt_k.png",
+  "riesenblatt_m": "riesenblatt_m.png",
+  "riesenblatt_g": "riesenblatt_g.png",
+  "bluetenbaum_k": "bluetenbaum_k.png",
+  "bluetenbaum_m": "bluetenbaum_m.png",
+  "bluetenbaum_g": "bluetenbaum_g.png",
+  "monstera": "monstera.png",
+  "paradies": "paradies.png",
+  "orchidee": "orchidee.png",
+  "farn": "farn.png",
+  "kokos": "kokos.png",
+  "huette_kokos": "../../haeuser/wurzelheim/huette_kokos.png"
+ },
+ "baum": [
+  "baum2",
+  "urwald",
+  "riesenblatt",
+  "banane",
+  "baum3",
+  "urwald",
+  "bluetenbaum",
+  "baum2",
+  "riesenblatt"
+ ],
+ "busch": [
+  "monstera",
+  "busch2",
+  "paradies"
+ ],
+ "hoch": "hoch",
+ "streuen": [
+  "orchidee",
+  "farn",
+  "farn",
+  "kokos",
+  "paradies"
+ ],
+ "streu": 0.07,
+ "ding": {
+  "fels": [
+   "fels1",
+   "fels2"
+  ],
+  "stumpf": [
+   "stumpf"
+  ],
+  "schild": [
+   "schild"
+  ],
+  "bank": [
+   "bank"
+  ],
+  "steinlaterne": [
+   "steinlaterne"
+  ],
+  "laterne": [
+   "laterne"
+  ],
+  "kiste": [
+   "kiste"
+  ],
+  "post": [
+   "post"
+  ],
+  "brunnen": [
+   "brunnen"
+  ],
+  "stand": [
+   "stand"
+  ],
+  "bambus": [
+   "bambus"
+  ],
+  "ranken": [
+   "ranken"
+  ]
+ },
+ "haus": {
+  "Wurzelheim": {
+   "heim4": "haus_spieler",
+   "heim11": "haus_bo",
+   "zelt8": "zelt",
+   "heim0": "halle_kraft",
+   "heim5": "huette_kokos",
+   "heim9": "huette_stamm"
+  },
+  "Lianenfurt": {
+   "rast0": "l_rasthaus",
+   "kram3": "l_kraemer",
+   "heim11": "l_haus",
+   "heim5": "l_halle_flut"
+  },
+  "Blätterdach": {
+   "heim11": "b_haus_b",
+   "halle6": "b_halle1",
+   "rast6": "b_rasthaus_b",
+   "heim10": "b_haus_b2"
+  }
+ },
+ "riese": "riesenbaum",
+ "halme": [
+  "halme1",
+  "farn",
+  "halme2",
+  "farn"
+ ],
+ "steine": "steine",
+ "fuss": [
+  "halme1",
+  "farn",
+  "halme2",
+  "farn",
+  "halme1",
+  "orchidee"
+ ],
+ "ecke": [
+  "monstera",
+  "busch2",
+  "paradies"
+ ]
+}

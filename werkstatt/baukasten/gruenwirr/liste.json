@@ -1,0 +1,508 @@
+[
+ {
+  "name": "baum2_k",
+  "datei": "baum2_k.png",
+  "gross": "gross/baum2_k.png",
+  "breite": 51,
+  "hoehe": 60,
+  "fuss": [
+   25,
+   59
+  ]
+ },
+ {
+  "name": "baum2_m",
+  "datei": "baum2_m.png",
+  "gross": "gross/baum2_m.png",
+  "breite": 74,
+  "hoehe": 87,
+  "fuss": [
+   37,
+   86
+  ]
+ },
+ {
+  "name": "baum2_g",
+  "datei": "baum2_g.png",
+  "gross": "gross/baum2_g.png",
+  "breite": 90,
+  "hoehe": 106,
+  "fuss": [
+   45,
+   105
+  ]
+ },
+ {
+  "name": "baum3_k",
+  "datei": "baum3_k.png",
+  "gross": "gross/baum3_k.png",
+  "breite": 53,
+  "hoehe": 60,
+  "fuss": [
+   26,
+   59
+  ]
+ },
+ {
+  "name": "baum3_m",
+  "datei": "baum3_m.png",
+  "gross": "gross/baum3_m.png",
+  "breite": 74,
+  "hoehe": 84,
+  "fuss": [
+   37,
+   83
+  ]
+ },
+ {
+  "name": "baum3_g",
+  "datei": "baum3_g.png",
+  "gross": "gross/baum3_g.png",
+  "breite": 90,
+  "hoehe": 102,
+  "fuss": [
+   45,
+   101
+  ]
+ },
+ {
+  "name": "busch",
+  "datei": "busch.png",
+  "gross": "gross/busch.png",
+  "breite": 36,
+  "hoehe": 32,
+  "fuss": [
+   18,
+   31
+  ]
+ },
+ {
+  "name": "busch2",
+  "datei": "busch2.png",
+  "gross": "gross/busch2.png",
+  "breite": 38,
+  "hoehe": 29,
+  "fuss": [
+   19,
+   28
+  ]
+ },
+ {
+  "name": "fels1",
+  "datei": "fels1.png",
+  "gross": "gross/fels1.png",
+  "breite": 37,
+  "hoehe": 32,
+  "fuss": [
+   18,
+   31
+  ]
+ },
+ {
+  "name": "fels2",
+  "datei": "fels2.png",
+  "gross": "gross/fels2.png",
+  "breite": 36,
+  "hoehe": 21,
+  "fuss": [
+   18,
+   20
+  ]
+ },
+ {
+  "name": "stumpf",
+  "datei": "stumpf.png",
+  "gross": "gross/stumpf.png",
+  "breite": 34,
+  "hoehe": 22,
+  "fuss": [
+   17,
+   21
+  ]
+ },
+ {
+  "name": "schild",
+  "datei": "schild.png",
+  "gross": "gross/schild.png",
+  "breite": 26,
+  "hoehe": 36,
+  "fuss": [
+   13,
+   35
+  ]
+ },
+ {
+  "name": "bank",
+  "datei": "bank.png",
+  "gross": "gross/bank.png",
+  "breite": 46,
+  "hoehe": 32,
+  "fuss": [
+   23,
+   31
+  ]
+ },
+ {
+  "name": "steinlaterne",
+  "datei": "steinlaterne.png",
+  "gross": "gross/steinlaterne.png",
+  "breite": 30,
+  "hoehe": 33,
+  "fuss": [
+   15,
+   32
+  ]
+ },
+ {
+  "name": "laterne",
+  "datei": "laterne.png",
+  "gross": "gross/laterne.png",
+  "breite": 17,
+  "hoehe": 60,
+  "fuss": [
+   8,
+   59
+  ]
+ },
+ {
+  "name": "kiste",
+  "datei": "kiste.png",
+  "gross": "gross/kiste.png",
+  "breite": 36,
+  "hoehe": 29,
+  "fuss": [
+   18,
+   28
+  ]
+ },
+ {
+  "name": "post",
+  "datei": "post.png",
+  "gross": "gross/post.png",
+  "breite": 18,
+  "hoehe": 36,
+  "fuss": [
+   9,
+   35
+  ]
+ },
+ {
+  "name": "brunnen",
+  "datei": "brunnen.png",
+  "gross": "gross/brunnen.png",
+  "breite": 49,
+  "hoehe": 60,
+  "fuss": [
+   24,
+   59
+  ]
+ },
+ {
+  "name": "stand",
+  "datei": "stand.png",
+  "gross": "gross/stand.png",
+  "breite": 56,
+  "hoehe": 54,
+  "fuss": [
+   28,
+   53
+  ]
+ },
+ {
+  "name": "bambus",
+  "datei": "bambus.png",
+  "gross": "gross/bambus.png",
+  "breite": 38,
+  "hoehe": 60,
+  "fuss": [
+   19,
+   59
+  ]
+ },
+ {
+  "name": "ranken",
+  "datei": "ranken.png",
+  "gross": "gross/ranken.png",
+  "breite": 38,
+  "hoehe": 42,
+  "fuss": [
+   19,
+   41
+  ]
+ },
+ {
+  "name": "hoch",
+  "datei": "hoch.png",
+  "gross": "gross/hoch.png",
+  "breite": 40,
+  "hoehe": 35,
+  "fuss": [
+   20,
+   34
+  ]
+ },
+ {
+  "name": "blume1",
+  "datei": "blume1.png",
+  "gross": "gross/blume1.png",
+  "breite": 21,
+  "hoehe": 18,
+  "fuss": [
+   10,
+   17
+  ]
+ },
+ {
+  "name": "blume2",
+  "datei": "blume2.png",
+  "gross": "gross/blume2.png",
+  "breite": 24,
+  "hoehe": 18,
+  "fuss": [
+   12,
+   17
+  ]
+ },
+ {
+  "name": "blume3",
+  "datei": "blume3.png",
+  "gross": "gross/blume3.png",
+  "breite": 22,
+  "hoehe": 15,
+  "fuss": [
+   11,
+   14
+  ]
+ },
+ {
+  "name": "halme1",
+  "datei": "halme1.png",
+  "gross": "gross/halme1.png",
+  "breite": 26,
+  "hoehe": 9,
+  "fuss": [
+   13,
+   8
+  ]
+ },
+ {
+  "name": "halme2",
+  "datei": "halme2.png",
+  "gross": "gross/halme2.png",
+  "breite": 30,
+  "hoehe": 16,
+  "fuss": [
+   15,
+   15
+  ]
+ },
+ {
+  "name": "halme3",
+  "datei": "halme3.png",
+  "gross": "gross/halme3.png",
+  "breite": 28,
+  "hoehe": 15,
+  "fuss": [
+   14,
+   14
+  ]
+ },
+ {
+  "name": "steine",
+  "datei": "steine.png",
+  "gross": "gross/steine.png",
+  "breite": 24,
+  "hoehe": 9,
+  "fuss": [
+   12,
+   8
+  ]
+ },
+ {
+  "name": "banane_k",
+  "datei": "banane_k.png",
+  "gross": "gross/banane_k.png",
+  "breite": 52,
+  "hoehe": 60,
+  "fuss": [
+   26,
+   59
+  ]
+ },
+ {
+  "name": "banane_m",
+  "datei": "banane_m.png",
+  "gross": "gross/banane_m.png",
+  "breite": 76,
+  "hoehe": 88,
+  "fuss": [
+   38,
+   87
+  ]
+ },
+ {
+  "name": "banane_g",
+  "datei": "banane_g.png",
+  "gross": "gross/banane_g.png",
+  "breite": 94,
+  "hoehe": 109,
+  "fuss": [
+   47,
+   108
+  ]
+ },
+ {
+  "name": "urwald_k",
+  "datei": "urwald_k.png",
+  "gross": "gross/urwald_k.png",
+  "breite": 53,
+  "hoehe": 60,
+  "fuss": [
+   26,
+   59
+  ]
+ },
+ {
+  "name": "urwald_m",
+  "datei": "urwald_m.png",
+  "gross": "gross/urwald_m.png",
+  "breite": 76,
+  "hoehe": 87,
+  "fuss": [
+   38,
+   86
+  ]
+ },
+ {
+  "name": "urwald_g",
+  "datei": "urwald_g.png",
+  "gross": "gross/urwald_g.png",
+  "breite": 94,
+  "hoehe": 107,
+  "fuss": [
+   47,
+   106
+  ]
+ },
+ {
+  "name": "riesenblatt_k",
+  "datei": "riesenblatt_k.png",
+  "gross": "gross/riesenblatt_k.png",
+  "breite": 48,
+  "hoehe": 60,
+  "fuss": [
+   24,
+   59
+  ]
+ },
+ {
+  "name": "riesenblatt_m",
+  "datei": "riesenblatt_m.png",
+  "gross": "gross/riesenblatt_m.png",
+  "breite": 71,
+  "hoehe": 88,
+  "fuss": [
+   35,
+   87
+  ]
+ },
+ {
+  "name": "riesenblatt_g",
+  "datei": "riesenblatt_g.png",
+  "gross": "gross/riesenblatt_g.png",
+  "breite": 90,
+  "hoehe": 112,
+  "fuss": [
+   45,
+   111
+  ]
+ },
+ {
+  "name": "bluetenbaum_k",
+  "datei": "bluetenbaum_k.png",
+  "gross": "gross/bluetenbaum_k.png",
+  "breite": 49,
+  "hoehe": 60,
+  "fuss": [
+   24,
+   59
+  ]
+ },
+ {
+  "name": "bluetenbaum_m",
+  "datei": "bluetenbaum_m.png",
+  "gross": "gross/bluetenbaum_m.png",
+  "breite": 72,
+  "hoehe": 88,
+  "fuss": [
+   36,
+   87
+  ]
+ },
+ {
+  "name": "bluetenbaum_g",
+  "datei": "bluetenbaum_g.png",
+  "gross": "gross/bluetenbaum_g.png",
+  "breite": 91,
+  "hoehe": 112,
+  "fuss": [
+   45,
+   111
+  ]
+ },
+ {
+  "name": "monstera",
+  "datei": "monstera.png",
+  "gross": "gross/monstera.png",
+  "breite": 38,
+  "hoehe": 33,
+  "fuss": [
+   19,
+   32
+  ]
+ },
+ {
+  "name": "paradies",
+  "datei": "paradies.png",
+  "gross": "gross/paradies.png",
+  "breite": 28,
+  "hoehe": 29,
+  "fuss": [
+   14,
+   28
+  ]
+ },
+ {
+  "name": "orchidee",
+  "datei": "orchidee.png",
+  "gross": "gross/orchidee.png",
+  "breite": 26,
+  "hoehe": 24,
+  "fuss": [
+   13,
+   23
+  ]
+ },
+ {
+  "name": "farn",
+  "datei": "farn.png",
+  "gross": "gross/farn.png",
+  "breite": 27,
+  "hoehe": 20,
+  "fuss": [
+   13,
+   19
+  ]
+ },
+ {
+  "name": "kokos",
+  "datei": "kokos.png",
+  "gross": "gross/kokos.png",
+  "breite": 16,
+  "hoehe": 14,
+  "fuss": [
+   8,
+   13
+  ]
+ }
+]

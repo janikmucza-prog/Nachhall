@@ -1,0 +1,46 @@
+{
+ "gras": {
+  "datei": "roh/dschungel_mitte.png",
+  "groesse": 192,
+  "ruhe": 0.42,
+  "farben": 28,
+  "ton": [
+   88,
+   150,
+   58
+  ]
+ },
+ "gras2": {
+  "datei": "roh/wiese2_3.png",
+  "groesse": 144,
+  "ruhe": 0.38,
+  "farben": 24,
+  "ton": [
+   66,
+   138,
+   68
+  ]
+ },
+ "weg": {
+  "datei": "roh/urpfad_mitte.png",
+  "groesse": 192,
+  "ruhe": 0.7,
+  "farben": 32,
+  "ton": [
+   176,
+   126,
+   84
+  ]
+ },
+ "platz": {
+  "datei": "roh/pflaster_2.png",
+  "groesse": 192,
+  "ruhe": 0.75,
+  "farben": 32,
+  "ton": [
+   172,
+   166,
+   144
+  ]
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "rasthaus": {
+  "datei": "roh/rasthaus_1.png",
+  "farben": 72,
+  "loch": false
+ },
+ "kraemer": {
+  "datei": "roh/kraemer_3.png",
+  "farben": 72,
+  "loch": false
+ },
+ "haus": {
+  "datei": "roh/haus_2.png",
+  "farben": 72,
+  "loch": false
+ },
+ "halle_flut": {
+  "datei": "roh/halle_flut_12.png",
+  "farben": 72,
+  "loch": false
+ }
+}

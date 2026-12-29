@@ -1,0 +1,326 @@
+{
+ "baum2_k": {
+  "stueck": "baum2",
+  "datei": "roh/baum2_1.png",
+  "farben": 36,
+  "ziel": [
+   56,
+   60
+  ]
+ },
+ "baum2_m": {
+  "stueck": "baum2",
+  "datei": "roh/baum2_1.png",
+  "farben": 36,
+  "ziel": [
+   74,
+   88
+  ]
+ },
+ "baum2_g": {
+  "stueck": "baum2",
+  "datei": "roh/baum2_1.png",
+  "farben": 36,
+  "ziel": [
+   90,
+   112
+  ]
+ },
+ "baum3_k": {
+  "stueck": "baum3",
+  "datei": "roh/baum3_1.png",
+  "farben": 36,
+  "ziel": [
+   56,
+   60
+  ],
+  "ton": [
+   0.85,
+   0.95,
+   0.9
+  ]
+ },
+ "baum3_m": {
+  "stueck": "baum3",
+  "datei": "roh/baum3_1.png",
+  "farben": 36,
+  "ziel": [
+   74,
+   88
+  ],
+  "ton": [
+   0.85,
+   0.95,
+   0.9
+  ]
+ },
+ "baum3_g": {
+  "stueck": "baum3",
+  "datei": "roh/baum3_1.png",
+  "farben": 36,
+  "ziel": [
+   90,
+   112
+  ],
+  "ton": [
+   0.85,
+   0.95,
+   0.9
+  ]
+ },
+ "busch": {
+  "datei": "roh/busch_2.png",
+  "farben": 24
+ },
+ "busch2": {
+  "datei": "roh/busch2_2.png",
+  "farben": 24
+ },
+ "fels1": {
+  "datei": "roh/fels1_12.png",
+  "farben": 24
+ },
+ "fels2": {
+  "datei": "roh/fels2_12.png",
+  "farben": 24
+ },
+ "stumpf": {
+  "datei": "roh/stumpf_1.png",
+  "farben": 28
+ },
+ "schild": {
+  "datei": "roh/schild_2.png",
+  "farben": 24
+ },
+ "bank": {
+  "datei": "roh/bank_2.png",
+  "farben": 24
+ },
+ "steinlaterne": {
+  "datei": "roh/steinlaterne_2.png",
+  "farben": 28
+ },
+ "laterne": {
+  "datei": "roh/laterne_1.png",
+  "farben": 28
+ },
+ "kiste": {
+  "datei": "roh/kiste_1.png",
+  "farben": 32
+ },
+ "post": {
+  "datei": "roh/post_1.png",
+  "farben": 16
+ },
+ "brunnen": {
+  "datei": "roh/brunnen_2.png",
+  "farben": 36
+ },
+ "stand": {
+  "datei": "roh/stand_2.png",
+  "farben": 40
+ },
+ "bambus": {
+  "datei": "roh/bambus_1.png",
+  "farben": 24
+ },
+ "ranken": {
+  "datei": "roh/ranken_2.png",
+  "farben": 28
+ },
+ "hoch": {
+  "datei": "roh/hoch_2.png",
+  "farben": 24,
+  "ton": [
+   1.25,
+   1.32,
+   1.15
+  ]
+ },
+ "blume1": {
+  "datei": "roh/blume1_2.png",
+  "farben": 16
+ },
+ "blume2": {
+  "datei": "roh/blume2_1.png",
+  "farben": 16
+ },
+ "blume3": {
+  "datei": "roh/blume3_1.png",
+  "farben": 16
+ },
+ "halme1": {
+  "datei": "roh/halme1_4.png",
+  "farben": 16,
+  "ton": [
+   1.1,
+   1.0,
+   1.0
+  ]
+ },
+ "halme2": {
+  "datei": "roh/halme2_2.png",
+  "farben": 16,
+  "ton": [
+   1.12,
+   1.02,
+   0.95
+  ]
+ },
+ "halme3": {
+  "datei": "roh/halme3_2.png",
+  "farben": 16,
+  "ton": [
+   1.12,
+   1.02,
+   0.95
+  ]
+ },
+ "steine": {
+  "datei": "roh/steine_2.png",
+  "farben": 16
+ },
+ "banane_k": {
+  "stueck": "banane",
+  "datei": "roh/banane_1.png",
+  "farben": 40,
+  "ziel": [
+   56,
+   60
+  ]
+ },
+ "banane_m": {
+  "stueck": "banane",
+  "datei": "roh/banane_1.png",
+  "farben": 40,
+  "ziel": [
+   76,
+   88
+  ]
+ },
+ "banane_g": {
+  "stueck": "banane",
+  "datei": "roh/banane_1.png",
+  "farben": 40,
+  "ziel": [
+   94,
+   112
+  ]
+ },
+ "urwald_k": {
+  "stueck": "urwald",
+  "datei": "roh/urwald_3.png",
+  "farben": 40,
+  "ziel": [
+   56,
+   60
+  ],
+  "ton": [
+   1.15,
+   1.25,
+   1.05
+  ]
+ },
+ "urwald_m": {
+  "stueck": "urwald",
+  "datei": "roh/urwald_3.png",
+  "farben": 40,
+  "ziel": [
+   76,
+   88
+  ],
+  "ton": [
+   1.15,
+   1.25,
+   1.05
+  ]
+ },
+ "urwald_g": {
+  "stueck": "urwald",
+  "datei": "roh/urwald_3.png",
+  "farben": 40,
+  "ziel": [
+   94,
+   112
+  ],
+  "ton": [
+   1.15,
+   1.25,
+   1.05
+  ]
+ },
+ "riesenblatt_k": {
+  "stueck": "riesenblatt",
+  "datei": "roh/riesenblatt_3.png",
+  "farben": 40,
+  "ziel": [
+   56,
+   60
+  ]
+ },
+ "riesenblatt_m": {
+  "stueck": "riesenblatt",
+  "datei": "roh/riesenblatt_3.png",
+  "farben": 40,
+  "ziel": [
+   76,
+   88
+  ]
+ },
+ "riesenblatt_g": {
+  "stueck": "riesenblatt",
+  "datei": "roh/riesenblatt_3.png",
+  "farben": 40,
+  "ziel": [
+   94,
+   112
+  ]
+ },
+ "bluetenbaum_k": {
+  "stueck": "bluetenbaum",
+  "datei": "roh/bluetenbaum_2.png",
+  "farben": 40,
+  "ziel": [
+   56,
+   60
+  ]
+ },
+ "bluetenbaum_m": {
+  "stueck": "bluetenbaum",
+  "datei": "roh/bluetenbaum_2.png",
+  "farben": 40,
+  "ziel": [
+   76,
+   88
+  ]
+ },
+ "bluetenbaum_g": {
+  "stueck": "bluetenbaum",
+  "datei": "roh/bluetenbaum_2.png",
+  "farben": 40,
+  "ziel": [
+   94,
+   112
+  ]
+ },
+ "monstera": {
+  "datei": "roh/monstera_2.png",
+  "farben": 24
+ },
+ "paradies": {
+  "datei": "roh/paradies_3.png",
+  "farben": 24
+ },
+ "orchidee": {
+  "datei": "roh/orchidee_2.png",
+  "farben": 24
+ },
+ "farn": {
+  "datei": "roh/farn_3.png",
+  "farben": 24
+ },
+ "kokos": {
+  "datei": "roh/kokos_1.png",
+  "farben": 24
+ }
+}

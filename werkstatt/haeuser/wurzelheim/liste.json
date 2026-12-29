@@ -1,0 +1,79 @@
+[
+ {
+  "name": "haus_spieler",
+  "datei": "haus_spieler.png",
+  "gross": "gross/haus_spieler.png",
+  "breite": 173,
+  "hoehe": 156,
+  "fuss": [
+   86,
+   155
+  ]
+ },
+ {
+  "name": "haus_bo",
+  "datei": "haus_bo.png",
+  "gross": "gross/haus_bo.png",
+  "breite": 211,
+  "hoehe": 154,
+  "fuss": [
+   105,
+   153
+  ]
+ },
+ {
+  "name": "halle_kraft",
+  "datei": "halle_kraft.png",
+  "gross": "gross/halle_kraft.png",
+  "breite": 248,
+  "hoehe": 146,
+  "fuss": [
+   124,
+   145
+  ]
+ },
+ {
+  "name": "huette_kokos",
+  "datei": "huette_kokos.png",
+  "gross": "gross/huette_kokos.png",
+  "breite": 174,
+  "hoehe": 112,
+  "fuss": [
+   87,
+   111
+  ]
+ },
+ {
+  "name": "huette_stamm",
+  "datei": "huette_stamm.png",
+  "gross": "gross/huette_stamm.png",
+  "breite": 184,
+  "hoehe": 106,
+  "fuss": [
+   92,
+   105
+  ]
+ },
+ {
+  "name": "zelt",
+  "datei": "zelt.png",
+  "gross": "gross/zelt.png",
+  "breite": 145,
+  "hoehe": 160,
+  "fuss": [
+   72,
+   159
+  ]
+ },
+ {
+  "name": "riesenbaum",
+  "datei": "riesenbaum.png",
+  "gross": "gross/riesenbaum.png",
+  "breite": 236,
+  "hoehe": 251,
+  "fuss": [
+   118,
+   250
+  ]
+ }
+]

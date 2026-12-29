@@ -1,0 +1,62 @@
+{
+ "arten": {
+  "haus": {
+   "vorlage": [
+    "kuppel",
+    "stein"
+   ],
+   "vor": "The two pictures only show the art style of a video game: detailed pixel art, thin dark outline, soft shading with light from the upper left, straight front view, round golden glowing portholes, small arched doors. Do not copy their shapes. In this art style draw one completely different building with its own shape: ",
+   "nach": " It stands firmly and flat on the ground, the bottom edge is one straight horizontal line. Exactly one door: a big arched wooden door in the middle at the bottom, completely free and clearly visible, with a flat stone doorstep. Exact straight front view, no perspective. Colors of a jungle river harbor: light bamboo yellow, banana leaf green, turquoise. Only this one building, whole building in frame with a margin, plain pure white background, no ground, no shadow, no people, no text, no letters."
+  }
+ },
+ "stuecke": {
+  "rasthaus": {
+   "art": "haus",
+   "malen": [
+    960,
+    832
+   ],
+   "ziel": [
+    184,
+    156
+   ],
+   "text": "a friendly inn built from thick yellow bamboo canes, a wide roof made of big red tropical flower petals, a small red heart shaped sign above the door, two paper lanterns left and right, round lit windows, a hammock at the side. Wide building, wider than tall."
+  },
+  "kraemer": {
+   "art": "haus",
+   "malen": [
+    960,
+    832
+   ],
+   "ziel": [
+    184,
+    156
+   ],
+   "text": "a small shop built from bamboo and boat planks, bright blue striped cloth roof like a sail, open display windows left and right full of fruit, pots and fishing rods, a basket and a small barrel in front, colorful flag chain. Wide building, wider than tall."
+  },
+  "haus": {
+   "art": "haus",
+   "malen": [
+    960,
+    832
+   ],
+   "ziel": [
+    184,
+    156
+   ],
+   "text": "a cozy round bamboo hut with a big domed roof of overlapping banana leaves, many hanging green lianas with orange blossoms from the roof edge, two round lit windows, a small fishing net on the wall. Wide building, wider than tall."
+  },
+  "halle_flut": {
+   "art": "haus",
+   "malen": [
+    960,
+    832
+   ],
+   "ziel": [
+    184,
+    160
+   ],
+   "text": "a festive water hall in a jungle: walls of light stone and bamboo, a wide roof of overlapping deep blue and turquoise fish scale shingles, the roof ridge curls up at both ends like small waves, green lianas hanging from the roof edge, a wooden water wheel at the left side, a big round emblem of a blue water drop above the double door, tall round windows with golden light. No snow, nothing white on the roof. Wide building, wider than tall."
+  }
+ }
+}

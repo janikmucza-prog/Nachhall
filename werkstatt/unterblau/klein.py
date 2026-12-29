@@ -4,18 +4,21 @@ import numpy as np
 from PIL import Image
 from scipy import ndimage as nd
 H=os.environ.get('ORDNER',os.path.dirname(os.path.abspath(__file__)));ST=json.load(open(f'{H}/stuecke.json'))['stuecke'];W=json.load(open(f'{H}/wahl.json'))
-def frei(p,loecher=True,unten=None,schein=False,ab=70):
+def frei(p,loecher=True,unten=None,schein=False,ab=70,dicht=0):
     a=np.array(Image.open(p).convert('RGB')).astype(float)
     if unten: a[unten:]=a[2,2]                                            # Bodenbrett abschneiden
     if schein: a[(a[...,1]>205)&(a[...,2]>205)]=a[2,2]                     # heller Schein zwischen den Teilen weg
     hell=a.min(-1)>228;bunt=a.max(-1)-a.min(-1)<16
     weiss=hell&bunt;F,n=nd.label(weiss);rand=set(np.unique(np.r_[F[0],F[-1],F[:,0],F[:,-1]]))-{0};grund=np.isin(F,list(rand))
+    if dicht:                                                             # heller Rand am Bild: Luecken im Umriss nicht durchlassen
+        eng=nd.binary_erosion(weiss,iterations=dicht,border_value=1);F2,_=nd.label(eng);r2=set(np.unique(np.r_[F2[0],F2[-1],F2[:,0],F2[:,-1]]))-{0};grund=nd.binary_dilation(np.isin(F2,list(r2)),iterations=dicht)&weiss
     ton=np.median(a[grund],0);innen,k=nd.label((np.abs(a-ton).max(-1)<7)&~grund)      # eingeschlossene Stellen in genau der Grundfarbe sind Loecher
     for i,s in enumerate(nd.find_objects(innen)):
         g=innen[s]==i+1
         if loecher is not False and (loecher is True or any(innen[y,x]==i+1 for x,y in loecher)) and g.sum()>ab and a[s][g].std(0).max()<3: grund[s]|=nd.binary_dilation(g)
     schatten=(a.min(-1)>196)&(a.max(-1)-a.min(-1)<30)                     # blasser Bodenschatten haengt am Grund
     G,n=nd.label(schatten|grund);u=set(np.unique(G[grund]))-{0};S=np.isin(G,list(u));S=nd.binary_opening(S,iterations=3)|grund
+    if dicht: S=grund
     m=~S;m=nd.binary_opening(m,iterations=1);L,n=nd.label(m);g=nd.sum(m,L,range(1,n+1));m=np.isin(L,[i+1 for i,q in enumerate(g) if q>g.max()*.004])
     return a,m
 def wenige(c,al,n):  # wenige Farben, seltene kraeftige Toene zaehlen mit, sonst werden lila Korallen grau
@@ -41,7 +44,7 @@ def klein(a,m,ziel,farben):
 if __name__=='__main__':
     os.makedirs(f'{H}/gross',exist_ok=True);liste=[]
     for n,w in W.items():
-        k=ST[w.get('stueck',n)];ziel=w.get('ziel',k['ziel']);a,m=frei(f'{H}/{w["datei"]}',w.get('loch',True),w.get('unten'),w.get('schein'),w.get('ab',70));a=a*np.array(w.get('ton',[1,1,1]));o=klein(a.clip(0,255),m,ziel,w.get('farben',56));Image.fromarray(o).save(f'{H}/{n}.png')
+        k=ST[w.get('stueck',n)];ziel=w.get('ziel',k['ziel']);a,m=frei(f'{H}/{w["datei"]}',w.get('loch',True),w.get('unten'),w.get('schein'),w.get('ab',70),w.get('dicht',0));a=a*np.array(w.get('ton',[1,1,1]));o=klein(a.clip(0,255),m,ziel,w.get('farben',56));Image.fromarray(o).save(f'{H}/{n}.png')
         g=np.dstack([a.astype(np.uint8),(m*255).astype(np.uint8)]);ys,xs=np.where(m);Image.fromarray(g[ys.min():ys.max()+1,xs.min():xs.max()+1]).save(f'{H}/gross/{n}.png')
         h,b=o.shape[:2];tuer=w.get('tuer');x=round((tuer-xs.min())/(xs.max()+1-xs.min())*(b-2)+1) if tuer else b//2
         liste.append(dict(name=n,datei=n+'.png',gross=f'gross/{n}.png',breite=b,hoehe=h,fuss=[x,h-1]));print(n,b,h,x)

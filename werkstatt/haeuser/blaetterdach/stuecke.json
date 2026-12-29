@@ -1,0 +1,62 @@
+{
+ "arten": {
+  "haus": {
+   "vorlage": [
+    "kuppel",
+    "stein"
+   ],
+   "vor": "The two pictures only show the art style of a video game: detailed pixel art, thin dark outline, soft shading with light from the upper left, straight front view, round golden glowing portholes, small arched doors. Do not copy their shapes. In this art style draw one completely different building with its own shape: ",
+   "nach": " It stands firmly and flat on the ground, the bottom edge is one straight horizontal line. Exactly one door: a big arched wooden door in the middle at the bottom, completely free and clearly visible, with a flat stone doorstep. Exact straight front view, no perspective. Colors of a village in the tree tops: many shades of leaf green, warm brown branches, honey yellow light. Only this one building, whole building in frame with a margin, plain pure white background, no ground, no shadow, no people, no text, no letters."
+  }
+ },
+ "stuecke": {
+  "haus_b": {
+   "art": "haus",
+   "malen": [
+    960,
+    832
+   ],
+   "ziel": [
+    184,
+    158
+   ],
+   "text": "a round tree house like a big nest woven from branches with a pointed roof of giant green leaves, a small round balcony window, two round lit windows, tiny lanterns, a bird feeder at the side. Wide building, wider than tall."
+  },
+  "haus_b2": {
+   "art": "haus",
+   "malen": [
+    960,
+    832
+   ],
+   "ziel": [
+    184,
+    158
+   ],
+   "text": "a tree house built around a thick branch: light wooden planks, a crooked double roof of brown bark shingles with leaves growing on it, a small brass telescope sticking out of a roof window, a rope ladder rolled up at the side, two lit windows. Wide building, wider than tall."
+  },
+  "rasthaus_b": {
+   "art": "haus",
+   "malen": [
+    960,
+    832
+   ],
+   "ziel": [
+    184,
+    158
+   ],
+   "text": "a friendly inn as a tree house: three big brown nut shells side by side joined together, the middle one is the biggest, roofs of red autumn leaves, a small red heart shaped sign above the door, round lit windows, lanterns. Wide building, wider than tall."
+  },
+  "halle1": {
+   "art": "haus",
+   "malen": [
+    1152,
+    832
+   ],
+   "ziel": [
+    280,
+    196
+   ],
+   "text": "a magnificent hall in the tree tops: a mighty wide building whose roof is made of one gigantic folded green leaf with clear leaf veins and golden edge, walls of living braided branches, tall pointed windows glowing gold, a big round golden emblem of a leaf above the large double door, two hanging lanterns, white blossoms. Very wide building, clearly wider than tall."
+  }
+ }
+}

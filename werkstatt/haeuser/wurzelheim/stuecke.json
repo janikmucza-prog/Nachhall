@@ -1,0 +1,105 @@
+{
+ "arten": {
+  "haus": {
+   "vorlage": [
+    "kuppel",
+    "stein"
+   ],
+   "vor": "The two pictures only show the art style of a video game: detailed pixel art, thin dark outline, soft shading with light from the upper left, straight front view, round golden glowing portholes, small arched doors. Do not copy their shapes. In this art style draw one completely different building with its own shape: ",
+   "nach": " It stands firmly and flat on the ground, the bottom edge is one straight horizontal line. Exactly one door: a big arched wooden door in the middle at the bottom, completely free and clearly visible, with a flat stone doorstep. Exact straight front view, no perspective. Warm friendly tropical jungle village colors: golden palm straw, juicy banana leaf green, brown roots, blossoms in orange and pink. Only this one building, whole building in frame with a margin, plain pure white background, no ground, no shadow, no people, no text, no letters."
+  },
+  "baum": {
+   "vorlage": [
+    "muster"
+   ],
+   "vor": "The picture only shows the art style of a video game: detailed pixel art, thin dark outline, soft shading with light from the upper left, saturated friendly colors. Do not copy its content. In this art style draw one single object from a sunny lush green jungle forest: ",
+   "nach": " Fresh saturated colors: juicy leaf green, warm brown. Straight front view, the whole object in frame with a margin, plain pure white background, no ground, no grass, no water, no shadow, no people, no face, no text, no letters."
+  }
+ },
+ "stuecke": {
+  "haus_spieler": {
+   "art": "haus",
+   "malen": [
+    960,
+    832
+   ],
+   "ziel": [
+    184,
+    156
+   ],
+   "text": "a cozy family home in the jungle, grown into a giant wide hollow tree stump, brown bark walls, thick rounded roof of golden palm straw with a layer of big green palm leaves on top, a small round window under the roof, two round lit windows left and right of the door, hanging lianas with orange blossoms, thick roots spreading at both feet. Wide building, wider than tall."
+  },
+  "haus_bo": {
+   "art": "haus",
+   "malen": [
+    1024,
+    768
+   ],
+   "ziel": [
+    216,
+    154
+   ],
+   "text": "a wide cheerful jungle house woven from thick living roots and bamboo, roof of layered huge green banana leaves, a crooked little chimney from bamboo, four round lit windows, pink hibiscus blossoms at the wall, hanging lianas. Wide building, clearly wider than tall."
+  },
+  "halle_kraft": {
+   "art": "haus",
+   "malen": [
+    1152,
+    768
+   ],
+   "ziel": [
+    248,
+    160
+   ],
+   "text": "a festive jungle hall: a mighty wide building made of huge interwoven tree roots forming arches, roof of golden palm straw covered by giant monstera leaves, a big carved round wooden sun flower emblem above the large double door, tall round windows glowing gold, two torches with warm light, orchids and lianas. Very wide building, clearly wider than tall."
+  },
+  "huette_stamm": {
+   "art": "haus",
+   "malen": [
+    1024,
+    640
+   ],
+   "ziel": [
+    184,
+    112
+   ],
+   "text": "a very low wide small cottage made from one giant hollow jungle log lying on its side, bark walls, on top moss, ferns, monstera leaves and red bromeliads, the round log ends visible at the left and right, two round lit windows, lianas hanging down. Very wide and low, twice as wide as tall."
+  },
+  "zelt": {
+   "art": "haus",
+   "malen": [
+    960,
+    832
+   ],
+   "ziel": [
+    184,
+    160
+   ],
+   "text": "a cheerful round fair tent, cloth with wide stripes in tomato red and cream white, scalloped edge, a chain of small colorful lights, a little green flag at the tip, instead of a wooden door an open dark entrance with cloth held aside in the middle at the bottom."
+  },
+  "riesenbaum": {
+   "art": "baum",
+   "malen": [
+    960,
+    1024
+   ],
+   "ziel": [
+    236,
+    256
+   ],
+   "text": "one gigantic ancient friendly jungle tree, the heart of a jungle village: wide layered crown of tropical leaves in juicy green, many long hanging lianas, big pink and orange blossoms, mighty thick brown trunk woven from many air roots, huge buttress roots spreading wide at the bottom, a small round golden glowing opening in the middle of the trunk near the ground, little lanterns hanging in the crown, bromeliads on the trunk."
+  },
+  "huette_kokos": {
+   "art": "haus",
+   "malen": [
+    960,
+    640
+   ],
+   "ziel": [
+    184,
+    112
+   ],
+   "text": "a very low wide small jungle hut made from one giant half coconut shell lying with the open side down, brown hairy shell as the dome roof, a rim of white coconut flesh above the low bamboo wall, two round lit windows, big palm leaves left and right. Very wide and low, twice as wide as tall."
+  }
+ }
+}

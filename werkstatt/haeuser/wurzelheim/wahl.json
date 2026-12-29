@@ -1,0 +1,35 @@
+{
+ "haus_spieler": {
+  "datei": "roh/haus_spieler_23.png",
+  "farben": 80,
+  "loch": false
+ },
+ "haus_bo": {
+  "datei": "roh/haus_bo_21.png",
+  "farben": 80,
+  "loch": false
+ },
+ "halle_kraft": {
+  "datei": "roh/halle_kraft_23.png",
+  "farben": 80
+ },
+ "huette_kokos": {
+  "datei": "roh/huette_kokos_21.png",
+  "farben": 80,
+  "loch": false
+ },
+ "huette_stamm": {
+  "datei": "roh/huette_stamm_23.png",
+  "farben": 80,
+  "loch": false
+ },
+ "zelt": {
+  "datei": "roh/zelt_3.png",
+  "farben": 80,
+  "loch": false
+ },
+ "riesenbaum": {
+  "datei": "roh/riesenbaum_21.png",
+  "farben": 80
+ }
+}

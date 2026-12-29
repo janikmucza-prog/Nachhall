@@ -1,0 +1,46 @@
+[
+ {
+  "name": "rasthaus",
+  "datei": "rasthaus.png",
+  "gross": "gross/rasthaus.png",
+  "breite": 184,
+  "hoehe": 148,
+  "fuss": [
+   92,
+   147
+  ]
+ },
+ {
+  "name": "kraemer",
+  "datei": "kraemer.png",
+  "gross": "gross/kraemer.png",
+  "breite": 184,
+  "hoehe": 130,
+  "fuss": [
+   92,
+   129
+  ]
+ },
+ {
+  "name": "haus",
+  "datei": "haus.png",
+  "gross": "gross/haus.png",
+  "breite": 184,
+  "hoehe": 152,
+  "fuss": [
+   92,
+   151
+  ]
+ },
+ {
+  "name": "halle_flut",
+  "datei": "halle_flut.png",
+  "gross": "gross/halle_flut.png",
+  "breite": 184,
+  "hoehe": 149,
+  "fuss": [
+   92,
+   148
+  ]
+ }
+]
