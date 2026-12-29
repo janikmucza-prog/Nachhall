@@ -229,5 +229,55 @@
    76
   ],
   "stueck": "o_lachstein"
+ },
+ "o_ernststein": {
+  "datei": "roh/o_ernststein_2.png",
+  "farben": 36,
+  "loch": true,
+  "ab": 20,
+  "ziel": [
+   104,
+   76
+  ]
+ },
+ "o_bienen": {
+  "datei": "roh/o_bienen_2.png",
+  "farben": 30,
+  "loch": true,
+  "ab": 25,
+  "ziel": [
+   92,
+   56
+  ]
+ },
+ "o_ruine": {
+  "datei": "roh/o_ruine_2.png",
+  "farben": 30,
+  "loch": true,
+  "ab": 25,
+  "ziel": [
+   128,
+   104
+  ]
+ },
+ "o_schutzfels": {
+  "datei": "roh/o_schutzfels_2.png",
+  "farben": 30,
+  "loch": false,
+  "ab": 25,
+  "ziel": [
+   58,
+   50
+  ]
+ },
+ "o_baender": {
+  "datei": "roh/o_baender_1.png",
+  "farben": 30,
+  "loch": true,
+  "ab": 25,
+  "ziel": [
+   62,
+   84
+  ]
  }
 }

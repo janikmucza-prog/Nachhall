@@ -25,6 +25,13 @@
    ],
    "vor": "The picture only shows the art style: detailed hand made pixel art with rich shading. Do not copy its content. In this art style draw a ground texture for a top-down adventure game, camera looks exactly straight down. ",
    "nach": " The texture fills the whole picture evenly from edge to edge, same density everywhere, no border, no vignette, no objects, no plants larger than a few centimeters, no text."
+  },
+  "gleich": {
+   "vorlage": [
+    "lach"
+   ],
+   "vor": "",
+   "nach": " Plain pure white background, no text."
   }
  },
  "stuecke": {
@@ -303,6 +310,66 @@
     164
    ],
    "text": "one big perfectly round stone disc seen exactly straight from above like a floor mosaic, honey and grey stones in rings, a big simple spiral in the middle, an outer bronze ring with small notches like a gear."
+  },
+  "o_ernststein": {
+   "art": "gleich",
+   "malen": [
+    832,
+    576
+   ],
+   "ziel": [
+    104,
+    76
+   ],
+   "text": "Keep this picture exactly the same: same rock, same outline, same plants, same colors, same size and position. Change only the carved face: the eyes are now two simple straight horizontal closed lines, and the mouth is one short simple straight line, calm and serious. No smile, no open mouth, no eyebrows."
+  },
+  "o_bienen": {
+   "art": "ding",
+   "malen": [
+    832,
+    512
+   ],
+   "ziel": [
+    84,
+    52
+   ],
+   "text": "three round woven straw bee hives standing on a low wooden bench, a few tiny bees and wild flowers around. Honey brown stone and warm wood, straight front view, flat bottom."
+  },
+  "o_ruine": {
+   "art": "ding",
+   "malen": [
+    832,
+    576
+   ],
+   "ziel": [
+    120,
+    86
+   ],
+   "text": "a small ruined stone hut without roof, half broken walls overgrown with moss and orange ivy, an empty round window, a little tree growing inside. Honey brown stone and warm wood, straight front view, flat bottom."
+  },
+  "o_schutzfels": {
+   "art": "ding",
+   "malen": [
+    832,
+    768
+   ],
+   "ziel": [
+    58,
+    56
+   ],
+   "text": "a big rounded rock that leans over like a small roof, with a dry dark hollow below it as a shelter from the wind, a small lantern and a woolen blanket inside the hollow. Honey brown stone and warm wood, straight front view, flat bottom."
+  },
+  "o_baender": {
+   "art": "ding",
+   "malen": [
+    448,
+    832
+   ],
+   "ziel": [
+    40,
+    80
+   ],
+   "text": "a slanted old wooden post with seven long colorful cloth ribbons that all blow strongly to the right in the wind. Honey brown stone and warm wood, straight front view, flat bottom."
   }
  }
 }

@@ -4,3 +4,5 @@
 * Wolkenmeer, Felskante, Treppen, Geländekanten, Schneekappen, Bambus und Fahnen werden gerechnet, alles andere ist gemalt.
 * Geländekanten sind nur gezeichnet, das Raster bleibt dort begehbar. Wolkenschafe gehören erst nach der Aufgabe „Die Wolkenherde“ auf die Karte.
 * `orte/`: Dinge einzelner Karten (`o_*`), eigene `wahl.json`. Nach `klein.py` dort `spiegel.py` laufen lassen, das dreht den Spiegel schräg. `stege`: Holzstege in Feldern (x0, y0, x1, y1). `nebel`: Stärke der Nebelbänke.
+* `wind`: schräge Halme, Böen und Blätter, Felsen (`^`) werden zu Schutzhöhlen. `platz_alt`: Moos, Risse und ausgetretene Spuren (Felder x0, y0, x1, y1) auf dem Platz.
+* `o_ernststein` ist der ernste Zustand des lachenden Steins (`o_lachstein`), gleiche Breite und gleicher Fußpunkt.

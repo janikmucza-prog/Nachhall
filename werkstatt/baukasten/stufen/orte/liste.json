@@ -251,5 +251,60 @@
    52,
    67
   ]
+ },
+ {
+  "name": "o_ernststein",
+  "datei": "o_ernststein.png",
+  "gross": "gross/o_ernststein.png",
+  "breite": 104,
+  "hoehe": 69,
+  "fuss": [
+   52,
+   68
+  ]
+ },
+ {
+  "name": "o_bienen",
+  "datei": "o_bienen.png",
+  "gross": "gross/o_bienen.png",
+  "breite": 92,
+  "hoehe": 42,
+  "fuss": [
+   46,
+   41
+  ]
+ },
+ {
+  "name": "o_ruine",
+  "datei": "o_ruine.png",
+  "gross": "gross/o_ruine.png",
+  "breite": 128,
+  "hoehe": 104,
+  "fuss": [
+   64,
+   103
+  ]
+ },
+ {
+  "name": "o_schutzfels",
+  "datei": "o_schutzfels.png",
+  "gross": "gross/o_schutzfels.png",
+  "breite": 58,
+  "hoehe": 50,
+  "fuss": [
+   29,
+   49
+  ]
+ },
+ {
+  "name": "o_baender",
+  "datei": "o_baender.png",
+  "gross": "gross/o_baender.png",
+  "breite": 57,
+  "hoehe": 84,
+  "fuss": [
+   28,
+   83
+  ]
  }
 ]

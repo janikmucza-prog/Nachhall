@@ -34,6 +34,17 @@ wolke=feld('~B',10,.5);fels=feld('#',9,.3);land=~wolke
 platz=feld(':w',9,.25);weg=feld('=',8,.22)|(feld('=:w',9,.25)&platz)
 sp,sw=kachel('platz'),kachel('weg');sp*=np.array([214,190,146.])/sp.mean((0,1));sw*=np.array([222,200,152.])/sw.mean((0,1))
 stein=weg|platz;s=nd.gaussian_filter(stein.astype(float),4);B*=(1-.3*s*(1-stein))[...,None];B[platz]=sp[platz];wg=weg&~platz;B[wg]=sw[wg]
+if K_.get('platz_alt'):
+    he=B.mean(-1);fu=(he<nd.uniform_filter(he,15)*.9)&platz;mo=np.clip((rausch(70,121)-.44)*4,0,1)*(.6+.8*rausch(8,122));q_=(fu*mo).clip(0,1)[...,None]*.85;B=B*(1-q_)+np.array([112,140,58])*q_
+    q_=(platz*np.clip((rausch(42,123)-.68)*5,0,1)*(rausch(4,124)>.42))[...,None]*.7;B=B*(1-q_)+np.array([132,158,66])*q_*(.85+.3*rausch(5,125)[...,None])          # Moospolster
+    B*=np.where(platz[...,None],(.86+.28*rausch(26,126))[...,None],1)
+    for a_,b_,c_,d_ in K_['platz_alt']:                                      # ausgetretene Spuren
+        for s_ in np.linspace(0,1,int(np.hypot(c_-a_,d_-b_)*2.2)): X,Y=a_+(c_-a_)*s_,b_+(d_-b_)*s_;q_=np.clip(1-np.hypot((x-X*32)/20,(y-Y*32)/11),0,1)[...,None]*.24*platz[...,None];B=B*(1-q_)+np.array([240,220,176])*q_
+    rp=np.random.RandomState(13);ri=Image.new('L',(W,HH));dr=ImageDraw.Draw(ri);py_,px_=np.where(platz)
+    for _ in range(26):
+        k_=rp.randint(len(px_));X,Y=float(px_[k_]),float(py_[k_]);wi=rp.uniform(0,6.28)
+        for _ in range(rp.randint(3,7)): X2,Y2=X+np.cos(wi)*7,Y+np.sin(wi)*5;dr.line((X,Y,X2,Y2),fill=255);X,Y=X2,Y2;wi+=rp.uniform(-.9,.9)
+    ri=(np.array(ri)>0)&platz;B[ri]*=.58;B[np.roll(ri,1,0)&~ri&platz]*=1.12
 kn=stein&~nd.binary_erosion(stein,iterations=2);B[kn]*=.8
 # Treppen: ueberall wo der Weg senkrecht laeuft
 tr=np.array([[Z[j][i]=='=' and not (i and Z[j][i-1] in '=:w' or i<w-1 and Z[j][i+1] in '=:w') for i in range(w)] for j in range(h)]);T=np.kron(tr,np.ones((32,32),bool))&wg
@@ -70,7 +81,7 @@ du=wolke&(ab>ti)&(ab<ti+12);B[du]=B[du]*.8+np.array([110,130,180])*.2
 gk=land&~nd.binary_erosion(land,iterations=3,border_value=1);B[gk]=B[gk]*.5+np.array([196,190,92])*.5
 if SCHNEE:
     sf=rausch(64,111)*.6+rausch(18,112)*.4+(.5-y/HH)*.22+nd.gaussian_filter(fels.astype(float),24)*.25;sm=(sf>1-SCHNEE)&land&~stein;sk=(sf>1-SCHNEE-.035)&land&~stein&~sm
-    B[sk]=B[sk]*.6+np.array([150,166,190])*.4;B[sm]=(np.array([238,243,251])*(.94+.08*rausch(40,113)[...,None]))[sm];su=sm&~np.roll(sm,-3,0);B[su]=B[su]*.55+np.array([142,164,210])*.45
+    ww_=np.random.RandomState(9).rand(HH//2+1,W//2+1).repeat(2,0).repeat(2,1)[:HH,:W];q_=np.clip((sf-(1-SCHNEE-.13))/.13,0,1)*(land&~stein&~sm);B=B*(1-(q_*.42)[...,None])+np.array([222,230,242])*(q_*.42)[...,None];kr=(ww_<q_**1.6*.75)&~sm;B[kr]=np.array([234,240,249]);B[sm]=(np.array([238,243,251])*(.94+.08*rausch(40,113)[...,None]))[sm]
 rd=nd.gaussian_filter(fels.astype(float),8);B*=(1-.4*rd*(1-fels))[...,None];wald=B*(np.array([.62,.68,.78]) if SCHNEE else np.array([.5,.56,.62]));B[fels&land]=wald[fels&land]
 gr=rausch(5,33)
 for k_,ln in enumerate(LN):                                                  # durchgehende Gelaendekanten, hoechstens ein Viertelfeld hoch
@@ -90,6 +101,7 @@ def ding(n,X,Y,blau=0,unter=0,f=1,spiegel=0,dunkel=0):
     b=bild(n)
     if spiegel: b=b.transpose(0)
     if SCHNEE and n.split('_')[0] in('ahorn','ginkgo','bergkiefer','zypresse','saeule','busch','busch2','fels1','fels2','fels3','hoch','steinlaterne','stumpf','schild','mauer','bank','brunnen','kiste','steinturm'): b=beschneit(b,n)
+    if K_.get('wind') and n in('hoch','halme1','enzian','halme2'): b=b.transform((b.width+12,b.height),Image.AFFINE,(1,.32,-b.height*.32,0,1,0))
     if f!=1: b=b.resize((round(b.width*f),round(b.height*f)),Image.LANCZOS)
     if n=='teehecke' and f<.5: a=np.array(b).astype(float);a[...,:3]=(a[...,:3]*1.35+np.array([22,34,4])).clip(0,255);b=Image.fromarray(a.astype(np.uint8))   # kleines Beet so hell wie die Hecken
     if blau or dunkel: a=np.array(b).astype(float);a[...,:3]=a[...,:3]*(1-blau)*(1-dunkel)+np.array([196,208,226])*blau+np.array([40,34,60])*dunkel;b=Image.fromarray(a.astype(np.uint8))
@@ -142,6 +154,7 @@ for j in range(h):
                 for b_ in range(o_,40,7):
                     s_=r.choice((-1,1));dq.polygon([(a,b_+4),(a+s_*5,b_),(a+s_*11,b_+5),(a+s_*5,b_+4)],fill=r.choice([(74,116,44,255),(104,146,54,255),(150,178,72,255)]))
             D.append((Y,q_,X-23,Y-61,'bambus'))
+        elif c=='^' and K_.get('wind'): ding('o_schutzfels',X,Y+4);L.append((X,Y-12,40))
         elif c in '^T': ding('fels3',X,Y,f=1.15)
         elif c=='A': ding('steinlaterne',X,Y);L.append((X,Y-28,54))
         elif c=='S': ding('schild',X,Y)
@@ -201,5 +214,16 @@ a=a*(1-ds)+np.array([236,240,248])*ds
 if K_.get('nebel'):                                                          # Nebelbaenke, die quer ueber die Karte ziehen
     nb=nd.zoom(np.random.RandomState(77).rand(HH//46+3,W//210+3),(46,210),order=3)[:HH,:W];nb=(np.clip((nb-.52)*3.2,0,1)*(.6+.5*rausch(60,78)))[...,None].clip(0,1)*K_['nebel'];a=a*(1-nb)+np.array([232,236,244])*nb
 st=sum(q*np.exp(-(((x-y*.55)-p)/b)**2) for p,b,q in((-90,60,.8),(210,46,.6),(430,80,1),(760,56,.7)));a+=(st*np.clip(1.05-y/HH,0,1))[...,None]*np.array([26,20,8])
+if K_.get('wind'):
+    wi=Image.new('RGBA',(W,HH));dw=ImageDraw.Draw(wi);rp=np.random.RandomState(31)
+    for _ in range(30):
+        X,Y,l_=rp.randint(0,W-260),rp.randint(60,HH-60),rp.randint(150,300);A_=rp.uniform(5,12);ph=rp.uniform(0,6)
+        P_=[(X+s_,Y+np.sin(s_/62+ph)*A_) for s_ in range(0,l_,3)]
+        for i_ in range(len(P_)-1): dw.line((P_[i_],P_[i_+1]),fill=(255,255,255,int(225*np.sin(np.pi*i_/len(P_)))),width=2)
+        if rp.rand()<.6:
+            X2,Y2=P_[-1];dw.arc((X2-9,Y2-17,X2+9,Y2+1),-90,90,fill=(255,255,255,190),width=2)
+        for _ in range(rp.randint(4,9)):
+            s_=rp.randint(len(P_));X2,Y2=P_[s_][0]+rp.randint(-8,8),P_[s_][1]+rp.randint(-13,13);c_=[(224,120,44),(240,184,60),(196,76,44),(150,158,60)][rp.randint(4)];dw.polygon([(X2-4,Y2+1),(X2,Y2-3),(X2+5,Y2-1),(X2+1,Y2+2)],fill=c_+(255,),outline=tuple(v//2 for v in c_)+(255,))
+    wi=np.array(wi).astype(float);q=wi[...,3:]/255;a=a*(1-q)+wi[...,:3]*q
 for X,Y,q in L: a+=np.exp(-((x-X)**2+((y-Y)*1.2)**2)/(q*.6)**2)[...,None]*np.array([34,20,2])
 Image.fromarray(a.clip(0,255).astype(np.uint8)).save(sys.argv[2])
