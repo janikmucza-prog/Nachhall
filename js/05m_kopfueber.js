@@ -12,7 +12,7 @@
   const mensch = (id, name, look, x, y, dir, sicht, team, geld, vor, nach) => ({ id, name, look, x, y, dir, sicht, kampf: { name, team, geld, vor, nach } });
   // ---------- Kopfüber ----------
   { const T = [[0, 14, 'ub_wiese', 44, 10], [0, 15, 'ub_wiese', 44, 10], [0, 16, 'ub_wiese', 44, 10], [20, 18, 'ub_deck1', 4, 14]];      // das Leck ist eine Tür, D
-    meerKarte('ub_schiff', { titel: 'Kopfüber', bio: 'ub_schiff', musik: 'zugabe', blau: 0.16, tore: T, steig: [30, 6], blubb: [[17, 23], [33, 6], [3, 13], [27, 21], [12, 20], [24, 5]], z: [
+    meerKarte('ub_schiff', { titel: 'Kopfüber', bio: 'ub_schiff', musik: 'zugabe', blau: 0.09, tore: T, steig: [30, 6], blubb: [[17, 23], [33, 6], [3, 13], [27, 21], [12, 20], [24, 5]], z: [
       '######################################',
       '######################################',
       '######################################',
@@ -48,7 +48,7 @@
       wesen: { zahl: 8, arten: [[neu('Lauschel', 'Schlüpf'), 40, 42, 12], ['Klabaut', 40, 42, 14], ['Nesselkron', 41, 43, 10], ['Zuckaal', 41, 43, 12], ['Krakonos', 41, 43, 10], ['Wrackspuk', 42, 43, 8, 'nacht'], [neu('Plustrich', 'Korallkron'), 42, 43, 4, 'selten']] } }); }
   // ---------- Die drei Decks ----------
   { const T = [[4, 15, 'ub_schiff', 20, 19], [27, 0, 'ub_deck2', 14, 20]];
-    meerKarte('ub_deck1', { titel: 'Kielgang', innen: true, musik: 'zugabe', blau: 0.16, tore: T, z: [
+    meerKarte('ub_deck1', { titel: 'Kielgang', innen: true, musik: 'zugabe', blau: 0.05, tore: T, z: [
       '|||||||||||||||||||||||||||a||',
       '|||||||||||||||||||||||||||_||',
       '||||____|||||||||||||||||||_||',
@@ -70,7 +70,7 @@
       wesen: { zahl: 4, arten: [['Klabaut', 41, 42, 16], ['Klappschal', 41, 42, 12], ['Tränchen', 41, 42, 12], ['Nixengeist', 42, 43, 6, 'selten']] } });
     const z = KARTEN.ub_deck1.z; for (const [x, y] of [[4, 2], [5, 2], [3, 3], [4, 3], [8, 4], [9, 5], [9, 6], [2, 5], [2, 11], [2, 10], [3, 12], [8, 12], [9, 11], [13, 4], [13, 3], [18, 12], [19, 12], [17, 13], [18, 13], [28, 8], [28, 9], [27, 9]]) z[y][x] = ','; }
   { const T = [[14, 21, 'ub_deck1', 27, 1], [3, 0, 'ub_deck3', 9, 11]];
-    meerKarte('ub_deck2', { titel: 'Tanzsaal', innen: true, musik: 'zugabe', blau: 0.16, tore: T, z: [
+    meerKarte('ub_deck2', { titel: 'Tanzsaal', innen: true, musik: 'zugabe', blau: 0.05, tore: T, z: [
       '|||a||||||||||||||||||||||||',
       '|||_||||||||||||||||||||||||',
       '|||_||||||||||||||||||||||||',
@@ -96,7 +96,7 @@
       taten: { '6,10': 'ubLeuchter', '21,10': 'ubLeuchter', '13,13': 'ubLeuchter', '14,13': 'ubLeuchter', '7,17': 'ubLeuchter', '20,17': 'ubLeuchter', '9,5': 'ubSpieler', '18,5': 'ubSpieler', '10,6': 'ubSpieler', '17,6': 'ubSpieler' },
       figuren: [{ id: 'ub_theobald', name: 'Theobald', look: 'ub_theobald', x: 13, y: 5, dir: 0, fn: 'ubTheobald', nurBis: 'ub_zugabe' }] }); }
   { const T = [[9, 12, 'ub_deck2', 3, 1]];
-    meerKarte('ub_deck3', { titel: 'Steuerhaus', innen: true, musik: 'zugabe', blau: 0.16, tore: T, z: [
+    meerKarte('ub_deck3', { titel: 'Steuerhaus', innen: true, musik: 'zugabe', blau: 0.05, tore: T, z: [
       '||||||||||||||||||',
       '||||||||||||||||||',
       '||||||||||||||||||',
