@@ -202,7 +202,7 @@ let STAND = ''; { const alt = betreten; betreten = function (id, k) {
 }; }
 // Nachts glimmen die Stücke auf den Sockeln und die Blätter in der Mitte ein wenig nach
 schonung.zone('sg_platz', { grundrate: 0, ueber(k, kx, ky, dunkel) {
-  if (!dunkel) return; ctx.globalCompositeOperation = 'lighter'; const licht = (x, y, r, f, a) => { if (x < -r || y < -r || x > 240 + r || y > 160 + r) return; const g = ctx.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, f); g.addColorStop(1, 'rgba(0,0,0,0)'); ctx.globalAlpha = a; ctx.fillStyle = g; ctx.fillRect(x - r, y - r, r * 2, r * 2); };
+  if (!dunkel) return; ctx.globalCompositeOperation = 'lighter'; const licht = (x, y, r, f, a) => { if (x < -r || y < -r || x > BILD.gb + r || y > BILD.gh + r) return; const g = ctx.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, f); g.addColorStop(1, 'rgba(0,0,0,0)'); ctx.globalAlpha = a; ctx.fillStyle = g; ctx.fillRect(x - r, y - r, r * 2, r * 2); };
   RING.forEach((z, i) => { const w = i / 9 * TAU - Math.PI / 2, f = LANDFARBE[z][3], p = 0.75 + Math.sin(bildNr / 40 + i * 1.7) * 0.25; if (!liegt(z)) return; const [x, y] = SOCKEL[z]; licht(x * 16 + 8 - kx / 2, y * 16 - 2 - ky / 2, 30, f, 0.55 * p); licht(x * 16 + 8 - kx / 2, y * 16 - 4 - ky / 2, 11, LANDFARBE[z][2], 0.4 * p); licht(22.5 * 16 + Math.cos(w) * 19 - kx / 2, 17.5 * 16 + Math.sin(w) * 19 - ky / 2, 13, f, 0.5 * p); });
 } });
 // ---------- Schlafen bis Abend oder Morgen: viele kommen nur nachts, und ein Tag dauert vierzig Minuten ----------
