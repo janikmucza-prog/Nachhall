@@ -167,7 +167,7 @@ function schattenTakt(S, k) {
     const quer = ex * nx + ey * ny; q.off += zwi((faehrt && d < 1.35 ? -Math.sign(quer || 1) * 24 : 0) - q.off, -0.55, 0.55); q.v += (soll - q.v) * 0.06; q.s += q.v;
   }
   if (bei) { const q = bei, alt = Math.floor(q.fuell); z.nah = q; q.fuell = Math.min(5, q.fuell + q.v / q.r.lang * 5.6); z.mit = 26; if (q.kontakt === 1 && !q.sagte) { q.sagte = 1; ton(64, 0.2, 'sine', 0.05); ton(71, 0.3, 'sine', 0.04); if (!schonung.stand().tipp.schatten) { schonung.stand().tipp.schatten = 1; melde('Neben dir schwimmt jemand. Bleib daneben.'); } }
-    if (Math.floor(q.fuell) > alt) { q.korn = 24; ton(60 + Math.floor(q.fuell) * 3, 0.26, 'sine', 0.06); if (alt === 1 && (schonung.stand().tipp.auftauch || 0) < 3) { schonung.stand().tipp.auftauch = (schonung.stand().tipp.auftauch || 0) + 1; melde('Schwimm die Runde zu Ende. Oder drück A, dann taucht es auf.'); } }
+    if (Math.floor(q.fuell) > alt) { q.korn = 24; ton(60 + Math.floor(q.fuell) * 3, 0.26, 'sine', 0.06); if (alt === 1 && (schonung.stand().tipp.auftauch || 0) < 3) { schonung.stand().tipp.auftauch = (schonung.stand().tipp.auftauch || 0) + 1; melde('Schwimm die Runde zu Ende. Mit A taucht es gleich auf.'); } }
     if (q.fuell >= 4.999) { auftauchen(q, true); return; } } else if (z.mit > 0) z.mit--;
   ruescheln(S, z, bei, px, py);
 }
