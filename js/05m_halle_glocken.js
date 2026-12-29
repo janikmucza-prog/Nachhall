@@ -47,7 +47,7 @@ const GLOCKEN = {
     schilder: { '9,19': 'Dreizehn Schritte. Wer vierzehn sagt, hat gelogen.' },
     items: [{ x: 20, y: 12, item: 'goldsiegel', n: 1, flag: 'i_hg_siegel', text: 'In der Ecke liegt ein Goldsiegel. Jemand wollte es holen und hat dann lieber geatmet.' }],
     taten: { '13,19': 'hgHaken', '7,2': 'hgRegal', '15,2': 'hgSessel', [gx + ',' + gy]: 'hgGitter' },
-    // Drei Schüler stehen neben ihrer Glocke, nie darunter. Kreaturen des Meeres, die es noch nicht gibt, setzt js/08q_halle_glocken.js ein
+    // Drei Schüler stehen neben ihrer Glocke, nie darunter.
     figuren: [
       { id: 'hg_ebba', x: 2, y: 14, look: 'hg_ebba', dir: 3, name: 'Ebba', kampf: { name: 'Ebba', geld: 1500, team: [['Kräusel', 42], ['Dammwerk', 43]],
         frage: ['Kurzer Kampf? Du musst dabei auch nichts anfassen.', 'Schön. Wer zuerst blubbert.', 'Auch gut. Ich halte dann weiter die Luft an. Zum Vergnügen.'],

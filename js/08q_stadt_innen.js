@@ -258,11 +258,12 @@ const ABEND = {
 MITTEN.drinnen = (id) => {
   if (id !== 'rasthaus_ub') return; const u = MITTEN.uhr(), neu = (f) => W.fig.push(Object.assign({ px: f.x * TS, py: f.y * TS, hx: f.x, hy: f.y, t: 99, geht: 0, schritt: 0 }, f));
   for (const a in ABEND) { const [w, x, y, dir, name, text] = ABEND[a]; if (w === u) neu({ id: a, x, y, dir, look: a, name, text }); }
-  if (fl('ub_zugabe') && u >= 2) neu({ id: 'ub_theobald', x: 11, y: 6, dir: 0, look: 'ub_theobald', name: 'Theobald', fn: 'ubTheobald' });
+  // Theobald wohnt hier, sobald sein Walzer einen Schluss hat (js/08q_kopfueber.js): am Tag löffelt er, abends spielt er
+  if (fl('ub_zugabe')) neu(Object.assign({ id: 'ub_theobald', x: 11, y: 6, dir: 0, look: 'ub_theobald', name: 'Theobald' }, u >= 2 ? { fn: 'ubAbendlied' } : { text: ['Suppe! Hundert Jahre nur Kekse aus der Garderobe, und dann Suppe.', 'Ich höre übrigens immer noch jemanden klatschen. Es ist der Koch. Er macht Teig.'] }));
 };
-Object.assign(EREIGNIS, { async ubTheobald() {
+Object.assign(EREIGNIS, { async ubAbendlied() {
   const n = W.ubTheo = (W.ubTheo || 0) + 1; for (const [t, l] of [[67, 10], [71, 10], [74, 16], [72, 10], [69, 10], [67, 24]]) { ton(t, 0.3, 'triangle', 0.06); await pause(l); }
-  await rede([['Hundert Jahre Zugabe. Dann war Stille. Weißt du, was in der Stille war? Suppe!', 'Jetzt spiele ich hier. Ein Stück am Abend. Danach ist Schluss, und alle klatschen NICHT.'], ['Das war es für heute. Wirklich. Du kannst ruhig schlafen gehen.', '...', 'Ein kurzes noch.'], ['Loreley summt manchmal mit. Dann vergesse ich, wo ich bin, und spiele weiter. Aus Versehen. Fast.']][(n - 1) % 3], 'Theobald');
+  await rede([['Jetzt spiele ich hier. Ein Stück am Abend. Danach ist Schluss, und alle klatschen NICHT.', 'Dafür klappern die Löffel. Ich habe sie in den Takt eingebaut.'], ['Das war es für heute. Wirklich. Du kannst ruhig schlafen gehen.', '...', 'Ein kurzes noch.'], ['Loreley summt manchmal mit. Dann vergesse ich, wo ich bin, und spiele weiter. Aus Versehen. Fast.']][(n - 1) % 3], 'Theobald');
 } });
-{ const L = RAUM.rasthaus_ub, alt = L.leben; L.leben = (k, X, kx, ky) => { const D = alt(k, X, kx, ky); if (W.fig.some(f => f.id === 'ub_theobald')) D.push({ y: 6000, z(X) { for (let i = 0; i < 4; i++) { const q = mod(bildNr / 160 + i / 4, 1), x = 11 * N + 22 - kx + Math.sin(q * 7 + i) * 10 + q * 14, y = 6 * N - 8 - ky - q * 52; X.globalAlpha = Math.sin(q * Math.PI) * 0.9; X.fillStyle = ['#fff0c0', '#ffc8d8', '#c8f0ff', '#e0d0ff'][i]; X.fillRect(x | 0, y | 0, 5, 4); X.fillRect((x | 0) + 4, (y | 0) - 9, 2, 11); if (i & 1) X.fillRect((x | 0) + 4, (y | 0) - 9, 6, 3); } X.globalAlpha = 1; } }); return D; }; }
+{ const L = RAUM.rasthaus_ub, alt = L.leben; L.leben = (k, X, kx, ky) => { const D = alt(k, X, kx, ky); if (W.fig.some(f => f.fn === 'ubAbendlied')) D.push({ y: 6000, z(X) { for (let i = 0; i < 4; i++) { const q = mod(bildNr / 160 + i / 4, 1), x = 11 * N + 22 - kx + Math.sin(q * 7 + i) * 10 + q * 14, y = 6 * N - 8 - ky - q * 52; X.globalAlpha = Math.sin(q * Math.PI) * 0.9; X.fillStyle = ['#fff0c0', '#ffc8d8', '#c8f0ff', '#e0d0ff'][i]; X.fillRect(x | 0, y | 0, 5, 4); X.fillRect((x | 0) + 4, (y | 0) - 9, 2, 11); if (i & 1) X.fillRect((x | 0) + 4, (y | 0) - 9, 6, 3); } X.globalAlpha = 1; } }); return D; }; }
 }
