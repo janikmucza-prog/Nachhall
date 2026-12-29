@@ -7,6 +7,10 @@ Alle Kreaturen außer den neun Startern werden gemalt und dann in kleine Spielbi
 3. **Einbauen:** Eintrag in `einbau.json` (Augen für das Blinzeln, Glanzfarben, Höhe; alle Felder stehen oben in `einbau.py`), dann `python einbau.py`. Das schreibt `js/02e_gemalt.js`. Unveränderte Kreaturen kommen aus dem Ordner `zwischen/`.
 4. **Ansehen:** `node blick.js Name ... --raus bild.png` zeigt sie so, wie das Spiel sie zeichnet.
 
+**Rückseiten:** `DREHEN=1 python wolke.py KONTO hinten ZAHL nr ...` liefert die besten Bilder. Mit `SATZ="..."` lässt sich der Auftrag selbst schreiben, falls der Dienst eine Kreatur ablehnt oder sie wieder nach links schaut.
+
+**Blick ändern:** Mit `FLICKDATEI=datei.json python wolke.py KONTO flick ZAHL nr ...` ein Bild nachbessern lassen, dann `python augen.py auswahl.json ZIELZAHL`. Das übernimmt nur die Augen, Maul, Zähne und Beine bleiben Punkt für Punkt stehen. Erste Stufe süß, zweite frech, dritte ernst.
+
 Nur was in `einbau.json` steht, ist im Spiel. Für alle anderen gilt die ältere Zeichnung.
 
 ## Ohne Konto auf dem eigenen Rechner
