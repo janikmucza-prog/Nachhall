@@ -168,7 +168,7 @@
       wesen: { zahl: 9, arten: [['Ködrich', 43, 45, 16], ['Tiefglimm', 43, 45, 16], ['Tastfisch', 43, 44, 14], ['Bleicholm', 43, 45, 12], ['Krakonos', 44, 46, 10], ['Kiemling', 43, 45, 8], [neu('Nachhorn', 'Nixengeist'), 45, 46, 4, 'selten']] } }); }
   // ---------- Atemgrund ----------
   { const T = [[19, 0, 'ub_graben', 16, 42], [20, 0, 'ub_graben', 16, 42], [21, 0, 'ub_graben', 16, 42]];
-    meerKarte('ub_grund', { titel: 'Atemgrund', bio: 'ub_tief', musik: 'tiefe', blau: 0.24, kampfplatz: 'tief', netz: 0, bahnen: 0, blubb: [], tore: T, spalten: [[17, 6], [24, 8], [27, 14], [23, 19], [12, 20], [7, 14], [10, 8]], z: [
+    meerKarte('ub_grund', { titel: 'Atemgrund', bio: 'ub_tief', musik: 'tiefe', blau: 0.07, kampfplatz: 'tief', netz: 0, bahnen: 0, blubb: [], tore: T, spalten: [[17, 6], [24, 8], [27, 14], [23, 19], [12, 20], [7, 14], [10, 8]], z: [
       '###################===############',
       '###################:=:############',
       '###################:=:############',

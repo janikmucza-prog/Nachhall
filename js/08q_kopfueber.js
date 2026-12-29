@@ -144,7 +144,63 @@ BIO.ub_tief.aussen = 'rgba(0,0,0,0)';                // dahinter ist schon gemal
 }; }
 { const alt = zeichneStimmung; zeichneStimmung = function (k, kx, ky, dunkel) {
   if (!EIGEN[k.id] || KARTEN[k.id] !== k) return alt(k, kx, ky, dunkel); const d = k.dunkelheit, b = k.blau; k.dunkelheit = 0; try { alt(k, kx, ky, 0); } finally { k.dunkelheit = d; k.blau = b; }
-  if (d) { const s = W.s, soll = s.y >= 23 && s.y <= 26 && s.x >= 15 && s.x <= 23 ? 92 : 0; if (soll || k.kamera) { const v = k.kamera || 0; k.kamera = Math.abs(soll - v) < 1 ? soll : v + (soll - v) * 0.05; } }      // vor dem Fenster schaut man nach oben
+  if (d) { const s = W.s, soll = s.y >= 23 && s.y <= 26 && s.x >= 15 && s.x <= 23 ? 92 : 0; if (soll || k.kamera) { const v = RIESE.blick || 0; RIESE.blick = Math.abs(soll - v) < 1 ? soll : v + (soll - v) * 0.05; k.kamera = Math.round(RIESE.blick); } }      // vor dem Fenster schaut man nach oben
   if (d) leuchten(k, kx, ky, 0.7); else if (LICHTER[k.id]) leuchten(k, kx, ky, 0);
 }; }
+
+// ===================================================================
+// 3  ATEMGRUND: Hier ist es hell, und das Licht kommt von unten. Der Sand liegt in Ringen, als hätte jemand geharkt. Es war der Atem
+// ===================================================================
+const MITTE = [17 * 32 + 16, 12.9 * 32], HAAR = P3('#5c5c98', '#8080bc', '#a8a4dc', '#d0c8f4', '#f0ecff', '#ffffff');
+const ringweite = (x, y) => Math.hypot((x - MITTE[0]) / 1.24, y - MITTE[1]);
+Object.assign(KORALLE, { feder: P3('#6470a4', '#8c9ccc', '#b8c8e8', '#dce8f8', '#f6fbff', '#ffffff'), perlrosa: P3('#7c5c94', '#a880b4', '#d4a8cc', '#f0cce0', '#ffe8f0', '#ffffff'), eistuerkis: P3('#2c6c94', '#4494b0', '#74bccc', '#acdfe4', '#dcf8f4', '#ffffff') });
+EIGEN.ub_grund = (k) => {
+  const w = k.w * 32, h = k.h * 32, F = k.ubF, G = UBMAL.abstand(k, c => c === ',', 2), PW = UBMAL.abstand(k, c => c === '=', 2), K64 = korn(64, 1), K32 = korn(32, 2), K8 = korn(8, 3), K4 = korn(4, 4);
+  const S = leiter(P3('#6c78b8', '#8494cc', '#9cb0dc', '#b8cce8', '#d2e2f0', '#e8f2f4', '#f8fcf6', '#ffffff')), H = leiter(P3('#bce8ec', '#d4f4f0', '#eafcf4', '#ffffff')), R = leiter(P3('#7470b4', '#8c88c8', '#a8a4dc', '#c4c0ec')), B = leiter(P3('#3c4c90', '#5064a8', '#6c84c0', '#90a8d4', '#b8cce6', '#dceaf4', '#f8fdff')), SP8 = k.spalten.concat([[4, 22]]).map(([x, y]) => [x * 32 + 16, y * 32 + 20]);
+  return ganz(w, h, (x, y) => {
+    const o = (y & 255) << 8 | x & 255, wob = K64[o] * 34 + K32[o] * 13 + K8[o] * 4, d = UBMAL.lies(F, x, y) + wob; let nah = 1e9; for (const [a, b] of SP8) nah = Math.min(nah, Math.hypot((x - a) / 1.3, y - b));
+    if (d > 0) {                                     // der Rand: runde blasse Steine, dahinter milchiges Licht
+      const e = UBMAL.lies(F, x, y + 30) + K64[((y + 30) & 255) << 8 | x & 255] * 34 + K32[((y + 30) & 255) << 8 | x & 255] * 13; let v; if (e <= 0) v = 0.2 + (d / Math.max(1, d - e)) * 0.28 + brocken(x, y * 1.1, 24, 11) * 0.5; else v = 0.58 + brocken(x, y, 30, 5) * 0.5 + K64[o] * 0.14 + (e < 4 ? 0.2 : 0);
+      const c = B(v, x, y, 0.7), t = weich((Math.min(d, e < 0 ? 0 : e) - 14) / 120) * 0.92; if (t < 0.02) return c; const M = [150 - y / h * 34, 190 - y / h * 34, 232 - y / h * 14]; return [c[0] + (M[0] - c[0]) * t | 0, c[1] + (M[1] - c[1]) * t | 0, c[2] + (M[2] - c[2]) * t | 0];
+    }
+    const rr = ringweite(x, y) + K64[o] * 9, eigen = nah < 62, q = eigen ? nah : rr, ab = eigen ? 9 : 13, a = ((q % ab) + ab) % ab / ab, st = eigen ? 1 : Math.min(1, Math.max(0, (rr - 84) / 20)); let v = 0.62 + K64[o] * 0.14 + K32[o] * 0.06 + K4[o] * 0.05, ein = UBMAL.lies(PW, x, y) + K32[o] * 8, g = Math.max(16 - Math.abs(rr - 148) + K8[o] * 8, y < 290 && x > 560 ? ein + 2 : -99);
+    v += (a < 0.3 ? 0.13 : a < 0.44 ? -0.02 : a > 0.8 ? -0.17 : 0) * st; if (nah < 90) v += (1 - nah / 90) * 0.16; if (eigen && nah > 58) v -= 0.1; if (rr < 110) v += (1 - rr / 110) * 0.12;
+    const gr = UBMAL.lies(G, x, y) + K32[o] * 24 + K8[o] * 14; if (gr > -2 && nah > 30) return R(0.36 + K8[o] * 0.6 + K4[o] * 0.4, x, y, 1); if (gr > -7) v -= 0.1;
+    if (d > -8) v -= 0.18 * (1 + d / 8); const sch = UBMAL.lies(F, x - 5, y - 13) + K64[((y - 13) & 255) << 8 | (x - 5) & 255] * 34 + K32[((y - 13) & 255) << 8 | (x - 5) & 255] * 13; if (sch > 0) v -= 0.14 * Math.min(1, sch / 5);
+    if (g > 0 && !eigen) return H(0.42 + (v - 0.6) * 0.7 + Math.min(0.3, g / 20) + (g < 2 ? -0.5 : 0), x, y, 0.8); if (g > -3 && !eigen) v -= 0.12; const kr = hashI(x, y, 14); if (kr > 0.993) v += 0.26; return S(v, x, y, 0.8);
+  });
+};
+// Die Altmuschel. auf 0 zu, 1 einen Spalt, 2 offen
+const altmuschel = (auf) => stoff('ko_altmuschel' + auf, () => {
+  const W0 = 232, H0 = 196, b = new Blatt(W0, H0), cx = W0 / 2, A = P3('#34386c', '#50588c', '#7480ac', '#a0a8c8', '#ccd0dc', '#f0eee4', '#fffef2'), I = P3('#743c8c', '#a85cb0', '#dc8ccc', '#f8bcdc', '#ffe4ec', '#ffffff'), hoch = [5, 20, 72][auf], M = leiter(P3('#1c4c5c', '#2c7470', '#4ca080', '#8ccc90', '#ccf0a8')); b.schatten(cx, H0 - 22, 104, 19, 0.36);
+  const falte = (a) => Math.sin(a * 17 + 0.6), saum = (a) => falte(a) * 6.5 * (1 - Math.abs(a) * 0.3), fuge = 124;
+  // oben: die Schale mit ihren Rippen
+  b.form(4, 0, W0 - 4, 170, (x, y) => { const a = (x + 0.5 - cx) / 104; if (Math.abs(a) >= 1) return null; const r = Math.sqrt(1 - a * a), u = fuge - hoch * Math.min(1, r * 1.25) + saum(a) * 0.9 + 12, o = u - 62 * r ** 0.8 - 10 * r - falte(a * 0.98) * 3 * r; if (y < o || y > u) return null; const t = (y - o) / Math.max(1, u - o), f = falte(a * (0.62 + t * 0.38) / (1)), wachs = Math.sin(t * 26 + f * 1.4), alt = rausch2(x, y, 15, 7) + rausch2(x, y, 5, 8) * 0.4; if (alt > 0.86 && t < 0.72 && auf < 3) return M(0.2 + (alt - 0.8) * 1.8 + f * 0.2, x, y); return tonVon(A, 0.5 + f * 0.22 - a * 0.14 - t * 0.12 + (t < 0.1 ? 0.18 : 0) + (wachs > 0.8 ? -0.14 : 0) + (t > 0.93 ? 0.22 : 0), x, y, 0.6); });
+  if (auf) { b.form(8, 40, W0 - 8, 176, (x, y) => { const a = (x + 0.5 - cx) / 103; if (Math.abs(a) >= 1) return null; const r = Math.sqrt(1 - a * a), o = fuge - hoch * Math.min(1, r * 1.25) + saum(a) * 0.9 + 12, u = fuge + saum(a) + 9; if (y <= o || y > u) return null; const t = (y - o) / Math.max(1, u - o); return tonVon(I, 0.1 + t * 0.7 + r * 0.16 + (Math.sin(a * 17) * 0.06), x, y, 0.7); });
+    if (auf === 2) { b.form(cx - 78, fuge - 30, cx + 78, fuge + 16, (x, y) => { const a = (x + 0.5 - cx) / 76, q = (y + 0.5 - fuge + 6) / 19; return a * a + q * q > 1 ? null : tonVon(I, 0.72 - q * 0.26 + Math.sin(a * 21) * 0.1, x, y, 0.6); }); b.kugel(cx, fuge - 24, 21, 21, P3('#c8783c', '#eca84c', '#fcd47c', '#fff0b8', '#fffdec'), { v: 0.2, rausch: 0 }); b.glanz(cx - 8, fuge - 33, 5); b.glanz(cx + 9, fuge - 14, 2); } }
+  b.form(2, 100, W0 - 2, H0 - 10, (x, y) => { const a = (x + 0.5 - cx) / 108; if (Math.abs(a) >= 1) return null; const r = Math.sqrt(1 - a * a), o = fuge + saum(a) + 6 - Math.abs(a) * 4, u = fuge + 14 + 42 * r + falte(a) * 2; if (y < o || y > u) return null; const t = (y - o) / Math.max(1, u - o), f = falte(a * (1 - t * 0.24)), alt = rausch2(x, y, 13, 17) + rausch2(x, y, 5, 8) * 0.4; if (alt > 0.92 && t > 0.3) return M(0.1 + (alt - 0.8) * 1.6 + f * 0.2 - t * 0.2, x, y); return tonVon(A, 0.62 + f * 0.2 - t * 0.4 - a * 0.12 + (y < o + 3 ? 0.26 : 0) + (Math.sin(t * 15 + f) > 0.84 ? -0.14 : 0), x, y, 0.6); });
+  for (const [x, y, n, f] of [[34, 104, 0, 'perlrosa'], [196, 96, 1, 'eistuerkis'], [180, 158, 2, 'perlrosa'], [52, 158, 1, 'feder']]) for (let i = 0; i < 6; i++) b.kugel(x + hashI(i, n, 3) * 16 - 8, y + (auf === 2 && y < 110 ? -26 : 0) + hashI(i, n, 4) * 9 - 4, 3.4 - i * 0.2, 3, KORALLE[f], { v: 0.12, rausch: 0 }); b.rand([42, 40, 92]); return b.bild(); });
+const muschelAuf = () => !fl('ub_zugabe') || !fl('zeichen_blau') ? 0 : fl('ub_fertig') || W.altOffen ? 2 : 1;
+const lichtring = () => stoff('ko_lichtring', () => { const c = leinen(256, 206), X = c.getContext('2d'); X.setTransform(1, 0, 0, 0.8, 0, 0); const g = X.createRadialGradient(128, 128, 60, 128, 128, 127); for (const [q, a] of [[0, 0], [0.5, 0.1], [0.8, 0.44], [0.92, 0.6], [1, 0]]) g.addColorStop(q, 'rgba(226,255,250,' + a + ')'); X.fillStyle = g; X.fillRect(0, 0, 256, 258); return c; });
+UBMAL.karte.ub_grund = {
+  wahl: { dicht: 0, tang: 0, halm: HAAR },
+  dinge(k, stell, L) {
+    LICHTER[k.id] = []; const at = (x, y) => (k.z[y] || [])[x] || '#', geh = (x, y) => at(x, y) !== '#', H = UBMAL.karte.ub_grund.wahl.halm;
+    for (let y = 1; y < k.h - 1; y++) for (let x = 1; x < k.w - 1; x++) { const c = at(x, y), z = hashI(x, y, 91), n = Math.floor(hashI(x, y, 92) * 4);
+      if (c === ',') { const nr = (x * 3 + y * 5) & 7; L.push(regt({ x: x * 32 + 4 - (z * 22 | 0), t: y * 32 - 29, y: y * 32 + 13, extra: true }, () => UBMAL.halme(nr, UBMAL.wiege(x, y), H))); }
+      if (c === ':' && z > 0.95 && !(k.taten || {})[x + ',' + y]) stell(UBMAL.muschel(n + (z > 0.975 ? 4 : 0)), x, y, { dy: -6, dx: z * 90 % 14 - 7, tief: -60 });
+      if (c !== '#') continue; const hinten = geh(x, y + 1), vorn = geh(x, y - 1), tief = !hinten && !vorn && !geh(x - 1, y) && !geh(x + 1, y); if (Math.abs(x - 20) < 3 && y < 4 && !tief) continue;
+      if ((hinten && z < 0.72) || (tief && z < 0.5)) { const f = ['feder', 'perlrosa', 'feder', 'eistuerkis'][n], a = ['faecher', 'becher', 'faecher', 'orgel', 'finger'][Math.floor(hashI(x, y, 93) * 5)], frei = !geh(x, y - 1) && !geh(x, y - 2) && !geh(x, y - 3), b = UBMAL.koralle(a, f, n + (frei && z < 0.4 ? 4 : 0)); if (!frei && b.height > 60) continue; stell(tief ? UBMAL.dunst(b, 0.5, [156, 194, 232]) : b, x, y, { dx: hashI(x, y, 94) * 16 - 8, dy: 4 }); }
+      else if (vorn && z < 0.4) stell(UBMAL.koralle(z < 0.2 ? 'kissen' : 'hirn', ['perlrosa', 'feder', 'eistuerkis'][n % 3], n), x, y, { dx: hashI(x, y, 94) * 12 - 6, dy: 6 }); }
+    for (const [x, y] of k.spalten) { stell(spalt(x & 3), x, y, { dy: 6, tief: -26 }); lichtAn(k, x * 32 + 16, y * 32 + 18, 70, 'tuerkis', 0.8); } stell(spaltKlein(), 4, 22, { dy: 2, tief: -26 }); lichtAn(k, 4 * 32 + 16, 22 * 32 + 14, 34, 'rosa', 0.8);
+    stell(() => altmuschel(muschelAuf()), 17, 14, { dy: 26, tief: -6 }); lichtAn(k, MITTE[0], MITTE[1] + 10, 150, 'gold', 0.01);
+  },
+  leben(k, X, kx, ky) {
+    const t = TAUCHEN.takt(), L = spaltLeben(q => q.spalten.map(([x, y]) => [x, y, t < 0.42 ? Math.sin(t / 0.42 * PI) * 0.8 : 0.02]), 210)(k, X, kx, ky); L.push(...spaltLeben(() => [[4, 22, 0.04 + (hashI(Math.floor(bildNr / 90), 3, 3) > 0.7 ? 0.5 : 0)]], 80)(k, X, kx, ky));
+    // Der Atem läuft als Lichtring über den Sand, erst hinaus, dann bleibt es still
+    if (t < 0.5) L.push({ y: -9998, z(X) { const q = t / 0.5, r = 90 + q * 470, c = lichtring(); X.save(); X.globalAlpha = Math.sin(q * PI) * 0.55; X.beginPath(); X.rect(0, 0, 480, 320); X.clip(); X.drawImage(c, MITTE[0] - kx - r * 1.24, MITTE[1] - ky - r * 1.0, r * 2.48, r * 2.0); X.restore(); } });
+    if (muschelAuf() === 2) L.push({ y: 15 * 32 + 30, z(X) { X.save(); X.globalCompositeOperation = 'lighter'; const r = 120 + Math.sin(bildNr / 40) * 10; X.globalAlpha = 0.8; X.drawImage(scheibe('gold'), MITTE[0] - kx - r, MITTE[1] - ky - r, r * 2, r * 2); X.restore(); } });
+    return L; },
+};
+const spaltKlein = () => stoff('ko_spaltklein', () => { const c = leinen(36, 26), X = c.getContext('2d'); X.imageSmoothingEnabled = false; const b = spalt(2); X.drawImage(b, 0, 0, b.width, b.height, 0, 0, 36, 26); return c; });
 }
