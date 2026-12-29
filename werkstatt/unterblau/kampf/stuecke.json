@@ -1,0 +1,58 @@
+{
+ "arten": {
+  "grund": {
+   "vor": "Battle background scene for a creature role playing game, detailed hand made pixel art with crisp square pixels and rich soft shading, wide landscape view. ",
+   "nach": " The lower half of the picture is one calm wide open flat floor of soft pale sand seen slightly from above, evenly lit, completely empty, no objects on it, with only fine gentle ripples. All scenery stands in the upper half and at the far left and right edge. Dreamy, friendly, slightly mysterious mood. No creatures, no fish, no people, no text."
+  }
+ },
+ "stuecke": {
+  "riff": {
+   "art": "grund",
+   "malen": [
+    960,
+    464
+   ],
+   "ziel": [
+    480,
+    232
+   ],
+   "text": "Bright sunny coral reef under water: round soft corals in coral pink, orange and lilac, sea fans, light turquoise water, slanted sunbeams coming from above."
+  },
+  "tangwald": {
+   "art": "grund",
+   "malen": [
+    960,
+    464
+   ],
+   "ziel": [
+    480,
+    232
+   ],
+   "text": "Kelp forest under water in deep green light: tall swaying ribbons of kelp in many layers, darker in front and paler in the distance, golden green light beams falling through."
+  },
+  "tiefe": {
+   "art": "grund",
+   "malen": [
+    960,
+    464
+   ],
+   "ziel": [
+    480,
+    232
+   ],
+   "text": "Dark deep sea at night: dark indigo water, soft round rock silhouettes, many small glowing dots in turquoise and warm yellow floating in the distance, a few softly glowing round corals at the edge. The sand floor is muted blue but still clearly visible."
+  },
+  "schiffsbauch": {
+   "art": "grund",
+   "malen": [
+    960,
+    464
+   ],
+   "ziel": [
+    480,
+    232
+   ],
+   "text": "Inside the belly of a wooden ship that lies upside down on the sea floor: the curved wooden ribs and planks of the hull form a round vault above like a whale skeleton, blue light falls through small round portholes left and right, hanging lamps glowing warm, seaweed at the beams."
+  }
+ }
+}

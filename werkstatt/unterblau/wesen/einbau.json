@@ -1,0 +1,245 @@
+[
+ {
+  "name": "Kräusel",
+  "vorn": "../unterblau/wesen/roh/kraeusel_3.png",
+  "hinten": "../unterblau/wesen/roh/h_kraeusel_5.png",
+  "hoehe": 62,
+  "farben": 16,
+  "augen": [
+   [
+    46.5,
+    93,
+    3,
+    5
+   ],
+   [
+    60,
+    95,
+    5,
+    5.5
+   ]
+  ],
+  "glanz": [
+   {
+    "von": [
+     60,
+     140
+    ],
+    "nach": 185
+   }
+  ]
+ },
+ {
+  "name": "Fransolin",
+  "vorn": "../unterblau/wesen/roh/fransolin_35.png",
+  "hinten": "../unterblau/wesen/roh/h_fransolin_5.png",
+  "hoehe": 104,
+  "farben": 16,
+  "augen": [
+   [
+    33,
+    86,
+    2,
+    3.5
+   ],
+   [
+    45.5,
+    87,
+    4,
+    5
+   ]
+  ],
+  "glanz": [
+   {
+    "von": [
+     70,
+     140
+    ],
+    "nach": 190
+   },
+   {
+    "von": [
+     40,
+     70
+    ],
+    "nach": 325
+   }
+  ]
+ },
+ {
+  "name": "Prustel",
+  "vorn": "../unterblau/wesen/roh/prustel_22.png",
+  "hinten": "../unterblau/wesen/roh/h_prustel_3.png",
+  "hoehe": 62,
+  "farben": 16,
+  "augen": [],
+  "glanz": [
+   {
+    "von": [
+     38,
+     70
+    ],
+    "nach": 190
+   },
+   {
+    "von": [
+     15,
+     38
+    ],
+    "nach": 255
+   }
+  ]
+ },
+ {
+  "name": "Plustrich",
+  "vorn": "../unterblau/wesen/roh/plustrich_25.png",
+  "hinten": "../unterblau/wesen/roh/h_plustrich_4.png",
+  "hoehe": 92,
+  "farben": 16,
+  "augen": [
+   [
+    36.5,
+    48,
+    4,
+    3
+   ]
+  ],
+  "glanz": [
+   {
+    "von": [
+     10,
+     50
+    ],
+    "dreh": 190
+   }
+  ]
+ },
+ {
+  "name": "Lauschel",
+  "vorn": "../unterblau/wesen/roh/lauschel_4.png",
+  "hinten": "../unterblau/wesen/roh/h_lauschel_1.png",
+  "hoehe": 66,
+  "farben": 16,
+  "augen": [
+   [
+    44.5,
+    86,
+    6,
+    6
+   ]
+  ],
+  "glanz": [
+   {
+    "von": [
+     240,
+     310
+    ],
+    "nach": 165
+   },
+   {
+    "von": [
+     345,
+     20
+    ],
+    "nach": 215
+   }
+  ]
+ },
+ {
+  "name": "Nachhorn",
+  "vorn": "../unterblau/wesen/roh/nachhorn_25.png",
+  "hinten": "../unterblau/wesen/roh/h_nachhorn_5.png",
+  "hoehe": 106,
+  "farben": 16,
+  "augen": [
+   [
+    38,
+    72.6,
+    2.5,
+    2.5
+   ],
+   [
+    49.7,
+    74,
+    4,
+    3.6
+   ]
+  ],
+  "glanz": [
+   {
+    "von": [
+     340,
+     15
+    ],
+    "nach": 205
+   },
+   {
+    "von": [
+     260,
+     335
+    ],
+    "nach": 150
+   }
+  ]
+ },
+ {
+  "name": "Blubbel",
+  "vorn": "../unterblau/wesen/roh/blubbel_24.png",
+  "hinten": "../unterblau/wesen/roh/h_blubbel_5.png",
+  "hoehe": 68,
+  "farben": 16,
+  "augen": [
+   [
+    43.3,
+    77,
+    4,
+    5
+   ],
+   [
+    56,
+    77.6,
+    4.3,
+    5.5
+   ]
+  ],
+  "glanz": [
+   {
+    "von": [
+     165,
+     225
+    ],
+    "nach": 320
+   }
+  ]
+ },
+ {
+  "name": "Girlandra",
+  "vorn": "../unterblau/wesen/roh/girlandra_23.png",
+  "hinten": "../unterblau/wesen/roh/h_girlandra_3.png",
+  "hoehe": 112,
+  "farben": 16,
+  "augen": [
+   [
+    14,
+    47.3,
+    3,
+    3.5
+   ],
+   [
+    31,
+    47,
+    4,
+    4.5
+   ]
+  ],
+  "glanz": [
+   {
+    "von": [
+     195,
+     250
+    ],
+    "nach": 160
+   }
+  ]
+ }
+]

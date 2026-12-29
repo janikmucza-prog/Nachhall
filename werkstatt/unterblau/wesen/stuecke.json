@@ -1,0 +1,237 @@
+{
+ "arten": {
+  "wesen": {
+   "vor": "",
+   "nach": " Original whimsical fantasy creature drawn as detailed pixel art with crisp visible square pixels, side view facing left, whole body in frame with margin, strong clear silhouette, one coherent flowing body, bright saturated colors, rich soft shading lit from the upper left with highlights, one clean dark outline, plain white background, no shadow, no text."
+  },
+  "gewachsen": {
+   "vor": "",
+   "nach": " Original whimsical fantasy creature drawn as detailed pixel art with crisp visible square pixels, side view facing left, whole body in frame with margin, strong clear silhouette, one coherent flowing body, bright saturated colors, rich soft shading lit from the upper left with highlights, one clean dark outline, plain white background, no shadow, no text."
+  },
+  "hinten": {
+   "vor": "",
+   "nach": "Turn this same creature around: now it faces right and slightly away, a three quarter back view seen over its shoulder, we see its back and the back of its head. Same creature design, same body plan, same number of legs, same colors, same markings, same size, same crisp pixel art style, one clean dark outline, whole body in frame, plain white background, no shadow, no text."
+  }
+ },
+ "stuecke": {
+  "kraeusel": {
+   "art": "wesen",
+   "malen": [
+    512,
+    512
+   ],
+   "ziel": [
+    128,
+    128
+   ],
+   "text": "a small sweet sea creature, a young feather star animal, its body is a soft moss green ball of feathery arms rolled in like a young fern, one single arm is open and forms a curl on top of the head, two big shiny dark eyes peek out shyly from the green ball, small mouth, many tiny pink feet below."
+  },
+  "fransolin": {
+   "art": "gewachsen",
+   "malen": [
+    512,
+    512
+   ],
+   "ziel": [
+    128,
+    128
+   ],
+   "vorlage": [
+    "w_kraeusel"
+   ],
+   "text": "The grown up evolved form of the creature in the picture. The fern ball has opened: a smaller green fluffy body with a clever cheeky face, two shiny eyes looking left and a sly smile, standing on many small pink feet. From its back twelve long soft feathery fern arms rise and spread wide into a big round fan like a proud peacock tail, moss green arms fading to golden yellow, each tip rolled into a small curl. Taller and more elegant than before."
+  },
+  "prustel": {
+   "art": "wesen",
+   "malen": [
+    512,
+    512
+   ],
+   "ziel": [
+    128,
+    128
+   ],
+   "text": "a tiny chubby baby pufferfish who can hardly hold back his laughter: hugely puffed up round rosy cheeks, eyes squeezed into happy upward arcs, lips pressed together into a wide wobbly grin with a little air escaping, small side fins held in front of the belly, body leaning back a little, lemon yellow back with orange spots, white belly, small tail fin at the right, short soft bumps on the back."
+  },
+  "plustrich": {
+   "art": "wesen",
+   "malen": [
+    512,
+    512
+   ],
+   "ziel": [
+    128,
+    128
+   ],
+   "text": "a large very round dignified pufferfish, body like a full balloon covered all over with many short soft rounded cone shaped spines, proud calm serious half closed eyes, chin raised, small mouth, broad elegant fins like a cape and big tail fin at the right, warm ochre and dark plum pattern on the back, cream belly."
+  },
+  "lauschel": {
+   "art": "wesen",
+   "malen": [
+    512,
+    512
+   ],
+   "ziel": [
+    128,
+    128
+   ],
+   "text": "a tiny shy hermit crab hidden in a much too big round spiral sea shell, from the dark opening at the left only one big round shiny eye and two small coral red claws and a few little legs look out, shell in cream and lilac with soft spiral bands."
+  },
+  "nachhorn": {
+   "art": "wesen",
+   "malen": [
+    512,
+    512
+   ],
+   "ziel": [
+    128,
+    128
+   ],
+   "text": "a big calm hermit crab walking to the left, on its back it carries a very large curled ram horn shaped sea shell, pearl white and violet with golden bands, spiral at the back and the wide trumpet opening with golden rim rising high above its head and pointing to the upper left. Coral red crab body with serious mild eyes on short stalks, two strong claws, exactly six walking legs clearly visible."
+  },
+  "blubbel": {
+   "art": "wesen",
+   "malen": [
+    512,
+    512
+   ],
+   "ziel": [
+    128,
+    128
+   ],
+   "text": "a cute floating water spirit made of a big wobbly transparent light blue bubble shaped like a plump drop with a little curl at the top, two short round bubble arms, a tail of three smaller bubbles trailing down to the right, thick shining rim with rainbow reflections, two big dark shiny eyes looking left and a small surprised round mouth, inside the belly floats a second small bubble baby with its own tiny face looking out."
+  },
+  "girlandra": {
+   "art": "wesen",
+   "malen": [
+    512,
+    512
+   ],
+   "ziel": [
+    128,
+    128
+   ],
+   "text": "a long elegant colony jellyfish creature floating in the water: at the left a large rounded translucent pale blue bell head with two big calm serious eyes and small mouth, behind it one long flowing body cord that swings upward to the right in a soft S curve like a festive garland, thick and clearly visible, eight glowing lantern shaped bells hang below the cord in red, orange, yellow, green, turquoise, blue, violet and pink, soft ruffled tentacles under the head."
+  },
+  "h_kraeusel": {
+   "art": "hinten",
+   "malen": [
+    512,
+    512
+   ],
+   "ziel": [
+    128,
+    128
+   ],
+   "vorlage": [
+    "w_kraeusel"
+   ],
+   "text": "No face visible. "
+  },
+  "h_fransolin": {
+   "art": "hinten",
+   "malen": [
+    512,
+    512
+   ],
+   "ziel": [
+    128,
+    128
+   ],
+   "vorlage": [
+    "w_fransolin"
+   ],
+   "text": "No face visible. "
+  },
+  "h_prustel": {
+   "art": "hinten",
+   "malen": [
+    512,
+    512
+   ],
+   "ziel": [
+    128,
+    128
+   ],
+   "vorlage": [
+    "w_prustel"
+   ],
+   "text": "No face visible, only one round cheek from behind. "
+  },
+  "h_plustrich": {
+   "art": "hinten",
+   "malen": [
+    512,
+    512
+   ],
+   "ziel": [
+    128,
+    128
+   ],
+   "vorlage": [
+    "w_plustrich"
+   ],
+   "text": "No face visible. "
+  },
+  "h_lauschel": {
+   "art": "hinten",
+   "malen": [
+    512,
+    512
+   ],
+   "ziel": [
+    128,
+    128
+   ],
+   "vorlage": [
+    "w_lauschel"
+   ],
+   "text": "We mostly see the big spiral shell from behind, a few little red legs below it, no face. "
+  },
+  "h_nachhorn": {
+   "art": "hinten",
+   "malen": [
+    512,
+    512
+   ],
+   "ziel": [
+    128,
+    128
+   ],
+   "vorlage": [
+    "w_nachhorn"
+   ],
+   "text": "We see the big shell from behind and the golden rimmed horn opening pointing to the upper right, red legs below, no face. "
+  },
+  "h_blubbel": {
+   "art": "hinten",
+   "malen": [
+    512,
+    512
+   ],
+   "ziel": [
+    128,
+    128
+   ],
+   "vorlage": [
+    "w_blubbel"
+   ],
+   "text": "The face is not visible from behind, only the smooth shining back of the drop with the curl on top and the small bubbles. "
+  },
+  "h_girlandra": {
+   "art": "hinten",
+   "malen": [
+    512,
+    512
+   ],
+   "ziel": [
+    128,
+    128
+   ],
+   "vorlage": [
+    "w_girlandra"
+   ],
+   "text": "No face visible, the bell head from behind. "
+  }
+ }
+}
