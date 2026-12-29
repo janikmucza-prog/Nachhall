@@ -27,7 +27,7 @@ Diese Datei liegt nur auf dem Arbeitszweig `claude/brave-mccarthy-fyv3k2`, nicht
 | Unterwasserwelt mit gemalten Bildern | c6429d20ec45 |
 | Gemalte Unterwasserstadt | 3abdee1b715b |
 | Vollbild auf dem iPad | ada55a97c39c |
-| Pläne, Skripte und Gestaltungsbuch | 556a205187ba |
+| Pläne, Skripte und Gestaltungsbuch | c37324ec684f |
 
 In den Plänen steht mehr: plaene/WEITER.md (Fahrplan), plaene/HINWEISE_NAECHSTE_LANDSCHAFT.md (gemalte Karten einbauen), plaene/WICHTIG_SPRUENGE.md (iPad, falls vorhanden). Die gemalten Karten selbst liegen auf dem Zweig des anderen Chats: Stufenland 2c20e2b, Leisenarchiv 2229a0d.
 
