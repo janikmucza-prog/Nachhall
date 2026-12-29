@@ -18,7 +18,7 @@ const GLOCKEN = {
 {
   const T = [[11, 20, 'ub_stadt', 41, 17]], [gx, gy] = GLOCKEN.tor;
   meerKarte('halle_glocken', {
-    titel: 'Glockenhalle', innen: true, ohneBlase: true, trocken: () => fl('tor_halle_glocken'), musik: 'glocken', blau: 0.07, tore: T, tuer: [[gx, gy]],
+    titel: 'Glockenhalle', innen: true, ohneBlase: true, trocken: () => fl('tor_halle_glocken'), musik: 'glocken', tore: T, tuer: [[gx, gy]],
     z: [
       '|||||||||||||||||||||||',
       '|||||||||||||||||||||||',
