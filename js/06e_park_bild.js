@@ -88,7 +88,7 @@
   };
 
   // ===================================================================
-  // DÖSER: treibt auf dem Rücken, zugedeckt mit einem Seerosenblatt
+  // RÄKEL: treibt auf dem Rücken, zugedeckt mit einem Seerosenblatt
   // ===================================================================
   const DK = ton(['#64506e', '#947a98', '#bca6ba', '#e6d6de'], ['#8c6230', '#c4984e', '#e8c884', '#fcf0ca']), DB = ton(['#cdb9b6', '#efe2d8', '#fffaf2'], ['#d8c49a', '#f8ecd0', '#fffdf2']), DL = ton(['#2c6b48', '#4a9c58', '#7ec468', '#bce490'], ['#6c2858', '#a24478', '#d0789e', '#f2b4c8']), DW = ton(['#2d7f9c', '#56b2c6', '#a2dfe2', '#effcfa'], ['#3a5fa8', '#6a94d2', '#aecbee', '#f4faff']), DR = ton(['#d4688e', '#f4a4b8', '#fde4e4', '#f6c94e'], ['#d8a43c', '#f8dc80', '#fffbe0', '#e8703c']);
   const wasser = (s, G, p, x, y, a, b) => { G(wolke(x, y, a, b, 9, 0.06, p.L), DW, [[ei(x - 4, y - 1, a * 0.86, b * 0.62), DW[2]], [ei(x, y + 1, a * 0.7, b * 0.42), DW[1]]], { d: 0, h: 0 }); };
@@ -98,7 +98,7 @@
     G([...L, mitte], DL, [...[0.75, 1.5, 2.25, 3.14, 4, 4.8, 5.5].map(q => [schlauch([mitte, R(w + q, 0.5), R(w + q, 0.94)], [1.3, 1, 0.6]), DL[0]]), [rand(L, 1.6, 2.6), DL[3]]], { d: 3.6, h: 0.56 });
   };
   const seerose = (s, G, x, y, m) => { for (const [a, b, w] of [[-9, 4, -1.1], [9, 4, 1.1], [-5.4, -1, -0.5], [5.4, -1, 0.5], [0, 0.6, 0]]) G(ei(x + a * m, y + b * m, 4.2 * m, 8.6 * m, w), w ? DR[1] : DR[2], [], { d: 1.8, h: 0 }); s.oval(x, y + 7 * m, 3.8 * m, 2.8 * m, 0, DR[3]); };
-  const DOESER = { g: 0.76, klein: 0.8,
+  const RAEKEL = { g: 0.76, klein: 0.8,
     v(s, p, G) {
       const q = p.L === 1 ? -4 : p.L === 2 ? 4 : 0, x = p.tut ? 13 : 0, hub = p.L === 3 ? -2 : 0;
       wasser(s, G, p, 65, 103, 60, 15); s.x.save(); s.x.translate(0, hub);
@@ -444,7 +444,7 @@
   };
 
   // ---------- Malen ----------
-  const NEU = { Pfiffel: PFIFFEL, Döser: DOESER, Hügling: HUEGLING, Ährwin: AEHRWIN, Stapfel: STAPFEL, Dimmel: DIMMEL, Rüschel: RUESCHEL, Lugaus: LUGAUS, Öfchen: OEFCHEN };
+  const NEU = { Pfiffel: PFIFFEL, Räkel: RAEKEL, Hügling: HUEGLING, Ährwin: AEHRWIN, Stapfel: STAPFEL, Dimmel: DIMMEL, Rüschel: RUESCHEL, Lugaus: LUGAUS, Öfchen: OEFCHEN };
   // L: 0 steht, 1 bis 3 wie oben, 4 der Zwischenschritt, 5 seine Eigenart
   const malPark = (c, o, L) => {
     const Z = NEU[c.name]; if (!Z) return null; const n = o.mini ? 48 : o.gross ? 192 : 128, hinten = o.view === 'back', g = o.mini ? Z.klein : hinten && o.gross ? Z.gr || Math.min(1, Z.g * 1.12) : Z.g, s = new Stift(n * 6, g); s.nach = [];
@@ -465,16 +465,16 @@
   }; }
   // o wie in 06d_begleiter.js, dazu o.tut: true zeigt die Eigenart sofort, false nie. Ohne Angabe kommt sie im Stehen alle paar Sekunden von selbst
   { const alt = maleGang; maleGang = function (X, mx, fy, o) {
-    if (!IST(o.nr)) return alt(X, mx, fy, o); const wer = WESEN[o.nr].name, u = bildNr + o.nr * 97, tut = !o.geht && !o.froh && o.dir !== 1 && !(o.ruhe > 1500) && (o.tut || (o.tut !== false && u % 460 > 384)), welle = wer === 'Rüschel' && !(o.ruhe > 1500), weht = wer === 'Ährwin' || wer === 'Döser';
+    if (!IST(o.nr)) return alt(X, mx, fy, o); const wer = WESEN[o.nr].name, u = bildNr + o.nr * 97, tut = !o.geht && !o.froh && o.dir !== 1 && !(o.ruhe > 1500) && (o.tut || (o.tut !== false && u % 460 > 384)), welle = wer === 'Rüschel' && !(o.ruhe > 1500), weht = wer === 'Ährwin' || wer === 'Räkel';
     if (!o.geht && !tut && !welle && !weht) return alt(X, mx, fy, o); if (o.ruhe > 1500 && !o.geht) return alt(X, mx, fy, o);
     const G = gangBild(o.nr, o.dir === 1 ? 'r' : 'f', o.glanz, u % 210 < 7), P = o.weg || 0, schritt = (l) => [1, 4, 2, 4][Math.floor(P / l) & 3]; let hoch = o.froh ? Math.abs(S(bildNr / 6)) * 6 : 0, sx = 1, sy = 1, n = tut ? 5 : 0, dreh = 0, spiegel = o.dir === 3;
     if (o.geht) {
       if (wer === 'Ährwin') { const q = Math.abs(S(P / 16 * Math.PI)); hoch += q * 7; n = q > 0.45 ? 3 : 0; sy = 0.9 + q * 0.16; sx = 1.1 - q * 0.14; dreh = o.dir === 3 ? 0.06 : -0.06; }                 // hüpft mit der Schulter gegen den Wind
-      else if (wer === 'Döser') { n = [1, 0, 2, 0][Math.floor(P / 7) & 3]; dreh = S(P / 14) * 0.05; hoch += 0.6 + S(P / 7) * 0.6; }                                                                                 // treibt, das Wasser kommt mit
+      else if (wer === 'Räkel') { n = [1, 0, 2, 0][Math.floor(P / 7) & 3]; dreh = S(P / 14) * 0.05; hoch += 0.6 + S(P / 7) * 0.6; }                                                                                 // treibt, das Wasser kommt mit
       else if (wer === 'Rüschel') { n = Math.floor(P / 6) % 4; sx = 1 + S(P / 12) * 0.03; }                                                                                                                      // die Rüschen laufen als Welle
       else { n = schritt(wer === 'Pfiffel' ? 4 : wer === 'Hügling' || wer === 'Öfchen' ? 6 : 5); if (n === 4) { n = wer === 'Pfiffel' || wer === 'Lugaus' ? 4 : 0; hoch += wer === 'Öfchen' || wer === 'Hügling' ? 0 : 1.4; } if (wer === 'Hügling') dreh = n === 1 ? -0.05 : n === 2 ? 0.05 : 0; }
       if (wer === 'Stapfel' && o.dir > 1) spiegel = !spiegel;                                                                                                                                                 // er schaut dorthin, wo er herkommt
-    } else if (!tut) { if (welle) n = [0, 1, 2, 3][Math.floor(u / 18) & 3]; else if (wer === 'Döser') { dreh = S(u / 38) * 0.035; hoch += 0.6 + S(u / 26) * 0.6; } else dreh = (S(u / 31) + S(u / 12) * 0.35) * 0.05; }      // der eine wiegt sich, die andere rauscht
+    } else if (!tut) { if (welle) n = [0, 1, 2, 3][Math.floor(u / 18) & 3]; else if (wer === 'Räkel') { dreh = S(u / 38) * 0.035; hoch += 0.6 + S(u / 26) * 0.6; } else dreh = (S(u / 31) + S(u / 12) * 0.35) * 0.05; }      // der eine wiegt sich, die andere rauscht
     X.save(); X.fillStyle = 'rgba(16,24,20,0.28)'; X.beginPath(); const k = 1 - Math.min(0.45, hoch / 22); X.ellipse(mx, fy, Math.min(17, (G.r.x1 - G.r.x0) * 0.42) * k, 4.4 * k, 0, 0, 7); X.fill();
     X.translate(mx, fy - Math.round(hoch)); if (dreh) X.rotate(dreh); X.scale(spiegel ? -sx : sx, sy); X.drawImage(G.b, n * G.w, 0, G.w, G.h, -(G.r.x0 + G.r.x1 + 1) / 2, -(G.r.y1 + 1), G.w, G.h); X.restore();
   }; }

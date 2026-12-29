@@ -380,7 +380,7 @@ Der Wartplatz (`sg_platz`) liegt hinter dem Torhaus, von ihm gehen neun Wege in 
 
 | Zone | Offen nach | Neu nur hier | Ziel |
 |---|---|---|---|
-| Schonung, Stillsee, Mooshang | sofort | Pfiffel, Döser, Hügling | die alten acht |
+| Schonung, Stillsee, Mooshang | sofort | Pfiffel, Räkel, Hügling | die alten acht |
 | Kornmeer `pk_heide` | Strohweiler | Ährwin | Furche |
 | Spurenhang `pk_schnee` | Daunendorf | Stapfel | Spur |
 | Glimmgang `pk_kristall` | Pilzgarten | Dimmel | Licht |
@@ -420,7 +420,7 @@ Ein Zucken kostet ein Korn, beim zweiten ist es weg. Ein voller Halm gelingt imm
 Nach drei Fehlversuchen wird es in jeder Zone leichter. In Kornmeer, Spurenhang, Lugsand und Glutgarten laufen dazu Wesen sichtbar herum, im Riffgarten schwimmen sie als Schatten. Sie sind Teil von `W.sg.z` und stehen nie im Spielstand.
 
 ### Wer in den sechs neuen Zonen lebt
-Fett: läuft nirgends sonst wild herum. In Schonung, Stillsee und Mooshang kommen Pfiffel, Döser und Hügling zu den neun alten dazu.
+Fett: läuft nirgends sonst wild herum. In Schonung, Stillsee und Mooshang kommen Pfiffel, Räkel und Hügling zu den neun alten dazu.
 
 | Zone | Art | Stufe | wann | Herz | frisst auch |
 |---|---|---|---|---|---|
