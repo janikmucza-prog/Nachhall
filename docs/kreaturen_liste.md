@@ -1,6 +1,6 @@
 # Nachhall: Liste der 407 Kreaturen
 
-Erzeugt aus `js/03_daten_wesen.js` mit `node tools/liste.js`. Nicht von Hand ändern. Nr. 387 bis 390 stehen in `js/04b_kueken.js` und schlüpfen nur aus Eiern, Nr. 391 bis 399 stehen in `js/04c_parkarten.js` und leben nur im Park.
+Erzeugt aus `js/03_daten_wesen.js` mit `node tools/liste.js`. Nicht von Hand ändern. Nr. 387 bis 390 stehen in `js/04b_kueken.js` und schlüpfen nur aus Eiern, Nr. 391 bis 399 stehen in `js/04c_parkarten.js` und leben nur im Park, Nr. 400 bis 407 stehen in `js/04d_meerwesen.js` und leben nur in Unterblau.
 
 | Nr | Name | Typen | Gestalt | Stufe | Vorstufe | Seltenheit |
 |---|---|---|---|---|---|---|
@@ -403,11 +403,11 @@ Erzeugt aus `js/03_daten_wesen.js` mit `node tools/liste.js`. Nicht von Hand än
 | 397 | Rüschel | Flut / Licht | Schnecke oder Muschel | 1 von 1 |  | nur im Park |
 | 398 | Lugaus | Fels / Sturm | Echse | 1 von 1 |  | nur im Park |
 | 399 | Öfchen | Glut / Erz | Golem | 1 von 1 |  | nur im Park |
-| 400 | Kräusel | Flut / Ranke | rundes Kerlchen | 1 von 2 |  | mittel |
-| 401 | Fransolin | Flut / Ranke | Stern | 2 von 2 | Kräusel | mittel |
-| 402 | Prustel | Flut | Fisch | 1 von 2 |  | häufig |
-| 403 | Plustrich | Flut | Fisch | 2 von 2 | Prustel | häufig |
-| 404 | Lauschel | Flut / Schall | Krebs oder Skorpion | 1 von 2 |  | mittel |
-| 405 | Nachhorn | Flut / Schall | Krebs oder Skorpion | 2 von 2 | Lauschel | mittel |
-| 406 | Blubbel | Flut / Sturm | Qualle | 1 von 1 |  | mittel |
-| 407 | Girlandra | Flut / Funke | Qualle | 1 von 1 |  | selten |
+| 400 | Kräusel | Flut / Ranke | rundes Kerlchen | 1 von 2 |  | nur in Unterblau |
+| 401 | Fransolin | Flut / Ranke | Stern | 2 von 2 | Kräusel | nur in Unterblau |
+| 402 | Prustel | Flut | Fisch | 1 von 2 |  | nur in Unterblau |
+| 403 | Plustrich | Flut | Fisch | 2 von 2 | Prustel | nur in Unterblau |
+| 404 | Lauschel | Flut / Schall | Krebs oder Skorpion | 1 von 2 |  | nur in Unterblau |
+| 405 | Nachhorn | Flut / Schall | Krebs oder Skorpion | 2 von 2 | Lauschel | nur in Unterblau |
+| 406 | Blubbel | Flut / Sturm | Qualle | 1 von 1 |  | nur in Unterblau |
+| 407 | Girlandra | Flut / Funke | Qualle | 1 von 1 |  | nur in Unterblau |

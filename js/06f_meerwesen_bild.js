@@ -246,7 +246,7 @@
   // ===================================================================
   // NACHHORN: das Haus passt jetzt. Es ist ein Horn, einmal ums Herz gewunden
   // ===================================================================
-  const NACHHORN = { g: 0.98, klein: 0.98, gr: 1,
+  const NACHHORN = { g: 0.98, klein: 0.95, gr: 1,
     v(s, p, G) {
       const a = p.L === 1 ? 5 : 0, b = p.L === 2 ? 5 : 0, t = p.tut ? 1 : 0, n = p.L === 1 ? -0.03 : p.L === 2 ? 0.03 : 0;
       for (const [x, X, h] of [[86, 106, a], [76, 90, b], [66, 72, a]]) beinchen(G, x, 98, X + (h ? -4 : 2), 117 - h, 5, LK);
