@@ -44,7 +44,7 @@ async def karte(b, melde, bild):
             name = 'Karte %dx%d %s' % (w, h, 'mit Kreuz' if kreuz else 'ohne Kreuz'); breit = min(w, h) >= 600
             cx = await b.new_context(viewport={'width': w, 'height': h}, has_touch=True, is_mobile=True, device_scale_factor=2)
             pg = await cx.new_page(); fehler = []; pg.on('pageerror', lambda e: fehler.append(str(e)[:300])); cdp = await cx.new_cdp_session(pg)
-            await pg.add_init_script("window.__ohneSchleife = true;"); await pg.goto('file://' + ROOT + '/index.html'); await pg.wait_for_timeout(400); await pg.evaluate(HELFER)
+            await pg.add_init_script("window.__ohneSchleife = true;"); await pg.goto('file://' + ROOT + '/index.html'); await pg.wait_for_timeout(400); await pg.evaluate("typeof LANDBILD === 'undefined' ? 0 : LANDBILD.bereit().then(() => 0)"); await pg.evaluate(HELFER)
             await pg.evaluate("(async () => { setzeKreuz(%s); T.neu(); SP.besucht = Object.fromEntries(Object.keys(KARTEN_ORTE).map(id => [id, 1])); AUFGABEN.slice(0, 30).forEach((q, i) => { SP.flags['q_' + q.id] = i < 20 ? 1 : 2; }); await T.bilder(3); window.vorher = JSON.stringify([T.lage().bild, W.s.x, W.s.y, W.karte.id]); ereignis(kartenMenue); await KS.bereit; await T.bilder(3); })()" % ('true' if kreuz else 'false'))
             st = lambda: pg.evaluate("KS.offen ? (({ seite, land, ort, auf, teil, info, fokus, tasten, format }) => ({ seite, land, ort, auf, teil, info, fokus, tasten, format }))(KS.stand()) : { zu: UI.length }")
             async def tipp(id, n=1):      # n = 2: zweimal schnell auf dieselbe Stelle des Schirms
@@ -110,7 +110,7 @@ async def lager(b, melde, bild):
             name = 'Lager %dx%d %s' % (w, h, 'mit Kreuz' if kreuz else 'ohne Kreuz')
             cx = await b.new_context(viewport={'width': w, 'height': h}, has_touch=True, is_mobile=True, device_scale_factor=2)
             pg = await cx.new_page(); fehler = []; pg.on('pageerror', lambda e: fehler.append(str(e)[:300])); cdp = await cx.new_cdp_session(pg)
-            await pg.add_init_script("window.__ohneSchleife = true;"); await pg.goto('file://' + ROOT + '/index.html'); await pg.wait_for_timeout(400); await pg.evaluate(HELFER)
+            await pg.add_init_script("window.__ohneSchleife = true;"); await pg.goto('file://' + ROOT + '/index.html'); await pg.wait_for_timeout(400); await pg.evaluate("typeof LANDBILD === 'undefined' ? 0 : LANDBILD.bereit().then(() => 0)"); await pg.evaluate(HELFER)
             await pg.evaluate("(async () => { setzeKreuz(%s); T.neu(); for (const i of Object.keys(ITEMS)) SP.beutel[i] = 3; for (let n = 1; n < 40; n++) SP.gehege.push(neueKreatur(n * 5, 9)); for (const n of ['Tschilp', 'Kerno', 'Teichkeim']) SP.team.push(neueKreatur(wesenNr(n), 12)); SP.team[0].kp = 5; for (let n = 1; n < 390; n++) SP.gesehen[n] = SP.gebunden[n] = 1; await T.bilder(3); window.vorher = JSON.stringify([T.lage().bild, W.s.x, W.s.y, W.karte.id]); })()" % ('true' if kreuz else 'false'))
             st = lambda: pg.evaluate("KS.offen ? (({ seite, zeigt, stapel, meldung, fokus, tasten, format }) => ({ seite, zeigt, stapel: stapel.join('>'), meldung, fokus, tasten, format }))(KS.stand()) : { zu: UI.length }")
             async def tipp(id):
@@ -168,7 +168,7 @@ async def main():
             pg = await cx.new_page(); fehler = []
             pg.on('pageerror', lambda e: fehler.append(str(e)[:300]))
             await pg.add_init_script("window.__ohneSchleife = true;")
-            await pg.goto('file://' + ROOT + '/index.html'); await pg.wait_for_timeout(500)
+            await pg.goto('file://' + ROOT + '/index.html'); await pg.wait_for_timeout(500); await pg.evaluate("typeof LANDBILD === 'undefined' ? 0 : LANDBILD.bereit().then(() => 0)")
             await pg.evaluate(HELFER)
             cdp = await cx.new_cdp_session(pg)
             async def finger(art, pts):

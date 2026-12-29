@@ -24,7 +24,8 @@ LANDBILD.neu = neu; LANDBILD.lesen = lesen;
 // ---------- Anmelden ----------
 // daten: siehe js/08t_land_gruenwirr.js. Innenräume, Park und Unterwasserkarten nimmt keine Landschaft auf, auch wenn jemand sie aus Versehen einträgt
 LANDBILD.melde = (name, daten) => {
-  const L = LANDBILD.laender[name] = Object.assign({ name, zustand: 'fern', nr: Object.keys(LANDBILD.laender).length + 1 }, daten);
+  const L = LANDBILD.laender[name] = Object.assign({ name, zustand: 'fern', nr: Object.keys(LANDBILD.laender).length + 1, gras2: daten.gras, platz: daten.weg, kronen: [], halme: [], blumen: [], streuen: [], fuss: [], ecke: [], unterholz: [], ding: {}, haus: {}, tuer: {}, licht: {}, laub: {} }, daten);
+  for (const id in L.sicht) FREIE_SICHT[id] = (FREIE_SICHT[id] || []).concat(L.sicht[id].split(' ').map(p => p.split(',').map(Number)));
   for (const id of daten.karten) { const k = KARTEN[id]; if (k && !k.innen && !k.sg && !k.meerKarte && k.region !== 'Unterblau') LANDBILD.vonKarte[id] = L; }
 };
 const landVon = LANDBILD.von = (k) => (k && KARTEN[k.id] === k && LANDBILD.vonKarte[k.id]) || null;
@@ -42,10 +43,10 @@ LANDBILD.bereit = () => Promise.all(Object.values(LANDBILD.laender).map(LANDBILD
 // Die Bögen werden einmal in kleine Leinwände zerlegt, danach braucht sie niemand mehr. Darf der Browser sie nicht lesen (Datei ohne Webseite), gilt das als nicht geladen
 function zerlegen(L, teile, boden) {
   const T = L.bild = {}, K = L.kachel = {};
-  for (const n in L.teile) { const [x, y, w, h, licht] = L.teile[n], [c, X] = neu(w, h); X.drawImage(teile, x, y, w, h, 0, 0, w, h); c.licht = (L.licht || {})[n] || licht || []; T[n] = c; }
+  for (const n in L.teile) { const [x, y, w, h, licht] = L.teile[n], [c, X] = neu(w, h); X.drawImage(teile, x, y, w, h, 0, 0, w, h); c.licht = L.licht[n] || licht || []; T[n] = c; }
   for (const n in L.boden) { const [x, y, w, h] = L.boden[n], [c, X] = neu(w, h); X.drawImage(boden, x, y, w, h, 0, 0, w, h); K[n] = { w, h, c, d: lesen(c).data }; }
   for (const n of Object.keys(T)) if (T[n].licht.length) nachtBild(T[n]);
-  const haeuser = new Set(Object.values(L.haus || {}).flatMap(o => Object.values(o))); for (const n of haeuser) fussSchatten(T[n]);
+  const haeuser = new Set(Object.values(L.haus).flatMap(o => Object.values(o))); for (const n of haeuser) fussSchatten(T[n]);
   baumReihen(L); fleck(0, 0);
 }
 // Am Tag sind Scheiben und Laternen matt, wie Glas ohne Licht dahinter. Das helle Bild dazu liegt in c.nacht und kommt nachts über die Dunkelheit
@@ -81,6 +82,9 @@ let MALT = null;                                      // die Landschaft, für di
 // Am oberen Kartenrand hängen Kronen herein, deren Bäume außerhalb stehen. Sie enden rund und über den Stämmen davor, nicht als gerade Kante auf der Wiese
 { const alt = kronenStueck; kronenStueck = function (b, h) { if (!MALT) return alt(b, h); return b.kronenrand || (b.kronenrand = (() => { const hoch = Math.min(h, 44), [c, X] = neu(b.width, hoch); X.drawImage(b, 0, 0); X.globalCompositeOperation = 'destination-in'; X.beginPath(); X.ellipse(b.width / 2, 0, b.width * 0.56, hoch, 0, 0, 7); X.fill(); return c; })()); }; }
 
+// Länder mit eigener Baumzeichnung (LAND, BIO) nehmen ihr Bild nicht aus BAUM. Dort wird nur das Bild getauscht, Fußpunkt und Verschiebung für die freie Sicht bleiben
+{ const alt = baumDing; baumDing = function (x, y, tiefe) { const o = alt(x, y, tiefe); if (!MALT || !o || !o.b) return o; const b = BAUM[Math.min(2, tiefe)][baumNr(x, y)]; return o.b === b ? o : Object.assign({}, o, { b, x: o.x + ((o.b.width - b.width) >> 1), t: o.t + o.b.height - b.height }); }; }
+
 // ---------- Busch, kleine Dinge, hohes Gras, Riesenwurzel ----------
 const eins = (L, liste, x, y, s) => L.bild[liste[Math.floor(streuZahl(x, y, s) * liste.length)]];
 { const alt = busch; busch = function (x, y) { return MALT ? eins(MALT, MALT.busch, x, y, 9) : alt(x, y); }; }
@@ -99,13 +103,13 @@ LANDBILD.haeuser = (k, L) => {
   for (let y = 0; y < k.h; y++) for (let x = 0; x < k.w; x++) {
     if (!bau(x, y) || war.has(y * k.w + x)) continue; const h = { x0: x, x1: x, y0: y, y1: y, tx: -1, ty: -1 }, offen = [[x, y]]; war.add(y * k.w + x);
     while (offen.length) { const [a, b] = offen.pop(); h.x0 = Math.min(h.x0, a); h.x1 = Math.max(h.x1, a); h.y0 = Math.min(h.y0, b); h.y1 = Math.max(h.y1, b); if (k.z[b][a] === 'D') { h.tx = a; h.ty = b; } for (const [da, db] of N4) if (bau(a + da, b + db) && !war.has((b + db) * k.w + a + da)) { war.add((b + db) * k.w + a + da); offen.push([a + da, b + db]); } }
-    const tor = (k.tore || []).find(t => t[0] === h.tx && t[1] === h.ty), plan = (L.haus || {})[k.id] || {}, name = (tor && plan[tor[2]]) || plan[h.tx + ',' + h.ty]; h.ziel = tor ? tor[2] : h.tx + ',' + h.ty;
-    if (name) { h.b = L.bild[name]; const mitte = h.tx < 0 ? (h.x0 + h.x1 + 1) * 16 : h.tx * K2 + 16; h.tuer = mitte; h.x = mitte - ((L.tuer || {})[name] || h.b.width >> 1); h.unten = (h.y1 + 1) * K2; h.t = h.unten - h.b.height; }      // die gemalte Tür steht genau über dem Türfeld
+    const tor = (k.tore || []).find(t => t[0] === h.tx && t[1] === h.ty), plan = L.haus[k.id] || {}, name = (tor && plan[tor[2]]) || plan[h.tx + ',' + h.ty]; h.ziel = tor ? tor[2] : h.tx + ',' + h.ty;
+    if (name) { h.b = L.bild[name]; const mitte = h.tx < 0 ? (h.x0 + h.x1 + 1) * 16 : h.tx * K2 + 16; h.tuer = mitte; h.x = mitte - (L.tuer[name] || h.b.width >> 1); h.unten = (h.y1 + 1) * K2; h.t = h.unten - h.b.height; }      // die gemalte Tür steht genau über dem Türfeld
     aus.push(h);
   }
   return aus;
 };
-LANDBILD.wurzel = (k, L) => { if (!L.riese) return null; let x0 = 99, x1 = -1, y1 = -1; for (let y = 0; y < k.h; y++) for (let x = 0; x < k.w; x++) if (k.z[y][x] === 'O') { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y1 = y; } if (x1 < 0) return null; const b = L.bild[L.riese], m = (x0 + x1 + 1) * 16, u = (y1 + 1) * K2 + 4; return { b, tuer: m, x: m - (b.width >> 1), unten: u, t: u - b.height, riese: true }; };
+LANDBILD.wurzel = (k, L) => { if (!L.riese) return null; let x0 = 99, x1 = -1, y1 = -1; for (let y = 0; y < k.h; y++) for (let x = 0; x < k.w; x++) if (k.z[y][x] === 'O') { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y1 = y; } if (x1 < 0) return null; const b = L.bild[L.riese], spalte = (L.riesentuer || {})[k.id], m = spalte === undefined ? (x0 + x1 + 1) * 16 : spalte * K2 + 16, u = (y1 + 1) * K2 + 4; return { b, tuer: m, x: m - (L.tuer[L.riese] || b.width >> 1), unten: u, t: u - b.height, riese: true }; };
 let HAUSREIHE = null;                                 // beim Zusammensetzen einer Karte: die Häuser, die hausBild gleich der Reihe nach fragt
 { const alt = hausBild; hausBild = function (...a) { const h = HAUSREIHE && HAUSREIHE.shift(); return h && h.b ? { c: h.b, fenster: [], licht: [] } : alt(...a); }; }
 
@@ -118,15 +122,16 @@ let BAUT = null;
   if (k.gemalt === undefined) k.gemalt = M.zustand === 'da';
   const vor = [MALT, HAUSREIHE, BAUT, SAAT], L = MALT = k.gemalt ? M : null; if (!L) { try { return alt(k); } finally { MALT = vor[0]; } }
   SAAT = hashStr(k.id) & 0xffffff; const titel = k.titel, dicht = k.schmuckdicht, haeuser = LANDBILD.haeuser(k, L), wurzel = LANDBILD.wurzel(k, L); HAUSREIHE = haeuser.slice(); BAUT = { k, L, haeuser: haeuser.filter(h => h.b).concat(wurzel || []) };
-  if ((L.kronen || []).includes(k.id)) k.titel = '';      // die alten Baumstützen und der alte Kronenboden hängen in 05b am Titel
+  if (L.kronen.includes(k.id)) k.titel = '';      // die alten Baumstützen und der alte Kronenboden hängen in 05b am Titel
   k.schmuckdicht = 1e-9;                                  // kein alter Streuschmuck auf dem gemalten Boden, nur die Seerosen bleiben
   try { const t = alt(k); einrichten(k, L, t, BAUT.haeuser); return t; } finally { [MALT, HAUSREIHE, BAUT, SAAT] = vor; k.titel = titel; if (dicht === undefined) delete k.schmuckdicht; else k.schmuckdicht = dicht; }
 }; }
 function einrichten(k, L, t, haeuser) {
-  const laub = new Set(((L.laub || {})[k.id] || []).map(n => STOFF[n]));
+  const laub = new Set((L.laub[k.id] || []).map(n => STOFF[n]));
   for (const o of t.dinge) {
     if (!o.b) continue; if (laub.has(o.b)) o.b = laubBild(L, o.b); const h = haeuser.find(q => q.b === o.b && Math.abs(o.t + o.b.height - q.unten) < 6 && Math.abs(o.x - q.x) < 60);
-    if (h) { o.x = h.x; o.haus = h; if (o.s) o.s = null; } if (o.b.licht && o.b.licht.length) o.licht = h ? [] : o.b.licht.map(l => [o.x + l[0], o.t + l[1], 1]);
+    if (h) { o.x = h.x; o.haus = h; if (o.s) o.s = null; if (h.riese) o.y -= 10; }      // vor dem Riesen steht später seine Tür
+    if (o.b.licht && o.b.licht.length) o.licht = h ? [] : o.b.licht.map(l => [o.x + l[0], o.t + l[1], 1]);
   }
   if (!k.z.some(r => r.includes('C'))) { bewuchs(k, L, t, haeuser); streuen(k, L, t); }
   unterholz(k, L, t);
@@ -145,7 +150,7 @@ const laubBild = (L, alt) => alt.laub || (alt.laub = (() => {
 })());
 // Unter der vordersten Baumreihe wächst Gestrüpp, sonst stünden die Stämme alle auf einer geraden Linie
 function unterholz(k, L, t) {
-  const pflanzen = (L.unterholz || []).map(n => L.bild[n]); if (!pflanzen.length) return;
+  const pflanzen = L.unterholz.map(n => L.bild[n]); if (!pflanzen.length) return;
   for (const o of t.dinge.slice()) {
     if (!o.baum || o.ty + 1 >= k.h || '#C'.includes(k.z[o.ty + 1][o.tx])) continue; const rand = o.ty <= 1 ? 26 : o.tx <= 1 || o.tx >= k.w - 2 ? 12 : 0, [c, X] = neu(56, 48);
     for (let i = 0; i < 3; i++) { const z = streuZahl(o.tx * 3 + i, o.ty, 91), b = pflanzen[Math.floor(z * pflanzen.length)]; if (z * 53 % 1 > 0.82) continue; X.save(); X.translate(12 + i * 13 + Math.floor(z * 97 % 1 * 8), 43 + Math.floor(z * 29 % 1 * 5) - b.height); if (z * 11 % 1 < 0.5) X.scale(-1, 1); X.drawImage(b, -(b.width >> 1), 0); X.restore(); }
@@ -156,14 +161,15 @@ function unterholz(k, L, t) {
 function bewuchs(k, L, t, haeuser) {
   for (const h of haeuser) {
     if (h.riese) continue; const w = h.b.width, im = lesen(h.b).data, zeile = h.b.height - 6; let l = w, r = 0; for (let x = 0; x < w; x++) if (im[(zeile * w + x) * 4 + 3]) { l = Math.min(l, x); r = Math.max(r, x); }
-    const [c, X] = neu(w + 40, 60), setz = (n, x, tief) => { const b = L.bild[n], f = (k.z[Math.min(k.h - 1, h.unten >> 5)] || [])[(h.x + x) >> 5]; if (Math.abs(h.x + x - h.tuer) < 24 + b.width / 2 || !'.=*'.includes(f || '#')) return; X.drawImage(b, Math.round(20 + x - b.width / 2), 48 + tief - b.height); };
+    const [c, X] = neu(w + 40, 60), setz = (n, x, tief) => { const b = L.bild[n]; if (!b) return; const f = (k.z[Math.min(k.h - 1, h.unten >> 5)] || [])[(h.x + x) >> 5]; if (Math.abs(h.x + x - h.tuer) < 24 + b.width / 2 || !'.=*'.includes(f || '#')) return; X.drawImage(b, Math.round(20 + x - b.width / 2), 48 + tief - b.height); };
     for (let x = l + 3; x < r - 2;) { const z = streuZahl(h.x + x, h.unten, 17); if (z < 0.74) setz(L.fuss[Math.floor(z * 997) % L.fuss.length], x, 1 + Math.floor(z * 31) % 5); x += 11 + Math.floor(z * 13); }
-    const e = h.x0 % L.ecke.length; setz(L.ecke[e], l - 1, 5); setz(L.ecke[(e + 1) % L.ecke.length], r + 1, 6);
+    const e = h.x0 % (L.ecke.length || 1); setz(L.ecke[e], l - 1, 5); setz(L.ecke[(e + 1) % L.ecke.length], r + 1, 6);
     t.dinge.push({ extra: true, y: h.unten - K2 + 0.5, x: h.x - 20, t: h.unten - 48, b: c });
   }
 }
 // Kleines Grün auf freier Wiese, nie neben etwas, das man ansprechen oder aufheben kann
 function streuen(k, L, t) {
+  if (!L.streuen.length) return;
   const belegt = new Set(), sperre1 = (x, y) => { for (let a = -1; a < 2; a++) for (let b = -1; b < 2; b++) belegt.add((x + a) + ',' + (y + b)); };
   for (const liste of [k.extras, k.figuren, k.items, k.briefe]) for (const e of liste || []) sperre1(Math.round(e.x), Math.round(e.y)); for (const e of k.tore || []) sperre1(e[0], e[1]); for (const n of ['schilder', 'taten', 'marken']) for (const p in k[n] || {}) sperre1(...p.split(',').map(Number));
   for (let y = 1; y < k.h - 1; y++) for (let x = 1; x < k.w - 1; x++) if (k.z[y][x] === '.' && !belegt.has(x + ',' + y) && streuZahl(x, y, 41) < (L.streu || 0)) { const b = eins(L, L.streuen, x, y, 43); t.dinge.push({ extra: true, y: y * K2 + 24, x: x * K2 + 16 - (b.width >> 1) + Math.round((streuZahl(x, y, 44) - 0.5) * 8), t: y * K2 + 28 - b.height, b }); }
@@ -212,7 +218,10 @@ let WARTET = null;                                    // { k, bis }: Das Spiel s
   if (WARTET) { const L = landVon(WARTET.k); if (W.karte === WARTET.k && L.zustand === 'laedt' && performance.now() < WARTET.bis) return; if (W.karte === WARTET.k) { entscheide(WARTET.k); W.fade = 12; } WARTET = null; }
   return alt();
 }; }
-{ const alt = zeichneWelt; zeichneWelt = function () { if (!WARTET) return alt(); ctx.fillStyle = '#080a10'; ctx.fillRect(0, 0, LW, LH); }; }
+{ const alt = zeichneWelt; zeichneWelt = function () {
+  if (WARTET) { ctx.fillStyle = '#080a10'; ctx.fillRect(0, 0, LW, LH); return; }
+  const k = W.karte; if (!gemalt(k) || k.kahl) return alt(); k.kahl = true; try { return alt(); } finally { delete k.kahl; }      // kahl: ohne die bunten Blütenpunkte, die zur alten Wiese gehören
+}; }
 LANDBILD.wartet = () => !!WARTET;
 // Schon hinter dem Startbild: die Landschaft des gespeicherten Orts, bei einem neuen Spiel die der Startkarte
 document.addEventListener('DOMContentLoaded', () => { let id = null; try { const s = laden(); id = s && s.karte; } catch (e) { } LANDBILD.vorab(id || neuerStand('').karte); });
