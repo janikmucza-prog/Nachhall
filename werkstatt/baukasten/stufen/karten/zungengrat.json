@@ -1,0 +1,143 @@
+{
+"stufen": [
+[
+5.6,
+1
+],
+[
+8,
+2
+],
+[
+22.2,
+3
+],
+[
+31.2,
+4
+]
+],
+"haeuser": [],
+"pfade": [],
+"beete": [],
+"laub": [
+[
+160,
+330
+],
+[
+560,
+800
+]
+],
+"rand_frei": [
+[
+13,
+1,
+26,
+3
+]
+],
+"zunge": [
+19.5,
+6.05,
+16.2,
+104
+],
+"gross": [
+[
+"o_zungenberg",
+19.5,
+8.95,
+{
+"unter": -6
+}
+],
+[
+"o_treppe_frei",
+25,
+15.6,
+{
+"unter": -6
+}
+],
+[
+"o_treppe_frei",
+12.6,
+18.6,
+{
+"unter": -6
+}
+]
+],
+"spuren": {
+"haus": {
+"eike": [
+[
+"o_steinschleuder",
+7.6,
+10.6
+]
+],
+"balthasar": [
+[
+"o_sammelkarren",
+29.2,
+10.9
+]
+],
+"piet": [
+[
+"o_wolkenangel",
+4.9,
+23.2
+]
+],
+"anselm": [
+[
+"o_baender",
+30.4,
+28.0
+]
+]
+},
+"frei": [
+[
+"o_ringlaterne",
+15.2,
+22.8
+],
+[
+"o_sonnenuhr",
+15.6,
+34.0
+]
+],
+"wolken": [
+[
+"wolkenschaf",
+14,
+12.6,
+0
+],
+[
+"wolkenschaf",
+30.6,
+20.4,
+1
+],
+[
+"wolkenschaf",
+11.0,
+28.2,
+0
+],
+[
+"o_wolkenboot",
+12.4,
+23.8,
+0
+]
+]
+}
+}

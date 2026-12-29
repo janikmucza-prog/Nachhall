@@ -306,5 +306,203 @@
    28,
    83
   ]
+ },
+ {
+  "name": "o_gaehnstein",
+  "datei": "o_gaehnstein.png",
+  "gross": "gross/o_gaehnstein.png",
+  "breite": 104,
+  "hoehe": 69,
+  "fuss": [
+   52,
+   68
+  ]
+ },
+ {
+  "name": "o_wolkennest",
+  "datei": "o_wolkennest.png",
+  "gross": "gross/o_wolkennest.png",
+  "breite": 112,
+  "hoehe": 77,
+  "fuss": [
+   56,
+   76
+  ]
+ },
+ {
+  "name": "o_ratsfeuer",
+  "datei": "o_ratsfeuer.png",
+  "gross": "gross/o_ratsfeuer.png",
+  "breite": 71,
+  "hoehe": 78,
+  "fuss": [
+   35,
+   77
+  ]
+ },
+ {
+  "name": "o_wolkenangel",
+  "datei": "o_wolkenangel.png",
+  "gross": "gross/o_wolkenangel.png",
+  "breite": 60,
+  "hoehe": 72,
+  "fuss": [
+   30,
+   71
+  ]
+ },
+ {
+  "name": "o_wolkenboot",
+  "datei": "o_wolkenboot.png",
+  "gross": "gross/o_wolkenboot.png",
+  "breite": 83,
+  "hoehe": 80,
+  "fuss": [
+   41,
+   79
+  ]
+ },
+ {
+  "name": "o_haengematte",
+  "datei": "o_haengematte.png",
+  "gross": "gross/o_haengematte.png",
+  "breite": 97,
+  "hoehe": 72,
+  "fuss": [
+   48,
+   71
+  ]
+ },
+ {
+  "name": "o_kissenberg",
+  "datei": "o_kissenberg.png",
+  "gross": "gross/o_kissenberg.png",
+  "breite": 70,
+  "hoehe": 44,
+  "fuss": [
+   35,
+   43
+  ]
+ },
+ {
+  "name": "o_steinschleuder",
+  "datei": "o_steinschleuder.png",
+  "gross": "gross/o_steinschleuder.png",
+  "breite": 60,
+  "hoehe": 74,
+  "fuss": [
+   30,
+   73
+  ]
+ },
+ {
+  "name": "o_sammelkarren",
+  "datei": "o_sammelkarren.png",
+  "gross": "gross/o_sammelkarren.png",
+  "breite": 58,
+  "hoehe": 64,
+  "fuss": [
+   29,
+   63
+  ]
+ },
+ {
+  "name": "o_zungenberg",
+  "datei": "o_zungenberg.png",
+  "gross": "gross/o_zungenberg.png",
+  "breite": 363,
+  "hoehe": 272,
+  "fuss": [
+   181,
+   271
+  ]
+ },
+ {
+  "name": "o_ratssitz",
+  "datei": "o_ratssitz.png",
+  "gross": "gross/o_ratssitz.png",
+  "breite": 40,
+  "hoehe": 35,
+  "fuss": [
+   20,
+   34
+  ]
+ },
+ {
+  "name": "o_rutsche",
+  "datei": "o_rutsche.png",
+  "gross": "gross/o_rutsche.png",
+  "breite": 41,
+  "hoehe": 92,
+  "fuss": [
+   20,
+   91
+  ]
+ },
+ {
+  "name": "o_picknick",
+  "datei": "o_picknick.png",
+  "gross": "gross/o_picknick.png",
+  "breite": 88,
+  "hoehe": 43,
+  "fuss": [
+   44,
+   42
+  ]
+ },
+ {
+  "name": "o_leiter",
+  "datei": "o_leiter.png",
+  "gross": "gross/o_leiter.png",
+  "breite": 39,
+  "hoehe": 112,
+  "fuss": [
+   19,
+   111
+  ]
+ },
+ {
+  "name": "o_wendel_schuhe",
+  "datei": "o_wendel_schuhe.png",
+  "gross": "gross/o_wendel_schuhe.png",
+  "breite": 223,
+  "hoehe": 226,
+  "fuss": [
+   111,
+   225
+  ]
+ },
+ {
+  "name": "o_wendel_bauch",
+  "datei": "o_wendel_bauch.png",
+  "gross": "gross/o_wendel_bauch.png",
+  "breite": 228,
+  "hoehe": 226,
+  "fuss": [
+   114,
+   225
+  ]
+ },
+ {
+  "name": "o_wendel_kopf",
+  "datei": "o_wendel_kopf.png",
+  "gross": "gross/o_wendel_kopf.png",
+  "breite": 220,
+  "hoehe": 216,
+  "fuss": [
+   110,
+   215
+  ]
+ },
+ {
+  "name": "o_taschentuch",
+  "datei": "o_taschentuch.png",
+  "gross": "gross/o_taschentuch.png",
+  "breite": 78,
+  "hoehe": 70,
+  "fuss": [
+   39,
+   69
+  ]
  }
 ]

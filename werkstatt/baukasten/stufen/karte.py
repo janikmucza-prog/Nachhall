@@ -4,7 +4,7 @@ import numpy as np
 from PIL import Image,ImageDraw,ImageFilter
 from scipy import ndimage as nd
 U=os.path.dirname(os.path.abspath(__file__))+'/';HH_=U+'../../haeuser/';NAME=sys.argv[1];K_=json.load(open(U+f'karten/{NAME}.json'));SCHNEE=K_.get('schnee',0)
-P=json.load(open(U+f'karten/{NAME}.plan.json'));Z=P['raster'];Z[0],Z[-1]=[''.join('=' if c not in '#~.' else c for c in z) for z in(Z[0],Z[-1])];h,w=len(Z),len(Z[0]);W,HH=w*32,h*32;r=random.Random(7);y,x=np.mgrid[:HH,:W]
+P=json.load(open(U+f'karten/{NAME}.plan.json'));Z=P['raster'];Z[0],Z[-1]=[''.join('=' if c not in '#~.' else c for c in z) for z in(Z[0],Z[-1])];Z=[z.replace('_','~') for z in Z];h,w=len(Z),len(Z[0]);W,HH=w*32,h*32;r=random.Random(7);y,x=np.mgrid[:HH,:W]
 def bild(n):
     for d in(HH_+'terrassen/',HH_+'gipfeldorf/',U+'orte/',U):
         if os.path.exists(d+n+'.png'): return Image.open(d+n+'.png').convert('RGBA')
@@ -89,7 +89,7 @@ for k_,ln in enumerate(LN):                                                  # d
     M=(dd>=0)&(dd<ho_[None])&fr_;st_=(x+(rausch(9,90+k_)*8).astype(int))%(15);fu_=(st_<2)|(dd>ho_[None]-2);B[M]=(np.array([206,150,92])*np.where(dd<4,1.12,np.where(dd<7,.95,.78))[...,None]*(.84+.32*rausch(7,95+k_)[...,None])*np.where(fu_,.5,1)[...,None])[M]
     M=(dd>=-5+gr*3)&(dd<gr*4.5-.5)&fr_;B[M]=B[M]*.35+np.array([176,190,84])*.65*(.8+.4*gr[M][:,None])   # Gras haengt ueber die Kante
     q=np.clip(1-(dd-ho_[None])/22,0,1)*(dd>=ho_[None])*fr_;B*=(1-.5*q)[...,None]
-bild_=Image.fromarray(B.clip(0,255).astype(np.uint8)).convert('RGBA');D=[];OHNE={'laternenschnur','figur','wolkenschaf','tempel','kletterwand','d_verwehung','fahnen','o_scheibe','o_treppe_nirgendwo','o_treppe_frei'}
+bild_=Image.fromarray(B.clip(0,255).astype(np.uint8)).convert('RGBA');D=[];OHNE={'laternenschnur','figur','wolkenschaf','tempel','kletterwand','d_verwehung','fahnen','o_scheibe','o_treppe_nirgendwo','o_treppe_frei','o_zungenberg','zunge','o_wolkenboot'}
 def beschneit(b,n):
     a=np.array(b).astype(float);m=a[...,3]>0;hh,ww=m.shape;of=np.zeros((hh,ww));l=a[...,:3].mean(-1);vor=np.vstack([np.zeros((3,ww)),l[:-3]])
     rs=np.random.RandomState(len(n)*7+ww);rz=nd.zoom(rs.rand(hh//5+3,ww//5+3),5,order=1)[:hh,:ww];kopf=np.where(m.any(0),m.argmax(0),hh);tiefe=np.arange(hh)[:,None]-kopf[None]
@@ -155,6 +155,7 @@ for j in range(h):
                     s_=r.choice((-1,1));dq.polygon([(a,b_+4),(a+s_*5,b_),(a+s_*11,b_+5),(a+s_*5,b_+4)],fill=r.choice([(74,116,44,255),(104,146,54,255),(150,178,72,255)]))
             D.append((Y,q_,X-23,Y-61,'bambus'))
         elif c=='^' and K_.get('wind'): ding('o_schutzfels',X,Y+4);L.append((X,Y-12,40))
+        elif c=='^' and K_.get('fels'): ding(K_['fels'],X,Y+2)
         elif c in '^T': ding('fels3',X,Y,f=1.15)
         elif c=='A': ding('steinlaterne',X,Y);L.append((X,Y-28,54))
         elif c=='S': ding('schild',X,Y)
@@ -195,6 +196,18 @@ for a_,b_,j in K_.get('fahnen',[]):                                          # b
     for i,X in enumerate(range(12,ww-18,18)):
         f_=FA[i%5];Y=yy(X+6);dq.polygon([(X,Y),(X+12,Y),(X+12,Y+13),(X+8,Y+10),(X+4,Y+14),(X,Y+11)],fill=f_+(255,),outline=(66,46,52,255));dq.line((X+2,Y+2,X+2,Y+9),fill=tuple(min(255,v+34) for v in f_)+(255,))
     D.append((int(j*32),q_,int(a_*32)-4,int(j*32)-92,'fahnen'))
+if K_.get('zunge'):                                                          # die Zunge des Bergs: begehbar, haengt aus dem Mund ueber Weg und Wolken
+    cx_,y0_,y1_,bw=K_['zunge'];lg=int((y1_-y0_)*32);yy,xx=np.mgrid[:lg,:bw+20].astype(float);mi_=(bw+20)/2;v=yy/lg;hb=bw/2*(.9+.1*np.clip(v*4,0,1))+2.2*np.sin(yy/37);rest=np.clip((lg-3-yy)/(bw*.5),0,1);hb=hb*np.sqrt(1-(1-rest)**2);d_=np.abs(xx-mi_-3*np.sin(yy/60))/np.maximum(hb,.1);m=d_<1
+    rz=nd.zoom(np.random.RandomState(6).rand(lg//4+3,(bw+20)//4+3),4,order=1)[:lg,:bw+20];li_=.72-.5*np.clip(d_-.55,0,1)-.22*(xx-mi_)/hb.clip(1)*.6+.16*np.clip(1-np.abs(d_-.42)/.2,0,1)*(xx<mi_)-.3*np.clip(1-np.abs(xx-mi_-3*np.sin(yy/60))/4,0,1)*(v<.86)+(rz>.8)*.1-.28*np.clip(1-yy/40,0,1);li_=np.round(li_.clip(0,1)*8)/8
+    F_=np.array([[98,38,58],[146,58,76],[186,84,98],[214,112,122],[232,142,146],[246,176,172],[252,206,198]],float);zg=np.zeros((lg,bw+20,4),np.uint8);zg[...,:3]=np.dstack([np.interp(li_,np.linspace(0,1,7),F_[:,i]) for i in range(3)]);rn=m&~nd.binary_erosion(m,iterations=2,border_value=0);rn[:4]=False;zg[rn,:3]=(74,28,46);zg[...,3]=m*255
+    X0=int(cx_*32-(bw+20)/2);D.append((int(9*32+4),Image.fromarray(zg),X0,int(y0_*32),'zunge'));sq=Image.new('L',(W,HH));sq.paste(Image.fromarray((m*110).astype(np.uint8)),(X0+12,int(y0_*32)+14));sch=Image.fromarray(np.maximum(np.array(sch),np.array(sq)))
+for X,Y,b_,h_ in K_.get('haube',[]):                                          # dicke Wolke, die den oberen Teil eines Turms verdeckt (immer gleich geformt)
+    rp=np.random.RandomState(4);yy,xx=np.mgrid[:h_,:b_].astype(float);m=np.zeros((h_,b_),bool);sh=np.zeros((h_,b_))
+    for i_ in range(70):
+        w_=rp.uniform(0,6.28);q_=np.sqrt(rp.rand())*.98;rr=rp.uniform(20,34);X1=b_/2+np.cos(w_)*q_*(b_/2-rr-1);Y1=h_/2+np.sin(w_)*q_*(h_/2-rr-1)
+        d_=np.hypot(xx-X1,yy-Y1)/rr;in_=d_<1;v=(1-.5*(d_**2)-.30*((yy-Y1)/rr)-.18*((xx-X1)/rr)).clip(0,1);sh[in_]=v[in_];m|=in_
+    sh=np.round((sh*.86+.14-.22*np.clip(yy/h_-.62,0,1)*2).clip(0,1)*9)/9;F_=np.array([[126,150,206],[164,186,226],[204,218,240],[238,240,244],[255,251,240]],float);cg=np.zeros((h_,b_,4),np.uint8);cg[...,:3]=np.dstack([np.interp(sh,np.linspace(.1,.95,5),F_[:,i]) for i in range(3)]);cg[...,3]=m*255
+    D.append((HH*2,Image.fromarray(cg),int(X*32-b_/2),int(Y*32-h_/2),'zunge'))
 fg=json.load(open(sys.argv[3])) if len(sys.argv)>3 else []
 sd=ImageDraw.Draw(sch)
 for i,j,look,dr in fg: b=Image.open(look).convert('RGBA').crop((48*3*dr,0,48*3*dr+48,56));sd.ellipse((i*32+4,j*32+21,i*32+30,j*32+33),fill=120);D.append((j*32+30,b,i*32-8,j*32-26,'figur'))
@@ -209,6 +222,8 @@ for Y,b,X,T,n in sorted(D,key=lambda q:q[0]):
 a=np.array(bild_)[...,:3].astype(float);a*=np.array([1.,1.,1.02]) if SCHNEE else np.array([1.03,1.,.95])
 du=np.clip((rausch(120,41)-.56)*3,0,1)*np.clip(np.maximum(np.abs(x-W/2)/(W/2),np.abs(y-HH/2)/(HH/2))*2.6-1.7,0,1);du=nd.gaussian_filter(du,10)[...,None]*.6;a=a*(1-du)+np.array([238,238,242])*du
 ds=np.clip(nd.gaussian_filter((wolke&(ab>ti-6)).astype(float),9)*1.5-.35,0,1)*np.clip(1.15-np.abs(ab-ti-2)/26,0,1)*(.55+.7*rausch(26,81));ds=(nd.gaussian_filter(ds,3)*np.where(ab<999,1,0))[...,None].clip(0,.85);
+if K_.get('zunge'): c_=K_['zunge'];q_=(np.abs(x-c_[0]*32)<c_[3]/2+12)&(y>c_[1]*32)&(y<c_[2]*32);ds=ds*(1-nd.gaussian_filter(q_.astype(float),5))[...,None]
+
 for x0_,y0_,x1_,y1_ in K_.get('stege',[]): ds[int(y0_*32)-4:int(y1_*32)+4,int(x0_*32)-4:int(x1_*32)+4]=0
 a=a*(1-ds)+np.array([236,240,248])*ds
 if K_.get('nebel'):                                                          # Nebelbaenke, die quer ueber die Karte ziehen
@@ -226,4 +241,8 @@ if K_.get('wind'):
             s_=rp.randint(len(P_));X2,Y2=P_[s_][0]+rp.randint(-8,8),P_[s_][1]+rp.randint(-13,13);c_=[(224,120,44),(240,184,60),(196,76,44),(150,158,60)][rp.randint(4)];dw.polygon([(X2-4,Y2+1),(X2,Y2-3),(X2+5,Y2-1),(X2+1,Y2+2)],fill=c_+(255,),outline=tuple(v//2 for v in c_)+(255,))
     wi=np.array(wi).astype(float);q=wi[...,3:]/255;a=a*(1-q)+wi[...,:3]*q
 for X,Y,q in L: a+=np.exp(-((x-X)**2+((y-Y)*1.2)**2)/(q*.6)**2)[...,None]*np.array([34,20,2])
+if K_.get('wendel'):                                                         # Wendelstein: bis zu dieser Zeile sehen alle Stockwerke genau gleich aus
+    b_,bis,vor=K_['wendel'];b_*=32;u=bis*32;q=np.repeat(np.clip((u+40-np.arange(u+40))/40,0,1)[:,None,None],b_,1);t0,t1=int(6.4*32),int(14.6*32);q[int(8.4*32):,t0:t1]=0   # der Turm selbst bleibt je Stockwerk eigen
+    for n_ in range(W//b_):
+        if n_!=vor: a[:u+40,n_*b_:(n_+1)*b_]=a[:u+40,n_*b_:(n_+1)*b_]*(1-q)+a[:u+40,vor*b_:(vor+1)*b_]*q
 Image.fromarray(a.clip(0,255).astype(np.uint8)).save(sys.argv[2])

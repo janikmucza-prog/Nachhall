@@ -279,5 +279,185 @@
    62,
    84
   ]
+ },
+ "o_gaehnstein": {
+  "datei": "roh/o_gaehnstein_2.png",
+  "farben": 32,
+  "loch": true,
+  "ab": 25,
+  "ziel": [
+   104,
+   76
+  ]
+ },
+ "o_zungenberg": {
+  "datei": "roh/o_zungenberg_6.png",
+  "farben": 56,
+  "loch": false,
+  "ab": 25,
+  "ziel": [
+   384,
+   272
+  ]
+ },
+ "o_wolkennest": {
+  "datei": "roh/o_wolkennest_1.png",
+  "farben": 32,
+  "loch": false,
+  "ab": 25,
+  "ziel": [
+   112,
+   80
+  ]
+ },
+ "o_ratsfeuer": {
+  "datei": "roh/o_ratsfeuer_2.png",
+  "farben": 32,
+  "loch": false,
+  "ab": 25,
+  "ziel": [
+   80,
+   78
+  ]
+ },
+ "o_ratssitz": {
+  "datei": "roh/o_ratssitz_4.png",
+  "farben": 20,
+  "loch": false,
+  "ab": 25,
+  "ziel": [
+   40,
+   36
+  ]
+ },
+ "o_wolkenangel": {
+  "datei": "roh/o_wolkenangel_1.png",
+  "farben": 32,
+  "loch": true,
+  "ab": 25,
+  "ziel": [
+   70,
+   72
+  ]
+ },
+ "o_wolkenboot": {
+  "datei": "roh/o_wolkenboot_1.png",
+  "farben": 32,
+  "loch": true,
+  "ab": 25,
+  "ziel": [
+   96,
+   80
+  ]
+ },
+ "o_haengematte": {
+  "datei": "roh/o_haengematte_2.png",
+  "farben": 32,
+  "loch": true,
+  "ab": 25,
+  "ziel": [
+   106,
+   72
+  ]
+ },
+ "o_kissenberg": {
+  "datei": "roh/o_kissenberg_2.png",
+  "farben": 32,
+  "loch": false,
+  "ab": 25,
+  "ziel": [
+   70,
+   48
+  ]
+ },
+ "o_steinschleuder": {
+  "datei": "roh/o_steinschleuder_1.png",
+  "farben": 32,
+  "loch": true,
+  "ab": 25,
+  "ziel": [
+   64,
+   74
+  ]
+ },
+ "o_sammelkarren": {
+  "datei": "roh/o_sammelkarren_2.png",
+  "farben": 32,
+  "loch": false,
+  "ab": 25,
+  "ziel": [
+   62,
+   64
+  ]
+ },
+ "o_wendel_schuhe": {
+  "datei": "roh/o_wendel_schuhe_2.png",
+  "farben": 48,
+  "loch": true,
+  "ab": 25,
+  "ziel": [
+   256,
+   226
+  ]
+ },
+ "o_wendel_bauch": {
+  "datei": "roh/o_wendel_bauch_3.png",
+  "farben": 48,
+  "loch": false,
+  "ab": 25,
+  "ziel": [
+   262,
+   226
+  ]
+ },
+ "o_wendel_kopf": {
+  "datei": "roh/o_wendel_kopf_2.png",
+  "farben": 48,
+  "loch": false,
+  "ab": 25,
+  "ziel": [
+   262,
+   216
+  ]
+ },
+ "o_rutsche": {
+  "datei": "roh/o_rutsche_2.png",
+  "farben": 24,
+  "loch": true,
+  "ab": 25,
+  "ziel": [
+   70,
+   92
+  ]
+ },
+ "o_picknick": {
+  "datei": "roh/o_picknick_1.png",
+  "farben": 32,
+  "loch": false,
+  "ab": 25,
+  "ziel": [
+   88,
+   46
+  ]
+ },
+ "o_taschentuch": {
+  "datei": "roh/o_taschentuch_1.png",
+  "farben": 24,
+  "loch": false,
+  "ab": 25,
+  "ziel": [
+   78,
+   72
+  ]
+ },
+ "o_leiter": {
+  "datei": "roh/o_leiter_1.png",
+  "farben": 24,
+  "loch": true,
+  "ab": 25,
+  "ziel": [
+   40,
+   112
+  ]
  }
 }

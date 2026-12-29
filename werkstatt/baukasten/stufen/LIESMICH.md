@@ -6,3 +6,5 @@
 * `orte/`: Dinge einzelner Karten (`o_*`), eigene `wahl.json`. Nach `klein.py` dort `spiegel.py` laufen lassen, das dreht den Spiegel schräg. `stege`: Holzstege in Feldern (x0, y0, x1, y1). `nebel`: Stärke der Nebelbänke.
 * `wind`: schräge Halme, Böen und Blätter, Felsen (`^`) werden zu Schutzhöhlen. `platz_alt`: Moos, Risse und ausgetretene Spuren (Felder x0, y0, x1, y1) auf dem Platz.
 * `o_ernststein` ist der ernste Zustand des lachenden Steins (`o_lachstein`), gleiche Breite und gleicher Fußpunkt.
+* `zunge` [Mitte, oben, unten, Breite], `haube` (Wolke vor dem Turm), `wendel` [Breite, Zeile, Vorbild]: bis zu dieser Zeile sehen am Wendelstein alle Stockwerke gleich aus, nur knapp unter der Wolke unterscheidet sich der Turm. `fels` tauscht das Bild für `^`.
+* Fertig als Entwurf: wolkenbank, zwischenstufe, gipfeldach, zungengrat, wendelstein.

@@ -32,6 +32,13 @@
    ],
    "vor": "",
    "nach": " Plain pure white background, no text."
+  },
+  "zunge": {
+   "vorlage": [
+    "stil"
+   ],
+   "vor": "The picture only shows the art style of a video game. Do not copy its content. In this art style draw ",
+   "nach": " Plain pure white background, no shadow, no text."
   }
  },
  "stuecke": {
@@ -370,6 +377,246 @@
     80
    ],
    "text": "a slanted old wooden post with seven long colorful cloth ribbons that all blow strongly to the right in the wind. Honey brown stone and warm wood, straight front view, flat bottom."
+  },
+  "o_gaehnstein": {
+   "art": "gleich",
+   "malen": [
+    832,
+    576
+   ],
+   "ziel": [
+    104,
+    76
+   ],
+   "text": "Keep this picture exactly the same: same rock, same outline, same plants, same colors, same size and position. Change only the carved face: the eyes are two simple tired closed curved lines, and the mouth is one big round dark wide open yawning hole. No teeth, no eyebrows."
+  },
+  "o_zungenberg": {
+   "art": "ding",
+   "malen": [
+    1024,
+    768
+   ],
+   "ziel": [
+    372,
+    262
+   ],
+   "text": "a very big wide mossy rock mountain built of many layered honey brown boulders with cracks, moss, ferns, ivy and small orange autumn trees on its ledges, bushes and grass growing along its foot. In the rock a simple friendly carved face: two happy closed curved eyes as simple lines high up, and one gigantic wide open dark laughing mouth low down, completely dark and empty inside. No nose, no teeth, no tongue, no eyebrows. Fine detail, straight front view, flat bottom."
+  },
+  "o_wolkennest": {
+   "art": "ding",
+   "malen": [
+    832,
+    576
+   ],
+   "ziel": [
+    104,
+    78
+   ],
+   "text": "a huge bird nest woven from twigs and golden straw, resting on a soft puffy white cloud, inside the nest lie shining golden feathers and one glowing yellow lightning bolt sticks up. Straight front view."
+  },
+  "o_ratsfeuer": {
+   "art": "ding",
+   "malen": [
+    832,
+    768
+   ],
+   "ziel": [
+    74,
+    72
+   ],
+   "text": "a big warm campfire with orange flames inside a round ring of dark rounded stones, logs crossed. Honey brown stone and warm wood, straight front view, flat bottom."
+  },
+  "o_ratssitz": {
+   "art": "ding",
+   "malen": [
+    640,
+    576
+   ],
+   "ziel": [
+    40,
+    34
+   ],
+   "text": "a low round tree stump stool with one thick round plain red cushion on top, a little snow on the rim. Straight front view, flat bottom."
+  },
+  "o_wolkenangel": {
+   "art": "ding",
+   "malen": [
+    832,
+    768
+   ],
+   "ziel": [
+    62,
+    60
+   ],
+   "text": "a wooden fishing chair with a long fishing rod, a bucket filled with small white fluffy clouds beside it. Honey brown stone and warm wood, straight front view, flat bottom."
+  },
+  "o_wolkenboot": {
+   "art": "ding",
+   "malen": [
+    832,
+    640
+   ],
+   "ziel": [
+    92,
+    70
+   ],
+   "text": "a small wooden rowing boat with a patched cream sail, oars and a little lantern, side view. Side view."
+  },
+  "o_haengematte": {
+   "art": "ding",
+   "malen": [
+    832,
+    512
+   ],
+   "ziel": [
+    104,
+    64
+   ],
+   "text": "a striped colorful hammock hanging between two short wooden posts, a pillow and a blanket in it. Honey brown stone and warm wood, straight front view, flat bottom."
+  },
+  "o_kissenberg": {
+   "art": "ding",
+   "malen": [
+    832,
+    576
+   ],
+   "ziel": [
+    62,
+    46
+   ],
+   "text": "a pile of big soft colorful pillows and a folded blanket, a sleeping cap on top. Honey brown stone and warm wood, straight front view, flat bottom."
+  },
+  "o_steinschleuder": {
+   "art": "ding",
+   "malen": [
+    768,
+    832
+   ],
+   "ziel": [
+    64,
+    66
+   ],
+   "text": "a big wooden slingshot catapult made of a forked tree trunk with a leather seat and thick ropes. Honey brown stone and warm wood, straight front view, flat bottom."
+  },
+  "o_sammelkarren": {
+   "art": "ding",
+   "malen": [
+    832,
+    704
+   ],
+   "ziel": [
+    66,
+    56
+   ],
+   "text": "a small wooden handcart full of odd collected things: a clay jug, a rolled carpet, feathers, a lamp, a shell. Honey brown stone and warm wood, straight front view, flat bottom."
+  },
+  "o_zunge": {
+   "art": "zunge",
+   "malen": [
+    512,
+    832
+   ],
+   "ziel": [
+    104,
+    196
+   ],
+   "text": "one single long smooth pink cartoon tongue hanging straight down like a carpet, seen straight from the front, straight parallel sides, flat cut at the top edge, round at the bottom end, one soft groove line in the middle, soft light spots, slightly darker pink edges. Only the tongue, nothing else."
+  },
+  "o_wendel_schuhe": {
+   "art": "ding",
+   "malen": [
+    832,
+    768
+   ],
+   "ziel": [
+    236,
+    232
+   ],
+   "text": "the bottom part of a gigantic old stone tower shaped like the two legs of a sitting giant: two very big round stone boots side by side with rope laces, above them two thick straight stone trouser legs with patches of moss, a tiny round wooden door in one boot. Honey brown layered boulders with cracks, moss and ferns, grass at its foot. Straight front view, flat bottom, cut off straight at the top."
+  },
+  "o_wendel_bauch": {
+   "art": "ding",
+   "malen": [
+    832,
+    768
+   ],
+   "ziel": [
+    236,
+    232
+   ],
+   "text": "the middle part of a gigantic old round stone tower shaped like a round belly in a stone coat: five big round wooden buttons in a vertical row, two big simple mitten shaped stone hands folded over the belly, a small lit round window in the side. Honey brown layered boulders with cracks, moss and ferns, grass at its foot. Straight front view, flat bottom, cut off straight at the top."
+  },
+  "o_wendel_kopf": {
+   "art": "ding",
+   "malen": [
+    832,
+    768
+   ],
+   "ziel": [
+    236,
+    232
+   ],
+   "text": "the top part of a gigantic old round stone tower with a very simple carved face: two sleepy closed curved lines as eyes, one big crooked boulder as a nose, a small round dark mouth, and a long beard made of hanging green and golden moss and ferns. Honey brown layered boulders with cracks, moss and ferns, grass at its foot. Straight front view, flat bottom, cut off straight at the top."
+  },
+  "o_wolkenhaube": {
+   "art": "ding",
+   "malen": [
+    832,
+    512
+   ],
+   "ziel": [
+    300,
+    196
+   ],
+   "text": "one single big thick puffy white cloud, wide and round, with soft light blue shading at the bottom. Straight front view, nothing else."
+  },
+  "o_rutsche": {
+   "art": "ding",
+   "malen": [
+    704,
+    832
+   ],
+   "ziel": [
+    70,
+    84
+   ],
+   "text": "a wooden playground slide with a small ladder and two lanterns, the slide runs down to the front. Honey brown stone and warm wood, straight front view, flat bottom."
+  },
+  "o_picknick": {
+   "art": "ding",
+   "malen": [
+    832,
+    512
+   ],
+   "ziel": [
+    92,
+    56
+   ],
+   "text": "a checkered red picnic blanket on the ground with a big bowl of potato salad, two plates, a bread, a basket and apples, seen slightly from above. Nothing else."
+  },
+  "o_taschentuch": {
+   "art": "ding",
+   "malen": [
+    832,
+    704
+   ],
+   "ziel": [
+    84,
+    70
+   ],
+   "text": "a gigantic white handkerchief with blue border hanging like a sail on a rope between two wooden posts. Honey brown stone and warm wood, straight front view, flat bottom."
+  },
+  "o_leiter": {
+   "art": "ding",
+   "malen": [
+    448,
+    832
+   ],
+   "ziel": [
+    56,
+    120
+   ],
+   "text": "a tall wooden scaffold with a ladder, a platform on top with a hammer, a bucket and a long wooden ruler. Honey brown stone and warm wood, straight front view, flat bottom."
   }
  }
 }

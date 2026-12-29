@@ -1,0 +1,132 @@
+{
+"stufen": [
+[
+6.4,
+1
+],
+[
+13.0,
+2
+]
+],
+"haeuser": [],
+"pfade": [],
+"beete": [],
+"laub": [
+[
+430,
+170
+],
+[
+250,
+400
+]
+],
+"rand_frei": [],
+"gross": [
+[
+"o_wolkennest",
+11.5,
+9.0,
+{}
+],
+[
+"o_treppe_frei",
+20.8,
+3.4,
+{
+"unter": -6
+}
+],
+[
+"o_treppe_frei",
+2.6,
+15.0,
+{
+"unter": -6
+}
+]
+],
+"spuren": {
+"haus": {},
+"frei": [
+[
+"o_haengematte",
+15.5,
+5.4
+],
+[
+"hirtenplatz",
+8.6,
+13.4
+],
+[
+"o_kissenberg",
+13.6,
+5.3
+]
+],
+"wolken": [
+[
+"wolkenschaf",
+4.2,
+9.6,
+0
+],
+[
+"wolkenschaf",
+7.6,
+12.4,
+1
+],
+[
+"wolkenschaf",
+16.6,
+6.4,
+0
+],
+[
+"wolkenschaf",
+17.8,
+13.2,
+1
+],
+[
+"wolkenschaf",
+9.2,
+4.4,
+0
+],
+[
+"wolkenschaf",
+3.2,
+3.4,
+1
+],
+[
+"wolkenschaf",
+20.6,
+15.4,
+0
+],
+[
+"wolkenschaf",
+14.4,
+16.8,
+1
+],
+[
+"wolkenschaf",
+21.8,
+8.4,
+1
+],
+[
+"o_wolkenboot",
+5.0,
+17.4,
+0
+]
+]
+}
+}
