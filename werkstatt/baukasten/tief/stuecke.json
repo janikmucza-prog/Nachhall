@@ -872,6 +872,54 @@
     56
    ],
    "text": "a researcher's place: five glass jars with shining green slime in a row on a wooden box, a rope with knots coiled on top, a pair of rubber boots beside it. Straight front view, flat bottom, no letters, no numbers."
+  },
+  "i_saeule": {
+   "art": "ding",
+   "malen": [
+    448,
+    960
+   ],
+   "ziel": [
+    38,
+    84
+   ],
+   "text": "one old round stone column in lilac grey, its shaft is carved with one long soft spiral groove, broken off at the top, moss and tiny glowing mushrooms on it. Straight front view, flat bottom, no letters."
+  },
+  "i_nest": {
+   "art": "ding",
+   "malen": [
+    960,
+    576
+   ],
+   "ziel": [
+    50,
+    32
+   ],
+   "text": "a round shallow nest woven from soft moss and silver threads, inside lie small shining golden and turquoise pebbles. Straight front view, flat bottom, no letters."
+  },
+  "i_tafel": {
+   "art": "ding",
+   "malen": [
+    960,
+    640
+   ],
+   "ziel": [
+    74,
+    50
+   ],
+   "text": "a wide low old stone tablet with a smooth completely empty dark surface, a carved round frame in lilac stone, moss at the foot. Straight front view, flat bottom, no letters."
+  },
+  "i_muschel": {
+   "art": "ding",
+   "malen": [
+    960,
+    960
+   ],
+   "ziel": [
+    58,
+    58
+   ],
+   "text": "one big round spiral sea shell shape made of layered lilac and violet stone, like a listening ear shell, soft turquoise light deep inside the spiral. Straight front view, flat bottom, no letters."
   }
  }
 }

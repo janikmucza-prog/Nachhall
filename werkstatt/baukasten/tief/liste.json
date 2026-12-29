@@ -33,6 +33,17 @@
   ]
  },
  {
+  "name": "h_halle",
+  "datei": "h_halle.png",
+  "gross": "gross/h_halle.png",
+  "breite": 224,
+  "hoehe": 183,
+  "fuss": [
+   112,
+   182
+  ]
+ },
+ {
   "name": "p_riese1",
   "datei": "p_riese1.png",
   "gross": "gross/p_riese1.png",
@@ -374,6 +385,17 @@
   ]
  },
  {
+  "name": "t_tor",
+  "datei": "t_tor.png",
+  "gross": "gross/t_tor.png",
+  "breite": 210,
+  "hoehe": 185,
+  "fuss": [
+   105,
+   184
+  ]
+ },
+ {
   "name": "t_schale",
   "datei": "t_schale.png",
   "gross": "gross/t_schale.png",
@@ -448,6 +470,28 @@
   "fuss": [
    36,
    65
+  ]
+ },
+ {
+  "name": "u_blase",
+  "datei": "u_blase.png",
+  "gross": "gross/u_blase.png",
+  "breite": 53,
+  "hoehe": 54,
+  "fuss": [
+   26,
+   53
+  ]
+ },
+ {
+  "name": "s_kahn",
+  "datei": "s_kahn.png",
+  "gross": "gross/s_kahn.png",
+  "breite": 112,
+  "hoehe": 34,
+  "fuss": [
+   56,
+   33
   ]
  },
  {
@@ -572,6 +616,17 @@
   ]
  },
  {
+  "name": "d_kugel",
+  "datei": "d_kugel.png",
+  "gross": "gross/d_kugel.png",
+  "breite": 62,
+  "hoehe": 96,
+  "fuss": [
+   31,
+   95
+  ]
+ },
+ {
   "name": "d_saft",
   "datei": "d_saft.png",
   "gross": "gross/d_saft.png",
@@ -682,6 +737,17 @@
   ]
  },
  {
+  "name": "w_haus",
+  "datei": "w_haus.png",
+  "gross": "gross/w_haus.png",
+  "breite": 158,
+  "hoehe": 150,
+  "fuss": [
+   79,
+   149
+  ]
+ },
+ {
   "name": "w_halte",
   "datei": "w_halte.png",
   "gross": "gross/w_halte.png",
@@ -726,69 +792,47 @@
   ]
  },
  {
-  "name": "t_tor",
-  "datei": "t_tor.png",
-  "gross": "gross/t_tor.png",
-  "breite": 210,
-  "hoehe": 185,
+  "name": "i_saeule",
+  "datei": "i_saeule.png",
+  "gross": "gross/i_saeule.png",
+  "breite": 34,
+  "hoehe": 84,
   "fuss": [
-   105,
-   184
+   17,
+   83
   ]
  },
  {
-  "name": "u_blase",
-  "datei": "u_blase.png",
-  "gross": "gross/u_blase.png",
-  "breite": 53,
-  "hoehe": 54,
+  "name": "i_nest",
+  "datei": "i_nest.png",
+  "gross": "gross/i_nest.png",
+  "breite": 40,
+  "hoehe": 32,
   "fuss": [
-   26,
-   53
+   20,
+   31
   ]
  },
  {
-  "name": "d_kugel",
-  "datei": "d_kugel.png",
-  "gross": "gross/d_kugel.png",
-  "breite": 62,
-  "hoehe": 96,
+  "name": "i_tafel",
+  "datei": "i_tafel.png",
+  "gross": "gross/i_tafel.png",
+  "breite": 65,
+  "hoehe": 50,
   "fuss": [
-   31,
-   95
+   32,
+   49
   ]
  },
  {
-  "name": "w_haus",
-  "datei": "w_haus.png",
-  "gross": "gross/w_haus.png",
-  "breite": 158,
-  "hoehe": 150,
+  "name": "i_muschel",
+  "datei": "i_muschel.png",
+  "gross": "gross/i_muschel.png",
+  "breite": 58,
+  "hoehe": 58,
   "fuss": [
-   79,
-   149
-  ]
- },
- {
-  "name": "s_kahn",
-  "datei": "s_kahn.png",
-  "gross": "gross/s_kahn.png",
-  "breite": 112,
-  "hoehe": 34,
-  "fuss": [
-   56,
-   33
-  ]
- },
- {
-  "name": "h_halle",
-  "datei": "h_halle.png",
-  "gross": "gross/h_halle.png",
-  "breite": 224,
-  "hoehe": 183,
-  "fuss": [
-   112,
-   182
+   29,
+   57
   ]
  }
 ]

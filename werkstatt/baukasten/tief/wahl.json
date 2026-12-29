@@ -197,7 +197,7 @@
  "p_zelt": {
   "datei": "roh/p_zelt_1.png",
   "farben": 48,
-  "loch": true,
+  "loch": false,
   "ab": 25,
   "ziel": [
    74,
@@ -207,8 +207,8 @@
  "p_zwilling": {
   "datei": "roh/p_zwilling_2.png",
   "farben": 48,
-  "loch": false,
-  "ab": 25,
+  "loch": true,
+  "ab": 70,
   "ziel": [
    72,
    40
@@ -407,8 +407,8 @@
  "t_sammler": {
   "datei": "roh/t_sammler_2.png",
   "farben": 48,
-  "loch": false,
-  "ab": 25,
+  "loch": true,
+  "ab": 70,
   "ziel": [
    72,
    54
@@ -418,7 +418,7 @@
   "datei": "roh/u_boot_1.png",
   "farben": 48,
   "loch": true,
-  "ab": 25,
+  "ab": 70,
   "ziel": [
    84,
    50
@@ -428,7 +428,7 @@
   "datei": "roh/u_angel_1.png",
   "farben": 48,
   "loch": true,
-  "ab": 25,
+  "ab": 70,
   "ziel": [
    72,
    62
@@ -479,7 +479,7 @@
   "datei": "roh/s_faehre_2.png",
   "farben": 48,
   "loch": true,
-  "ab": 25,
+  "ab": 70,
   "ziel": [
    86,
    70
@@ -489,7 +489,7 @@
   "datei": "roh/s_fernrohr_2.png",
   "farben": 48,
   "loch": true,
-  "ab": 25,
+  "ab": 70,
   "ziel": [
    58,
    66
@@ -498,8 +498,8 @@
  "s_taucher": {
   "datei": "roh/s_taucher_2.png",
   "farben": 48,
-  "loch": false,
-  "ab": 25,
+  "loch": true,
+  "ab": 70,
   "ziel": [
    74,
    54
@@ -528,7 +528,7 @@
  "n_schuhe": {
   "datei": "roh/n_schuhe_2.png",
   "farben": 48,
-  "loch": false,
+  "loch": true,
   "ab": 25,
   "ziel": [
    72,
@@ -558,8 +558,8 @@
  "n_decke": {
   "datei": "roh/n_decke_2.png",
   "farben": 48,
-  "loch": false,
-  "ab": 25,
+  "loch": true,
+  "ab": 70,
   "ziel": [
    76,
    40
@@ -614,7 +614,7 @@
   "datei": "roh/d_schuhe_2.png",
   "farben": 48,
   "loch": true,
-  "ab": 25,
+  "ab": 70,
   "ziel": [
    62,
    34
@@ -654,7 +654,7 @@
   "datei": "roh/z_tee_2.png",
   "farben": 48,
   "loch": true,
-  "ab": 25,
+  "ab": 70,
   "ziel": [
    70,
    50
@@ -683,8 +683,8 @@
  "e_faden": {
   "datei": "roh/e_faden_1.png",
   "farben": 48,
-  "loch": false,
-  "ab": 25,
+  "loch": true,
+  "ab": 70,
   "ziel": [
    58,
    40
@@ -749,6 +749,46 @@
   "ziel": [
    72,
    56
+  ]
+ },
+ "i_saeule": {
+  "datei": "roh/i_saeule_1.png",
+  "farben": 48,
+  "loch": false,
+  "ab": 40,
+  "ziel": [
+   38,
+   84
+  ]
+ },
+ "i_nest": {
+  "datei": "roh/i_nest_1.png",
+  "farben": 48,
+  "loch": false,
+  "ab": 40,
+  "ziel": [
+   50,
+   32
+  ]
+ },
+ "i_tafel": {
+  "datei": "roh/i_tafel_1.png",
+  "farben": 48,
+  "loch": false,
+  "ab": 40,
+  "ziel": [
+   74,
+   50
+  ]
+ },
+ "i_muschel": {
+  "datei": "roh/i_muschel_1.png",
+  "farben": 48,
+  "loch": false,
+  "ab": 40,
+  "ziel": [
+   58,
+   58
   ]
  }
 }

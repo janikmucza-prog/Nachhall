@@ -18,3 +18,6 @@ Alle elf Karten: tropfstein, pilzgarten, kristallhalle, echogrotte, unterfluss, 
 * `n_bett` (stille): steht mit dem Fuß auf Reihe 22 und wird VOR den Figuren gezeichnet (`unter` = -192), damit niemand hinter dem Kopfteil verschwindet.
 
 Lichter: `LICHTER=1 karte.py NAME ZIEL FIGUREN` schreibt `karten/NAME.licht.json` (x, y, radius in Bildpunkten, farbe). `beete` in `karten/pilzgarten.json` hält die zwei Beete aus js/08l_beete.js frei. Die Grabungsstellen (STELLEN in js/08o_graben.js) liegen auf Randfeldern, ihr Zeichen muss im Spiel über den Rand gezeichnet werden.
+
+Zwölfte Karte: `wispersaal` (hinter dem Steinmund). Das Raster ist nur umgeschrieben (`|` ist `#`, `_` ist `.`, `m` ist `=`), Größe und Plätze sind gleich. `i_tafel` ist leer, die Zeichen des Rätsels zeichnet das Spiel darüber.
+Reihenfolge beim Neubauen: erst `klein.py`, dann `nachputzen.py`, dann `karte.py`.

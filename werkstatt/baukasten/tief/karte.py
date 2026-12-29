@@ -74,10 +74,10 @@ if K_.get('spiegel'):                                                        # l
     q=1/(1+np.exp(-(x-W/2)/26));B*=np.dstack([.74+.5*q,1.12-.26*q,1+.04*q])
 rd=nd.gaussian_filter(fels.astype(float),11);B*=(1-.46*rd*(1-fels))[...,None];wl=B*np.array(F_['wald']);B[fels]=wl[fels]
 if WAND:                                                                     # Labyrinth: Felsruecken mit heller Oberkante und dunkler Vorderseite
-    unt=np.zeros((HH,W),bool);ho=20;unt[:-ho]=fels[:-ho]&~fels[ho:];ob=fels&~unt;B*=np.where(fels,1,.62)[...,None];g=kachel('moor/gras2',(128,120,172),.55)*(.86+.28*rausch(26,60))[...,None];di=nd.distance_transform_edt(ob);g*=np.clip(1.12-di/90,.62,1.1)[...,None];mo=(rausch(20,61)>.72);g[mo]=(g[mo]*.55+(g3*1.15)[mo]*.45);B[ob]=g[ob];f=np.array([58,48,96])*(.62+.6*nd.zoom(np.random.RandomState(62).rand(HH//24+3,W//5+3),(24,5),order=1)[:HH,:W])[...,None];B[unt]=f[unt]
-    ka=ob&np.roll(unt,-2,0);B[ka]=(186,178,226);oh=ob&~np.roll(fels,2,0);B[oh]=(164,156,208);bo=nd.gaussian_filter(np.roll(unt,10,0).astype(float),4)*~fels;B*=(1-.5*bo)[...,None]
+    unt=np.zeros((HH,W),bool);ho=K_.get('wandhoehe',20);unt[:-ho]=fels[:-ho]&~fels[ho:];ob=fels&~unt;B*=np.where(fels,1,.62)[...,None];g=kachel('moor/gras2',(128,120,172),.55)*(.86+.28*rausch(26,60))[...,None];di=nd.distance_transform_edt(ob);g*=np.clip(1.12-di/90,.62,1.1)[...,None];mo=(rausch(20,61)>.72);g[mo]=(g[mo]*.55+(g3*1.15)[mo]*.45);B[ob]=g[ob];f=np.array([58,48,96])*(.62+.6*nd.zoom(np.random.RandomState(62).rand(HH//24+3,W//5+3),(24,5),order=1)[:HH,:W])[...,None];B[unt]=f[unt]
+    ka=ob&np.roll(unt,-2,0);ka[-3:]=0;B[ka]=(186,178,226);oh=ob&~np.roll(fels,2,0);oh[:3]=0;B[oh]=(164,156,208);bo=nd.gaussian_filter(np.roll(unt,10,0).astype(float),4)*~fels;B*=(1-.5*bo)[...,None]
 bi=Image.fromarray(B.clip(0,255).astype(np.uint8)).convert('RGBA');D=[]
-LICHT=dict(p_lampe=(.78,150,(74,52,20)),p_riese1=(.55,110,(3,18,18)),p_riese2=(.6,90,(18,4,16)),p_riese3=(.55,84,(3,17,19)),p_riese4=(.55,84,(3,17,19)),p_kristall=(.5,88,(10,15,30)),p_klein=(.5,44,(34,16,8)),h_heil=(.35,150,(54,40,22)),h_laden=(.35,150,(60,40,16)),h_wohn=(.35,140,(54,34,28)),h_halle=(.3,210,(66,46,16)),p_stimm=(.2,90,(40,36,14)),p_zelt=(.5,56,(44,30,10)),p_kiste=(.4,36,(26,18,4)),k_blau=(.55,120,(14,34,66)),k_gelb=(.55,120,(62,44,8)),k_gruen=(.55,120,(8,54,26)),k_rosa=(.55,120,(58,16,42)),k_stein=(.55,130,(8,48,48)),u_blase=(.5,90,(6,16,18)),s_kahn=(.7,80,(60,44,14)),n_bett=(.5,150,(26,24,44)),d_kugel=(.6,170,(20,18,30)),d_pult=(.6,140,(66,30,44)),d_saft=(.4,90,(40,44,30)),h_herz=(.55,300,(110,26,18)),h_ader=(.5,120,(70,14,12)),z_falter=(.55,200,(30,40,70)),z_uhr=(.7,80,(50,40,20)),w_haus=(.35,150,(62,44,20)),w_koch=(.4,90,(66,34,10)),e_faden=(.4,70,(50,34,12)),e_lager=(.4,70,(60,30,8)),u_netz=(.5,80,(8,38,38)),s_faehre=(.5,60,(30,22,10)),t_schale=(.6,80,(6,38,40)),t_tor=(.3,150,(16,26,30)))
+LICHT=dict(p_lampe=(.78,150,(74,52,20)),p_riese1=(.55,110,(3,18,18)),p_riese2=(.6,90,(18,4,16)),p_riese3=(.55,84,(3,17,19)),p_riese4=(.55,84,(3,17,19)),p_kristall=(.5,88,(10,15,30)),p_klein=(.5,44,(34,16,8)),h_heil=(.35,150,(54,40,22)),h_laden=(.35,150,(60,40,16)),h_wohn=(.35,140,(54,34,28)),h_halle=(.3,210,(66,46,16)),p_stimm=(.2,90,(40,36,14)),p_zelt=(.5,56,(44,30,10)),p_kiste=(.4,36,(26,18,4)),k_blau=(.55,120,(14,34,66)),k_gelb=(.55,120,(62,44,8)),k_gruen=(.55,120,(8,54,26)),k_rosa=(.55,120,(58,16,42)),k_stein=(.55,130,(8,48,48)),u_blase=(.5,90,(6,16,18)),i_muschel=(.5,70,(8,34,36)),i_nest=(.5,110,(60,50,20)),s_kahn=(.7,80,(60,44,14)),n_bett=(.5,150,(26,24,44)),d_kugel=(.6,170,(20,18,30)),d_pult=(.6,140,(66,30,44)),d_saft=(.4,90,(40,44,30)),h_herz=(.55,300,(110,26,18)),h_ader=(.5,120,(70,14,12)),z_falter=(.55,200,(30,40,70)),z_uhr=(.7,80,(50,40,20)),w_haus=(.35,150,(62,44,20)),w_koch=(.4,90,(66,34,10)),e_faden=(.4,70,(50,34,12)),e_lager=(.4,70,(60,30,8)),u_netz=(.5,80,(8,38,38)),s_faehre=(.5,60,(30,22,10)),t_schale=(.6,80,(6,38,40)),t_tor=(.3,150,(16,26,30)))
 def ding(n,X,Y,unter=0,f=1,spiegel=0,dunkel=0,ton=None,flach=0):
     b=bild(n)
     if spiegel: b=b.transpose(0)
@@ -125,6 +125,7 @@ for j in range(h):
         elif c=='u': ding('p_farn',X,Y,f=.8,spiegel=q<.5)
         elif c=='^' and any(a_==i and 0<j-b_<3 for a_,b_ in LEUTE): ding('p_fels',X,Y,f=.42)
         elif c=='^': ding(r.choice(['p_fels','p_tropf','p_kristall']),X,Y,f=r.uniform(.42,.5) if q>.3 else .56)
+        elif c=='c': ding('i_saeule',X,Y)
         elif c=='A': ding('p_lampe',X,Y)
         elif c=='S': ding('p_schild',X,Y)
         elif c=='n': ding('p_bank',X,Y,f=.72)
@@ -148,7 +149,7 @@ for Y,b,X,T,n in sorted(D,key=lambda q:q[0]):
     c=(max(0,-X),max(0,-T));X,T=max(0,X),max(0,T)
     if c[0]<b.width and c[1]<b.height and X<W and T<HH: bi.alpha_composite(b,(X,T),c)
 # ---------- Licht: kuehle Hoehlenluft, jede Lampe und jeder Pilz gibt eigenes Licht, Sporen schweben ----------
-a=np.array(bi)[...,:3].astype(float);hell=np.zeros((HH,W,3))
+a=np.array(bi)[...,:3].astype(float);hell=np.zeros((HH,W,3));L+=[tuple(q) for q in K_.get('lichter',[])]
 for X,Y,q,c in L: hell+=np.exp(-((x-X)**2+((y-Y)*1.15)**2)/(q*.62)**2)[...,None]*np.array(c)
 if os.environ.get('LICHTER'): json.dump([dict(x=int(X),y=int(Y),radius=round(q*.62),farbe=[round(v) for v in c]) for X,Y,q,c in L if -60<X<W+60 and -60<Y<HH+60],open(U+f'karten/{NAME}.licht.json','w'))
 hell=110*(1-np.exp(-hell/110))*K_.get('hell',1);a*=np.array(F_['luft'])*(1+hell/120);a+=hell*.32
