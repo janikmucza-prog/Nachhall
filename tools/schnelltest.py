@@ -16,7 +16,9 @@ window.T = {
   frei() { return K === null && UI.length === 0 && sperre === 0; },
   // Ist die Attacke unter dem Zeiger leer, geht es wie bei einem Menschen zur nächsten mit Einsätzen, sonst drückt sich der Lauf an „Keine Einsätze mehr übrig." fest
   leer() { const o = UI[UI.length - 1], A = K && K.ich && o && o.merk === 'attacke' && K.ich.k.att; if (!A) return null; const z = o.zeiger(), n = A[z].e > 0 ? -1 : A.findIndex(a => a.e > 0); return n < 0 ? null : n % 2 !== z % 2 ? (n % 2 ? 'right' : 'left') : n > z ? 'down' : 'up'; },
-  async bisFrei(max, k) { for (let i = 0; i < (max || 2500); i++) { if (T.frei()) return i; await T.taste((!k || k === 'a') && T.leer() || k || 'a', 3); } return -1; },
+  // Nur A führt im Trainerkampf aus dem Beutel nicht heraus (volle KP, Siegel gehen nicht). Ein Mensch geht zurück und wählt Kampf. Schließt B den Beutel nicht, bleibt es ein Hänger
+  heraus() { if (!K) return null; if (LG.offen && LG.stand().seite === 'kampfbeutel') return 'b'; const o = UI[UI.length - 1]; return o && o.merk === 'kampf' && o.zeiger && o.zeiger() > 0 ? (o.zeiger() % 2 ? 'left' : 'up') : null; },
+  async bisFrei(max, k) { for (let i = 0; i < (max || 2500); i++) { if (T.frei()) return i; await T.taste((!k || k === 'a') && (T.leer() || T.heraus()) || k || 'a', 3); } return -1; },
   neu(lv) { UI.length = 0; K = null; SP = neuerStand('Test'); SP.flags.intro = 1; SP.flags.beben = 1; SP.flags.starter = 'Zündel'; SP.flags.boKampf = 1; const k = neueKreatur(wesenNr('Zündel'), lv || 15); k.att.sort((a, b) => (ATTACKEN[b.id].staerke || 0) - (ATTACKEN[a.id].staerke || 0)); SP.team = [k]; gib('siegel', 60); gib('heiltee', 5); modus = 'welt'; ladeKarte('farnpfad', 8, 2, 0); },
   // Zu Fuss zu einem Feld gehen, ueber echte Tastendruecke
   async lauf(x, y) {
