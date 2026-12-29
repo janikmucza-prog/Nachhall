@@ -16,17 +16,27 @@ const LANDTOR = {
   pk_wueste: { dorf: 'siebenbrunn', flagge: 'pk_auf_wueste', ereignis: 'pkZuWueste', tor: 'Ein Weg aus Stein. Für Sand müsste jemand im Flimmersand gewesen sein.' },
   pk_vulkan: { dorf: 'russheim', flagge: 'pk_auf_vulkan', ereignis: 'pkZuVulkan', tor: 'Der Boden ist kalt. Er hätte gern Besuch aus dem Aschenland.' },
 };
+const STUECK_SATZ = {
+  pk_heide: 'Du hast eine Ähre hinter dem Ohr. Schon länger. Alle haben höflich nichts gesagt.', pk_schnee: 'In deiner Kapuze ist noch Schnee. Der weiß nicht, dass er schmelzen darf. Sagen wir es ihm nicht.', pk_kristall: 'Dein Ärmel leuchtet. Nur der linke. Darf ich den ausschütteln?',
+  pk_lagune: 'Es rauscht aus deiner Tasche. Entweder bist du undicht, oder das ist eine Muschel.', pk_wueste: 'Zieh mal den Schuh aus. Ja. Das reicht für eine kleine Wüste.', pk_vulkan: 'Du hast Asche auf der Schulter. Und sie ist noch warm. Das nenne ich Gastfreundschaft.',
+}, STUECK_TEXT = {
+  schonung: 'Ein Ring aus Bambus. Hält man ihn ans Ohr, hört man den Wind von gestern.', stillwasser: 'Ein Glas Moorwasser. Schlich sagt, es ist noch dasselbe Wasser. Er fragt es jeden Morgen.', mooshang: 'Ein Moospolster. Es hat schon einen Abdruck. Von wem, sagt es nicht.',
+  pk_heide: 'Eine Ähre. Hinter dem Ohr stand sie dir besser.', pk_schnee: 'Schnee in einer Tasse. Er weiß es immer noch nicht.', pk_kristall: 'Kristallstaub. Er leuchtet nur, wenn man nicht genau hinsieht.', pk_lagune: 'Eine Muschel. Sie rauscht. Manchmal räuspert sie sich.', pk_wueste: 'Eine sehr kleine Wüste mit einer sehr kleinen Fahne.', pk_vulkan: 'Eine Schale warme Asche. Jemand hat zwei Kastanien hineingelegt.',
+}, STUECK_NAME = { pk_heide: 'die Ähre', pk_schnee: 'den Schnee', pk_kristall: 'den Staub', pk_lagune: 'die Muschel', pk_wueste: 'den Sand', pk_vulkan: 'die Asche' };
 const offen = (id) => !LANDTOR[id] || warIn(LANDTOR[id].dorf);
 schonung.oeffne = () => { for (const id in LANDTOR) { if (offen(id)) SP.flags[LANDTOR[id].flagge] = 1; else delete SP.flags[LANDTOR[id].flagge]; } };      // läuft bei jedem Kartenwechsel, damit stimmen auch alte Stände sofort
 for (const id in LANDTOR) EREIGNIS[LANDTOR[id].ereignis] = async () => { ton(50, 0.2, 'triangle', 0.06); await sag(LANDTOR[id].tor); };
-schonung.wegTor = Object.fromEntries(Object.values(LANDTOR).map(l => [l.ereignis, l.tor]));      // holt sich js/08m_karte.js für WEG_TOR
+schonung.offen = offen; schonung.torSatz = (id) => (LANDTOR[id] || {}).tor || ''; schonung.wegTor = Object.fromEntries(Object.values(LANDTOR).map(l => [l.ereignis, l.tor]));      // holt sich js/08m_karte.js für WEG_TOR
 
 for (const id of ZONEN) { const [x, y] = SOCKEL[id]; PLATZ.taten[x + ',' + y] = 'pkSockel'; }
 Object.assign(EREIGNIS, {
-  async pkSockel() { return sag('Ein leerer Sockel. Er ist abgestaubt.'); },
+  async pkSockel(x, y) { const z = ZONEN.find(id => SOCKEL[id][0] === x && SOCKEL[id][1] === y); return sag(z && liegt(z) ? STUECK_TEXT[z] : 'Ein leerer Sockel. Er ist abgestaubt.'); },
   // Heilt alle, merkt sich das Haus aber nicht als Rastplatz: Sonst wachte man nach einer Niederlage mitten im Park auf
-  async pkRast() { await rede('Betten sind frei. Alle zu kurz, das ist gerecht.', 'Waltraud'); heileTeam(); for (const m of [60, 64, 67, 72]) { ton(m, 0.25, 'triangle', 0.08); await pause(9); } await rede('So. Alle wieder munter.', 'Waltraud'); },
-  async pkBett() { return sag('Eine Matratze voll Heu. Sie knistert, sobald man an sie denkt.'); },
+  async pkRast() {
+    const g = stand().gruss, erst = !g.waltraud; g.waltraud = 1; await rede(erst ? ['Waltraud. Neun Matratzen, neun Füllungen. Heu, Laub, Moos, Federn, Wolle, noch mal Heu, und bei den anderen fragst du besser nicht.', 'Betten sind frei. Alle zu kurz, das ist gerecht.'] : ['Betten sind frei. Alle zu kurz, das ist gerecht.', 'Schuhe bitte ausziehen. Hufe auch.', 'Wenn eine Matratze zurückschnarcht, nimm die daneben.'][zufall(3)], 'Waltraud');
+    heileTeam(); for (const m of [60, 64, 67, 72]) { ton(m, 0.25, 'triangle', 0.08); await pause(9); } await sag('Alle sind wieder munter.'); await schlafen(true);
+  },
+  async pkBett(x) { if (!besuch()) return sag('Eine Matratze voll Heu. Sie knistert, sobald man an sie denkt.'); return schlafen(false); },
   async pkRegal() { return sag('Neun Kissen, neun Füllungen. Auf einem steht „Vorsicht, wacht mit auf“.'); },
 });
 LOOK.pk_waltraud = { haar: '#c8b088', hemd: '#c87848', hose: '#5a4a5c', hut: '#e8d8a8' };
@@ -187,12 +197,34 @@ SEITENWEG.sg_platz = { boden: platzBoden, dinge(D, k) { if (!D.some(d => d.pkTor
 let STAND = ''; { const alt = betreten; betreten = function (id, k) {
   alt(id, k); if (id !== 'sg_platz') return; const neu = RING.filter(offen).join(); if (k.teile && STAND !== neu) { k.teile = null; k.bodenJe = null; } STAND = neu;
   for (const z of ZONEN) { const [x, y] = SOCKEL[z]; W.dinge.push({ px: x * 16, py: y * 16 + 1, tief: 34, male: () => liegt(z) ? stueckBild(z) : null, hoch: 22 }); }
+  W.dinge.push({ px: 19 * 16, py: 25 * 16, tief: 34, hoch: 18, male: () => SP.schonung && SP.schonung.lohn && SP.schonung.lohn.alle ? schildchen() : null });
 }; }
 // Nachts glimmen die Stücke auf den Sockeln und die Blätter in der Mitte ein wenig nach
 schonung.zone('sg_platz', { grundrate: 0, ueber(k, kx, ky, dunkel) {
   if (!dunkel) return; ctx.globalCompositeOperation = 'lighter'; const licht = (x, y, r, f, a) => { if (x < -r || y < -r || x > 240 + r || y > 160 + r) return; const g = ctx.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, f); g.addColorStop(1, 'rgba(0,0,0,0)'); ctx.globalAlpha = a; ctx.fillStyle = g; ctx.fillRect(x - r, y - r, r * 2, r * 2); };
   RING.forEach((z, i) => { const w = i / 9 * TAU - Math.PI / 2, f = LANDFARBE[z][3], p = 0.75 + Math.sin(bildNr / 40 + i * 1.7) * 0.25; if (!liegt(z)) return; const [x, y] = SOCKEL[z]; licht(x * 16 + 8 - kx / 2, y * 16 - 2 - ky / 2, 30, f, 0.55 * p); licht(x * 16 + 8 - kx / 2, y * 16 - 4 - ky / 2, 11, LANDFARBE[z][2], 0.4 * p); licht(22.5 * 16 + Math.cos(w) * 19 - kx / 2, 17.5 * 16 + Math.sin(w) * 19 - ky / 2, 13, f, 0.5 * p); });
 } });
+// ---------- Schlafen bis Abend oder Morgen: viele kommen nur nachts, und ein Tag dauert vierzig Minuten ----------
+// Drei Riegel, damit es niemand als Uhr benutzt: nur bei laufendem Besuch, erst zwanzig Minuten nach dem letzten Mal (Uhr der Beete), und die Beete schlafen mit
+const SCHLAF = 1200;
+async function schlafen(gefragt) {
+  const s = stand(), b = BEET.stand(); if (!besuch()) return; if (s.schlief !== undefined && b.uhr - s.schlief < SCHLAF && b.uhr >= s.schlief) return gefragt ? undefined : sag('Du bist doch gerade erst aufgestanden. Dein Kissen ist noch beleidigt.');
+  const wach = nacht(); if (!(await frage(wach ? 'Bis zum Morgen schlafen?' : 'Bis zum Abend schlafen?', gefragt ? 'Waltraud' : undefined))) return; const vor = SP.zeit, tag = Math.floor(vor / 2400) * 2400, ziel = tag + (wach ? 2400 + 60 : 1620); SP.zeit = ziel > vor ? ziel : ziel + 2400;
+  s.schlief = b.uhr; b.sah = SP.zeit; heileTeam(); for (let i = 0; i <= 12; i++) { W.fade = i; await pause(2); } for (const m of [67, 64, 60, 55]) { ton(m, 0.5, 'sine', 0.06); for (let i = 0; i < 16; i++) { W.fade = 12; await pause(1); } } for (let i = 12; i >= 0; i--) { W.fade = i; await pause(2); }
+  await sag(wach ? 'Es ist Morgen. Du hast Heu im Haar, aber es steht dir.' : ['Es ist Abend. Draußen macht gerade jemand die Augen auf.', 'Es ist Abend. Eine Matratze weiter dreht sich jemand um und sagt „Noch nicht“.'][zufall(2)]);
+}
+// ---------- Neun Stücke: Kommt man aus einem neuen Land, hängt etwas an einem. Schlich darf es behalten ----------
+// Die Flagge steht nur für die Szene. Das Tor ist da schon offen, wer sie verpasst, verliert nichts
+const neueStuecke = () => ZONEN.filter(z => LANDTOR[z] && offen(z) && !SP.flags['pk_stueck_' + z]);
+async function stuecke() {
+  const L = neueStuecke(), f = W.fig.find(q => q.id === 'pk_wart'), s = W.s; if (!L.length) return; if (f) f.dir = Math.abs(s.x - f.x) > Math.abs(s.y - f.y) ? (s.x < f.x ? 2 : 3) : s.y < f.y ? 1 : 0; ton(76, 0.12, 'triangle', 0.06);
+  if (L.length > 1) await rede('Halt. Bleib stehen. Das wird länger.', N); for (const z of L) await rede(STUECK_SATZ[z], N); const ja = await frage(L.length > 1 ? 'Darf ich das alles behalten? Damit nichts verloren geht.' : 'Darf ich ' + STUECK_NAME[L[0]] + ' behalten? Damit nichts verloren geht.', N);
+  if (!ja) await rede('Verstehe. Dann leihe ich es mir nur. Für immer, aber sehr vorsichtig.', N); for (const z of L) { SP.flags['pk_stueck_' + z] = 1; const [x, y] = SOCKEL[z]; staub(x, y, 8, ['#fff6c8', LANDFARBE[z][2], '#ffffff'], 0.8); ton(67 + ZONEN.indexOf(z) * 2, 0.4, 'triangle', 0.08); await pause(20); }
+  if (ZONEN.every(liegt)) { await pause(30); await rede('So. Jetzt ist von allem etwas da. Falls es draußen einmal jemand vergisst.', N); } else await sag(L.length > 1 ? 'Am Rand vom Platz riecht es auf einmal nach mehreren Ländern gleichzeitig.' : 'Am Rand vom Platz geht ein Seil auf. Es riecht nach ' + { pk_heide: 'Korn', pk_schnee: 'Schnee', pk_kristall: 'Stein und Licht', pk_lagune: 'Salz', pk_wueste: 'warmem Sand', pk_vulkan: 'Kaminfeuer' }[L[0]] + '.');
+}
+{ const alt = weltSchritt; weltSchritt = function () { alt(); if (!W || W.karte !== PLATZ || W.wechsel || UI.length || sperre || K || W.s.geht > 0 || W.pkSzene) return; if (Math.hypot(W.s.x - 22, W.s.y - 17) > 5.6) return; W.pkSzene = 1; if (neueStuecke().length) ereignis(stuecke); }; }
+const schildchen = () => stoff('pk_schildchen', () => { const m = mal(18, 12, 3); m.re(1, 2, 16, 8, '#c8a040'); m.re(1, 2, 16, 1, '#fff0b0'); m.re(4, 5, 10, 1, '#6e4e18'); m.re(5, 7, 7, 1, '#6e4e18'); return umriss(m.c, '#3a2c18'); });
+schonung.stueckBild = (z) => stueckBild(z);
 const liegt = (z) => !LANDTOR[z] || !!SP.flags['pk_stueck_' + z];
 
 // ---------- Der Park als eigenes Land auf der Karte. Wer das Torhaus nicht kennt, sieht ihn nicht ----------
