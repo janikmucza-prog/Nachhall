@@ -15,6 +15,7 @@ Karten: `js/05e_hallen.js`. Rätsel, Hüter, Wegkünste und Rat: `js/08g_hallen.
 | Splitterküste | Wrack der Möwe Sieben vor Fundhafen, mit dem Segelboot am Steg | Lotte Lenz | Pumpen und Pegel im schiefen Schiff | ab 38 | Wellenzeichen | keine |
 | Flimmersand | Tausendtor | Spieglinde | Falsche Türen | ab 39 | Trugzeichen | keine |
 | Aschenland | Hammerglut | Fay Erabend | Schichtwechsel: Weichen, Lore und Schlacke | ab 48 | Glutzeichen | keine |
+| Unterblau | Mittendrin | Marianne Graben | Dreizehn Schritte Luft: Strudelmuscheln drehen, bis die Glocken voll sind | ab 44 | Perlzeichen | keine |
 
 ## Meister
 

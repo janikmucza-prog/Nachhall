@@ -90,7 +90,7 @@ Object.assign(KARTEN_ORTE, { sg_platz: [81, 88, 'dorf', BL], schonung: [80, 44, 
 
 ### Beispiel: Unterblau (seit Fassung 28)
 
-- Orte, Wege und Hinweise stehen in `js/08q_meerkarte.js`. Das Land ist `verborgen`, bis man zum ersten Mal unten war. `ohneHalle: true` gilt nur, bis die Glockenhalle ihr Zeichen anmeldet.
+- Orte, Wege und Hinweise stehen in `js/08q_meerkarte.js`. Das Land ist `verborgen`, bis man zum ersten Mal unten war.
 - Übergang: `['inselkette', 'ub_riff']` in `LANDWEGE`, alle Tauchstellen, die Kellertreppe und das Tor zum Lauschsaal in `WEG_STEGE`.
 - `LAND.Unterblau`: Boden `riff` ist der Sand der Wogenwiese, in `BODEN` mit `'blau'` gefärbt. Die Bäume `korallen0` bis `korallen6` stehen auf keiner Karte, sie kommen aus `UBMAL.landBaeume()` (Tabelle `QUELLE` in `tools/kartenbilder.py`). `dazu: 'blau'` legt Wasser und Blasen darüber.
 - Wer eine Unterwasserkarte umbaut, ruft danach `python3 tools/kartenbilder.py orte unterblau` auf und prüft den Ausschnitt in `ORTE`.
