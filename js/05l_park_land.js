@@ -17,8 +17,7 @@
       ['Fiedelbein', 20, 22, 3, 'nacht', 'kamille', 'kohl radieschen', '', 'ohr'],
       ['Samtpfot', 22, 24, 3, 'nacht', 'pilz', 'tomate salat', '', 'scheu'],
       ['Konzertan', 28, 28, 1, 'immer', 'melone', '', 'u', 'ohr'],
-      // Kommt mit den neun neuen Arten (js/04c_parkarten.js), vorher kennt das Spiel den Namen nicht:
-      // ['Ährwin', 22, 25, 1, 'immer', 'tomate', 'pilz kuerbis', '', 'scheu'],
+      ['Ährwin', 22, 25, 1, 'immer', 'tomate', 'pilz kuerbis', '', 'scheu'],
     ],
     pk_schnee: [
       ['Bibber', 24, 26, 4, 'immer', 'tomate', 'kohl ohne', '', 'neu'],
@@ -30,8 +29,7 @@
       ['Jaulwolf', 28, 30, 3, 'nacht', 'kuerbis', 'tomate salat', '', 'ohr'],
       ['Flöckchen', 24, 26, 2, 'nacht', 'salat', 'kohl melone', '', 'scheu'],
       ['Polarfux', 31, 31, 1, 'immer', 'pilz', '', 'u', 'scheu'],
-      // Kommt mit den neun neuen Arten (js/04c_parkarten.js), vorher kennt das Spiel den Namen nicht:
-      // ['Stapfel', 26, 29, 1, 'immer', 'bohne', 'salat minze', '', 'ruhe'],
+      ['Stapfel', 26, 29, 1, 'immer', 'bohne', 'salat minze', '', 'ruhe'],
     ],
   };
   // Platzhalter, bis die Zone ihr eigenes Raster hat: ein Rand, ein Stück Weg vom Tor herein, drei Lockstellen und eine runde Wiese in der Mitte

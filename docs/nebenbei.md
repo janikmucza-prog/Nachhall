@@ -412,7 +412,7 @@ Ein Zucken kostet ein Korn, beim zweiten ist es weg. Ein voller Halm gelingt imm
 | Mooshang | zum ersten Rascheln gehen, das zweite ist nur das Echo |
 
 ### Eine Zone bauen
-Die Schnittstelle steht am Kopf von `js/08p_begegnung.js`: `schonung.zone(kennung, { herein, takt, schritt, laut, unter, ueber, grundrate, fund, neu, urWort, bank, spur, kniff })` und `await schonung.begegne({ ... })`. Karten und Arten meldet `parkKarten(karten, arten)` an (`js/05k_schonung.js`), dort steht auch `wiese`. Eine weitere Art ist eine Zeile mehr in der Liste der Karte, mehr braucht es nicht: Wartbuch, Zähler und Gewichte rechnen mit der Länge.
+Die Schnittstelle steht am Kopf von `js/08p_begegnung.js`: `schonung.zone(kennung, { herein, takt, schritt, laut, unter, ueber, grundrate, fund, neu, urWort, bank, spur, kniff })` und `await schonung.begegne({ ... })`. Karten und Arten meldet `parkKarten(karten, arten)` an (`js/05k_schonung.js`), dort steht auch `wiese`. Eine weitere Art ist eine Zeile mehr in der Liste der Karte, mehr braucht es nicht. Kennt das Spiel den Namen noch nicht, wartet sie in `parkKarten.fehlt`: Wartbuch, Zähler und Gewichte rechnen mit der Länge.
 
 ### Heuhaus
 Waltraud heilt. Während eines Besuchs schläft man bis zum Abend oder bis zum Morgen, höchstens alle zwanzig Minuten nach der Uhr der Beete (`schlief`). Die Beete schlafen mit, der Rastplatz (`SP.rast`) bleibt, wo er war.

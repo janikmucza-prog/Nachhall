@@ -17,8 +17,7 @@
       ['Spinnax', 32, 34, 3, 'nacht', 'pilz', 'minze kohl', '', 'ohr'],
       ['Klapperzahn', 34, 36, 2, 'nacht', 'minze', 'kamille melone', '', 'ohr'],
       ['Sphinxa', 37, 37, 1, 'immer', 'kamille', '', 'u', 'ruhe'],
-      // Kommt mit den neun neuen Arten (js/04c_parkarten.js), vorher kennt das Spiel den Namen nicht:
-      // ['Lugaus', 34, 37, 1, 'immer', 'melone', 'salat minze', '', 'neu'],
+      ['Lugaus', 34, 37, 1, 'immer', 'melone', 'salat minze', '', 'neu'],
     ],
     pk_vulkan: [
       ['Brandemse', 38, 40, 4, 'immer', 'radieschen', 'ohne moehre', '', 'neu'],
@@ -30,8 +29,7 @@
       ['Glutmolch', 39, 41, 3, 'nacht', 'pilz', 'tomate minze', '', 'ohr'],
       ['Irrwisch', 38, 40, 3, 'nacht', 'salat', 'melone kamille', '', 'scheu'],
       ['Kratergroll', 42, 42, 1, 'immer', 'melone', '', 'u', 'ruhe'],
-      // Kommt mit den neun neuen Arten (js/04c_parkarten.js), vorher kennt das Spiel den Namen nicht:
-      // ['Öfchen', 40, 42, 1, 'immer', 'bohne', 'pilz kohl', '', 'ruhe'],
+      ['Öfchen', 40, 42, 1, 'immer', 'bohne', 'pilz kohl', '', 'ruhe'],
     ],
   };
   // Platzhalter, bis die Zone ihr eigenes Raster hat: ein Rand, ein Stück Weg vom Tor herein, drei Lockstellen und eine runde Wiese in der Mitte

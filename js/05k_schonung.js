@@ -7,25 +7,26 @@
 // ===================================================================
 // Macht aus Rastern fertige Karten des Parks. karten: { kennung: { titel, bio, z, tore, stellen, wiese, ... } }, arten: { kennung: [[Name, von, bis, Gewicht, wann, Lieblingsbeere, frisst auch, was, Eigenart]] }.
 // Eine neue Art ist eine Zeile mehr in arten, sonst nichts. laub, bretter, leer, wiese sind Listen wie '3,4 3,5'. wiese: Felder, in denen man jemanden findet. Aus '.' wird dort hohes Gras, Blumen bleiben Blumen
-const parkKarten = (karten, arten) => {
+const parkKarten = (karten, arten) => {      // Eine Art, die es noch nicht gibt, wartet in parkKarten.fehlt, bis js/04c_parkarten.js sie kennt
   for (const id in karten) {
     const k = karten[id]; k.id = id; k.region = k.region || 'stufen'; k.z = k.z.map(r => [...r]); k.w = k.z[0].length; k.h = k.z.length; k.sg = k.sg || 1; k.items = k.items || []; k.taten = k.taten || {}; if (!k.innen) k.stellen = k.stellen || [];
     const menge = (s) => new Set((s || '').split(' ').filter(Boolean)); k.leer = menge(k.leer); for (const f of ['laub', 'bretter', 'wiese']) if (k[f]) k[f] = menge(k[f]);
     for (const p of k.wiese || []) { const [x, y] = p.split(',').map(Number); if (k.z[y][x] === '.') k.z[y][x] = ','; }
     for (const [x, y] of k.stellen || []) k.taten[x + ',' + y] = 'sgStelle';
-    if (arten && arten[id]) { k.sgArten = arten[id].map(([name, von, bis, w, wann, lieb, auch, was, schlag]) => ({ name, von, bis, w, wann, lieb, auch: (auch || '').split(' ').filter(Boolean), nass: /n/.test(was || ''), selten: /s/.test(was || ''), ur: /u/.test(was || ''), schlag, hoechst: k.sgHoechst || 36 })); k.wesen = { zahl: 0, arten: k.sgArten.map(a => [a.name, a.von, a.bis, a.w, a.wann === 'nacht' ? 'nacht' : a.selten || a.ur ? 'selten' : undefined]) }; }      // zahl 0: niemand läuft von allein durchs Gras, aber Wesenbuch und Karte wissen, wer hier wohnt
+    if (arten && arten[id]) { k.sgArten = arten[id].filter(([name]) => typeof WESEN === 'undefined' || WESEN.some(w => w && w.name === name) || !parkKarten.fehlt.push(name)).map(([name, von, bis, w, wann, lieb, auch, was, schlag]) => ({ name, von, bis, w, wann, lieb, auch: (auch || '').split(' ').filter(Boolean), nass: /n/.test(was || ''), selten: /s/.test(was || ''), ur: /u/.test(was || ''), schlag, hoechst: k.sgHoechst || 36 })); k.wesen = { zahl: 0, arten: k.sgArten.map(a => [a.name, a.von, a.bis, a.w, a.wann === 'nacht' ? 'nacht' : a.selten || a.ur ? 'selten' : undefined]) }; }      // zahl 0: niemand läuft von allein durchs Gras, aber Wesenbuch und Karte wissen, wer hier wohnt
     KARTEN[id] = k;
   }
 };
+parkKarten.fehlt = parkKarten.fehlt || [];
 {
   // Wer hier lebt: [Name, von, bis, Gewicht, wann, Lieblingsbeere, frisst auch, was]. wann: tag, nacht, immer. was: n = kommt auch übers Wasser, s = selten, u = sehr selten, kommt nur zu ihrer Lieblingsbeere
   const ARTEN = {
     schonung: [['Tupfkitz', 20, 23, 20, 'tag', 'kohl', 'radieschen minze salat'], ['Schwingo', 21, 24, 14, 'tag', 'melone', 'kuerbis bohne'], ['Eitel', 20, 23, 14, 'tag', 'tomate', 'radieschen moehre pilz'], ['Bunthorn', 22, 25, 8, 'tag', 'salat', 'melone tomate', 's'], ['Zwölfender', 26, 26, 5, 'immer', 'kuerbis', 'kohl kamille', 's'],
-      ['Schuhu', 20, 21, 18, 'nacht', 'bohne', 'salat kuerbis moehre'], ['Lampyr', 20, 23, 14, 'nacht', 'pilz', 'radieschen minze tomate'], ['Trödelast', 24, 25, 9, 'nacht', 'kamille', 'melone bohne kohl'], ['Blütenfee', 25, 26, 6, 'immer', 'ohne', '', 'u']],
+      ['Schuhu', 20, 21, 18, 'nacht', 'bohne', 'salat kuerbis moehre'], ['Lampyr', 20, 23, 14, 'nacht', 'pilz', 'radieschen minze tomate'], ['Trödelast', 24, 25, 9, 'nacht', 'kamille', 'melone bohne kohl'], ['Blütenfee', 25, 26, 6, 'immer', 'ohne', '', 'u'], ['Pfiffel', 22, 25, 6, 'immer', 'minze', 'tomate bohne', 's', 'neu']],
     stillwasser: [['Stakser', 20, 22, 16, 'tag', 'bohne', 'radieschen salat'], ['Teichnadel', 20, 21, 14, 'tag', 'minze', 'pilz tomate kohl'], ['Teichkeim', 20, 23, 16, 'immer', 'salat', 'radieschen kohl moehre kamille ohne', 'n'], ['Tupfquak', 20, 23, 16, 'immer', 'moehre', 'minze bohne kuerbis', 'n'], ['Teichlord', 23, 25, 6, 'tag', 'tomate', 'kuerbis', 'ns'], ['Quallux', 21, 24, 6, 'immer', 'kohl', 'salat kamille melone', 'ns'],
-      ['Fahl', 20, 23, 16, 'nacht', 'kamille', 'pilz tomate kohl', 'n'], ['Stillmar', 24, 26, 9, 'nacht', 'pilz', 'radieschen ohne'], ['Nixengeist', 27, 27, 6, 'immer', 'melone', '', 'nu']],
+      ['Fahl', 20, 23, 16, 'nacht', 'kamille', 'pilz tomate kohl', 'n'], ['Stillmar', 24, 26, 9, 'nacht', 'pilz', 'radieschen ohne'], ['Nixengeist', 27, 27, 6, 'immer', 'melone', '', 'nu'], ['Döser', 22, 25, 6, 'immer', 'kohl', 'melone salat', 'ns', 'ruhe']],
     mooshang: [['Flechtling', 20, 23, 18, 'immer', 'kohl', 'moehre radieschen'], ['Kriechhaus', 20, 21, 16, 'tag', 'radieschen', 'salat minze tomate'], ['Dämmerpilz', 20, 22, 16, 'tag', 'pilz', 'kamille bohne'], ['Runzel', 21, 24, 10, 'tag', 'kamille', 'melone minze'], ['Wurzelgnom', 22, 25, 9, 'immer', 'bohne', 'kuerbis ohne'], ['Altmoos', 26, 26, 5, 'immer', 'moehre', 'kohl melone', 's'],
-      ['Munkel', 20, 22, 16, 'nacht', 'minze', 'salat tomate pilz'], ['Glimmhut', 24, 25, 9, 'nacht', 'tomate', 'pilz kamille'], ['Uraltus', 25, 26, 6, 'immer', 'kuerbis', '', 'u']],
+      ['Munkel', 20, 22, 16, 'nacht', 'minze', 'salat tomate pilz'], ['Glimmhut', 24, 25, 9, 'nacht', 'tomate', 'pilz kamille'], ['Uraltus', 25, 26, 6, 'immer', 'kuerbis', '', 'u'], ['Hügling', 22, 25, 6, 'immer', 'bohne', 'radieschen pilz', 's', 'ruhe']],
   };
   const fund = (x, y, item, n, nr, text) => ({ x, y, item, n, flag: 'fund_schonung' + nr, text });
   const wer = (id, name, x, y, dir, look) => ({ id, name, x, y, dir, look, fn: 'sgBesucher' });

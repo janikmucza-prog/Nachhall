@@ -17,8 +17,7 @@
       ['Tintling', 30, 32, 3, 'nacht', 'pilz', 'tomate radieschen', 'n', 'ohr'],
       ['Nesselkron', 33, 35, 2, 'nacht', 'kamille', 'minze bohne', 'n', 'ohr'],
       ['Perlmuta', 35, 35, 1, 'immer', 'moehre', '', 'nu', 'ruhe'],
-      // Kommt mit den neun neuen Arten (js/04c_parkarten.js), vorher kennt das Spiel den Namen nicht:
-      // ['Rüschel', 32, 35, 1, 'immer', 'tomate', 'kamille kuerbis', 'n', 'ruhe'],
+      ['Rüschel', 32, 35, 1, 'immer', 'tomate', 'kamille kuerbis', 'n', 'ruhe'],
     ],
     pk_kristall: [
       ['Glitz', 26, 28, 4, 'immer', 'minze', 'ohne bohne', '', 'ruhe'],
@@ -30,8 +29,7 @@
       ['Flattrix', 26, 28, 3, 'nacht', 'pilz', 'kamille salat', '', 'ohr'],
       ['Mucks', 26, 28, 3, 'nacht', 'radieschen', 'melone moehre', '', 'scheu'],
       ['Störgeist', 34, 34, 1, 'immer', 'kamille', '', 'u', 'scheu'],
-      // Kommt mit den neun neuen Arten (js/04c_parkarten.js), vorher kennt das Spiel den Namen nicht:
-      // ['Dimmel', 28, 31, 1, 'immer', 'melone', 'pilz radieschen', '', 'scheu'],
+      ['Dimmel', 28, 31, 1, 'immer', 'melone', 'pilz radieschen', '', 'scheu'],
     ],
   };
   // Platzhalter, bis die Zone ihr eigenes Raster hat: ein Rand, ein Stück Weg vom Tor herein, drei Lockstellen und eine runde Wiese in der Mitte
