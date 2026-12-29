@@ -11,7 +11,7 @@
   const neu = (name, alt) => typeof WESEN !== 'undefined' && WESEN.some(w => w && w.name === name) ? name : alt;      // die acht neuen Wesen stehen in js/04d_meerwesen.js
   const mensch = (id, name, look, x, y, dir, sicht, team, geld, vor, nach) => ({ id, name, look, x, y, dir, sicht, kampf: { name, team, geld, vor, nach } });
   // ---------- Kopfüber ----------
-  { const T = [[0, 14, 'ub_wiese', 44, 10], [0, 15, 'ub_wiese', 44, 10], [0, 16, 'ub_wiese', 44, 10], [20, 18, 'ub_deck1', 4, 14]];      // das Leck ist eine Tür, D
+  { const T = [[0, 14, 'ub_wiese', 44, 10], [0, 15, 'ub_wiese', 44, 10], [0, 16, 'ub_wiese', 44, 10], [20, 18, 'ub_deck1', 4, 14]];      // das Leck ist eine Tür, D. Die Risskanten daneben sind fest, sonst liefe man im Vorbeigehen hinein
     meerKarte('ub_schiff', { titel: 'Kopfüber', bio: 'ub_schiff', musik: 'zugabe', blau: 0.09, tore: T, steig: [30, 6], blubb: [[17, 23], [33, 6], [3, 13], [27, 21], [12, 20], [24, 5]], z: [
       '######################################',
       '######################################',
@@ -31,7 +31,7 @@
       '====::kkkkkkkkkkkkkkkkkkkkkkkkk:=:,,:#',
       '=::==:kkkkkkkkkkkkkkkkkkkkkkkkk:=:,,:#',
       '##::=:kkkkkkkkkkkkkkkkkkkkkkkkk==:::##',
-      '###:==::::::::::::::D::::::::::==:::##',
+      '###:==:::::::::::::kDk:::::::::==:::##',
       '###::===::::::::::::=:::::::::===:::##',
       '####::=========================::::###',
       '####::::::::::S:::::::::::::::::::####',
@@ -57,7 +57,7 @@
       '||________|||||_||||||||_||_||',
       '|__________||||_||||||||_||_||',
       '|____________________________|',
-      '|___k________________________|',
+      '|___k________k__________k____|',
       '|____________________________|',
       '||________||||||||_|||||||||||',
       '||________|||||||___||||||||||',
