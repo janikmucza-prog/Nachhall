@@ -3,7 +3,7 @@
 // NACHHALL  -  Der Park: Bilder der neun Arten aus js/04c_parkarten.js, von Hand gezeichnet
 // Gleicher Zeichenstift wie die Starter (02b_formen.js) und die Vorstufen (06e_kueken_bild.js). Je Wesen v (von vorn, Blick nach links) und r (von hinten, Blick nach rechts).
 // p: { zu Augen geschlossen, m kleines Bild, geh unterwegs, L Schritt: 0 steht, 1 linker Fuß, 2 rechter Fuß, 3 in der Luft, tut: seine Eigenart (im Stehen, alle paar Sekunden) }
-// Blatt 128 mal 128, Boden bei 118. g ist die Größe im großen Bild, klein die im kleinen (48 Punkte).
+// Blatt 128 mal 128, Boden bei 118. g ist die Größe im großen Bild, klein die im kleinen (48 Punkte), gr die im Kampf von hinten, falls Z.g * 1.12 zu hoch wird.
 // ===================================================================
 {
   // ---------- Hilfen ----------
@@ -249,6 +249,7 @@
       G('64,56 80,59 89,71 91,86 85,97 74,102 54,102 43,97 37,86 39,71 49,59', TF, [[wolke(65, 78, 13, 17, 7, 0.12), TF[2]], ['84,66 98,86 88,106 70,106 82,94 86,82', TF[0]]]);
       G(wolke(64, 93, 10, 9, 7, 0.14), TB, [], { d: 2.6 });
       G(schlauch('41,72 32,75 25,82', [5, 5.2, 5.6]), TF, [], { d: 2 }); G(schlauch('87,72 96,75 104,82', [5, 5.2, 5.6]), TF, [], { d: 2 });
+      s.x.save(); s.x.translate(-5, 0);
       // Kopf über die Schulter gedreht: breit, lange Backenbüschel, kaum Ohren
       backen(G, 26, 47, -1, TB); backen(G, 84, 47, 1, TB);
       G(ei(32, 26, 6, 6, -0.4), TF, [[ei(32.4, 27.6, 3.2, 3.4, -0.4), ROSA[1]]], { d: 1.6 }); G(ei(78, 25, 6.4, 6.4, 0.4), TF, [[ei(78, 26.6, 3.4, 3.6, 0.4), ROSA[1]]], { d: 1.6 });
@@ -256,7 +257,7 @@
       haube(s, G, 55, 21, 1.02);
       const u = p.tut ? 1.4 : -0.6; auge(s, p, 37, 46, 5.4, 7, '#4a7ab0', { bx: u }); auge(s, p, 65, 46, 6, 7.4, '#4a7ab0', { bx: u }); s.oval(28.6, 54, 4, 2.6, 0, ROSA[1]); s.oval(75, 54, 4.8, 2.8, 0, ROSA[1]);
       if (p.m) punkt(s, 50, 52, 1, 1, ROSA[0]); else { s.gestalt('46,50 54,50 50.4,54!', ROSA[0], { schatten: 0 }); if (p.tut) s.gestalt([ei(50, 58, 2.4, 2.6)], '#a8404e', { schatten: 0 }); else s.strich('44,56 47,58.6 50,56.4 53,58.6 56,56', 1.8, TF[0]); }
-      s.x.restore();
+      s.x.restore(); s.x.restore();
     },
     r(s, p, G) {
       const a = p.L === 1 ? 9 : p.L === 3 ? 3 : 0, b = p.L === 2 ? 9 : p.L === 3 ? 3 : 0, n = p.L === 1 ? -0.07 : p.L === 2 ? 0.07 : 0;
@@ -358,7 +359,7 @@
     const K = s.x; K.save(); K.translate(x, y); K.rotate(w); let o = 0; const ringe = []; for (const [d, l] of [[13.4, 21 * lang], [9.8, 20 * lang], [6.6, 19 * lang]]) { G([[-d, o + 3], [-d + 0.6, o - l], [d - 0.6, o - l], [d, o + 3]], LF, [[[[-d, o + 3], [-d, o - l], [-d + d * 0.8, o - l], [-d + d * 0.8, o + 3]], LB[1]], ...(l > 10 ? [[[[d * 0.1, o - l * 0.4], [d + 2, o - l * 0.56], [d + 2, o - l * 0.22]], LM[1]]] : [])], { d: 3, h: 0 }); o -= l; ringe.push([d, o]); } for (const [d, o] of ringe) { G([[-d - 2.6, o + 3], [-d - 2.6, o - 3], [d + 2.6, o - 3], [d + 2.6, o + 3]], LR, [[[[-d, o - 2.4], [-d * 0.1, o - 2.4], [-d * 0.1, o + 2.4], [-d, o + 2.4]], LR[2]]], { d: 1.6, h: 0 }); } K.restore();
   };
   const tatze = (G, t, F, x, y, d) => { G(schlauch(t, [6, 5.6, 4.6]), F, [], { d: 2, h: 0 }); G(`${x - 7},${y - 3} ${x + 5},${y - 5} ${x + 8},${y} ${x - 10},${y + 0.4}`, F, [], { d: 1.4, h: 0 }); };
-  const LUGAUS = { g: 0.74, klein: 0.78,
+  const LUGAUS = { g: 0.74, gr: 0.76, klein: 0.78,
     v(s, p, G) {
       const a = p.L === 1 ? 6 : p.L === 2 ? -6 : 0, lang = p.tut ? 1.16 : p.geh ? 0.62 : 1, w = p.tut ? -0.02 : p.geh ? -0.2 : -0.1;
       // Schwanz, geringelt wie ein Fragezeichen
@@ -412,7 +413,7 @@
       // Kachelbauch
       const B = '64,40 84,42 98,54 105,74 103,94 92,107 64,110 36,107 25,94 23,74 30,54 44,42';
       G(B, OK, [...['20,62 44,66 64,67 86,66 108,61', '18,82 42,86 64,87 88,86 110,81'].map(t => [schlauch(t, [1.1, 1.1, 1.1]), OF[0]]), ...['45,40 38,64 37,86 42,110', '66,38 65,64 65,88 65,112', '86,40 92,64 93,86 88,110'].map(t => [schlauch(t, [1.1, 1.1, 1.1]), OF[0]]), ['100,52 112,80 98,112 64,114 88,102 97,84 97,66', 'rgba(110,60,60,0.22)'], ['32,62 38,51 48,46 42,56 37,66', OK[3]]]);
-      if (!p.m) { kachelblume(s, 79, 100, 2.6); kachelblume(s, 98, 74, 2.4); kachelblume(s, 31, 74, 2.4); kachelblume(s, 98, 92, 2.2); kachelblume(s, 52, 101, 2.6); }
+      if (!p.m) { kachelblume(s, 60, 57, 2.6); kachelblume(s, 60, 104.4, 2.6); kachelblume(s, 95, 84, 2.6); kachelblume(s, 90, 55, 2.2); }
       // Sims
       G('34,37 48,33 82,33 95,37 97,45 86,49 64,50.6 42,49 32,45', OK, [['40,37 60,35.4 80,36 60,39 42,41', OK[3]]], { d: 3 }); G('42,32 56,27 76,27 87,32 84,37 64,38.6 45,37', OK, [], { d: 2.4, h: 0.5 });
       // Augen über der Klappe
@@ -447,7 +448,7 @@
   const NEU = { Pfiffel: PFIFFEL, Döser: DOESER, Hügling: HUEGLING, Ährwin: AEHRWIN, Stapfel: STAPFEL, Dimmel: DIMMEL, Rüschel: RUESCHEL, Lugaus: LUGAUS, Öfchen: OEFCHEN };
   // L: 0 steht, 1 bis 3 wie oben, 4 der Zwischenschritt, 5 seine Eigenart
   const malPark = (c, o, L) => {
-    const Z = NEU[c.name]; if (!Z) return null; const n = o.mini ? 48 : o.gross ? 192 : 128, hinten = o.view === 'back', g = o.mini ? Z.klein : hinten && o.gross ? Math.min(1, Z.g * 1.12) : Z.g, s = new Stift(n * 6, g); s.nach = [];
+    const Z = NEU[c.name]; if (!Z) return null; const n = o.mini ? 48 : o.gross ? 192 : 128, hinten = o.view === 'back', g = o.mini ? Z.klein : hinten && o.gross ? Z.gr || Math.min(1, Z.g * 1.12) : Z.g, s = new Stift(n * 6, g); s.nach = [];
     s.lw = 128 / n * (o.mini ? 0.72 : 0.95) / s.g; const alt = o.shiny ? GLANZ.map(([f, neu]) => { const a = f.slice(); neu.forEach((t, i) => { f[i] = t; }); return a; }) : null;
     try { (hinten ? Z.r : Z.v)(s, { zu: !!o.zu, m: !!o.mini, geh: L > 0 && L < 5, L: L > 3 ? 0 : L || 0, tut: L === 5, z: L || 0 }, koerper(s)); } finally { if (alt) GLANZ.forEach(([f], k) => alt[k].forEach((t, i) => { f[i] = t; })); }
     const b = s.pixeln(6), x = b.getContext('2d'); for (const q of s.nach) { x.fillStyle = q[4]; x.fillRect(q[0], q[1], q[2], q[3]); } return b;
