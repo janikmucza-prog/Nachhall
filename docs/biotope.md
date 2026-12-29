@@ -28,7 +28,7 @@ Die vier vergessenen Länder hängen außen daran und sind für die Hauptgeschic
 | Flimmersand | Klippenweg landeinwärts, sobald man am Meer war | 33 bis 41 | Siebenbrunn | Tausendtor |
 | Aschenland | Schiff ab Fundhafen nach dem Finale | 41 bis 50 | Rußheim | Hammerglut |
 
-Unterblau liegt darunter. Man taucht mit dem Tauchgang (Vera in Fundhafen) an der dunklen Stelle vor der Inselkette hinunter, sobald man am Leuchtturm war. Level 38 bis 46, Stadt mit Halle ist Mittendrin. Acht Kreaturen gibt es nur dort (`js/04d_meerwesen.js`, Bilder in `js/06f_meerwesen_bild.js`): Kräusel und Fransolin, Prustel und Plustrich, Lauschel und Nachhorn, Blubbel. Girlandra ist nicht wild, sie wartet am Atemgrund, wenn die Altmuschel offen war. Bauweise: `docs/biotop_bauen.md`.
+Unterblau liegt darunter. Man taucht mit dem Tauchgang (Vera in Fundhafen) an der dunklen Stelle vor der Inselkette hinunter, sobald man am Leuchtturm war. Level 38 bis 46, Stadt mit Halle ist Mittendrin. Acht Kreaturen gibt es nur dort (Daten in `js/04d_meerwesen.js`, die gemalten Bilder in `js/02e_meer_gemalt.js`, Gang und Eigenart in `js/06f_meerwesen_bild.js`): Kräusel und Fransolin, Prustel und Plustrich, Lauschel und Nachhorn, Blubbel. Girlandra ist nicht wild, sie wartet am Atemgrund, wenn die Altmuschel offen war. Bauweise: `docs/biotop_bauen.md`.
 
 
 ## Stufenland, Tieflicht, Splitterküste: Technik

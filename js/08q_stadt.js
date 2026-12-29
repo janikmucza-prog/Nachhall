@@ -395,7 +395,7 @@ const heimZahl = () => HEIM.filter((_, i) => F1('ub_heim' + i)).length, heimOffe
 const HEIM_WO = { wurzelheim: 'dem Schuster in Wurzelheim', stelzenried: 'der Netzfrau in Stelzenried', pilzgarten: 'Docht im Pilzgarten', fundhafen: 'dem Netzkind in Fundhafen' }, HEIM_WAS = ['Ladenklingel', 'Regen', 'Pfiff', 'Topfdeckel'];
 const LACH = [
   ['Was erzählst du ihm?', ['Es war einmal ein Ziegelstein.', 'Ein Huhn geht in einen Laden.', 'Rate, wer die Suppe war.'], 0, 'Prustel hört zu. Es gähnt. Ein Eimer sinkt zurück auf den Boden.'],
-  ['Und dann?', ['Da kam eine Gurke vorbei.', 'Der Stein lag da. Lange.', 'Er rief: „Kuckuck!“'], 1, 'Prustel macht die Augen halb zu. Der Laden setzt mit einer Ecke auf.'],
+  ['Und dann?', ['Da kam eine Gurke vorbei.', 'Der Stein lag da. Lange.', 'Er rief: „Kuckuck!“'], 1, 'Prustel macht den Mund halb zu. Der Laden setzt mit einer Ecke auf.'],
   ['Und wie geht es aus?', ['Es war gar kein Stein.', 'Alle fielen in den Teich.', 'Er lag da immer noch.'], 2, 'Prustel schläft im Sitzen ein. Rums. Der Laden steht.'],
 ];
 AUFGABEN.push(
@@ -422,8 +422,8 @@ AUFGABEN.push(
 }; }
 Object.assign(EREIGNIS, {
   async ubPrustel() {
-    if (stand2('ub_lach') === 2 || F1('ub_lach_ok')) return sag(F1('q_ub_lach') === 2 ? 'Prustel schläft halb. Ein Mundwinkel zuckt noch. Bloß nichts sagen.' : 'Prustel schläft. Leise zu Krabbert gehen, sehr leise.'); if (stand2('ub_lach') !== 1) return sag('Prustel hat ganz dicke Backen und sagt nichts. Es sagt sehr auffällig nichts.');
-    await sag('Prustel hält sich mit beiden Flossen den Mund zu. Der Boden wackelt.');
+    if (stand2('ub_lach') === 2 || F1('ub_lach_ok')) return sag(F1('q_ub_lach') === 2 ? 'Prustel schläft halb. Ein Mundwinkel zuckt noch. Bloß nichts sagen.' : 'Prustel schläft. Leise zu Krabbert gehen, sehr leise.'); if (stand2('ub_lach') !== 1) return sag('Prustel hat ganz dicke Backen und kichert. Es kichert sehr auffällig über nichts.');
+    await sag('Prustel kneift die Augen zu und wackelt. Der Boden wackelt mit.');
     for (const [fr, A, gut, satz] of LACH) { await sag(fr); const i = await wahl(A, { x: 62, y: 60, w: 172, zh: 15, merk: 'ublach' }); if (i < 0) return sag('Du lässt es lieber. Prustel atmet vorsichtig aus.'); if (i !== gut) { W.ubLach = 90; for (const t of [72, 76, 79, 84, 88]) { ton(t, 0.07, 'square', 0.07); await pause(4); } await sag('PRRRUST! Prustel wird kugelrund, der Laden macht einen Satz nach oben, und drei Dosen rollen nach links.'); return sag('Das war viel zu lustig. Noch einmal von vorn, und bitte öder.'); } ton(50 - gut * 2, 0.3, 'sine', 0.1); await sag(satz); }
     SP.flags.ub_lach_ok = 1;
   },

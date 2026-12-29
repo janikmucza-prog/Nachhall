@@ -1,7 +1,7 @@
 <!DOCTYPE html><html><head><meta charset="utf-8"><title>Nachhall Vorschau</title>
 <style>body{margin:0;background:#20283a;font:11px sans-serif;color:#e8ecf4}canvas{image-rendering:pixelated;display:block}</style></head><body>
 <canvas id="c"></canvas>
-<script src="../js/00_inhalte.js"></script><script src="../js/01_gfx.js"></script><script src="../js/02_wesen_gfx.js"></script><script src="../js/02b_formen.js"></script><script src="../js/02c_wesen_neu.js"></script><script src="../js/03_daten_wesen.js"></script><script src="../js/04_daten_kampf.js"></script><script src="../js/04b_kueken.js"></script><script src="../js/04c_parkarten.js"></script><script src="../js/04d_meerwesen.js"></script><script src="../js/06e_kueken_bild.js"></script><script src="../js/06e_park_bild.js"></script><script src="../js/06f_meerwesen_bild.js"></script>
+<script src="../js/00_inhalte.js"></script><script src="../js/01_gfx.js"></script><script src="../js/02_wesen_gfx.js"></script><script src="../js/02b_formen.js"></script><script src="../js/02c_wesen_neu.js"></script><script src="../js/02e_meer_gemalt.js"></script><script src="../js/03_daten_wesen.js"></script><script src="../js/04_daten_kampf.js"></script><script src="../js/04b_kueken.js"></script><script src="../js/04c_parkarten.js"></script><script src="../js/04d_meerwesen.js"></script><script src="../js/06e_kueken_bild.js"></script><script src="../js/06e_park_bild.js"></script>
 <script>
 const q=new URLSearchParams(location.search);const von=+(q.get('von')||1),bis=+(q.get('bis')||WESEN_ANZAHL),cols=+(q.get('cols')||12),sc=+(q.get('sc')||2),view=q.get('view')||'front',mini=q.get('mini')==='1';
 const G=mini?24:64,cw=G*sc+8,ch=G*sc+16,n=bis-von+1,rows=Math.ceil(n/cols);

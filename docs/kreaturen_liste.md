@@ -404,7 +404,7 @@ Erzeugt aus `js/03_daten_wesen.js` mit `node tools/liste.js`. Nicht von Hand än
 | 398 | Lugaus | Fels / Sturm | Echse | 1 von 1 |  | nur im Park |
 | 399 | Öfchen | Glut / Erz | Golem | 1 von 1 |  | nur im Park |
 | 400 | Kräusel | Flut / Ranke | rundes Kerlchen | 1 von 2 |  | nur in Unterblau |
-| 401 | Fransolin | Flut / Ranke | Stern | 2 von 2 | Kräusel | nur in Unterblau |
+| 401 | Fransolin | Flut / Ranke | Knolle mit Blättern | 2 von 2 | Kräusel | nur in Unterblau |
 | 402 | Prustel | Flut | Fisch | 1 von 2 |  | nur in Unterblau |
 | 403 | Plustrich | Flut | Fisch | 2 von 2 | Prustel | nur in Unterblau |
 | 404 | Lauschel | Flut / Schall | Krebs oder Skorpion | 1 von 2 |  | nur in Unterblau |

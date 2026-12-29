@@ -1,6 +1,6 @@
 'use strict';
 // ===================================================================
-// NACHHALL  -  Unterblau: Daten der acht Arten, die es nur am Meeresgrund gibt. Bilder und Gänge: js/06f_meerwesen_bild.js
+// NACHHALL  -  Unterblau: Daten der acht Arten, die es nur am Meeresgrund gibt. Bilder: js/02e_meer_gemalt.js, Gang: js/06f_meerwesen_bild.js
 // Drei Paare und zwei Einzelne. Sie hängen hinten an WESEN, damit keine alte Nummer wandert. Nummern nie fest schreiben, immer wesenNr('Kräusel') oder MEERARTEN.
 // Wo sie leben, steht in den Artenlisten der Karten (js/05m_*.js). Überraschungseier und die Auswahl beim Lauschen lassen sie aus (w.meer in js/08o_eier.js), sonst wüsste man oben schon alles.
 // ===================================================================
@@ -9,8 +9,8 @@ const MEERARTEN = {};                                 // Name -> Nummer, für Bi
   // Name, Typen, Bauplan (für Gang und Körperform), Vorlage (Seltenheit, Wachstum), Werte [KP, Angriff, Verteidigung, SpAngriff, SpAbwehr, Tempo], Fang, Entwicklung in die nächste Zeile oder null, die Attacke, die auf Level 12 an die Stelle der üblichen tritt, Text der Chronik
   const LISTE = [
     ['Kräusel', 'flut/ranke', 'kugel', 'Schlüpf', [52, 46, 48, 60, 52, 47], 190, { art: 'level', lv: 41 }, 'Saftzug', 'Rollt sich bei jedem Geräusch zusammen. Danach schaut es nach, ob es wenigstens ein schönes Geräusch war.'],
-    ['Fransolin', 'flut/ranke', 'stern', 'Zuckaal', [76, 68, 72, 96, 84, 84], 90, null, 'Saftzug', 'Tanzt mit zwölf Armen. Zwei davon kennen die Schritte, der Rest schaut ab.'],
-    ['Prustel', 'flut', 'fisch', 'Riffast', [58, 52, 60, 44, 50, 31], 190, { art: 'level', lv: 40 }, 'Abdecken', 'Verkneift sich seit dem Schlüpfen das Lachen. Worüber, hat Prustel vergessen. Das macht es nur schlimmer.'],
+    ['Fransolin', 'flut/ranke', 'pflanze', 'Zuckaal', [76, 68, 72, 96, 84, 84], 90, null, 'Saftzug', 'Tanzt, sobald das Rad aufgeklappt ist. Zwei der Wedel kennen die Schritte, der Rest schaut ab.'],
+    ['Prustel', 'flut', 'fisch', 'Riffast', [58, 52, 60, 44, 50, 31], 190, { art: 'level', lv: 40 }, 'Abdecken', 'Lacht, seit es geschlüpft ist. Worüber, hat Prustel vergessen. Das macht es nur schlimmer.'],
     ['Plustrich', 'flut', 'fisch', 'Korallkron', [88, 76, 96, 58, 70, 42], 90, null, 'Abdecken', 'Hat genug Luft für zwei. Wer vor Plustrich erschrickt, bekommt etwas davon ab.'],
     ['Lauschel', 'flut/schall', 'krebs', 'Schlüpf', [48, 40, 66, 58, 60, 34], 190, { art: 'vertraut', lv: 40 }, 'Klangzug', 'Zieht nur in Muscheln, in denen schon ein Lied wohnt. Lauschel zahlt keine Miete, es summt die zweite Stimme.'],
     ['Nachhorn', 'flut/schall', 'krebs', 'Zuckaal', [78, 62, 98, 98, 90, 54], 90, null, 'Klangzug', 'Bläst einen Ton und wartet, bis er zurückkommt. Manche sind seit Jahren unterwegs. Nachhorn wartet.'],
