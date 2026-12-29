@@ -1,0 +1,224 @@
+{
+ "busch": {
+  "datei": "roh/busch_3.png",
+  "farben": 24,
+  "ton": [
+   0.8,
+   0.95,
+   0.85
+  ]
+ },
+ "fels1": {
+  "datei": "roh/fels1_2.png",
+  "farben": 24
+ },
+ "fels2": {
+  "datei": "roh/fels2_3.png",
+  "farben": 24
+ },
+ "stumpf": {
+  "datei": "roh/stumpf_1.png",
+  "farben": 28
+ },
+ "schild": {
+  "datei": "roh/schild_2.png",
+  "farben": 24
+ },
+ "bank": {
+  "datei": "roh/bank_3.png",
+  "farben": 24
+ },
+ "steinlaterne": {
+  "datei": "roh/steinlaterne_2.png",
+  "farben": 28
+ },
+ "kiste": {
+  "datei": "roh/kiste_2.png",
+  "farben": 24
+ },
+ "pilze": {
+  "datei": "roh/pilze_3.png",
+  "farben": 20
+ },
+ "hoch": {
+  "datei": "roh/hoch_1.png",
+  "farben": 36,
+  "ziel": [
+   42,
+   36
+  ],
+  "ton": [
+   0.92,
+   0.98,
+   0.85
+  ]
+ },
+ "baum1_k": {
+  "stueck": "baum1",
+  "datei": "roh/baum1_3.png",
+  "farben": 36,
+  "ziel": [
+   52,
+   54
+  ],
+  "ton": [
+   0.74,
+   0.86,
+   0.8
+  ]
+ },
+ "baum1_m": {
+  "stueck": "baum1",
+  "datei": "roh/baum1_3.png",
+  "farben": 36,
+  "ziel": [
+   74,
+   86
+  ],
+  "ton": [
+   0.74,
+   0.86,
+   0.8
+  ]
+ },
+ "baum1_g": {
+  "stueck": "baum1",
+  "datei": "roh/baum1_3.png",
+  "farben": 36,
+  "ziel": [
+   92,
+   112
+  ],
+  "ton": [
+   0.74,
+   0.86,
+   0.8
+  ]
+ },
+ "baum2_k": {
+  "stueck": "baum2",
+  "datei": "roh/baum2_3.png",
+  "farben": 36,
+  "ziel": [
+   52,
+   54
+  ],
+  "ton": [
+   0.62,
+   0.8,
+   0.74
+  ]
+ },
+ "baum2_m": {
+  "stueck": "baum2",
+  "datei": "roh/baum2_3.png",
+  "farben": 36,
+  "ziel": [
+   74,
+   86
+  ],
+  "ton": [
+   0.62,
+   0.8,
+   0.74
+  ]
+ },
+ "baum2_g": {
+  "stueck": "baum2",
+  "datei": "roh/baum2_3.png",
+  "farben": 36,
+  "ziel": [
+   92,
+   112
+  ],
+  "ton": [
+   0.62,
+   0.8,
+   0.74
+  ]
+ },
+ "baum3_k": {
+  "stueck": "baum3",
+  "datei": "roh/baum3_2.png",
+  "farben": 36,
+  "ziel": [
+   52,
+   54
+  ],
+  "ton": [
+   1,
+   1,
+   1
+  ]
+ },
+ "baum3_m": {
+  "stueck": "baum3",
+  "datei": "roh/baum3_2.png",
+  "farben": 36,
+  "ziel": [
+   74,
+   86
+  ],
+  "ton": [
+   1,
+   1,
+   1
+  ]
+ },
+ "baum3_g": {
+  "stueck": "baum3",
+  "datei": "roh/baum3_2.png",
+  "farben": 36,
+  "ziel": [
+   92,
+   112
+  ],
+  "ton": [
+   1,
+   1,
+   1
+  ]
+ },
+ "baum4_k": {
+  "stueck": "baum4",
+  "datei": "roh/baum4_3.png",
+  "farben": 36,
+  "ziel": [
+   52,
+   54
+  ],
+  "ton": [
+   0.7,
+   0.9,
+   0.86
+  ]
+ },
+ "baum4_m": {
+  "stueck": "baum4",
+  "datei": "roh/baum4_3.png",
+  "farben": 36,
+  "ziel": [
+   74,
+   86
+  ],
+  "ton": [
+   0.7,
+   0.9,
+   0.86
+  ]
+ },
+ "baum4_g": {
+  "stueck": "baum4",
+  "datei": "roh/baum4_3.png",
+  "farben": 36,
+  "ziel": [
+   92,
+   112
+  ],
+  "ton": [
+   0.7,
+   0.9,
+   0.86
+  ]
+ }
+}

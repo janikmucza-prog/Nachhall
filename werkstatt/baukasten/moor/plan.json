@@ -1,0 +1,75 @@
+{
+ "dateien": {
+  "busch": "busch.png",
+  "fels1": "fels1.png",
+  "fels2": "fels2.png",
+  "stumpf": "stumpf.png",
+  "schild": "schild.png",
+  "bank": "bank.png",
+  "steinlaterne": "steinlaterne.png",
+  "kiste": "kiste.png",
+  "pilze": "pilze.png",
+  "hoch": "hoch.png",
+  "gras": "gras.png",
+  "weg": "weg.png",
+  "laterne": "../../haeuser/stelzenried/laterne.png",
+  "marktstand": "../../haeuser/stelzenried/marktstand.png",
+  "baum1_k": "baum1_k.png",
+  "baum1_m": "baum1_m.png",
+  "baum1_g": "baum1_g.png",
+  "baum2_k": "baum2_k.png",
+  "baum2_m": "baum2_m.png",
+  "baum2_g": "baum2_g.png",
+  "baum3_k": "baum3_k.png",
+  "baum3_m": "baum3_m.png",
+  "baum3_g": "baum3_g.png",
+  "baum4_k": "baum4_k.png",
+  "baum4_m": "baum4_m.png",
+  "baum4_g": "baum4_g.png",
+  "planken": "planken.png"
+ },
+ "baum": [
+  "baum1",
+  "baum1",
+  "baum2",
+  "baum4",
+  "baum3",
+  "baum1",
+  "baum2"
+ ],
+ "busch": [
+  "busch"
+ ],
+ "hoch": "hoch",
+ "streuen": [
+  "pilze"
+ ],
+ "streu": 0.02,
+ "ding": {
+  "fels": [
+   "fels1",
+   "fels2"
+  ],
+  "stumpf": [
+   "stumpf"
+  ],
+  "schild": [
+   "schild"
+  ],
+  "bank": [
+   "bank"
+  ],
+  "steinlaterne": [
+   "steinlaterne"
+  ],
+  "kiste": [
+   "kiste"
+  ],
+  "laterne": [
+   "laterne"
+  ],
+  "stand": [
+   "marktstand"
+  ]
+ }
+}

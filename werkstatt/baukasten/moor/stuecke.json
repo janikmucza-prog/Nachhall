@@ -1,0 +1,222 @@
+{
+ "arten": {
+  "ding": {
+   "vorlage": [
+    "muster"
+   ],
+   "vor": "The picture only shows the art style of a video game: detailed pixel art, thin dark outline, soft shading with light from the upper left, saturated friendly colors. Do not copy its content. In this art style draw one single object from a cozy foggy swamp village: ",
+   "nach": " Muted moor colors: moss green, reed yellow, dark brown. Straight front view, the whole object in frame with a margin, plain pure white background, no ground, no grass, no water, no shadow, no people, no face, no text, no letters."
+  },
+  "boden": {
+   "vorlage": [],
+   "vor": "",
+   "nach": ""
+  }
+ },
+ "stuecke": {
+  "baum1": {
+   "art": "ding",
+   "malen": [
+    832,
+    960
+   ],
+   "ziel": [
+    92,
+    112
+   ],
+   "text": "a round bushy swamp alder tree with a thick crown of many small dark moss green leaf clusters, lighter leaves at the upper left, short thick twisted trunk. One single tree for a dense forest edge, seen from the front, whole tree with short trunk at the bottom."
+  },
+  "baum2": {
+   "art": "ding",
+   "malen": [
+    832,
+    960
+   ],
+   "ziel": [
+    92,
+    116
+   ],
+   "text": "a small weeping swamp willow with long hanging soft olive green branches like a curtain, short thick trunk. One single tree for a dense forest edge, seen from the front, whole tree with short trunk at the bottom."
+  },
+  "baum3": {
+   "art": "ding",
+   "malen": [
+    832,
+    960
+   ],
+   "ziel": [
+    88,
+    112
+   ],
+   "text": "an old dead swamp tree without leaves, thick twisted dark brown trunk, few crooked branches, long hanging grey green moss beards, one shelf mushroom. One single tree for a dense forest edge, seen from the front, whole tree with short trunk at the bottom."
+  },
+  "baum4": {
+   "art": "ding",
+   "malen": [
+    768,
+    960
+   ],
+   "ziel": [
+    80,
+    118
+   ],
+   "text": "a tall narrow dark blue green swamp spruce with drooping layered branches and a little hanging moss, short trunk. One single tree for a dense forest edge, seen from the front, whole tree with short trunk at the bottom."
+  },
+  "busch": {
+   "art": "ding",
+   "malen": [
+    768,
+    640
+   ],
+   "ziel": [
+    40,
+    34
+   ],
+   "text": "a low round fern bush, dark green fern leaves with a few small purple berries."
+  },
+  "fels1": {
+   "art": "ding",
+   "malen": [
+    704,
+    576
+   ],
+   "ziel": [
+    40,
+    32
+   ],
+   "text": "one round grey boulder with a thick cap of green moss and a small fern."
+  },
+  "fels2": {
+   "art": "ding",
+   "malen": [
+    704,
+    576
+   ],
+   "ziel": [
+    38,
+    30
+   ],
+   "text": "two flat grey stones lying on each other with moss and small white mushrooms."
+  },
+  "stumpf": {
+   "art": "ding",
+   "malen": [
+    704,
+    640
+   ],
+   "ziel": [
+    38,
+    34
+   ],
+   "text": "an old wide tree stump with visible rings, moss on the side and three small red brown mushrooms."
+  },
+  "schild": {
+   "art": "ding",
+   "malen": [
+    704,
+    704
+   ],
+   "ziel": [
+    36,
+    38
+   ],
+   "text": "a small wooden sign, two thin crooked branch posts holding one blank weathered board tied with rope, moss on top, nothing written on it."
+  },
+  "bank": {
+   "art": "ding",
+   "malen": [
+    832,
+    576
+   ],
+   "ziel": [
+    56,
+    36
+   ],
+   "text": "a small bench made from one halved mossy log on two short log pieces."
+  },
+  "steinlaterne": {
+   "art": "ding",
+   "malen": [
+    640,
+    832
+   ],
+   "ziel": [
+    34,
+    48
+   ],
+   "text": "a small old stone lantern overgrown with moss, warm golden light glowing inside."
+  },
+  "kiste": {
+   "art": "ding",
+   "malen": [
+    704,
+    640
+   ],
+   "ziel": [
+    34,
+    32
+   ],
+   "text": "an old wooden crate with rope handles, a bit of moss, filled with reed bundles."
+  },
+  "pilze": {
+   "art": "ding",
+   "malen": [
+    704,
+    576
+   ],
+   "ziel": [
+    30,
+    24
+   ],
+   "text": "a small group of five softly glowing pale turquoise mushrooms with thin stems."
+  },
+  "hoch": {
+   "art": "ding",
+   "malen": [
+    768,
+    704
+   ],
+   "ziel": [
+    40,
+    40
+   ],
+   "text": "a dense clump of tall swamp grass and reeds, olive yellow and moss green blades, some brown cattails, wide and bushy, blades bend to both sides."
+  },
+  "gras": {
+   "art": "boden",
+   "malen": [
+    768,
+    768
+   ],
+   "ziel": [
+    192,
+    192
+   ],
+   "text": "Swamp meadow ground: soft dark moss green moss and short grass, small tufts, tiny leaves, a few tiny pale flowers, calm and quiet, low contrast. Pixel art texture for a top-down video game, seen exactly from above, fills the whole picture from edge to edge evenly, soft even light, no border, no objects, no shadows, no text."
+  },
+  "weg": {
+   "art": "boden",
+   "malen": [
+    768,
+    768
+   ],
+   "ziel": [
+    192,
+    192
+   ],
+   "text": "Swamp footpath ground: packed light brown mud and sand with small flat pebbles, a few small moss spots and dry reed stalks, calm, low contrast. Pixel art texture for a top-down video game, seen exactly from above, fills the whole picture from edge to edge evenly, soft even light, no border, no objects, no shadows, no text."
+  },
+  "wasser": {
+   "art": "boden",
+   "malen": [
+    768,
+    768
+   ],
+   "ziel": [
+    192,
+    192
+   ],
+   "text": "Dark still swamp water: deep teal blue water surface with very soft slightly lighter ripples and a few tiny duckweed leaves, very calm, low contrast. Pixel art texture for a top-down video game, seen exactly from above, fills the whole picture from edge to edge evenly, soft even light, no border, no objects, no shadows, no text."
+  }
+ }
+}

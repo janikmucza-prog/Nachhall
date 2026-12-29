@@ -41,7 +41,7 @@ def klein(a,m,ziel,farben):
 if __name__=='__main__':
     os.makedirs(f'{H}/gross',exist_ok=True);liste=[]
     for n,w in W.items():
-        k=ST[n];a,m=frei(f'{H}/{w["datei"]}',w.get('loch',True),w.get('unten'),w.get('schein'),w.get('ab',70));o=klein(a,m,k['ziel'],w.get('farben',56));Image.fromarray(o).save(f'{H}/{n}.png')
+        k=ST[w.get('stueck',n)];ziel=w.get('ziel',k['ziel']);a,m=frei(f'{H}/{w["datei"]}',w.get('loch',True),w.get('unten'),w.get('schein'),w.get('ab',70));a=a*np.array(w.get('ton',[1,1,1]));o=klein(a.clip(0,255),m,ziel,w.get('farben',56));Image.fromarray(o).save(f'{H}/{n}.png')
         g=np.dstack([a.astype(np.uint8),(m*255).astype(np.uint8)]);ys,xs=np.where(m);Image.fromarray(g[ys.min():ys.max()+1,xs.min():xs.max()+1]).save(f'{H}/gross/{n}.png')
         h,b=o.shape[:2];tuer=w.get('tuer');x=round((tuer-xs.min())/(xs.max()+1-xs.min())*(b-2)+1) if tuer else b//2
         liste.append(dict(name=n,datei=n+'.png',gross=f'gross/{n}.png',breite=b,hoehe=h,fuss=[x,h-1]));print(n,b,h,x)
