@@ -338,7 +338,7 @@ const INHALT = {
   chronik: {
     "1": "Schläft tagsüber eingerollt im Laub. Wer es weckt, bekommt eine Knospe an die Nase.",
     "2": "Seine Ranken greifen nach allem, was glänzt. Meist erwischt es nur Tau.",
-    "3": "Auf seinem Rücken wachsen Dornen in Reihen. Alte Leute zählen daran sein Alter ab.",
+    "3": "Um seine Rose wächst eine Krone aus Dornen. Alte Leute zählen daran sein Alter ab.",
     "4": "Niest bei kaltem Wind kleine Funken ins Gras. Im Winter streiten Kinder um den Platz neben ihm.",
     "5": "Wo Lohfang über nasses Moos jagt, steigt kurz darauf ein warmer, duftender Dampfstreifen auf.",
     "6": "Seine Mähne lodert wie ein stilles Lagerfeuer. Wer daneben rastet, vergisst leicht sein Reiseziel.",
@@ -497,7 +497,7 @@ const INHALT = {
     "159": "Stinkfell wird selten zum Spielen eingeladen. Seither unternimmt es in aller Ruhe einsame Spaziergänge.",
     "160": "Zieht eine silbrige Spur über feuchte Blätter. Für einen Baumstamm braucht Kriechhaus den halben Vormittag.",
     "161": "Legt man das Ohr an Spiralons Gehäuse, hallt darin das Rauschen einer Küste nach, die es nie sah.",
-    "162": "Matsch blubbert behaglich im Ufermoor vor sich hin und grüßt Vorbeiziehende mit einer schiefen Blase.",
+    "162": "Matsch steht am liebsten bis zum Bauch im Ufermoor und grüßt Vorbeiziehende mit einem schiefen Muh.",
     "163": "Stapft laut lachend durch knietiefen Morast. Stecken trockene Stiefel fest, freut sich Moorwatz diebisch.",
     "164": "Sumpfgroll wirkt ewig mürrisch. Verirrten Reisenden zeigt es mit knappem Wink dennoch stets festen Boden.",
     "165": "Schwebt wie ein verirrter Rauchkringel über feuchte Wiesen und versteckt sich bei Wind sofort im Schilf.",

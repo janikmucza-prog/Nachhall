@@ -1,6 +1,6 @@
-# Nachhall: Liste der 390 Kreaturen
+# Nachhall: Liste der 399 Kreaturen
 
-Erzeugt aus `js/03_daten_wesen.js` mit `node tools/liste.js`. Nicht von Hand ändern. Die letzten vier stehen in `js/04b_kueken.js` und schlüpfen nur aus Eiern.
+Erzeugt aus `js/03_daten_wesen.js` mit `node tools/liste.js`. Nicht von Hand ändern. Nr. 387 bis 390 stehen in `js/04b_kueken.js` und schlüpfen nur aus Eiern, Nr. 391 bis 399 stehen in `js/04c_parkarten.js` und leben nur im Park.
 
 | Nr | Name | Typen | Gestalt | Stufe | Vorstufe | Seltenheit |
 |---|---|---|---|---|---|---|
@@ -394,3 +394,12 @@ Erzeugt aus `js/03_daten_wesen.js` mit `node tools/liste.js`. Nicht von Hand än
 | 388 | Fussel | Traum | rundes Kerlchen | 1 von 3 |  | nur aus dem Ei |
 | 389 | Huhu | Sturm / Licht | rundes Kerlchen | 1 von 3 |  | nur aus dem Ei |
 | 390 | Knubbel | Erz | Igel | 1 von 3 |  | nur aus dem Ei |
+| 391 | Pfiffel | Ranke / Schall | Vierbeiner | 1 von 1 |  | nur im Park |
+| 392 | Räkel | Flut / Traum | Robbe oder Otter | 1 von 1 |  | nur im Park |
+| 393 | Hügling | Fels / Ranke | Vierbeiner | 1 von 1 |  | nur im Park |
+| 394 | Ährwin | Ranke / Sturm | rundes Kerlchen | 1 von 1 |  | nur im Park |
+| 395 | Stapfel | Frost / Kraft | Zweibeiner | 1 von 1 |  | nur im Park |
+| 396 | Dimmel | Licht / Schatten | Gnom | 1 von 1 |  | nur im Park |
+| 397 | Rüschel | Flut / Licht | Schnecke oder Muschel | 1 von 1 |  | nur im Park |
+| 398 | Lugaus | Fels / Sturm | Echse | 1 von 1 |  | nur im Park |
+| 399 | Öfchen | Glut / Erz | Golem | 1 von 1 |  | nur im Park |
