@@ -65,8 +65,8 @@ const REGUNG = {
   schnuppert: { satz: 'schnuppert in deine Richtung.', still: 0.5, passt: 1.5, lieb: 2.5, siegel: 0 },
   zoegert: { satz: 'hat schon einen Fuß in der Luft.', still: 0.8, passt: 0, lieb: 0, siegel: 0, scheu: 1 },
   neugierig: { satz: 'kommt einen halben Schritt näher.', still: 0.8, passt: 1, lieb: 1.5, siegel: 1 },
-  gaehnt: { satz: 'gähnt. Man sieht alle Zähne. Es sind wenige.', still: 0.8, passt: 0.8, lieb: 1.5, siegel: 0.8 },
-  ruhig: { satz: 'bleibt einfach da. Es hat sich entschieden.', still: 0, passt: 0, lieb: 0, siegel: 0 },
+  gaehnt: { satz: 'gähnt. Man sieht alle Zähne. Beide.', still: 0.8, passt: 0.8, lieb: 1.5, siegel: 0.8 },
+  ruhig: { satz: 'bleibt da. Es hat sich entschieden.', still: 0, passt: 0, lieb: 0, siegel: 0 },
 };
 const HAUFIG = { lauscht: 3, schnuppert: 3, zoegert: 2, neugierig: 2, gaehnt: 1.5 }, HANG = { scheu: { zoegert: 3 }, ohr: { lauscht: 3.5 }, ruhe: { gaehnt: 3.5 }, neu: { neugierig: 3, schnuppert: 1 } };
 function regung(g) { if (g.zut >= KOERNER - 0.001) return 'ruhig'; const L = Object.keys(HAUFIG).filter(r => g.regungen.filter(q => q === r).length < 2), G = L.map(r => HAUFIG[r] + ((HANG[g.art.schlag] || {})[r] || 0)); let q = Math.random() * G.reduce((a, b) => a + b, 0), i = 0; while (i < L.length - 1 && (q -= G[i]) > 0) i++; g.regungen.push(L[i]); return L[i]; }
@@ -132,6 +132,7 @@ async function lauf(o) {
   try {
     while (s.geht > 0) { s.geht--; s.px += DX[s.dir]; s.py += DY[s.dir]; await pause(1); } s.px = s.x * TS; s.py = s.y * TS; if (ZIEH) ZIEH.rest = 0;      // erst den Schritt zu Ende gehen
     const [x, y] = platz(o), e = eintrag(art.name); g = S.gegenueber = { gast: 1, begegnung: 1, art, name: art.name, nr: wesenNr(art.name), lv: stufe(art), x, y, px: x * TS, py: y * TS, dir: s.x < x ? 2 : s.x > x ? 3 : s.y < y ? 1 : 0, l: null, z: 'raschelt', t: 0, r: '', regungen: [], runde: 0, zuckte: 0, zut: Math.max(0, Math.min(KOERNER, (o.zut || 0) + (e.freund ? 1 : 0))), glanz: Math.random() < 1 / 8192 };
+    if (x === s.x && y === s.y - 1 && !W.ritt) g.py -= 9;      // direkt hinter einem wäre es ganz verdeckt
     s.dir = x < s.x ? 2 : x > s.x ? 3 : y < s.y ? 1 : 0; W.dinge.push({ sg: 1, gast: g, px: g.px, py: g.py, male: () => maleTier(g) });
     if (!o.leise) { for (let i = 0; i < 3; i++) { ton(40 + zufall(6), 0.07, 'sawtooth', 0.035); await pause(12); } } g.z = 'auf'; g.t = 0; ton(72, 0.12, 'sine', 0.06); ton(79, 0.2, 'sine', 0.05); if (kachel(x, y) !== '~') staub(x, y, 6, ['#d8f49c', '#8cc858', '#ffffff'], 0.7); await pause(20); g.z = 'da';
     e.n++; SP.gesehen[g.nr] = 1; schonung.pruefeNeun(); if (!stand().tipp.gras) { stand().tipp.gras = 1; await zeige(g, g.name + ' steht vor dir. Schau, was es gerade tut, und antworte darauf. Oder tu nichts, das ist auch eine Antwort.', 420); }
@@ -166,7 +167,7 @@ async function begegne(o) { o = o || {}; if (!besuch() || !W.sg || W.sg.trifft) 
 schonung.haken = (k, kx, ky, dunkel) => {            // ruft js/08o_schonung.js in seiner Umhüllung von zeichneStimmung auf, vor Halm und Siegelanzeige
   const S = W.sg, u = S && S.gegenueber; if (S) { const tief = u ? Math.max(W.s.py, u.py) + 16 - (ky - (S.blick || 0)) / 2 : 0, soll = u ? Math.max(0, tief - 88) * 2 : 0; if (soll || S.blick) { S.blick = Math.abs(soll - (S.blick || 0)) < 0.6 ? soll : (S.blick || 0) + (soll - (S.blick || 0)) * 0.16; k.kamera = -Math.round(S.blick); } }
   const z = ZONE[k.id]; if (z && z.ueber) { ctx.save(); z.ueber(k, kx, ky, dunkel); ctx.restore(); } };
-schonung.halm = (kx, ky) => { const g = W.sg && W.sg.gegenueber; if (!g || g.z === 'raschelt' || g.z === 'geht') return; const z = g.z; g.z = 'da'; maleHalm(g, kx, ky); g.z = z; const y = Math.max(20, g.py + 13 - ky / 2 - schonung.bild.kopfHoehe(g)) - 17; g.sy = g.py + 16 - ky / 2; if (!g.r) return; if (y > 8) zeichen(z === 'zuckt' ? '!' : g.r, g.sx, y); else zeichen(z === 'zuckt' ? '!' : g.r, g.sx + 30, y + 14); };
+schonung.halm = (kx, ky) => { const g = W.sg && W.sg.gegenueber; if (!g || g.z === 'raschelt' || g.z === 'geht') return; const z = g.z; g.z = 'da'; maleHalm(g, kx, ky); g.z = z; const y = Math.max(20, g.py + 13 - ky / 2 - schonung.bild.kopfHoehe(g)) - 17; g.sy = g.py + 16 - ky / 2; if (!g.r) return; if (y > 8) zeichen(z === 'zuckt' ? '!' : g.r, g.hx, y); else zeichen(z === 'zuckt' ? '!' : g.r, g.hx + 30, y + 14); };
 Object.assign(schonung, { zone: (id, o) => { ZONE[id] = Object.assign({ grundrate: 9 }, ZONE[id], o); return ZONE[id]; }, begegne, waehle, neuDran, zonenZiel, kann, laeuft, schritt, REGUNG, RUNDEN });
 
 // ===================================================================

@@ -162,7 +162,7 @@ Object.assign(EREIGNIS, {
 });
 function kornTakt(S, z, oben) {
   richtet(); if (z.taub > 0) z.taub--; const s = W.s; if (s.geht > 0 && kornAuf(s.x, s.y) && !oben) druecke(s.px * 2 + 16, s.py * 2 + 20, 0.75);
-  if (S.gegenueber) platt(S.gegenueber.px * 2 + 16, S.gegenueber.py * 2 + 18); for (const g of S.gaeste) platt(g.px * 2 + 16, g.py * 2 + 18);
+  for (const g of S.gaeste) platt(g.px * 2 + 16, g.py * 2 + 18);
   z.wind++; if (z.wind >= BOE_ALLE_K && z.boe <= 0) { z.boe = BOE_K; z.wind = 0; ton(43, 1.6, 'sine', 0.05); if (!stand().tipp.kornwind) { stand().tipp.kornwind = 1; melde('Wind! Jetzt hört dich keiner. Du siehst nur auch nichts.'); } } if (z.boe > 0) { z.boe--; if (z.boe % 26 === 0) ton(40 + zufall(5), 0.6, 'sine', 0.035); }
   if (S.trifft) return; for (const f of z.furchen.slice()) furcheTakt(S, z, f); for (const g of z.gaffer.slice()) gafferTakt(S, z, g); if (z.furchen.length < 3 && --z.warte <= 0) { neueFurche(z); z.warte = 120; }
 }
@@ -190,7 +190,7 @@ schonung.zone('pk_heide', { neu: 'Ährwin', urWort: 'Dort, wo das ganze Korn im 
   schritt(S, x, y) { const z = S.z; z.tritt = (z.tritt || 0) + 1; return !!z.bueschel || z.tritt % 2 === 0 || (z.furchen || []).some(f => f.z !== 'ruht' && Math.hypot(f.x - x, f.y - y) < 6.5); },
   unter() { },
   ueber(k, kx, ky, dunkel) {
-    const X = ctx, t = bildNr, z = W.sg && W.sg.z || {}; if (z.blick > 0) return maleVonOben(z, dunkel);
+    const X = ctx, t = bildNr, z = W.sg && W.sg.z || {}; if (z.blick > 0) return maleVonOben(z, dunkel); const u = W.sg && W.sg.gegenueber; if (u) platt(u.px * 2 + 16, u.py * 2 + 18);      // hier und nicht in kornTakt, der bei offenem Fenster ruht
     if (kx < 220) { const g = X.createLinearGradient(-kx / 2, 0, 104 - kx / 2, 0); const a = 1 - dunkel * 0.65; g.addColorStop(0, 'rgba(255,240,196,' + (0.92 * a).toFixed(2) + ')'); g.addColorStop(0.35, 'rgba(255,232,170,' + (0.6 * a).toFixed(2) + ')'); g.addColorStop(1, 'rgba(255,232,170,0)'); X.fillStyle = g; X.fillRect(0, 0, 110, 160); }
     if (dunkel < 0.7) { for (let i = 0; i < 16; i++) { const p = ((hashI(i, 3, 5) * 1100 + t * (0.22 + hashI(i, 4, 5) * 0.2) - kx / 2) % 260 + 260) % 260 - 10, q = ((hashI(i, 5, 5) * 700 + Math.sin(t / 60 + i) * 9 - ky / 2) % 180 + 180) % 180 - 10; X.fillStyle = 'rgba(255,248,206,' + (0.35 + 0.3 * Math.sin(t / 30 + i * 2)).toFixed(2) + ')'; X.fillRect(p, q, 1, 1); }
       for (let i = 0; i < 3; i++) { const F = FALTER_K[i], p = 240 * ((hashI(i, 1, 8) * 3 + t / (1400 + i * 300)) % 1.3) - 30, q = 40 + i * 34 + Math.sin(t / 27 + i * 2) * 14 + Math.sin(t / 9) * 3, w = Math.abs(Math.sin(t / 4 + i)) * 2.4 + 0.5; X.fillStyle = F[0]; X.fillRect(rund((p - w) * 2) / 2, q, w, 2.5); X.fillRect(p + 0.5, q, w, 2.5); X.fillStyle = F[1]; X.fillRect(rund((p - w * 0.7) * 2) / 2, q + 2, w * 0.7, 1.5); X.fillRect(p + 0.5, q + 2, w * 0.7, 1.5); X.fillStyle = '#3c2a1c'; X.fillRect(p, q, 0.5, 3.5); } }
