@@ -73,10 +73,13 @@ Unterblau ist ein Biotop ohne Land. Die drei Köpfe `js/05m_unterblau.js`, `js/0
 | `js/08q_tauchen.js` | `TAUCHEN`: Abstieg, Blase, Blau, Licht, Klang, Lieder und alle Regeln |
 | `js/08q_unterblau.js` | `UBMAL`: Boden, Riff, Korallen, Tang, Fische, Kampfplätze, Meer um die Räume |
 | `js/08q_meerkarte.js` | Orte und Wege auf der gemalten Karte |
+| `js/08t_stadt.js` | `STADTLAND`: die Stadt Mittendrin mit gemalten Häusern, Korallen und Spuren der Bewohner |
 
 - **Eine neue Karte im Freien** ist `meerKarte` mit `#`, `:`, `=` und `,`. Riff, Kante, Bewuchs und Seegras malt `UBMAL.teile` von selbst. Eigen wird sie mit `UBMAL.karte[id] = { wahl, dinge, boden, leben }`. Muster ist das Buntriff.
 - **Dazu je Karte möglich** (alles in `UBMAL.karte[id]`): `wahl.halm` eigene Halmfarben, `wiege(x, y)` eigene Stellung des Seegrases (0 bis 3 wiegt, 4 und 5 ist eine Welle, Beispiel Wogenwiese), `riff(k, x, y, L, V)` eigener Wuchs auf `#`, gibt `true` zurück, wenn das Feld versorgt ist (Beispiel Tangwald). Summmuscheln stehen in `SUMMORT` und kommen von selbst auf die Karte.
 - **Verboten** sind `~`, `.` und `*`: Wasserfelder ließen sich angeln und reiten, Wiese und Blumen gibt es dort nicht. `TA` prüft das.
 - **Ein neuer Weg nach oben** ist eine Zeile in `TAUCHEN.stellen` und eine in `WEG_STEGE`.
 - **Trockene Räume** haben `trocken: true`, dann gibt es keine Blase, kein Blau und keinen dumpfen Klang.
-- **Prüfen:** `python3 tools/schnelltest.py TA X MA`.
+- **Mittendrin ist gemalt.** Alle Bilder liegen in einem Bogen, `grafik/land/mittendrin/teile.webp`. `python3 tools/stadtbogen.py STADTORDNER WERKSTATT` packt ihn neu, putzt Reste vom Freistellen weg, misst die Lampen nach und schreibt das Verzeichnis in `js/08t_stadt.js` (zwischen `BOGEN ANFANG` und `BOGEN ENDE`, dort nichts von Hand ändern). Lädt der Bogen nicht, erscheint die gezeichnete Stadt aus `js/08q_stadt.js`. Darum beide pflegen.
+- **Ein Kleinteil versetzen:** Zeile in `SPUREN` (Fußpunkt in Feldern). `STADTLAND.pruefe()` nennt jedes Teil, das einen Weg, eine Tür, einen Fund, ein Schild oder eine Figur zu irgendeiner Tageszeit verdeckt. `UM` prüft das mit.
+- **Prüfen:** `python3 tools/schnelltest.py TA X MA`, für Mittendrin `DU UM`.
