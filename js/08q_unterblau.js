@@ -80,7 +80,7 @@ const tang = (n, hoch, st) => { hoch = Math.round((hoch || 90) / 6) * 6; return 
   const b = new Blatt(46, hoch + 6), P = [P3('#1c3820', '#2c5a2c', '#4c8034', '#80a83c', '#bccc50', '#f0ec88'), P3('#0e3c3c', '#185a4c', '#2c825c', '#54ac6c', '#94d080', '#d8f4a8')][n & 1], q = (st - 1.5) * 3.4, u = hoch + 2, weg = (t) => 23 + Math.sin(t * 3.4 + n) * 4 * t + q * t * t * 1.7 + Math.sin(t * 5 - st * 0.8) * 1.4 * t;
   for (let y = 0; y < hoch - 6; y += 9) { const t = y / hoch, x = weg(t), s = (y / 9 + n) & 1 ? 1 : -1, l = (13 + hashI(n, y, 3) * 5) * (1 - t * 0.45); b.schlauch([[x, u - y], [x + s * l * 0.6, u - y - 7], [x + s * l, u - y - 4 - q * s * 0.4]], (e) => 0.8 + Math.sin(Math.min(1, e * 1.1) * 3.1) * 2.6, P, { v: s < 0 ? 0.1 : -0.06 }); if (y % 18 === 0) b.kugel(x + s * 2, u - y - 3, 2.2, 2.4, P, { v: 0.26, rausch: 0 }); }
   const L = []; for (let i = 0; i <= 8; i++) L.push([weg(i / 8), u - i / 8 * (hoch - 4)]); b.schlauch(L, [2.2, 1.1], P, { v: 0 }); b.rand([10, 34, 50]); return b.bild(); }); };
-const halme = (n, st, P) => stoff('ub_halme' + (n & 7) + '_' + st + (P ? hashStr(String(P)) : ''), () => { const m = mal(44, 46, (n & 7) * 9 + 3), H = P || HALM, L = []; for (let i = 0; i < 15; i++) L.push([4 + i * 2.5 + m.r() * 2, 30 + (i * 7 % 11), 13 + m.r() * 13]); L.sort((a, b) => a[1] - b[1]); for (const [x, y, l] of L) { const q = (st - 1.5) * 2.6 + (m.r() - 0.5) * 2, v = m.r() * 0.9; for (let j = 0; j < l; j++) { const t = j / l, f = H[klemm(Math.floor(t * 4.4 + v), 0, 5)]; m.re(x + q * t * t * 1.6 + Math.sin(t * 4 + x) * 0.8, y - j, t < 0.7 ? 2 : 1, 1, 'rgb(' + f + ')'); if (t < 0.7) m.re(x + q * t * t * 1.6 + Math.sin(t * 4 + x) * 0.8 + 1, y - j, 1, 1, 'rgb(' + H[klemm(Math.floor(t * 4.4 + v) - 1, 0, 5)] + ')'); } } return m.c; });
+const halme = (n, st, P) => stoff('ub_halme' + (n & 7) + '_' + st + (P ? hashStr(String(P)) : ''), () => { const m = mal(44, 46, (n & 7) * 9 + 3), H = P || HALM, L = []; for (let i = 0; i < 15; i++) L.push([4 + i * 2.5 + m.r() * 2, 26 + (i * 7 % 10), 12 + m.r() * 12]); L.sort((a, b) => a[1] - b[1]); for (const [x, y, l] of L) { const q = (st - 1.5) * 2.6 + (m.r() - 0.5) * 2, v = m.r() * 0.9; for (let j = 0; j < l; j++) { const t = j / l, f = H[klemm(Math.floor(t * 4.4 + v), 0, 5)]; m.re(x + q * t * t * 1.6 + Math.sin(t * 4 + x) * 0.8, y - j, t < 0.7 ? 2 : 1, 1, 'rgb(' + f + ')'); if (t < 0.7) m.re(x + q * t * t * 1.6 + Math.sin(t * 4 + x) * 0.8 + 1, y - j, 1, 1, 'rgb(' + H[klemm(Math.floor(t * 4.4 + v) - 1, 0, 5)] + ')'); } } return m.c; });
 
 // ---------- Kleines am Boden ----------
 const muschel = (n) => stoff('ub_muschel' + n, () => {
@@ -212,7 +212,7 @@ UBMAL.karte.ub_riff = {
   wahl: { dicht: 0.72, polster: 0.62, tang: 0.1, frei: [[1, 7, 3, 2], [13, 7, 3, 2], [10, 13, 3, 2]] },
   dinge(k, stell) {
     const K = koralle; stell(K('faecher', 'rosa', 5), 2.2, 8.2, { dy: -8 }); stell(K('orgel', 'lila', 4), 13.6, 8.1, { dy: -6 }); stell(K('tisch', 'tuerkis', 5), 11.4, 14.1, { dy: 2 }); stell(K('kissen', 'orange', 1), 1.6, 8.9, { dy: 6 }); stell(() => koralle('anemone', 'gelb', 1, wiege(14, 8)), 14.9, 8.8, { dy: 4 });
-    stell(() => riesenmuschel((W.ubTipp || 0) > 2 ? 0 : wiege(1, 1) > 1 ? 2 : 1), 11, 12, { dy: 6, s: [40] });
+    stell(() => riesenmuschel((W.ubTipp || 0) > 2 ? 0 : wiege(1, 1) > 1 ? 2 : 1), 11, 12, { dy: 6 });
   },
 };
 }
