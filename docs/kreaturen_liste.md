@@ -395,7 +395,7 @@ Erzeugt aus `js/03_daten_wesen.js` mit `node tools/liste.js`. Nicht von Hand än
 | 389 | Huhu | Sturm / Licht | rundes Kerlchen | 1 von 3 |  | nur aus dem Ei |
 | 390 | Knubbel | Erz | Igel | 1 von 3 |  | nur aus dem Ei |
 | 391 | Pfiffel | Ranke / Schall | Vierbeiner | 1 von 1 |  | nur im Park |
-| 392 | Döser | Flut / Traum | Robbe oder Otter | 1 von 1 |  | nur im Park |
+| 392 | Räkel | Flut / Traum | Robbe oder Otter | 1 von 1 |  | nur im Park |
 | 393 | Hügling | Fels / Ranke | Vierbeiner | 1 von 1 |  | nur im Park |
 | 394 | Ährwin | Ranke / Sturm | rundes Kerlchen | 1 von 1 |  | nur im Park |
 | 395 | Stapfel | Frost / Kraft | Zweibeiner | 1 von 1 |  | nur im Park |

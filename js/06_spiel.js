@@ -12,7 +12,7 @@ let sperre = 0, modus = 'titel';
 const gehalten = {}, gedr = {};
 // Finger: irgendwo ueber den Bildschirm wischen laeuft in diese Richtung, solange der Finger liegt. Tippen aufs Bild waehlt.
 // Zu sehen ist davon nichts, es gibt keinen Knueppel. Die Richtung zaehlt vom Aufsetzpunkt aus, und der wandert mit.
-const ZIEH = { id: null, ax: 0, ay: 0, x: 0, y: 0, dir: null, weit: false, tipp: null, rest: 0, restDir: null, t0: 0, sx: 0, sy: 0 }, ZIEH_TOT = 10, ZIEH_RENN = 44, ZIEH_MAX = 54, haltT = {};
+const ZIEH = { id: null, ax: 0, ay: 0, x: 0, y: 0, dir: null, weit: false, tipp: null, rest: 0, restDir: null, t0: 0, sx: 0, sy: 0, getan: 0 }, ZIEH_TOT = 10, ZIEH_RENN = 44, ZIEH_MAX = 54, haltT = {};
 let mitKreuz = true; try { mitKreuz = localStorage.getItem('nachhall_kreuz') !== '0'; } catch (e) { }       // Normalfall ist das Steuerkreuz, Wischen gibt es nur ohne
 function setzeKreuz(an) { mitKreuz = !!an; document.body.classList.toggle('mitkreuz', mitKreuz); try { localStorage.setItem('nachhall_kreuz', mitKreuz ? '1' : '0'); } catch (e) { } if (cv) groesse(); }
 // Sind die Zeilen auf diesem Bildschirm breit genug fuer den Finger, waehlt ein Tipp sofort. Sonst zeigt der erste Tipp nur hin.
@@ -292,7 +292,7 @@ function weltSchritt() {
     if (ZIEH.rest > 0) ZIEH.rest--; if (s.dir !== d || !s.schub) s.schub = 0;
     s.dir = d; let nx = s.x + DX[d], ny = s.y + DY[d];
     if (kachel(nx, ny) === 'L' && d === 0 && frei(nx, ny + 1)) { s.vx = s.x; s.vy = s.y; s.x = nx; ny += 1; s.y = ny; s.geht = 32; s.sprung = 32; ton(72, 0.1, 'square', 0.04); return; }
-    if (frei(nx, ny)) { s.vx = s.x; s.vy = s.y; s.x = nx; s.y = ny; s.geht = 16; } else if (typeof schiebeDing === 'function' && schiebeDing(nx, ny, d)) { return; } else { ZIEH.rest = 0; const f = figurBei(nx, ny); if (f && ++s.schub > 24) { s.schub = 0; ausweichen(f, d); } }
+    if (frei(nx, ny)) { s.vx = s.x; s.vy = s.y; s.x = nx; s.y = ny; s.geht = 16; ZIEH.getan++; } else if (typeof schiebeDing === 'function' && schiebeDing(nx, ny, d)) { return; } else { ZIEH.rest = 0; const f = figurBei(nx, ny); if (f && ++s.schub > 24) { s.schub = 0; ausweichen(f, d); } }
     return;
   }
   s.dreh = 0;
@@ -541,14 +541,14 @@ function start(heiss) {
       const quer = !alt ? ax > ay : altQuer ? ax * 1.35 > ay : !(ay * 1.35 > ax);                                                  // die bisherige Achse haelt, bis die andere deutlich ueberwiegt
       neu = quer ? (dx > 0 ? 'right' : 'left') : (dy > 0 ? 'down' : 'up');
     }
-    if (neu !== ZIEH.dir) { if (ZIEH.dir) druck(ZIEH.dir, false); if (neu) druck(neu, true); ZIEH.dir = neu; }
+    if (neu !== ZIEH.dir) { if (ZIEH.dir) druck(ZIEH.dir, false); if (neu) druck(neu, true); ZIEH.dir = neu; ZIEH.getan = 0; }
     ZIEH.weit = !!neu && d >= ZIEH_RENN;
   };
   const loslassen = (id, sauber) => {
     finger.delete(id); if (id !== ZIEH.id) return;
     if (sauber && ZIEH.dir && performance.now() - ZIEH.t0 < 320) {                       // kurzer Wisch: so weit gehen, wie gewischt wurde
       const quer = ZIEH.dir === 'left' || ZIEH.dir === 'right', feld = cv.getBoundingClientRect().width / 15, weg = Math.abs(quer ? ZIEH.x - ZIEH.sx : ZIEH.y - ZIEH.sy);
-      ZIEH.restDir = ZIEH.dir; ZIEH.rest = Math.max(1, Math.min(6, Math.round(weg / feld)));
+      ZIEH.restDir = ZIEH.dir; ZIEH.rest = Math.max(0, Math.max(1, Math.min(6, Math.round(weg / feld))) - ZIEH.getan);      // was schon gelaufen ist, zählt mit
     }
     if (ZIEH.dir) druck(ZIEH.dir, false); ZIEH.id = null; ZIEH.dir = null; ZIEH.weit = false;
   };

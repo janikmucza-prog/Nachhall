@@ -332,9 +332,14 @@ function tafelKnopf(x, y, w, h, [id, t, u, bild, wichtig], steil) {
 }
 const knopfPlatz = (p) => { if (p.fuss) { const f = p.fuss, w = (f.w - 24) / 3; return [0, 1, 2].map(i => [f.x + 6 + i * (w + 6), f.y + 6, w, f.h - 11]); } const h = (p.kopf.h - 36) / 3; return [0, 1, 2].map(i => [5, 32 + i * h, 84, h - 5]); };
 const kreuzPlatz = (p) => p.art === 'links' ? null : p.art === 'quer' ? [p.B.x + p.B.w - 50, 4, 46, 46] : [p.kopf.w - 50, 3, 46, 45];
+// Während eines Besuchs im Park: Siegel und Korb klein neben dem Ort
+function besuchSchild(x, y, s, bis) {
+  const b = s.besuch; if (!b) return; const L = [[schonung.bild.siegelBild(), String(b.siegel)], [korbBild(), String(b.korb)]], w = L.reduce((a, q) => a + 18 + B(q[1], 13.5) + 7, 0); if (x + w - 7 > bis) return;
+  X.imageSmoothingEnabled = true; for (const [i, t] of L) { X.drawImage(i, x, y, 15, 15); S(x + 18, y + 12, t, { g: 13.5, c: '#fff2cc' }); x += 18 + B(t, 13.5) + 7; } X.imageSmoothingEnabled = false;
+}
 function rahmen(p) {
   const k = p.kopf, s = st; if (p.fuss) {
-    holz(k.x, k.y, k.w, k.h, 3); re(k.x, k.h - 3, k.w, 1, '#ffe49a'); re(k.x, k.h - 2, k.w, 1, '#b07a30'); re(k.x, k.h - 1, k.w, 1, '#1c0f0a'); const g = s.geld + ' M', rechts = k.w - (kreuzPlatz(p) ? 62 : 16); S(14, 24, 'Dein Lager', { g: 20, c: '#fff2cc', schatten: DUNKEL, fett: true }); S(rechts, 32, g, { a: 'right', g: 17, c: '#ffe08a', schatten: DUNKEL, fett: true }); S(14, 41, kurz(s.ort + ', ' + s.tag, rechts - B(g, 17) - 24, 13.5), { g: 13.5, c: '#e4c698', max: rechts - B(g, 17) - 20 });
+    holz(k.x, k.y, k.w, k.h, 3); re(k.x, k.h - 3, k.w, 1, '#ffe49a'); re(k.x, k.h - 2, k.w, 1, '#b07a30'); re(k.x, k.h - 1, k.w, 1, '#1c0f0a'); const g = s.geld + ' M', rechts = k.w - (kreuzPlatz(p) ? 62 : 16); S(14, 24, 'Dein Lager', { g: 20, c: '#fff2cc', schatten: DUNKEL, fett: true }); S(rechts, 32, g, { a: 'right', g: 17, c: '#ffe08a', schatten: DUNKEL, fett: true }); S(14, 41, kurz(s.ort + ', ' + s.tag, rechts - B(g, 17) - 24, 13.5), { g: 13.5, c: '#e4c698', max: rechts - B(g, 17) - 20 }); besuchSchild(14 + B(s.ort + ', ' + s.tag, 13.5) + 10, 29, s, rechts - B(g, 17) - 8);
     const f = p.fuss; holz(f.x, f.y, f.w, f.h, 9); re(f.x, f.y, f.w, 1, '#1c0f0a'); re(f.x, f.y + 1, f.w, 1, '#ffe49a'); re(f.x, f.y + 2, f.w, 1, '#b07a30');
   } else { holz(0, 0, k.w, k.h, 9); re(k.w - 3, 0, 1, k.h, '#ffe49a'); re(k.w - 2, 0, 1, k.h, '#b07a30'); re(k.w - 1, 0, 1, k.h, '#1c0f0a'); let g = 16; const t = s.geld + ' M'; while (g > 13 && B(t, g) > k.w - 10) g -= .5; S(47, 22, t, { a: 'center', g, c: '#ffe08a', schatten: DUNKEL, fett: true }); }
   const L = knopfPlatz(p), K = KNOEPFE(s); L.forEach((q, i) => tafelKnopf(...q, K[i], !p.fuss)); const z = kreuzPlatz(p); if (z) { X.imageSmoothingEnabled = false; X.drawImage(holzTafel(z[2], z[3], st.druck === 'zu', 4), z[0], z[1], z[2], z[3]); X.strokeStyle = '#ffe0a8'; X.lineWidth = 3.4; X.lineCap = 'round'; const m = z[0] + z[2] / 2, n = z[1] + z[3] / 2; X.beginPath(); X.moveTo(m - 7, n - 7); X.lineTo(m + 7, n + 7); X.moveTo(m + 7, n - 7); X.lineTo(m - 7, n + 7); X.stroke(); spur('knopf', 'zu', ...z); }
@@ -415,7 +420,7 @@ LAGER.flaechen = (w, h, art, stand) => {
 };
 
 // ---------- Spielstand lesen, vormalen, aufräumen ----------
-LAGER.stand = (mehr) => { const hier = biotopVon(ortHier()); return Object.assign({ land: hier ? hier.name : 'Grünwirr', tag: tageszeit(), ort: W.karte.titel, name: SP.name || 'Du', look: 'spieler', geld: SP.geld, team: SP.team, eier: typeof eier !== 'undefined' && eier ? eier.stand().korb : [], gehege: SP.gehege || [], zeichen: SP.zeichen || [], alle: ZEICHEN, aufgaben: typeof KS !== 'undefined' && KS.offene ? KS.offene().length : 0, verletzt: SP.team.filter(verletzt).length, gespeichert: SP.gespeichert || 0, jetzt: Date.now(), wahl: null, druck: null }, mehr); };
+LAGER.stand = (mehr) => { const hier = biotopVon(ortHier()); return Object.assign({ land: hier ? hier.name : 'Grünwirr', tag: tageszeit(), ort: W.karte.titel, name: SP.name || 'Du', look: 'spieler', geld: SP.geld, team: SP.team, eier: typeof eier !== 'undefined' && eier ? eier.stand().korb : [], gehege: SP.gehege || [], zeichen: SP.zeichen || [], alle: ZEICHEN, aufgaben: typeof KS !== 'undefined' && KS.offene ? KS.offene().length : 0, verletzt: SP.team.filter(verletzt).length, gespeichert: SP.gespeichert || 0, jetzt: Date.now(), wahl: null, druck: null, besuch: typeof schonung !== 'undefined' && schonung.besuch() ? { siegel: schonung.besuch().siegel, korb: Object.values(schonung.besuch().korb).reduce((a, c) => a + c, 0) } : null }, mehr); };
 LAGER.warm = (stand, w, h, art, m) => { grundbild(plan(w, h, art, m), stand.land, stand.tag); };
 // Vormalen in Ruhe: solange man nur in der Welt steht, entstehen Grundbild und Dinge in Häppchen von wenigen Millisekunden, damit auch das erste Öffnen schnell geht.
 // 'gross' heißt: das nächste Stück ist am Stück gemalt (eine Kreatur, ein Baum), das macht nur, wer gerade steht

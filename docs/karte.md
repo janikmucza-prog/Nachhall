@@ -66,6 +66,7 @@ Solange die Karte offen ist, trägt `body` die Klasse `karteoffen`, `KS.offen` i
    | `nass`, `see`, `ufer` | Boden der Seen, wie nass es ist (.6 üblich, kleiner ist nasser), Ufer aus `UFER` |
    | `weg` | drei Farben für Rand, Fläche und Mitte der Wege |
    | `dazu` | Stimmung: `nebel`, `glimmen`, `glut`, `stufen`, `blau` |
+   | `beete` | Nur wenn ein Land aus vielen kleinen besteht: je Ort eigener Boden, siehe „Der Park“ |
 
    Fehlt der Eintrag, ist das Land schlicht grün. Ein Fehler ist das im Spiel nie, `X` meldet es.
 5. **Bilder:** Für jeden neuen Ort einen Ausschnitt in `ORTE` in `tools/kartenbilder.py` eintragen (Mitte x, Mitte y, Breite in Feldern), neue Bäume und Böden dort ebenso. Dann `python3 tools/kartenbilder.py orte <datei>`, für neue Bäume und Böden `zeug` und `boden`. Es schreibt die Bögen und die Tabelle `BOGEN` selbst. `python3 tools/kartenbilder.py pruefen` sagt, was fehlt. Alle Bögen zusammen höchstens 950 KB.
@@ -83,10 +84,12 @@ Object.assign(KARTEN_ORTE, { sg_platz: [81, 88, 'dorf', BL], schonung: [80, 44, 
 ```
 
 - `schonung`, `stillwasser` und `mooshang` sind vom Stufenland in den Park gewechselt: ihre Zeilen in `KARTEN_ORTE` und ihre Linien in `KARTEN_WEGE` sind ersetzt, nicht doppelt.
-- `LAND.Park` nutzt `g: 'gruen'`, Bäume aus Grünwirr und Stufenland gemischt, `nass: 'wasser'`, und liegt zwischen Frostkamm und Stufenland.
+- `LAND.Park` liegt zwischen Frostkamm und Stufenland. In der Mitte ist es die helle Wiese vom Wartplatz (`g: 'wiese'`) mit Linden und Blumen, das Wahrzeichen ist das Heuhaus.
+- `beete` gibt jeder Zone den Boden, die Pflanzen und das Wasser ihres Landes: `pk_schnee: { g: 'frost', b: [...], ufer: 'eis', see: .6 }`. Es gelten dieselben Felder wie beim Land, was fehlt, kommt vom Land. `drin` sind Pflanzen, die im Wasser stehen (Schilf, Korallen), `dazu` kennt hier `glimmen` und `glut`. Jeder Fleck gehört dem nächsten Ort, an den Grenzen mischen sich Böden und Pflanzen (`beetFeld`), und Seen halten Abstand, damit keiner die Farbe wechselt. Auf dem Weltbild ist das kleine Land ebenso bunt.
+- Kleine Pflanzen stehen mit ihrer Höhe in `KLEIN`, was nur ein, zwei Mal auf ein Bild gehört (Schneemann, Kahn, Strohballen), in `EINMAL`.
 - `verborgen: () => true` in der Zeile von `WELT` lässt ein Land ganz weg, auch in der Liste und an den Schildern. Der Park ist verborgen, solange man weder Torhaus noch Platz kennt. Gezählt und gemalt werden nur `KS.laender()`.
-- Der Boden ist für alle gleich grün, darum trägt jedes Bild die Farbe seines Landes: Hochsitz im Korn, Eis und Schnee, Kristalle, Korallen, der Bogen im Sand, der Flammenbaum am Rand der Asche. Die Ausschnitte stehen in `ORTE` in `tools/kartenbilder.py`. Wer eine Zone umbaut, ruft danach `python3 tools/kartenbilder.py orte park` auf.
-- Alle Bögen zusammen wiegen mit dem Park 697 KB, erlaubt sind 950.
+- Auch jedes Ortsbild trägt die Farbe seines Landes: Hochsitz im Korn, Eis und Schnee, Kristalle, Korallen, der Bogen im Sand, der Flammenbaum am Rand der Asche. Die Ausschnitte stehen in `ORTE` in `tools/kartenbilder.py`. Wer eine Zone umbaut, ruft danach `python3 tools/kartenbilder.py orte park` auf, wer ihre Bäume ändert, `zeug`. Die Nummern in `b` zählen die verschiedenen Dinge auf der Karte, das Werkzeug meldet, wenn eines plötzlich anders aussieht.
+- Alle Bögen zusammen wiegen mit dem Park 808 KB, erlaubt sind 950. Für Unterblau bleiben 60 KB frei und etwas Luft.
 
 ### Beispiel: Unterblau (seit Fassung 28)
 

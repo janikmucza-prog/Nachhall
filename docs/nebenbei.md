@@ -380,7 +380,7 @@ Der Wartplatz (`sg_platz`) liegt hinter dem Torhaus, von ihm gehen neun Wege in 
 
 | Zone | Offen nach | Neu nur hier | Ziel |
 |---|---|---|---|
-| Schonung, Stillsee, Mooshang | sofort | Pfiffel, Döser, Hügling | die alten acht |
+| Schonung, Stillsee, Mooshang | sofort | Pfiffel, Räkel, Hügling | die alten acht |
 | Kornmeer `pk_heide` | Strohweiler | Ährwin | Furche |
 | Spurenhang `pk_schnee` | Daunendorf | Stapfel | Spur |
 | Glimmgang `pk_kristall` | Pilzgarten | Dimmel | Licht |
@@ -393,23 +393,25 @@ Ein Tor hängt nur an `warIn(Dorf)` (`LANDTOR` in `js/08p_park_platz.js`), nie a
 ### Die Begegnung
 In `k.wiese` (hohes Gras, je Karte eine Liste von Feldern) kommt im Schnitt nach `grundrate` Schritten jemand hervor, nie sofort und spätestens nach 22 Schritten. Wer rennt, sieht nur noch jemanden verschwinden, außer mit Filzsohlen. Neben einem Gast an der Lockstelle raschelt nichts. Ohne Besuch kommt niemand, gekämpft wird nirgends.
 
-Fünf Runden lang zeigt das Wesen eine Regung, in der Blase über dem Kopf und als Satz. Man antwortet mit Stillhalten, Beere, Siegel oder Weitergehen (Tabelle `REGUNG`).
+Fünf Runden lang zeigt das Wesen eine Regung, in der Blase über dem Kopf und als Satz. Man antwortet mit Stillhalten, Beere, Siegel oder Laufen lassen (Tabelle `REGUNG`).
 
 | Regung | Still | passende Beere | liebste Beere | Siegel |
 |---|---|---|---|---|
 | spitzt die Ohren | 1,2 | 0,5 | 1 | ein Korn weniger |
-| schnuppert | 0,5 | 1,5 | 2,5 | wie der Halm |
+| schnuppert | 0,2 | 1,5 | 2,5 | wie der Halm |
 | Fuß in der Luft | 0,8 | zuckt | zuckt | zuckt |
-| kommt näher | 0,8 | 1 | 1,5 | ein Korn mehr |
-| gähnt | 0,8 | 0,8 | 1,5 | fast ein Korn mehr |
+| kommt näher | 0,2 | 1 | 1,5 | ein Korn mehr |
+| gähnt | 0,2 | 0,8 | 1,5 | fast ein Korn mehr |
 
-Ein Zucken kostet ein Korn, beim zweiten ist es weg. Ein voller Halm gelingt immer. Wer den Kniff der Zone kennt, beginnt mit zwei bis drei Körnern, und nur dann kommt die neue Art: jedes Mal eher, beim zwölften Mal sicher (`pech`).
+Ein Zucken kostet ein Korn, beim zweiten ist es weg. Ein voller Halm gelingt immer. Dann gibt es nur noch „Siegel hinhalten“ und „Laufen lassen“. Wer immer nur stillhält, bekommt mit dem Kniff trotzdem nicht jedes Mal einen vollen Halm: Bei Neugier und Müdigkeit zählt die Beere oder das Siegel.
+
+Wer den Kniff der Zone kennt, beginnt mit zwei bis drei Körnern, und nur dann kommt im Gras die neue Art: jedes Mal eher, beim zwölften Mal sicher (`pech`). Der Zähler bleibt oben, bis man sie getroffen hat, auch über Neuladen. Am Lockstein kommt die neue Art auch ohne Kniff, aber selten, am ehesten zu ihrer Lieblingsbeere. Dimmel folgt einem erst, wenn man dem Licht einmal richtig gefolgt ist.
 
 | Karte | Kniff |
 |---|---|
 | Schonung | bei Wind durchs Gras gehen |
 | Stillsee | im Schilf stehen, bis alle drei Stimmen wieder singen |
-| Mooshang | zum ersten Rascheln gehen, das zweite ist nur das Echo |
+| Mooshang | zum ersten Rascheln gehen (gelber Ring, der Farn wackelt), das zweite ist nur das Echo (blass) |
 | Kornmeer | sich still hinstellen, wo die Furche hinläuft (3 Körner). Wer nachläuft, wird gehört. Bei Wind hört einen niemand, vom Hochsitz sieht man das ganze Feld |
 | Spurenhang | neben einer frischen Spur hergehen und am Versteck anklopfen. Scharfe Ränder sind frisch, blasse kalt. Ein Tritt darauf kostet ein Korn, Neuschnee kommt nie, solange man folgt |
 | Glimmgang | dem Licht nach, sich an jeder Gabelung merken, wohin es fliegt. Falscher Weg, Rennen und Anstoßen kosten je ein Korn |
@@ -420,7 +422,7 @@ Ein Zucken kostet ein Korn, beim zweiten ist es weg. Ein voller Halm gelingt imm
 Nach drei Fehlversuchen wird es in jeder Zone leichter. In Kornmeer, Spurenhang, Lugsand und Glutgarten laufen dazu Wesen sichtbar herum, im Riffgarten schwimmen sie als Schatten. Sie sind Teil von `W.sg.z` und stehen nie im Spielstand.
 
 ### Wer in den sechs neuen Zonen lebt
-Fett: läuft nirgends sonst wild herum. In Schonung, Stillsee und Mooshang kommen Pfiffel, Döser und Hügling zu den neun alten dazu.
+Fett: läuft nirgends sonst wild herum. In Schonung, Stillsee und Mooshang kommen Pfiffel, Räkel und Hügling zu den neun alten dazu.
 
 | Zone | Art | Stufe | wann | Herz | frisst auch |
 |---|---|---|---|---|---|
