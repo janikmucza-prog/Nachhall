@@ -1,0 +1,493 @@
+{
+ "arten": {
+  "ding": {
+   "vorlage": [
+    "stil"
+   ],
+   "vor": "The picture only shows the art style of a video game: detailed pixel art, thin dark outline, soft shading with light from the upper left. Do not copy its content. In this art style draw one single object: ",
+   "nach": " Plain pure white background, no shadow, no text, no letters."
+  }
+ },
+ "stuecke": {
+  "h_heil": {
+   "art": "ding",
+   "malen": [
+    960,
+    832
+   ],
+   "ziel": [
+    186,
+    168
+   ],
+   "text": "a cozy house grown from one very wide soft mushroom, the big cap is pale blue and hangs down like a thick soft blanket with small glowing white dots, thick creamy white stem as the house wall, one heart shaped glowing window above the door, two small round warm glowing windows, a little curved chimney, small ferns at the foot. It stands firmly flat on the ground, the bottom edge is one straight horizontal line. Exactly one door: a round topped wooden door in the middle at the bottom, completely free and clearly visible, with a flat stone doorstep. Exact straight front view, whole building in frame, no ground, no people, no letters."
+  },
+  "h_laden": {
+   "art": "ding",
+   "malen": [
+    896,
+    960
+   ],
+   "ziel": [
+    182,
+    188
+   ],
+   "text": "a shop house grown from three mushrooms stacked on top of each other, three orange caps getting smaller to the top, creamy stem walls with round warm glowing windows, wooden shelves with jars and baskets of mushrooms left and right of the door, a small striped cloth awning over the door, hanging lanterns under the lowest cap. It stands firmly flat on the ground, the bottom edge is one straight horizontal line. Exactly one door: a round topped wooden door in the middle at the bottom, completely free and clearly visible, with a flat stone doorstep. Exact straight front view, whole building in frame, no ground, no people, no letters."
+  },
+  "h_wohn": {
+   "art": "ding",
+   "malen": [
+    832,
+    960
+   ],
+   "ziel": [
+    176,
+    206
+   ],
+   "text": "a crooked tall house grown from a violet mushroom with a bent stem, on its big violet cap a second small new mushroom storey is just growing with a tiny window, a wooden scaffold and a ladder lean at the side, round warm glowing windows, a small wooden balcony with a watering can. It stands firmly flat on the ground, the bottom edge is one straight horizontal line. Exactly one door: a round topped wooden door in the middle at the bottom, completely free and clearly visible, with a flat stone doorstep. Exact straight front view, whole building in frame, no ground, no people, no letters."
+  },
+  "h_halle": {
+   "art": "ding",
+   "malen": [
+    1152,
+    960
+   ],
+   "ziel": [
+    252,
+    214
+   ],
+   "text": "a grand solemn concert hall grown from one gigantic very wide mushroom, the golden orange cap is much wider than the wall and has three stepped layers, under the cap a long row of shining brass organ pipes hangs down in front of the wall like a curtain left and right of the door, one gigantic curved golden ear trumpet as big as the cap rises from the top and opens to the front, creamy stem wall with four tall arched glowing windows, two round stone pillars and wide stone steps before the door. It stands firmly flat on the ground. Exactly one door: a big round topped double wooden door in the middle at the bottom, completely free and clearly visible. Exact straight front view, whole building in frame, no ground, no people, no letters."
+  },
+  "p_riese1": {
+   "art": "ding",
+   "malen": [
+    768,
+    960
+   ],
+   "ziel": [
+    150,
+    190
+   ],
+   "text": "one giant forest mushroom as tall as a tree, wide rounded cap in deep teal green with softly glowing mint dots, luminous pale gills under the cap, strong pale lilac stem with a small ring, moss at its foot. Straight front view, flat bottom, no letters."
+  },
+  "p_riese2": {
+   "art": "ding",
+   "malen": [
+    576,
+    960
+   ],
+   "ziel": [
+    120,
+    196
+   ],
+   "text": "one giant tall slender mushroom as tall as a tree, bell shaped violet cap with a glowing pink rim, long slightly bent pale stem, tiny mushrooms growing at the stem. Straight front view, flat bottom, no letters."
+  },
+  "p_riese3": {
+   "art": "ding",
+   "malen": [
+    960,
+    960
+   ],
+   "ziel": [
+    150,
+    150
+   ],
+   "text": "a group of five big mushrooms of different heights growing from one root, caps in plum purple and midnight blue with softly glowing turquoise gills, pale stems. Straight front view, flat bottom, no letters."
+  },
+  "p_tropf": {
+   "art": "ding",
+   "malen": [
+    384,
+    960
+   ],
+   "ziel": [
+    74,
+    176
+   ],
+   "text": "one tall natural stone pillar inside a cave, built of smooth rounded layers of blue grey and lilac rock, wide at the foot and pointed at the top, green moss and small glowing mushrooms on little ledges. Straight front view, flat bottom, no letters."
+  },
+  "p_kristall": {
+   "art": "ding",
+   "malen": [
+    768,
+    960
+   ],
+   "ziel": [
+    92,
+    116
+   ],
+   "text": "a cluster of seven big natural crystals in ice blue and violet growing out of a dark mossy rock, softly glowing from inside. Straight front view, flat bottom, no letters."
+  },
+  "p_fels": {
+   "art": "ding",
+   "malen": [
+    960,
+    704
+   ],
+   "ziel": [
+    86,
+    62
+   ],
+   "text": "a rounded dark blue grey cave boulder covered with turquoise moss, three tiny glowing mushrooms on it. Straight front view, flat bottom, no letters."
+  },
+  "p_klein": {
+   "art": "ding",
+   "malen": [
+    960,
+    704
+   ],
+   "ziel": [
+    60,
+    46
+   ],
+   "text": "a small dense clump of seven little glowing mushrooms with orange and coral caps, turquoise moss at the foot. Straight front view, flat bottom, no letters."
+  },
+  "p_farn": {
+   "art": "ding",
+   "malen": [
+    960,
+    704
+   ],
+   "ziel": [
+    58,
+    44
+   ],
+   "text": "a low bushy cave fern with curled tips, deep teal leaves with glowing light blue edges. Straight front view, flat bottom, no letters."
+  },
+  "p_lampe": {
+   "art": "ding",
+   "malen": [
+    512,
+    960
+   ],
+   "ziel": [
+    34,
+    66
+   ],
+   "text": "a street lamp made of a slender bent mushroom, the warm yellow glowing cap hangs down like a lamp shade, a tiny brass bell hangs under it. Straight front view, flat bottom, no letters."
+  },
+  "p_bank": {
+   "art": "ding",
+   "malen": [
+    960,
+    576
+   ],
+   "ziel": [
+    62,
+    36
+   ],
+   "text": "a bench made from one half mushroom log with a soft flat orange cap as seat and two short stem legs. Straight front view, flat bottom, no letters."
+  },
+  "p_kiste": {
+   "art": "ding",
+   "malen": [
+    960,
+    896
+   ],
+   "ziel": [
+    44,
+    42
+   ],
+   "text": "a wooden crate filled with fresh colorful mushrooms, a small glass jar with a glowing spore beside it. Straight front view, flat bottom, no letters."
+  },
+  "p_schild": {
+   "art": "ding",
+   "malen": [
+    832,
+    960
+   ],
+   "ziel": [
+    38,
+    44
+   ],
+   "text": "a small wooden notice board on one post with an empty cream paper, a little mushroom cap as roof. Straight front view, flat bottom, no letters."
+  },
+  "p_giess": {
+   "art": "ding",
+   "malen": [
+    960,
+    768
+   ],
+   "ziel": [
+    74,
+    58
+   ],
+   "text": "a wooden rack with three watering cans in copper, blue and green hanging on hooks, a coiled hose and a rain barrel beside it. Straight front view, flat bottom, no letters."
+  },
+  "p_noten": {
+   "art": "ding",
+   "malen": [
+    960,
+    640
+   ],
+   "ziel": [
+    92,
+    62
+   ],
+   "text": "an open air music lesson place: a wooden stand with four hanging glass chimes in blue, yellow, green and pink, before it three tiny mushroom stools, one with a half eaten bread roll. Straight front view, flat bottom, no letters."
+  },
+  "p_bass": {
+   "art": "ding",
+   "malen": [
+    960,
+    896
+   ],
+   "ziel": [
+    76,
+    72
+   ],
+   "text": "a very big old kettle drum with a brown skin, standing on a stone ring, beside it a brass ear trumpet stuck into the ground to listen down. Straight front view, flat bottom, no letters."
+  },
+  "p_zelt": {
+   "art": "ding",
+   "malen": [
+    960,
+    704
+   ],
+   "ziel": [
+    74,
+    56
+   ],
+   "text": "a small play tent made of a patched blanket over two sticks, inside a cushion, a tiny glowing mushroom as a lamp and a picture book with empty pages. Straight front view, flat bottom, no letters."
+  },
+  "p_zwilling": {
+   "art": "ding",
+   "malen": [
+    960,
+    512
+   ],
+   "ziel": [
+    72,
+    40
+   ],
+   "text": "a small low mushroom table with two dessert bowls, one bowl is full of pink pudding, the other bowl is empty with a spoon and many crumbs around, two little stools. Straight front view, flat bottom, no letters."
+  },
+  "p_stollen": {
+   "art": "ding",
+   "malen": [
+    960,
+    704
+   ],
+   "ziel": [
+    84,
+    60
+   ],
+   "text": "a miner's resting place: a wooden cart wheel, a pickaxe and a shovel leaning on a small rock, a yellow helmet with a lamp, an open tin box with a sandwich. Straight front view, flat bottom, no letters."
+  },
+  "p_pfeife": {
+   "art": "ding",
+   "malen": [
+    768,
+    960
+   ],
+   "ziel": [
+    62,
+    74
+   ],
+   "text": "a wooden post with a crossbeam from which four dark unlit lanterns hang on strings, a tin whistle on a ribbon hangs in the middle. Straight front view, flat bottom, no letters."
+  },
+  "p_stimm": {
+   "art": "ding",
+   "malen": [
+    768,
+    960
+   ],
+   "ziel": [
+    58,
+    72
+   ],
+   "text": "one giant golden tuning fork standing upright, two long parallel straight prongs open at the top, joined at the bottom in a round curve to one short thick handle, the handle is stuck into a round mossy stone, soft glowing rings around its foot. Straight front view, no letters."
+  },
+  "p_riese4": {
+   "art": "ding",
+   "malen": [
+    960,
+    960
+   ],
+   "ziel": [
+    150,
+    150
+   ],
+   "text": "a group of five big mushrooms of different heights growing from one root, caps in plum purple and midnight blue with softly glowing turquoise gills, pale stems. Straight front view, flat bottom, no letters."
+  },
+  "p_gras": {
+   "art": "ding",
+   "malen": [
+    960,
+    896
+   ],
+   "ziel": [
+    40,
+    38
+   ],
+   "text": "one dense tuft of tall soft cave grass, many slender curved blades in deep teal and blue green, the thin tips glow in light mint. Straight front view, flat bottom, no letters."
+  },
+  "p_gras2": {
+   "art": "ding",
+   "malen": [
+    960,
+    832
+   ],
+   "ziel": [
+    42,
+    36
+   ],
+   "text": "one dense wide tuft of cave grass, slender blades in blue and turquoise bending to both sides, between them three tiny round glowing mint seed balls on thin stalks. Straight front view, flat bottom, no letters."
+  },
+  "k_blau": {
+   "art": "ding",
+   "malen": [
+    576,
+    960
+   ],
+   "ziel": [
+    58,
+    92
+   ],
+   "text": "one tall singing crystal, a slender big blue crystal with three small ones at its foot, held by a round brass ring on a low round stone socket, softly glowing from inside. Straight front view, flat bottom, no letters."
+  },
+  "k_gelb": {
+   "art": "ding",
+   "malen": [
+    576,
+    960
+   ],
+   "ziel": [
+    58,
+    92
+   ],
+   "text": "one tall singing crystal, a slender big golden yellow crystal with three small ones at its foot, held by a round brass ring on a low round stone socket, softly glowing from inside. Straight front view, flat bottom, no letters."
+  },
+  "k_gruen": {
+   "art": "ding",
+   "malen": [
+    576,
+    960
+   ],
+   "ziel": [
+    58,
+    92
+   ],
+   "text": "one tall singing crystal, a slender big emerald green crystal with three small ones at its foot, held by a round brass ring on a low round stone socket, softly glowing from inside. Straight front view, flat bottom, no letters."
+  },
+  "k_rosa": {
+   "art": "ding",
+   "malen": [
+    576,
+    960
+   ],
+   "ziel": [
+    58,
+    92
+   ],
+   "text": "one tall singing crystal, a slender big pink crystal with three small ones at its foot, held by a round brass ring on a low round stone socket, softly glowing from inside. Straight front view, flat bottom, no letters."
+  },
+  "k_stein": {
+   "art": "ding",
+   "malen": [
+    896,
+    960
+   ],
+   "ziel": [
+    72,
+    74
+   ],
+   "text": "one big smooth dark round stone shaped like an egg, with spiral grooves carved into it and a round hole in the middle that glows softly turquoise, standing in a low bowl of moss. Straight front view, flat bottom, no letters."
+  },
+  "k_mund": {
+   "art": "ding",
+   "malen": [
+    960,
+    768
+   ],
+   "ziel": [
+    72,
+    60
+   ],
+   "text": "one round grey lilac cave boulder with one single wide gently curved horizontal crack across it, dark inside, moss on top, thin layers of stone above and below the crack. Just a rock, no lips, no eyes, no face. Straight front view, flat bottom."
+  },
+  "k_chor": {
+   "art": "ding",
+   "malen": [
+    960,
+    576
+   ],
+   "ziel": [
+    104,
+    60
+   ],
+   "text": "a three step wooden choir stand with small cushions in different colors, an empty music stand with blank paper before it, a cup of tea on the lowest step. Straight front view, flat bottom, no letters."
+  },
+  "k_karat": {
+   "art": "ding",
+   "malen": [
+    960,
+    704
+   ],
+   "ziel": [
+    76,
+    56
+   ],
+   "text": "a mineral collector's place: an open wooden case with small crystals on velvet, a tiny hammer hanging unused, a magnifying glass, a folded cloth. Straight front view, flat bottom, no letters."
+  },
+  "t_tor": {
+   "art": "ding",
+   "malen": [
+    960,
+    896
+   ],
+   "ziel": [
+    210,
+    196
+   ],
+   "text": "one gigantic natural stone arch inside a cave made of many hanging and standing dripstone pillars in lilac and blue grey, like an open gate, thick moss on top, glowing small mushrooms, the wide opening in the middle is completely empty and white. Straight front view, flat bottom, no letters."
+  },
+  "t_schale": {
+   "art": "ding",
+   "malen": [
+    960,
+    704
+   ],
+   "ziel": [
+    66,
+    48
+   ],
+   "text": "a natural round stone basin like a bowl filled with glowing turquoise water, one drop falls into it and makes a ring. Straight front view, flat bottom, no letters."
+  },
+  "t_klang": {
+   "art": "ding",
+   "malen": [
+    832,
+    960
+   ],
+   "ziel": [
+    84,
+    96
+   ],
+   "text": "a wooden frame with five hollow stone pipes of different length hanging on ropes like a giant wind chime, below them small stone bowls that catch drops of water. Straight front view, flat bottom, no letters."
+  },
+  "t_bergmann": {
+   "art": "ding",
+   "malen": [
+    960,
+    704
+   ],
+   "ziel": [
+    80,
+    62
+   ],
+   "text": "a miner's camp: a small wooden mine cart filled with lumps of rock, a rolled blanket, a helmet with a little lamp, a kettle on a tiny stove. Straight front view, flat bottom, no letters."
+  },
+  "t_sammler": {
+   "art": "ding",
+   "malen": [
+    960,
+    704
+   ],
+   "ziel": [
+    72,
+    54
+   ],
+   "text": "a collector's camp: a big open backpack with butterfly net, jars with glowing spores, a rolled up map and a small tripod stool. Straight front view, flat bottom, no letters."
+  }
+ }
+}
