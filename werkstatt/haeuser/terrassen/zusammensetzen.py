@@ -18,6 +18,18 @@ def feld(zeichen,weich=12,un=.34):
 # ---------- Boden: zwei Wiesen, nach oben (hoehere Terrassen) heller ----------
 g1,g2=kachel('gras'),kachel('gras2');g1=g1.mean((0,1))+(g1-g1.mean((0,1)))*1.1;g1*=np.array([150,158,74.])/g1.mean((0,1));g2*=np.array([128,150,64.])/g2.mean((0,1))
 mi=np.clip((rausch(96,5)-.45)*5,0,1)[...,None];B=g1*(1-mi)+g2*mi;B*=(1.08-.16*y/HH)[...,None]*(1+(rausch(130,6)-.5)*.16)[...,None]
+LN=[(k_*32-9+(rausch(56,50+s_)[8,:]-.5)*20) for k_,s_ in((4.5,2),(10,1),(13.7,5),(18,4),(21.2,7))]
+eb=sum((y<l_[None]).astype(int) for l_ in LN);B*=(.8+.075*eb)[...,None]*np.array([1,1,1.])+(eb[...,None]-2)*np.array([-.02,.0,.05])
+# flache Beete, Trampelpfade und Laub (alles begehbar, nichts davon steht hoch)
+def fleck(X,Y,a,b,farbe,st,s_):
+    global B
+    q=np.clip((1-np.hypot((x-X)/a,(y-Y)/b)+(rausch(12,s_)-.5)*.5)*3,0,1)[...,None]*st;B=B*(1-q)+np.array(farbe)*q*(.9+.2*rausch(5,s_+1)[...,None])
+for X,Y in((208,274),(784,274),(208,562),(784,562)): fleck(X,Y,58,20,(150,124,78),.75,int(X+Y)%97)
+for (a_,b_),(c_,d_) in(((370,470),(250,556)),((620,450),(748,556)),((512,310),(560,150)),((300,540),(352,520))):
+    for q_ in np.linspace(0,1,9): fleck(a_+(c_-a_)*q_,b_+(d_-b_)*q_+np.sin(q_*3.1)*10,17,8,(158,134,84),.42,int(a_+q_*30)%89)
+BEET=[(268,398,350,446,'tee'),(596,506,676,548,'kuerbis')]
+for a_,b_,c_,d_,_ in BEET:
+    m=(x>a_+(rausch(9,71)-.5)*9)&(x<c_+(rausch(9,72)-.5)*9)&(y>b_+(rausch(9,73)-.5)*7)&(y<d_+(rausch(9,74)-.5)*7);f_=np.where(((y-b_)%14)<3,.7,np.where(((y-b_)%14)<7,1.12,.95));B[m]=(np.array([122,88,58])*f_[...,None]*(.88+.24*rausch(4,75)[...,None]))[m];m2=m&~nd.binary_erosion(m,iterations=2);B[m2]*=.7
 wolke=feld('~',10,.5);fels=feld('#',9,.3);land=~wolke
 platz=feld(':w',9,.25);weg=feld('=',8,.22)|(feld('=:w',9,.25)&platz)
 sp,sw=kachel('platz'),kachel('weg');sp*=np.array([214,190,146.])/sp.mean((0,1));sw*=np.array([222,200,152.])/sw.mean((0,1))
@@ -51,11 +63,12 @@ B[K]=kl[ab.clip(0,39),off][K]*(1-ab[K][:,None]*.007);B[K&(ab>ti-3)]*=.7
 du=wolke&(ab>ti)&(ab<ti+12);B[du]=B[du]*.8+np.array([110,130,180])*.2
 gk=land&~nd.binary_erosion(land,iterations=3,border_value=1);B[gk]=B[gk]*.5+np.array([196,190,92])*.5
 rd=nd.gaussian_filter(fels.astype(float),8);B*=(1-.4*rd*(1-fels))[...,None];wald=B*np.array([.5,.56,.62]);B[fels&land]=wald[fels&land]
-for zy,s_ in((10,1),(4.2,2),(6.2,3),(18,4),(13.4,5)):
-    ln=zy*32-9+(rausch(48,50+s_)[8,:]-.5)*26;da=(rausch(64,60+s_)[8,:]>.36)
-    if zy in(4.2,6.2): da&=(np.arange(W)>11.9*32)&(np.arange(W)<19.1*32)
-    da=nd.gaussian_filter(da.astype(float),7);ho_=(13*np.clip((da-.35)*3,0,1));dd=y-ln[None];M=(dd>=0)&(dd<ho_[None])&land&~stein&~fels
-    B[M]=(kl[(dd.clip(0,20)*1.0+14).astype(int).clip(0,39),off]*.92)[M];M2=(dd>=-3)&(dd<0)&(ho_[None]>2)&land&~stein&~fels;B[M2]=B[M2]*.6+np.array([212,206,104])*.4;M3=(dd>=ho_[None])&(dd<ho_[None]+7)&(ho_[None]>2)&land&~stein&~fels;B[M3]*=.74
+gr=rausch(5,33)
+for k_,ln in enumerate(LN):                                                  # durchgehende Gelaendekanten, hoechstens ein Viertelfeld hoch
+    ho_=9.5+rausch(20,60+k_)[8,:]*2;dd=y-ln[None];fr_=land&~stein&~fels
+    M=(dd>=0)&(dd<ho_[None])&fr_;st_=(x+(rausch(9,90+k_)*8).astype(int))%(15);fu_=(st_<2)|(dd>ho_[None]-2);B[M]=(np.array([206,150,92])*np.where(dd<4,1.12,np.where(dd<7,.95,.78))[...,None]*(.84+.32*rausch(7,95+k_)[...,None])*np.where(fu_,.5,1)[...,None])[M]
+    M=(dd>=-5+gr*3)&(dd<gr*4.5-.5)&fr_;B[M]=B[M]*.35+np.array([176,190,84])*.65*(.8+.4*gr[M][:,None])   # Gras haengt ueber die Kante
+    q=np.clip(1-(dd-ho_[None])/22,0,1)*(dd>=ho_[None])*fr_;B*=(1-.5*q)[...,None]
 bild_=Image.fromarray(B.clip(0,255).astype(np.uint8)).convert('RGBA');D=[];OHNE={'laternenschnur','figur','wolkenschaf'}
 def ding(n,X,Y,blau=0,unter=0,f=1,spiegel=0,dunkel=0):
     b=bild(n)
@@ -66,12 +79,16 @@ def ding(n,X,Y,blau=0,unter=0,f=1,spiegel=0,dunkel=0):
 # ---------- Haeuser ----------
 sch=Image.new('L',(W,HH));L=[];fa=lambda j,i:Z[j][i] if 0<=j<h and 0<=i<w else '#'
 for n,i,j,tx in(('t_rasthaus',4,8,6),('t_kraemer',22,8,24),('t_schief',4,17,6),('t_stapel',22,17,24)):
-    X,Y=(tx+.5)*32,j*32+5;ding(n,X,Y);im=bild(n);m=im.split()[3];wd=im.width;s=Image.new('L',(W,HH));hh=round(im.height*.3);kk=m.resize((wd,hh)).point(lambda v:95 if v>127 else 0).transform((round(wd+hh*.8),hh),Image.AFFINE,(1,.8,-hh*.8,0,1,0));s.paste(kk,(int(X-wd/2),Y-hh+3));sch=Image.fromarray(np.maximum(np.array(sch),np.array(s)))
+    X,Y=(tx+.5)*32,j*32+5;ding(n,X,Y);im=bild(n);m=im.split()[3];wd=im.width
+    for q in range(-int(wd*.42),int(wd*.42),9):                              # Gras und Steine ueber der Unterkante
+        if abs(q)>24: ding(r.choice(['halme1','halme1','halme2','steine']),X+q,Y+3+r.randint(0,3),unter=3,f=r.choice([.55,.7,.8]))
+    s=Image.new('L',(W,HH));hh=round(im.height*.3);kk=m.resize((wd,hh)).point(lambda v:95 if v>127 else 0).transform((round(wd+hh*.8),hh),Image.AFFINE,(1,.8,-hh*.8,0,1,0));s.paste(kk,(int(X-wd/2),Y-hh+3));sch=Image.fromarray(np.maximum(np.array(sch),np.array(s)))
     ImageDraw.Draw(sch).ellipse((X-wd*.46,Y-12,X+wd*.5,Y+8),fill=110);L.append((X,Y-60,wd*.6))
     for sd in(-1,1):
-        for q in range(3):
-            n2=r.choice(['busch','busch2','halme1','enzian','halme2','hoch']);X2=X+sd*(wd*.45-2-q*17+r.randint(-3,3))
+        for q in range(4):
+            n2=r.choice(['busch','busch2','halme1','enzian','halme2','steine']);X2=X+sd*(wd*.47-q*14+r.randint(-3,3))
             if abs(X2-X)>34: ding(n2,X2,Y+2+r.randint(0,4),unter=2,f=.95)
+    ImageDraw.Draw(sch).ellipse((X-wd*.44,Y-8,X+wd*.48,Y+5),fill=150)
 # ---------- Rand: Gruppen statt Wuerfelwurf ----------
 fm=np.array([[c=='#' for c in z] for z in Z]);tief=nd.distance_transform_edt(np.pad(fm,3,mode='edge'))[3:-3,3:-3];art=rausch(120,21)
 GE=(21.9,32,20.9,26)                                                       # hier liegt das lachende Berggesicht
@@ -88,7 +105,7 @@ for j in range(h):
             if fa(j,i-1)=='=' : X=i*32+22
             if fa(j,i+1)=='=' : X=i*32+8
             ding(n,X,Y,dunkel=min(.38,.1*max(0,tief[j,i]-1)),spiegel=r.random()<.5)
-        if fa(j+1,i) not in '#~=' and r.random()<.75: ding(r.choice(['busch','busch2','fels3','halme1','fels1','hoch']),i*32+r.randint(4,28),j*32+37,unter=4)
+        if fa(j+1,i) not in '#~=' and r.random()<.75: ding(r.choice(['busch','busch2','fels3','halme1','fels1','halme2']),i*32+r.randint(4,28),j*32+37,unter=4)
 ding('berggesicht',27.4*32,HH+2,unter=3)
 for i,j,n in((23.4,22.6,'ahorn_k'),(24.9,22.7,'bergkiefer_k'),(29.8,22.9,'ahorn_k'),(30.9,23.2,'zypresse_k'),(26.3,21.6,'busch2'),(27.6,21.5,'fels3'),(28.6,21.6,'busch'),(31.4,21.7,'busch2'),(24.2,23.6,'zypresse_k'),(31.4,24,'ginkgo_k'),(23.2,24.6,'bergkiefer_k')): ding(n,i*32,j*32,dunkel=.12)
 for i,n in((22.6,'ahorn_k'),(23.4,'busch2'),(30.7,'busch'),(31.5,'zypresse_k')): ding(n,i*32,HH+2,unter=8)
@@ -118,6 +135,11 @@ for j in range(h):
         elif c=='*': [ding(r.choice(['enzian','halme2','enzian']),X+a,Y-b) for a,b in((-8,3),(7,8),(2,-3))]
         elif c=='.' and q<.05: ding(r.choice(['steinturm','fels2','steine','enzian','halme2']),X,Y)
 for X in(15,): ding('mauer',(10+2)*32,18*32-2,f=.98);ding('mauer',(17+2)*32,18*32-2,f=.98)
+for a_,b_,c_,d_,s_ in BEET:
+    for j in range(b_+10,d_+4,14):
+        for i in range(a_+(16 if s_=='tee' else 12),c_-4,24): ding('teehecke' if s_=='tee' else 'fels2',i+r.randint(-1,1),j+3,f=.36 if s_=='tee' else .55)
+for X,Y in((420,500),(712,470),(300,340),(590,372),(870,392),(440,250),(150,590)):
+    for _ in range(4): ding('halme2',X+r.randint(-13,13),Y+r.randint(-6,6),f=r.choice([.7,.9]))
 # ---------- Spuren der Bewohner ----------
 SP=json.load(open(H+'spuren.json'))
 for g in [*SP['haus'].values(),SP['frei']]:
@@ -137,6 +159,7 @@ for Y,b,X,T,n in sorted(D,key=lambda q:q[0]):
 # ---------- Licht: Morgensonne von links oben, Dunst am Rand, Lampenschein ----------
 a=np.array(bild_)[...,:3].astype(float);a*=np.array([1.03,1.,.95])
 du=np.clip((rausch(120,41)-.56)*3,0,1)*np.clip(np.maximum(np.abs(x-W/2)/(W/2),np.abs(y-HH/2)/(HH/2))*2.6-1.7,0,1);du=nd.gaussian_filter(du,10)[...,None]*.6;a=a*(1-du)+np.array([238,238,242])*du
+ds=np.clip(nd.gaussian_filter((wolke&(ab>ti-6)).astype(float),9)*1.5-.35,0,1)*np.clip(1.15-np.abs(ab-ti-2)/26,0,1)*(.55+.7*rausch(26,81));ds=(nd.gaussian_filter(ds,3)*np.where(ab<999,1,0))[...,None].clip(0,.85);a=a*(1-ds)+np.array([236,240,248])*ds
 st=sum(q*np.exp(-(((x-y*.55)-p)/b)**2) for p,b,q in((-90,60,.8),(210,46,.6),(430,80,1),(760,56,.7)));a+=(st*np.clip(1.05-y/HH,0,1))[...,None]*np.array([26,20,8])
 for X,Y,q in L: a+=np.exp(-((x-X)**2+((y-Y)*1.2)**2)/(q*.6)**2)[...,None]*np.array([34,20,2])
 Image.fromarray(a.clip(0,255).astype(np.uint8)).save(sys.argv[2])
