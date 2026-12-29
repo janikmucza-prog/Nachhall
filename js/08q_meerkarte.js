@@ -5,8 +5,7 @@
 // ===================================================================
 {
   const BL = BLATT.length; BLATT.push(['Blau', 'ub_riff']);
-  // ohneHalle fällt weg, sobald die Glockenhalle ihr Zeichen mit biotop: 'Unterblau' anmeldet
-  WELT.push({ name: 'Unterblau', blatt: BL, ohneHalle: true, weg: 'Das Meer hat auch einen Boden. Bei der Inselkette ist das Wasser an einer Stelle dunkler.', verborgen: () => !Object.keys(SP.besucht || {}).some(id => KARTEN[id] && KARTEN[id].region === 'unterblau') });
+  WELT.push({ name: 'Unterblau', blatt: BL, weg: 'Das Meer hat auch einen Boden. Bei der Inselkette ist das Wasser an einer Stelle dunkler.', verborgen: () => !Object.keys(SP.besucht || {}).some(id => KARTEN[id] && KARTEN[id].region === 'unterblau') });
   Object.assign(KARTEN_ORTE, { ub_riff: [34, 34, 'wild', BL], ub_wiese: [78, 30, 'wild', BL], ub_schiff: [122, 42, 'wild', BL], ub_tang: [30, 76, 'wild', BL], ub_stadt: [78, 72, 'stadt', BL], ub_graben: [112, 96, 'wild', BL], ub_grund: [84, 128, 'wild', BL], ub_lausch: [38, 116, 'geheim', BL] });
   KARTEN_WEGE.push(['ub_riff', 'ub_wiese'], ['ub_riff', 'ub_tang'], ['ub_wiese', 'ub_schiff'], ['ub_wiese', 'ub_stadt'], ['ub_tang', 'ub_stadt'], ['ub_tang', 'ub_lausch'], ['ub_stadt', 'ub_graben'], ['ub_graben', 'ub_grund']);
   Object.assign(KARTEN_HINWEIS, {
