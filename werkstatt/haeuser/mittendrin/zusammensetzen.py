@@ -75,11 +75,16 @@ for j in range(h):
         if c==',':
             for a,b_ in((0,14),(16,20),(6,30)): ding('seegras_'+('blau' if tief[max(0,j-1):j+2,max(0,i-1):i+2].any() else 'gruen'),i*32+a+8,j*32+b_)
         if c=='k' and all(abs(i-a)+abs(j-b_)>3 for a,b_ in LA) and np.hypot((i*32+16-cx)/1.16,j*32+28-cy)>215 and (i,j) not in((29,24),(30,24)): LA.append((i,j));ding('laterne',i*32+16,j*32+28);L.append((i*32+16,j*32-10,70))
-        if c==':' and r.random()<.1: ding(r.choice(['kor_kissen_gelb_k','kor_hirn_gruen_k','seegras_gruen','kor_tisch_rosa_k','kor_becher_blau_k']),i*32+16,j*32+26)
+        if c==':' and r.random()<.05: ding(r.choice(['kor_kissen_gelb_k','kor_hirn_gruen_k','seegras_gruen','kor_tisch_rosa_k','kor_becher_blau_k']),i*32+16,j*32+26)
 ding('stand_a',20*32+4,23*32-2);ding('stand_b',31*32,22*32-2);ding('stand_c',30*32,25*32);ding('brunnen',23*32-4,23*32-6);ding('bank',45*32,11*32-6)
 for a,b,c,d in((22,1.6,26,1.2),(22,4.0,26,4.0),(30,11.2,34,11),(24,25.2,28,25.4),(38,18,42,18.2),(38,21,42,21)):
     k=bild('lichterkette').resize((int((c-a)*32),40),Image.LANCZOS);D.append((int((b+3)*32)+30,k,int(a*32+16),int(b*32),'kette'))
 ding('fische',7*32,14*32,unter=300);ding('fische',40*32,20*32,unter=300);ding('fische',25*32,33*32,unter=300)
+# ---------- Spuren der Bewohner (spuren.json), Gaerten, und Tang im Vordergrund, der etwas ueberdeckt ----------
+SP=json.load(open(H+'spuren.json'))
+for L_ in [*SP['haus'].values(),SP['frei']]:
+    for n,i,j in L_: ding(n,i*32,j*32,unter=3)
+for n,i,j,f in(('tang2_g',15.4,38.2,1.25),('tang1_g',17,38.4,1.1),('tang3_g',33.5,38.3,1.4),('tang2_g',35,38.4,1.2),('tang1_g',3.4,38.2,1.2),('tang3_g',48.6,38.4,1.5),('tang2_g',50.4,24,1.3),('tang1_g',1.0,25,1.15)): ding(n,i*32,j*32,blau=.5,unter=600,f=f)
 F=json.load(open(sys.argv[3])) if len(sys.argv)>3 else None
 if F:
     for n,i,j,look,dr in F: b=Image.open(look).convert('RGBA').crop((48*3*dr,0,48*3*dr+48,56));sd.ellipse((i*32+5,j*32+21,i*32+29,j*32+32),fill=110);D.append((j*32+30,b,i*32-8,j*32-26,'figur'))

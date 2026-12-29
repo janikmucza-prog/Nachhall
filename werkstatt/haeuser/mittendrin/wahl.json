@@ -74,8 +74,9 @@
   "stueck": "rasthaus",
   "datei": "roh/rasthaus_4.png",
   "farben": 64,
-  "loch": false,
-  "nur": true
+  "loch": true,
+  "nur": true,
+  "ab": 60
  },
  "helm_patina": {
   "stueck": "helm_patina",
@@ -179,5 +180,345 @@
  "stand_c": {
   "datei": "roh/stand_c_10.png",
   "farben": 32
+ },
+ "s_kisten": {
+  "datei": "roh/s_kisten_1.png",
+  "farben": 30,
+  "loch": false,
+  "ab": 20,
+  "ziel": [
+   59,
+   48
+  ]
+ },
+ "s_haken": {
+  "datei": "roh/s_haken_1.png",
+  "farben": 30,
+  "loch": false,
+  "ab": 20,
+  "ziel": [
+   36,
+   56
+  ]
+ },
+ "s_stuehle": {
+  "datei": "roh/s_stuehle_1.png",
+  "farben": 30,
+  "loch": true,
+  "ab": 20,
+  "ziel": [
+   70,
+   45
+  ]
+ },
+ "s_putzzeug": {
+  "datei": "roh/s_putzzeug_1.png",
+  "farben": 30,
+  "loch": false,
+  "ab": 20,
+  "ziel": [
+   42,
+   42
+  ]
+ },
+ "s_briefkasten": {
+  "datei": "roh/s_briefkasten_2.png",
+  "farben": 30,
+  "loch": false,
+  "ab": 20,
+  "ziel": [
+   39,
+   56
+  ]
+ },
+ "s_schuhe": {
+  "datei": "roh/s_schuhe_1.png",
+  "farben": 30,
+  "loch": false,
+  "ab": 20,
+  "ziel": [
+   64,
+   22
+  ]
+ },
+ "s_kuchen": {
+  "datei": "roh/s_kuchen_1.png",
+  "farben": 30,
+  "loch": false,
+  "ab": 20,
+  "ziel": [
+   42,
+   39
+  ]
+ },
+ "s_fernrohr": {
+  "datei": "roh/s_fernrohr_1.png",
+  "farben": 30,
+  "loch": true,
+  "ab": 20,
+  "ziel": [
+   42,
+   59
+  ]
+ },
+ "s_muetzen": {
+  "datei": "roh/s_muetzen_1.png",
+  "farben": 30,
+  "loch": false,
+  "ab": 20,
+  "ziel": [
+   42,
+   62
+  ]
+ },
+ "s_topf": {
+  "datei": "roh/s_topf_1.png",
+  "farben": 30,
+  "loch": true,
+  "ab": 20,
+  "ziel": [
+   50,
+   56
+  ]
+ },
+ "s_tafel": {
+  "datei": "roh/s_tafel_2.png",
+  "farben": 30,
+  "loch": false,
+  "ab": 20,
+  "ziel": [
+   39,
+   48
+  ]
+ },
+ "s_tisch": {
+  "datei": "roh/s_tisch_1.png",
+  "farben": 30,
+  "loch": true,
+  "ab": 20,
+  "ziel": [
+   65,
+   45
+  ]
+ },
+ "s_glocken": {
+  "datei": "roh/s_glocken_2.png",
+  "farben": 30,
+  "loch": false,
+  "ab": 20,
+  "ziel": [
+   59,
+   59
+  ]
+ },
+ "s_stiefel": {
+  "datei": "roh/s_stiefel_2.png",
+  "farben": 30,
+  "loch": false,
+  "ab": 20,
+  "ziel": [
+   90,
+   25
+  ]
+ },
+ "s_spielzeug": {
+  "datei": "roh/s_spielzeug_1.png",
+  "farben": 30,
+  "loch": false,
+  "ab": 20,
+  "ziel": [
+   59,
+   39
+  ]
+ },
+ "s_waesche": {
+  "datei": "roh/s_waesche_2.png",
+  "farben": 30,
+  "loch": true,
+  "ab": 20,
+  "ziel": [
+   125,
+   68
+  ]
+ },
+ "s_kuebel": {
+  "datei": "roh/s_kuebel_2.png",
+  "farben": 30,
+  "loch": false,
+  "ab": 20,
+  "ziel": [
+   35,
+   50
+  ]
+ },
+ "s_seife": {
+  "datei": "roh/s_seife_2.png",
+  "farben": 30,
+  "loch": false,
+  "ab": 20,
+  "ziel": [
+   42,
+   39
+  ]
+ },
+ "s_leiter": {
+  "datei": "roh/s_leiter_1.png",
+  "farben": 30,
+  "loch": true,
+  "ab": 20,
+  "ziel": [
+   32,
+   75
+  ]
+ },
+ "s_oel": {
+  "datei": "roh/s_oel_1.png",
+  "farben": 30,
+  "loch": false,
+  "ab": 20,
+  "ziel": [
+   34,
+   39
+  ]
+ },
+ "s_faesser": {
+  "datei": "roh/s_faesser_2.png",
+  "farben": 30,
+  "loch": false,
+  "ab": 20,
+  "ziel": [
+   78,
+   59
+  ]
+ },
+ "s_ware": {
+  "datei": "roh/s_ware_1.png",
+  "farben": 30,
+  "loch": false,
+  "ab": 20,
+  "ziel": [
+   53,
+   45
+  ]
+ },
+ "s_stuhl": {
+  "datei": "roh/s_stuhl_1.png",
+  "farben": 30,
+  "loch": true,
+  "ab": 20,
+  "ziel": [
+   34,
+   48
+  ]
+ },
+ "s_post": {
+  "datei": "roh/s_post_1.png",
+  "farben": 30,
+  "loch": false,
+  "ab": 20,
+  "ziel": [
+   76,
+   48
+  ]
+ },
+ "s_noten": {
+  "datei": "roh/s_noten_1.png",
+  "farben": 30,
+  "loch": false,
+  "ab": 20,
+  "ziel": [
+   36,
+   59
+  ]
+ },
+ "s_seil": {
+  "datei": "roh/s_seil_1.png",
+  "farben": 30,
+  "loch": true,
+  "ab": 20,
+  "ziel": [
+   78,
+   39
+  ]
+ },
+ "s_fahrrad": {
+  "datei": "roh/s_fahrrad_1.png",
+  "farben": 30,
+  "loch": true,
+  "ab": 20,
+  "ziel": [
+   76,
+   53
+  ]
+ },
+ "s_wecker": {
+  "datei": "roh/s_wecker_1.png",
+  "farben": 30,
+  "loch": false,
+  "ab": 20,
+  "ziel": [
+   42,
+   48
+  ]
+ },
+ "s_denkmal": {
+  "datei": "roh/s_denkmal_1.png",
+  "farben": 30,
+  "loch": false,
+  "ab": 20,
+  "ziel": [
+   40,
+   65
+  ]
+ },
+ "s_beet": {
+  "datei": "roh/s_beet_2.png",
+  "farben": 30,
+  "loch": false,
+  "ab": 20,
+  "ziel": [
+   103,
+   51
+  ]
+ },
+ "s_beet2": {
+  "datei": "roh/s_beet2_2.png",
+  "farben": 30,
+  "loch": false,
+  "ab": 20,
+  "ziel": [
+   81,
+   54
+  ]
+ },
+ "s_netz": {
+  "datei": "roh/s_netz_1.png",
+  "farben": 30,
+  "loch": true,
+  "ab": 20,
+  "ziel": [
+   72,
+   55
+  ]
+ },
+ "s_giesskanne": {
+  "datei": "roh/s_giesskanne_1.png",
+  "farben": 30,
+  "loch": false,
+  "ab": 20,
+  "ziel": [
+   39,
+   36
+  ]
+ },
+ "s_boot": {
+  "datei": "roh/s_boot_1.png",
+  "farben": 30,
+  "loch": false,
+  "ab": 20,
+  "ziel": [
+   97,
+   46
+  ]
  }
 }

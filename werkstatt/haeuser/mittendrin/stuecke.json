@@ -678,6 +678,414 @@
     88
    ],
    "text": "a small market stall with a gently curved cloth roof in honey yellow and coral stripes, a scallop hem, a dark wooden counter with pearls, corals and shells, a small warm lamp at the side, straight front view."
+  },
+  "s_kisten": {
+   "art": "ding",
+   "malen": [
+    768,
+    640
+   ],
+   "ziel": [
+    42,
+    34
+   ],
+   "text": "two half unpacked wooden moving boxes, one open with a lamp, a teapot and cloth sticking out."
+  },
+  "s_haken": {
+   "art": "ding",
+   "malen": [
+    512,
+    768
+   ],
+   "ziel": [
+    26,
+    40
+   ],
+   "text": "a small wooden coat post with big fluffy red earmuffs hanging on a hook and a soft pillow lying at the foot."
+  },
+  "s_stuehle": {
+   "art": "ding",
+   "malen": [
+    768,
+    512
+   ],
+   "ziel": [
+    50,
+    32
+   ],
+   "text": "two identical small wooden chairs standing opposite each other, facing each other, side view."
+  },
+  "s_putzzeug": {
+   "art": "ding",
+   "malen": [
+    768,
+    768
+   ],
+   "ziel": [
+    30,
+    30
+   ],
+   "text": "a metal bucket with foam, a yellow sponge and a window wiper leaning on it."
+  },
+  "s_briefkasten": {
+   "art": "ding",
+   "malen": [
+    512,
+    768
+   ],
+   "ziel": [
+    28,
+    40
+   ],
+   "text": "an overfull small mailbox on a post, many letters sticking out and lying below, overgrown with moss."
+  },
+  "s_schuhe": {
+   "art": "ding",
+   "malen": [
+    768,
+    448
+   ],
+   "ziel": [
+    46,
+    16
+   ],
+   "text": "a neat straight row of five pairs of small different shoes side by side, very wide and low."
+  },
+  "s_kuchen": {
+   "art": "ding",
+   "malen": [
+    768,
+    704
+   ],
+   "ziel": [
+    30,
+    28
+   ],
+   "text": "a small stool with a baking tray of cinnamon rolls on it, a little steam."
+  },
+  "s_fernrohr": {
+   "art": "ding",
+   "malen": [
+    576,
+    768
+   ],
+   "ziel": [
+    30,
+    42
+   ],
+   "text": "a small brass telescope on a wooden tripod pointing to the upper right."
+  },
+  "s_muetzen": {
+   "art": "ding",
+   "malen": [
+    512,
+    768
+   ],
+   "ziel": [
+    30,
+    44
+   ],
+   "text": "a coat stand with exactly two hats on two hooks: a dark blue captain hat and a tall white chef hat."
+  },
+  "s_topf": {
+   "art": "ding",
+   "malen": [
+    704,
+    768
+   ],
+   "ziel": [
+    36,
+    40
+   ],
+   "text": "a big copper soup pot on a small round stove with a wooden ladle, warm steam rising."
+  },
+  "s_tafel": {
+   "art": "ding",
+   "malen": [
+    640,
+    768
+   ],
+   "ziel": [
+    28,
+    34
+   ],
+   "text": "a standing folding chalkboard with a wooden frame, on it only a simple drawing of a soup bowl."
+  },
+  "s_tisch": {
+   "art": "ding",
+   "malen": [
+    768,
+    512
+   ],
+   "ziel": [
+    52,
+    36
+   ],
+   "text": "a small round wooden table with two soup bowls and two stools."
+  },
+  "s_glocken": {
+   "art": "ding",
+   "malen": [
+    768,
+    768
+   ],
+   "ziel": [
+    42,
+    42
+   ],
+   "text": "a small wooden shelf with six little golden and copper bells of different sizes."
+  },
+  "s_stiefel": {
+   "art": "ding",
+   "malen": [
+    768,
+    448
+   ],
+   "ziel": [
+    64,
+    18
+   ],
+   "text": "a long straight row of seven pairs of tiny colorful rubber boots side by side, from big to small, very wide and low."
+  },
+  "s_spielzeug": {
+   "art": "ding",
+   "malen": [
+    768,
+    512
+   ],
+   "ziel": [
+    42,
+    28
+   ],
+   "text": "some toys lying together: a small wooden sailing boat, a striped ball, a wooden fish on wheels."
+  },
+  "s_waesche": {
+   "art": "ding",
+   "malen": [
+    768,
+    448
+   ],
+   "ziel": [
+    96,
+    52
+   ],
+   "text": "a laundry line between two thin wooden poles with small colorful shirts, socks and a striped towel, warm faded colors."
+  },
+  "s_kuebel": {
+   "art": "ding",
+   "malen": [
+    512,
+    768
+   ],
+   "ziel": [
+    28,
+    40
+   ],
+   "text": "a round stone flower tub with a neat small coral tree in rose and cream."
+  },
+  "s_seife": {
+   "art": "ding",
+   "malen": [
+    768,
+    704
+   ],
+   "ziel": [
+    30,
+    28
+   ],
+   "text": "a big shell bowl filled with soap foam and a wire bubble wand, two round soap bubbles above."
+  },
+  "s_leiter": {
+   "art": "ding",
+   "malen": [
+    512,
+    768
+   ],
+   "ziel": [
+    26,
+    60
+   ],
+   "text": "a simple narrow wooden ladder standing upright, straight front view."
+  },
+  "s_oel": {
+   "art": "ding",
+   "malen": [
+    640,
+    768
+   ],
+   "ziel": [
+    24,
+    28
+   ],
+   "text": "a small brass oil can with a long spout beside a little glass lamp."
+  },
+  "s_faesser": {
+   "art": "ding",
+   "malen": [
+    768,
+    576
+   ],
+   "ziel": [
+    56,
+    42
+   ],
+   "text": "two small wooden barrels and a woven basket full of sea fruits standing close together."
+  },
+  "s_ware": {
+   "art": "ding",
+   "malen": [
+    768,
+    640
+   ],
+   "ziel": [
+    38,
+    32
+   ],
+   "text": "an open wooden crate full of odd goods: a clock, bottles, a rolled rope."
+  },
+  "s_stuhl": {
+   "art": "ding",
+   "malen": [
+    576,
+    768
+   ],
+   "ziel": [
+    24,
+    34
+   ],
+   "text": "one empty wooden chair with a small neat cushion."
+  },
+  "s_post": {
+   "art": "ding",
+   "malen": [
+    768,
+    512
+   ],
+   "ziel": [
+    54,
+    34
+   ],
+   "text": "a heap of about ten glass bottles with rolled paper letters inside, a big brass funnel on top."
+  },
+  "s_noten": {
+   "art": "ding",
+   "malen": [
+    512,
+    768
+   ],
+   "ziel": [
+    26,
+    42
+   ],
+   "text": "a wooden music stand with a sheet with simple dots, no letters."
+  },
+  "s_seil": {
+   "art": "ding",
+   "malen": [
+    768,
+    448
+   ],
+   "ziel": [
+    56,
+    28
+   ],
+   "text": "a museum barrier: two short brass posts with a thick red rope hanging between them."
+  },
+  "s_fahrrad": {
+   "art": "ding",
+   "malen": [
+    768,
+    576
+   ],
+   "ziel": [
+    54,
+    38
+   ],
+   "text": "an old rusty red bicycle, side view, a few small corals growing on it."
+  },
+  "s_wecker": {
+   "art": "ding",
+   "malen": [
+    704,
+    768
+   ],
+   "ziel": [
+    30,
+    34
+   ],
+   "text": "a big old brass alarm clock with two bells on a small stone pedestal, dial with simple marks without numbers."
+  },
+  "s_denkmal": {
+   "art": "ding",
+   "malen": [
+    512,
+    768
+   ],
+   "ziel": [
+    30,
+    48
+   ],
+   "text": "one single yellow rubber boot standing on a stone pedestal like a monument, brass plate without writing."
+  },
+  "s_beet": {
+   "art": "ding",
+   "malen": [
+    768,
+    448
+   ],
+   "ziel": [
+    76,
+    38
+   ],
+   "text": "a long garden bed framed with sandstone, planted with sea lettuce, small pink anemones and round corals in neat rows."
+  },
+  "s_beet2": {
+   "art": "ding",
+   "malen": [
+    768,
+    512
+   ],
+   "ziel": [
+    60,
+    40
+   ],
+   "text": "a round garden bed framed with shells, with a small scarecrow made from a diving suit, sea grass and orange corals."
+  },
+  "s_netz": {
+   "art": "ding",
+   "malen": [
+    768,
+    576
+   ],
+   "ziel": [
+    60,
+    46
+   ],
+   "text": "a wooden drying rack with a fishing net, small green glass balls and some starfish."
+  },
+  "s_giesskanne": {
+   "art": "ding",
+   "malen": [
+    768,
+    704
+   ],
+   "ziel": [
+    28,
+    26
+   ],
+   "text": "a small turquoise watering can with a bubble coming out of the spout, a tiny rake beside it."
+  },
+  "s_boot": {
+   "art": "ding",
+   "malen": [
+    768,
+    448
+   ],
+   "ziel": [
+    72,
+    34
+   ],
+   "text": "a tiny old wooden rowing boat lying in the sand, used as a flower bed full of corals and sea grass."
   }
  }
 }

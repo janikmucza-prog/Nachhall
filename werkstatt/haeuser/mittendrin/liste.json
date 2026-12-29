@@ -110,17 +110,6 @@
   ]
  },
  {
-  "name": "rasthaus",
-  "datei": "rasthaus.png",
-  "gross": "gross/rasthaus.png",
-  "breite": 212,
-  "hoehe": 178,
-  "fuss": [
-   106,
-   177
-  ]
- },
- {
   "name": "helm_patina",
   "datei": "helm_patina.png",
   "gross": "gross/helm_patina.png",
@@ -294,6 +283,391 @@
   "fuss": [
    42,
    81
+  ]
+ },
+ {
+  "name": "s_kisten",
+  "datei": "s_kisten.png",
+  "gross": "gross/s_kisten.png",
+  "breite": 59,
+  "hoehe": 38,
+  "fuss": [
+   29,
+   37
+  ]
+ },
+ {
+  "name": "s_haken",
+  "datei": "s_haken.png",
+  "gross": "gross/s_haken.png",
+  "breite": 25,
+  "hoehe": 56,
+  "fuss": [
+   12,
+   55
+  ]
+ },
+ {
+  "name": "s_stuehle",
+  "datei": "s_stuehle.png",
+  "gross": "gross/s_stuehle.png",
+  "breite": 70,
+  "hoehe": 42,
+  "fuss": [
+   35,
+   41
+  ]
+ },
+ {
+  "name": "s_putzzeug",
+  "datei": "s_putzzeug.png",
+  "gross": "gross/s_putzzeug.png",
+  "breite": 36,
+  "hoehe": 42,
+  "fuss": [
+   18,
+   41
+  ]
+ },
+ {
+  "name": "s_briefkasten",
+  "datei": "s_briefkasten.png",
+  "gross": "gross/s_briefkasten.png",
+  "breite": 36,
+  "hoehe": 56,
+  "fuss": [
+   18,
+   55
+  ]
+ },
+ {
+  "name": "s_schuhe",
+  "datei": "s_schuhe.png",
+  "gross": "gross/s_schuhe.png",
+  "breite": 64,
+  "hoehe": 17,
+  "fuss": [
+   32,
+   16
+  ]
+ },
+ {
+  "name": "s_kuchen",
+  "datei": "s_kuchen.png",
+  "gross": "gross/s_kuchen.png",
+  "breite": 37,
+  "hoehe": 39,
+  "fuss": [
+   18,
+   38
+  ]
+ },
+ {
+  "name": "s_fernrohr",
+  "datei": "s_fernrohr.png",
+  "gross": "gross/s_fernrohr.png",
+  "breite": 37,
+  "hoehe": 59,
+  "fuss": [
+   18,
+   58
+  ]
+ },
+ {
+  "name": "s_muetzen",
+  "datei": "s_muetzen.png",
+  "gross": "gross/s_muetzen.png",
+  "breite": 31,
+  "hoehe": 62,
+  "fuss": [
+   15,
+   61
+  ]
+ },
+ {
+  "name": "s_topf",
+  "datei": "s_topf.png",
+  "gross": "gross/s_topf.png",
+  "breite": 49,
+  "hoehe": 56,
+  "fuss": [
+   24,
+   55
+  ]
+ },
+ {
+  "name": "s_tafel",
+  "datei": "s_tafel.png",
+  "gross": "gross/s_tafel.png",
+  "breite": 37,
+  "hoehe": 48,
+  "fuss": [
+   18,
+   47
+  ]
+ },
+ {
+  "name": "s_tisch",
+  "datei": "s_tisch.png",
+  "gross": "gross/s_tisch.png",
+  "breite": 64,
+  "hoehe": 45,
+  "fuss": [
+   32,
+   44
+  ]
+ },
+ {
+  "name": "s_glocken",
+  "datei": "s_glocken.png",
+  "gross": "gross/s_glocken.png",
+  "breite": 59,
+  "hoehe": 25,
+  "fuss": [
+   29,
+   24
+  ]
+ },
+ {
+  "name": "s_stiefel",
+  "datei": "s_stiefel.png",
+  "gross": "gross/s_stiefel.png",
+  "breite": 90,
+  "hoehe": 17,
+  "fuss": [
+   45,
+   16
+  ]
+ },
+ {
+  "name": "s_spielzeug",
+  "datei": "s_spielzeug.png",
+  "gross": "gross/s_spielzeug.png",
+  "breite": 59,
+  "hoehe": 34,
+  "fuss": [
+   29,
+   33
+  ]
+ },
+ {
+  "name": "s_waesche",
+  "datei": "s_waesche.png",
+  "gross": "gross/s_waesche.png",
+  "breite": 125,
+  "hoehe": 64,
+  "fuss": [
+   62,
+   63
+  ]
+ },
+ {
+  "name": "s_kuebel",
+  "datei": "s_kuebel.png",
+  "gross": "gross/s_kuebel.png",
+  "breite": 34,
+  "hoehe": 50,
+  "fuss": [
+   17,
+   49
+  ]
+ },
+ {
+  "name": "s_seife",
+  "datei": "s_seife.png",
+  "gross": "gross/s_seife.png",
+  "breite": 42,
+  "hoehe": 39,
+  "fuss": [
+   21,
+   38
+  ]
+ },
+ {
+  "name": "s_leiter",
+  "datei": "s_leiter.png",
+  "gross": "gross/s_leiter.png",
+  "breite": 22,
+  "hoehe": 75,
+  "fuss": [
+   11,
+   74
+  ]
+ },
+ {
+  "name": "s_oel",
+  "datei": "s_oel.png",
+  "gross": "gross/s_oel.png",
+  "breite": 34,
+  "hoehe": 33,
+  "fuss": [
+   17,
+   32
+  ]
+ },
+ {
+  "name": "s_faesser",
+  "datei": "s_faesser.png",
+  "gross": "gross/s_faesser.png",
+  "breite": 78,
+  "hoehe": 53,
+  "fuss": [
+   39,
+   52
+  ]
+ },
+ {
+  "name": "s_ware",
+  "datei": "s_ware.png",
+  "gross": "gross/s_ware.png",
+  "breite": 48,
+  "hoehe": 45,
+  "fuss": [
+   24,
+   44
+  ]
+ },
+ {
+  "name": "s_stuhl",
+  "datei": "s_stuhl.png",
+  "gross": "gross/s_stuhl.png",
+  "breite": 29,
+  "hoehe": 48,
+  "fuss": [
+   14,
+   47
+  ]
+ },
+ {
+  "name": "s_post",
+  "datei": "s_post.png",
+  "gross": "gross/s_post.png",
+  "breite": 64,
+  "hoehe": 48,
+  "fuss": [
+   32,
+   47
+  ]
+ },
+ {
+  "name": "s_noten",
+  "datei": "s_noten.png",
+  "gross": "gross/s_noten.png",
+  "breite": 36,
+  "hoehe": 42,
+  "fuss": [
+   18,
+   41
+  ]
+ },
+ {
+  "name": "s_seil",
+  "datei": "s_seil.png",
+  "gross": "gross/s_seil.png",
+  "breite": 73,
+  "hoehe": 39,
+  "fuss": [
+   36,
+   38
+  ]
+ },
+ {
+  "name": "s_fahrrad",
+  "datei": "s_fahrrad.png",
+  "gross": "gross/s_fahrrad.png",
+  "breite": 76,
+  "hoehe": 42,
+  "fuss": [
+   38,
+   41
+  ]
+ },
+ {
+  "name": "s_wecker",
+  "datei": "s_wecker.png",
+  "gross": "gross/s_wecker.png",
+  "breite": 33,
+  "hoehe": 48,
+  "fuss": [
+   16,
+   47
+  ]
+ },
+ {
+  "name": "s_denkmal",
+  "datei": "s_denkmal.png",
+  "gross": "gross/s_denkmal.png",
+  "breite": 38,
+  "hoehe": 65,
+  "fuss": [
+   19,
+   64
+  ]
+ },
+ {
+  "name": "s_beet",
+  "datei": "s_beet.png",
+  "gross": "gross/s_beet.png",
+  "breite": 101,
+  "hoehe": 51,
+  "fuss": [
+   50,
+   50
+  ]
+ },
+ {
+  "name": "s_beet2",
+  "datei": "s_beet2.png",
+  "gross": "gross/s_beet2.png",
+  "breite": 64,
+  "hoehe": 54,
+  "fuss": [
+   32,
+   53
+  ]
+ },
+ {
+  "name": "s_netz",
+  "datei": "s_netz.png",
+  "gross": "gross/s_netz.png",
+  "breite": 64,
+  "hoehe": 55,
+  "fuss": [
+   32,
+   54
+  ]
+ },
+ {
+  "name": "s_giesskanne",
+  "datei": "s_giesskanne.png",
+  "gross": "gross/s_giesskanne.png",
+  "breite": 39,
+  "hoehe": 25,
+  "fuss": [
+   19,
+   24
+  ]
+ },
+ {
+  "name": "s_boot",
+  "datei": "s_boot.png",
+  "gross": "gross/s_boot.png",
+  "breite": 84,
+  "hoehe": 46,
+  "fuss": [
+   42,
+   45
+  ]
+ },
+ {
+  "name": "rasthaus",
+  "datei": "rasthaus.png",
+  "gross": "gross/rasthaus.png",
+  "breite": 212,
+  "hoehe": 178,
+  "fuss": [
+   106,
+   177
   ]
  }
 ]
