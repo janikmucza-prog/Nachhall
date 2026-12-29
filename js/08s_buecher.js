@@ -74,7 +74,7 @@ const REGAL = [
   { id: 'kochbuch', ding: 'kochbuch', t: 'Kochbuch', leder: 'gruen', unter: () => BEET.gerichteDa().filter(g => BEET.stand().buch[g]).length + ' von ' + BEET.gerichteDa().length, bild: inDie(() => dingBild('koch_suppe')), wo: 'Das Kochbuch liegt neben einem Kessel. In jedem Rasthaus steht einer.' },
   { id: 'fangbuch', ding: 'angel_buch', t: 'Fangbuch', leder: 'blau', unter: () => { const n = ANGELN.buch.LAND_IDS.reduce((s, l) => s + fangZahl(l), 0); return n + ' von ' + ANGELN.buch.LAND_IDS.length * 9; }, bild: inDie(() => ANGELN.gross('fluesterbarsch')), wo: 'Das Fangbuch hat jemand, der den ganzen Tag am Wasser sitzt.' },
   { id: 'grabbuch', ding: 'graben_buch', t: 'Grabbuch', leder: 'lila', unter: () => graben.DING_IDS.filter(i => graben.stand().f[i]).length + ' von ' + graben.DING_IDS.length, bild: inDie(() => graben.hammerBild(0)), wo: 'Das Grabbuch hat jemand, der im Tieflicht an Wände klopft.' },
-  { id: 'wartbuch', ding: 'sg_buch', t: 'Wartbuch', leder: 'moos', unter: () => schonung.buch.zahl() + ' von 27', bild: inDie(() => dingBild('sg_sohlen')), wo: 'Das Wartbuch liegt in der Schonung auf einem Pult. Pst.' },
+  { id: 'wartbuch', ding: 'sg_buch', t: 'Wartbuch', leder: 'moos', unter: () => schonung.buch.zahl() + ' von ' + schonung.buch.alle(), bild: inDie(() => dingBild('sg_sohlen')), wo: 'Das Wartbuch liegt in der Schonung auf einem Pult. Pst.' },
 ];
 LG.seite('buecher', { titel: 'Bücher', fokus: () => 'buch:chronik',
   einteilen(F, R) { F('regal', R.x - 5, R.y - 4, R.w + 10, R.h + 8); },

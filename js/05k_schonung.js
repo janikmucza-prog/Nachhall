@@ -3,7 +3,20 @@
 // NACHHALL  -  Die Schonung: Karten. Ein Torhaus und drei große Gebiete, in denen niemand kämpft.
 // Zugang am Ostrand der Terrassengärten. Regeln, Bilder, Wartbuch und Leute stehen in js/08o_schonung.js.
 // q = Lockstelle (taten sgStelle), laub = dürres Laub, das knackt, bretter = Stegfelder, die knarren. Region bleibt 'stufen', das Aussehen kommt aus bio.
+// Seit Fassung 27 liegt hinter dem Torhaus der Wartplatz mit neun Zonen ringsum (der Park, docs/nebenbei.md). Die sechs neuen Zonen stehen in js/05l_park_*.js und melden sich mit parkKarten an.
 // ===================================================================
+// Macht aus Rastern fertige Karten des Parks. karten: { kennung: { titel, bio, z, tore, stellen, wiese, ... } }, arten: { kennung: [[Name, von, bis, Gewicht, wann, Lieblingsbeere, frisst auch, was, Eigenart]] }.
+// Eine neue Art ist eine Zeile mehr in arten, sonst nichts. laub, bretter, leer, wiese sind Listen wie '3,4 3,5'. wiese: Felder, in denen man jemanden findet. Aus '.' wird dort hohes Gras, Blumen bleiben Blumen
+const parkKarten = (karten, arten) => {
+  for (const id in karten) {
+    const k = karten[id]; k.id = id; k.region = k.region || 'stufen'; k.z = k.z.map(r => [...r]); k.w = k.z[0].length; k.h = k.z.length; k.sg = k.sg || 1; k.items = k.items || []; k.taten = k.taten || {}; if (!k.innen) k.stellen = k.stellen || [];
+    const menge = (s) => new Set((s || '').split(' ').filter(Boolean)); k.leer = menge(k.leer); for (const f of ['laub', 'bretter', 'wiese']) if (k[f]) k[f] = menge(k[f]);
+    for (const p of k.wiese || []) { const [x, y] = p.split(',').map(Number); if (k.z[y][x] === '.') k.z[y][x] = ','; }
+    for (const [x, y] of k.stellen || []) k.taten[x + ',' + y] = 'sgStelle';
+    if (arten && arten[id]) { k.sgArten = arten[id].map(([name, von, bis, w, wann, lieb, auch, was, schlag]) => ({ name, von, bis, w, wann, lieb, auch: (auch || '').split(' ').filter(Boolean), nass: /n/.test(was || ''), selten: /s/.test(was || ''), ur: /u/.test(was || ''), schlag, hoechst: k.sgHoechst || 36 })); k.wesen = { zahl: 0, arten: k.sgArten.map(a => [a.name, a.von, a.bis, a.w, a.wann === 'nacht' ? 'nacht' : a.selten || a.ur ? 'selten' : undefined]) }; }      // zahl 0: niemand läuft von allein durchs Gras, aber Wesenbuch und Karte wissen, wer hier wohnt
+    KARTEN[id] = k;
+  }
+};
 {
   // Wer hier lebt: [Name, von, bis, Gewicht, wann, Lieblingsbeere, frisst auch, was]. wann: tag, nacht, immer. was: n = kommt auch übers Wasser, s = selten, u = sehr selten, kommt nur zu ihrer Lieblingsbeere
   const ARTEN = {
@@ -17,6 +30,63 @@
   const fund = (x, y, item, n, nr, text) => ({ x, y, item, n, flag: 'fund_schonung' + nr, text });
   const wer = (id, name, x, y, dir, look) => ({ id, name, x, y, dir, look, fn: 'sgBesucher' });
   const NEU = {
+    // ---------- Der Wartplatz: neun Wege, in jeder Himmelsrichtung ein anderer. q sind hier Sockel, keine Lockstellen ----------
+    sg_platz: { titel: 'Wartplatz', region: 'stufen', bio: 'sg_platz', musik: 'sg_wald', sg: 2, z: [
+    '##########=###########=#####################',
+    '##########=###########=#####################',
+    '##########=###########=#########^^^^^#######',
+    '##########=###########=########^^^=^^^######',
+    '##########=######.....=.....###^^^=^^^######',
+    '#######...=.##......A.=.S......##.=...######',
+    '#####.....===.........=........====.*.A.####',
+    '####....A*..=.....#...=...u....=.........###',
+    '####........=....##...=.....====.....=======',
+    '=======.....===..u..u.=.....=........=....##',
+    '####..=.......=.......=..====....=====...###',
+    '####..====....=.**....=..=.......=.......###',
+    '#####....=....====....=..=...=====......####',
+    '#####....=#u.....=.:q:::q:...=n....u....####',
+    '####..uu.=====...=q:::::::q..=.**..##....###',
+    '####T........=...:::::::::::==...........###',
+    '####.A.......=..q::::::::::::..........A.###',
+    '####......======:::::::::::::....=======.###',
+    '####.======.....:q:::::::::::=====.....=====',
+    '####.=...........::::::::::q.............###',
+    '======..*...**u...:q:::::q:.....uRRRRRR..###',
+    '#####..............:::::::.......RRRRRR.####',
+    '#####........n..====..=..====....WWWWWW.####',
+    '####..S.........=.....=.....=....WWDWWW..###',
+    '###.............=.....=...**=..=*===..**..##',
+    '###..........====..n..=.....====..........##',
+    '###..........=........=........=........T.##',
+    '####.........=...**...=..n.u...=.........###',
+    '#####......===......S.=.A......===...u..####',
+    '#######...#=##........=...T....##=#...######',
+    '###########=#####.....=.....#####=##########',
+    '###########=##########=##########=##########',
+    '###########=##########=##########=##########',
+    '###########=##########=##########=##########'],
+      tore: [[22, 33, 'sg_tor', 7, 2], [22, 0, 'schonung', 20, 32], [10, 0, 'mooshang', 1, 26], [43, 8, 'stillwasser', 19, 31], [35, 23, 'sg_rast', 5, 7],
+        [34, 3, 'pk_kristall', 22, 32, 'pk_auf_kristall', 'pkZuKristall'], [0, 9, 'pk_heide', 46, 16, 'pk_auf_heide', 'pkZuHeide'], [0, 20, 'pk_schnee', 34, 22, 'pk_auf_schnee', 'pkZuSchnee'],
+        [43, 18, 'pk_lagune', 1, 18, 'pk_auf_lagune', 'pkZuLagune'], [33, 33, 'pk_wueste', 24, 1, 'pk_auf_wueste', 'pkZuWueste'], [11, 33, 'pk_vulkan', 20, 1, 'pk_auf_vulkan', 'pkZuVulkan']],
+      sockel: { schonung: [20, 13], stillwasser: [24, 13], mooshang: [18, 14], pk_heide: [16, 16], pk_schnee: [17, 18], pk_kristall: [26, 14], pk_lagune: [27, 19], pk_wueste: [25, 20], pk_vulkan: [19, 20] },
+      taten: { '30,13': 'sgBank', '13,22': 'sgBank', '19,25': 'sgBank', '25,27': 'sgBank' },
+      schilder: { '24,5': 'Geradeaus: SCHONUNG. Die anderen Wege erkennt man an dem, was an ihnen hängen geblieben ist.', '20,28': 'WARTPLATZ. Neun Wege, neun Sorten Ruhe. Bitte immer nur eine auf einmal.', '6,23': 'Hier kommt etwas hin. Schlich weiß, was. Schlich sagt, er weiß es nicht.' },
+      items: [fund(4, 15, 'ernte_salat', 2, 13, 'Unter dem Busch liegen zwei Beeren. Der Busch schaut in die andere Richtung.'), fund(26, 29, 'heiltee', 2, 14, 'Zwei Becher Tee, zugedeckt. Jemand wollte gleich wiederkommen und hat dann etwas Schönes gesehen.'), fund(40, 26, 'silbersiegel', 1, 15, 'Ein Silbersiegel, halb im Moos. Es war beim Verlorengehen schon fast fertig.')],
+      figuren: [{ id: 'pk_wart', name: 'Schlich', x: 20, y: 17, dir: 0, look: 'sg_wart', fn: 'sgWart' }] },
+    // ---------- Das Heuhaus am Platz. Die Kennung fängt mit Absicht nicht mit rasthaus an, sonst landet der Windritt mitten im Park ----------
+    sg_rast: { titel: 'Heuhaus', innen: true, region: 'stufen', stil: 'rast', musik: 'sg_wald', z: [
+    '|||||||||||',
+    '|||||||||||',
+    '|b_b___b_b|',
+    '|_________|',
+    '|cc______k|',
+    '|_________|',
+    '|n_______n|',
+    '|_________|',
+    '|||||m|||||'],
+      tore: [[5, 8, 'sg_platz', 35, 24]], taten: { '1,2': 'pkBett', '3,2': 'pkBett', '7,2': 'pkBett', '9,2': 'pkBett', '9,4': 'pkRegal', '1,6': 'sgBank', '9,6': 'sgBank' },
+      figuren: [{ id: 'pk_waltraud', name: 'Waltraud', x: 2, y: 3, dir: 0, look: 'pk_waltraud', fn: 'pkRast' }] },
     // ---------- Torhaus: unten hinein, oben hinaus ----------
     sg_tor: { titel: 'Torhaus', innen: true, region: 'stufen', musik: 'sg_wald', z: [
     '|||||||||||||||',
@@ -29,9 +99,9 @@
     '|n___________n|',
     '|_____________|',
     '|||||||m|||||||'],
-      tore: [[7, 9, 'terrassen', 30, 19], [7, 1, 'schonung', 20, 32, 'sg_gast', 'sgEinlass']],
-      taten: { '1,2': 'sgFilz', '2,2': 'sgFilz', '12,2': 'sgHaken', '13,2': 'sgHaken', '12,4': 'sgPult', '10,1': 'sgTafel', '11,1': 'sgTafel', '4,1': 'sgBild', '3,1': 'sgBild', '1,7': 'sgBank', '13,7': 'sgBank' },
-      figuren: [{ id: 'sg_wart', name: 'Schlich', x: 4, y: 3, dir: 0, look: 'sg_wart', fn: 'sgWart' }, wer('sg_trudi', 'Trudi', 10, 6, 2, 'sg_trudi')] },
+      tore: [[7, 9, 'terrassen', 30, 19], [7, 1, 'sg_platz', 22, 32, 'sg_gast', 'sgEinlass']],
+      taten: { '2,3': 'sgTresen', '3,3': 'sgTresen', '4,3': 'sgTresen', '5,3': 'sgTresen', '1,2': 'sgFilz', '2,2': 'sgFilz', '12,2': 'sgHaken', '13,2': 'sgHaken', '12,4': 'sgPult', '10,1': 'sgTafel', '11,1': 'sgTafel', '4,1': 'sgBild', '3,1': 'sgBild', '1,7': 'sgBank', '13,7': 'sgBank' },
+      figuren: [{ id: 'sg_wart', name: 'Schlich', x: 4, y: 3, dir: 0, look: 'sg_wart', fn: 'sgWart', nurBis: 'sg_gast' }, wer('sg_trudi', 'Trudi', 10, 6, 2, 'sg_trudi')] },
     // ---------- Bambuswald ----------
     schonung: { titel: 'Schonung', region: 'stufen', bio: 'sg_bambus', musik: 'sg_wald', z: [
     '##################=###################',
@@ -68,7 +138,7 @@
     '#################.A.=.S.##############',
     '####################=#################',
     '####################=#################'],
-      tore: [[20, 33, 'sg_tor', 7, 2], [37, 22, 'stillwasser', 1, 15], [18, 0, 'mooshang', 18, 40]],
+      tore: [[20, 33, 'sg_platz', 22, 1], [37, 22, 'stillwasser', 1, 15], [18, 0, 'mooshang', 18, 40]],
       stellen: [[6, 24], [31, 25], [22, 20], [5, 11], [32, 8]], laub: '29,19 28,20 30,20 29,20 8,17 9,17 7,18 11,9 12,8 10,10 11,8 27,17 28,17 26,18 12,27 13,26 11,26 24,27 25,28 29,13 28,13 29,12 14,18 13,18',
       extras: [{ bild: 'sgBogen', x: 19, y: 15, mitte: 16 }], leer: '18,15 20,15', taten: { '18,15': 'sgBogen', '20,15': 'sgBogen', '24,28': 'sgBank', '16,15': 'sgBank', '28,8': 'sgBank' },
       schilder: { '22,31': 'DIE SCHONUNG. Hier wohnt jemand. Bitte benimm dich wie in einem fremden Wohnzimmer.', '17,2': 'Oben: MOOSHANG. Rechts herum: STILLSEE. Bitte leise abbiegen.' },
@@ -108,8 +178,8 @@
     '############.u......q....u....u...########',
     '#############.,.,,,.*..,,,,.T..###########',
     '##################....#..#.###############',
-    '##########################################'],
-      tore: [[0, 15, 'schonung', 36, 22], [36, 0, 'mooshang', 34, 28]],
+    '###################=######################'],
+      tore: [[0, 15, 'schonung', 36, 22], [36, 0, 'mooshang', 34, 28], [19, 32, 'sg_platz', 42, 8]],
       stellen: [[6, 20], [21, 14], [31, 21], [29, 8], [20, 29], [17, 5], [38, 16]], bretter: '21,6 21,9 26,13 29,13 7,15 11,15 15,15 9,16 13,16 21,18 21,21 23,22 26,22 21,24', steg: [6, 17, 15, 16],
       extras: [{ bild: 'sgAnsitz', x: 32, y: 12, mitte: 16 }, { bild: 'sgKahn', x: 14, y: 24, mitte: 0 }], leer: '32,12', taten: { '32,12': 'sgAnsitz', '4,17': 'sgBank', '27,3': 'sgBank', '36,26': 'sgBank' },
       schilder: { '7,14': 'STILLSEE. Nicht schwimmen, nicht angeln, nicht winken. Der See schläft auf dem Bauch.', '35,5': 'Rauf zum MOOSHANG. Der Hang hört mit.', '22,27': 'Der Steg ist geprüft. Die dunklen Bretter wissen das und geben trotzdem Laut.' },
@@ -143,7 +213,7 @@
     '#######.=....^^=^.^^^.......########',
     '#####TA.=.............,,,....,######',
     '####..,.==..=====......q..*...,.####',
-    '####..,..====...=====....,....,#####',
+    '====..,..====...=====....,....,#####',
     '####.,.......*......==.,,........S##',
     '#####,*..q.,,........===============',
     '#####u.,,,....,,,.........u.=.A#..##',
@@ -159,20 +229,14 @@
     '#########.......A.=.S.......########',
     '############......=.......##########',
     '##################=#################'],
-      tore: [[18, 41, 'schonung', 18, 1], [35, 28, 'stillwasser', 36, 1], [15, 23, 'mooshang', 8, 7], [8, 6, 'mooshang', 15, 24]],
+      tore: [[0, 26, 'sg_platz', 10, 1], [18, 41, 'schonung', 18, 1], [35, 28, 'stillwasser', 36, 1], [15, 23, 'mooshang', 8, 7], [8, 6, 'mooshang', 15, 24]],
       stellen: [[12, 37], [9, 28], [23, 25], [14, 17], [27, 16], [11, 6], [25, 8]], muender: [[15, 23], [8, 6], [18, 5]],
       extras: [{ bild: 'sgHoehle', x: 15, y: 23, mitte: 16 }, { bild: 'sgHoehle', x: 8, y: 6, mitte: 16, v: 1 }, { bild: 'sgOhr', x: 18, y: 5, mitte: 16 }], leer: '13,20 14,20 15,20 16,20 17,20 13,21 14,21 15,21 16,21 17,21 13,22 14,22 15,22 16,22 17,22 13,23 14,23 16,23 6,3 7,3 8,3 9,3 10,3 6,4 7,4 8,4 9,4 10,4 6,5 7,5 8,5 9,5 10,5 6,6 7,6 9,6 10,6 15,2 16,2 17,2 18,2 19,2 20,2 21,2 15,3 16,3 17,3 18,3 19,3 20,3 21,3 15,4 16,4 17,4 18,4 19,4 20,4 21,4 15,5 16,5 17,5 18,5 19,5 20,5 21,5', taten: { '18,5': 'sgOhr', '17,5': 'sgOhr', '19,5': 'sgOhr', '22,35': 'sgBank', '29,16': 'sgBank', '13,9': 'sgBank', '8,35': 'sgBank' },
       schilder: { '20,39': 'MOOSHANG. Moos schluckt Schritte. Stein erzählt sie weiter, und zwar zweimal.', '33,27': 'Runter zum STILLSEE. Wer flüstert, kommt auch an.' },
       items: [fund(30, 38, 'ernte_pilz', 3, 9, 'Glimbeeren, im Moos versteckt. Sie leuchten so, dass man sie beim Verstecken sieht.'), fund(5, 24, 'goldsiegel', 1, 10, 'Unter dem Moos liegt ein Goldsiegel. Das Moos hebt eine Ecke an, damit du herankommst.'), fund(15, 15, 'ernte_kuerbis', 1, 11, 'Eine Brumbeere. Sie brummt, und der ganze Hang brummt höflich mit.'), fund(29, 5, 'weckwurz', 1, 12, 'Ganz oben wächst eine Weckwurz. Sie sieht aus, als hätte sie auf eine Gelegenheit gewartet.')],
       figuren: [wer('sg_wispel', 'Wispel', 15, 36, 0, 'leise'), wer('sg_pieps', 'Pieps', 13, 5, 3, 'sg_pieps'), wer('sg_elma', 'Elma', 21, 18, 0, 'sg_elma')] },
   };
-  for (const id in NEU) {
-    const k = NEU[id]; k.id = id; k.z = k.z.map(r => [...r]); k.w = k.z[0].length; k.h = k.z.length; k.sg = 1; k.items = k.items || []; k.taten = k.taten || {};
-    const menge = (s) => new Set((s || '').split(' ').filter(Boolean)); k.leer = menge(k.leer); if (k.laub) k.laub = menge(k.laub); if (k.bretter) k.bretter = menge(k.bretter);
-    for (const [x, y] of k.stellen || []) k.taten[x + ',' + y] = 'sgStelle';
-    if (ARTEN[id]) { k.sgArten = ARTEN[id].map(([name, von, bis, w, wann, lieb, auch, was]) => ({ name, von, bis, w, wann, lieb, auch: (auch || '').split(' ').filter(Boolean), nass: /n/.test(was || ''), selten: /s/.test(was || ''), ur: /u/.test(was || '') })); k.wesen = { zahl: 0, arten: k.sgArten.map(a => [a.name, a.von, a.bis, a.w, a.wann === 'nacht' ? 'nacht' : a.selten || a.ur ? 'selten' : undefined]) }; }      // zahl 0: niemand läuft von allein durchs Gras, aber Wesenbuch und Karte wissen, wer hier wohnt
-    KARTEN[id] = k;
-  }
+  parkKarten(NEU, ARTEN);
   // ---------- Der Weg dorthin: in den Terrassengärten geht die unterste Straße jetzt rechts weiter ----------
   const T = KARTEN.terrassen; for (let x = 25; x < T.w; x++) T.z[19][x] = '='; T.z[18][28] = 'S'; T.z[18][29] = 'Y'; T.z[20][28] = 'Y'; T.z[20][29] = 'Y';
   T.tore.push([T.w - 1, 19, 'sg_tor', 7, 8]); (T.schilder = T.schilder || {})['28,18'] = 'ZUR SCHONUNG. Ab hier bitte flüstern. Das Schild fängt schon mal an.';

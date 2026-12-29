@@ -21,6 +21,7 @@ const LAND = {
   'Goldheide': { datei: 'goldheide', g: 'heide', b: ['strohweiler14', 'strohweiler15', 'strohweiler18', 'strohweiler0', 'strohweiler2', 'strohweiler5', 'strohweiler20', 'strohweiler4'], w: [['scheuchenfeld80', 66]], h: [.25, .165], q: [.19, .22], r: .2, nass: 'wasser', see: .66 },
   'Frostkamm': { datei: 'frostkamm', g: 'frost', b: ['tannengrund0', 'tannengrund2', 'tannengrund6', 'tannengrund10', 'tannengrund5', 'tannengrund38'], w: [['daunendorf103', 50], ['hohenfrost102', 66]], h: [.72, .145], q: [.52, .15], r: .2, nass: 'wasser', ufer: 'eis', see: .58, weg: ['#8a7a78', '#c8b8a8', '#ddd0c0'] },
   'Flimmersand': { datei: 'flimmersand', g: 'sand', b: ['treibsand9', 'treibsand11', 'treibsand0', 'treibsand5', 'treibsand19', 'treibsand16'], w: [['siebenbrunn42', 50], ['tausendtor98', 50]], h: [.205, .745], q: [.44, .85], r: .18, nass: 'oase', see: .68 },
+  'Park': { datei: 'park', g: 'gruen', b: ['farnpfad0', 'nebeltreppe7', 'farnpfad4', 'nebeltreppe0', 'farnpfad7', 'nebeltreppe3', 'farnpfad6'], w: [], h: [.60, .27], q: [.70, .28], r: .1, nass: 'wasser', see: .66 },
   'Aschenland': { datei: 'aschenland', g: 'asche', b: ['obsidianfeld2', 'obsidianfeld4', 'obsidianfeld6', 'krater15', 'krater13', 'obsidianfeld11'], w: [['hammerglut19', 50]], h: [.83, .885], q: [.905, .86], r: .115, insel: true, nass: 'lava', see: .63, weg: ['#241a22', '#a8968e', '#c8b6aa'], dazu: 'glut' },
 };
 const ERSATZ = { datei: '', g: 'gruen', b: ['farnpfad0'], w: [], h: [.5, .5], q: [.5, .5], r: .1 }, landBildDaten = (w) => LAND[w.name] || ERSATZ;      // ein Land ohne Eintrag bleibt schlicht grün, nie ein Fehler
@@ -41,13 +42,14 @@ const BOGEN = {
   orte: {      // je Land ein Bogen, vier Bilder nebeneinander, jedes 240 x 180
     gruenwirr: 'moosgarten wurzelheim farnpfad flussaue lianenfurt dickichtweg tempelhain blaetterdach verwachsen lichtung grotte geroell quellsee stollen liegeriese',
     nebelmoor: 'irrweg stelzenried schilfsee altried torfstich moorlager nebelinsel irrlichthain treibwiese',
-    stufenland: 'nebeltreppe terrassen spiegelhof windgrat drehhof archiv gipfel wolkenbank zwischenstufe gipfeldach zungengrat wendelstein schonung stillwasser mooshang',
+    stufenland: 'nebeltreppe terrassen spiegelhof windgrat drehhof archiv gipfel wolkenbank zwischenstufe gipfeldach zungengrat wendelstein',
     tieflicht: 'tropfstein pilzgarten kristallhalle echogrotte unterfluss schwarzersee stille tanzhoehle kristallherz wispersaal zwillingsschacht schneckenmoor',
     splitterkueste: 'klippenweg fundhafen gezeiten inselkette leuchtturm wrackbucht kritzklippe flascheninsel mondbucht versunken quallenbucht horchbucht',
     goldheide: 'lerchenweg strohweiler mohnfelder windallee grosswinden alterkanal scheuchenfeld muehle1 ernteglueck nesthof',
     frostkamm: 'schneepass daunendorf tannengrund eisspiegel hohenfrost lawinenhang gletschertor gletscher1 nordlicht',
     flimmersand: 'duenenweg siebenbrunn knochental flimmerebene tausendtor glaswueste treibsand sanduhr1 sternenoase',
     aschenland: 'aschenstrand russheim schwefelweg lavafurt obsidianfeld hammerglut glutpass krater1 krater2 krater3 krater4 phoenixnest',
+    park: 'sg_platz schonung stillwasser mooshang pk_heide pk_schnee pk_kristall pk_lagune pk_wueste pk_vulkan',
   },
   zeug: {      // Bäume, Häuser, Schiff in zeug.webp: x, y, Breite, Höhe
     wurzelheim29: [0, 0, 172, 190], tempelhain33: [174, 0, 188, 190], gipfel59: [364, 0, 310, 190], leuchtturm45: [676, 0, 170, 190], scheuchenfeld80: [848, 0, 136, 190], hohenfrost102: [0, 192, 98, 190],
@@ -109,7 +111,7 @@ const TINTE_A = [148, 112, 72], TINTE_P = [243, 228, 190], BLASS = [0, 1, 2].map
 const hellVon = (r, g, b) => (r * 77 + g * 141 + b * 38) >> 8;
 const blassBild = (k) => stoff('ks_blass' + k, () => { const b = teil(k, 'zeug'), c = leinen(b.width, b.height), x = c.getContext('2d'); x.drawImage(b, 0, 0); let d; try { d = x.getImageData(0, 0, c.width, c.height); } catch (e) { x.globalCompositeOperation = 'source-atop'; x.fillStyle = 'rgba(214,190,146,.8)'; x.fillRect(0, 0, c.width, c.height); return c; } const a = d.data; for (let i = 0; i < a.length; i += 4) { const l = hellVon(a[i], a[i + 1], a[i + 2]); a[i] = BLASS[0][l]; a[i + 1] = BLASS[1][l]; a[i + 2] = BLASS[2][l]; a[i + 3] *= .8; } x.putImageData(d, 0, 0); return c; });
 const grund = (n) => VORRAT[n] || (VORRAT[n] = (() => { const b = teil(n, 'boden'); try { const d = b.getContext('2d').getImageData(0, 0, b.width, b.height); return { w: d.width, h: d.height, a: d.data }; } catch (e) { return { w: 1, h: 1, a: BODENFARBE[n] || [120, 140, 90] }; } })());
-const kenntLand = KS.kenntLand = (w) => biotopOrte(w).some(id => SP.besucht[id]);
+const kenntLand = KS.kenntLand = (w) => biotopOrte(w).some(id => SP.besucht[id]), laender = KS.laender = () => WELT.filter(w => !w.verborgen || !w.verborgen());      // ein Land mit verborgen() ist erst da, wenn man davon weiß (der Park)
 // Glatte Felder werden nur alle NETZ Punkte gerechnet und dazwischen gemittelt
 const NETZ = 4;
 function netz(w, h, fn) { const a = Math.ceil(w / NETZ) + 2, b = Math.ceil(h / NETZ) + 2, D = new Float32Array(a * b); for (let y = 0; y < b; y++) for (let x = 0; x < a; x++) D[y * a + x] = fn(x * NETZ, y * NETZ, y * a + x); D.a = a; D.b = b; return D; }
@@ -128,11 +130,11 @@ const mass = () => Math.min(2, KS.PX) * KS.U;      // Gerätepunkte je Punkt der
 const hauch = (x, a, b, r, f, breit) => { x.save(); x.translate(a, b); x.scale(1, breit || 1); const g = x.createRadialGradient(0, 0, 0, 0, 0, r); g.addColorStop(0, f + ')'); g.addColorStop(1, f.replace(/[\d.]+$/, '0') + ')'); x.fillStyle = g; x.fillRect(-r, -r, r * 2, r * 2); x.restore(); };      // weicher runder Schein, f ist 'rgba(r,g,b,stärke' ohne Klammer
 
 // ---------- Das Weltbild ----------
-// Wo die neun Länder liegen: { w, h: Größe des Inhalts, g: Maßstab der Schilder, O: Länder }. Auf sehr kleinen Flächen wird der Inhalt höher als das Feld und lässt sich schieben
+// Wo die Länder liegen: { w, h: Größe des Inhalts, g: Maßstab der Schilder, O: Länder }. Auf sehr kleinen Flächen wird der Inhalt höher als das Feld und lässt sich schieben
 const weltPlan = (w, h0) => KS.merk('welt' + Math.round(w) + 'x' + Math.round(h0), () => {
   let g = Math.max(.76, Math.min(1, Math.sqrt(w * h0 / 9 / 18000))), h = h0, O; for (let v = 0; v < 20; v++) {
     const gz = Math.max(13, Math.round((w > 480 ? 17 : 15) * g)), quer = w > h * 1.12, R = Math.sqrt(w * h) * (quer ? .185 : .19); let gut = null;
-    for (let saat = 0; saat < 6 && !(gut && gut[0] < .02); saat++) { O = WELT.map((q, nr) => { const l = landBildDaten(q), p = quer ? l.q : l.h, b = (B(q.name, gz) + 18) / 2; return { q, l, nr, zx: p[0] * w, zy: p[1] * h, r: R * l.r / .2, k: kenntLand(q), insel: !!l.insel, gz, T: [[-55 * g, -50 * g, 57 * g, 21 * g], [-b, 21 * g, b, 21 * g + gz + 11]] }; }); const rest = rueckeAuseinander(O, w, h, [], saat); if (!gut || rest < gut[0]) gut = [rest, O]; } O = gut[1];
+    for (let saat = 0; saat < 6 && !(gut && gut[0] < .02); saat++) { O = laender().map((q, nr) => { const l = landBildDaten(q), p = quer ? l.q : l.h, b = (B(q.name, gz) + 18) / 2; return { q, l, nr, zx: p[0] * w, zy: p[1] * h, r: R * l.r / .2, k: kenntLand(q), insel: !!l.insel, gz, T: [[-55 * g, -50 * g, 57 * g, 21 * g], [-b, 21 * g, b, 21 * g + gz + 11]] }; }); const rest = rueckeAuseinander(O, w, h, [], saat); if (!gut || rest < gut[0]) gut = [rest, O]; } O = gut[1];
     if (gut[0] < .02) break; if (g > .76) g = Math.max(.76, g - .06); else h = Math.max(h * 1.08, Math.min(200, w * .5)); } return { w, h, g, O }; });
 function weltBild(P) {
   const { w, h, O, g } = P;
@@ -163,7 +165,7 @@ function weltBild(P) {
     let S0 = null; for (let py = 46; py < h - 14; py += 8) for (let px = 34; px < w - 34; px += 8) { if (O.some(o => o.T.some(t => px + 22 > o.x + t[0] && px - 22 < o.x + t[2] && py + 4 > o.y + t[1] && py - 38 < o.y + t[3]))) continue; const v = Math.min(schau(px, py).m, schau(px - 18, py).m, schau(px + 18, py).m, schau(px, py - 16).m) + py / h * .5; if (v > 1.42 && (!S0 || v > S0[0])) S0 = [v, px, py]; } if (S0) L.push({ k: 'aschenstrand35', x: S0[1], y: S0[2], h: 34 }); stempel(c, L, u); return c; });
 }
 // ---------- Ein Land groß ----------
-const nachbarn = (w) => { const N = {}; for (const [a, b] of KARTEN_WEGE.concat(LANDWEGE)) for (const [p, q] of [[a, b], [b, a]]) if (biotopVon(p) === w && biotopVon(q) !== w && !kartenGeheim(p) && !kartenGeheim(q)) N[biotopVon(q).name] = [p, biotopVon(q)]; return Object.values(N); };
+const nachbarn = (w) => { const N = {}; for (const [a, b] of KARTEN_WEGE.concat(LANDWEGE)) for (const [p, q] of [[a, b], [b, a]]) if (biotopVon(p) === w && biotopVon(q) !== w && !kartenGeheim(p) && !kartenGeheim(q) && laender().includes(biotopVon(q))) N[biotopVon(q).name] = [p, biotopVon(q)]; return Object.values(N); };
 // Seite, auf der ein Nachbarland liegt: 1 rechts, -1 links, so wie auf dem Weltbild im Hochformat
 const seiteVon = (von, nach) => landBildDaten(nach).h[0] > landBildDaten(von).h[0] ? 1 : -1;
 function bogenLinie(a, b, k) { const dx = b.x - a.x, dy = b.y - a.y, cx = (a.x + b.x) / 2 - dy * k, cy = (a.y + b.y) / 2 + dx * k, L = [], n = Math.max(4, Math.round(Math.hypot(dx, dy) / 5)); for (let i = 0; i <= n; i++) { const t = i / n, v = 1 - t; L.push([v * v * a.x + 2 * v * t * cx + t * t * b.x, v * v * a.y + 2 * v * t * cy + t * t * b.y]); } return L; }
@@ -176,7 +178,7 @@ function kurve(a, b, L, w, h) {
 // Handy quer hat keine Kopfleiste: Der Name des Landes steht in der Karte, rechts vom Knopf „Welt“, auf schmalen Feldern kleiner oder darunter
 const namenLage = (w, wl) => { let g = 19; const b = () => B(wl.name, g) + 14; while (g > 15 && 106 + b() > w - 6) g -= 1; const y = 106 + b() > w - 6 ? 50 : 10, x = y > 10 ? b() / 2 + 8 : Math.max(106 + b() / 2, w / 2 + 20); return { g, x, y, sperr: [x - b() / 2 - 4, 0, x + b() / 2 + 4, y + g + 12] }; };
 const PLAN = new Map(), landPlan = (w, h0, wl, art) => KS.merk('lage' + wl.name + Math.round(w) + 'x' + Math.round(h0) + (art || ''), () => {      // bleibt auch über das Schließen gemerkt, solange Namen und Entdecktes gleich sind
-  const ids = biotopOrte(wl).filter(id => SP.besucht[id] || KARTEN_ORTE[id][2] !== 'geheim'), name = [wl.name, w, h0, KS.U, art, ids.map(id => KS.name(id) + (SP.besucht[id] ? 1 : 0)), WELT.map(q => +kenntLand(q))].join(); let P = PLAN.get(name); if (!P) { P = planen(w, h0, wl, art, ids); if (PLAN.size > 60) PLAN.clear(); PLAN.set(name, P); } return P; });
+  const ids = biotopOrte(wl).filter(id => SP.besucht[id] || KARTEN_ORTE[id][2] !== 'geheim'), name = [wl.name, w, h0, KS.U, art, ids.map(id => KS.name(id) + (SP.besucht[id] ? 1 : 0)), WELT.map(q => +kenntLand(q)), laender().length].join(); let P = PLAN.get(name); if (!P) { P = planen(w, h0, wl, art, ids); if (PLAN.size > 60) PLAN.clear(); PLAN.set(name, P); } return P; });
 function planen(w, h0, wl, art, ids) {
   const P = ids.map(id => KARTEN_ORTE[id]), enden = (i) => [Math.min(...P.map(p => p[i])), Math.max(...P.map(p => p[i]))], [x0, x1] = enden(0), [y0, y1] = enden(1), N = nachbarn(wl);
   const SPERR = art === 'frei' ? [[0, 0, 104, 50], [...namenLage(w, wl).sperr]] : []; let h = h0, gut = null;      // unter dem Knopf „Welt“ und dem Namen des Landes bleibt es frei

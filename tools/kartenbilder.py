@@ -1,7 +1,7 @@
 # Kartenbilder: macht die Bögen in grafik/karte/ aus den Karten des Spiels und schreibt die Tabelle BOGEN in js/08r_karte_welt.js. Übersicht: docs/karte.md
 # Aufruf:  python3 tools/kartenbilder.py                 alles neu
 #          python3 tools/kartenbilder.py orte gruenwirr  nur Ortsbilder, wahlweise nur bestimmter Länder (Name des Bogens). Ebenso: zeug, boden
-#          python3 tools/kartenbilder.py pruefen         ändert nichts: Hat jeder Ort ein Bild, passen Tabelle und Dateien zusammen, sind es höchstens 700 KB
+#          python3 tools/kartenbilder.py pruefen         ändert nichts: Hat jeder Ort ein Bild, passen Tabelle und Dateien zusammen, sind es höchstens 950 KB
 #          python3 tools/kartenbilder.py zeigen <ordner> ändert nichts, legt jeden Bogen als PNG mit Namen in den Ordner
 # Ein neuer Ort braucht keine Zeile hier, dann wird die Mitte der Karte genommen. Schöner ist ein Ausschnitt in ORTE.
 import asyncio, base64, json, os, re, sys
@@ -9,7 +9,7 @@ from playwright.async_api import async_playwright
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 WELT_JS, ZIEL = ROOT + '/js/08r_karte_welt.js', ROOT + '/grafik/karte/'
 ARGS = ['--no-sandbox', '--disable-background-networking', '--disable-component-update', '--disable-sync', '--no-first-run', '--allow-file-access-from-files']
-GRENZE = 700 * 1000                                   # Bytes für alle Bögen zusammen
+GRENZE = 950 * 1000                                   # Bytes für alle Bögen zusammen
 GUETE = {'orte': .36, 'zeug': .66, 'boden': .72}
 # Ausschnitt je Ort in Feldern: Mitte x, Mitte y, Breite. Das Bild ist 4 zu 3, auf der Karte sieht man davon den mittleren Kreis
 ORTE = """{
@@ -27,7 +27,7 @@ ORTE = """{
   russheim: [23.5, 5.5, 10], schwefelweg: [17, 13, 11], lavafurt: [18, 14, 13], obsidianfeld: [16.5, 17.5, 11], hammerglut: [22.5, 18, 13], glutpass: [17.5, 21, 12], krater1: [17, 12.5, 14],
   phoenixnest: [8.5, 6, 11], liegeriese: [22, 9, 15], treibwiese: [19, 15, 14], zungengrat: [19.5, 8, 13], wendelstein: [60, 10, 12], zwillingsschacht: [7.5, 15, 10], schneckenmoor: [18, 13, 12],
   quallenbucht: [16, 11, 13], horchbucht: [40, 5, 10], nesthof: [13.5, 5, 10], schonung: [17, 13, 15], stillwasser: [30, 12, 13], mooshang: [20, 4, 11], krater2: [16, 12, 13], krater3: [15, 12, 13],
-  krater4: [13, 9, 13]
+  krater4: [13, 9, 13], sg_platz: [22, 17, 15], pk_heide: [24, 17, 14], pk_schnee: [18, 22, 14], pk_kristall: [22, 17, 14], pk_lagune: [22, 19, 14], pk_wueste: [25, 15, 14], pk_vulkan: [20, 20, 14]
 }"""
 # Böden: Karte und Feldzeichen, aus deren ruhigsten Stellen ein nahtloses Stück gelegt wird. 'spiegel' nimmt ein einziges Stück und spiegelt es, für grobe Muster wie Wolken
 BODEN = """{

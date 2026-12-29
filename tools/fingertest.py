@@ -63,7 +63,7 @@ async def karte(b, melde, bild):
                 if bild: await pg.screenshot(path=ROOT + '/shots/karte_%dx%d%s_%s.png' % (w, h, '' if kreuz else '_ohne', wo))
             # 1. Welt, jedes Land, ein Ort, Aufgaben: nichts verdeckt
             await lage('welt')
-            for land in await pg.evaluate("WELT.map(w => w.name)"):
+            for land in await pg.evaluate("KS.laender().map(w => w.name)"):
                 await pg.evaluate("(l) => { KS.oeffneLand(l); KS.male(); }", land); q = await pg.evaluate(LAGE)
                 if q['L']: schlecht[land] = q['L'][:5]
             await pg.evaluate("KS.oeffneLand(null); KS.male()")
