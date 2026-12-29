@@ -5,12 +5,31 @@
 // ===================================================================
 {
   const tier = (...N) => (typeof WESEN_NAME === 'undefined' ? N[0] : N.find(n => WESEN_NAME[n])) || 'Klappschal';      // die neuen Arten kommen aus js/04d_meerwesen.js
-  // Türen: [Raum, Kasten des Hauses, Tür x, Größe des Raums]. Der Raum hat seine Matte unten in der Mitte
-  const HAUS = [['rasthaus_ub', [14, 11, 19, 15], 16, 'Zur Luft', 15, 11], ['ub_kram', [33, 21, 37, 25], 35, 'Kramladen', 9, 14], ['ub_haus_a', [6, 21, 11, 25], 8, 'Stube A', 12, 10], ['ub_haus_b', [15, 26, 20, 30], 17, 'Stube B', 11, 11], ['ub_haus_c', [42, 24, 47, 28], 44, 'Stube C', 13, 9], ['ub_glocke', [22, 13, 30, 19], 26, 'Große Glocke', 11, 9]];
+  // Die sechs Räume. Tür ist das Feld D oder W des Hauses in der Stadt, die Matte liegt unten in der Mitte. c ist eine Theke, k sind Dinge, gemalt wird in js/08q_stadt_innen.js
+  const RAEUME = [
+    ['rasthaus_ub', 16, 15, 'Zur Luft', [      // eine liegende Amphore, der Hals zeigt nach rechts
+      '|||||||||||||||', '||||k____k|||||', '||k__ccc__k||||', '|kk_______k||||', '|kk_________k||', '|____kk______k|', '|kk__kk______k|', '|kk_________k||', '||________k||||', '||k______||||||', '|||||||m|||||||'],
+      [{ id: 'heil_ub', x: 6, y: 1, look: 'ub_loreley', dir: 0, fn: 'rasthaus', name: 'Loreley' }, { id: 'ub_rh_gast', x: 7, y: 6, wesen: tier('Kräusel', 'Paddel'), dir: 2, text: ['Es hat einen eigenen Stuhl, einen eigenen Löffel und eine eigene Meinung zur Suppe.'] }], { stil: 'rast' }],
+    ['ub_kram', 35, 25, 'Kramladen', [      // eine Turmschnecke: drei Windungen, jede enger
+      '|||||||||', '|||||||||', '|||___|||', '||k___k||', '||k___k||', '||k___k||', '||__k__||', '||k___k||', '|k_____k|', '|k_ccc_k|', '|k_____k|', '|k_____k|', '||_____||', '||||m||||'],
+      [{ id: 'ub_krabbert', x: 4, y: 8, look: 'ub_krabbert', dir: 0, name: 'Krabbert', fn: 'kraemer', laden: ['silbersiegel', 'goldsiegel', 'heiltee', 'kraeutersud', 'starksud', 'klartee', 'weckwurz'], text: 'Siegel, Tee und Sud. Bitte den Bauch einziehen, der Laden ist neun Schritte lang und einen halben breit.', tschuess: 'Komm wieder. Rückwärts geht es am besten hinaus.' }, { id: 'ub_prustel', x: 4, y: 2, wesen: tier('Prustel', 'Glubsch'), dir: 0, fn: 'ubPrustel' }], { stil: 'kram' }],
+    ['ub_haus_a', 8, 25, 'Bente und Silja', [      // ein umgedrehtes Boot
+      '||||||||||||', '||||||||||||', '|||kk_kkk|||', '||kk_____k||', '|kk_______k|', '|___kk_____|', '||__kk____||', '||k______k||', '||||____||||', '||||||m|||||'],
+      [{ id: 'ub_bente', x: 6, y: 4, look: 'ub_bente', dir: 0, name: 'Bente', text: ['Pscht. Ich zähle, wer heute schon da war. Neunzehn Rüdigers.', 'Mama ist mit der Leiter unterwegs. Sie macht das Dunkel gemütlich.'] }, { id: 'ub_ha_w', x: 7, y: 6, wesen: tier('Blubbel', 'Wabbel'), dir: 2, text: ['Es sitzt auf seinem Stuhl und pustet Blasen in die Schale zurück. Eine nach der anderen. Es hat Zeit.'] }]],
+    ['ub_haus_b', 17, 30, 'Onnos Kringel', [      // ein Schneckenhaus: man geht einmal ganz herum
+      '|||||||||||', '||||___||||', '|||_____|||', '||__kkk__||', '|__kk_kk__|', '|__k___k__|', '|__k_____k|', '||__kkkkk||', '||______|||', '||||___||||', '|||||m|||||'],
+      [{ id: 'ub_onno', x: 5, y: 4, look: 'ub_onno', dir: 0, name: 'Onno', text: ['Nachts trage ich die Bank nicht herein. Ich habe es probiert. Sie passt nicht durch die Windung.', 'Setz dich. Der andere Stuhl ist besetzt. Der redet nur nicht viel.'] }, { id: 'ub_hb_w', x: 4, y: 5, wesen: tier('Schlürf', 'Schneckhupf', 'Klappschal'), dir: 3, text: ['Klappschal hat den besseren Stuhl. Das war nie eine Frage.'] }]],
+    ['ub_haus_c', 44, 28, 'Museum Oben', [      // in der Truhe: Dinge von oben, alle falsch beschriftet
+      '|||||||||||||', '|||||||||||||', '|k_k_kkk_k_k|', '|___________|', '|k__k_k_k__k|', '|___________|', '|k__k_k_k__k|', '|_k______k__|', '||||||m||||||'],
+      [{ id: 'ub_kunigunde', x: 6, y: 3, look: 'ub_kunigunde', dir: 0, name: 'Kunigunde', text: ['Oben wohnt ihr GETRENNT? Ihr hier, die Kreaturen da? Und wer weckt euch dann?', 'Alles in diesem Haus ist von oben. Ich habe es selbst beschriftet. Einer muss ja Bescheid wissen.'] }, { id: 'ub_hc_w', x: 10, y: 5, wesen: tier('Zwack'), dir: 0, text: ['Zwack sitzt auf einem Stuhl. Auf dem Schild steht „Stuhl“.', 'Es ist das einzige richtige Schild im ganzen Haus. Zwack hat es selbst geschrieben.'] }]],
+    ['ub_glocke', 26, 19, 'Atemstube', [      // unter der Großen Glocke, in der Mitte steht das Wasser im Boden
+      '|||||||||||', '|||||||||||', '|||||||||||', '||k_____k||', '|k_______k|', '|___kkk___|', '|___kkk___|', '|k_______k|', '||_______||', '|||||m|||||'],
+      [{ id: 'ub_senta', x: 5, y: 4, look: 'ub_senta', dir: 0, name: 'Senta', fn: 'ubSenta' }, { id: 'ub_gl_w', x: 8, y: 7, wesen: tier('Lauschel', 'Tiefenlock'), dir: 2, text: ['Es hat ein Ohr an den Boden gelegt und den Rest auf einen Stuhl.', 'Ab und zu nickt es. Dann ist unten alles in Ordnung.'] }]],
+  ];
   const T = [[24, 0, 'ub_wiese', 30, 22], [23, 0, 'ub_wiese', 30, 22], [25, 0, 'ub_wiese', 30, 22], [0, 18, 'ub_tang', 34, 20], [0, 17, 'ub_tang', 34, 20], [0, 19, 'ub_tang', 34, 20], [38, 37, 'ub_graben', 14, 1], [37, 37, 'ub_graben', 14, 1], [39, 37, 'ub_graben', 14, 1], [41, 16, 'halle_glocken', 11, 19]];
-  for (const [id, [x0, y0, x1, y1], t, titel, w, h] of HAUS) {
-    const m = w >> 1; T.push([t, y1, id, m, h - 2]); const M = [[m, h - 1, 'ub_stadt', t, y1 + 1]];
-    meerKarte(id, { titel, innen: true, trocken: true, musik: 'mittendrin', stil: id === 'rasthaus_ub' ? 'rast' : id === 'ub_kram' ? 'kram' : undefined, tore: M, z: meerKarte.raum(w, h, M), figuren: id === 'rasthaus_ub' ? [{ id: 'heil_ub', x: m, y: 2, look: 'heilerin', dir: 0, fn: 'rasthaus' }] : [] });
+  for (const [id, t, y1, titel, z, figuren, o] of RAEUME) {
+    const m = z[0].length >> 1; T.push([t, y1, id, m, z.length - 2]); meerKarte(id, Object.assign({ titel, innen: true, trocken: true, musik: 'mittendrin', tore: [[m, z.length - 1, 'ub_stadt', t, y1 + 1]], z, figuren }, o));
+    for (const r of z) if (r.length !== z[0].length) throw new Error('Raster ' + id + ' ' + r);
   }
   // ---------- Die Stadt: Ringe um die Große Glocke, vier Straßen hinein, die Ränder sind Gärten ----------
   // Häuser: [x0, y0, x1, y1, Tür x oder 0, Bauart, Farbe, zweite Farbe]. Ohne Raum dahinter klopft man an (UB_KLOPF in js/08q_stadt.js)

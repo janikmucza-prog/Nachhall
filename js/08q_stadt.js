@@ -371,7 +371,7 @@ Object.assign(EREIGNIS, {
   async ubBankRechts() { if (!frei(46, 10) && stand2('ub_bank') === 2) return sag('Der rechte Platz. Onno sagt, der ist für später.'); return sag('Der rechte Platz ist frei. Das Kissen ist noch ganz rund.'); },
   async ubBank() {
     if (stand2('ub_bank') === 2 || F1('ub_bank_wer')) return sag('Der mittlere Platz ist besetzt. Endlich.'); if (stand2('ub_bank') !== 1) return sag('Der mittlere Platz. Auf dem Kissen steht: „Bitte.“');
-    if (!SP.team.length) return sag('Die Mitte ist frei. Aber du hast gerade niemanden dabei.'); const L = SP.team.map(k => wesenName(k)); const i = await wahl(L.concat('Noch nicht'), { x: 142, y: 20, w: 92, zh: 13 }); if (i < 0 || i >= L.length) return;
+    if (!SP.team.length) return sag('Die Mitte ist frei. Aber du hast gerade niemanden dabei.'); const L = SP.team.map(k => wesenName(k)); const i = await wahl(L.concat('Noch nicht'), { x: 142, y: 20, w: 92, zh: 13, merk: 'ubbank' }); if (i < 0 || i >= L.length) return;
     SP.flags.ub_bank_wer = SP.team[i].nr; leute(W.karte, true); ton(72, 0.2, 'triangle', 0.08); await sag(L[i] + ' klettert auf das Kissen, dreht sich einmal und sitzt. Als wäre es nie anders gewesen.'); await sag('Onno schaut geradeaus. Er schaut sehr angestrengt geradeaus.');
   },
 });
@@ -389,6 +389,7 @@ const HEIM = [
   [9, 'fundhafen', 'g:fundhafenθ', 'den Topfdeckel', ['Oma! Das ist Omas Topfdeckel! So hat sie gerufen, wenn das Essen fertig war.', 'Ich gehe jetzt nach Hause. Nur falls doch.']],
 ];
 const heimZahl = () => HEIM.filter((_, i) => F1('ub_heim' + i)).length, heimOffen = () => HEIM.filter((_, i) => !F1('ub_heim' + i));
+{ const alt = istGeber; istGeber = function (ort, id) { return alt(ort, id) || stand2('ub_heim') === 1 && HEIM.some((q, i) => q[1] === ort && q[2] === id && !F1('ub_heim' + i)); }; }      // wer auf seinen Klang wartet, ist zu Hause
 const HEIM_WO = { wurzelheim: 'dem Schuster in Wurzelheim', stelzenried: 'der Netzfrau in Stelzenried', pilzgarten: 'Docht im Pilzgarten', fundhafen: 'dem Netzkind in Fundhafen' }, HEIM_WAS = ['Ladenklingel', 'Regen', 'Pfiff', 'Topfdeckel'];
 const LACH = [
   ['Was erzählst du ihm?', ['Es war einmal ein Ziegelstein.', 'Ein Huhn geht in einen Laden.', 'Rate, wer die Suppe war.'], 0, 'Prustel hört zu. Es gähnt. Ein Eimer sinkt zurück auf den Boden.'],
@@ -421,25 +422,24 @@ Object.assign(EREIGNIS, {
   async ubPrustel() {
     if (stand2('ub_lach') === 2 || F1('ub_lach_ok')) return sag(F1('q_ub_lach') === 2 ? 'Prustel schläft halb. Ein Mundwinkel zuckt noch. Bloß nichts sagen.' : 'Prustel schläft. Leise zu Krabbert gehen, sehr leise.'); if (stand2('ub_lach') !== 1) return sag('Prustel hat ganz dicke Backen und sagt nichts. Es sagt sehr auffällig nichts.');
     await sag('Prustel hält sich mit beiden Flossen den Mund zu. Der Boden wackelt.');
-    for (const [fr, A, gut, satz] of LACH) { await sag(fr); const i = await wahl(A, { x: 62, y: 60, w: 172, zh: 15 }); if (i < 0) return sag('Du lässt es lieber. Prustel atmet vorsichtig aus.'); if (i !== gut) { W.ubLach = 90; for (const t of [72, 76, 79, 84, 88]) { ton(t, 0.07, 'square', 0.07); await pause(4); } await sag('PRRRUST! Prustel wird kugelrund, der Laden macht einen Satz nach oben, und drei Dosen rollen nach links.'); return sag('Das war viel zu lustig. Noch einmal von vorn, und bitte öder.'); } ton(50 - gut * 2, 0.3, 'sine', 0.1); await sag(satz); }
+    for (const [fr, A, gut, satz] of LACH) { await sag(fr); const i = await wahl(A, { x: 62, y: 60, w: 172, zh: 15, merk: 'ublach' }); if (i < 0) return sag('Du lässt es lieber. Prustel atmet vorsichtig aus.'); if (i !== gut) { W.ubLach = 90; for (const t of [72, 76, 79, 84, 88]) { ton(t, 0.07, 'square', 0.07); await pause(4); } await sag('PRRRUST! Prustel wird kugelrund, der Laden macht einen Satz nach oben, und drei Dosen rollen nach links.'); return sag('Das war viel zu lustig. Noch einmal von vorn, und bitte öder.'); } ton(50 - gut * 2, 0.3, 'sine', 0.1); await sag(satz); }
     SP.flags.ub_lach_ok = 1;
   },
   async ubPerle() {
     const n = tag(); if (F1('ub_perle_tag') === n + 1) return sag('Das Kissen ist leer. „Morgen wieder“, steht auf einem Schild. Darunter: „Eine am Tag. Sonst werden sie gewöhnlich.“'); await sag('Auf einem Samtkissen liegt eine Flutperle. Der Preis ist sehr klein geschrieben: 3000 Marken.');
     if (!(await frage('Die Flutperle für 3000 Marken kaufen?'))) return; if (SP.geld < 3000) return rede('Schauen kostet nichts. Kaufen kostet dreitausend.', 'Krabbert'); SP.geld -= 3000; gib('flutperle', 1); SP.flags.ub_perle_tag = n + 1; ton(84, 0.2, 'square', 0.05); await rede('Eine gute Wahl. Es war auch die einzige.', 'Krabbert');
   },
-  async ubLaden(f) { return handel(['silbersiegel', 'goldsiegel', 'heiltee', 'kraeutersud', 'starksud', 'klartee', 'weckwurz'].filter(i => ITEMS[i]), 'Krabbert', stand2('ub_lach') === 2 ? 'Alles steht wieder auf dem Boden. Greif zu, aber ohne Pointe.' : 'Siegel, Tee und Sud. Bitte den Bauch einziehen, der Laden ist neun Schritte lang und einen halben breit.', 'Komm wieder. Rückwärts geht es am besten hinaus.'); },
   async ubSenta() {
     const erst = !fl('ub_senta'); for (const t of senta()) await rede(t, 'Senta'); if (erst) { SP.flags.ub_senta = 1; ton(60, 0.6, 'sine', 0.1); await pause(20); ton(67, 0.8, 'sine', 0.08); await sag('Über euch hebt sich die Glocke eine Handbreit. Senta hält die Luft an, bis sie wieder steht. Dann lächelt sie.'); ruesteFiguren(); }
   },
 });
 function senta() {
   if (!fl('ub_senta')) return ['Komm herein, hier ist Luft. Das ist die Atemstube. Alles, was in der Stadt atmet, atmet von hier.', 'Du hast die Muscheln gehört, nicht? Alles, was einer summt und dann vergisst, wird schwer und sinkt.', 'Hier unten kommt es an. Meistens nachts. Man gewöhnt sich ans Klirren.', 'Und wir passen auf, dass es weiterklingt. Einer muss ja mitsummen.', 'Wenn du weiterwillst: Marianne in der Glockenhalle hat ein Zeichen für dich. Und auf dem Schiff Kopfüber hört seit hundert Jahren ein Lied nicht auf.'];
-  if (fl('ub_fertig')) return [fl('ub_mitgenommen') ? 'Du hast etwas von unten mitgenommen. Gut. Es war ja deins.' : 'Du hast es dagelassen? Dann summe ich es ab und zu mit. Ganz leise.', fl('ende') ? 'Oben ist es auch wieder besser geworden, sagt das Klirren. Es klirrt weniger.' : 'Und wir passen weiter auf, dass es klingt.'];
+  if (fl('ub_fertig')) return ['Du warst ganz unten bei der Alten. Mitgenommen oder dagelassen, beides ist richtig. Ich summe es ab und zu mit.', fl('ende') ? 'Oben ist es auch wieder besser geworden, sagt das Klirren. Es klirrt weniger.' : 'Und wir passen weiter auf, dass es klingt.'];
   if (fl('ende')) return ['Oben ist es auch wieder besser geworden, sagt das Klirren. Es klirrt weniger.', 'Alles, was einer summt und dann vergisst, wird schwer und sinkt. Aber manches holt sich einer wieder ab.'];
   return ['Lange kam keine Luft mehr von unten. Da haben wir geflüstert, um zu sparen.', 'Jetzt atmet er wieder, und keiner hier kann noch leise sein.'];
 }
 HAUSGRUSS.rasthaus_ub = 'Willkommen Zur Luft. Betten, Suppe, Atem, alles da. Früher saß ich auf einem Felsen. Hier sind die Arbeitszeiten besser.';
 
-Object.assign(MITTEN, { HAUS, F, grosseGlocke, kette, hausBild, HEIM, KLOPF, TAG, platz, leute, uhr });
+Object.assign(MITTEN, { HAUS, F, laterne, stand, ton, dreh, kurve, auge, armlampe, polster, blatt, lauf, RAND, stand2, F1, grosseGlocke, kette, hausBild, HEIM, KLOPF, TAG, platz, leute, uhr });
 }

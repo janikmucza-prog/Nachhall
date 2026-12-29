@@ -105,6 +105,7 @@ const BEET = {};                                      // was andere Dateien und 
     tausendtor: ['sand', [39, 26, 3, 'sand', ['melone', 'tomate']], [35, 13, 3, 'sand', ['melone']]],
     russheim: ['asche', [2, 17, 3, 'asche', ['tomate', 'tomate']], [30, 21, 3, 'asche', ['tomate']]],
     hammerglut: ['asche', [4, 25, 2, 'asche', ['tomate', 'bohne']], [13, 27, 3, 'asche', ['tomate']]],
+    ub_stadt: ['kueste', [9, 31, 3, 'kueste', ['salat', 'bohne']]],
   };
   const beetLand = (id) => ORTE[id] ? ORTE[id][0] : '';
   // Alle Plaetze einer Karte: { key, x, y, beet }
@@ -358,7 +359,7 @@ const BEET = {};                                      // was andere Dateien und 
   // Kessel in den Rasthaeusern: wo schon ein Ofen steht, wird der genommen (neu: 0), sonst steht hier ein kleiner Herd mit Topf
   const HERDE = {
     rasthaus_l: [1, 2, 'gruen', 1], rasthaus_b: [1, 2, 'gruen', 1], rasthaus_s: [7, 2, 'moor', 1], rasthaus_t: [7, 2, 'stufen', 1], rasthaus_g: [7, 2, 'stufen', 1], rasthaus_p: [7, 2, 'tief', 1], rasthaus_f: [7, 2, 'kueste', 1],
-    rasthaus_sw: [1, 1, 'heide', 0], rasthaus_gw: [2, 7, 'heide', 0], rasthaus_hh: [7, 1, 'frost', 0], rasthaus_dd: [6, 5, 'frost', 1], rasthaus_sb: [3, 7, 'sand', 1], rasthaus_tt: [10, 7, 'sand', 1], rasthaus_rh: [12, 9, 'asche', 1], rasthaus_hg: [11, 7, 'asche', 1], haus_spieler: [1, 3, 'gruen', 0],
+    rasthaus_sw: [1, 1, 'heide', 0], rasthaus_gw: [2, 7, 'heide', 0], rasthaus_hh: [7, 1, 'frost', 0], rasthaus_dd: [6, 5, 'frost', 1], rasthaus_sb: [3, 7, 'sand', 1], rasthaus_tt: [10, 7, 'sand', 1], rasthaus_rh: [12, 9, 'asche', 1], rasthaus_hg: [11, 7, 'asche', 1], rasthaus_ub: [9, 1, 'kueste', 0], haus_spieler: [1, 3, 'gruen', 0],
   };
   function stelleHerd(id) {
     const h = HERDE[id]; W.herd = h ? h[0] + ',' + h[1] : null; if (!h || !h[3]) return; W.dinge = W.dinge || [];
