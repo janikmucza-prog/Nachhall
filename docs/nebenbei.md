@@ -1,4 +1,4 @@
-# Nebenbei: Angeln, Beete, Revanchen, Eier, Vorstufen, Grabung, Schonung
+# Nebenbei: Angeln, Beete, Revanchen, Eier, Vorstufen, Grabung, Schonung, Park
 
 Alles hier ist freiwillig. Für die Geschichte ist nichts davon nötig.
 
@@ -210,7 +210,7 @@ Eier liegen in `SP.eier.korb`, nie in `SP.team`. `teamPlatz()` zieht sie ab, hö
 
 Schritte bis zum Schlüpfen: häufig 450, mittel 750, Startfamilien 900, selten 1300. Die beiden geschenkten Eier 420 und 600. `eier.nochEtwa(e)` rechnet Gericht und Glutkreatur ein. Vier Zustände ab 0, 25, 60 und 90 Prozent: still, warm, wackelt, klopft.
 
-Ist es so weit, schlüpft es beim nächsten Schritt, aber nie auf dem Wasser und nie auf den drei Karten der Schonung, wo sich gerade jemand anschleicht. Dort wartet es bis zum Torhaus. Danach fragt das Spiel, ob das Kleine einen eigenen Namen bekommt. Der Zeiger steht auf Nein: Wer A weiterdrückt, behält den Artnamen.
+Ist es so weit, schlüpft es beim nächsten Schritt, aber nie auf dem Wasser und nie in den neun Zonen des Parks, wo sich gerade jemand anschleicht. Dort wartet es bis zum Wartplatz. Danach fragt das Spiel, ob das Kleine einen eigenen Namen bekommt. Der Zeiger steht auf Nein: Wer A weiterdrückt, behält den Artnamen.
 
 | Was wärmt | Schritte, die doppelt zählen |
 |---|---|
@@ -303,9 +303,9 @@ Alles in `SP.graben`, wird erst bei Bedarf angelegt, fehlende Felder gelten als 
 Drei große Karten, in denen niemand kämpft. Man lockt mit Beeren, wartet und bindet erst, wenn man willkommen ist. Alles freiwillig, ohne Uhr, ohne Rat der Hüter.
 
 ### Weg und Besuch
-Terrassengärten, unterste Straße nach rechts: Torhaus (`sg_tor`), dahinter `schonung` (Bambuswald), rechts davon `stillwasser` (Moorsee, heißt im Spiel Stillsee, weil Stillwasser schon eine Attacke ist), nördlich `mooshang` (Hang mit Höhlen). Stillsee und Mooshang sind auch direkt verbunden. Der Weg in den Terrassengärten entsteht beim Laden in `05k`, die Karte selbst ist unverändert.
+Terrassengärten, unterste Straße nach rechts: Torhaus (`sg_tor`), dahinter der Wartplatz (`sg_platz`, siehe „Der Park“), an seinem Nordtor `schonung` (Bambuswald), rechts davon `stillwasser` (Moorsee, heißt im Spiel Stillsee, weil Stillwasser schon eine Attacke ist), nördlich `mooshang` (Hang mit Höhlen). Stillsee und Mooshang sind auch direkt verbunden. Der Weg in den Terrassengärten entsteht beim Laden in `05k`, die Karte selbst ist unverändert.
 
-Beim Wart Schlich kostet ein Besuch 300 Marken: 7 Gastsiegel und 6 Beeren im Korb. Beides gilt nur hier. Wer weniger hat, bekommt den kleinen Besuch umsonst: 3 Siegel, 3 Rubibeeren. Der Besuch endet, wenn man zu den Terrassen hinausgeht, wegfliegt oder ihn bei Schlich beendet. Im Torhaus und auf den drei Karten läuft er weiter, auch über Speichern und Laden. Wer mit übrigen Siegeln durch die Haustür geht oder wegfliegt (Menü oder Karte), wird vorher gefragt. Eigene Beeren, die noch auf einem Stein liegen, wandern am Ende zurück in den Beutel. Ist das letzte Siegel weg, darf man bleiben und schauen. Der Begleiter wartet am Tor, geschwommen und gerufen wird hier nicht, Felsen bleiben liegen.
+Beim Wart Schlich kostet ein Besuch 300 Marken: 7 Gastsiegel und 6 Beeren im Korb. Beides gilt nur hier. Wer weniger hat, bekommt den kleinen Besuch umsonst: 3 Siegel, 3 Rubibeeren. Der Besuch endet, wenn man zu den Terrassen hinausgeht, wegfliegt oder ihn bei Schlich beendet. Im Torhaus, auf dem Wartplatz, im Heuhaus und in allen neun Zonen läuft er weiter, auch über Speichern und Laden. Wer mit übrigen Siegeln durch die Haustür geht oder wegfliegt (Menü oder Karte), wird vorher gefragt. Eigene Beeren, die noch auf einem Stein liegen, wandern am Ende zurück in den Beutel. Ist das letzte Siegel weg, darf man bleiben und schauen. Der Begleiter wartet am Tor, geschwommen und gerufen wird hier nicht, Felsen bleiben liegen.
 
 ### Locken
 A vor einem Lockstein (Zeichen `q`, Tat `sgStelle`): Beere wählen, aus dem Korb oder dem eigenen Beutel. Drei Schritte weg und still sein. Dann raschelt es im hohen Gras oder kräuselt sich das Wasser, und ein Gast geht zum Stein.
@@ -370,7 +370,55 @@ Zu jeder Beere kommt bei Tag und bei Nacht auf jeder Karte jemand. Einzige Ausna
 Das Wartbuch (Bücher im Menü, Pult im Torhaus, Schlich) füllt sich mit allem, was man herausgefunden hat. Die Klappe im Ansitz und das Ohr am Hang verraten je Besuch eine Lieblingsbeere. Acht kleine Ziele zählen von allein mit, den Lohn gibt es bei Schlich: Ruhig, Hand, Wind, Steg, Hall, Nacht, Sechs, Frei. Nach vier Zielen die Filzsohlen (rennen ist so leise wie gehen), nach acht das Falterglas (draußen öffnen, nur zum Freuen).
 
 ### Spielstand
-`SP.schonung = { besuch: { siegel, korb, da } oder null, liegt: [[Karte, x, y, Sorte, 1 wenn aus dem eigenen Beutel]], buch: { Art: { n, b, lieb, hand, freund, gebunden } }, ziele, lohn, hinweis, tipp, gruss, geduld, besuche, zuletzt }`, dazu `SP.flags.sg_gast` nur während eines Besuchs. Alles fehlt in alten Ständen und wird beim ersten Gebrauch ergänzt (`stand`). Gäste selbst stehen nur in `W.sg`, sie werden nicht gespeichert.
+`SP.schonung = { besuch: { siegel, korb, da } oder null, liegt: [[Karte, x, y, Sorte, 1 wenn aus dem eigenen Beutel]], buch: { Art: { n, b, lieb, hand, freund, gebunden } }, ziele, lohn, hinweis, tipp, gruss, geduld, besuche, zuletzt, pech: { Zone: Zähler }, zielePk, kniff: { Zone: 1 }, schlief }`, dazu `SP.flags.sg_gast` nur während eines Besuchs. Alles fehlt in alten Ständen und wird beim ersten Gebrauch ergänzt (`stand`). Gäste selbst stehen nur in `W.sg`, sie werden nicht gespeichert.
 
 ### Prüfen
 `python3 tools/schnelltest.py SG` spielt einen ganzen Besuch mit Tasten: anmelden, locken, warten, binden, erschrecken, laden, Steg, Hall, hinausgehen, kleiner Besuch, Hand, Lohn, Wartbuch.
+
+## Der Park (`js/08p_begegnung.js`, `js/08p_park_*.js`, Karten in `js/05k_schonung.js` und `js/05l_park_*.js`)
+Der Wartplatz (`sg_platz`) liegt hinter dem Torhaus, von ihm gehen neun Wege in neun Zonen. Drei davon sind die alten Karten. Schlich steht auf dem Platz, dort beginnt und endet ein Besuch auch. Alle Zonen stehen in `schonung.ZONEN`.
+
+| Zone | Offen nach | Neu nur hier | Ziel |
+|---|---|---|---|
+| Schonung, Stillsee, Mooshang | sofort | Pfiffel, Döser, Hügling | die alten acht |
+| Kornmeer `pk_heide` | Strohweiler | Ährwin | Furche |
+| Spurenhang `pk_schnee` | Daunendorf | Stapfel | Spur |
+| Glimmgang `pk_kristall` | Pilzgarten | Dimmel | Licht |
+| Riffgarten `pk_lagune` | Fundhafen | Rüschel | Geleit |
+| Lugsand `pk_wueste` | Siebenbrunn | Lugaus | Lauer |
+| Glutgarten `pk_vulkan` | Russheim | Öfchen | Glut |
+
+Ein Tor hängt nur an `warIn(Dorf)` (`LANDTOR` in `js/08p_park_platz.js`), nie an der Geschichte. Die Flaggen `pk_auf_*` werden bei jedem Kartenwechsel neu gesetzt. `pk_stueck_*` steht für die Szene, in der Schlich etwas von einem behält und auf einen der neun Sockel legt.
+
+### Die Begegnung
+In `k.wiese` (hohes Gras, je Karte eine Liste von Feldern) kommt im Schnitt nach `grundrate` Schritten jemand hervor, nie sofort und spätestens nach 22 Schritten. Wer rennt, sieht nur noch jemanden verschwinden, außer mit Filzsohlen. Neben einem Gast an der Lockstelle raschelt nichts. Ohne Besuch kommt niemand, gekämpft wird nirgends.
+
+Fünf Runden lang zeigt das Wesen eine Regung, in der Blase über dem Kopf und als Satz. Man antwortet mit Stillhalten, Beere, Siegel oder Weitergehen (Tabelle `REGUNG`).
+
+| Regung | Still | passende Beere | liebste Beere | Siegel |
+|---|---|---|---|---|
+| spitzt die Ohren | 1,2 | 0,5 | 1 | ein Korn weniger |
+| schnuppert | 0,5 | 1,5 | 2,5 | wie der Halm |
+| Fuß in der Luft | 0,8 | zuckt | zuckt | zuckt |
+| kommt näher | 0,8 | 1 | 1,5 | ein Korn mehr |
+| gähnt | 0,8 | 0,8 | 1,5 | fast ein Korn mehr |
+
+Ein Zucken kostet ein Korn, beim zweiten ist es weg. Ein voller Halm gelingt immer. Wer den Kniff der Zone kennt, beginnt mit zwei bis drei Körnern, und nur dann kommt die neue Art: jedes Mal eher, beim zwölften Mal sicher (`pech`).
+
+| Karte | Kniff |
+|---|---|
+| Schonung | bei Wind durchs Gras gehen |
+| Stillsee | im Schilf stehen, bis alle drei Stimmen wieder singen |
+| Mooshang | zum ersten Rascheln gehen, das zweite ist nur das Echo |
+
+### Eine Zone bauen
+Die Schnittstelle steht am Kopf von `js/08p_begegnung.js`: `schonung.zone(kennung, { herein, takt, schritt, laut, unter, ueber, grundrate, fund, neu, urWort, bank, spur, kniff })` und `await schonung.begegne({ ... })`. Karten und Arten meldet `parkKarten(karten, arten)` an (`js/05k_schonung.js`), dort steht auch `wiese`. Eine weitere Art ist eine Zeile mehr in der Liste der Karte, mehr braucht es nicht: Wartbuch, Zähler und Gewichte rechnen mit der Länge.
+
+### Heuhaus
+Waltraud heilt. Während eines Besuchs schläft man bis zum Abend oder bis zum Morgen, höchstens alle zwanzig Minuten nach der Uhr der Beete (`schlief`). Die Beete schlafen mit, der Rastplatz (`SP.rast`) bleibt, wo er war.
+
+### Wartbuch und Lohn
+Zehn Seiten: neun Zonen und die Ziele. Geschlossene Zonen sind leeres Papier. Zu den acht alten Zielen kommen sieben (`schonung.ZIELE_PK`), Sohlen und Glas hängen weiter nur an den alten. Alle fünfzehn: Der Einlass kostet nie wieder etwas, und an der Bank auf dem Platz hängt ein Schild mit dem eigenen Namen.
+
+### Prüfen
+`PK` geht durch alle elf Tore und prüft Stücke, Schlaf, alte Stände und Lohn. `PB` prüft jede Regung mit jeder Antwort und die drei Kniffe. `PL`, `PC`, `PD` und `PN` gehören den neuen Zonen und Arten.

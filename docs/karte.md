@@ -66,7 +66,7 @@ Solange die Karte offen ist, trägt `body` die Klasse `karteoffen`, `KS.offen` i
    | `dazu` | Stimmung: `nebel`, `glimmen`, `glut`, `stufen` |
 
    Fehlt der Eintrag, ist das Land schlicht grün. Ein Fehler ist das im Spiel nie, `X` meldet es.
-5. **Bilder:** Für jeden neuen Ort einen Ausschnitt in `ORTE` in `tools/kartenbilder.py` eintragen (Mitte x, Mitte y, Breite in Feldern), neue Bäume und Böden dort ebenso. Dann `python3 tools/kartenbilder.py orte <datei>`, für neue Bäume und Böden `zeug` und `boden`. Es schreibt die Bögen und die Tabelle `BOGEN` selbst. `python3 tools/kartenbilder.py pruefen` sagt, was fehlt. Alle Bögen zusammen höchstens 700 KB.
+5. **Bilder:** Für jeden neuen Ort einen Ausschnitt in `ORTE` in `tools/kartenbilder.py` eintragen (Mitte x, Mitte y, Breite in Feldern), neue Bäume und Böden dort ebenso. Dann `python3 tools/kartenbilder.py orte <datei>`, für neue Bäume und Böden `zeug` und `boden`. Es schreibt die Bögen und die Tabelle `BOGEN` selbst. `python3 tools/kartenbilder.py pruefen` sagt, was fehlt. Alle Bögen zusammen höchstens 950 KB.
 6. **Verschlossenes:** `WEG_TOR`, `WEG_STEGE`, `WEG_RIEGEL`, siehe unten.
 7. **Prüfen:** `python3 tools/schnelltest.py X MA`, danach `python3 tools/fingertest.py --karte`, und das Land in allen vier Aufteilungen ansehen.
 
@@ -83,6 +83,7 @@ KARTEN_WEGE.push(['terrassen', 'sg_platz'], ['sg_platz', 'schonung'] /* und jede
 
 - `schonung`, `stillwasser` und `mooshang` wechseln vom Stufenland in den Park: ihre alten Zeilen in `KARTEN_ORTE` und ihre Linien in `KARTEN_WEGE` ersetzen, nicht doppelt eintragen.
 - `LAND.Park`: `datei: 'park'`, `g: 'gruen'`, Bäume aus Grünwirr und Stufenland gemischt, `nass: 'wasser'`, `see: .66`. Zur Probe eingesetzt lag er mit `h: [.60, .27]`, `q: [.70, .28]`, `r: .1` gut zwischen Frostkamm und Stufenland.
+- `verborgen: () => true` in der Zeile von `WELT` lässt ein Land ganz weg, auch in der Liste und an den Schildern. Der Park ist verborgen, solange man weder Torhaus noch Platz kennt. Gezählt und gemalt werden nur `KS.laender()`.
 - `python3 tools/kartenbilder.py orte park stufenland`, denn auch der Bogen des Stufenlands verliert drei Bilder.
 
 ### Beispiel: Unterblau (Fassung 28)
