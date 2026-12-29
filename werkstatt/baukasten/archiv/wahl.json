@@ -1,0 +1,187 @@
+{
+ "a_regal1": {
+  "datei": "roh/a_regal1_1.png",
+  "farben": 40,
+  "loch": false,
+  "ab": 25,
+  "ziel": [
+   72,
+   124
+  ]
+ },
+ "a_regal2": {
+  "datei": "roh/a_regal2_2.png",
+  "farben": 40,
+  "loch": false,
+  "ab": 25,
+  "ziel": [
+   72,
+   124
+  ]
+ },
+ "a_regal3": {
+  "datei": "roh/a_regal3_2.png",
+  "farben": 40,
+  "loch": false,
+  "ab": 25,
+  "ziel": [
+   72,
+   120
+  ]
+ },
+ "a_regal4": {
+  "datei": "roh/a_regal4_1.png",
+  "farben": 40,
+  "loch": false,
+  "ab": 25,
+  "ziel": [
+   76,
+   130
+  ]
+ },
+ "a_lang": {
+  "datei": "roh/a_lang_1.png",
+  "farben": 40,
+  "loch": false,
+  "ab": 25,
+  "ziel": [
+   134,
+   84
+  ]
+ },
+ "a_lang2": {
+  "datei": "roh/a_lang2_1.png",
+  "farben": 40,
+  "loch": false,
+  "ab": 25,
+  "ziel": [
+   134,
+   84
+  ]
+ },
+ "a_pult": {
+  "datei": "roh/a_pult_1.png",
+  "farben": 40,
+  "loch": false,
+  "ab": 25,
+  "ziel": [
+   64,
+   68
+  ]
+ },
+ "a_zettel": {
+  "datei": "roh/a_zettel_1.png",
+  "farben": 40,
+  "loch": false,
+  "ab": 25,
+  "ziel": [
+   68,
+   76
+  ]
+ },
+ "a_laterne": {
+  "datei": "roh/a_laterne_1.png",
+  "farben": 40,
+  "loch": false,
+  "ab": 25,
+  "ziel": [
+   26,
+   62
+  ]
+ },
+ "a_bank": {
+  "datei": "roh/a_bank_1.png",
+  "farben": 40,
+  "loch": false,
+  "ab": 25,
+  "ziel": [
+   58,
+   36
+  ]
+ },
+ "a_papier": {
+  "datei": "roh/a_papier_3.png",
+  "farben": 40,
+  "loch": false,
+  "ab": 25,
+  "ziel": [
+   46,
+   38
+  ]
+ },
+ "a_stapel": {
+  "datei": "roh/a_stapel_1.png",
+  "farben": 40,
+  "loch": false,
+  "ab": 25,
+  "ziel": [
+   40,
+   48
+  ]
+ },
+ "a_glaeser": {
+  "datei": "roh/a_glaeser_3.png",
+  "farben": 40,
+  "loch": false,
+  "ab": 25,
+  "ziel": [
+   50,
+   34
+  ],
+  "ton": [
+   0.84,
+   0.86,
+   0.86
+  ]
+ },
+ "a_leiter": {
+  "datei": "roh/a_leiter_2.png",
+  "farben": 40,
+  "loch": true,
+  "ab": 25,
+  "ziel": [
+   44,
+   120
+  ]
+ },
+ "a_laut": {
+  "datei": "roh/a_laut_1.png",
+  "farben": 40,
+  "loch": false,
+  "ab": 25,
+  "ziel": [
+   70,
+   64
+  ]
+ },
+ "a_glocke": {
+  "datei": "roh/a_glocke_2.png",
+  "farben": 40,
+  "loch": false,
+  "ab": 25,
+  "ziel": [
+   56,
+   68
+  ]
+ },
+ "a_tisch": {
+  "datei": "roh/a_tisch_2.png",
+  "farben": 40,
+  "loch": true,
+  "ab": 25,
+  "ziel": [
+   84,
+   58
+  ]
+ },
+ "a_schild": {
+  "datei": "roh/a_schild_3.png",
+  "farben": 40,
+  "loch": false,
+  "ab": 25,
+  "ziel": [
+   34,
+   42
+  ]
+ }
+}

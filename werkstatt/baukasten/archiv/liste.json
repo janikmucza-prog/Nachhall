@@ -1,0 +1,200 @@
+[
+ {
+  "name": "a_regal1",
+  "datei": "a_regal1.png",
+  "gross": "gross/a_regal1.png",
+  "breite": 60,
+  "hoehe": 124,
+  "fuss": [
+   30,
+   123
+  ]
+ },
+ {
+  "name": "a_regal2",
+  "datei": "a_regal2.png",
+  "gross": "gross/a_regal2.png",
+  "breite": 63,
+  "hoehe": 124,
+  "fuss": [
+   31,
+   123
+  ]
+ },
+ {
+  "name": "a_regal3",
+  "datei": "a_regal3.png",
+  "gross": "gross/a_regal3.png",
+  "breite": 69,
+  "hoehe": 120,
+  "fuss": [
+   34,
+   119
+  ]
+ },
+ {
+  "name": "a_regal4",
+  "datei": "a_regal4.png",
+  "gross": "gross/a_regal4.png",
+  "breite": 64,
+  "hoehe": 130,
+  "fuss": [
+   32,
+   129
+  ]
+ },
+ {
+  "name": "a_lang",
+  "datei": "a_lang.png",
+  "gross": "gross/a_lang.png",
+  "breite": 126,
+  "hoehe": 84,
+  "fuss": [
+   63,
+   83
+  ]
+ },
+ {
+  "name": "a_lang2",
+  "datei": "a_lang2.png",
+  "gross": "gross/a_lang2.png",
+  "breite": 134,
+  "hoehe": 78,
+  "fuss": [
+   67,
+   77
+  ]
+ },
+ {
+  "name": "a_pult",
+  "datei": "a_pult.png",
+  "gross": "gross/a_pult.png",
+  "breite": 56,
+  "hoehe": 68,
+  "fuss": [
+   28,
+   67
+  ]
+ },
+ {
+  "name": "a_zettel",
+  "datei": "a_zettel.png",
+  "gross": "gross/a_zettel.png",
+  "breite": 50,
+  "hoehe": 76,
+  "fuss": [
+   25,
+   75
+  ]
+ },
+ {
+  "name": "a_laterne",
+  "datei": "a_laterne.png",
+  "gross": "gross/a_laterne.png",
+  "breite": 18,
+  "hoehe": 62,
+  "fuss": [
+   9,
+   61
+  ]
+ },
+ {
+  "name": "a_bank",
+  "datei": "a_bank.png",
+  "gross": "gross/a_bank.png",
+  "breite": 42,
+  "hoehe": 36,
+  "fuss": [
+   21,
+   35
+  ]
+ },
+ {
+  "name": "a_papier",
+  "datei": "a_papier.png",
+  "gross": "gross/a_papier.png",
+  "breite": 46,
+  "hoehe": 35,
+  "fuss": [
+   23,
+   34
+  ]
+ },
+ {
+  "name": "a_stapel",
+  "datei": "a_stapel.png",
+  "gross": "gross/a_stapel.png",
+  "breite": 25,
+  "hoehe": 48,
+  "fuss": [
+   12,
+   47
+  ]
+ },
+ {
+  "name": "a_leiter",
+  "datei": "a_leiter.png",
+  "gross": "gross/a_leiter.png",
+  "breite": 32,
+  "hoehe": 120,
+  "fuss": [
+   16,
+   119
+  ]
+ },
+ {
+  "name": "a_laut",
+  "datei": "a_laut.png",
+  "gross": "gross/a_laut.png",
+  "breite": 70,
+  "hoehe": 60,
+  "fuss": [
+   35,
+   59
+  ]
+ },
+ {
+  "name": "a_glocke",
+  "datei": "a_glocke.png",
+  "gross": "gross/a_glocke.png",
+  "breite": 55,
+  "hoehe": 68,
+  "fuss": [
+   27,
+   67
+  ]
+ },
+ {
+  "name": "a_schild",
+  "datei": "a_schild.png",
+  "gross": "gross/a_schild.png",
+  "breite": 24,
+  "hoehe": 42,
+  "fuss": [
+   12,
+   41
+  ]
+ },
+ {
+  "name": "a_glaeser",
+  "datei": "a_glaeser.png",
+  "gross": "gross/a_glaeser.png",
+  "breite": 50,
+  "hoehe": 23,
+  "fuss": [
+   25,
+   22
+  ]
+ },
+ {
+  "name": "a_tisch",
+  "datei": "a_tisch.png",
+  "gross": "gross/a_tisch.png",
+  "breite": 72,
+  "hoehe": 58,
+  "fuss": [
+   36,
+   57
+  ]
+ }
+]

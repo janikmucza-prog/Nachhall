@@ -1,0 +1,229 @@
+{
+ "arten": {
+  "ding": {
+   "vorlage": [
+    "stil"
+   ],
+   "vor": "The picture only shows the art style of a video game: detailed pixel art, thin dark outline, soft shading with light from the upper left. Do not copy its content. In this art style draw one single object: ",
+   "nach": " Plain pure white background, no shadow, no text, no letters."
+  }
+ },
+ "stuecke": {
+  "a_regal1": {
+   "art": "ding",
+   "malen": [
+    448,
+    832
+   ],
+   "ziel": [
+    72,
+    124
+   ],
+   "text": "one tall old library bookshelf with a carved top, five shelves tightly filled with books of many sizes and muted colors, some books lying flat, dark wood. Old warm dark wood, plum purple shadows, brass details. Straight front view, flat bottom, no letters."
+  },
+  "a_regal2": {
+   "art": "ding",
+   "malen": [
+    448,
+    832
+   ],
+   "ziel": [
+    72,
+    124
+   ],
+   "text": "one tall old library shelf with four shelves full of round glass jars with cork lids, in every jar a softly glowing little light in pale blue, green or yellow, a few books between them, dark wood. Old warm dark wood, plum purple shadows, brass details. Straight front view, flat bottom, no letters."
+  },
+  "a_regal3": {
+   "art": "ding",
+   "malen": [
+    512,
+    832
+   ],
+   "ziel": [
+    72,
+    120
+   ],
+   "text": "one tall old archive cabinet with many small square drawers with brass handles, two drawers half open with paper sheets sticking out, dark wood. Old warm dark wood, plum purple shadows, brass details. Straight front view, flat bottom, no letters."
+  },
+  "a_regal4": {
+   "art": "ding",
+   "malen": [
+    448,
+    832
+   ],
+   "ziel": [
+    76,
+    130
+   ],
+   "text": "one tall old crooked library bookshelf leaning slightly, overfilled with books, paper rolls and scrolls, stacks of books on top nearly touching the ceiling, dark wood. Old warm dark wood, plum purple shadows, brass details. Straight front view, flat bottom, no letters."
+  },
+  "a_lang": {
+   "art": "ding",
+   "malen": [
+    832,
+    512
+   ],
+   "ziel": [
+    134,
+    84
+   ],
+   "text": "one long low library shelf, two shelves high, filled with books, paper rolls, small boxes and a few glowing glass jars, a green cloth and a small brass bell on its top. Old warm dark wood, plum purple shadows, brass details. Straight front view, flat bottom, no letters."
+  },
+  "a_lang2": {
+   "art": "ding",
+   "malen": [
+    832,
+    512
+   ],
+   "ziel": [
+    134,
+    84
+   ],
+   "text": "one long low library shelf, two shelves high, completely filled with colorful old books, a sleeping hat, a snow globe and a stack of books on its top. Old warm dark wood, plum purple shadows, brass details. Straight front view, flat bottom, no letters."
+  },
+  "a_pult": {
+   "art": "ding",
+   "malen": [
+    768,
+    832
+   ],
+   "ziel": [
+    64,
+    68
+   ],
+   "text": "a carved wooden reading lectern with one very big open old book with empty pages, a bookmark ribbon, a small candle glowing at the side. Old warm dark wood, plum purple shadows, brass details. Straight front view, flat bottom, no letters."
+  },
+  "a_zettel": {
+   "art": "ding",
+   "malen": [
+    704,
+    832
+   ],
+   "ziel": [
+    68,
+    76
+   ],
+   "text": "a small wooden card file cabinet with twelve tiny drawers, one long drawer pulled out full of paper cards, a feather pen in an inkwell on top. Old warm dark wood, plum purple shadows, brass details. Straight front view, flat bottom, no letters."
+  },
+  "a_laterne": {
+   "art": "ding",
+   "malen": [
+    448,
+    832
+   ],
+   "ziel": [
+    26,
+    62
+   ],
+   "text": "a slender standing brass floor lamp with a round frosted glass globe glowing warm yellow. Old warm dark wood, plum purple shadows, brass details. Straight front view, flat bottom, no letters."
+  },
+  "a_bank": {
+   "art": "ding",
+   "malen": [
+    832,
+    512
+   ],
+   "ziel": [
+    58,
+    36
+   ],
+   "text": "a small reading bench with a thick plum colored velvet cushion. Old warm dark wood, plum purple shadows, brass details. Straight front view, flat bottom, no letters."
+  },
+  "a_papier": {
+   "art": "ding",
+   "malen": [
+    704,
+    576
+   ],
+   "ziel": [
+    46,
+    38
+   ],
+   "text": "one big messy heap of many loose cream paper sheets and crumpled paper balls, some sheets stand upright. Only paper, nothing else, no grass, no box. Straight front view, no letters."
+  },
+  "a_stapel": {
+   "art": "ding",
+   "malen": [
+    704,
+    832
+   ],
+   "ziel": [
+    40,
+    48
+   ],
+   "text": "a crooked tower of eight thick old books in muted colors with a cup on top. Old warm dark wood, plum purple shadows, brass details. Straight front view, flat bottom, no letters."
+  },
+  "a_glaeser": {
+   "art": "ding",
+   "malen": [
+    832,
+    576
+   ],
+   "ziel": [
+    50,
+    34
+   ],
+   "text": "three separate round glass jars with cork lids standing next to each other, inside the first a small soft blue glowing light, inside the second a small green glowing light, inside the third a small warm yellow glowing light. Nothing under them, no shelf, no table. Straight front view."
+  },
+  "a_leiter": {
+   "art": "ding",
+   "malen": [
+    448,
+    832
+   ],
+   "ziel": [
+    44,
+    120
+   ],
+   "text": "a tall narrow wooden library ladder with small brass wheels and three books lying on its steps. Old warm dark wood, plum purple shadows, brass details. Straight front view, flat bottom, no letters."
+  },
+  "a_laut": {
+   "art": "ding",
+   "malen": [
+    832,
+    768
+   ],
+   "ziel": [
+    70,
+    64
+   ],
+   "text": "a heavy wooden chest wrapped with thick ropes and brass locks and big soft pillows tied around it, a brass horn sticks out at the side, it shakes a little. Old warm dark wood, plum purple shadows, brass details. Straight front view, flat bottom, no letters."
+  },
+  "a_glocke": {
+   "art": "ding",
+   "malen": [
+    640,
+    832
+   ],
+   "ziel": [
+    56,
+    68
+   ],
+   "text": "a big bronze bell standing on the ground, wrapped in a thick knitted wool scarf so that it stays quiet. Old warm dark wood, plum purple shadows, brass details. Straight front view, flat bottom, no letters."
+  },
+  "a_tisch": {
+   "art": "ding",
+   "malen": [
+    832,
+    576
+   ],
+   "ziel": [
+    84,
+    58
+   ],
+   "text": "a wooden sorting table with neat paper piles, a small brass scale with a tiny glowing jar on one side and a feather on the other side, a green desk lamp. Old warm dark wood, plum purple shadows, brass details. Straight front view, flat bottom, no letters."
+  },
+  "a_schild": {
+   "art": "ding",
+   "malen": [
+    576,
+    704
+   ],
+   "ziel": [
+    34,
+    42
+   ],
+   "text": "a small standing wooden notice board on one post with one empty cream paper pinned on it, a brass bell on top. Old warm dark wood. Straight front view, no letters."
+  }
+ }
+}
