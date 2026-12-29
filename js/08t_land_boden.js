@@ -93,7 +93,7 @@ function wasser(G, d, ph) {
   }
 }
 // ---------- 4. Was auf dem Boden liegt ----------
-function stempel(X, b, x, unten, spiegeln) { x = Math.round(x); if (!spiegeln) X.drawImage(b, x - (b.width >> 1), unten - b.height); else { X.save(); X.translate(x, 0); X.scale(-1, 1); X.drawImage(b, -(b.width >> 1), unten - b.height); X.restore(); } }
+function stempel(X, b, x, unten, spiegeln) { if (!b) return; x = Math.round(x); if (!spiegeln) X.drawImage(b, x - (b.width >> 1), unten - b.height); else { X.save(); X.translate(x, 0); X.scale(-1, 1); X.drawImage(b, -(b.width >> 1), unten - b.height); X.restore(); } }
 // Der Umriss des Hauses fällt schräg nach rechts hinten auf den Boden, direkt am Fuß liegt noch einmal ein dunkler Saum
 function hausSchatten(X, haeuser, B, H) {
   const [m, M] = neu(Math.ceil(B / 4), Math.ceil(H / 4)), [n, N] = neu(B, H); M.imageSmoothingEnabled = true; M.scale(0.25, 0.25);      // der lange Schatten wird klein gemalt und groß aufgelegt, das macht ihn weich
@@ -119,9 +119,9 @@ function absaetze(X, k, L) {
     if (k.z[y][x] !== 'L') continue; const ox = x * K2, oy = y * K2, links = imFeld(k, x - 1, y) === 'L', rechts = imFeld(k, x + 1, y) === 'L';
     for (let i = 0; i < K2; i++) {
       const rand = Math.min(links ? 9 : i, rechts ? 9 : 31 - i), rund = rand < 8 ? Math.round(8 - Math.sqrt(64 - (8 - rand) * (8 - rand))) : 0, oben = 7 + rund + Math.round(fleck((ox + i) * 3, oy) * 5), unten = 27 - rund - Math.round(fleck((ox + i) * 4, oy + 50) * 3); if (unten - oben < 3) continue;
-      X.drawImage(E, (ox + i) % 192, (oy + oben) % 150, 1, unten - oben, ox + i, oy + oben, 1, unten - oben);
+      X.drawImage(E, (ox + i) % E.width, (oy + oben) % (E.height - 24), 1, unten - oben, ox + i, oy + oben, 1, unten - oben);
       for (const [a, b, f] of [[oben, unten, 0.18], [oben + 4, oben + 7, 0.3], [unten - 7, unten, 0.22], [unten - 3, unten, 0.3]]) { X.fillStyle = 'rgba(36,18,10,' + f + ')'; X.fillRect(ox + i, oy + a, 1, b - a); }
-      X.fillStyle = 'rgba(14,36,22,0.3)'; X.fillRect(ox + i, oy + unten, 1, 5); X.drawImage(A, (ox + i) % 192, (oy + oben) % 180, 1, 6, ox + i, oy + oben - 3, 1, 5 + ((zahl(ox + i >> 1, y, 5) * 4) | 0)); X.fillStyle = 'rgba(190,240,120,0.35)'; X.fillRect(ox + i, oy + oben - 3, 1, 1);
+      X.fillStyle = 'rgba(14,36,22,0.3)'; X.fillRect(ox + i, oy + unten, 1, 5); X.drawImage(A, (ox + i) % A.width, (oy + oben) % (A.height - 6), 1, 6, ox + i, oy + oben - 3, 1, 5 + ((zahl(ox + i >> 1, y, 5) * 4) | 0)); X.fillStyle = 'rgba(190,240,120,0.35)'; X.fillRect(ox + i, oy + oben - 3, 1, 1);
     }
     for (let i = 0; i < 3; i++) stempel(X, L.bild[L.halme[(x + i) % L.halme.length]], ox + 4 + i * 11, oy + 14, i % 2);
   }
@@ -154,7 +154,7 @@ function kronenBoden(k, L, haeuser) {
 }
 // ---------- Alles zusammen ----------
 LANDBILD.boden = (k, L, haeuser) => {
-  if ((L.kronen || []).includes(k.id)) return kronenBoden(k, L, haeuser);
+  if (L.kronen.includes(k.id)) return kronenBoden(k, L, haeuser);
   const kaesten = hausKaesten(k); k.ohneBaum = new Set();      // wie in bodenBild: Wo ein Baum einem Haus weicht, wächst Wiese
   if (kaesten.length) for (let y = 0; y < k.h; y++) for (let x = 0; x < k.w; x++) if (k.z[y][x] === '#') { let t = 0; while (t < 2 && (y - 1 - t < 0 || k.z[y - 1 - t][x] === '#')) t++; if (baumTrifftHaus(x, y, t, kaesten)) k.ohneBaum.add(y * k.w + x); }
   const G = grundriss(k, feldLeser(k)); trampeln(G, haeuser); const bilder = bodenFarben(G, L), [auf, X] = neu(G.B, G.H);
