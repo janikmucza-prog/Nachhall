@@ -1,4 +1,4 @@
-# Nebenbei: Angeln, Beete, Revanchen, Eier, Vorstufen, Grabung, Schonung
+# Nebenbei: Angeln, Beete, Revanchen, Eier, Vorstufen, Grabung, Schonung, Park
 
 Alles hier ist freiwillig. Für die Geschichte ist nichts davon nötig.
 
@@ -210,7 +210,7 @@ Eier liegen in `SP.eier.korb`, nie in `SP.team`. `teamPlatz()` zieht sie ab, hö
 
 Schritte bis zum Schlüpfen: häufig 450, mittel 750, Startfamilien 900, selten 1300. Die beiden geschenkten Eier 420 und 600. `eier.nochEtwa(e)` rechnet Gericht und Glutkreatur ein. Vier Zustände ab 0, 25, 60 und 90 Prozent: still, warm, wackelt, klopft.
 
-Ist es so weit, schlüpft es beim nächsten Schritt, aber nie auf dem Wasser und nie auf den drei Karten der Schonung, wo sich gerade jemand anschleicht. Dort wartet es bis zum Torhaus. Danach fragt das Spiel, ob das Kleine einen eigenen Namen bekommt. Der Zeiger steht auf Nein: Wer A weiterdrückt, behält den Artnamen.
+Ist es so weit, schlüpft es beim nächsten Schritt, aber nie auf dem Wasser und nie in den neun Zonen des Parks, wo sich gerade jemand anschleicht. Dort wartet es bis zum Wartplatz. Danach fragt das Spiel, ob das Kleine einen eigenen Namen bekommt. Der Zeiger steht auf Nein: Wer A weiterdrückt, behält den Artnamen.
 
 | Was wärmt | Schritte, die doppelt zählen |
 |---|---|
@@ -303,9 +303,9 @@ Alles in `SP.graben`, wird erst bei Bedarf angelegt, fehlende Felder gelten als 
 Drei große Karten, in denen niemand kämpft. Man lockt mit Beeren, wartet und bindet erst, wenn man willkommen ist. Alles freiwillig, ohne Uhr, ohne Rat der Hüter.
 
 ### Weg und Besuch
-Terrassengärten, unterste Straße nach rechts: Torhaus (`sg_tor`), dahinter `schonung` (Bambuswald), rechts davon `stillwasser` (Moorsee, heißt im Spiel Stillsee, weil Stillwasser schon eine Attacke ist), nördlich `mooshang` (Hang mit Höhlen). Stillsee und Mooshang sind auch direkt verbunden. Der Weg in den Terrassengärten entsteht beim Laden in `05k`, die Karte selbst ist unverändert.
+Terrassengärten, unterste Straße nach rechts: Torhaus (`sg_tor`), dahinter der Wartplatz (`sg_platz`, siehe „Der Park“), an seinem Nordtor `schonung` (Bambuswald), rechts davon `stillwasser` (Moorsee, heißt im Spiel Stillsee, weil Stillwasser schon eine Attacke ist), nördlich `mooshang` (Hang mit Höhlen). Stillsee und Mooshang sind auch direkt verbunden. Der Weg in den Terrassengärten entsteht beim Laden in `05k`, die Karte selbst ist unverändert.
 
-Beim Wart Schlich kostet ein Besuch 300 Marken: 7 Gastsiegel und 6 Beeren im Korb. Beides gilt nur hier. Wer weniger hat, bekommt den kleinen Besuch umsonst: 3 Siegel, 3 Rubibeeren. Der Besuch endet, wenn man zu den Terrassen hinausgeht, wegfliegt oder ihn bei Schlich beendet. Im Torhaus und auf den drei Karten läuft er weiter, auch über Speichern und Laden. Wer mit übrigen Siegeln durch die Haustür geht oder wegfliegt (Menü oder Karte), wird vorher gefragt. Eigene Beeren, die noch auf einem Stein liegen, wandern am Ende zurück in den Beutel. Ist das letzte Siegel weg, darf man bleiben und schauen. Der Begleiter wartet am Tor, geschwommen und gerufen wird hier nicht, Felsen bleiben liegen.
+Beim Wart Schlich kostet ein Besuch 300 Marken: 7 Gastsiegel und 6 Beeren im Korb. Beides gilt nur hier. Wer weniger hat, bekommt den kleinen Besuch umsonst: 3 Siegel, 3 Rubibeeren. Der Besuch endet, wenn man zu den Terrassen hinausgeht, wegfliegt oder ihn bei Schlich beendet. Im Torhaus, auf dem Wartplatz, im Heuhaus und in allen neun Zonen läuft er weiter, auch über Speichern und Laden. Wer mit übrigen Siegeln durch die Haustür geht oder wegfliegt (Menü oder Karte), wird vorher gefragt. Eigene Beeren, die noch auf einem Stein liegen, wandern am Ende zurück in den Beutel. Ist das letzte Siegel weg, darf man bleiben und schauen. Der Begleiter wartet am Tor, geschwommen und gerufen wird hier nicht, Felsen bleiben liegen.
 
 ### Locken
 A vor einem Lockstein (Zeichen `q`, Tat `sgStelle`): Beere wählen, aus dem Korb oder dem eigenen Beutel. Drei Schritte weg und still sein. Dann raschelt es im hohen Gras oder kräuselt sich das Wasser, und ein Gast geht zum Stein.
@@ -370,7 +370,135 @@ Zu jeder Beere kommt bei Tag und bei Nacht auf jeder Karte jemand. Einzige Ausna
 Das Wartbuch (Bücher im Menü, Pult im Torhaus, Schlich) füllt sich mit allem, was man herausgefunden hat. Die Klappe im Ansitz und das Ohr am Hang verraten je Besuch eine Lieblingsbeere. Acht kleine Ziele zählen von allein mit, den Lohn gibt es bei Schlich: Ruhig, Hand, Wind, Steg, Hall, Nacht, Sechs, Frei. Nach vier Zielen die Filzsohlen (rennen ist so leise wie gehen), nach acht das Falterglas (draußen öffnen, nur zum Freuen).
 
 ### Spielstand
-`SP.schonung = { besuch: { siegel, korb, da } oder null, liegt: [[Karte, x, y, Sorte, 1 wenn aus dem eigenen Beutel]], buch: { Art: { n, b, lieb, hand, freund, gebunden } }, ziele, lohn, hinweis, tipp, gruss, geduld, besuche, zuletzt }`, dazu `SP.flags.sg_gast` nur während eines Besuchs. Alles fehlt in alten Ständen und wird beim ersten Gebrauch ergänzt (`stand`). Gäste selbst stehen nur in `W.sg`, sie werden nicht gespeichert.
+`SP.schonung = { besuch: { siegel, korb, da } oder null, liegt: [[Karte, x, y, Sorte, 1 wenn aus dem eigenen Beutel]], buch: { Art: { n, b, lieb, hand, freund, gebunden } }, ziele, lohn, hinweis, tipp, gruss, geduld, besuche, zuletzt, pech: { Zone: Zähler }, zielePk, kniff: { Zone: 1 }, schlief }`, dazu `SP.flags.sg_gast` nur während eines Besuchs. Alles fehlt in alten Ständen und wird beim ersten Gebrauch ergänzt (`stand`). Gäste selbst stehen nur in `W.sg`, sie werden nicht gespeichert.
 
 ### Prüfen
 `python3 tools/schnelltest.py SG` spielt einen ganzen Besuch mit Tasten: anmelden, locken, warten, binden, erschrecken, laden, Steg, Hall, hinausgehen, kleiner Besuch, Hand, Lohn, Wartbuch.
+
+## Der Park (`js/08p_begegnung.js`, `js/08p_park_*.js`, Karten in `js/05k_schonung.js` und `js/05l_park_*.js`)
+Der Wartplatz (`sg_platz`) liegt hinter dem Torhaus, von ihm gehen neun Wege in neun Zonen. Drei davon sind die alten Karten. Schlich steht auf dem Platz, dort beginnt und endet ein Besuch auch. Alle Zonen stehen in `schonung.ZONEN`.
+
+| Zone | Offen nach | Neu nur hier | Ziel |
+|---|---|---|---|
+| Schonung, Stillsee, Mooshang | sofort | Pfiffel, Räkel, Hügling | die alten acht |
+| Kornmeer `pk_heide` | Strohweiler | Ährwin | Furche |
+| Spurenhang `pk_schnee` | Daunendorf | Stapfel | Spur |
+| Glimmgang `pk_kristall` | Pilzgarten | Dimmel | Licht |
+| Riffgarten `pk_lagune` | Fundhafen | Rüschel | Geleit |
+| Lugsand `pk_wueste` | Siebenbrunn | Lugaus | Lauer |
+| Glutgarten `pk_vulkan` | Russheim | Öfchen | Glut |
+
+Ein Tor hängt nur an `warIn(Dorf)` (`LANDTOR` in `js/08p_park_platz.js`), nie an der Geschichte. Die Flaggen `pk_auf_*` werden bei jedem Kartenwechsel neu gesetzt. `pk_stueck_*` steht für die Szene, in der Schlich etwas von einem behält und auf einen der neun Sockel legt.
+
+### Die Begegnung
+In `k.wiese` (hohes Gras, je Karte eine Liste von Feldern) kommt im Schnitt nach `grundrate` Schritten jemand hervor, nie sofort und spätestens nach 22 Schritten. Wer rennt, sieht nur noch jemanden verschwinden, außer mit Filzsohlen. Neben einem Gast an der Lockstelle raschelt nichts. Ohne Besuch kommt niemand, gekämpft wird nirgends.
+
+Fünf Runden lang zeigt das Wesen eine Regung, in der Blase über dem Kopf und als Satz. Man antwortet mit Stillhalten, Beere, Siegel oder Laufen lassen (Tabelle `REGUNG`).
+
+| Regung | Still | passende Beere | liebste Beere | Siegel |
+|---|---|---|---|---|
+| spitzt die Ohren | 1,2 | 0,5 | 1 | ein Korn weniger |
+| schnuppert | 0,2 | 1,5 | 2,5 | wie der Halm |
+| Fuß in der Luft | 0,8 | zuckt | zuckt | zuckt |
+| kommt näher | 0,2 | 1 | 1,5 | ein Korn mehr |
+| gähnt | 0,2 | 0,8 | 1,5 | fast ein Korn mehr |
+
+Ein Zucken kostet ein Korn, beim zweiten ist es weg. Ein voller Halm gelingt immer. Dann gibt es nur noch „Siegel hinhalten“ und „Laufen lassen“. Wer immer nur stillhält, bekommt mit dem Kniff trotzdem nicht jedes Mal einen vollen Halm: Bei Neugier und Müdigkeit zählt die Beere oder das Siegel.
+
+Wer den Kniff der Zone kennt, beginnt mit zwei bis drei Körnern, und nur dann kommt im Gras die neue Art: jedes Mal eher, beim zwölften Mal sicher (`pech`). Der Zähler bleibt oben, bis man sie getroffen hat, auch über Neuladen. Am Lockstein kommt die neue Art auch ohne Kniff, aber selten, am ehesten zu ihrer Lieblingsbeere. Dimmel folgt einem erst, wenn man dem Licht einmal richtig gefolgt ist. Rüschel traut sich erst aus dem Versteck, wenn ein Schatten neben einem schwimmt, und kommt dann bis dicht an einen heran (`heran`).
+
+Beide müssen über das Feld der Begegnung passen: Wer ein Wesen selbst hinstellt (`x`, `y` bei `begegne`), bleibt höchstens zwei Felder über oder unter der Figur.
+
+| Karte | Kniff |
+|---|---|
+| Schonung | bei Wind durchs Gras gehen |
+| Stillsee | im Schilf stehen, bis alle drei Stimmen wieder singen |
+| Mooshang | zum ersten Rascheln gehen (gelber Ring, der Farn wackelt), das zweite ist nur das Echo (blass) |
+| Kornmeer | sich still hinstellen, wo die Furche hinläuft (3 Körner). Wer nachläuft, wird gehört. Bei Wind hört einen niemand, vom Hochsitz sieht man das ganze Feld |
+| Spurenhang | neben einer frischen Spur hergehen und am Versteck anklopfen. Scharfe Ränder sind frisch, blasse kalt. Ein Tritt darauf kostet ein Korn, Neuschnee kommt nie, solange man folgt |
+| Glimmgang | dem Licht nach, sich an jeder Gabelung merken, wohin es fliegt. Falscher Weg, Rennen und Anstoßen kosten je ein Korn |
+| Riffgarten | ein, zwei Felder neben einem Schatten herschwimmen, bis der Halm voll ist. Wer ihn rammt, verscheucht ihn. Plansch trägt jeden, der keinen eigenen Schwimmer hat, und steht in keinem Spielstand |
+| Lugsand | drei Schritte, dann Pause (Platten sind immer leise). Wer neben der Lugstelle steht, bevor die Welle ankommt, beginnt mit drei Körnern |
+| Glutgarten | eine Glut hält 26 Schritte, Rennen kostet doppelt, Dampf gibt sechs zurück. Kleine Steine locken einen Gast, große bis zu drei |
+
+Nach drei Fehlversuchen wird es in jeder Zone leichter. In Kornmeer, Spurenhang, Lugsand und Glutgarten laufen dazu Wesen sichtbar herum, im Riffgarten schwimmen sie als Schatten. Sie sind Teil von `W.sg.z` und stehen nie im Spielstand.
+
+### Wer in den sechs neuen Zonen lebt
+Fett: läuft nirgends sonst wild herum. In Schonung, Stillsee und Mooshang kommen Pfiffel, Räkel und Hügling zu den neun alten dazu.
+
+| Zone | Art | Stufe | wann | Herz | frisst auch |
+|---|---|---|---|---|---|
+| Kornmeer | Sprungohr | 20 bis 23 | immer | Huibeere | Fribeere, Nixbeere |
+| Kornmeer | Federik | 20 bis 22 | am Tag | Rubibeere | Mimbeere, Wolbeere |
+| Kornmeer | Schirmflug | 22 bis 24 | am Tag | Mimbeere | Lumbeere, Glubeere |
+| Kornmeer | Florabell | 21 bis 24 | immer | Lumbeere | Gambeere, Rubibeere |
+| Kornmeer | **Brummbass** | 22 bis 25 | immer | Brumbeere | Mimbeere, Dunbeere |
+| Kornmeer | **Liedrik** | 21 bis 24 | am Tag | Wolbeere | Glimbeere |
+| Kornmeer | Fiedelbein | 20 bis 22 | nachts | Gambeere | Wolbeere, Rubibeere |
+| Kornmeer | Samtpfot | 22 bis 24 | nachts | Glimbeere | Glubeere, Huibeere |
+| Kornmeer | **Konzertan** | 28 | immer, sehr selten, nur am Lockstein | Dunbeere | nichts |
+| Kornmeer | **Ährwin** | 22 bis 25 | immer, nur hier | Glubeere | Glimbeere, Brumbeere |
+| Spurenhang | Bibber | 24 bis 26 | immer | Glubeere | Wolbeere, Nixbeere |
+| Spurenhang | Zottel | 24 bis 26 | immer | Wolbeere | Rubibeere, Brumbeere |
+| Spurenhang | Rutschwin | 24 bis 27 | am Tag | Mimbeere | Dunbeere, Huibeere |
+| Spurenhang | **Nadelrund** | 25 bis 28 | immer | Fribeere | Glimbeere, Lumbeere |
+| Spurenhang | Polartatz | 28 bis 30 | am Tag | Dunbeere | Gambeere, Fribeere |
+| Spurenhang | Schneenas | 25 bis 27 | immer | Rubibeere | Mimbeere, Gambeere |
+| Spurenhang | **Jaulwolf** | 28 bis 30 | nachts | Brumbeere | Glubeere, Huibeere |
+| Spurenhang | Flöckchen | 24 bis 26 | nachts | Huibeere | Wolbeere, Dunbeere |
+| Spurenhang | Polarfux | 31 | immer, sehr selten, nur am Lockstein | Glimbeere | nichts |
+| Spurenhang | **Stapfel** | 26 bis 29 | immer, nur hier | Lumbeere | Huibeere, Mimbeere |
+| Glimmgang | Glitz | 26 bis 28 | immer | Mimbeere | Nixbeere, Lumbeere |
+| Glimmgang | Splitter | 26 bis 28 | immer | Huibeere | Rubibeere, Wolbeere |
+| Glimmgang | Flimmer | 27 bis 29 | am Tag | Glubeere | Dunbeere, Gambeere |
+| Glimmgang | **Treppan** | 28 bis 30 | immer | Wolbeere | Fribeere, Brumbeere |
+| Glimmgang | **Bernbrumm** | 30 bis 31 | immer | Brumbeere | Lumbeere, Glubeere |
+| Glimmgang | Leuchtan | 28 bis 30 | am Tag | Lumbeere | Glimbeere, Mimbeere |
+| Glimmgang | Flattrix | 26 bis 28 | nachts | Glimbeere | Gambeere, Huibeere |
+| Glimmgang | Mucks | 26 bis 28 | nachts | Rubibeere | Dunbeere, Fribeere |
+| Glimmgang | **Störgeist** | 34 | immer, sehr selten, nur am Lockstein | Gambeere | nichts |
+| Glimmgang | **Dimmel** | 28 bis 31 | immer, nur hier | Dunbeere | Glimbeere, Rubibeere |
+| Riffgarten | Sandstern | 30 bis 31 | immer | Huibeere | Rubibeere, Nixbeere |
+| Riffgarten | Schuppfin | 30 bis 32 | am Tag | Rubibeere | Lumbeere, Fribeere |
+| Riffgarten | Klappschal | 30 bis 32 | immer | Wolbeere | Mimbeere, Glimbeere |
+| Riffgarten | Gleitwog | 30 bis 33 | am Tag | Mimbeere | Dunbeere, Glubeere |
+| Riffgarten | Heuler | 30 bis 33 | immer | Dunbeere | Brumbeere, Wolbeere, Fribeere |
+| Riffgarten | **Korallkron** | 32 bis 34 | immer | Lumbeere | Gambeere, Huibeere |
+| Riffgarten | Tintling | 30 bis 32 | nachts | Glimbeere | Glubeere, Rubibeere |
+| Riffgarten | **Nesselkron** | 33 bis 35 | nachts | Gambeere | Mimbeere, Lumbeere |
+| Riffgarten | Perlmuta | 35 | immer, sehr selten, nur am Lockstein | Fribeere | nichts |
+| Riffgarten | **Rüschel** | 32 bis 35 | immer, nur hier | Glubeere | Gambeere, Brumbeere |
+| Lugsand | Dünenstich | 32 bis 34 | immer | Glubeere | Nixbeere, Glimbeere |
+| Lugsand | Gürtelpanz | 32 bis 34 | am Tag | Fribeere | Wolbeere, Mimbeere |
+| Lugsand | Panzwurm | 32 bis 34 | immer | Brumbeere | Lumbeere, Huibeere |
+| Lugsand | Grabbax | 33 bis 35 | immer | Rubibeere | Fribeere, Dunbeere |
+| Lugsand | **Nagbold** | 32 bis 34 | am Tag | Lumbeere | Gambeere, Glubeere |
+| Lugsand | Grottzang | 33 bis 35 | immer | Wolbeere | Rubibeere, Brumbeere |
+| Lugsand | **Spinnax** | 32 bis 34 | nachts | Glimbeere | Mimbeere, Wolbeere |
+| Lugsand | Klapperzahn | 34 bis 36 | nachts | Mimbeere | Gambeere, Dunbeere |
+| Lugsand | **Sphinxa** | 37 | immer, sehr selten, nur am Lockstein | Gambeere | nichts |
+| Lugsand | **Lugaus** | 34 bis 37 | immer, nur hier | Dunbeere | Huibeere, Mimbeere |
+| Glutgarten | Brandemse | 38 bis 40 | immer | Rubibeere | Nixbeere, Fribeere |
+| Glutgarten | Schmelzpanz | 38 bis 40 | immer | Brumbeere | Wolbeere, Lumbeere |
+| Glutgarten | Glutrute | 38 bis 40 | immer | Gambeere | Mimbeere, Huibeere |
+| Glutgarten | Lavamol | 39 bis 41 | am Tag | Wolbeere | Glimbeere, Dunbeere |
+| Glutgarten | Wutglut | 40 bis 42 | immer | Glubeere | Rubibeere, Lumbeere |
+| Glutgarten | **Lodrian** | 38 bis 41 | am Tag | Mimbeere | Huibeere, Brumbeere |
+| Glutgarten | Glutmolch | 39 bis 41 | nachts | Glimbeere | Glubeere, Mimbeere |
+| Glutgarten | Irrwisch | 38 bis 40 | nachts | Huibeere | Dunbeere, Gambeere |
+| Glutgarten | **Kratergroll** | 42 | immer, sehr selten, nur am Lockstein | Dunbeere | nichts |
+| Glutgarten | **Öfchen** | 40 bis 42 | immer, nur hier | Lumbeere | Glimbeere, Wolbeere |
+
+Die neun neuen Arten (Nr. 391 bis 399) stehen in `js/04c_parkarten.js`, ihre handgemalten Bilder und Gangarten in `js/06e_park_bild.js`. `maleGang` nimmt bei ihnen `o.tut`: `true` erzwingt die Eigenart im Stehen, `false` verhindert sie.
+
+### Eine Zone bauen
+Die Schnittstelle steht am Kopf von `js/08p_begegnung.js`: `schonung.zone(kennung, { herein, takt, schritt, laut, unter, ueber, grundrate, fund, neu, urWort, bank, spur, kniff })` und `await schonung.begegne({ ... })`. Karten und Arten meldet `parkKarten(karten, arten)` an (`js/05k_schonung.js`), dort steht auch `wiese`. Eine weitere Art ist eine Zeile mehr in der Liste der Karte, dazu die Zahl in `SG` (dort sind es neun je Zone und die neue). Böden, auf denen keine Blüten schimmern sollen (Sand, Schnee, Stein, Asche), bekommen `kahl: true`. Kennt das Spiel den Namen noch nicht, wartet sie in `parkKarten.fehlt`: Wartbuch, Zähler und Gewichte rechnen mit der Länge.
+
+### Heuhaus
+Waltraud heilt. Während eines Besuchs schläft man bis zum Abend oder bis zum Morgen, höchstens alle zwanzig Minuten nach der Uhr der Beete (`schlief`). Die Beete schlafen mit, der Rastplatz (`SP.rast`) bleibt, wo er war.
+
+### Wartbuch und Lohn
+Zehn Seiten: neun Zonen und die Ziele. Geschlossene Zonen sind leeres Papier. Zu den acht alten Zielen kommen sieben (`schonung.ZIELE_PK`), Sohlen und Glas hängen weiter nur an den alten. Alle fünfzehn: Der Einlass kostet nie wieder etwas, und an der Bank auf dem Platz hängt ein Schild mit dem eigenen Namen.
+
+### Prüfen
+`PK` geht durch alle elf Tore und prüft Stücke, Schlaf, alte Stände und Lohn. `PB` prüft jede Regung mit jeder Antwort und die drei Kniffe. `PL` (Riffgarten, Glimmgang), `PC` (Kornmeer, Spurenhang) und `PD` (Lugsand, Glutgarten) spielen jeden Kniff mit echten Tasten, `PN` prüft die neun neuen Arten.

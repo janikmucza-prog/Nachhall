@@ -31,16 +31,16 @@
   };
 
   // ---------- Farben, je Familie [gewöhnlich, Glanz] ----------
-  const M = ['#221e30', '#494459', '#676178', '#898697', '#b9b7bf', '#dcdae2'], ML = ['#29203c', '#4a3866', '#634a7d'], MP = ['#a3795f', '#c5b4a0', '#efe6da', '#f9f8f6'];
-  const W = ['#5e5184', '#887da9', '#b9b7cc', '#e7e6ec', '#ffffff'], WB = ['#2b1f58', '#3e3a8f', '#5665b2', '#8d9dc6', '#b9c4dd'];
-  const D = ['#9f6233', '#c59c5e', '#dacfa4', '#efeede', '#fffef6'], DF = ['#7c5212', '#a9761c', '#d3a83c', '#efd873'], S = ['#8a8794', '#bab7bf', '#e6e4e2', '#ffffff', '#ecc95c', '#b8923e'];      // S: die Schale, weiß mit goldenen Bändern wie das Ei, auch mit Glanz
-  const N = ['#4d1219', '#791f27', '#a2392f', '#bf5743', '#d58a6c'], NC = ['#8e574d', '#b38d7c', '#d5b399', '#ece4da', '#ffffff'], NF = ['#15223a', '#203354', '#3a5284', '#6d86b4'];
+  const M = ['#1b1f38', '#3a4878', '#5367a0', '#7488bd', '#9fb1d8', '#cbd7ee'], ML = ['#1c2560', '#1f55b8', '#2f80e6'], MP = ['#c98455', '#efb083', '#f8dcc2', '#fdf4ea'];
+  const W = ['#5b3a8e', '#8d62c0', '#b78ce0', '#d5b4f2', '#f0e2fc'], WB = ['#4a2434', '#a8563f', '#d98862', '#f0b893', '#f9dcc6'];
+  const D = ['#9f6233', '#c59c5e', '#dacfa4', '#efeede', '#fffef6'], DF = ['#1d4f8c', '#2f7cc4', '#58a8e4', '#a4d4f4'], S = ['#8a8794', '#bab7bf', '#e6e4e2', '#ffffff', '#ecc95c', '#b8923e'];      // S: die Schale, weiß mit goldenen Bändern wie das Ei, auch mit Glanz
+  const N = ['#2f2b3a', '#565264', '#85818f', '#b3b0ba', '#dedce2'], NC = ['#a01450', '#cf2468', '#ee4a88', '#f9a3c0', '#fdd9e4'], NF = ['#5a0c34', '#8f1450', '#cf2468', '#f07aa4'];
   const NACHT = '#221e30', ROSA = ['#eb7085', '#f0bdbe'];
   const GLANZ = [
-    [M, ['#221e1a', '#594f44', '#787161', '#979586', '#bfbfb7', '#e2e2da']], [ML, ['#2f2c17', '#565428', '#7d7a4a']], [MP, ['#5f68a3', '#a0abc5', '#dae0ee', '#f6f8f9']],
-    [W, ['#846951', '#a9997d', '#ccc8b7', '#ecece6', '#ffffff']], [WB, ['#58301f', '#8f5c3a', '#b28d56', '#cabe99', '#dfd8be']],
-    [D, ['#333c9f', '#5e78c5', '#a4bdda', '#dee9ef', '#f8fdff']], [DF, ['#123a7c', '#1c5ba9', '#3f92d6', '#8ccbee']],
-    [N, ['#123e4d', '#1f5579', '#2f88a2', '#46a8b4', '#8fd0c8']], [NC, ['#4d658e', '#7c99b3', '#99bfd0', '#dce6ea', '#ffffff']], [NF, ['#3a1518', '#542021', '#84403a', '#b4786d']],
+    [M, ['#2a1b30', '#5d3f63', '#825a80', '#a67b9c', '#c9a6bd', '#e6cedd']], [ML, ['#5a0c44', '#a0126f', '#e02a9c']], [MP, ['#c98455', '#efb083', '#f8dcc2', '#fdf4ea']],
+    [W, ['#8a3a52', '#b85c74', '#dd8698', '#f2b0ba', '#fbdce0']], [WB, ['#4a2434', '#a8563f', '#d98862', '#f0b893', '#f9dcc6']],
+    [D, ['#a8487a', '#d987ae', '#f2bcd4', '#fbe4ee', '#fff8fb']], [DF, ['#1d4f8c', '#2f7cc4', '#58a8e4', '#a4d4f4']],
+    [N, ['#3a3020', '#6e5f42', '#a08f66', '#c9b98e', '#ece0c0']], [NC, ['#0a5a44', '#0e7f5c', '#18a878', '#7cd8b4', '#d2f2e4']], [NF, ['#063a2c', '#0a5a44', '#0e7f5c', '#4cc49a']],
   ];
 
   // ===================================================================
