@@ -405,7 +405,9 @@ Fünf Runden lang zeigt das Wesen eine Regung, in der Blase über dem Kopf und a
 
 Ein Zucken kostet ein Korn, beim zweiten ist es weg. Ein voller Halm gelingt immer. Dann gibt es nur noch „Siegel hinhalten“ und „Laufen lassen“. Wer immer nur stillhält, bekommt mit dem Kniff trotzdem nicht jedes Mal einen vollen Halm: Bei Neugier und Müdigkeit zählt die Beere oder das Siegel.
 
-Wer den Kniff der Zone kennt, beginnt mit zwei bis drei Körnern, und nur dann kommt im Gras die neue Art: jedes Mal eher, beim zwölften Mal sicher (`pech`). Der Zähler bleibt oben, bis man sie getroffen hat, auch über Neuladen. Am Lockstein kommt die neue Art auch ohne Kniff, aber selten, am ehesten zu ihrer Lieblingsbeere. Dimmel folgt einem erst, wenn man dem Licht einmal richtig gefolgt ist.
+Wer den Kniff der Zone kennt, beginnt mit zwei bis drei Körnern, und nur dann kommt im Gras die neue Art: jedes Mal eher, beim zwölften Mal sicher (`pech`). Der Zähler bleibt oben, bis man sie getroffen hat, auch über Neuladen. Am Lockstein kommt die neue Art auch ohne Kniff, aber selten, am ehesten zu ihrer Lieblingsbeere. Dimmel folgt einem erst, wenn man dem Licht einmal richtig gefolgt ist. Rüschel traut sich erst aus dem Versteck, wenn ein Schatten neben einem schwimmt, und kommt dann bis dicht an einen heran (`heran`).
+
+Beide müssen über das Feld der Begegnung passen: Wer ein Wesen selbst hinstellt (`x`, `y` bei `begegne`), bleibt höchstens zwei Felder über oder unter der Figur.
 
 | Karte | Kniff |
 |---|---|

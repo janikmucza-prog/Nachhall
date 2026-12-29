@@ -180,10 +180,12 @@ async function auftauchen(q, ganz) {
 }
 // Rüschel: nachts am Leuchtstein, tags unter der großen Sandbank. Kommt nur heraus, wenn schon jemand neben dir schwimmt
 const versteck = () => nacht() ? [25.9, 20.5] : [31.6, 28.6];
+// Es kommt aus seinem Versteck bis dicht an einen heran, sonst passen beide nicht über das Feld der Begegnung
+const heran = (a, b) => { const s = W.s; return [[2, 0], [-2, 0], [2, 1], [-2, 1], [2, -1], [-2, -1], [1, 0], [-1, 0], [1, 1], [-1, 1], [0, 1]].map(([p, q]) => [s.x + p, s.y + q]).filter(([x, y]) => kachel(x, y) === '~').sort((p, q) => Math.hypot(p[0] - a, p[1] - b) - Math.hypot(q[0] - a, q[1] - b))[0] || [Math.round(a), Math.round(b)]; };
 function ruescheln(S, z, bei, px, py) {
-  if (!hatArt('pk_lagune', NEU_L)) return; const [a, b] = versteck(), d = Math.hypot(px / 32 - a - 0.5, py / 32 - b - 0.5), mit = bei && bei.fuell > 0.6; z.lugt = zwi((z.lugt || 0) + (d < 6.5 && (d > 3.4 || mit) ? 0.03 : -0.05), 0, 1); if (d < 3.4 && !mit && z.lugt > 0.5 && !z.lugSatz) { z.lugSatz = 1; melde('Zwei Augen. Es wartet, ob du jemanden mitbringst.'); }
+  if (!hatArt('pk_lagune', NEU_L)) return; if (z.lugRuhe > 0) { z.lugRuhe--; z.lugt = 0; return; } const [a, b] = versteck(), d = Math.hypot(px / 32 - a - 0.5, py / 32 - b - 0.5), mit = bei && bei.fuell > 0.6; z.lugt = zwi((z.lugt || 0) + (d < 6.5 && (d > 3.4 || mit) ? 0.03 : -0.05), 0, 1); if (d < 3.4 && !mit && z.lugt > 0.5 && !z.lugSatz) { z.lugSatz = 1; melde('Zwei Augen. Es wartet, ob du jemanden mitbringst.'); }
   if (d > 4.4 || !mit || bei.gezeigt || !schonung.laeuft()) return; bei.gezeigt = 1; if (!hatArt('pk_lagune', NEU_L)) return; const nie = !(schonung.buch.kennt(NEU_L) || {}).n; if (!schonung.neuDran('pk_lagune') && !(nie && schonung.neuDran('pk_lagune'))) { ton(69, 0.2, 'sine', 0.04); melde('Es rüscht kurz. Dann traut es sich doch nicht.'); return; }
-  bei.weg = 500; schonung.begegne({ name: NEU_L, x: Math.round(a), y: Math.round(b), zut: 3, gut: true, von: 'freund' });
+  bei.weg = 500; z.lugt = 0; z.lugRuhe = 1200; const [x, y] = heran(a, b); platsch(x * 32 + 16, y * 32 + 16, 12); schonung.begegne({ name: NEU_L, x, y, zut: 3, gut: true, von: 'freund' });
 }
 { const alt = ansprechen; ansprechen = function () {
   const k = W.karte; if (!EIGEN[k.id]) return alt(); const s = W.s, x = s.x + DX[s.dir], y = s.y + DY[s.dir], c = kachel(x, y), S = W.sg;
