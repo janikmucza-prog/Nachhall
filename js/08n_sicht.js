@@ -16,7 +16,7 @@ const FREIE_SICHT = {
   { const alt = zeichneKarte; zeichneKarte = function (X, k, ...rest) { return mit(k, () => alt(X, k, ...rest)); }; }
   const alt = baumDing; baumDing = function (x, y, tiefe) {
     const o = alt(x, y, tiefe); if (!karte || !o || !o.b) return o; let tiefer = 0, neben = 0;
-    for (const [fx, fy, n] of FREIE_SICHT[karte.id]) if (y === fy && Math.abs(x - fx) < 4) neben = n || 14; else if (y > fy && o.t < (fy + 1) * K2 && o.x < (fx + 1) * K2 + 2 && o.x + o.b.width > fx * K2 - 2) tiefer = Math.max(tiefer, (fy + 1) * K2 - 4 - o.t);
+    for (const [fx, fy, n] of FREIE_SICHT[karte.id]) if ((y === fy || (karte.sg && y === fy - 1)) && Math.abs(x - fx) < 4) neben = n || 14; else if (y > fy && o.t < (fy + 1) * K2 && o.x < (fx + 1) * K2 + 2 && o.x + o.b.width > fx * K2 - 2) tiefer = Math.max(tiefer, (fy + 1) * K2 - 4 - o.t);
     if (!tiefer) return neben ? Object.assign({}, o, { y: o.y - neben }) : o; let platz = 0; while (platz < 5 && wald(karte, x, y + 1 + platz)) platz++;
     const bleibt = tiefer <= platz * K2 + 26;
     return Object.assign({}, o, { y: o.y - neben, t: o.t + (bleibt ? tiefer : 9999), s: bleibt && o.s ? [o.s[0], o.s[1] + tiefer, ...o.s.slice(2)] : null });
