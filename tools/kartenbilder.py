@@ -30,10 +30,10 @@ ORTE = """{
   krater4: [13, 9, 13], sg_platz: [22, 17, 15], pk_heide: [24, 9, 13], pk_schnee: [13, 8.5, 14], pk_kristall: [28, 9, 13], pk_lagune: [22.5, 15, 14], pk_wueste: [38.5, 18.5, 12], pk_vulkan: [35, 12, 10],
   ub_riff: [8.5, 9.5, 12], ub_wiese: [23, 12, 14], ub_tang: [18, 17, 14], ub_lausch: [8.5, 7, 13], ub_schiff: [20, 16, 14], ub_stadt: [26, 17, 16], ub_graben: [15, 20, 13], ub_grund: [17, 13, 14]
 }"""
-# Böden: Karte und Feldzeichen, aus deren ruhigsten Stellen ein nahtloses Stück gelegt wird. 'spiegel' nimmt ein einziges Stück und spiegelt es, für grobe Muster wie Wolken
+# Böden: Karte und Feldzeichen, aus deren ruhigsten Stellen ein nahtloses Stück gelegt wird. 'spiegel' nimmt ein einziges Stück und spiegelt es, für grobe Muster wie Wolken. 'blau' färbt es wie Wasser
 BODEN = """{
   gruen: ['farnpfad', '.'], moor: ['irrweg', '.'], stufen: ['terrassen', '.'], tief: ['tropfstein', '.'], kueste: ['fundhafen', '.'], heide: ['lerchenweg', '.'], frost: ['schneepass', '.'], sand: ['duenenweg', '.'], asche: ['schwefelweg', '.'],
-  wasser: ['inselkette', '~'], moorwasser: ['schilfsee', '~'], wolke: ['windgrat', '~', 'spiegel'], lava: ['lavafurt', '~'], tiefwasser: ['unterfluss', '~'], oase: ['siebenbrunn', '~'], riff: ['ub_wiese', ':']
+  wasser: ['inselkette', '~'], moorwasser: ['schilfsee', '~'], wolke: ['windgrat', '~', 'spiegel'], lava: ['lavafurt', '~'], tiefwasser: ['unterfluss', '~'], oase: ['siebenbrunn', '~'], riff: ['ub_wiese', ':', 'blau']
 }"""
 JS = r"""async ([ORTE, BODEN, GUETE, was, nur]) => {
   // Fester Ausgangszustand, damit die Nummern der Bäume und Häuser immer dieselben sind
@@ -71,6 +71,7 @@ JS = r"""async ([ORTE, BODEN, GUETE, was, nur]) => {
           const f = gut[Math.floor(hashI(t, 1, 7) * gut.length)], R = 15, cx = f.x * 32 + 16, cy = f.y * 32 + 16, ox = Math.floor(hashI(t, 2, 7) * N), oy = Math.floor(hashI(t, 3, 7) * N), erst = t < 200;
           for (let v = -R; v <= R; v++) for (let u = -R; u <= R; u++) { const e = Math.hypot(u, v) / R; if (e > 1) continue; const p = ((cy + v) * b.width + cx + u) * 4, q = (((oy + v + N) % N) * N + (ox + u + N) % N) * 4, s = !d[q + 3] ? 1 : Math.min(1, (1 - e) * 2.4); for (let g = 0; g < 3; g++) d[q + g] = d[q + g] * (1 - s) + a[p + g] * s; d[q + 3] = 255; } }
         for (let i = 0; i < d.length; i += 4) if (!d[i + 3]) { d[i] = M[0]; d[i + 1] = M[1]; d[i + 2] = M[2]; d[i + 3] = 255; } x.putImageData(im, 0, 0); }
+      if (art === 'blau') { x.setTransform(1, 0, 0, 1, 0, 0); x.globalCompositeOperation = 'multiply'; x.fillStyle = 'rgb(112,188,250)'; x.fillRect(0, 0, N, N); }      // der Boden liegt unter Wasser
       L.push([c, n]); await raeume(k);
     }
     // Rundherum 8 Punkte vom gegenüberliegenden Rand: So drückt WebP keine Fuge in den Rand des Musters

@@ -239,9 +239,9 @@ const aufFleck = () => { const S = W && W.ritt && !W.wechsel && stelleOben(W.kar
 { const alt = angekommen; angekommen = function (...a) { if (aufFleck()) { if (!W.ubGesagt) { W.ubGesagt = 1; kurzmeldung('Hier geht es tief hinunter. Drück A.'); ton(38, 1.2, 'sine', 0.07); } } else W.ubGesagt = 0; return alt(...a); }; }
 
 // ===================================================================
-// LICHT UND FARBE. Alles kommt erst auf ein kleines Blatt und dann in einem Zug aufs Bild, das hält Handy und iPad ruhig
+// LICHT UND FARBE. Alles kommt erst auf zwei kleine Blätter und dann in zwei Zügen aufs Bild, das hält Handy und iPad ruhig
 // ===================================================================
-const BLATT = leinen(480, 320);
+const BLATT = leinen(480, 320), BLAU = leinen(240, 160);
 const netzBild = () => stoff('ub_netz', () => {      // Lichtnetz, kachelt nach 256 Punkten: helle Fäden dort, wo zwei Zellen aneinanderstoßen
   const Z = 7, G = 256 / Z, P = [], c = leinen(256, 256), X = c.getContext('2d'), im = X.createImageData(256, 256), D = im.data; for (let j = 0; j < Z; j++) for (let i = 0; i < Z; i++) P.push([(i + 0.15 + hashI(i, j, 41) * 0.7) * G, (j + 0.15 + hashI(i, j, 42) * 0.7) * G]);
   for (let y = 0; y < 256; y++) for (let x = 0; x < 256; x++) { const u = x + Math.sin(y / 256 * 6.283 * 3) * 4, v = y + Math.sin(x / 256 * 6.283 * 2) * 5, ci = Math.floor(u / G), cj = Math.floor(v / G); let a = 1e9, b = 1e9; for (let j = -1; j < 2; j++) for (let i = -1; i < 2; i++) { const e = ((ci + i) % Z + Z) % Z, f = ((cj + j) % Z + Z) % Z, q = P[f * Z + e], d = Math.hypot(q[0] + (ci + i - e) * G - u, q[1] + (cj + j - f) * G - v); if (d < a) { b = a; a = d; } else if (d < b) b = d; } const h = Math.max(0, 1 - (b - a) / 7.5) ** 1.7, p = (y * 256 + x) * 4; D[p] = 240; D[p + 1] = 255; D[p + 2] = 250; D[p + 3] = h * 255; }
@@ -254,9 +254,10 @@ function quellen(k) { if (k.blubb) return k.blubb; if (k.ubQuellen) return k.ubQ
 TAUCHEN.stimmung = (k, kx, ky, dunkel) => {
   if (!nass(k)) return; const B = BLATT, X = B.getContext('2d'), a = k.blau === undefined ? 0.12 : k.blau, u = bildNr, tief = a >= 0.2, s = W.s, art = dunkel >= 1 ? 'n' : dunkel > 0 ? 'a' : 't', fx = s.px * 2 + 16 - kx, fy = s.py * 2 + 8 - ky;
   X.globalCompositeOperation = 'source-over'; X.globalAlpha = 1; X.clearRect(0, 0, 480, 320);
-  { const g = X.createRadialGradient(240, 150, 60, 240, 160, 300), f = dunkel > 0 && dunkel < 1 ? '40,80,160,' : tief ? '10,44,130,' : '10,122,188,'; g.addColorStop(0, 'rgba(' + f + (a * 1.9).toFixed(3) + ')'); g.addColorStop(1, 'rgba(' + f + Math.min(0.8, a * 4 + 0.03).toFixed(3) + ')'); X.fillStyle = g; X.fillRect(0, 0, 480, 320); }
-  // Lampen und die eigene Blase bleiben klar
-  X.globalCompositeOperation = 'destination-out'; X.globalAlpha = tief ? 0.5 : 0.25; lichtLoch(X, fx, fy, tief ? 120 : 100); X.globalAlpha = 0.85; for (const [x, y, r] of k.glueh || []) { const cx = x * 32 + 16 - kx, cy = y * 32 + 8 - ky, q = r * 2 + Math.sin(u / 18 + x) * 4; if (cx > -q && cy > -q && cx < 480 + q && cy < 320 + q) lichtLoch(X, cx, cy, q); }
+  // Das Blau färbt wie Glas (multiply), so bleibt darunter alles kräftig. Es liegt auf einem halb so großen Blatt. Lampen und die eigene Blase bleiben klar
+  { const Y = BLAU.getContext('2d'), F = dunkel > 0 && dunkel < 1 ? [90, 128, 206] : tief ? [44, 84, 196] : [92, 164, 240], st = (v) => 'rgba(' + F + ',' + Math.min(0.94, v).toFixed(3) + ')', g = Y.createRadialGradient(120, 75, 26, 120, 80, 150); Y.setTransform(1, 0, 0, 1, 0, 0); Y.globalCompositeOperation = 'source-over'; Y.globalAlpha = 1; Y.clearRect(0, 0, 240, 160); g.addColorStop(0, st(a * 2.6)); g.addColorStop(1, st(a * 5 + 0.1)); Y.fillStyle = g; Y.fillRect(0, 0, 240, 160); Y.setTransform(0.5, 0, 0, 0.5, 0, 0);
+    Y.globalCompositeOperation = 'destination-out'; Y.globalAlpha = tief ? 0.55 : 0.25; lichtLoch(Y, fx, fy, tief ? 120 : 100); Y.globalAlpha = 0.85; for (const [x, y, r] of k.glueh || []) { const cx = x * 32 + 16 - kx, cy = y * 32 + 8 - ky, q = r * 2 + Math.sin(u / 18 + x) * 4; if (cx > -q && cy > -q && cx < 480 + q && cy < 320 + q) lichtLoch(Y, cx, cy, q); }
+    ctx.save(); ctx.globalCompositeOperation = 'multiply'; ctx.imageSmoothingEnabled = true; ctx.drawImage(BLAU, 0, 0, 240, 160); ctx.restore(); }
   X.globalCompositeOperation = 'source-over'; const hell = 1 - dunkel * 0.62;
   { const n = (k.netz === undefined ? (tief || k.innen ? 0 : 0.11) : k.netz) * hell; if (n > 0.01) for (const [vx, vy, st] of [[0.11, 0.05, 1], [-0.07, 0.09, 0.8]]) { X.globalAlpha = n * st; const x0 = -wo(kx - Math.sin(u / 170) * 14 + u * vx, 256), y0 = -wo(ky + u * vy, 256); for (let y = y0; y < 320; y += 256) for (let x = x0; x < 480; x += 256) X.drawImage(netzBild(), Math.round(x), Math.round(y)); } }
   { const n = k.bahnen === undefined ? (tief || k.innen ? 0 : 4) : Math.min(5, k.bahnen); for (let i = 0; i < n; i++) { const x = wo(i * 163 + 40 - kx * 0.82 + Math.sin(u / 140 + i * 2) * 14, 690) - 190; if (x > 480) continue; X.globalAlpha = (0.15 + 0.07 * Math.sin(u / 83 + i * 1.9)) * (dunkel >= 1 ? 0.55 : 1); X.drawImage(bahnBild(i % 3, art), Math.round(x), 0); } }
