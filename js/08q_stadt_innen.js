@@ -32,7 +32,9 @@ const PFL = { warm: F.creme, blau: null }, pflaster = (P, g, s) => (x, y) => { c
 const haus = (art, f, f2, w, h, t) => hausBild([90 + w, 90 + h, 89 + w * 2, 89 + h * 2, 90 + w + (t === undefined ? w >> 1 : t), art, f, f2]);
 const gras = (n) => UBMAL.tang(n & 1, 60 + (n * 13) % 40, 1), kor = (a, f, n) => UBMAL.koralle(a, f, n);
 const blase = (X, r, x, y, a) => { X.globalAlpha = a; X.drawImage(TAUCHEN.blaeschen(r), Math.round(x - r), Math.round(y - r)); X.globalAlpha = 1; };
-const gluehen = (kx, ky, L) => { for (const [x, y, r, a, c] of L) schein((x - kx) / 2, (y - ky) / 2, r / 2, r / 2.3, c || '255,196,110', a * (0.94 + 0.06 * Math.sin(bildNr / 17 + x))); };
+const SCHEIN = document.createElement('canvas'); SCHEIN.width = 240; SCHEIN.height = 160;      // alle Lichter eines Raums auf ein kleines Blatt, dann in einem Zug aufs Bild
+const runder = (f) => stoff('ub_in_schein' + f, () => { const c = document.createElement('canvas'); c.width = c.height = 128; const X = c.getContext('2d'), g = X.createRadialGradient(64, 64, 1, 64, 64, 64); for (let i = 0; i <= 8; i++) g.addColorStop(i / 8, 'rgba(' + f + ',' + ((1 - i / 8) ** 1.6).toFixed(3) + ')'); X.fillStyle = g; X.fillRect(0, 0, 128, 128); return c; });
+const gluehen = (kx, ky, L) => { const Y = SCHEIN.getContext('2d'); Y.globalAlpha = 1; Y.clearRect(0, 0, 240, 160); for (const [x, y, r, a, c] of L) { Y.globalAlpha = a * (0.94 + 0.06 * Math.sin(bildNr / 17 + x)); Y.drawImage(runder(c || '255,206,120'), (x - kx - r) / 2, (y - ky - r) / 2, r, r); } ctx.save(); ctx.imageSmoothingEnabled = false; ctx.drawImage(SCHEIN, 0, 0, 240, 160); ctx.restore(); };
 
 // ---------- Möbel, die es in mehreren Räumen gibt, jedes Mal in eigener Farbe ----------
 // Regalbrett an der Wand: n Böden, fuell(b, x, y, w, i) legt etwas darauf
