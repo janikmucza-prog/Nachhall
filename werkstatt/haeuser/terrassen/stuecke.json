@@ -7,6 +7,20 @@
    ],
    "vor": "The two pictures only show the art style of a video game: detailed pixel art, thin dark outline, soft shading with light from the upper left, straight front view, round golden glowing portholes, small arched doors. Do not copy their shapes. In this art style draw one completely different building with its own shape: ",
    "nach": " It stands firmly and flat on the ground, the bottom edge is one straight horizontal line. Exactly one door: a big arched wooden door in the middle at the bottom, completely free and clearly visible, with a flat stone doorstep. Exact straight front view, no perspective. Sunny harbor village colors: sun bleached driftwood, turquoise, white, coral red, warm sand. Only this one building, whole building in frame with a margin, plain pure white background, no ground, no shadow, no people, no text, no letters."
+  },
+  "ding": {
+   "vorlage": [
+    "muster"
+   ],
+   "vor": "The picture only shows the art style of a video game: detailed pixel art, thin dark outline, soft shading with light from the upper left, saturated friendly colors. Do not copy its content. In this art style draw one single object from high mountain garden terraces above the clouds in autumn: ",
+   "nach": " Warm autumn colors: amber orange, moss green, honey brown stone, cream. Straight front view, the whole object in frame with a margin, plain pure white background, no ground, no grass, no water, no shadow, no people, no face, no text, no letters."
+  },
+  "flaeche": {
+   "vorlage": [
+    "wurzel"
+   ],
+   "vor": "The picture only shows the art style: detailed hand made pixel art with rich shading. Do not copy its content. In this art style draw a ground texture for a top-down adventure game, camera looks exactly straight down. ",
+   "nach": " The texture fills the whole picture evenly from edge to edge, same density everywhere, no border, no vignette, no objects, no plants larger than a few centimeters, no text."
   }
  },
  "stuecke": {
@@ -57,6 +71,294 @@
     156
    ],
    "text": "a small stone and timber house that is clearly tilted to the right as if the ground had slipped, propped up by two wooden beams on the right side, crooked round windows, crooked chimney, orange tiled roof with moss, arched door."
+  },
+  "berggesicht": {
+   "art": "ding",
+   "malen": [
+    832,
+    576
+   ],
+   "ziel": [
+    210,
+    150
+   ],
+   "text": "the round top of a friendly mountain: wide honey brown weathered rock with moss, small ferns and tiny orange trees on top like messy hair. Three simple curved lines carved into the rock: two happy closed eyes and one big laughing wide open smile, very simple like a child drawing, no nose, no human head. Wide base."
+  },
+  "wolken": {
+   "art": "flaeche",
+   "malen": [
+    768,
+    768
+   ],
+   "ziel": [
+    192,
+    192
+   ],
+   "text": "A sea of soft white clouds seen from above, rounded fluffy cloud tops closely packed, white and very pale blue with soft lavender shadows, warm light from the upper left, calm."
+  },
+  "treppe": {
+   "art": "flaeche",
+   "malen": [
+    768,
+    768
+   ],
+   "ziel": [
+    64,
+    64
+   ],
+   "text": "Wide old stone stairs seen from above: straight horizontal steps from the left edge to the right edge, eight even steps from top to bottom, worn honey colored stone, each step with a light front edge and a dark thin shadow line, a little moss in the corners."
+  },
+  "teehecke": {
+   "art": "ding",
+   "malen": [
+    832,
+    512
+   ],
+   "ziel": [
+    72,
+    44
+   ],
+   "text": "a long rounded row of dense tea bushes like a soft cushion hedge, fresh green with light young leaf tips and a few small white tea blossoms, straight front view, flat bottom, much wider than tall."
+  },
+  "mauer": {
+   "art": "ding",
+   "malen": [
+    832,
+    384
+   ],
+   "ziel": [
+    132,
+    44
+   ],
+   "text": "a long low dry stone wall of honey brown natural stones, grass and small orange flowers growing on top and hanging over, moss in the gaps, straight front view, flat bottom, much wider than tall."
+  },
+  "klippe_kante": {
+   "art": "ding",
+   "malen": [
+    832,
+    384
+   ],
+   "ziel": [
+    160,
+    72
+   ],
+   "text": "a long strip of rugged rock cliff seen from the front, flat top edge with a thin line of hanging grass, brown stone layers below with roots and ferns, the bottom edge is irregular and broken."
+  },
+  "teetisch": {
+   "art": "ding",
+   "malen": [
+    832,
+    576
+   ],
+   "ziel": [
+    62,
+    46
+   ],
+   "text": "a low round wooden table with a big steaming clay teapot and four small cups, two round orange floor cushions beside it."
+  },
+  "trocknen": {
+   "art": "ding",
+   "malen": [
+    832,
+    576
+   ],
+   "ziel": [
+    64,
+    46
+   ],
+   "text": "three round flat bamboo trays with green tea leaves drying, lying on a low wooden rack."
+  },
+  "koerbe": {
+   "art": "ding",
+   "malen": [
+    832,
+    640
+   ],
+   "ziel": [
+    52,
+    40
+   ],
+   "text": "two woven back baskets full of fresh green tea leaves and a straw hat leaning on them."
+  },
+  "waage": {
+   "art": "ding",
+   "malen": [
+    768,
+    832
+   ],
+   "ziel": [
+    44,
+    46
+   ],
+   "text": "an old brass balance scale on a small wooden table, a paper bag of tea on one side and small weights on the other."
+  },
+  "briefkaesten": {
+   "art": "ding",
+   "malen": [
+    512,
+    832
+   ],
+   "ziel": [
+    30,
+    72
+   ],
+   "text": "a tall narrow wooden post with eleven tiny colorful mailboxes stacked crookedly one above the other."
+  },
+  "klingeln": {
+   "art": "ding",
+   "malen": [
+    576,
+    832
+   ],
+   "ziel": [
+    34,
+    48
+   ],
+   "text": "a small wooden board on a post with many little brass bells in two rows, each with a short string."
+  },
+  "werkbank": {
+   "art": "ding",
+   "malen": [
+    832,
+    576
+   ],
+   "ziel": [
+    64,
+    48
+   ],
+   "text": "a carpenter workbench with a saw, a hammer, wood shavings and two loose stair steps leaning against it."
+  },
+  "stufenstapel": {
+   "art": "ding",
+   "malen": [
+    832,
+    576
+   ],
+   "ziel": [
+    56,
+    38
+   ],
+   "text": "a messy pile of loose wooden and stone stair steps, one with a small red ribbon tied around it."
+  },
+  "nagel": {
+   "art": "ding",
+   "malen": [
+    512,
+    832
+   ],
+   "ziel": [
+    34,
+    64
+   ],
+   "text": "one giant old iron nail standing upright in the ground, as tall as a person, a rope tied around it, a small wrench hanging on the rope."
+  },
+  "schieftisch": {
+   "art": "ding",
+   "malen": [
+    832,
+    640
+   ],
+   "ziel": [
+    50,
+    40
+   ],
+   "text": "a clearly tilted small wooden table, a teacup and an apple on it are held in place by strings, books under one table leg."
+  },
+  "schubkarre": {
+   "art": "ding",
+   "malen": [
+    832,
+    576
+   ],
+   "ziel": [
+    56,
+    38
+   ],
+   "text": "a wooden wheelbarrow full of orange pumpkins and autumn leaves."
+  },
+  "windspiel": {
+   "art": "ding",
+   "malen": [
+    512,
+    832
+   ],
+   "ziel": [
+    36,
+    56
+   ],
+   "text": "a curved wooden pole with a big wind chime of bamboo pipes and little clay bells hanging from it."
+  },
+  "laternenschnur": {
+   "art": "ding",
+   "malen": [
+    832,
+    384
+   ],
+   "ziel": [
+    150,
+    46
+   ],
+   "text": "a rope hanging in a gentle curve from the upper left corner to the upper right corner with six round paper lamps in orange, cream and soft green, glowing warm."
+  },
+  "wolkenschaf": {
+   "art": "ding",
+   "malen": [
+    832,
+    640
+   ],
+   "ziel": [
+    44,
+    36
+   ],
+   "text": "a cute small sheep whose wool is a fluffy white cloud, little dark face looking to the side, calm, short legs, four legs, side view."
+  },
+  "hirtenplatz": {
+   "art": "ding",
+   "malen": [
+    832,
+    704
+   ],
+   "ziel": [
+    50,
+    44
+   ],
+   "text": "a shepherd's resting place: a wooden crook leaning on a flat stone, a folded woolen blanket and a small brass bell."
+  },
+  "strohpuppe": {
+   "art": "ding",
+   "malen": [
+    512,
+    832
+   ],
+   "ziel": [
+    36,
+    56
+   ],
+   "text": "a friendly scarecrow made of straw with a wide straw hat and an orange scarf, arms stretched out, no human face."
+  },
+  "bild": {
+   "art": "ding",
+   "malen": [
+    768,
+    832
+   ],
+   "ziel": [
+    40,
+    44
+   ],
+   "text": "a small wooden easel with a child drawing of a crooked staircase and a sun."
+  },
+  "blumenkasten": {
+   "art": "ding",
+   "malen": [
+    832,
+    512
+   ],
+   "ziel": [
+    52,
+    34
+   ],
+   "text": "a long clay flower box with blue gentians, orange marigolds and hanging green leaves."
   }
  }
 }

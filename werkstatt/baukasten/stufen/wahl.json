@@ -1,0 +1,195 @@
+{
+ "ahorn": {
+  "datei": "roh/ahorn_1.png",
+  "farben": 32,
+  "loch": true,
+  "ab": 20
+ },
+ "ginkgo": {
+  "datei": "roh/ginkgo_1.png",
+  "farben": 32,
+  "loch": true,
+  "ab": 20
+ },
+ "bergkiefer": {
+  "datei": "roh/bergkiefer_2.png",
+  "farben": 32,
+  "loch": true,
+  "ab": 20
+ },
+ "saeule": {
+  "datei": "roh/saeule_1.png",
+  "farben": 32,
+  "loch": false,
+  "ab": 30
+ },
+ "zypresse": {
+  "datei": "roh/zypresse_1.png",
+  "farben": 32,
+  "loch": true,
+  "ab": 20
+ },
+ "busch": {
+  "datei": "roh/busch_1.png",
+  "farben": 32,
+  "loch": false,
+  "ab": 30
+ },
+ "busch2": {
+  "datei": "roh/busch2_1.png",
+  "farben": 32,
+  "loch": false,
+  "ab": 30
+ },
+ "fels1": {
+  "datei": "roh/fels1_1.png",
+  "farben": 32,
+  "loch": false,
+  "ab": 30
+ },
+ "fels2": {
+  "datei": "roh/fels2_1.png",
+  "farben": 32,
+  "loch": false,
+  "ab": 30
+ },
+ "stumpf": {
+  "datei": "roh/stumpf_1.png",
+  "farben": 32,
+  "loch": false,
+  "ab": 30
+ },
+ "schild": {
+  "datei": "roh/schild_1.png",
+  "farben": 32,
+  "loch": false,
+  "ab": 30
+ },
+ "bank": {
+  "datei": "roh/bank_1.png",
+  "farben": 32,
+  "loch": true,
+  "ab": 30
+ },
+ "steinlaterne": {
+  "datei": "roh/steinlaterne_1.png",
+  "farben": 32,
+  "loch": false,
+  "ab": 30
+ },
+ "kiste": {
+  "datei": "roh/kiste_1.png",
+  "farben": 32,
+  "loch": true,
+  "ab": 20
+ },
+ "brunnen": {
+  "datei": "roh/brunnen_1.png",
+  "farben": 32,
+  "loch": true,
+  "ab": 30
+ },
+ "hoch": {
+  "datei": "roh/hoch_1.png",
+  "farben": 32,
+  "loch": true,
+  "ab": 30
+ },
+ "halme1": {
+  "datei": "roh/halme1_1.png",
+  "farben": 32,
+  "loch": true,
+  "ab": 30
+ },
+ "halme2": {
+  "datei": "roh/halme2_1.png",
+  "farben": 32,
+  "loch": true,
+  "ab": 30
+ },
+ "enzian": {
+  "datei": "roh/enzian_1.png",
+  "farben": 32,
+  "loch": false,
+  "ab": 30
+ },
+ "steinturm": {
+  "datei": "roh/steinturm_1.png",
+  "farben": 32,
+  "loch": false,
+  "ab": 30
+ },
+ "steine": {
+  "datei": "roh/steine_1.png",
+  "farben": 32,
+  "loch": false,
+  "ab": 30
+ },
+ "steingesicht2": {
+  "datei": "roh/steingesicht2_1.png",
+  "farben": 32,
+  "loch": false,
+  "ab": 30
+ },
+ "fels3": {
+  "datei": "roh/fels3_3.png",
+  "farben": 32,
+  "loch": false,
+  "ab": 30
+ },
+ "ahorn_k": {
+  "datei": "roh/ahorn_1.png",
+  "farben": 32,
+  "loch": true,
+  "ab": 20,
+  "stueck": "ahorn",
+  "ziel": [
+   69,
+   81
+  ]
+ },
+ "ginkgo_k": {
+  "datei": "roh/ginkgo_1.png",
+  "farben": 32,
+  "loch": true,
+  "ab": 20,
+  "stueck": "ginkgo",
+  "ziel": [
+   66,
+   79
+  ]
+ },
+ "bergkiefer_k": {
+  "datei": "roh/bergkiefer_2.png",
+  "farben": 32,
+  "loch": true,
+  "ab": 20,
+  "stueck": "bergkiefer",
+  "ziel": [
+   69,
+   78
+  ]
+ },
+ "zypresse_k": {
+  "datei": "roh/zypresse_1.png",
+  "farben": 32,
+  "loch": true,
+  "ab": 20,
+  "stueck": "zypresse",
+  "ziel": [
+   43,
+   81
+  ]
+ },
+ "saeule_k": {
+  "datei": "roh/saeule_1.png",
+  "farben": 32,
+  "loch": false,
+  "ab": 30,
+  "stueck": "saeule",
+  "ziel": [
+   62,
+   79
+  ]
+ }
+}

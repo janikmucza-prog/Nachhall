@@ -1,0 +1,310 @@
+[
+ {
+  "name": "ahorn",
+  "datei": "ahorn.png",
+  "gross": "gross/ahorn.png",
+  "breite": 96,
+  "hoehe": 109,
+  "fuss": [
+   48,
+   108
+  ]
+ },
+ {
+  "name": "ginkgo",
+  "datei": "ginkgo.png",
+  "gross": "gross/ginkgo.png",
+  "breite": 92,
+  "hoehe": 107,
+  "fuss": [
+   46,
+   106
+  ]
+ },
+ {
+  "name": "bergkiefer",
+  "datei": "bergkiefer.png",
+  "gross": "gross/bergkiefer.png",
+  "breite": 93,
+  "hoehe": 108,
+  "fuss": [
+   46,
+   107
+  ]
+ },
+ {
+  "name": "saeule",
+  "datei": "saeule.png",
+  "gross": "gross/saeule.png",
+  "breite": 71,
+  "hoehe": 110,
+  "fuss": [
+   35,
+   109
+  ]
+ },
+ {
+  "name": "zypresse",
+  "datei": "zypresse.png",
+  "gross": "gross/zypresse.png",
+  "breite": 58,
+  "hoehe": 112,
+  "fuss": [
+   29,
+   111
+  ]
+ },
+ {
+  "name": "busch",
+  "datei": "busch.png",
+  "gross": "gross/busch.png",
+  "breite": 35,
+  "hoehe": 30,
+  "fuss": [
+   17,
+   29
+  ]
+ },
+ {
+  "name": "busch2",
+  "datei": "busch2.png",
+  "gross": "gross/busch2.png",
+  "breite": 35,
+  "hoehe": 30,
+  "fuss": [
+   17,
+   29
+  ]
+ },
+ {
+  "name": "fels1",
+  "datei": "fels1.png",
+  "gross": "gross/fels1.png",
+  "breite": 36,
+  "hoehe": 30,
+  "fuss": [
+   18,
+   29
+  ]
+ },
+ {
+  "name": "fels2",
+  "datei": "fels2.png",
+  "gross": "gross/fels2.png",
+  "breite": 38,
+  "hoehe": 25,
+  "fuss": [
+   19,
+   24
+  ]
+ },
+ {
+  "name": "stumpf",
+  "datei": "stumpf.png",
+  "gross": "gross/stumpf.png",
+  "breite": 34,
+  "hoehe": 28,
+  "fuss": [
+   17,
+   27
+  ]
+ },
+ {
+  "name": "schild",
+  "datei": "schild.png",
+  "gross": "gross/schild.png",
+  "breite": 32,
+  "hoehe": 36,
+  "fuss": [
+   16,
+   35
+  ]
+ },
+ {
+  "name": "bank",
+  "datei": "bank.png",
+  "gross": "gross/bank.png",
+  "breite": 50,
+  "hoehe": 16,
+  "fuss": [
+   25,
+   15
+  ]
+ },
+ {
+  "name": "steinlaterne",
+  "datei": "steinlaterne.png",
+  "gross": "gross/steinlaterne.png",
+  "breite": 30,
+  "hoehe": 36,
+  "fuss": [
+   15,
+   35
+  ]
+ },
+ {
+  "name": "kiste",
+  "datei": "kiste.png",
+  "gross": "gross/kiste.png",
+  "breite": 31,
+  "hoehe": 34,
+  "fuss": [
+   15,
+   33
+  ]
+ },
+ {
+  "name": "brunnen",
+  "datei": "brunnen.png",
+  "gross": "gross/brunnen.png",
+  "breite": 50,
+  "hoehe": 60,
+  "fuss": [
+   25,
+   59
+  ]
+ },
+ {
+  "name": "hoch",
+  "datei": "hoch.png",
+  "gross": "gross/hoch.png",
+  "breite": 38,
+  "hoehe": 36,
+  "fuss": [
+   19,
+   35
+  ]
+ },
+ {
+  "name": "halme1",
+  "datei": "halme1.png",
+  "gross": "gross/halme1.png",
+  "breite": 26,
+  "hoehe": 14,
+  "fuss": [
+   13,
+   13
+  ]
+ },
+ {
+  "name": "halme2",
+  "datei": "halme2.png",
+  "gross": "gross/halme2.png",
+  "breite": 24,
+  "hoehe": 15,
+  "fuss": [
+   12,
+   14
+  ]
+ },
+ {
+  "name": "enzian",
+  "datei": "enzian.png",
+  "gross": "gross/enzian.png",
+  "breite": 14,
+  "hoehe": 22,
+  "fuss": [
+   7,
+   21
+  ]
+ },
+ {
+  "name": "steinturm",
+  "datei": "steinturm.png",
+  "gross": "gross/steinturm.png",
+  "breite": 24,
+  "hoehe": 25,
+  "fuss": [
+   12,
+   24
+  ]
+ },
+ {
+  "name": "steine",
+  "datei": "steine.png",
+  "gross": "gross/steine.png",
+  "breite": 28,
+  "hoehe": 10,
+  "fuss": [
+   14,
+   9
+  ]
+ },
+ {
+  "name": "steingesicht2",
+  "datei": "steingesicht2.png",
+  "gross": "gross/steingesicht2.png",
+  "breite": 67,
+  "hoehe": 110,
+  "fuss": [
+   33,
+   109
+  ]
+ },
+ {
+  "name": "fels3",
+  "datei": "fels3.png",
+  "gross": "gross/fels3.png",
+  "breite": 38,
+  "hoehe": 30,
+  "fuss": [
+   19,
+   29
+  ]
+ },
+ {
+  "name": "ahorn_k",
+  "datei": "ahorn_k.png",
+  "gross": "gross/ahorn_k.png",
+  "breite": 69,
+  "hoehe": 78,
+  "fuss": [
+   34,
+   77
+  ]
+ },
+ {
+  "name": "ginkgo_k",
+  "datei": "ginkgo_k.png",
+  "gross": "gross/ginkgo_k.png",
+  "breite": 66,
+  "hoehe": 77,
+  "fuss": [
+   33,
+   76
+  ]
+ },
+ {
+  "name": "bergkiefer_k",
+  "datei": "bergkiefer_k.png",
+  "gross": "gross/bergkiefer_k.png",
+  "breite": 67,
+  "hoehe": 78,
+  "fuss": [
+   33,
+   77
+  ]
+ },
+ {
+  "name": "zypresse_k",
+  "datei": "zypresse_k.png",
+  "gross": "gross/zypresse_k.png",
+  "breite": 42,
+  "hoehe": 81,
+  "fuss": [
+   21,
+   80
+  ]
+ },
+ {
+  "name": "saeule_k",
+  "datei": "saeule_k.png",
+  "gross": "gross/saeule_k.png",
+  "breite": 51,
+  "hoehe": 79,
+  "fuss": [
+   25,
+   78
+  ]
+ }
+]

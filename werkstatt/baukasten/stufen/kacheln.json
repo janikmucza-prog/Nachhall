@@ -1,0 +1,26 @@
+{
+ "gras": {
+  "datei": "roh/almwiese_2.png",
+  "groesse": 192,
+  "ruhe": 0.55,
+  "farben": 24
+ },
+ "gras2": {
+  "datei": "roh/herbstwiese_1.png",
+  "groesse": 192,
+  "ruhe": 0.6,
+  "farben": 24
+ },
+ "weg": {
+  "datei": "roh/plattenweg_2.png",
+  "groesse": 192,
+  "ruhe": 0.8,
+  "farben": 28
+ },
+ "platz": {
+  "datei": "roh/hofpflaster_1.png",
+  "groesse": 192,
+  "ruhe": 0.8,
+  "farben": 28
+ }
+}

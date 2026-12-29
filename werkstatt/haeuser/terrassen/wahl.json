@@ -1,0 +1,264 @@
+{
+ "t_rasthaus": {
+  "datei": "roh/t_rasthaus_1.png",
+  "farben": 44,
+  "ziel": [
+   184,
+   150
+  ],
+  "loch": false,
+  "ab": 30
+ },
+ "t_kraemer": {
+  "datei": "roh/t_kraemer_1.png",
+  "farben": 44,
+  "ziel": [
+   184,
+   150
+  ],
+  "loch": false,
+  "ab": 30
+ },
+ "t_stapel": {
+  "datei": "roh/t_stapel_3.png",
+  "farben": 44,
+  "ziel": [
+   140,
+   196
+  ],
+  "loch": false,
+  "ab": 30
+ },
+ "t_schief": {
+  "datei": "roh/t_schief_2.png",
+  "farben": 44,
+  "ziel": [
+   190,
+   164
+  ],
+  "loch": true,
+  "ab": 30,
+  "unten": 696
+ },
+ "berggesicht": {
+  "datei": "roh/berggesicht_1.png",
+  "farben": 48,
+  "ziel": [
+   252,
+   180
+  ],
+  "loch": true,
+  "ab": 20
+ },
+ "teehecke": {
+  "datei": "roh/teehecke_2.png",
+  "farben": 30,
+  "ziel": [
+   72,
+   44
+  ],
+  "loch": false,
+  "ab": 30
+ },
+ "mauer": {
+  "datei": "roh/mauer_1.png",
+  "farben": 30,
+  "ziel": [
+   132,
+   44
+  ],
+  "loch": false,
+  "ab": 30
+ },
+ "klippe_kante": {
+  "datei": "roh/klippe_kante_1.png",
+  "farben": 30,
+  "ziel": [
+   160,
+   72
+  ],
+  "loch": false,
+  "ab": 30
+ },
+ "teetisch": {
+  "datei": "roh/teetisch_2.png",
+  "farben": 30,
+  "ziel": [
+   74,
+   55
+  ],
+  "loch": true,
+  "ab": 30
+ },
+ "trocknen": {
+  "datei": "roh/trocknen_1.png",
+  "farben": 30,
+  "ziel": [
+   77,
+   55
+  ],
+  "loch": true,
+  "ab": 30
+ },
+ "koerbe": {
+  "datei": "roh/koerbe_2.png",
+  "farben": 30,
+  "ziel": [
+   62,
+   48
+  ],
+  "loch": true,
+  "ab": 20
+ },
+ "waage": {
+  "datei": "roh/waage_1.png",
+  "farben": 30,
+  "ziel": [
+   53,
+   55
+  ],
+  "loch": true,
+  "ab": 30
+ },
+ "briefkaesten": {
+  "datei": "roh/briefkaesten_2.png",
+  "farben": 30,
+  "ziel": [
+   36,
+   86
+  ],
+  "loch": true,
+  "ab": 30
+ },
+ "klingeln": {
+  "datei": "roh/klingeln_1.png",
+  "farben": 30,
+  "ziel": [
+   41,
+   58
+  ],
+  "loch": true,
+  "ab": 30
+ },
+ "werkbank": {
+  "datei": "roh/werkbank_2.png",
+  "farben": 30,
+  "ziel": [
+   77,
+   58
+  ],
+  "loch": true,
+  "ab": 30
+ },
+ "stufenstapel": {
+  "datei": "roh/stufenstapel_1.png",
+  "farben": 30,
+  "ziel": [
+   67,
+   46
+  ],
+  "loch": false,
+  "ab": 30
+ },
+ "nagel": {
+  "datei": "roh/nagel_2.png",
+  "farben": 30,
+  "ziel": [
+   41,
+   77
+  ],
+  "loch": false,
+  "ab": 30
+ },
+ "schieftisch": {
+  "datei": "roh/schieftisch_2.png",
+  "farben": 30,
+  "ziel": [
+   60,
+   48
+  ],
+  "loch": true,
+  "ab": 30
+ },
+ "schubkarre": {
+  "datei": "roh/schubkarre_2.png",
+  "farben": 30,
+  "ziel": [
+   67,
+   46
+  ],
+  "loch": false,
+  "ab": 30
+ },
+ "windspiel": {
+  "datei": "roh/windspiel_2.png",
+  "farben": 30,
+  "ziel": [
+   43,
+   67
+  ],
+  "loch": true,
+  "ab": 30
+ },
+ "laternenschnur": {
+  "datei": "roh/laternenschnur_2.png",
+  "farben": 30,
+  "ziel": [
+   150,
+   46
+  ],
+  "loch": false,
+  "ab": 30,
+  "schein": false
+ },
+ "wolkenschaf": {
+  "datei": "roh/wolkenschaf_1.png",
+  "farben": 30,
+  "ziel": [
+   53,
+   43
+  ],
+  "loch": false,
+  "ab": 30
+ },
+ "hirtenplatz": {
+  "datei": "roh/hirtenplatz_2.png",
+  "farben": 30,
+  "ziel": [
+   60,
+   53
+  ],
+  "loch": false,
+  "ab": 30
+ },
+ "strohpuppe": {
+  "datei": "roh/strohpuppe_2.png",
+  "farben": 30,
+  "ziel": [
+   43,
+   67
+  ],
+  "loch": false,
+  "ab": 30
+ },
+ "bild": {
+  "datei": "roh/bild_1.png",
+  "farben": 30,
+  "ziel": [
+   48,
+   53
+  ],
+  "loch": true,
+  "ab": 30
+ },
+ "blumenkasten": {
+  "datei": "roh/blumenkasten_1.png",
+  "farben": 30,
+  "ziel": [
+   62,
+   41
+  ],
+  "loch": false,
+  "ab": 30
+ }
+}

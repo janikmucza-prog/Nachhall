@@ -1,0 +1,288 @@
+[
+ {
+  "name": "t_rasthaus",
+  "datei": "t_rasthaus.png",
+  "gross": "gross/t_rasthaus.png",
+  "breite": 167,
+  "hoehe": 150,
+  "fuss": [
+   83,
+   149
+  ]
+ },
+ {
+  "name": "t_kraemer",
+  "datei": "t_kraemer.png",
+  "gross": "gross/t_kraemer.png",
+  "breite": 156,
+  "hoehe": 150,
+  "fuss": [
+   78,
+   149
+  ]
+ },
+ {
+  "name": "t_stapel",
+  "datei": "t_stapel.png",
+  "gross": "gross/t_stapel.png",
+  "breite": 86,
+  "hoehe": 196,
+  "fuss": [
+   43,
+   195
+  ]
+ },
+ {
+  "name": "teehecke",
+  "datei": "teehecke.png",
+  "gross": "gross/teehecke.png",
+  "breite": 72,
+  "hoehe": 30,
+  "fuss": [
+   36,
+   29
+  ]
+ },
+ {
+  "name": "mauer",
+  "datei": "mauer.png",
+  "gross": "gross/mauer.png",
+  "breite": 119,
+  "hoehe": 44,
+  "fuss": [
+   59,
+   43
+  ]
+ },
+ {
+  "name": "klippe_kante",
+  "datei": "klippe_kante.png",
+  "gross": "gross/klippe_kante.png",
+  "breite": 160,
+  "hoehe": 72,
+  "fuss": [
+   80,
+   71
+  ]
+ },
+ {
+  "name": "teetisch",
+  "datei": "teetisch.png",
+  "gross": "gross/teetisch.png",
+  "breite": 72,
+  "hoehe": 55,
+  "fuss": [
+   36,
+   54
+  ]
+ },
+ {
+  "name": "trocknen",
+  "datei": "trocknen.png",
+  "gross": "gross/trocknen.png",
+  "breite": 77,
+  "hoehe": 32,
+  "fuss": [
+   38,
+   31
+  ]
+ },
+ {
+  "name": "waage",
+  "datei": "waage.png",
+  "gross": "gross/waage.png",
+  "breite": 51,
+  "hoehe": 55,
+  "fuss": [
+   25,
+   54
+  ]
+ },
+ {
+  "name": "briefkaesten",
+  "datei": "briefkaesten.png",
+  "gross": "gross/briefkaesten.png",
+  "breite": 12,
+  "hoehe": 86,
+  "fuss": [
+   6,
+   85
+  ]
+ },
+ {
+  "name": "klingeln",
+  "datei": "klingeln.png",
+  "gross": "gross/klingeln.png",
+  "breite": 29,
+  "hoehe": 58,
+  "fuss": [
+   14,
+   57
+  ]
+ },
+ {
+  "name": "werkbank",
+  "datei": "werkbank.png",
+  "gross": "gross/werkbank.png",
+  "breite": 77,
+  "hoehe": 47,
+  "fuss": [
+   38,
+   46
+  ]
+ },
+ {
+  "name": "stufenstapel",
+  "datei": "stufenstapel.png",
+  "gross": "gross/stufenstapel.png",
+  "breite": 67,
+  "hoehe": 39,
+  "fuss": [
+   33,
+   38
+  ]
+ },
+ {
+  "name": "nagel",
+  "datei": "nagel.png",
+  "gross": "gross/nagel.png",
+  "breite": 33,
+  "hoehe": 77,
+  "fuss": [
+   16,
+   76
+  ]
+ },
+ {
+  "name": "schieftisch",
+  "datei": "schieftisch.png",
+  "gross": "gross/schieftisch.png",
+  "breite": 58,
+  "hoehe": 48,
+  "fuss": [
+   29,
+   47
+  ]
+ },
+ {
+  "name": "schubkarre",
+  "datei": "schubkarre.png",
+  "gross": "gross/schubkarre.png",
+  "breite": 41,
+  "hoehe": 46,
+  "fuss": [
+   20,
+   45
+  ]
+ },
+ {
+  "name": "windspiel",
+  "datei": "windspiel.png",
+  "gross": "gross/windspiel.png",
+  "breite": 16,
+  "hoehe": 67,
+  "fuss": [
+   8,
+   66
+  ]
+ },
+ {
+  "name": "wolkenschaf",
+  "datei": "wolkenschaf.png",
+  "gross": "gross/wolkenschaf.png",
+  "breite": 53,
+  "hoehe": 42,
+  "fuss": [
+   26,
+   41
+  ]
+ },
+ {
+  "name": "hirtenplatz",
+  "datei": "hirtenplatz.png",
+  "gross": "gross/hirtenplatz.png",
+  "breite": 60,
+  "hoehe": 47,
+  "fuss": [
+   30,
+   46
+  ]
+ },
+ {
+  "name": "strohpuppe",
+  "datei": "strohpuppe.png",
+  "gross": "gross/strohpuppe.png",
+  "breite": 43,
+  "hoehe": 62,
+  "fuss": [
+   21,
+   61
+  ]
+ },
+ {
+  "name": "bild",
+  "datei": "bild.png",
+  "gross": "gross/bild.png",
+  "breite": 36,
+  "hoehe": 53,
+  "fuss": [
+   18,
+   52
+  ]
+ },
+ {
+  "name": "blumenkasten",
+  "datei": "blumenkasten.png",
+  "gross": "gross/blumenkasten.png",
+  "breite": 62,
+  "hoehe": 33,
+  "fuss": [
+   31,
+   32
+  ]
+ },
+ {
+  "name": "t_schief",
+  "datei": "t_schief.png",
+  "gross": "gross/t_schief.png",
+  "breite": 187,
+  "hoehe": 164,
+  "fuss": [
+   93,
+   163
+  ]
+ },
+ {
+  "name": "laternenschnur",
+  "datei": "laternenschnur.png",
+  "gross": "gross/laternenschnur.png",
+  "breite": 112,
+  "hoehe": 46,
+  "fuss": [
+   56,
+   45
+  ]
+ },
+ {
+  "name": "berggesicht",
+  "datei": "berggesicht.png",
+  "gross": "gross/berggesicht.png",
+  "breite": 252,
+  "hoehe": 165,
+  "fuss": [
+   126,
+   164
+  ]
+ },
+ {
+  "name": "koerbe",
+  "datei": "koerbe.png",
+  "gross": "gross/koerbe.png",
+  "breite": 62,
+  "hoehe": 37,
+  "fuss": [
+   31,
+   36
+  ]
+ }
+]
