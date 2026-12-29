@@ -101,8 +101,7 @@ function zeichen(r, x, y) {
   else if (r === '!') { el(0, -1.6, 1.3, 3.2, '#c83c30'); el(0, 3.8, 1.2, 1.2, '#c83c30'); }
   else { const h = 1 + Math.sin(q / 12) * 0.08; el(-1.7 * h, -1 * h, 2.2 * h, 2 * h, '#d84860'); el(1.7 * h, -1 * h, 2.2 * h, 2 * h, '#d84860'); c.fillStyle = '#d84860'; c.beginPath(); c.moveTo(x - 3.7 * h, y - 0.2); c.lineTo(x + 3.7 * h, y - 0.2); c.lineTo(x, y + 4 * h); c.fill(); }
 }
-const PH = 64; let feldOben = 0;                      // das Feld liegt unten, außer das Wesen steht dort
-const feldY = () => feldOben ? 3 : 160 - PH - 2;
+const PH = 64, feldY = () => 160 - PH - 2;            // das Feld liegt immer unten, der Blick rutscht ein Stück mit, damit beide darüber stehen
 function kopfzeile(g, satz) {
   const y = feldY(); kasten(3, y, 234, PH); tx(g.name, 11, y + 5, { fett: true, c: '#2a2438' }); tx('Lv ' + g.lv, 15 + breite(g.name, 8) + 3, y + 6, { g: 7, c: '#7a6a5a' });
   const b = besuch(); ctx.drawImage(schonung.bild.siegelBild(), 214, y + 3.5, 11, 11); if (b) tx(String(b.siegel), 212, y + 5, { g: 7.5, a: 'right', c: b.siegel ? '#5a4a2a' : '#b84a38' });
@@ -121,21 +120,21 @@ function wahlFeld(g) {
   });
 }
 // Was darauf passiert, steht kurz im selben Feld und geht von selbst weiter. Ein Tipp geht schneller
-function zeige(g, satz, n) { let t = n || 84; const q = umbruch(satz, 216, 7.5); return fenster({ merk: 'pk_satz', zeichne() { kopfzeile(g, q[0]); if (q[1]) tx(q[1], 11, feldY() + 27, { g: 7.5, c: '#4a4058' }); if (--t <= 0) this.fertig(); }, tipp() { if (t < (n || 84) - 12) this.fertig(); }, taste(k) { if ((k === 'a' || k === 'b') && t < (n || 84) - 12) this.fertig(); } }); }
+function zeige(g, satz, n) { let t = n || 84; const q = umbruch(satz, 216, 7.5); return fenster({ merk: 'pk_satz', zeichne() { kopfzeile(g, q[0]); for (let i = 1; i < q.length; i++) tx(q[i], 11, feldY() + 16 + i * 11, { g: 7.5, c: '#4a4058' }); if (--t <= 0) this.fertig(); }, tipp() { if (t < (n || 84) - 12) this.fertig(); }, taste(k) { if ((k === 'a' || k === 'b') && t < (n || 84) - 12) this.fertig(); } }); }
 
 // ---------- Der Ablauf ----------
-function platz(o) {      // vor der Figur, zwei Felder weit, sonst wo es geht. Steht jemand auf der Stelle, die eine Zone nennt, daneben
+function platz(o) {      // vor der Figur, zwei Felder weit, sonst wo es geht. Wer nach unten geht, trifft es neben sich, sonst verdeckt der Halm das Gesicht. Steht jemand auf der Stelle, die eine Zone nennt, daneben
   const s = W.s, gut = (x, y) => (frei(x, y) || (W.ritt && kachel(x, y) === '~')) && !(x === s.x && y === s.y) && !(W.karte.tore || []).some(t => t[0] === x && t[1] === y), L = []; if (o.x !== undefined) { if (gut(o.x, o.y)) return [o.x, o.y]; for (const [a, b] of N4) L.push([o.x + a, o.y + b]); }
-  const D = [s.dir, ...[2, 3, 1, 0].filter(d => d !== s.dir)]; for (const d of D) if (gut(s.x + DX[d], s.y + DY[d])) L.push([s.x + DX[d] * 2, s.y + DY[d] * 2]); for (const d of D) L.push([s.x + DX[d], s.y + DY[d]]); return L.find(p => gut(...p)) || [s.x + DX[s.dir], s.y + DY[s.dir]];
+  const D = [...new Set(s.dir ? [s.dir, 2, 3, 1, 0] : [2, 3, 0, 1])]; for (const d of D) if (gut(s.x + DX[d], s.y + DY[d])) L.push([s.x + DX[d] * 2, s.y + DY[d] * 2]); for (const d of D) L.push([s.x + DX[d], s.y + DY[d]]); return L.find(p => gut(...p)) || [s.x + DX[s.dir], s.y + DY[s.dir]];
 }
 async function lauf(o) {
   const S = W.sg, k = W.karte, id = o.id || k.id, s = W.s; if (!besuch() || !S || S.trifft) return null; const art = artVon(id, o.name || waehle(id, o)); if (!art) return null; S.trifft = 1; if (o.gut) kann(id); let g = null;
   try {
     while (s.geht > 0) { s.geht--; s.px += DX[s.dir]; s.py += DY[s.dir]; await pause(1); } s.px = s.x * TS; s.py = s.y * TS; if (ZIEH) ZIEH.rest = 0;      // erst den Schritt zu Ende gehen
-    const [x, y] = platz(o), e = eintrag(art.name); g = S.gegenueber = { gast: 1, begegnung: 1, art, name: art.name, nr: wesenNr(art.name), lv: stufe(art), x, y, px: x * TS, py: y * TS, dir: s.x < x ? 2 : s.x > x ? 3 : s.y < y ? 1 : 0, l: null, z: 'raschelt', t: 0, r: 'ruhig', regungen: [], runde: 0, zuckte: 0, zut: Math.max(0, Math.min(KOERNER, (o.zut || 0) + (e.freund ? 1 : 0))), glanz: Math.random() < 1 / 8192 };
+    const [x, y] = platz(o), e = eintrag(art.name); g = S.gegenueber = { gast: 1, begegnung: 1, art, name: art.name, nr: wesenNr(art.name), lv: stufe(art), x, y, px: x * TS, py: y * TS, dir: s.x < x ? 2 : s.x > x ? 3 : s.y < y ? 1 : 0, l: null, z: 'raschelt', t: 0, r: '', regungen: [], runde: 0, zuckte: 0, zut: Math.max(0, Math.min(KOERNER, (o.zut || 0) + (e.freund ? 1 : 0))), glanz: Math.random() < 1 / 8192 };
     s.dir = x < s.x ? 2 : x > s.x ? 3 : y < s.y ? 1 : 0; W.dinge.push({ sg: 1, gast: g, px: g.px, py: g.py, male: () => maleTier(g) });
     if (!o.leise) { for (let i = 0; i < 3; i++) { ton(40 + zufall(6), 0.07, 'sawtooth', 0.035); await pause(12); } } g.z = 'auf'; g.t = 0; ton(72, 0.12, 'sine', 0.06); ton(79, 0.2, 'sine', 0.05); if (kachel(x, y) !== '~') staub(x, y, 6, ['#d8f49c', '#8cc858', '#ffffff'], 0.7); await pause(20); g.z = 'da';
-    e.n++; SP.gesehen[g.nr] = 1; schonung.pruefeNeun(); feldOben = g.sy > 92 ? 1 : 0; if (!stand().tipp.gras) { stand().tipp.gras = 1; await zeige(g, g.name + ' steht vor dir. Schau, was es gerade tut, und antworte darauf. Oder tu nichts, das ist auch eine Antwort.', 420); }
+    e.n++; SP.gesehen[g.nr] = 1; schonung.pruefeNeun(); if (!stand().tipp.gras) { stand().tipp.gras = 1; await zeige(g, g.name + ' steht vor dir. Schau, was es gerade tut, und antworte darauf. Oder tu nichts, das ist auch eine Antwort.', 420); }
     return await runden(g, id, e);
   } finally { S.trifft = 0; S.gegenueber = null; S.seit = 0; if (g) { fort(g); if (W.sg === S) { S.x = s.x; S.y = s.y; S.still = 0; } } }
 }
@@ -154,7 +153,7 @@ async function runden(g, id, e) {
     }
     if (w === 'siegel') {
       if (!besuch().siegel) { await zeige(g, 'Kein Gastsiegel mehr. Es tut so, als hätte es das nicht bemerkt.'); continue; } if (r.scheu) { g.runde++; ruhe = 0; await zuckt(); if (g.zuckte > 1) return geht('Weg. Das war ein Schreck zu viel.'); continue; }
-      if (g.zut >= KOERNER - 0.001) { const v = await wahl(['Siegel', 'Laufen lassen'], { x: 128, y: feldOben ? PH + 8 : 62, w: 106, zh: 14, titel: 'Und jetzt?', schild: 1 }); if (v < 0) continue; if (v === 1) { await laufen(g); return 'frei'; } }
+      if (g.zut >= KOERNER - 0.001) { const v = await wahl(['Siegel', 'Laufen lassen'], { x: 128, y: 58, w: 106, zh: 14, titel: 'Und jetzt?', schild: 1 }); if (v < 0) continue; if (v === 1) { await laufen(g); return 'frei'; } }
       await binde(g, chanceBei(g)); if (g.fest) return 'gebunden'; g.z = 'geht'; g.t = 0; await pause(30); return 'geht';
     }
     if (w === 'frei') { await laufen(g); return 'frei'; }
@@ -165,8 +164,9 @@ async function begegne(o) { o = o || {}; if (!besuch() || !W.sg || W.sg.trifft) 
 // ---------- Unter und über den Figuren malen, zuletzt Halm und Zeichen ----------
 { const alt = zeichneKarte; zeichneKarte = function (X, k, kx, ky, vw, vh, nr, bew, dunkel, danach) { const z = k.sg && bew && ZONE[k.id]; if (z && z.unter) bew.push({ y: -9999.5, z() { X.save(); z.unter(k, kx, ky); X.restore(); } }); return alt(X, k, kx, ky, vw, vh, nr, bew, dunkel, danach); }; }
 schonung.haken = (k, kx, ky, dunkel) => {            // ruft js/08o_schonung.js in seiner Umhüllung von zeichneStimmung auf, vor Halm und Siegelanzeige
+  const S = W.sg, u = S && S.gegenueber; if (S) { const tief = u ? Math.max(W.s.py, u.py) + 16 - (ky - (S.blick || 0)) / 2 : 0, soll = u ? Math.max(0, tief - 88) * 2 : 0; if (soll || S.blick) { S.blick = Math.abs(soll - (S.blick || 0)) < 0.6 ? soll : (S.blick || 0) + (soll - (S.blick || 0)) * 0.16; k.kamera = -Math.round(S.blick); } }
   const z = ZONE[k.id]; if (z && z.ueber) { ctx.save(); z.ueber(k, kx, ky, dunkel); ctx.restore(); } };
-schonung.halm = (kx, ky) => { const g = W.sg && W.sg.gegenueber; if (!g || g.z === 'raschelt' || g.z === 'geht') return; const z = g.z; g.z = 'da'; maleHalm(g, kx, ky); g.z = z; const y = Math.max(20, g.py + 13 - ky / 2 - schonung.bild.kopfHoehe(g)) - 17; g.sy = g.py + 16 - ky / 2; if (y > 8) zeichen(z === 'zuckt' ? '!' : g.r, g.sx, y); else zeichen(z === 'zuckt' ? '!' : g.r, g.sx + 30, y + 14); };
+schonung.halm = (kx, ky) => { const g = W.sg && W.sg.gegenueber; if (!g || g.z === 'raschelt' || g.z === 'geht') return; const z = g.z; g.z = 'da'; maleHalm(g, kx, ky); g.z = z; const y = Math.max(20, g.py + 13 - ky / 2 - schonung.bild.kopfHoehe(g)) - 17; g.sy = g.py + 16 - ky / 2; if (!g.r) return; if (y > 8) zeichen(z === 'zuckt' ? '!' : g.r, g.sx, y); else zeichen(z === 'zuckt' ? '!' : g.r, g.sx + 30, y + 14); };
 Object.assign(schonung, { zone: (id, o) => { ZONE[id] = Object.assign({ grundrate: 9 }, ZONE[id], o); return ZONE[id]; }, begegne, waehle, neuDran, zonenZiel, kann, laeuft, schritt, REGUNG, RUNDEN });
 
 // ===================================================================

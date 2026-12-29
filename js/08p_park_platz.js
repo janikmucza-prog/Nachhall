@@ -24,7 +24,7 @@ const STUECK_SATZ = {
   pk_heide: 'Eine Ähre. Hinter dem Ohr stand sie dir besser.', pk_schnee: 'Schnee in einer Tasse. Er weiß es immer noch nicht.', pk_kristall: 'Kristallstaub. Er leuchtet nur, wenn man nicht genau hinsieht.', pk_lagune: 'Eine Muschel. Sie rauscht. Manchmal räuspert sie sich.', pk_wueste: 'Eine sehr kleine Wüste mit einer sehr kleinen Fahne.', pk_vulkan: 'Eine Schale warme Asche. Jemand hat zwei Kastanien hineingelegt.',
 }, STUECK_NAME = { pk_heide: 'die Ähre', pk_schnee: 'den Schnee', pk_kristall: 'den Staub', pk_lagune: 'die Muschel', pk_wueste: 'den Sand', pk_vulkan: 'die Asche' };
 const offen = (id) => !LANDTOR[id] || warIn(LANDTOR[id].dorf);
-schonung.oeffne = () => { for (const id in LANDTOR) { if (offen(id)) SP.flags[LANDTOR[id].flagge] = 1; else delete SP.flags[LANDTOR[id].flagge]; } };      // läuft bei jedem Kartenwechsel, damit stimmen auch alte Stände sofort
+schonung.oeffne = (k) => { if (k && k.sg) k.kamera = 0; for (const id in LANDTOR) { if (offen(id)) SP.flags[LANDTOR[id].flagge] = 1; else delete SP.flags[LANDTOR[id].flagge]; } };      // läuft bei jedem Kartenwechsel, damit stimmen auch alte Stände sofort
 for (const id in LANDTOR) EREIGNIS[LANDTOR[id].ereignis] = async () => { ton(50, 0.2, 'triangle', 0.06); await sag(LANDTOR[id].tor); };
 schonung.offen = offen; schonung.torSatz = (id) => (LANDTOR[id] || {}).tor || ''; schonung.wegTor = Object.fromEntries(Object.values(LANDTOR).map(l => [l.ereignis, l.tor]));      // holt sich js/08m_karte.js für WEG_TOR
 

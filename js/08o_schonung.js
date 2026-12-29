@@ -313,7 +313,7 @@ function stegSchritt(vx) { const q = W.karte.steg, S = W.sg, s = W.s; if (!q || 
 { const alt = weltSchritt; weltSchritt = function () { alt(); if (!hier() || W.karte.sg === 2 || !W.sg || W.wechsel || UI.length || sperre || K) return; takt();      // auf dem Wartplatz (sg: 2) raschelt nichts
   }; }
 { const alt = betreten; betreten = function (id, k) {
-  alt(id, k); schonung.oeffne(); const war = besuch(); if (war && !drinSg(id)) { const n = war.siegel; beende(); setTimeout(() => { if (W && W.karte === k) kurzmeldung(n ? 'Besuch zu Ende. ' + (n === 1 ? 'Ein Gastsiegel bleibt' : n + ' Gastsiegel bleiben') + ' bei Schlich.' : 'Besuch zu Ende.'); }, 500); }
+  alt(id, k); schonung.oeffne(k); const war = besuch(); if (war && !drinSg(id)) { const n = war.siegel; beende(); setTimeout(() => { if (W && W.karte === k) kurzmeldung(n ? 'Besuch zu Ende. ' + (n === 1 ? 'Ein Gastsiegel bleibt' : n + ' Gastsiegel bleiben') + ' bei Schlich.' : 'Besuch zu Ende.'); }, 500); }
   if (!k.sg || k.innen) return; W.partner = null; W.dinge = W.dinge || []; W.sg = { gaeste: [], ringe: [], hall: [], uhr: 200 + zufall(200), boe: 0, still: 0, x: W.s.x, y: W.s.y, zeit: new Map() };
   if (id === 'schonung') { W.dinge.push({ sg: 1, px: 19 * 16, py: 15 * 16, tief: -6, male: () => bogenBild(W.sg.klang ? [2, 3, 4, 3, 2, 1, 0, 1][(bildNr >> (W.sg.boe ? 2 : 3)) & 7] : 2) }); }
   if (id === 'sg_platz' && SP.team.length) { const f = { id: 'sg_partner', fn: 'sgPartner', dir: 1, x: 23, y: 30, px: 23 * 16, py: 30 * 16, hx: 23, hy: 30, t: 99, geht: 0, schritt: 0, get wesen() { return SP.team[0] ? WESEN[SP.team[0].nr].name : 'Tupfkitz'; } }; W.fig.push(f); }
