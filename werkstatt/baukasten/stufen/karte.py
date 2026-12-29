@@ -6,7 +6,7 @@ from scipy import ndimage as nd
 U=os.path.dirname(os.path.abspath(__file__))+'/';HH_=U+'../../haeuser/';NAME=sys.argv[1];K_=json.load(open(U+f'karten/{NAME}.json'));SCHNEE=K_.get('schnee',0)
 P=json.load(open(U+f'karten/{NAME}.plan.json'));Z=P['raster'];Z[0],Z[-1]=[''.join('=' if c not in '#~.' else c for c in z) for z in(Z[0],Z[-1])];h,w=len(Z),len(Z[0]);W,HH=w*32,h*32;r=random.Random(7);y,x=np.mgrid[:HH,:W]
 def bild(n):
-    for d in(HH_+'terrassen/',HH_+'gipfeldorf/',U):
+    for d in(HH_+'terrassen/',HH_+'gipfeldorf/',U+'orte/',U):
         if os.path.exists(d+n+'.png'): return Image.open(d+n+'.png').convert('RGBA')
     raise SystemExit('fehlt '+n)
 def rausch(g,s):
@@ -30,7 +30,7 @@ for (a_,b_),(c_,d_) in K_.get('pfade',[]):
 BEET=K_.get('beete',[])
 for a_,b_,c_,d_,_ in BEET:
     m=(x>a_+(rausch(9,71)-.5)*9)&(x<c_+(rausch(9,72)-.5)*9)&(y>b_+(rausch(9,73)-.5)*7)&(y<d_+(rausch(9,74)-.5)*7);f_=np.where(((y-b_)%14)<3,.7,np.where(((y-b_)%14)<7,1.12,.95));B[m]=(np.array([146,106,70])*f_[...,None]*(.88+.24*rausch(4,75)[...,None]))[m];m2=m&~nd.binary_erosion(m,iterations=2);B[m2]*=.7
-wolke=feld('~',10,.5);fels=feld('#',9,.3);land=~wolke
+wolke=feld('~B',10,.5);fels=feld('#',9,.3);land=~wolke
 platz=feld(':w',9,.25);weg=feld('=',8,.22)|(feld('=:w',9,.25)&platz)
 sp,sw=kachel('platz'),kachel('weg');sp*=np.array([214,190,146.])/sp.mean((0,1));sw*=np.array([222,200,152.])/sw.mean((0,1))
 stein=weg|platz;s=nd.gaussian_filter(stein.astype(float),4);B*=(1-.3*s*(1-stein))[...,None];B[platz]=sp[platz];wg=weg&~platz;B[wg]=sw[wg]
@@ -58,8 +58,14 @@ B[wolke]=cw[wolke]
 k=bild('klippe_kante');ka=np.array(k)[18:58,20:140,:3].astype(float);ka=np.concatenate([ka,ka[:,::-1]],1);kl=np.tile(ka,(1,W//ka.shape[1]+2,1))
 ab=np.full((HH,W),999)                                                       # Abstand zum Land direkt darueber
 for j in range(1,HH): ab[j]=np.where(land[j],0,np.minimum(ab[j-1]+1,999))
-ti=34+(rausch(22,31)-.5)*26;ti=np.where(ti>39,39,ti);K=wolke&(ab<=ti)&(ab>0);off=(x+37*((x//240)%3))%kl.shape[1]
+ti=34+(rausch(22,31)-.5)*26;ti=np.where(ti>39,39,ti);K=nd.binary_opening(wolke&(ab<=ti)&(ab>0),np.ones((5,6)));off=(x+37*((x//240)%3))%kl.shape[1]
 B[K]=kl[ab.clip(0,39),off][K]*(1-ab[K][:,None]*.007);B[K&(ab>ti-3)]*=.7
+for x0_,y0_,x1_,y1_ in K_.get('stege',[]):                                   # Holzstege ueber den Wolken, mit Schatten darunter
+    X0,Y0,X1,Y1=[int(v*32) for v in(x0_,y0_,x1_,y1_)];quer=(X1-X0)>(Y1-Y0);xx,yy=x[Y0:Y1,X0:X1],y[Y0:Y1,X0:X1];B[Y0+10:Y1+16,X0+6:X1+8]*=.72
+    l_=xx if quer else yy;c_=(yy-Y0) if quer else (xx-X0);br=(Y1-Y0) if quer else (X1-X0);nr=l_//9;hv=np.random.RandomState(5).rand(400)[nr%400];F_=np.array([176,122,72])*(.82+.36*hv[...,None])*np.where(l_%9<1,.5,np.where(l_%9<3,1.12,1.))[...,None]*(.95+.1*rausch(3,17)[Y0:Y1,X0:X1][...,None])
+    F_=np.where(((c_<3)|(c_>=br-3))[...,None],np.array([92,58,40]),F_);F_=np.where(((c_==1)|(c_==br-3))[...,None],np.array([206,150,90]),F_);B[Y0:Y1,X0:X1]=F_
+    for q in range((X0 if quer else Y0)+4,(X1 if quer else Y1)-4,40):
+        for s_ in(0,1): a_,b_=(q,(Y0,Y1-1)[s_]) if quer else ((X0,X1-1)[s_],q);B[b_-9:b_+3,a_-2:a_+3]=np.array([70,44,34]);B[b_-8:b_+2,a_-1:a_+1]=np.array([196,142,86])
 du=wolke&(ab>ti)&(ab<ti+12);B[du]=B[du]*.8+np.array([110,130,180])*.2
 gk=land&~nd.binary_erosion(land,iterations=3,border_value=1);B[gk]=B[gk]*.5+np.array([196,190,92])*.5
 if SCHNEE:
@@ -72,7 +78,7 @@ for k_,ln in enumerate(LN):                                                  # d
     M=(dd>=0)&(dd<ho_[None])&fr_;st_=(x+(rausch(9,90+k_)*8).astype(int))%(15);fu_=(st_<2)|(dd>ho_[None]-2);B[M]=(np.array([206,150,92])*np.where(dd<4,1.12,np.where(dd<7,.95,.78))[...,None]*(.84+.32*rausch(7,95+k_)[...,None])*np.where(fu_,.5,1)[...,None])[M]
     M=(dd>=-5+gr*3)&(dd<gr*4.5-.5)&fr_;B[M]=B[M]*.35+np.array([176,190,84])*.65*(.8+.4*gr[M][:,None])   # Gras haengt ueber die Kante
     q=np.clip(1-(dd-ho_[None])/22,0,1)*(dd>=ho_[None])*fr_;B*=(1-.5*q)[...,None]
-bild_=Image.fromarray(B.clip(0,255).astype(np.uint8)).convert('RGBA');D=[];OHNE={'laternenschnur','figur','wolkenschaf','tempel','kletterwand','d_verwehung','fahnen'}
+bild_=Image.fromarray(B.clip(0,255).astype(np.uint8)).convert('RGBA');D=[];OHNE={'laternenschnur','figur','wolkenschaf','tempel','kletterwand','d_verwehung','fahnen','o_scheibe','o_treppe_nirgendwo','o_treppe_frei'}
 def beschneit(b,n):
     a=np.array(b).astype(float);m=a[...,3]>0;hh,ww=m.shape;of=np.zeros((hh,ww));l=a[...,:3].mean(-1);vor=np.vstack([np.zeros((3,ww)),l[:-3]])
     rs=np.random.RandomState(len(n)*7+ww);rz=nd.zoom(rs.rand(hh//5+3,ww//5+3),5,order=1)[:hh,:ww];kopf=np.where(m.any(0),m.argmax(0),hh);tiefe=np.arange(hh)[:,None]-kopf[None]
@@ -146,6 +152,17 @@ for j in range(h):
         elif c=='*': [ding(r.choice(['enzian','halme2','enzian']),X+a,Y-b) for a,b in((-8,3),(7,8),(2,-3))]
         elif c=='.' and q<.05: ding(r.choice(['steinturm','fels2','steine','enzian','halme2']),X,Y)
 for i,j in K_.get('mauern',[]): ding('mauer',i*32,j*32-2,f=.98)
+if 'mauern' not in K_:                                                       # Mauern dort, wo im Raster L steht
+    for j in range(h):
+        i=0
+        while i<w:
+            n_=0
+            while i+n_<w and Z[j][i+n_]=='L': n_+=1
+            if n_:
+                st_=max(1,round(n_/3.9));br=n_*32/st_
+                for q in range(st_):
+                    b=bild('mauer');b=beschneit(b,'mauer') if SCHNEE else b;bb=b.crop((0,0,min(b.width,round(br)+2),b.height)) if br<b.width else b.resize((round(br)+2,b.height),Image.NEAREST);D.append((j*32+30,bb,round(i*32+q*br),j*32+31-b.height,'mauer'))
+            i+=max(1,n_)
 for a_,b_,c_,d_,s_ in BEET:
     for j in range(b_+10,d_+4,14):
         for i in range(a_+(16 if s_=='tee' else 12),c_-4,24): ding('teehecke' if s_=='tee' else 'fels2',i+r.randint(-1,1),j+3,f=.36 if s_=='tee' else .55)
@@ -178,7 +195,11 @@ for Y,b,X,T,n in sorted(D,key=lambda q:q[0]):
 # ---------- Licht: Morgensonne von links oben, Dunst am Rand, Lampenschein ----------
 a=np.array(bild_)[...,:3].astype(float);a*=np.array([1.,1.,1.02]) if SCHNEE else np.array([1.03,1.,.95])
 du=np.clip((rausch(120,41)-.56)*3,0,1)*np.clip(np.maximum(np.abs(x-W/2)/(W/2),np.abs(y-HH/2)/(HH/2))*2.6-1.7,0,1);du=nd.gaussian_filter(du,10)[...,None]*.6;a=a*(1-du)+np.array([238,238,242])*du
-ds=np.clip(nd.gaussian_filter((wolke&(ab>ti-6)).astype(float),9)*1.5-.35,0,1)*np.clip(1.15-np.abs(ab-ti-2)/26,0,1)*(.55+.7*rausch(26,81));ds=(nd.gaussian_filter(ds,3)*np.where(ab<999,1,0))[...,None].clip(0,.85);a=a*(1-ds)+np.array([236,240,248])*ds
+ds=np.clip(nd.gaussian_filter((wolke&(ab>ti-6)).astype(float),9)*1.5-.35,0,1)*np.clip(1.15-np.abs(ab-ti-2)/26,0,1)*(.55+.7*rausch(26,81));ds=(nd.gaussian_filter(ds,3)*np.where(ab<999,1,0))[...,None].clip(0,.85);
+for x0_,y0_,x1_,y1_ in K_.get('stege',[]): ds[int(y0_*32)-4:int(y1_*32)+4,int(x0_*32)-4:int(x1_*32)+4]=0
+a=a*(1-ds)+np.array([236,240,248])*ds
+if K_.get('nebel'):                                                          # Nebelbaenke, die quer ueber die Karte ziehen
+    nb=nd.zoom(np.random.RandomState(77).rand(HH//46+3,W//210+3),(46,210),order=3)[:HH,:W];nb=(np.clip((nb-.52)*3.2,0,1)*(.6+.5*rausch(60,78)))[...,None].clip(0,1)*K_['nebel'];a=a*(1-nb)+np.array([232,236,244])*nb
 st=sum(q*np.exp(-(((x-y*.55)-p)/b)**2) for p,b,q in((-90,60,.8),(210,46,.6),(430,80,1),(760,56,.7)));a+=(st*np.clip(1.05-y/HH,0,1))[...,None]*np.array([26,20,8])
 for X,Y,q in L: a+=np.exp(-((x-X)**2+((y-Y)*1.2)**2)/(q*.6)**2)[...,None]*np.array([34,20,2])
 Image.fromarray(a.clip(0,255).astype(np.uint8)).save(sys.argv[2])

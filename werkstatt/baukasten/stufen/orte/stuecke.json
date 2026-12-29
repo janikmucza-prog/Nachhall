@@ -1,0 +1,308 @@
+{
+ "arten": {
+  "haus": {
+   "vorlage": [
+    "kuppel",
+    "stein"
+   ],
+   "vor": "The two pictures only show the art style of a video game: detailed pixel art, thin dark outline, soft shading with light from the upper left, straight front view, round golden glowing portholes, small arched doors. Do not copy their shapes. In this art style draw one completely different building with its own shape: ",
+   "nach": " It stands firmly and flat on the ground, the bottom edge is one straight horizontal line. Exactly one door: a big arched wooden door in the middle at the bottom, completely free and clearly visible, with a flat stone doorstep. Exact straight front view, no perspective. Sunny harbor village colors: sun bleached driftwood, turquoise, white, coral red, warm sand. Only this one building, whole building in frame with a margin, plain pure white background, no ground, no shadow, no people, no text, no letters."
+  },
+  "nach": {
+   "vor": "Picture 1 shows one structure in a mountain village. Repaint exactly this structure as rich detailed pixel art in the painting technique of picture 2: same outline, same proportions, straight front view. ",
+   "nach": " Only this one structure, no neighbours, no trees beside it, no flags. Plain pure white background, no ground, no people, no text, no letters."
+  },
+  "ding": {
+   "vorlage": [
+    "stil"
+   ],
+   "vor": "The picture only shows the art style of a video game: detailed pixel art, thin dark outline, soft shading with light from the upper left. Do not copy its content. In this art style draw one single object: ",
+   "nach": " Plain pure white background, no shadow, no text, no letters."
+  },
+  "flaeche": {
+   "vorlage": [
+    "wurzel"
+   ],
+   "vor": "The picture only shows the art style: detailed hand made pixel art with rich shading. Do not copy its content. In this art style draw a ground texture for a top-down adventure game, camera looks exactly straight down. ",
+   "nach": " The texture fills the whole picture evenly from edge to edge, same density everywhere, no border, no vignette, no objects, no plants larger than a few centimeters, no text."
+  }
+ },
+ "stuecke": {
+  "o_lachstein": {
+   "art": "ding",
+   "malen": [
+    768,
+    832
+   ],
+   "ziel": [
+    84,
+    92
+   ],
+   "text": "a big weathered boulder of honey brown rock with moss on top. Carved into it with simple thick lines like a child drawing: two happy closed curved eyes and one very wide laughing mouth with a row of big simple square teeth. No nose, not a human head. Honey brown stone and warm wood, straight front view, flat bottom."
+  },
+  "o_spiegel": {
+   "art": "ding",
+   "malen": [
+    576,
+    832
+   ],
+   "ziel": [
+    50,
+    74
+   ],
+   "text": "one tall slim antique standing mirror with a golden frame, clearly tilted diagonally like a slash, mounted on a small stone pedestal, bright pale blue shiny glass. Honey brown stone and warm wood, straight front view, flat bottom."
+  },
+  "o_sonnenlampe": {
+   "art": "ding",
+   "malen": [
+    576,
+    832
+   ],
+   "ziel": [
+    52,
+    72
+   ],
+   "text": "a magic sun lamp: a glowing golden glass ball with short golden rays on a small carved stone pedestal. Honey brown stone and warm wood, straight front view, flat bottom."
+  },
+  "o_kurbel": {
+   "art": "ding",
+   "malen": [
+    640,
+    832
+   ],
+   "ziel": [
+    50,
+    64
+   ],
+   "text": "an old brass hand crank with a round handle on a round iron plate with small gear wheels. Honey brown stone and warm wood, straight front view, flat bottom."
+  },
+  "o_griff": {
+   "art": "ding",
+   "malen": [
+    832,
+    576
+   ],
+   "ziel": [
+    42,
+    30
+   ],
+   "text": "a loose red and iron crank handle lying on a small flat stone. Honey brown stone and warm wood, straight front view, flat bottom."
+  },
+  "o_treppe_nirgendwo": {
+   "art": "ding",
+   "malen": [
+    832,
+    832
+   ],
+   "ziel": [
+    120,
+    120
+   ],
+   "text": "an old broken stone staircase that rises to the right and ends in the air, moss and hanging grass, a small round lantern on the last step, an arch opening below. Honey brown stone and warm wood, straight front view, flat bottom."
+  },
+  "o_treppe_frei": {
+   "art": "ding",
+   "malen": [
+    832,
+    576
+   ],
+   "ziel": [
+    84,
+    60
+   ],
+   "text": "three floating old stone stair steps with grass on top and roots hanging below, loosely behind each other. Honey brown stone and warm wood, straight front view, flat bottom."
+  },
+  "o_strichtafel": {
+   "art": "ding",
+   "malen": [
+    704,
+    832
+   ],
+   "ziel": [
+    52,
+    58
+   ],
+   "text": "a wooden board on two posts completely covered with many short chalk tally marks, a small stool and a piece of chalk. Honey brown stone and warm wood, straight front view, flat bottom."
+  },
+  "o_schrank": {
+   "art": "ding",
+   "malen": [
+    576,
+    832
+   ],
+   "ziel": [
+    52,
+    74
+   ],
+   "text": "an empty old wooden wardrobe with open doors and carrying straps, standing on a narrow wooden carrying frame. Honey brown stone and warm wood, straight front view, flat bottom."
+  },
+  "o_kompass": {
+   "art": "ding",
+   "malen": [
+    832,
+    768
+   ],
+   "ziel": [
+    52,
+    50
+   ],
+   "text": "a big old brass compass lying tilted on a flat stone, red needle, no letters. Honey brown stone and warm wood, straight front view, flat bottom."
+  },
+  "o_drachen": {
+   "art": "ding",
+   "malen": [
+    576,
+    832
+   ],
+   "ziel": [
+    48,
+    66
+   ],
+   "text": "a colorful paper kite with a long ribbon tail caught on a crooked bare little tree. Honey brown stone and warm wood, straight front view, flat bottom."
+  },
+  "o_windsack": {
+   "art": "ding",
+   "malen": [
+    448,
+    832
+   ],
+   "ziel": [
+    44,
+    86
+   ],
+   "text": "a tall wooden pole with a red and white striped windsock blowing to the right. Honey brown stone and warm wood, straight front view, flat bottom."
+  },
+  "o_windorgel": {
+   "art": "ding",
+   "malen": [
+    832,
+    768
+   ],
+   "ziel": [
+    96,
+    92
+   ],
+   "text": "a wind organ: seven clay and bamboo pipes of different length standing in a stone frame, little ribbons fluttering to the right. Honey brown stone and warm wood, straight front view, flat bottom."
+  },
+  "o_hutbaum": {
+   "art": "ding",
+   "malen": [
+    704,
+    832
+   ],
+   "ziel": [
+    72,
+    84
+   ],
+   "text": "a crooked small bare tree bent by the wind to the right with five different lost hats hanging in its branches. Honey brown stone and warm wood, straight front view, flat bottom."
+  },
+  "o_wetterhahn": {
+   "art": "ding",
+   "malen": [
+    448,
+    832
+   ],
+   "ziel": [
+    36,
+    72
+   ],
+   "text": "a copper weather rooster on a pole with a small stone base. Honey brown stone and warm wood, straight front view, flat bottom."
+  },
+  "o_sonnenuhr": {
+   "art": "ding",
+   "malen": [
+    832,
+    576
+   ],
+   "ziel": [
+    66,
+    48
+   ],
+   "text": "a big round stone sundial on a low base with a bronze pointer, moss, no numbers. Honey brown stone and warm wood, straight front view, flat bottom."
+  },
+  "o_putzzeug": {
+   "art": "ding",
+   "malen": [
+    832,
+    640
+   ],
+   "ziel": [
+    50,
+    40
+   ],
+   "text": "a tin bucket with soap foam, a stack of folded white cloths and a long brush. Honey brown stone and warm wood, straight front view, flat bottom."
+  },
+  "o_scherbenkiste": {
+   "art": "ding",
+   "malen": [
+    832,
+    640
+   ],
+   "ziel": [
+    48,
+    38
+   ],
+   "text": "a wooden box full of small colorful mirror pieces that throw tiny light spots. Honey brown stone and warm wood, straight front view, flat bottom."
+  },
+  "o_zahnraeder": {
+   "art": "ding",
+   "malen": [
+    832,
+    704
+   ],
+   "ziel": [
+    92,
+    78
+   ],
+   "text": "three big old bronze gear wheels leaning on each other, half overgrown with grass and flowers. Honey brown stone and warm wood, straight front view, flat bottom."
+  },
+  "o_standuhr": {
+   "art": "ding",
+   "malen": [
+    448,
+    832
+   ],
+   "ziel": [
+    40,
+    84
+   ],
+   "text": "a tall old wooden grandfather clock standing outside on a flat stone, brass pendulum, round clock face without numbers, a tiny roof on top. Honey brown stone and warm wood, straight front view, flat bottom."
+  },
+  "o_kreisel": {
+   "art": "ding",
+   "malen": [
+    768,
+    832
+   ],
+   "ziel": [
+    44,
+    48
+   ],
+   "text": "a big colorful wooden spinning top standing a bit tilted. Honey brown stone and warm wood, straight front view, flat bottom."
+  },
+  "o_ringlaterne": {
+   "art": "ding",
+   "malen": [
+    448,
+    832
+   ],
+   "ziel": [
+    44,
+    80
+   ],
+   "text": "a curved iron pole with a round glowing orange lantern. Honey brown stone and warm wood, straight front view, flat bottom."
+  },
+  "o_scheibe": {
+   "art": "ding",
+   "malen": [
+    768,
+    768
+   ],
+   "ziel": [
+    164,
+    164
+   ],
+   "text": "one big perfectly round stone disc seen exactly straight from above like a floor mosaic, honey and grey stones in rings, a big simple spiral in the middle, an outer bronze ring with small notches like a gear."
+  }
+ }
+}

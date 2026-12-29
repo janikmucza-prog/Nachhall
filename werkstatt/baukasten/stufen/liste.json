@@ -165,17 +165,6 @@
   ]
  },
  {
-  "name": "hoch",
-  "datei": "hoch.png",
-  "gross": "gross/hoch.png",
-  "breite": 38,
-  "hoehe": 36,
-  "fuss": [
-   19,
-   35
-  ]
- },
- {
   "name": "halme1",
   "datei": "halme1.png",
   "gross": "gross/halme1.png",
@@ -305,6 +294,17 @@
   "fuss": [
    25,
    78
+  ]
+ },
+ {
+  "name": "hoch",
+  "datei": "hoch.png",
+  "gross": "gross/hoch.png",
+  "breite": 38,
+  "hoehe": 36,
+  "fuss": [
+   19,
+   35
   ]
  }
 ]

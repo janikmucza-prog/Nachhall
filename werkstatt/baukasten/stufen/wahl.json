@@ -93,7 +93,12 @@
   "datei": "roh/hoch_1.png",
   "farben": 32,
   "loch": true,
-  "ab": 30
+  "ab": 30,
+  "ton": [
+   1.18,
+   1.22,
+   1.05
+  ]
  },
  "halme1": {
   "datei": "roh/halme1_1.png",

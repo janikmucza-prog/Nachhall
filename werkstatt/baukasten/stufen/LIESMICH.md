@@ -3,3 +3,4 @@
 * Angaben in Feldern, x Mitte, y Unterkante: `haeuser` (Bild, Feld unter dem Haus, Türfeld), `spuren` (je Haus, `frei`, `wolken`), `gross`, `mauern`, `fahnen`, `laternen`, `teehecken`. In Punkten: `pfade`, `beete`, `laub`. `stufen`: Geländekanten (Feld, Zufallszahl). `rand_frei`: hier keine Bäume. `schnee`: Anteil Schnee.
 * Wolkenmeer, Felskante, Treppen, Geländekanten, Schneekappen, Bambus und Fahnen werden gerechnet, alles andere ist gemalt.
 * Geländekanten sind nur gezeichnet, das Raster bleibt dort begehbar. Wolkenschafe gehören erst nach der Aufgabe „Die Wolkenherde“ auf die Karte.
+* `orte/`: Dinge einzelner Karten (`o_*`), eigene `wahl.json`. Nach `klein.py` dort `spiegel.py` laufen lassen, das dreht den Spiegel schräg. `stege`: Holzstege in Feldern (x0, y0, x1, y1). `nebel`: Stärke der Nebelbänke.
