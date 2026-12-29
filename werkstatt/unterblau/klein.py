@@ -1,0 +1,45 @@
+# klein.py : macht aus den gewaehlten grossen Bildern (wahl.json: name -> datei) Spielbilder in Zielgroesse, freigestellt, mit wenigen Farben, dazu liste.json
+import json,os,sys
+import numpy as np
+from PIL import Image
+from scipy import ndimage as nd
+H=os.path.dirname(os.path.abspath(__file__));ST=json.load(open(f'{H}/stuecke.json'))['stuecke'];W=json.load(open(f'{H}/wahl.json'))
+def frei(p,loecher=True):
+    a=np.array(Image.open(p).convert('RGB')).astype(float);hell=a.min(-1)>228;bunt=a.max(-1)-a.min(-1)<16
+    weiss=hell&bunt;F,n=nd.label(weiss);rand=set(np.unique(np.r_[F[0],F[-1],F[:,0],F[:,-1]]))-{0};grund=np.isin(F,list(rand))
+    ton=np.median(a[grund],0);innen,k=nd.label((np.abs(a-ton).max(-1)<7)&~grund)      # eingeschlossene Stellen in genau der Grundfarbe sind Loecher
+    for i,s in enumerate(nd.find_objects(innen)):
+        g=innen[s]==i+1
+        if loecher is not False and (loecher is True or any(innen[y,x]==i+1 for x,y in loecher)) and g.sum()>70 and a[s][g].std(0).max()<3: grund[s]|=nd.binary_dilation(g)
+    schatten=(a.min(-1)>196)&(a.max(-1)-a.min(-1)<30)                     # blasser Bodenschatten haengt am Grund
+    G,n=nd.label(schatten|grund);u=set(np.unique(G[grund]))-{0};S=np.isin(G,list(u));S=nd.binary_opening(S,iterations=3)|grund
+    m=~S;m=nd.binary_opening(m,iterations=1);L,n=nd.label(m);g=nd.sum(m,L,range(1,n+1));m=np.isin(L,[i+1 for i,q in enumerate(g) if q>g.max()*.004])
+    return a,m
+def wenige(c,al,n):  # wenige Farben, seltene kraeftige Toene zaehlen mit, sonst werden lila Korallen grau
+    v=c[al].astype(float);u,z=np.unique((v//10).astype(int),axis=0,return_counts=True);u=u*10+5.;g=z**.5*(1+(u.max(1)-u.min(1))/90)
+    M=[u[(g*(u.sum(1)<500)).argmax()]]
+    d=((u-M[0])**2).sum(1)
+    for _ in range(n-1): M.append(u[(d*g).argmax()]);d=np.minimum(d,((u-M[-1])**2).sum(1))
+    M=np.array(M)
+    for _ in range(12):
+        q=((u[:,None]-M[None])**2).sum(-1).argmin(1)
+        for i in range(n):
+            if (q==i).any(): M[i]=np.average(u[q==i],axis=0,weights=g[q==i])
+    o=c.astype(float).copy();o[al]=M[((v[:,None]-M[None])**2).sum(-1).argmin(1)];return o.round().clip(0,255).astype(np.uint8)
+def klein(a,m,ziel,farben):
+    ys,xs=np.where(m);a=a[ys.min():ys.max()+1,xs.min():xs.max()+1];m=m[ys.min():ys.max()+1,xs.min():xs.max()+1];h,w=m.shape;f=min((ziel[0]-2)/w,(ziel[1]-2)/h);W2,H2=round(w*f),round(h*f)
+    # Umriss vor dem Verkleinern verstaerken, damit er eine volle Punktbreite behaelt
+    k=max(1,round(.55/f));rand=m&~nd.binary_erosion(m,iterations=k,border_value=0);b=a.copy();b[rand]=b[rand]*.35+np.array([26,18,36])*.65
+    q=np.dstack([b*m[...,None],m*255.]);r=np.dstack([np.array(Image.fromarray(q[...,i].astype(np.float32)).resize((W2,H2),Image.BOX)) for i in range(4)])
+    al=r[...,3]/255;c=(r[...,:3]/np.maximum(al,.01)[...,None]).clip(0,255);al=al>.5
+    g=c+ (c-nd.gaussian_filter(c,(1,1,0)))*.55                            # etwas schaerfer, sonst wirkt es weich neben den Haeusern im Spiel
+    c=g.clip(0,255).astype(np.uint8);c=wenige(c,al,farben)
+    o=np.zeros((H2+2,W2+2,4),np.uint8);o[1:-1,1:-1,:3]=c;o[1:-1,1:-1,3]=al*255;o[o[...,3]==0]=0;return o
+if __name__=='__main__':
+    os.makedirs(f'{H}/gross',exist_ok=True);liste=[]
+    for n,w in W.items():
+        k=ST[n];a,m=frei(f'{H}/{w["datei"]}',w.get('loch',True));o=klein(a,m,k['ziel'],w.get('farben',56));Image.fromarray(o).save(f'{H}/{n}.png')
+        g=np.dstack([a.astype(np.uint8),(m*255).astype(np.uint8)]);ys,xs=np.where(m);Image.fromarray(g[ys.min():ys.max()+1,xs.min():xs.max()+1]).save(f'{H}/gross/{n}.png')
+        h,b=o.shape[:2];tuer=w.get('tuer');x=round((tuer-xs.min())/(xs.max()+1-xs.min())*(b-2)+1) if tuer else b//2
+        liste.append(dict(name=n,datei=n+'.png',gross=f'gross/{n}.png',breite=b,hoehe=h,fuss=[x,h-1]));print(n,b,h,x)
+    json.dump(liste,open(f'{H}/liste.json','w'),ensure_ascii=False,indent=1)

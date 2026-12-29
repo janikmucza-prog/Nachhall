@@ -1,0 +1,255 @@
+[
+ {
+  "name": "schiff",
+  "datei": "schiff.png",
+  "gross": "gross/schiff.png",
+  "breite": 859,
+  "hoehe": 340,
+  "fuss": [
+   433,
+   339
+  ]
+ },
+ {
+  "name": "grosse_glocke",
+  "datei": "grosse_glocke.png",
+  "gross": "gross/grosse_glocke.png",
+  "breite": 294,
+  "hoehe": 350,
+  "fuss": [
+   154,
+   349
+  ]
+ },
+ {
+  "name": "glockenhalle",
+  "datei": "glockenhalle.png",
+  "gross": "gross/glockenhalle.png",
+  "breite": 249,
+  "hoehe": 230,
+  "fuss": [
+   118,
+   229
+  ]
+ },
+ {
+  "name": "haus_schnecke",
+  "datei": "haus_schnecke.png",
+  "gross": "gross/haus_schnecke.png",
+  "breite": 200,
+  "hoehe": 190,
+  "fuss": [
+   66,
+   189
+  ]
+ },
+ {
+  "name": "haus_boot",
+  "datei": "haus_boot.png",
+  "gross": "gross/haus_boot.png",
+  "breite": 200,
+  "hoehe": 186,
+  "fuss": [
+   101,
+   185
+  ]
+ },
+ {
+  "name": "haus_amphore",
+  "datei": "haus_amphore.png",
+  "gross": "gross/haus_amphore.png",
+  "breite": 200,
+  "hoehe": 139,
+  "fuss": [
+   101,
+   138
+  ]
+ },
+ {
+  "name": "haus_schiffsglocke",
+  "datei": "haus_schiffsglocke.png",
+  "gross": "gross/haus_schiffsglocke.png",
+  "breite": 157,
+  "hoehe": 190,
+  "fuss": [
+   79,
+   189
+  ]
+ },
+ {
+  "name": "haus_kram",
+  "datei": "haus_kram.png",
+  "gross": "gross/haus_kram.png",
+  "breite": 165,
+  "hoehe": 200,
+  "fuss": [
+   92,
+   199
+  ]
+ },
+ {
+  "name": "haus_helm",
+  "datei": "haus_helm.png",
+  "gross": "gross/haus_helm.png",
+  "breite": 173,
+  "hoehe": 190,
+  "fuss": [
+   87,
+   189
+  ]
+ },
+ {
+  "name": "tischkoralle",
+  "datei": "tischkoralle.png",
+  "gross": "gross/tischkoralle.png",
+  "breite": 220,
+  "hoehe": 135,
+  "fuss": [
+   110,
+   134
+  ]
+ },
+ {
+  "name": "korallenbogen",
+  "datei": "korallenbogen.png",
+  "gross": "gross/korallenbogen.png",
+  "breite": 253,
+  "hoehe": 220,
+  "fuss": [
+   126,
+   219
+  ]
+ },
+ {
+  "name": "orgelkoralle",
+  "datei": "orgelkoralle.png",
+  "gross": "gross/orgelkoralle.png",
+  "breite": 161,
+  "hoehe": 200,
+  "fuss": [
+   80,
+   199
+  ]
+ },
+ {
+  "name": "muschel_zu",
+  "datei": "muschel_zu.png",
+  "gross": "gross/muschel_zu.png",
+  "breite": 140,
+  "hoehe": 110,
+  "fuss": [
+   70,
+   109
+  ]
+ },
+ {
+  "name": "muschel_offen",
+  "datei": "muschel_offen.png",
+  "gross": "gross/muschel_offen.png",
+  "breite": 150,
+  "hoehe": 127,
+  "fuss": [
+   75,
+   126
+  ]
+ },
+ {
+  "name": "altmuschel",
+  "datei": "altmuschel.png",
+  "gross": "gross/altmuschel.png",
+  "breite": 254,
+  "hoehe": 220,
+  "fuss": [
+   127,
+   219
+  ]
+ },
+ {
+  "name": "quallenlampe",
+  "datei": "quallenlampe.png",
+  "gross": "gross/quallenlampe.png",
+  "breite": 65,
+  "hoehe": 160,
+  "fuss": [
+   32,
+   159
+  ]
+ },
+ {
+  "name": "glimmkoralle",
+  "datei": "glimmkoralle.png",
+  "gross": "gross/glimmkoralle.png",
+  "breite": 121,
+  "hoehe": 130,
+  "fuss": [
+   60,
+   129
+  ]
+ },
+ {
+  "name": "rippenbogen",
+  "datei": "rippenbogen.png",
+  "gross": "gross/rippenbogen.png",
+  "breite": 290,
+  "hoehe": 200,
+  "fuss": [
+   145,
+   199
+  ]
+ },
+ {
+  "name": "laterne",
+  "datei": "laterne.png",
+  "gross": "gross/laterne.png",
+  "breite": 36,
+  "hoehe": 58,
+  "fuss": [
+   18,
+   57
+  ]
+ },
+ {
+  "name": "briefkasten",
+  "datei": "briefkasten.png",
+  "gross": "gross/briefkasten.png",
+  "breite": 33,
+  "hoehe": 52,
+  "fuss": [
+   16,
+   51
+  ]
+ },
+ {
+  "name": "bank",
+  "datei": "bank.png",
+  "gross": "gross/bank.png",
+  "breite": 64,
+  "hoehe": 41,
+  "fuss": [
+   32,
+   40
+  ]
+ },
+ {
+  "name": "wegweiser",
+  "datei": "wegweiser.png",
+  "gross": "gross/wegweiser.png",
+  "breite": 48,
+  "hoehe": 53,
+  "fuss": [
+   24,
+   52
+  ]
+ },
+ {
+  "name": "glasbeet",
+  "datei": "glasbeet.png",
+  "gross": "gross/glasbeet.png",
+  "breite": 57,
+  "hoehe": 64,
+  "fuss": [
+   28,
+   63
+  ]
+ }
+]

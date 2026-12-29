@@ -1,0 +1,305 @@
+{
+ "arten": {
+  "haus": {
+   "vorlage": [
+    "kuppel",
+    "stein"
+   ],
+   "vor": "The two pictures only show the art style of a video game: detailed pixel art, thin dark outline, soft shading with light from the upper left, straight front view, round golden glowing portholes, small arched doors. Do not copy their shapes. In this art style draw one completely different building with its own shape: ",
+   "nach": " Friendly, round, colorful, cozy. Only this one building, whole building in frame with a margin, plain pure white background, no ground, no shadow, no people, no text, no letters."
+  },
+  "frei": {
+   "vor": "",
+   "nach": ""
+  },
+  "ding": {
+   "vorlage": [
+    "muster"
+   ],
+   "vor": "The picture only shows the art style of a video game: detailed pixel art, thin dark outline, soft shading with light from the upper left, saturated friendly colors. Do not copy its content. In this art style draw one single object from the sea floor: ",
+   "nach": " Straight front view, the whole object in frame with a margin, plain pure white background, no ground, no water, no shadow, no people, no face, no text, no letters."
+  }
+ },
+ "stuecke": {
+  "schiff": {
+   "art": "frei",
+   "malen": [
+    1280,
+    512
+   ],
+   "ziel": [
+    900,
+    340
+   ],
+   "vorlage": [
+    "schiff_um",
+    "kuppel"
+   ],
+   "text": "Picture 1 is a simple sketch of an old passenger steamship that lies upside down on the sea floor. Repaint it in the detailed pixel art style of picture 2, keep exactly the same outline, position and layout: rounded red hull bottom on top like the back of a whale, white stripe, dark blue side with the row of round lit portholes, big golden three-bladed ship propeller on a shaft on top at the right, big broken hole at the bottom middle as entrance with warm golden light inside and a wooden plank doorstep. Add soft shading with light from the upper left, large riveted metal plates, a few rust spots, thin dark outline. Small groups of pink, orange and purple corals, mussels, starfish and green seaweed grow on top of the hull and along the bottom edge, the portholes stay visible. Friendly and cozy. Plain pure white background, no ground, no water, no shadow, no text."
+  },
+  "grosse_glocke": {
+   "art": "haus",
+   "malen": [
+    896,
+    1024
+   ],
+   "ziel": [
+    300,
+    350
+   ],
+   "text": "a huge copper diving bell as a tall landmark, turquoise green patina over orange copper, big rivets, wide rim at the bottom, round windows with warm golden light, an arched door in the middle at the bottom, a heavy thick chain goes straight up from the ring at its top, small corals at the foot."
+  },
+  "haus_schnecke": {
+   "art": "haus",
+   "malen": [
+    832,
+    768
+   ],
+   "ziel": [
+    200,
+    190
+   ],
+   "text": "one giant spiral sea snail shell, standing on the ground, cream and coral pink stripes, one big clear spiral on its side like a real sea snail, pointed tip at the upper right, the shell opening at the bottom holds an arched wooden door, two round lit windows in the shell, a small lantern beside the door, a little seaweed at the foot."
+  },
+  "haus_boot": {
+   "art": "haus",
+   "malen": [
+    832,
+    768
+   ],
+   "ziel": [
+    200,
+    190
+   ],
+   "text": "one wooden rowing boat turned upside down as the roof, side view, long curved hull with blue painted planks and the keel ridge on top, the boat roof rests on low walls of driftwood and round stones, two round lit windows, an arched door in the middle, a little stovepipe, a starfish on the hull."
+  },
+  "haus_amphore": {
+   "art": "haus",
+   "malen": [
+    832,
+    768
+   ],
+   "ziel": [
+    200,
+    190
+   ],
+   "text": "one giant ancient Greek clay amphora jar lying horizontally on its side, long and wide, the narrow neck with the open rim points to the right, two curved handles near the neck, terracotta orange with painted turquoise wave bands, three round lit windows in its belly, an arched door at the bottom middle, a small round sign with a red heart above the door, a few hanging seaweed strands."
+  },
+  "haus_schiffsglocke": {
+   "art": "haus",
+   "malen": [
+    832,
+    768
+   ],
+   "ziel": [
+    200,
+    190
+   ],
+   "text": "one big golden brass ship bell standing on its wide flared rim, classic bell silhouette, narrow shoulders and flared bottom, polished brass with two blue bands, at the top a metal loop with a thick rope knot, two round lit windows, an arched blue door in the middle at the bottom, small mussels at the foot."
+  },
+  "haus_kram": {
+   "art": "haus",
+   "malen": [
+    768,
+    832
+   ],
+   "ziel": [
+    190,
+    200
+   ],
+   "text": "a narrow tall little shop built from stacked wooden crates, barrels and big scallop shells, a large pink scallop shell as roof, a striped teal and white awning over the shop window, bottles and shells on display, an arched door, a small round sign with a coin."
+  },
+  "haus_helm": {
+   "art": "haus",
+   "malen": [
+    832,
+    768
+   ],
+   "ziel": [
+    200,
+    190
+   ],
+   "text": "one giant antique deep sea diving helmet, a round copper globe with brass bolts, one very big round front window with a brass grille glowing warmly like a face plate, one smaller round window on each side, below the globe a wide riveted copper shoulder collar with a small arched door in the middle, corals at the foot."
+  },
+  "glockenhalle": {
+   "art": "haus",
+   "malen": [
+    896,
+    832
+   ],
+   "ziel": [
+    260,
+    230
+   ],
+   "text": "a festive hall, one big wide low dome of shimmering mother of pearl, cream, pale pink and mint, built from huge overlapping scallop shells, a crown of shells on top, a garland with many small golden bells hanging along the edge of the roof, a large round pearl door in the middle at the bottom with a golden frame, round lit windows left and right, corals at the foot."
+  },
+  "tischkoralle": {
+   "art": "ding",
+   "malen": [
+    896,
+    576
+   ],
+   "ziel": [
+    220,
+    140
+   ],
+   "text": "a large table coral, one short thick stem and a wide flat top like a table, teal and turquoise with pale pink edges, small bumps on the top."
+  },
+  "korallenbogen": {
+   "art": "ding",
+   "malen": [
+    896,
+    768
+   ],
+   "ziel": [
+    260,
+    220
+   ],
+   "text": "a big natural arch made of pink and orange coral that people can walk through, two thick legs left and right, wide open empty passage in the middle, small purple corals, sea anemones and starfish on it."
+  },
+  "orgelkoralle": {
+   "art": "ding",
+   "malen": [
+    768,
+    896
+   ],
+   "ziel": [
+    170,
+    200
+   ],
+   "text": "an organ made by nature, a cluster of tall upright tube corals of different heights like organ pipes, in the middle the tallest, colors from violet over magenta to orange, round dark openings on top."
+  },
+  "muschel_zu": {
+   "art": "ding",
+   "malen": [
+    832,
+    640
+   ],
+   "ziel": [
+    150,
+    110
+   ],
+   "text": "a closed giant clam, two thick wavy ribbed shell halves, cream and turquoise, closed tightly."
+  },
+  "muschel_offen": {
+   "art": "ding",
+   "malen": [
+    832,
+    704
+   ],
+   "ziel": [
+    150,
+    130
+   ],
+   "text": "a wide open giant clam, two thick wavy ribbed shell halves, cream and turquoise outside, velvet violet and blue inside, one big shining pearl in the middle."
+  },
+  "altmuschel": {
+   "art": "ding",
+   "malen": [
+    896,
+    768
+   ],
+   "ziel": [
+    260,
+    220
+   ],
+   "text": "an ancient giant clam, very old and huge, closed almost completely with a small gap of soft golden light, thick wavy grey violet shell with many growth rings, overgrown with moss, small corals and barnacles."
+  },
+  "quallenlampe": {
+   "art": "ding",
+   "malen": [
+    576,
+    896
+   ],
+   "ziel": [
+    100,
+    160
+   ],
+   "text": "a glowing jellyfish as a street lamp, a round translucent bell shining bright cyan and white, short soft tentacles curl around a thin dark iron lamp post with a foot."
+  },
+  "glimmkoralle": {
+   "art": "ding",
+   "malen": [
+    768,
+    768
+   ],
+   "ziel": [
+    130,
+    130
+   ],
+   "text": "a glowing deep sea coral bush, dark indigo branches with bright glowing cyan and magenta round tips."
+  },
+  "rippenbogen": {
+   "art": "ding",
+   "malen": [
+    1024,
+    704
+   ],
+   "ziel": [
+    300,
+    200
+   ],
+   "text": "the old rib bones of an ancient giant sea animal as an archway, five pairs of tall curved pale ribs standing upright in a row like a tunnel, spine at the top, overgrown with softly glowing turquoise moss, friendly, not scary, no skull."
+  },
+  "laterne": {
+   "art": "ding",
+   "malen": [
+    512,
+    832
+   ],
+   "ziel": [
+    36,
+    64
+   ],
+   "text": "a small street lantern, a green glass fishing float as glowing lamp in a rope net, hanging on a crooked driftwood post."
+  },
+  "briefkasten": {
+   "art": "ding",
+   "malen": [
+    576,
+    704
+   ],
+   "ziel": [
+    40,
+    52
+   ],
+   "text": "a small mailbox made from a round conch shell with a letter slot, painted red, standing on a short driftwood post."
+  },
+  "bank": {
+   "art": "ding",
+   "malen": [
+    768,
+    512
+   ],
+   "ziel": [
+    64,
+    42
+   ],
+   "text": "a small park bench, seat and back made from a long wooden ship plank, the legs are two spiral shells."
+  },
+  "wegweiser": {
+   "art": "ding",
+   "malen": [
+    640,
+    704
+   ],
+   "ziel": [
+    48,
+    56
+   ],
+   "text": "a small signpost, driftwood post with two empty blank wooden arrow boards pointing left and right, a starfish on top, nothing written on the boards."
+  },
+  "glasbeet": {
+   "art": "ding",
+   "malen": [
+    704,
+    704
+   ],
+   "ziel": [
+    64,
+    64
+   ],
+   "text": "a small round flower bed under a clear glass dome, inside green plants and yellow flowers, a brass ring at the bottom."
+  }
+ }
+}
