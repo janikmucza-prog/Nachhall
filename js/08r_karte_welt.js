@@ -22,7 +22,7 @@ const LAND = {
   'Goldheide': { datei: 'goldheide', g: 'heide', b: ['strohweiler14', 'strohweiler15', 'strohweiler18', 'strohweiler0', 'strohweiler2', 'strohweiler5', 'strohweiler20', 'strohweiler4'], w: [['scheuchenfeld80', 66]], h: [.25, .165], q: [.19, .22], r: .2, nass: 'wasser', see: .66 },
   'Frostkamm': { datei: 'frostkamm', g: 'frost', b: ['tannengrund0', 'tannengrund2', 'tannengrund6', 'tannengrund10', 'tannengrund5', 'tannengrund38'], w: [['daunendorf103', 50], ['hohenfrost102', 66]], h: [.72, .145], q: [.52, .15], r: .2, nass: 'wasser', ufer: 'eis', see: .58, weg: ['#8a7a78', '#c8b8a8', '#ddd0c0'] },
   'Flimmersand': { datei: 'flimmersand', g: 'sand', b: ['treibsand9', 'treibsand11', 'treibsand0', 'treibsand5', 'treibsand19', 'treibsand16'], w: [['siebenbrunn42', 50], ['tausendtor98', 50]], h: [.205, .745], q: [.44, .85], r: .18, nass: 'oase', see: .68 },
-  'Park': { datei: 'park', g: 'wiese', b: ['sg_platz1', 'sg_platz18', 'sg_platz2', 'sg_platz119', 'sg_platz104', 'sg_platz119', 'sg_platz105', 'sg_platz129'], w: [['sg_platz139', 38]], h: [.60, .27], q: [.70, .28], r: .12, nass: 'wasser', see: .74, beete: {
+  'Park': { datei: 'park', g: 'wiese', kopf: [3, -37], b: ['sg_platz1', 'sg_platz18', 'sg_platz2', 'sg_platz119', 'sg_platz104', 'sg_platz119', 'sg_platz105', 'sg_platz129'], w: [['sg_platz139', 38]], h: [.60, .27], q: [.70, .28], r: .12, nass: 'wasser', see: .74, beete: {
     schonung: { g: 'gruen', b: ['schonung4', 'schonung0', 'schonung10', 'schonung12', 'schonung5', 'schonung20'] },
     stillwasser: { g: 'moor', b: ['stillwasser11', 'stillwasser9', 'stillwasser4', 'stillwasser24', 'stillwasser22'], nass: 'moorwasser', see: .5, drin: ['stillwasser24', 'stillwasser22', 'stillwasser62'] },
     mooshang: { g: 'moos', b: ['mooshang3', 'mooshang2', 'mooshang30', 'mooshang48', 'mooshang31', 'mooshang0', 'mooshang35'] },
@@ -306,7 +306,7 @@ function maleWelt(P) {
   for (let i = 1; i < W0.length; i++) { const a = auf(W0[i - 1]), b = auf(W0[i]); if (a !== b) rotePunkte(bogenLinie({ x: a.x, y: a.y + 4 }, { x: b.x, y: b.y + 4 }, a.x < b.x ? -.1 : .1).slice(1, -1), 10, 3.4); }
   for (const o of O) { const da = zi && zi.ort && biotopVon(zi.ort) === o.q; band(o.x, o.y + 22 * g, o.q.name, { g: o.gz, fett: o.k, c: o.k ? F_TINTE : '#8a6a48', f: da ? '#ffe9a0' : o.k ? '#fbf0d0' : '#efe0bc', rand: da ? '#b0701c' : '#6a4426' }); }
   for (const o of O) {
-    const wl = o.q, px = o.x, py = o.y, t = Q.filter(q => q.ort && biotopVon(q.ort) === wl), T = o.T[0], N = o.T[1]; if (zi && zi.ort && biotopVon(zi.ort) === wl) stern(px - 36 * g, py - 30 * g, 34 * g); if (t.length) { zettel(px + 42 * g, py - 32 * g, t.length, 1.1 * g); if (t.some(e => e.da)) haken(px + 48 * g, py - 16 * g, 7 * g); } if (wl === hier) gesicht(px + 42 * g, py + 6 * g, 12.5 * g);
+    const wl = o.q, px = o.x, py = o.y, t = Q.filter(q => q.ort && biotopVon(q.ort) === wl), T = o.T[0], N = o.T[1]; if (zi && zi.ort && biotopVon(zi.ort) === wl) stern(px - 36 * g, py - 30 * g, 34 * g); if (t.length) { zettel(px + 42 * g, py - 32 * g, t.length, 1.1 * g); if (t.some(e => e.da)) haken(px + 48 * g, py - 16 * g, 7 * g); } if (wl === hier) { const k = o.l.kopf || [42, 6]; gesicht(px + k[0] * g, py + k[1] * g, 12.5 * g); }
     KS.tippe(px + Math.min(T[0], N[0]), py + T[1], Math.max(T[2], N[2]) - Math.min(T[0], N[0]), N[3] - T[1], () => KS.oeffneLand(wl), { id: 'land:' + wl.name, mitte: [px, py - 2] });
   }
 }
