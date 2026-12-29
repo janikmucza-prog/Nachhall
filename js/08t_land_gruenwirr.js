@@ -32,13 +32,14 @@ LANDBILD.melde('gruenwirr', {
     lianenfurt: { rasthaus_l: 'l_rasthaus', kraemer_l: 'l_kraemer', haus_l: 'l_haus', halle_flut: 'l_halle_flut' },
     blaetterdach: { haus_b: 'b_haus_b', haus_b2: 'b_haus_b2', rasthaus_b: 'b_rasthaus_b', halle1: 'b_halle1' },
   },
-  tuer: { l_kraemer: 94, b_halle1: 143 },                          // wo die Tür im Bild sitzt, wenn nicht in der Mitte
+  tuer: { l_kraemer: 94, b_halle1: 143, riesenbaum: 120 },                       // wo die Tür im Bild sitzt, wenn nicht in der Mitte
   licht: {                                                         // eigene Lichter, wo die Liste aus der Werkstatt fehlt oder danebenliegt. Als vierte Zahl eine 1: bunte Birne, leuchtet in jeder Farbe. Fünfte Zahl: halbe Höhe bei hohen Fenstern
     b_halle1: [[142, 94, 12, 0, 22], [112, 111, 4], [172, 111, 4], [93, 145, 13, 0, 23], [191, 144, 13, 0, 23]],
     riesenbaum: [[61, 126, 4], [177, 126, 4], [189, 144, 4], [49, 153, 3], [47, 137, 3], [81, 135, 3], [120, 228, 12]], halle_kraft: [[59, 99, 12], [190, 100, 12], [82, 91, 3], [154, 92, 3], [166, 91, 3], [94, 91, 3]], huette_stamm: [[55, 75, 7], [130, 75, 7], [116, 66, 4]],
     zelt: [[60, 35], [49, 45], [33, 56], [25, 61], [83, 35], [97, 45], [110, 55], [116, 61], [132, 70], [13, 77], [31, 79], [51, 80], [87, 80], [108, 80], [126, 79]].map(p => [...p, 2, 1]),
   },
-  riese: 'riesenbaum',                                             // die Riesenwurzel in Wurzelheim
+  riese: 'riesenbaum', riesentuer: { wurzelheim: 11 },             // die Riesenwurzel in Wurzelheim. Das runde Türchen sitzt über Spalte 11, dort geht es später hinein
+  sicht: { wurzelheim: '15,17' },                                  // hier wachsen die Bäume davor niedriger, siehe FREIE_SICHT in js/08n_sicht.js
 
   // BOGEN ANFANG (schreibt tools/landbogen.py, nicht von Hand ändern)
   stand: '517f2421',

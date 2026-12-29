@@ -16,7 +16,7 @@ async def main():
         b = await p.chromium.launch(executable_path='/usr/bin/google-chrome', args=ARGS)
         cx = await b.new_context(viewport={'width': B, 'height': H}, has_touch=True, is_mobile=True, device_scale_factor=2)
         pg = await cx.new_page(); pg.on('pageerror', lambda e: print('SEITENFEHLER', str(e)[:300])); pg.on('console', lambda m: m.type == 'error' and 'ERR_' not in m.text and print('KONSOLE', m.text[:300]))
-        await pg.add_init_script("window.__ohneSchleife = true;"); await pg.goto('file://' + ROOT + '/index.html'); await pg.wait_for_timeout(700)
+        await pg.add_init_script("window.__ohneSchleife = true;"); await pg.goto('file://' + ROOT + '/index.html'); await pg.wait_for_timeout(700); await pg.evaluate("typeof LANDBILD === 'undefined' ? 0 : LANDBILD.bereit().then(() => 0)")
         async def zeig(name, code, n=30):
             await pg.evaluate(VOR); await pg.evaluate("(async () => { " + code + "; for (let i = 0; i < %d; i++) { bild(); await new Promise(r => { const c = new MessageChannel(); c.port1.onmessage = r; c.port2.postMessage(0); }); } return 0; })()" % n)
             await pg.wait_for_timeout(60); await pg.evaluate("KS.offen && KS.male()"); await pg.screenshot(path=AUS + '/menue_' + name + '.png')
