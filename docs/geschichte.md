@@ -50,7 +50,7 @@ Die Wahl lässt sich wiederholen. Nach jedem Ende lassen sich binden: Urwurz, Ge
 
 ## Aufgaben
 
-Eintrag in `AUFGABEN`: `geber` (Karte, Figur), optional `an` (Empfänger), `ab` (ab wann), `text`, `fertig`, `lohn`, `geld`, `dinge` (Fundstücke, liegen nur während der Aufgabe da), `geheim` (Ort, zu dem sie führt), `danach` und `danachAn` (was Auftraggeber und Empfänger sagen, wenn alles erledigt ist, sonst gilt wieder ihr alter Text). Gelbes ? heißt verfügbar, grünes ! heißt abgeben. Auftraggeber stehen immer an ihrem Platz (`istGeber`).
+Eintrag in `AUFGABEN`: `geber` (Karte, Figur), optional `an` (Empfänger), `ab` (ab wann), `text`, `fertig`, `bote: 1` (Botengang zu `an`, den man jederzeit abgeben kann: Dann ist `fertig` immer wahr, und Karte wie Tagebuch zeigen die Aufgabe trotzdem als offen), `lohn`, `geld`, `dinge` (Fundstücke, liegen nur während der Aufgabe da), `geheim` (Ort, zu dem sie führt), `danach` und `danachAn` (was Auftraggeber und Empfänger sagen, wenn alles erledigt ist, sonst gilt wieder ihr alter Text). Gelbes ? heißt verfügbar, grünes ! heißt abgeben. Auftraggeber stehen immer an ihrem Platz (`istGeber`).
 
 Geheime Orte (`KARTEN_ORTE` mit Art `geheim`) erscheinen erst nach dem ersten Besuch auf der Karte, zum Beispiel Alte Lichtung und Insel im Nebel (siehe `docs/biotope.md`). 81 Aufgaben insgesamt.
 

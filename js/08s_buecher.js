@@ -19,7 +19,7 @@ LG.buch = (name, o) => LG.auf(name, LG.offen ? o : Object.assign({ allein: true 
 const rolle = (feld) => { const r = KS.rollen()[feld], u = KS.PX * KS.U; return r ? Math.round(r[1] * u) / u : 0; }, seiteO = () => LG.o(LG.stand().zeigt === 'lager' ? undefined : LG.stand().zeigt);
 // Reiter oben (oder im Kopf), Kacheln, Blatt. hoch(w): so hoch hätte das Gitter gern, auf dem Handy hoch steht das Blatt darunter
 function einteilen(F, R, d) {
-  let { x, y, w, h } = R; if (d.reiter && !LG.kopfFrei()) { F('reiter', x - 7, y, w + 14, d.reiter); y += d.reiter + 8; h -= d.reiter + 8; }
+  let { x, y, w, h } = R; if (d.reiter && (d.immer || !LG.kopfFrei())) { F('reiter', x - 7, y, w + 14, d.reiter); y += d.reiter + 8; h -= d.reiter + 8; }
   if (w < 500) { const a = Math.round(Math.min(d.hoch(w), h * (d.teil || .42))); F('gitter', x, y, w, a, { rollt: true }); F('blatt', x - 4, y + a + 6, w, h - a - 4, { rollt: true, art: 'unten' }); }
   else { const l = Math.round(w * (d.links || .45)); F('gitter', x, y, l - 14, h, { rollt: true }); F('blatt', x + l, y - 2, w - l, h + 4, { rollt: true, art: 'neben' }); }
 }
@@ -62,9 +62,9 @@ function einband(x, y, w, h, d) {
     const ecke = Math.min(a, W1 - 1 - a) + Math.min(b, H1 - 1 - b); if (ecke < 2 && a > W1 / 2) return null; if (a < 1 || b < 1 || a > W1 - 2 || b > H1 - 2) return P[0].map(v => v * .55); let v = .5 + (rausch2(a, b, 46, 4) - .5) * .5 + (rausch2(a, b, 5, 7) - .5) * .4;
     if (a < 15) v += .18 - Math.abs(a - 6) * .035; else if (a < 18) v -= .45; else if (a < 20) v += .12; if (b < 3) v += .16; if (b > H1 - 5) v -= .2; return tonVon(P, v, a, b, .6); }));
   re(x + 5, y + 5, W1 + 1, H1 + 2, 'rgba(40,20,8,.35)'); re(x + 8, y + 4, W1 - 3, H1 + 1, d.da ? '#8a6a3e' : '#8d7f6a'); for (let i = 0; i < 3; i++) re(x + 9, y + H1 + i * 1.4, W1 - 5, .9, d.da ? '#fbf0d0' : '#cfc2a4'); for (let i = 0; i < 3; i++) re(x + W1 + i * 1.4, y + 6, .9, H1 - 4, d.da ? '#fbf0d0' : '#cfc2a4');
-  X.imageSmoothingEnabled = false; X.drawImage(c, x, y, W1, H1); const au = d.da ? '#e8b84a' : '#a8967a'; for (const q of [.17, .83]) { re(x + 1, y + H1 * q, 15, 1.5, au); re(x + 1, y + H1 * q + 4, 15, 1, au); } X.strokeStyle = au; X.globalAlpha = .85; X.lineWidth = 1; X.strokeRect(x + 23.5, y + 5.5, W1 - 29, H1 - 11); X.strokeRect(x + 26.5, y + 8.5, W1 - 35, H1 - 17); X.globalAlpha = 1;
-  const m = x + 20 + (W1 - 20) / 2, zw = W1 - 42; re(m - zw / 2, y + 16, zw, 28, d.da ? '#5a3416' : '#6b5c4a'); re(m - zw / 2 + 1, y + 17, zw - 2, 26, d.da ? '#fbf0d0' : '#c8b996'); let g = 17; while (g > 13 && B(d.t, g) > zw - 8) g -= .5; S(m, y + 36, d.t, { a: 'center', g, fett: true, c: d.da ? F.tinte : '#6e5f4a' });
-  const by = y + 50, bh = H1 - 50 - 36; if (bh > 24) { X.save(); if (!d.da) X.globalAlpha = .32; d.bild(m - zw / 2 + 4, by, zw - 8, bh); X.restore(); } S(m, y + H1 - 17, LG.kurz(d.da ? d.unter : 'fehlt noch', W1 - 22, 14), { a: 'center', g: 14, c: d.da ? '#fff2cc' : '#efe2c4', schatten: d.da ? 'rgba(20,8,4,.8)' : 'rgba(60,46,30,.7)' });
+  X.imageSmoothingEnabled = false; X.drawImage(c, x, y, W1, H1); const au = d.da ? '#e8b84a' : '#a8967a'; for (const q of [.17, .83]) { re(x + 1, y + H1 * q, 15, 1.5, au); re(x + 1, y + H1 * q + 4, 15, 1, au); } X.strokeStyle = au; X.globalAlpha = .85; X.lineWidth = 1; X.strokeRect(x + 23.5, y + 5.5, W1 - 29, H1 - 11); if (W1 >= 112) X.strokeRect(x + 26.5, y + 8.5, W1 - 35, H1 - 17); X.globalAlpha = 1;      // schmale Einbände haben nur einen Goldrand, sonst bleibt fürs Schild kein Platz
+  const schmal = W1 < 112, m = x + 20 + (W1 - 20) / 2 - (schmal ? 1 : 0), zw = W1 - (schmal ? 28 : 42); re(m - zw / 2, y + 16, zw, 28, d.da ? '#5a3416' : '#6b5c4a'); re(m - zw / 2 + 1, y + 17, zw - 2, 26, d.da ? '#fbf0d0' : '#c8b996'); let g = 17; while (g > LG.g(13) && B(d.t, g) > zw - 6) g = Math.max(LG.g(13), g - .5); S(m, y + 36, d.t, { a: 'center', g, fett: true, c: d.da ? F.tinte : '#6e5f4a' });
+  const by = y + 50, ut = d.da ? d.unter : 'fehlt noch', ug = B(ut, 14) <= W1 - 36 ? 14 : 13, U = B(ut, ug) <= W1 - 32 ? [ut] : / von /.test(ut) ? [ut.split(' von ')[0], 'von ' + ut.split(' von ')[1]] : LG.zeilen(ut, W1 - 32, ug), bh = H1 - 50 - 20 - U.length * 16; if (bh > 24) { X.save(); if (!d.da) X.globalAlpha = .32; d.bild(m - zw / 2 + 4, by, zw - 8, bh); X.restore(); } U.forEach((t, i) => S(m, y + H1 - 17 - (U.length - 1 - i) * 16, t, { a: 'center', g: ug, c: d.da ? '#fff2cc' : '#efe2c4', schatten: d.da ? 'rgba(20,8,4,.8)' : 'rgba(60,46,30,.7)' }));
   if (d.marke) { KS.rund(x + W1 - 6, y + 7, 9, '#1d4a24'); KS.rund(x + W1 - 6, y + 7, 7.4, '#58c04c'); }
 }
 const hat = (id) => SP.beutel[id] > 0, inDie = (c, o) => (x, y, w, h) => bild(typeof c === 'function' ? c() : c, x + 4, y + 4, w - 8, h - 8, o), wartet = () => revanche.H_IDS.some(h => !revanche.fehlt(h)) || revanche.stand().heute.some(revanche.willHeute);
@@ -79,7 +79,8 @@ const REGAL = [
 LG.seite('buecher', { titel: 'Bücher', fokus: () => 'buch:chronik',
   einteilen(F, R) { F('regal', R.x - 5, R.y - 4, R.w + 10, R.h + 8); },
   felder: { regal: { male(w, h) {
-    const sp = w > 700 ? 6 : w > 500 ? 3 : 2, rn = 6 / sp, zh = h / rn, bh = Math.min(zh - 22, 330), bb = Math.min((w - 20 - (sp - 1) * 12) / sp, bh * .86, 178), luft = (w - 20 - bb * sp) / (sp + 1); KS.holz(0, 0, w, h, 5);
+    const buch = (sp) => { const rn = 6 / sp, zh = h / rn, e = Math.min(zh - 22, 330), bb = Math.min((w - 20 - (sp - 1) * 12) / sp, e * .86, 250), bh = Math.min(e, bb * 1.75); return { sp, rn, zh, bb, bh, gut: bb * Math.min(bh, bb * 1.4) }; };      // so viele in einer Reihe, dass die Einbände am größten werden. Neben dem Lager zwei Reihen, außer das Fenster ist flach
+    const { sp, rn, zh, bb, bh } = LG.gross && h > 300 ? buch(3) : [6, 3, 2].map(buch).sort((a, b) => b.gut - a.gut)[0], luft = (w - 20 - bb * sp) / (sp + 1); KS.holz(0, 0, w, h, 5);
     for (let r = 0; r < rn; r++) { const u = r * zh + (zh + bh) / 2 - 2; re(4, r * zh + 2, w - 8, u - r * zh - 2, 'rgba(14,6,3,.42)'); KS.holz(4, u, w - 8, 11, 8, .2); re(4, u, w - 8, 1, '#d8a866'); re(4, u + 11, w - 8, 3, 'rgba(10,4,2,.55)'); }
     REGAL.forEach((b, i) => {
       const x = 10 + luft + (i % sp) * (bb + luft), y = Math.floor(i / sp) * zh + (zh - bh) / 2, da = !b.ding || hat(b.ding); einband(x, y, bb, bh, { da, t: b.t, leder: b.leder, unter: da ? b.unter() : '', bild: b.bild, marke: da && b.marke && b.marke() });
@@ -187,16 +188,20 @@ LG.seite('kochbuch', { titel: 'Kochbuch', vorgabe: { an: null, herd: false }, me
 
 // ---------- Fangbuch ----------
 const LANDFARBE = { gruen: '#3f8a44', moor: '#6a5a9a', heide: '#c08a24', frost: '#4a86b8', tief: '#5a48a8', kueste: '#2a8a96', sand: '#c8783a', asche: '#a8443a' };
-const landReiter = (w, h, o) => { const L = ANGELN.buch.LAND_IDS, b = w / L.length, voll = ANGELN.stand().voll; L.forEach((l, i) => {
+// Auf iPad und Rechner stehen die Namen darauf, dann in zwei Reihen. Auf dem Handy sagt die Farbe, welches Land es ist, der Name steht über den Kacheln
+const landNamen = (w, h, o) => { const L = ANGELN.buch.LAND_IDS, b = (w - 6 - 18) / 4, z = (h - 6) / 2, voll = ANGELN.stand().voll; L.forEach((l, i) => {
+  const x = 3 + (i % 4) * (b + 6), y = Math.floor(i / 4) * (z + 6), an = o.land === l; LG.kasten(x, y, b, z, an ? 'gold' : ''); re(x + 1.5, y + 1.5, 8, z - 3, LANDFARBE[l]); S(x + 13, y + z / 2 - 2, ANGELN.LAENDER[l].name, { g: 15, fett: an }); S(x + 13, y + z / 2 + 15, fangZahl(l) + ' von 9', { g: 15, c: F.braun });
+  if (voll[l]) { re(x + b - 27, y + z - 25, 21, 20, LANDFARBE[l]); S(x + b - 16.5, y + z - 9, ANGELN.LAENDER[l].buchstabe, { a: 'center', g: 16, fett: true, c: '#fff6d8' }); } LG.tippe(x, y, b, z, () => waehle('land')(l), 'reiter:' + l, { reihe: 'reiter:land', offen: an }); }); };
+const landReiter = (w, h, o) => { if (h > 80) return landNamen(w, h, o); const L = ANGELN.buch.LAND_IDS, b = w / L.length, voll = ANGELN.stand().voll; L.forEach((l, i) => {
   const x = i * b, an = o.land === l, m = x + b / 2; re(x + 1.5, 2, b - 3, h - 4, an ? '#8a4a22' : '#a88050'); re(x + 2.5, 3, b - 5, h - 6, an ? '#fff4d0' : '#e8d2a0'); const u = h - 27; re(x + 2.5, 3, b - 5, u, LANDFARBE[l]); X.globalAlpha = an ? 0 : .28; re(x + 2.5, 3, b - 5, u, '#e8d2a0'); X.globalAlpha = 1; if (an) re(x + 2.5, h - 6, b - 5, 3, '#d8902e');
-  if (voll[l]) S(m, 3 + u / 2 + 6, ANGELN.LAENDER[l].buchstabe, { a: 'center', g: 17, fett: true, c: '#fff6d8', schatten: 'rgba(20,8,4,.7)' }); else KS.rund(m, 3 + u / 2, 3, '#fff2cc'); S(m, h - 9, fangZahl(l) + '/9', { a: 'center', g: 13, c: an ? F.tinte : F.braun }); LG.tippe(x, 0, b, h, () => waehle('land')(l), 'reiter:' + l); }); };
+  if (voll[l]) S(m, 3 + u / 2 + 6, ANGELN.LAENDER[l].buchstabe, { a: 'center', g: 17, fett: true, c: '#fff6d8', schatten: 'rgba(20,8,4,.7)' }); else KS.rund(m, 3 + u / 2, 3, '#fff2cc'); S(m, h - 9, fangZahl(l) + '/9', { a: 'center', g: 13, c: an ? F.tinte : F.braun }); LG.tippe(x, 0, b, h, () => waehle('land')(l), 'reiter:' + l, { reihe: 'reiter:land', offen: an }); }); };
 function fangGitter(w, h, o) {
   const A = ANGELN, U = A.buch, l = o.land, E = U.eintraege(l), mk = (e, i) => ({ id: 'e' + i, e, da: U.hat(l, e) }), L = E.map(mk), n = fangZahl(l); if (!o.an) o.an = (L.find(e => e.da) || L[0]).id;
   return gitter('fangbuch', w, h, o, [{ t: A.LAENDER[l].name, r: n + ' von ' + E.length, L: L.filter(e => e.e.id), sp: 3, h: 66, male(e, x, y, w, h) { bild(e.da ? A.gross(e.e.id) : U.schemen(e.e.id), x + 6, y + 6, w - 12, h - 12); } },
     { L: L.filter(e => e.e.wesen), sp: 3, h: 72, male(e, x, y, w, h) { LG.wesen(wesenNr(e.e.wesen), x + w / 2, y + h - 5, w - 10, h - 12, { art: e.da ? '' : 'riss' }); if (SP.gebunden[wesenNr(e.e.wesen)]) LG.ding('siegel', x + w - 21, y + 3, 18); } },
     { t: 'Volle Seiten', r: U.vollZahl() + ' von 8', L: [] }]);
 }
-const namenszug = (x, y, w) => { const A = ANGELN, L = A.buch.LAND_IDS, b = Math.min(26, w / 9); L.concat('t').forEach((l, i) => { re(x + i * b, y, b - 3, 24, '#c8a878'); re(x + i * b + 1, y + 1, b - 5, 22, '#fbf0d0'); const t = l === 't' ? 'T' : A.stand().voll[l] ? A.LAENDER[l].buchstabe : ''; if (t) S(x + i * b + b / 2 - 1.5, y + 18, t, { a: 'center', g: 16, fett: true, c: l === 't' ? '#b49a70' : F.rot }); }); };
+const namenszug = (x, y, w) => { const A = ANGELN, L = A.buch.LAND_IDS, b = Math.min(26, w / 9); L.concat('t').forEach((l, i) => { re(x + i * b, y, b - 3, 24, '#c8a878'); re(x + i * b + 1, y + 1, b - 5, 22, '#fbf0d0'); const t = l === 't' ? 'T' : A.stand().voll[l] ? A.LAENDER[l].buchstabe : ''; if (t) S(x + i * b + b / 2 - 1.5, y + 18, t, { a: 'center', g: 16, fett: true, c: l === 't' ? '#b49a70' : F.rot }); }); return LG.absatz(x, y + 26, w, A.stand().name ? 'Engelbert. So steht es wieder vorn im Buch.' : 'Jede volle Seite bringt einen Buchstaben zurück.', { g: 14, c: F.braun }); };
 function fangBlatt(x, y, w, o) {
   const A = ANGELN, U = A.buch, a = A.stand(), l = o.land, e = U.eintraege(l)[+(o.an || 'e0').slice(1)], da = U.hat(l, e), q = e.id && A.KLEIN[e.id], nr = e.wesen && wesenNr(e.wesen), v = nr && WESEN[nr], b = da && (e.id ? a.b[e.id] : a.w[l + ':' + e.wesen]), ort = b && KARTEN[b.o] ? KARTEN[b.o].titel : '';
   y = kopf(x, y, w, { typ: e.id ? 'flut' : v.t1, grau: !da, t: da ? e.id ? q.name : v.name : nr && SP.gesehen[nr] ? v.name : UNBEKANNT, wesen: nr && (da || SP.gesehen[nr]) ? v : null, siegel: nr && SP.gebunden[nr], z: [[e.id ? q.fund ? 'Fundstück' : 'Fisch' : 'Kreatur'], [da ? e.id ? b.n + ' mal gefangen' : b.n + ' mal am Haken' : 'noch nicht am Haken']], male: e.id ? inDie(da ? A.gross(e.id) : riss(A.gross(e.id), 'fang' + e.id)) : tier(nr, da ? '' : 'riss') });
@@ -204,9 +209,9 @@ function fangBlatt(x, y, w, o) {
   if (da) { y = LG.absatz(x, y, w, 'Bis Lv ' + b.lv + '. ' + (SP.gebunden[nr] ? 'Gebunden.' : 'Noch nicht gebunden.'), { g: 16.5, c: SP.gebunden[nr] ? F.gruen : F.tinte }); if (ort) y = LG.absatz(x, y, w, ort, { c: F.braun }); y += 6; } y = teile(x, y, w, 'So beißt es an'); for (const t of wo) if (t) y = LG.absatz(x, y, w, t, { g: 16, c: F.tinte }) + 3;
   if (!da) { y = teile(x, y + 4, w, 'Wasser'); y = LG.absatz(x, y, w, U.orteVon(l).filter(k => !KARTEN[k].geheim || warIn(k)).map(k => KARTEN[k].titel).join(', '), { c: F.braun }); } return y;
 }
-LG.seite('fangbuch', { titel: 'Fangbuch', vorgabe: { land: 'gruen', an: null }, merkt: ['land'], fokus: (o) => 'kachel:' + o.an, kopf: landReiter,
-  einteilen(F, R, o) { if (!ANGELN.buch.LAND_IDS.includes(o.land)) o.land = 'gruen'; einteilen(F, R, { reiter: 50, hoch: () => 25 + 71 + 5 + 154 + 5 + 57, teil: .44 }); },
-  felder: { reiter: { male: landReiter }, gitter: { male(w, h, o) { const y = fangGitter(w, h, o) + 2; namenszug(2, y, w - 4); LG.inhalt(y + 28); } }, blatt: blatt('fangbuch', fangBlatt) } });
+LG.seite('fangbuch', { titel: 'Fangbuch', vorgabe: { land: 'gruen', an: null }, merkt: ['land'], fokus: (o) => 'kachel:' + o.an, get kopf() { return KS.offen && LG.gross ? null : landReiter; },
+  einteilen(F, R, o) { if (!ANGELN.buch.LAND_IDS.includes(o.land)) o.land = 'gruen'; einteilen(F, R, { reiter: LG.gross ? 106 : 50, immer: LG.gross, hoch: () => 25 + 71 + 5 + 154 + 5 + 57, teil: .44 }); },
+  felder: { reiter: { male: landReiter }, gitter: { male(w, h, o) { const y = fangGitter(w, h, o) + 2; LG.inhalt(namenszug(2, y, w - 4) + 6); } }, blatt: blatt('fangbuch', fangBlatt) } });
 
 // ---------- Grabbuch ----------
 const GB = () => [{ id: 'funde', t: 'Funde' }, { id: 'schlaefer', t: 'Schläfer' }, { id: 'heute', t: 'Heute' }];

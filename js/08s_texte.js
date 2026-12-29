@@ -74,7 +74,7 @@ const BESCHRIFTUNG = (() => {
   setz('kochbuch', 'Zeigt deine Gerichte und gibt Tipps für neue.', 'Hier aufschlagen oder am Kessel im Rasthaus.', 'Vorn steht „Rezepte“. Dann kommt lange nichts. Das liegt an dir.');
 
   // Angeln
-  const WASSER = 'Am Wasser, wo etwas springt: davor stellen und A.';
+  const WASSER = 'Wo etwas aus dem Wasser springt: hinstellen und A drücken.';
   setz('angel_rute1', 'Zum Angeln. Lockt kleine und häufige Kreaturen.', WASSER, 'Biegt sich schon, wenn ein Fisch nur an sie denkt.');
   setz('angel_rute2', 'Zum Angeln. Lockt größere Kreaturen.', WASSER, 'Summt, wenn unten jemand ist. Bei Großen summt sie tiefer.');
   setz('angel_rute3', 'Zum Angeln. Lockt die größten Kreaturen.', WASSER, 'Ihre Schnur reicht bis vorgestern. Da war noch Platz.');

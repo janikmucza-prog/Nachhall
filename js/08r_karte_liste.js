@@ -21,7 +21,10 @@ const fragezeichen = (x, y) => S(x, y + 7, '?', { a: 'center', g: 20, c: '#b0702
 
 // ---------- Was offen ist ----------
 // Wie ein Ort heißt, weiß man auch ungesehen, wenn ihn das Ziel oder eine angenommene Aufgabe beim Namen nennt
-const genannt = (id) => KS.merk('genannt', () => { const G = new Set(), dazu = (o, t) => { const p = kartenPlatz(o); if (p && t.includes(KARTEN[p].titel)) G.add(p); }; for (const s of ZIELE.filter(z => z.da()).map(schrittVon).filter(Boolean)) dazu(s.ort(), satzVon(s)); for (const q of AUFGABEN) if (qStand(q) === 1) dazu(qOrt(q), qText(q)); return G; }).has(id);
+const genannt = (id) => KS.merk('genannt', () => { const G = new Set(), dazu = (o, t) => { const p = kartenPlatz(o); if (p && t.includes(KARTEN[p].titel)) G.add(p); }; for (const s of ZIELE.filter(z => z.da()).map(schrittVon).filter(Boolean)) dazu(s.ort(), satzVon(s)); for (const q of AUFGABEN) if (qStand(q) === 1) dazu(qOrt(q), qText(q)); for (const p in SP.gehoert || {}) G.add(p); return G; }).has(id);
+// Ein Hinweis auf dem Ortszettel oder ein Grund, warum es nicht weitergeht, nennt oft einen anderen Ort. Wer das gelesen hat, findet ihn danach mit Namen auf der Karte (SP.gehoert)
+const gelesen = (id) => { const t = [SP.besucht[id] ? '' : hinSatz(id), weg(id).grund || ''].join(' '); let neu = false; for (const p of Object.keys(KARTEN_ORTE)) if (kartenPlatz(p) && !SP.besucht[p] && !genannt(p) && t.includes(KARTEN[p].titel)) { (SP.gehoert = SP.gehoert || {})[p] = 1; neu = true; } if (neu) { KS.vergiss(); KS.neu(); } };
+KS.bei('ort', (id) => { if (id) gelesen(id); });
 const name = KS.name = (id) => !id ? 'Ort unbekannt' : SP.besucht[id] || genannt(id) ? KARTEN[id].titel : '? ? ?';
 const zielZeile = (z) => { const s = schrittVon(z); return { z, satz: satzVon(s), ort: kartenPlatz(s.ort()) }; };
 const ziel = KS.ziel = () => KS.merk('ziel', () => { const satz = zielHier(), L = ZIELE.filter(z => z.da() && schrittVon(z)), z = L.find(q => satz && satzVon(schrittVon(q)) === satz) || L[0]; return z ? zielZeile(z) : null; });
@@ -33,9 +36,9 @@ const weiten = () => KS.merk('weiten', () => { const wo = [W.karte.id, W.s.x, W.
 const weite = KS.weite = (id) => { if (!id) return 99; const M = weiten(); if (!M.has(id)) { const r = id === ortHier() ? null : wegNach(id); M.set(id, id === ortHier() ? 0 : r && !r.fehlt ? r.pfad.length - 1 : 99); } return M.get(id); };
 const wieWeit = KS.wieWeit = (id) => { const n = weite(id); return n === 0 ? 'hier' : n === 1 ? 'nebenan' : n < 99 ? n + ' Orte weit' : ''; };
 const rang = (e) => e.w < 99 ? e.w : e.ort ? 200 : 100;      // die nächste oben, dann was überall geht, zuletzt, wohin noch kein Weg offen ist
-const offene = KS.offene = () => KS.merk('offene', () => AUFGABEN.filter(q => qStand(q) === 1).map(q => { const ort = kartenPlatz(qOrt(q)); return { q, ort, da: !!q.fertig(), z: zahl(q), w: weite(ort) }; }).sort((a, b) => (b.da - a.da) || rang(a) - rang(b)));
+const offene = KS.offene = () => KS.merk('offene', () => AUFGABEN.filter(q => qStand(q) === 1).map(q => { const ort = kartenPlatz(qOrt(q)); return { q, ort, da: qGeschafft(q), z: zahl(q), w: weite(ort) }; }).sort((a, b) => (b.da - a.da) || rang(a) - rang(b)));
 const figurVon = (wer) => KARTEN[wer[0]].figuren.find(e => e.id === wer[1]) || {}, werName = (wer) => (fl('moor_fertig') && MOOR_NAME[wer[1]]) || figurVon(wer).name || '';
-const wer = (q) => qStand(q) === 1 && q.fertig() ? qZiel(q) : q.geber;      // wessen Gesicht: wer die Aufgabe vergeben hat, und wenn alles getan ist, wer darauf wartet
+const wer = (q) => qStand(q) === 1 && qGeschafft(q) ? qZiel(q) : q.geber;      // wessen Gesicht: wer die Aufgabe vergeben hat, und wenn alles getan ist, wer darauf wartet
 const flug = (id) => KS.merk('flug ' + id, () => flugNach(id)), weg = (id) => KS.merk('wahl ' + id, () => wegWahl(id));
 const landeSatz = (id) => { const f = flug(id); return f.l && f.text !== 'Hinfliegen' ? f.satz : ''; };
 
@@ -58,13 +61,15 @@ function zweiKnoepfe(id, P, kh, vor, bei, q) {        // P: die Ecken beider Kn�
 const arten = (id) => [...new Set(KARTEN[id].wesen.arten.map(a => a[0]))], wesenZahl = (id) => { const A = arten(id); return A.filter(q => SP.gebunden[wesenNr(q)]).length + ' von ' + A.length; };
 const neuSatz = (n) => n === 1 ? 'Eine neue Aufgabe' : n + ' neue Aufgaben', neuZahl = () => KS.merk('neuzahl', neueAufgaben), neueHier = (id) => neuZahl()[id] || 0;
 const hinSatz = (id) => { const w = biotopVon(id); return KS.kenntLand(w) ? 'Hier warst du noch nicht. ' + (KARTEN_HINWEIS[id] || 'Ein Weg führt hin.') : w.weg; };
+const hausSatz = (id) => { const r = hatHaus(id, 'rasthaus'), k = hatHaus(id, 'kraemer'); return r && k ? 'Rasthaus und Krämer.' : r ? 'Hier gibt es ein Rasthaus.' : k ? 'Hier gibt es einen Krämer.' : ''; };
 // Was auf dem Zettel steht: { t: Satz, c: Farbe, sym: Zeichen davor, knapp: derselbe Satz ohne Vorrede, rest: 1 darf fehlen, wenn kein Platz ist }
 function zettelSaetze(id, eigenesFeld, viele) {
   const r = ruf(); if (r) return [r]; const zi = ziel(), L = [], Q = offene().filter(q => q.ort === id), n = neueHier(id), w = weg(id);
   if (zi && zi.ort === id) L.push(eigenesFeld ? { t: 'Hier ist dein Ziel.', c: F_ZIEL, sym: (x, y) => stern(x, y, 22) } : { t: zi.satz, c: F_ZIEL, lang: 1 }); for (const e of weitere()) if (e.ort === id) L.push({ t: e.z.name, c: F_ZIEL, sym: (x, y) => stern(x, y, 22) });
   if (Q.length > viele) L.push({ t: Q.length + ' Aufgaben warten hier.', sym: (x, y) => zettel(x, y, Q.length, .8) }); else for (const e of Q) L.push({ t: e.q.name, c: e.da ? F_GRUEN : F_TINTE, sym: e.da ? (x, y) => haken(x, y, 7) : (x, y) => zettel(x, y, 1, .8) });
-  if (n) L.push({ t: neuSatz(n), sym: fragezeichen, rest: L.some(e => e.lang) }); if (!SP.besucht[id]) L.push({ t: hinSatz(id), knapp: KS.kenntLand(biotopVon(id)) && KARTEN_HINWEIS[id], rest: L.length > 0 }); if (w.hilfe) L.push({ t: w.hilfe, c: F_BRAUN, rest: 1 }); if (landeSatz(id)) L.push({ t: landeSatz(id), c: F_BRAUN, rest: 1 });
-  if (SP.besucht[id]) L.push({ t: KARTEN[id].wesen ? wesenZahl(id) + ' Wesen gebunden' : 'Häuser und Leute.', rest: L.length > 0 }); return L;
+  const haus = SP.besucht[id] && hausSatz(id), eng = haus && L.some(e => e.lang); if (eng) L.push({ t: haus, rest: 1 });      // ist wenig Platz, geht das Rasthaus vor: Neue Aufgaben zeigt auch das Gesicht auf der Karte
+  if (n) L.push({ t: neuSatz(n), sym: fragezeichen, rest: L.some(e => e.lang) }); if (!SP.besucht[id]) L.push({ t: hinSatz(id), knapp: KS.kenntLand(biotopVon(id)) && KARTEN_HINWEIS[id], rest: L.length > 0 }); if (haus && !eng) L.push({ t: haus, rest: L.length > 0 }); if (w.hilfe) L.push({ t: w.hilfe, c: F_BRAUN, rest: 1 }); if (landeSatz(id)) L.push({ t: landeSatz(id), c: F_BRAUN, rest: 1 });
+  if (SP.besucht[id] && !haus) L.push({ t: KARTEN[id].wesen ? wesenZahl(id) + ' Wesen gebunden' : 'Häuser und Leute.', rest: L.length > 0 }); return L;
 }
 // Verteilt die Sätze auf w x h: so groß wie möglich, was fehlen darf, fällt zuerst weg. Zurück kommt { g, Z: [[Text, Farbe, Zeichen, Einzug]], mehr }
 function setze(L, w, h) {
@@ -74,7 +79,7 @@ function setze(L, w, h) {
 KS.feld('zettel', { male(w, h, art) {
   const id = KS.wahlOrt(); papier(0, 0, w, h, 12); if (!id) return; const zi = ziel(), hierZiel = !!zi && zi.ort === id, eigenesFeld = KS.format === 'breit' || KS.format === 'lang', da = SP.besucht[id], hoch = art === 'hoch', breit = art === 'breit', steht = stehtHier(id), eins = steht || keinWeg(id), tb = hoch ? w - 28 : breit ? w * .52 - Math.min(h * 1.18, w * .24) - 24 : w - Math.min(104, w * .28) - 38, saetze = zettelSaetze(id, eigenesFeld, hoch ? 4 : 2);
   // Reicht der Platz nicht, werden erst die Knöpfe flacher (Handy hoch), das Bild niedriger (Handy quer) oder die zweite Zeile rückt neben den Namen (iPad, Handy hoch mit Kreuz)
-  let kh = steht ? breit ? 40 : 36 : keinWeg(id) ? 44 : breit || h < 170 ? 44 : 48, hb = Math.max(70, Math.min(126, h - (eins ? 200 : 250))), eng = false; const hoehe = () => hoch ? h - hb - 81 - (eins ? kh - 6 : 2 * kh) : breit ? h - (eng ? 45 : 61) : h - (eng ? 49 : 68) - kh; let V = setze(saetze, tb, hoehe()); if (V.mehr) { if (hoch) hb = 70; else if (breit) eng = true; else kh = Math.min(kh, 44); V = setze(saetze, tb, hoehe()); if (V.mehr && !hoch && !breit) { eng = true; V = setze(saetze, tb, hoehe()); } }
+  let kh = steht ? breit ? 40 : 36 : keinWeg(id) ? 44 : breit || h < 170 ? 44 : 48, hb = Math.max(70, Math.min(126, h - (eins ? 200 : 250))), eng = false; const hoehe = () => hoch ? h - hb - 81 - (eins ? kh - 6 : 2 * kh) : breit ? h - (eng ? 45 : 61) : h - (eng ? 55 : 68) - kh; let V = setze(saetze, tb, hoehe()); if (V.mehr) { if (hoch) hb = 70; else if (breit) eng = true; else kh = Math.min(kh, 44); V = setze(saetze, tb, hoehe()); if (V.mehr && !hoch && !breit) { eng = true; V = setze(saetze, tb, hoehe()); } }
   const bx = 12, by = 12, bw = hoch ? w - 24 : breit ? Math.min(h * 1.18, w * .24) : Math.min(104, w * .28), bh = hoch ? hb : breit ? h - 24 : h - kh - 32; KS.ortsBild(id, bx, by, bw, bh); if (hierZiel) stern(bx + 10, by + 10, 36);
   if (da) { re(bx + 4, by + bh - 28, bw - 8, 24, 'rgba(38,20,12,.82)'); re(bx + 4, by + bh - 28, bw - 8, 1, '#e0a83e'); const m = bw > 140 ? 'Was gibt es hier' : 'Ansehen', b = B(m, 15), a = bx + (bw - b - 12) / 2; S(a, by + bh - 11, m, { g: 15, c: '#ffeec4' }); pfeil(a + b + 13, by + bh - 16, 1); KS.tippe(bx, by, bw, bh, () => KS.zeigeInfo(true), { id: 'knopf:info' }); }
   const x0 = hoch ? 14 : bx + bw + 12, tk = breit ? w - bw - 40 : tb, n = name(id), nb = B(n, 20), dz = hierZiel && !eigenesFeld && nb + B('Dein Ziel', 15) + 12 < tk; let y = hoch ? by + bh + 24 : by + 17;
@@ -83,8 +88,8 @@ KS.feld('zettel', { male(w, h, art) {
     T1(x0, y, n, tk, { g: 20, fett: true }); if (dz) S(hoch ? x0 + nb + 12 : x0 + tb, y, 'Dein Ziel', { a: hoch ? 'left' : 'right', g: 15, c: F_ROT, fett: true });
     const xl = eng ? x0 + nb + 16 : x0; if (!eng) y += 19; nadel(xl + 5, y - 5, fb); const bl = tk - 14 - (xl - x0), lang = biotopVon(id).name + (nah ? ', ' + nah : ''); T1(xl + 14, y, nah && B(lang, 13) > bl ? nah : lang, bl, { g: 14, c: F_BRAUN }); y += eng ? 7 : 4;
   }
-  const g = V.g; for (const z of V.Z) { const [t, c, sym, e] = z; y += V.hoch(z, g); if (sym) sym(x0 + 8, y - 6.5); S(x0 + e, y, t, { g, c }); }
-  if (V.mehr) { y += g + 3; const b = B('mehr', g); S(x0, y, 'mehr', { g, c: F_ROT, fett: true }); pfeil(x0 + b + 14, y - 5, 1, F_ROT); KS.tippe(x0, y - g, b + 18, g + 5, () => KS.zeigeInfo(true), { id: 'knopf:mehr' }); }
+  const g = V.g, y1 = y; for (const z of V.Z) { const [t, c, sym, e] = z; y += V.hoch(z, g); if (sym) sym(x0 + 8, y - 6.5); S(x0 + e, y, t, { g, c }); }
+  if (V.mehr) { y += g + 3; const b = B('mehr', g); S(x0, y, 'mehr', { g, c: F_ROT, fett: true }); pfeil(x0 + b + 14, y - 5, 1, F_ROT); KS.tippe(x0, y1, tb, y + 5 - y1, () => KS.zeigeInfo(true), { id: 'knopf:mehr' }); }
   const kb = breit ? w * .24 - 10 : (w - 30) / 2, xb = w - 18 - kb * 2; zweiKnoepfe(id, hoch ? eins ? [[10, h - 8 - kh, w - 20], [10, h - 8 - kh, w - 20]] : [[10, h - 14 - 2 * kh, w - 20], [10, h - 8 - kh, w - 20]] : breit ? [[xb, h - 14 - kh, kb], [xb + kb + 6, h - 14 - kh, kb]] : [[12, h - 12 - kh, kb], [18 + kb, h - 12 - kh, kb]], kh, 'knopf:', null);
 } });
 
@@ -126,7 +131,7 @@ const zeilenHoehe = () => KS.format === 'breit' ? 45 : KS.format === 'lang' ? 51
 function koerper(e, w) {
   const L = [], dazu = (t, g, c) => { if (t) zeilen(fest(t), w - 24, g).forEach((z, i) => L.push([z, g, c, i || !L.length ? 0 : 3])); }, q = e.q, r = ruf(e.id), ort = e.ort;
   if (e.weg) { dazu('Erledigt. ' + (q.geheim ? 'Dabei hast du einen Ort gefunden, der auf keiner Karte stand: ' + KARTEN[q.geheim].titel + '.' : 'Gut gemacht.'), 15, F_GRUEN); dazu('Lohn: ' + lohnText(q).replace(/(\d) /g, '$1\u00a0'), 14, F_BRAUN); return L; }
-  if (q) { const p = e.da ? qZiel(q) : q.geber; dazu((e.da ? 'Wartet auf dich: ' : 'Von: ') + werName(p) + ', ' + KARTEN[p[0]].titel, 14, F_BRAUN); if (e.da && !q.dinge) dazu('Geschafft! Geh zurück und erzähl davon.', 15, F_GRUEN); dazu(qText(q), 15, F_TINTE); dazu('Lohn: ' + lohnText(q).replace(/(\d) /g, '$1\u00a0'), 14, F_BRAUN); } else dazu(e.satz, 15, F_TINTE);
+  if (q) { const p = e.da ? qZiel(q) : q.geber; dazu((e.da ? 'Wartet auf dich: ' : 'Von: ') + werName(p) + ', ' + KARTEN[p[0]].titel, 14, F_BRAUN); if (e.da && !q.dinge && !q.an) dazu('Geschafft! Geh zurück und erzähl davon.', 15, F_GRUEN); dazu(qText(q), 15, F_TINTE); dazu('Lohn: ' + lohnText(q).replace(/(\d) /g, '$1\u00a0'), 14, F_BRAUN); } else dazu(e.satz, 15, F_TINTE);
   if (ort && e.w && !SP.besucht[ort]) dazu(name(ort) === '? ? ?' || !KARTEN_HINWEIS[ort] ? hinSatz(ort) : KARTEN_HINWEIS[ort], 14, F_BRAUN);
   if (ort && e.w && weg(ort).grund && !(r && r.t === weg(ort).grund)) dazu(weg(ort).grund, 14, F_ROT); if (ort && landeSatz(ort)) dazu(landeSatz(ort), 14, F_BRAUN); if (r) dazu(r.t, 14, r.c); return L;
 }
@@ -156,7 +161,7 @@ KS.feld('liste', { male(w, h, spalten, f) {
   const stapel = (L) => { const Y = Array(spalten).fill(y); L.forEach((e, i) => { const k = i % spalten, b = bau(e, bw, hz), z = karte(k * (bw + 8), Y[k], bw, hz, e, b); if (z) ziele = z; Y[k] += b.h + 4; }); y = Math.max(...Y) + 3; };
   if (!zielGemalt && ziel()) { const P = zielPlan(w, 'block', 999); KS.tippe(0, y, w, P.h, zumZiel, { id: 'ziel' }); X.save(); X.translate(0, y); maleZiel(w, P.h, 'block', P); X.restore(); y += P.h + 8; }
   if (Z.teil === 'offen') {
-    const L = offene(), da = L.filter(e => e.da), nicht = L.filter(e => !e.da), Q = weitere(); if (!L.length && !Q.length) leer(ziel() ? 'Gerade braucht dich niemand. Wer ein gelbes ? über dem Kopf hat, sucht jemanden wie dich.' : 'Gerade ist nichts offen. Genieß es.');
+    const L = offene(), da = L.filter(e => e.da), nicht = L.filter(e => !e.da), Q = weitere(); if (!L.length && !Q.length) leer(neueOrte().length ? 'Noch nichts angenommen. Unter Neu steht, wo dich jemand sucht. Er hat ein gelbes ? über dem Kopf.' : ziel() ? 'Gerade braucht dich niemand. Wer ein gelbes ? über dem Kopf hat, sucht jemanden wie dich.' : 'Gerade ist nichts offen. Genieß es.');
     if (spalten > 1) { if (L.length) stapel(L.map(alsOffen)); } else { if (da.length) { titel('Fertig, bring es zurück', F_GRUEN); stapel(da.map(alsOffen)); } if (nicht.length) { titel('Noch offen', '#7a4a24'); stapel(nicht.map(alsOffen)); } }
     if (Q.length) { titel('Weitere Ziele', F_ROT); stapel(Q.map(alsZiel)); }
   } else if (Z.teil === 'neu') { const L = neueOrte(); if (L.length) stapel(L.map(alsNeu)); else leer('An den Orten, die du kennst, braucht gerade niemand Hilfe.'); }
@@ -165,6 +170,7 @@ KS.feld('liste', { male(w, h, spalten, f) {
 } });
 
 // ---------- Was gibt es hier ----------
+const HERZ = (x, v) => { X.fillStyle = '#c8303a'; X.beginPath(); X.moveTo(x, v + 8); X.bezierCurveTo(x - 14, v - 2, x - 7, v - 11, x, v - 4); X.bezierCurveTo(x + 7, v - 11, x + 14, v - 2, x, v + 8); X.fill(); rund(x - 4, v - 3, 1.5, '#ffc0b8'); }, TASCHE = (x, v) => { X.fillStyle = '#7a4a1c'; X.beginPath(); X.ellipse(x, v + 2, 8.5, 7.5, 0, 0, 7); X.fill(); X.fillStyle = '#c88a3c'; X.beginPath(); X.ellipse(x, v + 2, 7, 6, 0, 0, 7); X.fill(); eck([[x - 5, v - 9], [x + 5, v - 9], [x + 2.5, v - 4], [x - 2.5, v - 4]], '#c88a3c'); re(x - 4, v - 5, 8, 2, '#7a3a1c'); rund(x, v + 2.5, 2.2, '#ffe08a'); };      // Rasthaus: hier wird man gesund. Krämer: hier kauft man ein
 const HAUS = (x, v) => { eck([[x - 9, v], [x, v - 9], [x + 9, v]], '#b0502e'); re(x - 6, v, 12, 8, '#d8a860'); }, BEERE = (x, v) => { rund(x - 4, v + 3, 5, '#8a1f38'); rund(x - 4, v + 3, 4, '#d84858'); rund(x + 5, v + 2, 5, '#8a1f38'); rund(x + 5, v + 2, 4, '#e86a6a'); re(x - 1, v - 9, 2, 8, '#418c42'); eck([[x, v - 7], [x + 8, v - 10], [x + 4, v - 4]], '#63ae4c'); };
 const FISCH = (x, v) => { eck([[x + 3, v], [x + 11, v - 6], [x + 11, v + 6]], '#2f6a98'); X.fillStyle = '#4a94c4'; X.beginPath(); X.ellipse(x - 2, v, 9, 5.5, 0, 0, 7); X.fill(); rund(x - 6, v - 1, 1.4, '#14283a'); }, HACKE = (x, v) => { X.lineCap = 'round'; X.strokeStyle = '#8a5a34'; X.lineWidth = 3; X.beginPath(); X.moveTo(x - 6, v + 8); X.lineTo(x + 4, v - 5); X.stroke(); X.strokeStyle = '#7a8494'; X.beginPath(); X.moveTo(x - 4, v - 8); X.quadraticCurveTo(x + 5, v - 8, x + 9, v + 1); X.stroke(); }, EI = (x, v) => { X.fillStyle = '#8a6a44'; X.beginPath(); X.ellipse(x, v, 7, 9, 0, 0, 7); X.fill(); X.fillStyle = '#fff4dc'; X.beginPath(); X.ellipse(x, v, 5.8, 7.8, 0, 0, 7); X.fill(); };
 // Beete, Wasser zum Angeln, weiche Wände, das Nest: nur ansehen, nichts anlegen
@@ -173,21 +179,22 @@ function nebenbei(id) {
   if (window.ANGELN && ANGELN.ORTE[id]) L.push(['Hier kann man angeln.', FISCH]); if (window.graben && graben.STELLEN[id]) L.push(['Weiche Wände zum Graben.', HACKE]);
   if (id === 'nesthof' && typeof eier !== 'undefined' && eier) { const p = SP.eier && SP.eier.paar; L.push([p ? 'Im Nest: ' + eier.beide(p) + '.' + (p.ei ? ' Und ein Ei.' : '') : 'Ein Nest mit Platz für zwei.', EI]); } return L;
 }
-const ORT_NAMEN = (id) => [...new Set((KARTEN[id].tore || []).filter(t => !KARTEN_ORTE[t[2]]).map(t => KARTEN[t[2]].titel))];
+const hausRang = (i) => i.startsWith('rasthaus') ? 0 : i.startsWith('kraemer') ? 1 : 2, HAEUSER = (id) => { const M = new Map(); for (const t of KARTEN[id].tore || []) if (!KARTEN_ORTE[t[2]] && !M.has(KARTEN[t[2]].titel)) M.set(KARTEN[t[2]].titel, hausRang(String(t[2]))); return [...M].sort((a, b) => a[1] - b[1]); };      // [Name, 0 Rasthaus, 1 Krämer, 2 sonst]
 KS.feld('info', { male(w, h) {
   const id = KS.wahlOrt(); if (!id) return; const k = KARTEN[id], da = SP.besucht[id], n = neueHier(id), spalten = w > 560 ? 2 : 1, sb = (w - 32 - (spalten - 1) * 24) / spalten, Y = Array(spalten).fill(66); let x = 16, y = 0, sp = 0;
   const teil = (t, fn) => { sp = Y.indexOf(Math.min(...Y)); x = 16 + sp * (sb + 24); y = Y[sp]; S(x, y + 12, t, { g: 15, c: '#7a4a24', fett: true }); const b = B(t, 15) + 10; re(x + b, y + 7, sb - b, 1, 'rgba(112,70,40,.45)'); y += 24; fn(); Y[sp] = y + 8; };
   const satz = (t, o) => { o = o || {}; const g = o.g || 16, e = o.sym || o.ein ? 28 : 2; if (o.sym) o.sym(x + 10, y + 9); zeilen(fest(t), sb - e, g).forEach(q => { S(x + e, y + 14, q, { g, c: o.c, fett: !!o.fett }); y += g + 5; }); };
   if (!da) teil('So kommst du hin', () => satz(hinSatz(id)));
-  if (da && k.wesen) teil('Wesen, ' + wesenZahl(id) + ' gebunden', () => { const A = arten(id), je = Math.floor((sb + 6) / 76); A.forEach((a, i) => { const nr = wesenNr(a), b = wesenBild(nr, 'f', false, true, false), u = x + (i % je) * 76, v = y + Math.floor(i / je) * 76; re(u, v, 70, 70, 'rgba(110,70,36,.5)'); re(u + 1, v + 1, 68, 68, SP.gebunden[nr] ? '#f8ecc8' : '#e6d2a4'); X.imageSmoothingEnabled = false; X.drawImage(SP.gebunden[nr] ? b : schattenriss(b, 'ks_riss' + nr, SP.gesehen[nr] ? '#8a6440' : '#c4a272'), u + 11, v + 11, 48, 48); }); y += Math.ceil(A.length / je) * 76; });
+  if (da && k.wesen) teil('Wesen, ' + wesenZahl(id) + ' gebunden', () => { const A = arten(id), je = Math.max(3, Math.floor((sb + 6) / 126)), b = (sb - (je - 1) * 6) / je, hk = Math.round(b * .72) + 23;      // wie in der Chronik: gebunden in Farbe, gesehen als Zeichnung mit Namen, nie gesehen als Schatten
+    A.forEach((a, i) => { const nr = wesenNr(a), geb = SP.gebunden[nr], ges = SP.gesehen[nr] || geb, u = x + (i % je) * (b + 6), v = y + Math.floor(i / je) * (hk + 6); re(u, v, b, hk, 'rgba(110,70,36,.5)'); re(u + 1, v + 1, b - 2, hk - 2, geb ? '#f8ecc8' : '#e6d2a4'); LG.wesen(nr, u + b / 2, v + hk - 22, b - 14, hk - 28, { art: geb ? '' : ges ? 'skizze' : 'riss' }); T1(u + b / 2, v + hk - 7, ges ? WESEN[nr].name : '? ? ?', b - 6, { a: 'center', g: 14, c: geb ? F_TINTE : F_BRAUN }); }); y += Math.ceil(A.length / je) * (hk + 6); });
   const zi = ziel(), G = (zi && zi.ort === id ? [zi] : []).concat(weitere().filter(e => e.ort === id)), Q = offene().filter(e => e.ort === id);
   if (G.length || Q.length || n) teil('Zu tun', () => {
     for (const e of G) { satz(e === zi ? 'Dein Ziel' : e.z.name, { sym: (a, b) => stern(a, b, 24), c: F_ROT, fett: 1 }); satz(e.satz, { ein: 1, g: 15 }); y += 4; }
     for (const e of Q) { const y0 = y; satz(e.q.name, { sym: e.da ? (a, b) => haken(a, b, 8) : (a, b) => zettel(a, b + 1, 1, .8), c: e.da ? F_GRUEN : F_TINTE, fett: 1 }); satz(qText(e.q), { ein: 1, g: 15 }); KS.tippe(x, y0 - 2, sb, y - y0 + 2, () => { KS.zeigeInfo(false); KS.zeigeSeite('aufgaben'); KS.zeigeTeil('offen'); KS.waehleAufgabe(e.q.id, e.ort); }, { id: 'info:' + e.q.id }); y += 4; }
     if (n) satz(neuSatz(n), { sym: fragezeichen });
   });
-  const H = da ? ORT_NAMEN(id) : [], N = da ? nebenbei(id) : []; if (N.length) teil('Nebenbei', () => { for (const [t, sym] of N) { satz(t, { sym }); y += 3; } });
-  if (H.length) teil('Hier gibt es', () => { const zwei = H.length > 4 && H.every(t => B(t, 16) < sb / 2 - 32), x1 = x, y1 = y, je = Math.ceil(H.length / (zwei ? 2 : 1)); H.forEach((t, i) => { if (i === je) { x = x1 + sb / 2; y = y1; } satz(t, { sym: HAUS }); y += 2; }); x = x1; if (zwei) y = y1 + je * 23; });
+  const H = da ? HAEUSER(id) : [], N = da ? nebenbei(id) : []; if (N.length) teil('Nebenbei', () => { for (const [t, sym] of N) { satz(t, { sym }); y += 3; } });
+  if (H.length) teil('Hier gibt es', () => { const zwei = H.length > 4 && H.every(([t]) => B(t, 16) < sb / 2 - 32), x1 = x, y1 = y, je = Math.ceil(H.length / (zwei ? 2 : 1)); H.forEach(([t, r], i) => { if (i === je) { x = x1 + sb / 2; y = y1; } satz(t, { sym: [HERZ, TASCHE, HAUS][r] }); y += 2; }); x = x1; if (zwei) y = y1 + je * 23; });
   if (da && !k.wesen && !H.length && !N.length && !G.length && !Q.length && !n) teil('Hier gibt es', () => satz('Weg und Wetter.'));
   if (weite(id)) teil('Weg und Flug', () => { const a = weg(id), f = flug(id); satz(a.grund || (SP.wegziel === id ? a.hilfe || 'Draußen zeigt dir ein roter Pfeil den Weg.' : a.satz), { sym: (p, q) => fahneDunkel(p - 7, q) }); y += 3; satz(f.grund || f.satz, { sym: (p, q) => { X.save(); X.translate(p - 10, q); fluegelDunkel(); X.restore(); } }); });
   KS.inhalt(w, Math.max(...Y) + 12);

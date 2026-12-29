@@ -15,7 +15,7 @@
 //   KS.BW x KS.BH ist die Fläche in Punkten, KS.format eines von hoch (Handy hoch), quer (Handy quer), breit (iPad quer, Rechner), lang (iPad hoch).
 //   KS.X ist die eine Zeichenfläche. Sie bleibt immer dieselbe, darum darf jede Datei sie sich beim Laden holen. Die Leinwand geht über den ganzen Schirm,
 //   der Nullpunkt liegt innerhalb der sicheren Ränder (Notch): nie setTransform rufen, nur save, translate, scale, restore.
-//   Ist das Kreuz eingeschaltet, liegen Kreuz, A, B und Menü in einer Holzleiste neben den Feldern (knoepfe, FREI). Die Felder werden dann kleiner, nie verdeckt.
+//   Kreuz, A, B und Menü auf dem Bildschirm sind weg, solange die Karte oder das Menü offen ist: Alles lässt sich antippen, X, Lager und Welt stehen als Knöpfe da.
 //
 // ZUSTAND KS.Z (lesen darf jeder, geändert wird er nur über die Aufträge unten)
 //   seite   'karte' oder 'aufgaben'   nur auf dem Handy von Belang, das iPad zeigt beides
@@ -68,8 +68,13 @@
 //     mitte     [x, y]: liegen mehrere solche Flächen übereinander, gewinnt die nächste Mitte (Orte, Länder)
 //     beiFokus  wird gerufen, wenn Kreuz oder Tasten dorthin wandern (Ort gleich auf dem Zettel zeigen)
 //     stumm     nur für den Finger, die Tasten überspringen die Fläche
+//     durch     was darunter liegt, geht vor (die Meldung im Menü: der Tipp trifft das X oder die Kreatur unter ihr)
+//     reihe, offen   Name einer Reihe von Reitern, und welcher davon aufgeschlagen ist: Wer von oben oder unten in die Reihe wandert, landet dort
+//     sofort    auch gleich nach einem Wechsel der Seite antippbar (X, Zurück)
 //   Flächen unter 44 CSS-Bildpunkten nehmen auch Tipps knapp daneben an. Jede Fläche ist zugleich ein Halt für Kreuz und Tasten: Pfeile wandern zur
 //   nächsten in dieser Richtung, A tippt sie an. KS.setzeFokus(id) stellt die Auswahl um.
+//   Doppelt getippt: Hat der erste Tipp etwas geändert und ist noch nicht neu gemalt, zählt der zweite an derselben Stelle nicht. Ging eine neue Seite auf (KS.gewechselt()),
+//   zählt er erst, wenn man sie 400 ms lang gesehen hat. Sonst träfe er den Knopf, der jetzt zufällig dort liegt.
 //
 // MERKEN
 //   KS.merk(name, fn) rechnet einmal je Öffnen. KS.vergiss() leert alles, das geschieht beim Öffnen und bei jedem 'weg' von selbst.
@@ -82,7 +87,7 @@
 //
 // ZUM PRÜFEN
 //   KS.stand() gibt Zustand, Felder und alle Tippflächen in Punkten der Karte, KS.tippAuf(x, y) tippt dort, KS.trifft(id) sagt, was ein Tipp auf die Mitte einer Fläche trifft,
-//   KS.wo(id) gibt ihre Stelle auf dem Bildschirm (für echte Finger), KS.probe = { w, h, kreuz } rechnet mit einer gedachten Fenstergröße. KS.male() malt sofort, KS.bereit ist das Versprechen,
+//   KS.wo(id) gibt ihre Stelle auf dem Bildschirm (für echte Finger), KS.probe = { w, h } rechnet mit einer gedachten Fenstergröße. KS.male() malt sofort, KS.bereit ist das Versprechen,
 //   das sich löst, wenn die Bögen geladen sind. Vom Fenster aus: UI[0].stand(), UI[0].taste(k), merk ist 'karte'. KS.flaeche ist die Leinwand
 // ===================================================================
 const KS = {};
@@ -99,7 +104,7 @@ KS.merk = (name, fn) => { if (!MERK.has(name)) MERK.set(name, fn()); return MERK
 KS.vergiss = () => MERK.clear();
 
 // ---------- Malhilfen ----------
-const S = (x, y, t, o) => { o = o || {}; const g = o.g || 15; X.font = g + 'px ' + SCHRIFT2; X.textBaseline = 'alphabetic'; X.textAlign = o.a || 'left'; X.lineJoin = 'round'; if (o.rand) { X.strokeStyle = o.rand; X.lineWidth = 3.5; X.strokeText(t, x, y); } if (o.schatten) { X.fillStyle = o.schatten; X.fillText(t, x + 1, y + 1); } X.fillStyle = X.strokeStyle = o.c || F_TINTE; X.fillText(t, x, y); if (o.fett !== false && (o.fett || g >= 17)) { X.lineWidth = g / 26; X.strokeText(t, x, y); } };
+const S = (x, y, t, o) => { o = o || {}; const g = o.g || 15; X.font = g + 'px ' + SCHRIFT2; X.textBaseline = 'alphabetic'; X.textAlign = o.a || 'left'; X.lineJoin = 'round'; if (o.rand) { X.strokeStyle = o.rand; X.lineWidth = 3.5; X.strokeText(t, x, y); } if (o.schatten) { X.fillStyle = o.schatten; X.fillText(t, x + 1, y + 1); } X.fillStyle = X.strokeStyle = o.c || F_TINTE; X.fillText(t, x, y); if (o.fett !== false && (o.fett || g >= 17)) X.fillText(t, x + Math.max(.5, g / 26), y); };      // fett nur in die Breite: ein Rand rundum schlösse die Lücke unter dem i-Punkt
 const B = (t, g) => { X.font = (g || 15) + 'px ' + SCHRIFT2; return X.measureText(t).width; };
 const zeilen = (t, w, g) => { const L = []; let z = ''; for (const q of String(t).split(' ')) { const n = z ? z + ' ' + q : q; if (z && B(n, g) > w) { L.push(z); z = q; } else z = n; } if (z) L.push(z); return L; };
 const fest = (t) => String(t).replace(/(\d+) von (\d+)/g, '$1\u00a0von\u00a0$2');      // eine Zahl wird nie umbrochen
@@ -147,21 +152,19 @@ function klemme(f) { const r = rollt(f), x = Math.max(0, Math.min((f.iw || f.w) 
 
 // ---------- Aufteilung ----------
 const P = (v) => Math.round(v * KS.U * KS.PX) / (KS.U * KS.PX);      // auf ganze Gerätepunkte, damit die gemalten Bilder scharf bleiben
-// Platz für die Bildschirmknöpfe, wenn das Kreuz eingeschaltet ist (alles 0, wenn nicht): u unten, r rechts, links die Breite neben dem Kreuz, rechts die neben A und B
-let FREI = { u: 0, r: 0, links: 0, rechts: 0, kreuz: 0 };
 const ZH = (h) => h < 600 ? 50 : 52, KH = 44;                 // Höhe der Kopfleiste und ihrer Knöpfe
 function masse() {                                    // die Maße, die Felder und Untergrund gemeinsam brauchen
-  const f = KS.format, w = KS.BW - FREI.r, h = KS.BH - FREI.u;
-  if (f === 'breit') { const R = Math.round(enge(w * .3, 356, 440)), C = Math.max(128, FREI.kreuz); return { w, h, R, A: w - R, K: 52, C, unten: FREI.kreuz ? h - C : h }; }
+  const f = KS.format, w = KS.BW, h = KS.BH;
+  if (f === 'breit') { const R = Math.round(enge(w * .3, 356, 440)), C = 128; return { w, h, R, A: w - R, K: 52, C }; }
   if (f === 'lang') { const M = Math.round(h * .435); return { w, h, K: 52, C: 126, M, a: 52 + M + 126 }; }
-  if (f === 'quer') { const T = Math.max(92, FREI.links); return { w, h, T, R: Math.round(enge(w - T - 250, 200, 236)), eng: w - T < 600 }; }
+  if (f === 'quer') { const T = 92; return { w, h, T, R: Math.round(enge(w - T - 250, 200, 236)), eng: w - T < 600 }; }
   return { w, h, K: ZH(h), T: h < 600 ? 58 : 66, C: Math.round(enge(h * .29, 152, 188)) };
 }
 function einteilen() {
-  const { format } = KS, { w, h, R, A, K, C, M, a, T, eng, unten } = masse(), L = [], F = (name, x, y, w, h, art) => { x = P(x); y = P(y); L.push({ name, x, y, w: P(w), h: P(h), art, treffer: [], rollbar: SCHIEBT.includes(name) }); }, iw = Z.info, UH = Math.max(36, 44 / KS.U);
-  if (format === 'breit') {                           // iPad quer, Rechner: Karte links, Aufgaben rechts. Mit Kreuz liegt der Ortszettel unten zwischen Kreuz und A/B
-    if (iw) F('info', 0, K, A - 5, (FREI.kreuz ? unten : h) - K); else F('karte', 0, K, A - 5, h - K - C, ''); if (FREI.kreuz) F('zettel', FREI.links, h - C + 6, w - FREI.links - FREI.rechts, C - 12, 'breit'); else if (!iw) F('zettel', 6, h - C + 6, A - 14, C - 12, 'breit');
-    F('kopf', 0, 0, w, K, A); const zh = KS.zielHoch(R - 20, 'block', unten - K - 250), y = K + 9 + (zh ? zh + 7 : 0); if (zh) F('ziel', A + 10, K + 9, R - 20, zh, 'block'); F('unter', A + 11, y, R - 22, UH, 'neben'); F('liste', A + 11, y + UH + 5, R - 22, unten - y - UH - 7, 1);
+  const { format } = KS, { w, h, R, A, K, C, M, a, T, eng } = masse(), L = [], F = (name, x, y, w, h, art) => { x = P(x); y = P(y); L.push({ name, x, y, w: P(w), h: P(h), art, treffer: [], rollbar: SCHIEBT.includes(name) }); }, iw = Z.info, UH = Math.max(36, 44 / KS.U);
+  if (format === 'breit') {                           // iPad quer, Rechner: Karte links, Aufgaben rechts
+    if (iw) F('info', 0, K, A - 5, h - K); else { F('karte', 0, K, A - 5, h - K - C, ''); F('zettel', 6, h - C + 6, A - 14, C - 12, 'breit'); }
+    F('kopf', 0, 0, w, K, A); const zh = KS.zielHoch(R - 20, 'block', h - K - 250), y = K + 9 + (zh ? zh + 7 : 0); if (zh) F('ziel', A + 10, K + 9, R - 20, zh, 'block'); F('unter', A + 11, y, R - 22, UH, 'neben'); F('liste', A + 11, y + UH + 5, R - 22, h - y - UH - 7, 1);
   } else if (format === 'lang') {                     // iPad hoch: Karte oben, Aufgaben unten in zwei Spalten
     if (iw) F('info', 0, K, w, M + C); else { F('karte', 0, K, w, M, ''); F('zettel', 6, K + M + 6, w - 12, C - 12, 'breit'); }
     F('kopf', 0, 0, w, K, 0); const zh = KS.zielHoch(w - 24, 'streifen', h - a - 170), y = a + 10 + (zh ? zh + 6 : 0); if (zh) F('ziel', 12, a + 10, w - 24, zh, 'streifen'); F('unter', 12, y, w - 24, UH, 'neben'); F('liste', 12, y + UH + 6, w - 24, h - y - UH - 8, 2);
@@ -179,12 +182,11 @@ function einteilen() {
 }
 // Holz und Papier unter den Feldern. Wird beim Schieben mit Ausschnitt noch einmal gemalt
 function untergrund() {
-  const { BW, BH, format } = KS, { w, h, R, A, K, C, a, T, unten } = masse(), kante = (x, y, w) => { re(x, y, w, 1, '#ffe49a'); re(x, y + 1, w, 1, '#7a4a18'); }; re(0, 0, BW, BH, '#2a160e');
-  if (format === 'breit') { const b = FREI.kreuz ? w : A; holz(0, h - C, b, C, 7); papier(A - 4, 46, R + 10, unten - 38, 33); re(A - 5, 0, 5, unten, '#2a160e'); re(A - 4, 0, 1, unten, '#c08a3c'); if (Z.info) papier(-6, 46, A + 4, unten - 38, 31); if (FREI.kreuz) holz(0, h - C, b, C, 7); if (FREI.kreuz || !Z.info) kante(0, h - C, b); }
+  const { BW, BH, format } = KS, { w, h, R, A, K, C, a, T } = masse(), kante = (x, y, w) => { re(x, y, w, 1, '#ffe49a'); re(x, y + 1, w, 1, '#7a4a18'); }; re(0, 0, BW, BH, '#2a160e');
+  if (format === 'breit') { holz(0, h - C, A, C, 7); papier(A - 4, 46, R + 10, h - 38, 33); re(A - 5, 0, 5, h, '#2a160e'); re(A - 4, 0, 1, h, '#c08a3c'); if (Z.info) papier(-6, 46, A + 4, h - 38, 31); else kante(0, h - C, A); }
   else if (format === 'lang') { const y = a - C; holz(0, y, w, C, 7); kante(0, y, w); papier(-4, a - 4, w + 8, h - a + 10, 34); re(0, a, w, 2, '#2a160e'); if (Z.info) papier(-6, 46, w + 12, a - 44, 31); }
   else if (format === 'quer') { if (Z.seite === 'karte' && !Z.info) { holz(w - R, 0, R, h, 7); re(w - R, 0, 2, h, '#c08a3c'); } else papier(T - 4, -6, w - T + 10, h + 12, 33); }
   else { if (Z.seite === 'karte' && !Z.info) { holz(0, h - T - C, w, C, 7); kante(0, h - T - C, w); } else papier(-4, K - 6, w + 8, h - T - K + 12, 33); }
-  if (FREI.u) { holz(0, h, w, FREI.u, 9); kante(0, h, w); } if (FREI.r) { holz(w, 0, FREI.r, h, 9); re(w, 0, 1, h, '#c08a3c'); }
 }
 // Die sicheren Ränder (Notch, Balken unten) bekommen Holz, damit rundum nichts leer bleibt. Nur einmal je Größe, dort liegt sonst nichts
 function saum() { const { BW, BH } = KS, { l, o, r, u } = RAND; if (o) holz(-l, -o, BW + l + r, o, 3); if (u) holz(-l, BH, BW + l + r, u, 9); if (l) holz(-l, 0, l, BH, 9); if (r) holz(BW, 0, r, BH, 9); }
@@ -204,7 +206,7 @@ const grundmass = () => { const u = KS.PX * KS.U; X.setTransform(u, 0, 0, u, Mat
 function rahmen(t) { const { x, y, w, h } = t; X.lineJoin = 'round'; for (const [b, c] of [[6, '#3a1408'], [3, '#fff3b0']]) { X.strokeStyle = c; X.lineWidth = b; X.strokeRect(x - 1, y - 1, w + 2, h + 2); } }
 let nochmal = false;                                  // im Menü liegt vielleicht ein Zettel unter dem Feld: dann noch einmal alles statt nur Papier und Feld
 KS.male = () => {
-  allesNeu = false; neu.clear(); if (!KS.offen) return; grundmass(); X.globalAlpha = 1; saum(); einteilen(); untergrund(); for (const f of FELDER) { maleFeld(f); if (f.rollbar && klemme(f)) { if (KS.gast && !nochmal) { nochmal = true; try { return KS.male(); } finally { nochmal = false; } } X.save(); X.beginPath(); X.rect(f.x, f.y, f.w, f.h); X.clip(); untergrund(); X.restore(); maleFeld(f); } }
+  allesNeu = false; getippt = null; if (wechselT === Infinity) wechselT = performance.now(); neu.clear(); if (!KS.offen) return; grundmass(); X.globalAlpha = 1; saum(); einteilen(); untergrund(); for (const f of FELDER) { maleFeld(f); if (f.rollbar && klemme(f)) { if (KS.gast && !nochmal) { nochmal = true; try { return KS.male(); } finally { nochmal = false; } } X.save(); X.beginPath(); X.rect(f.x, f.y, f.w, f.h); X.clip(); untergrund(); X.restore(); maleFeld(f); } }
 };
 function maleTeil(name) { const f = feldVon(name); if (!f) return; grundmass(); klemme(f); X.save(); X.beginPath(); X.rect(f.x, f.y, f.w, f.h); X.clip(); untergrund(); X.restore(); maleFeld(f); }
 
@@ -213,30 +215,29 @@ const zurueckKnopf = (x, y, w, h, t, g, tu, id) => { tafel(x, y, w, h, false, 2)
 KS.knopfWelt = (x, y, h) => zurueckKnopf(x, y, 92, h, 'Welt', 17, () => KS.oeffneLand(null), 'knopf:welt');
 KS.titel = () => { const w = Z.land, n = w && biotopOrte(w).filter(id => KARTEN_ORTE[id][2] !== 'geheim'); return w ? [w.name, n.filter(id => SP.besucht[id]).length + ' von ' + n.length + ' Orten besucht'] : ['Die ganze Welt', WELT.filter(KS.kenntLand).length + ' von ' + KS.laender().length + ' Ländern entdeckt']; };
 function leiste(x, w, h, t, unter, zurueck, saat) { holz(x, 0, w, h, saat); re(x, h - 3, w, 1, '#ffe49a'); re(x, h - 2, w, 1, '#b07a30'); re(x, h - 1, w, 1, '#1c0f0a'); let a = x + 14; if (zurueck) { if (zurueck === 'Welt') KS.knopfWelt(x + 8, (h - 4 - KH) / 2 + 1, KH); else zurueckKnopf(x + 8, (h - 4 - KH) / 2 + 1, 92, KH, zurueck, 17, insLager, 'knopf:lager'); a = x + 112; } S(a, h / 2 + (unter ? 1 : 6), t, { g: unter ? 19 : 22, c: '#fff2cc', schatten: DUNKEL, fett: true }); if (unter) S(a, h / 2 + 16, unter, { g: 13, c: '#e0c090' }); }
-function kreuzchen(x, y, g) { tafel(x, y, g, g, false, 4); X.strokeStyle = '#ffe0a8'; X.lineWidth = 3.4; X.lineCap = 'round'; const m = x + g / 2, n = y + g / 2; X.beginPath(); X.moveTo(m - 7, n - 7); X.lineTo(m + 7, n + 7); X.moveTo(m + 7, n - 7); X.lineTo(m - 7, n + 7); X.stroke(); KS.tippe(x, y, g, g, () => KS.zu(), { id: 'knopf:zu' }); }
+function kreuzchen(x, y, g) { tafel(x, y, g, g, false, 4); X.strokeStyle = '#ffe0a8'; X.lineWidth = 3.4; X.lineCap = 'round'; const m = x + g / 2, n = y + g / 2; X.beginPath(); X.moveTo(m - 7, n - 7); X.lineTo(m + 7, n + 7); X.moveTo(m + 7, n - 7); X.lineTo(m - 7, n + 7); X.stroke(); KS.tippe(x, y, g, g, () => KS.zu(), { id: 'knopf:zu', sofort: true }); }
 KS.feld('kopf', { male(w, h, art) {                  // art: Breite des Teils über der Karte, 0 ist die ganze Leiste
   const auf = KS.format === 'hoch' && Z.seite === 'aufgaben', [t, unter] = KS.titel(); leiste(0, art || w, h, auf ? 'Aufgaben' : t, auf ? '' : unter, !auf && Z.land ? 'Welt' : woher(), 3); if (art) { leiste(art, w - art, h, 'Aufgaben', '', '', 5); re(art - 5, 0, 5, h, '#2a160e'); re(art - 4, 0, 1, h, '#c08a3c'); } kreuzchen(w - 48, (h - 4 - KH) / 2 + 1, KH); } });
 const listenBild = () => stoff('ks_zettel', () => { const m = mal(48, 48, 4); m.re(10, 6, 30, 38, '#e8d4a4'); m.re(10, 6, 30, 3, '#fff6d8'); m.re(8, 4, 30, 38, '#fbf0d0'); m.re(8, 38, 30, 4, '#dcc290'); for (let i = 0; i < 3; i++) { m.re(13, 13 + i * 9, 5, 5, i < 2 ? '#5aa050' : '#c8a878'); m.re(21, 14 + i * 9, 13 - i * 2, 2, '#8a6440'); } m.el(23, 5, 4, 4, '#d8402e'); m.px(22, 3, '#ffb0a0'); return umriss(m.c, '#24141a'); });
 KS.feld('reiter', { male(w, h, art) {
-  const hoch = art === 'hoch', n = KS.offene().length; holz(0, 0, w, h, 9); if (hoch) h -= FREI.kreuz; if (!hoch) {      // im Querformat liegt das Kreuz unten in derselben Leiste
-   re(0, 0, w, 1, '#1c0f0a'); re(0, 1, w, 1, '#c08a3c'); }
-  const lh = hoch && Z.lager && !FREI.kreuz ? Math.max(44, 44 / KS.U) + 7 : 0; if (lh) zurueckKnopf(4, 7, w - 9, lh - 7, woher(), 15, insLager, 'knopf:lager');      // mit Kreuz ist dafür kein Platz, dort führt B zurück
+  const hoch = art === 'hoch', n = KS.offene().length; holz(0, 0, w, h, 9); if (!hoch) { re(0, 0, w, 1, '#1c0f0a'); re(0, 1, w, 1, '#c08a3c'); }
+  const lh = hoch && Z.lager ? Math.max(44, 44 / KS.U) + 7 : 0; if (lh) zurueckKnopf(4, 7, w - 9, lh - 7, woher(), 15, insLager, 'knopf:lager');
   [['karte', 'Karte', symbolBild('karte')], ['aufgaben', 'Aufgaben', listenBild()]].forEach(([id, t, sy], i) => {
     const an = Z.seite === id, bh = hoch ? Math.min(96, (h - 64 - lh) / 2 - 7) : h - 14, a = hoch ? 6 : 7 + i * ((w - 14) / 2), b = hoch ? 7 + lh + i * (bh + 7) : 7, bw = hoch ? w - 14 : (w - 14) / 2 - (i ? 0 : 6), g = hoch ? Math.min(40, bh - 26) : 36, tb = B(t, 18) + g + 6, bx = hoch ? a + bw / 2 - g / 2 : a + bw / 2 - tb / 2, by = hoch ? b + (bh - g - 21) / 2 : b + bh / 2 - g / 2, c = an ? '#fffbe8' : '#d8bc94';
     tafel(a, b, bw, bh, an, 5 + i); X.save(); X.imageSmoothingEnabled = true; X.globalAlpha = an ? 1 : .8; X.drawImage(sy, bx, by, g, g); X.restore(); if (hoch) S(a + bw / 2, by + g + 17, t, { a: 'center', g: 15, c, schatten: DUNKEL, fett: true }); else S(bx + g + 6, b + bh / 2 + 6, t, { g: 18, c, schatten: DUNKEL, fett: true });
     if (i && n) { const kx = hoch ? a + bw / 2 + 20 : bx + g - 3, ky = by + (hoch ? 3 : 6); rund(kx, ky, 10, '#5a1a10'); rund(kx, ky, 8.6, '#d8402e'); S(kx, ky + 5, String(n), { a: 'center', g: 14, c: '#fff', fett: true }); } KS.tippe(a, b, bw, bh, () => KS.zeigeSeite(id), { id: 'reiter:' + id });
-  }); if (hoch) { kreuzchen(w / 2 - 23, h - 52, 46); re(w - 2, 0, 2, h + FREI.kreuz, '#c08a3c'); } } });
+  }); if (hoch) { kreuzchen(w / 2 - 23, h - 52, 46); re(w - 2, 0, 2, h, '#c08a3c'); } } });
 
 // ---------- Aufträge ----------
 const landVon = (w) => typeof w === 'string' ? WELT.find(q => q.name === w) || null : w || null;
 const hierOderErster = (w) => { const hier = ortHier(), L = biotopOrte(w); return biotopVon(hier) === w ? hier : L.find(id => SP.besucht[id]) || L.find(id => KARTEN_ORTE[id][2] !== 'geheim') || null; };
 KS.wahlOrt = () => { if (Z.ort) return Z.ort; if (Z.land) return hierOderErster(Z.land); const zi = KS.ziel(); return zi && zi.ort || ortHier(); };
-KS.oeffneLand = (w, ort) => { Z.land = landVon(w); Z.ort = Z.land ? ort || hierOderErster(Z.land) : null; Z.info = false; Z.hinweis = ''; if (KS.format === 'hoch' || KS.format === 'quer') Z.seite = 'karte'; KS.rolle('karte'); KS.neu(); KS.melde('land', Z.land); if (Z.ort) KS.melde('ort', Z.ort); };
+KS.oeffneLand = (w, ort) => { KS.gewechselt(); Z.land = landVon(w); Z.ort = Z.land ? ort || hierOderErster(Z.land) : null; Z.info = false; Z.hinweis = ''; if (KS.format === 'hoch' || KS.format === 'quer') Z.seite = 'karte'; KS.rolle('karte'); KS.neu(); KS.melde('land', Z.land); if (Z.ort) KS.melde('ort', Z.ort); };
 KS.waehleOrt = (id) => { if (!id) { Z.ort = null; Z.hinweis = ''; KS.neu(); return KS.melde('ort', null); } const w = biotopVon(id); if (w !== Z.land) return KS.oeffneLand(w, id); Z.ort = id; Z.hinweis = ''; KS.neu(); KS.melde('ort', id); };
-KS.waehleAufgabe = (id, ort) => { Z.auf = Z.auf === id ? null : id; Z.hinweis = ''; if (Z.auf && ort) { const s = Z.seite; KS.waehleOrt(ort); Z.seite = s; } KS.neu(); KS.melde('aufgabe', Z.auf); };
-KS.zeigeSeite = (s) => { Z.seite = s; Z.info = false; KS.neu(); KS.melde('seite', s); };
+KS.waehleAufgabe = (id, ort) => { KS.gewechselt(); Z.auf = Z.auf === id ? null : id; Z.hinweis = ''; if (Z.auf && ort) { const s = Z.seite; KS.waehleOrt(ort); Z.seite = s; } KS.neu(); KS.melde('aufgabe', Z.auf); };
+KS.zeigeSeite = (s) => { KS.gewechselt(); Z.seite = s; Z.info = false; KS.neu(); KS.melde('seite', s); };
 KS.zeigeTeil = (t) => { Z.teil = t; Z.auf = null; KS.rolle('liste'); KS.neu(); KS.melde('teil', t); };
-KS.zeigeInfo = (an) => { if (an && !Z.ort) Z.ort = KS.wahlOrt(); Z.info = !!an; if (an) KS.rolle('info'); KS.neu(); KS.melde('info', Z.info); };
+KS.zeigeInfo = (an) => { KS.gewechselt(); if (an && !Z.ort) Z.ort = KS.wahlOrt(); Z.info = !!an; if (an) KS.rolle('info'); KS.neu(); KS.melde('info', Z.info); };
 KS.setzeWeg = (id, aufgabe) => { SP.wegziel = id || null; if (id && aufgabe) SP.flags.verfolgt = aufgabe; Z.hinweis = ''; KS.vergiss(); if (id) ton(79, 0.15, 'square', 0.05); KS.neu(); KS.melde('weg', SP.wegziel); };
 KS.sage = (satz) => { Z.hinweis = satz || ''; KS.neu(); };
 KS.fliege = (id) => { const f = flugNach(id); if (f.grund) { ton(50, 0.12, 'triangle', 0.05); return KS.sage(f.grund); } KS.zu(f.l); };
@@ -244,14 +245,21 @@ KS.zurueck = () => { if (Z.info) return KS.zeigeInfo(false); if (Z.auf) return K
 
 // ---------- Finger, Maus, Tasten ----------
 const alle = () => FELDER.flatMap(f => f.treffer);
-function treffer(x, y) {                              // die Fläche unter dem Finger. Kleine nehmen auch Tipps knapp daneben an
-  for (let i = FELDER.length - 1; i >= 0; i--) {
+function treffer(x, y) { const t = trefferAb(x, y, FELDER.length - 1); return t && t.durch ? trefferAb(x, y, FELDER.indexOf(t.feld) - 1) || t : t; }
+function trefferAb(x, y, ab) {                        // die Fläche unter dem Finger, vom Feld ab abwärts. Kleine nehmen auch Tipps knapp daneben an
+  for (let i = ab; i >= 0; i--) {
     const f = FELDER[i]; if (x < f.x - 4 || y < f.y - 4 || x > f.x + f.w + 4 || y > f.y + f.h + 4) continue; const in44 = 44 / KS.U, weg = (t) => { const e = (v) => Math.max(0, (in44 - v) / 2), dx = Math.max(t.x - x, x - t.x - t.w, 0), dy = Math.max(t.y - y, y - t.y - t.h, 0); return !dx && !dy ? 0 : dx <= e(t.w) && dy <= e(t.h) ? Math.hypot(dx, dy) : -1; };
     const L = f.treffer.map(t => [weg(t), t]).filter(q => q[0] >= 0); if (!L.length) { if (f.rollbar && x >= f.x && y >= f.y && x < f.x + f.w && y < f.y + f.h) return null; continue; } const genau = L.filter(q => !q[0]).map(q => q[1]); if (!genau.length) return L.sort((a, b) => a[0] - b[0])[0][1];
     const oben = genau[genau.length - 1], weit = (t) => Math.hypot(t.mitte[0] - x, t.mitte[1] - y); return oben.mitte ? genau.filter(t => t.mitte).sort((a, b) => weit(a) - weit(b))[0] : oben;
   } return null;
 }
-KS.tippAuf = (x, y) => { const t = treffer(x, y); if (!t) return false; fokus = t.id; klick(); t.tu(); return true; };
+// Zwei Tipps kurz nacheinander auf dieselbe Stelle: getippt ist die Stelle des letzten Tipps, solange noch die alten Flächen stehen
+let getippt = null, wechselT = 0; const DOPPELT = 60, SEHEN = 400; KS.gewechselt = () => { wechselT = Infinity; TIPP.schuld = { x: TIPP.x, y: TIPP.y, t: TIPP.t }; };      // Infinity: die neue Seite ist noch nicht gemalt
+KS.tippAuf = (x, y) => {
+  if (allesNeu && getippt) { if (Math.hypot(x - getippt[0], y - getippt[1]) * KS.U < DOPPELT) return false; KS.male(); }
+  const t = treffer(x, y); if (!t) return false; fokus = t.id; klick(); t.tu(); getippt = KS.offen && allesNeu ? [x, y] : null; return true; };
+const zuFrueh = (x, y) => { const v = TIPP.schuld; return performance.now() - wechselT < SEHEN && !!v && performance.now() - v.t < 1500 && Math.hypot(TIPP.x - v.x, TIPP.y - v.y) < DOPPELT && !(treffer(x, y) || {}).sofort; };
+const TIPP = { x: 0, y: 0, t: -1e4, schuld: null }; document.addEventListener('pointerdown', (e) => { Object.assign(TIPP, { x: e.clientX, y: e.clientY, t: performance.now() }); }, true);      // auch der Tipp ins Spielbild, der das Menü erst aufmacht
 KS.trifft = (id) => { const t = alle().find(q => q.id === id); return t ? (treffer(...mitteVon(t)) || {}).id : null; };      // was ein Tipp auf die Mitte dieser Fläche wirklich trifft
 KS.setzeFokus = (id) => { fokus = id; KS.neu(); };
 KS.stand = () => ({ seite: Z.seite, land: Z.land && Z.land.name, ort: Z.ort, wahl: KS.wahlOrt(), auf: Z.auf, teil: Z.teil, info: Z.info, hinweis: Z.hinweis, format: KS.format, fokus, tasten: Z.tasten, felder: FELDER.map(f => ({ name: f.name, x: f.x, y: f.y, w: f.w, h: f.h, iw: f.iw, ih: f.ih, roll: f.rollbar ? [rollt(f).x, rollt(f).y] : null })), treffer: alle().map(t => ({ id: t.id, feld: t.feld.name, x: t.x, y: t.y, w: t.w, h: t.h })) });
@@ -259,8 +267,12 @@ const mitteVon = (t) => t.mitte || [t.x + t.w / 2, t.y + t.h / 2];
 const zuSehen = (t) => { const f = t.feld, [x, y] = mitteVon(t); return t.fest || (x > f.x - 1 && y > f.y - 1 && x < f.x + f.w + 1 && y < f.y + f.h + 1); };      // aus einem anderen Feld wandert man nur auf das, was gerade zu sehen ist
 function wandere(k) {
   const R = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] }[k], von = alle().find(t => !t.stumm && t.id === fokus), L = alle().filter(t => !t.stumm && (von && t.feld === von.feld || zuSehen(t))), p = von ? mitteVon(von) : fokusBei || [KS.BW / 2, KS.BH / 2]; let b = null;
-  for (const streng of [true, false]) { for (const t of L) { if (t === von) continue; const m = mitteVon(t), dx = m[0] - p[0], dy = m[1] - p[1], a = dx * R[0] + dy * R[1], q = Math.abs(dx * R[1]) + Math.abs(dy * R[0]); if (a < 3 || (streng && a < q * .45)) continue; const w = a + q * (streng ? 1.6 : 3) + (von && t.feld !== von.feld ? 30 : 0); if (!b || w < b[0]) b = [w, t]; } if (b) break; }
-  if (!b) return; ton(76, 0.03, 'square', 0.03); waehleFokus(b[1]);
+  // Quer zählt der Abstand der Ränder: Liegt eine Zeile quer vor einem, ist sie die nächste, wo auch immer ihre Mitte ist. Hoch und runter bleibt man auf der Seite, solange dort noch etwas kommt, und springt nie in ein Feld daneben
+  const hoch = !!R[1], lager = (f) => f.name === 'lg_lager', quer = (t, m) => { const d = hoch ? Math.abs(m[0] - p[0]) : Math.abs(m[1] - p[1]); if (!von || t.mitte || von.mitte || t.feld.name === 'karte' || von.feld.name === 'karte') return d; const l = hoch ? Math.max(t.x - von.x - von.w, von.x - t.x - t.w, 0) : Math.max(t.y - von.y - von.h, von.y - t.y - t.h, 0); return l + (d - l) * .08; };
+  const drueben = (t) => hoch && von && lager(t.feld) !== lager(von.feld), daneben = (t) => drueben(t) && (t.feld.x >= von.feld.x + von.feld.w - 9 || von.feld.x >= t.feld.x + t.feld.w - 9), ueber = (t) => !hoch && von && !t.mitte && !von.mitte && Math.min(t.x + t.w, von.x + von.w) - Math.max(t.x, von.x) > 8, N0 = L.filter(t => t !== von && !daneben(t));
+  const reihe = (t) => !hoch && von && !t.mitte && !von.mitte && Math.min(t.y + t.h, von.y + von.h) - Math.max(t.y, von.y) > 4, M = N0.filter(t => reihe(t) || !ueber(t));      // links und rechts zuerst in derselben Zeile, dann schräg daneben, aber nie auf etwas, das nur darüber oder darunter liegt
+  for (const [N, streng] of [[M.filter(reihe), false], [M.filter(t => !drueben(t)), true], [M.filter(t => !drueben(t)), false], [M.filter(drueben), true], [M.filter(drueben), false]]) { for (const t of N) { const m = mitteVon(t), a = (m[0] - p[0]) * R[0] + (m[1] - p[1]) * R[1], q = quer(t, m); if (a < 3 || (streng && a < q * .45)) continue; const w = a + q * (streng ? 1.6 : 3) + (von && t.feld !== von.feld ? 30 : 0); if (!b || w < b[0]) b = [w, t]; } if (b) break; }
+  if (!b) return; if (hoch && b[1].reihe && !(von && von.reihe === b[1].reihe)) b[1] = L.find(t => t.offen && t.reihe === b[1].reihe) || b[1]; ton(76, 0.03, 'square', 0.03); waehleFokus(b[1]);
 }
 function waehleFokus(t) { fokus = t.id; fokusBei = mitteVon(t); if (t.feld.rollbar && !t.fest) { const r = rollt(t.feld); KS.zeige(t.feld.name, t.x - t.feld.x + r.x, t.y - t.feld.y + r.y, t.w, t.h); } KS.neu(); if (t.beiFokus) t.beiFokus(); }
 function fokusSuchen() { const L = alle().filter(t => !t.stumm); if (L.some(t => t.id === fokus)) return; const wunsch = Z.seite === 'aufgaben' && KS.format !== 'breit' && KS.format !== 'lang' ? 'unter:' + Z.teil : Z.land ? 'ort:' + KS.wahlOrt() : 'land:' + biotopVon(ortHier()).name, nah = (t) => Math.hypot(mitteVon(t)[0] - fokusBei[0], mitteVon(t)[1] - fokusBei[1]); const t = L.find(q => q.id === wunsch) || (fokusBei ? L.sort((a, b) => nah(a) - nah(b))[0] : L[0]); if (t) { fokus = t.id; fokusBei = mitteVon(t); } }
@@ -274,35 +286,24 @@ flaeche.addEventListener('pointerdown', (e) => {
   e.stopPropagation(); if (ZUG.id !== null || (e.pointerType === 'mouse' && e.button)) return; const [x, y] = punkt(e), f = darunter(x, y); Object.assign(ZUG, { id: e.pointerId, x0: x, y0: y, x, y, t: performance.now(), zieht: false, feld: f && f.rollbar ? f.name : null }); if (ZUG.feld) { const r = rollt(f); ZUG.hielt = Math.hypot(r.vx, r.vy) > 1; r.vx = r.vy = 0; } else ZUG.hielt = false; if (Z.tasten) { Z.tasten = false; KS.neu(); } try { flaeche.setPointerCapture(e.pointerId); } catch (err) { } });
 flaeche.addEventListener('pointermove', (e) => {
   if (e.pointerId !== ZUG.id) return; const [x, y] = punkt(e); if (!ZUG.zieht && Math.hypot(x - ZUG.x0, y - ZUG.y0) < 9 / KS.U) return; ZUG.zieht = true; const f = ZUG.feld && feldVon(ZUG.feld), t = performance.now(), dt = Math.max(4, t - ZUG.t); if (f) { const r = rollt(f), dx = ZUG.x - x, dy = ZUG.y - y; r.x += dx; r.y += dy; r.vx = r.vx * .4 + dx / dt * 16.7 * .6; r.vy = r.vy * .4 + dy / dt * 16.7 * .6; klemme(f); KS.neu(f.name); } ZUG.x = x; ZUG.y = y; ZUG.t = t; });
-flaeche.addEventListener('pointerup', (e) => { if (e.pointerId !== ZUG.id) return; ZUG.id = null; const f = ZUG.feld && feldVon(ZUG.feld); if (ZUG.zieht) { if (f && performance.now() - ZUG.t > 90) { const r = rollt(f); r.vx = r.vy = 0; } return; } if (!ZUG.hielt) KS.tippAuf(ZUG.x0, ZUG.y0); });
+flaeche.addEventListener('pointerup', (e) => { if (e.pointerId !== ZUG.id) return; ZUG.id = null; const f = ZUG.feld && feldVon(ZUG.feld); if (ZUG.zieht) { if (f && performance.now() - ZUG.t > 90) { const r = rollt(f); r.vx = r.vy = 0; } return; } if (!ZUG.hielt && !zuFrueh(ZUG.x0, ZUG.y0)) KS.tippAuf(ZUG.x0, ZUG.y0); });
 for (const n of ['pointercancel', 'lostpointercapture']) flaeche.addEventListener(n, (e) => { if (e.pointerId === ZUG.id) ZUG.id = null; });
 flaeche.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse' && ZUG.id === null) { const z = treffer(...punkt(e)) ? 'pointer' : 'default'; if (flaeche.style.cursor !== z) flaeche.style.cursor = z; } });
 flaeche.addEventListener('wheel', (e) => { e.preventDefault(); const f = darunter(...punkt(e)); if (!f || !f.rollbar) return; const r = rollt(f), m = e.deltaMode === 1 ? 18 : e.deltaMode === 2 ? f.h : 1, hoch = (f.ih || 0) > f.h + 1; r.x += (hoch ? e.deltaX : e.deltaX + e.deltaY) * m / KS.U; r.y += e.deltaY * m / KS.U; r.vx = r.vy = 0; klemme(f); KS.neu(f.name); }, { passive: false });
 
 // ---------- Öffnen, Schließen, Größe ----------
 let huelle = null, FEN = null, zuletzt = '', gesehen = '', ruhe = 0, waechter = 0, RAND = { l: 0, o: 0, r: 0, u: 0 }; const enge = (v, a, b) => Math.max(a, Math.min(b, v)), el = (id) => document.getElementById(id);
-const KNOEPFE = () => [document.querySelector('#steuer .kreuz'), el('ta'), el('tb'), el('tm')];
-const kreuzDa = () => KS.probe ? !!KS.probe.kreuz : mitKreuz && getComputedStyle(el('steuer')).display !== 'none';
 // Der Schirm in CSS-Bildpunkten: b x h, oben (darüber liegt die Leiste für eine neue Fassung) und die sicheren Ränder l, o, r, u
 function schirm() {
   const s = getComputedStyle(el('seite')), z = (n) => parseFloat(s[n]) || 0, up = el('update'), oben = up && !up.hidden ? Math.round(up.getBoundingClientRect().bottom) : 0, p = KS.probe || {};
-  return { b: p.w || innerWidth, h: (p.h || innerHeight) - oben, oben, l: z('paddingLeft'), o: oben ? 0 : z('paddingTop'), r: z('paddingRight'), u: z('paddingBottom'), px: window.devicePixelRatio || 1, kreuz: kreuzDa() };
+  return { b: p.w || innerWidth, h: (p.h || innerHeight) - oben, oben, l: z('paddingLeft'), o: oben ? 0 : z('paddingTop'), r: z('paddingRight'), u: z('paddingBottom'), px: window.devicePixelRatio || 1 };
 }
 const kennung = (s) => Object.values(s).join(' ');
-// Kreuz, A, B und Menü liegen bei offener Karte in einer eigenen Holzleiste und nie auf einem Feld. f: Format, s: Schirm. Zurück kommt der Platz in CSS-Bildpunkten
-function knoepfe(f, s) {
-  const [kr, a, b, m] = KNOEPFE(), k = { hoch: .84, lang: 1, breit: .9, quer: .7 }[f], kb = Math.round(162 * k), g = Math.round(74 * (f === 'quer' ? .76 : k)), x1 = s.b - s.r, y1 = s.oben + s.h - s.u, setze = (e, x, y, mehr) => { e.style.cssText = 'position:fixed;z-index:21;margin:0;right:auto;bottom:auto;opacity:1;--k:' + k + ';left:' + Math.round(x) + 'px;top:' + Math.round(y) + 'px;' + (mehr || ''); }, rund2 = 'width:' + g + 'px;height:' + g + 'px;', menue = (w) => 'width:' + w + 'px;height:44px;border-radius:22px;font-size:14px;';
-  if (f === 'quer') { setze(kr, s.l + 7, y1 - kb - 7); setze(b, x1 - g - 6, y1 - g - 8, rund2); setze(a, x1 - g - 6, y1 - 2 * g - 18, rund2); setze(m, x1 - g - 6, s.oben + s.o + 8, menue(g)); return { u: 0, r: g + 12, links: kb + 14, rechts: 0, kreuz: kb + 14 }; }
-  const hoch = kb + 16, y = y1 - hoch, gx = x1 - 2 * g - 24, gy = y + (hoch - g - 52) / 2; setze(kr, s.l + 14, y + 8); setze(m, gx, gy, menue(g)); setze(b, gx, gy + 52, rund2); setze(a, gx + g + 10, gy + 22, rund2);
-  return f === 'breit' ? { u: 0, r: 0, links: kb + 26, rechts: 2 * g + 34, kreuz: hoch } : { u: hoch, r: 0, links: 0, rechts: 0, kreuz: 0 };
-}
-const formatVon = (s, w, h) => Math.min(s.b, s.h) >= 600 && Math.min(w, h) >= 480 ? w > h ? 'breit' : 'lang' : w > h ? 'quer' : 'hoch', OHNE = { u: 0, r: 0, links: 0, rechts: 0, kreuz: 0 };
-const massVon = (f, w, h, kr) => ({ breit: () => enge(Math.min(w / 1026, h / 713), 1, 2), lang: () => enge(Math.min(w / 656, (h - kr.u) / 944), 1, 2), quer: () => kr.r ? enge(Math.min((w - kr.r - kr.links) / 456, h / 330), .8, 1) : enge(Math.min(w / 660, h / 330), .8, h > 480 ? 1.3 : 1), hoch: () => enge(w / 350, .8, 1) })[f]();
-KS.masse = () => { const s = schirm(), w = s.b - s.l - s.r, h = s.h - s.o - s.u, f = formatVon(s, w, h), U = massVon(f, w, h, OHNE); return { format: f, U, BW: w / U, BH: h / U, PX: Math.min(3, Math.max(1, s.px)) }; };      // so groß würde ein Gast geöffnet, ohne etwas zu öffnen. Das Lager malt damit in Ruhe vor
+const formatVon = (s, w, h) => Math.min(s.b, s.h) >= 600 && Math.min(w, h) >= 480 ? w > h ? 'breit' : 'lang' : w > h ? 'quer' : 'hoch';
+const massVon = (f, w, h) => ({ breit: () => enge(Math.min(w / 1026, h / 713), 1, 2), lang: () => enge(Math.min(w / 656, h / 944), 1, 2), quer: () => enge(Math.min(w / 660, h / 330), .8, h > 480 ? 1.3 : 1), hoch: () => enge(w / 350, .8, 1) })[f]();
+KS.masse = () => { const s = schirm(), w = s.b - s.l - s.r, h = s.h - s.o - s.u, f = formatVon(s, w, h), U = massVon(f, w, h); return { format: f, U, BW: w / U, BH: h / U, PX: Math.min(3, Math.max(1, s.px)) }; };      // so groß würde ein Gast geöffnet, ohne etwas zu öffnen. Das Lager malt damit in Ruhe vor
 function passe() {
-  const s = schirm(), w = s.b - s.l - s.r, h = s.h - s.o - s.u, f = KS.format = formatVon(s, w, h), kr = s.kreuz ? knoepfe(f, s) : OHNE; if (!s.kreuz) KNOEPFE().forEach(e => { e.style.cssText = ''; });
-  const U = KS.U = massVon(f, w, h, kr);
-  FREI = Object.fromEntries(Object.entries(kr).map(([n, v]) => [n, v / U])); RAND = { l: s.l / U, o: s.o / U, r: s.r / U, u: s.u / U };
+  const s = schirm(), w = s.b - s.l - s.r, h = s.h - s.o - s.u, f = KS.format = formatVon(s, w, h), U = KS.U = massVon(f, w, h); RAND = { l: s.l / U, o: s.o / U, r: s.r / U, u: s.u / U };
   KS.PX = Math.min(3, Math.max(1, s.px)); KS.BW = w / U; KS.BH = h / U; const b = Math.round(s.b * KS.PX), c = Math.round(s.h * KS.PX); if (flaeche.width !== b || flaeche.height !== c) { flaeche.width = b; flaeche.height = c; }
   huelle.style.top = s.oben + 'px'; flaeche.style.cssText = 'position:absolute;touch-action:none;left:0;top:0;width:' + s.b + 'px;height:' + s.h + 'px'; zuletzt = gesehen = kennung(s); ruhe = 0; delete ROLL.karte; ZUG.id = null; KS.vergiss(); KS.neu(); KS.melde('groesse');
 }
@@ -316,12 +317,12 @@ function schritt() {                                  // einmal je Bild des Spie
 KS.offen = false; KS.flaeche = flaeche;
 KS.auf = (o) => { KS.zu();                                    // öffnet die Karte. Das Versprechen löst sich beim Schließen und bringt den Landeplatz mit, wenn geflogen wird
   const V = SP.besucht = SP.besucht || {}; if (SP.flags.starter) V.wurzelheim = 1; if (SP.flags.zeichen1) for (const n of ['farnpfad', 'lianenfurt', 'dickichtweg', 'blaetterdach']) V[n] = 1;
-  o = o || {}; Object.assign(Z, VORGABE, o, { land: landVon(o.land) || (o.ort ? biotopVon(o.ort) : null) }); if (Z.land && !Z.ort) Z.ort = hierOderErster(Z.land); for (const n in ROLL) delete ROLL[n]; fokus = fokusBei = null; ZUG.id = null; KS.vergiss();
+  o = o || {}; Object.assign(Z, VORGABE, o, { land: landVon(o.land) || (o.ort ? biotopVon(o.ort) : null) }); if (Z.land && !Z.ort) Z.ort = hierOderErster(Z.land); for (const n in ROLL) delete ROLL[n]; fokus = fokusBei = null; ZUG.id = null; KS.gewechselt(); KS.vergiss();
   if (!huelle) { huelle = document.createElement('div'); huelle.id = 'kartenblatt'; huelle.appendChild(flaeche); } el('seite').appendChild(huelle); document.body.classList.add('karteoffen'); KS.offen = true;
   const p = fenster({ merk: 'karte', zeiger: () => 0, stand: KS.stand, zeichne: schritt, tipp() { }, taste: KS.taste }); FEN = UI[UI.length - 1]; clearInterval(waechter); waechter = setInterval(() => { if (!UI.includes(FEN)) KS.zu(); }, 400);      // räumt das Spiel nach einem Fehler alle Fenster ab, geht auch die Karte mit
   passe(); KS.bereit = KS.ladeBilder().then(() => { if (KS.offen) { KS.vergiss(); KS.neu(); KS.melde('bilder'); } }); KS.male(); KS.melde('auf'); return p;
 };
-KS.zu = (l) => { if (!KS.offen) return; KS.offen = false; clearInterval(waechter); huelle.remove(); flaeche.width = flaeche.height = 1; ZUG.id = null; KNOEPFE().forEach(e => { e.style.cssText = ''; }); document.body.classList.remove('karteoffen'); KS.melde('zu'); const f = FEN; FEN = null; f.fertig(l || null); };
+KS.zu = (l) => { if (!KS.offen) return; KS.offen = false; clearInterval(waechter); huelle.remove(); flaeche.width = flaeche.height = 1; ZUG.id = null; document.body.classList.remove('karteoffen'); KS.melde('zu'); const f = FEN; FEN = null; f.fertig(l || null); };
 // Unter der offenen Karte ist vom Spiel nichts zu sehen: die Welt läuft weiter wie in jedem Menü, gemalt wird sie nicht
 { const alt = zeichneWelt; zeichneWelt = function () { if (!KS.offen) alt(); }; }
 // ---------- Gast: das Menü (js/08s_grund.js) benutzt dieselbe Fläche, Eingabe, Auswahl, dasselbe Schieben und Drehen. Ohne Gast läuft alles darüber unverändert ----------
@@ -333,8 +334,8 @@ KS.gast = null; KS.rollen = () => Object.fromEntries(FELDER.filter(f => f.rollba
   untergrund = () => KS.gast ? KS.gast.untergrund() : u0(); maleFeld = (f) => { m0(f); if (f.still) f.treffer = []; }; maleTeil = (n) => KS.gast && KS.gast.ueber() ? KS.male() : t0(n);
   fokusSuchen = () => { if (!KS.gast) return f0(); const L = alle().filter(t => !t.stumm); if (!L.length || L.some(t => t.id === fokus)) return; const w = KS.gast.fokus(), nah = (t) => Math.hypot(mitteVon(t)[0] - fokusBei[0], mitteVon(t)[1] - fokusBei[1]), t = L.find(q => q.id === w) || (fokusBei ? L.sort((a, b) => nah(a) - nah(b))[0] : L[0]); fokus = t.id; fokusBei = mitteVon(t); };
   KS.zurueck = () => KS.gast ? KS.gast.zurueck() : z0(); KS.stand = () => KS.gast ? Object.assign(s0(), KS.gast.stand()) : s0();
-  KS.auf = (o) => { if (!o || !o.gast) return auf0(o); KS.zu(); const g = KS.gast = o.gast, lade = KS.ladeBilder; kreuz.display = 'none'; KS.ladeBilder = () => Promise.resolve();      // im Menü ist alles antippbar, das Kreuz macht so lange Platz
+  KS.auf = (o) => { KS.zu(); kreuz.display = 'none'; if (!o || !o.gast) try { return auf0(o); } catch (err) { KS.zu(); throw err; } const g = KS.gast = o.gast, lade = KS.ladeBilder; KS.ladeBilder = () => Promise.resolve();      // auf der Karte und im Menü ist alles antippbar, das Kreuz macht so lange Platz
     try { const p = auf0({}), z = FEN.zeichne; FEN.merk = 'hauptmenue'; FEN.zeichne = () => { g.schritt(); z(); }; return p; } catch (err) { KS.zu(); throw err; } finally { KS.ladeBilder = lade; } };
-  KS.zu = (l) => { if (!KS.offen) return; const g = KS.gast; KS.gast = null; if (g) kreuz.display = ''; zu0(l); if (g) groesse(); };
+  KS.zu = (l) => { if (!KS.offen) return; KS.gast = null; kreuz.display = ''; zu0(l); groesse(); };
 }
 }

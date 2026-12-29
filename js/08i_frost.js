@@ -729,7 +729,7 @@ AUFGABEN.push(
     ende: ['Alle drei! Jetzt kann ich endlich schaufeln. Was denn eigentlich?', 'Den ganzen Hang? Hm. Dann setze ich mich erst mal. Hier, für dich, das hat die Lawine mal mitgebracht.'], lohn: [['starksud', 2], ['frostkristall', 1]], geld: 700 });
 AUFGABEN.push({ id: 'frostholueber', name: 'Hol über!', geber: ['eisspiegel', 'g:eisspiegelη'], an: ['gipfel', 'g:gipfelζ'], ab: () => true, ort: () => 'gipfel',
   start: ['Früher standen die Leute am anderen Ufer und riefen „Hol über!“ Dann bin ich losgerudert.', 'Einer hat noch gerufen, als alles gefroren ist. Sein Ruf liegt seitdem hier bei mir, hart wie ein Ziegel. Ich konnte ja nicht mehr weg.', 'Die Stimme kenne ich. Der Mann wartet heute im Gipfeldorf auf eine Seilbahn. Bring ihm seinen Ruf zurück. Und sag ihm: Ich komme gleich.'],
-  text: 'Bring Seilbahnwart Zug im Gipfeldorf seinen gefrorenen Ruf zurück und richte ihm aus, dass die Fähre gleich kommt.', fertig: () => true,
+  text: 'Bring Seilbahnwart Zug im Gipfeldorf seinen gefrorenen Ruf zurück und richte ihm aus, dass die Fähre gleich kommt.', bote: 1, fertig: () => true,
   ende: ['Halt mal an den Ofen, das Ding. „HOL ÜBER!“ Das bin ja ich! Mit Stimme! Was für eine Stimme!', 'Zwei Stunden habe ich da gestanden. Dann bin ich zu Fuß gegangen und Seilbahnwart geworden. Aus Trotz. Nie wieder auf ein Boot warten.', 'Er kommt gleich, sagt er? Gut. Sag ihm, meine Seilbahn fährt auch gleich.'], lohn: [['goldsiegel', 1], ['starksud', 1]], geld: 900 });
 for (const q of AUFGABEN) if (q.dinge && !q.bereit) aufgabeVorbereiten(q);
 ZIELE.push({ region: 'frost', name: 'Frostkamm', da: () => warIn('schneepass'), fertig: 'Die Einladung ist beantwortet. Im ganzen Tal stehen die Türen offen. Es zieht ein bisschen.', schritte: [

@@ -2,6 +2,7 @@
 // ===================================================================
 // NACHHALL  -  Aufgaben: Leute mit ? haben etwas zu tun fuer dich, bei ! kannst du abgeben.
 // Stand je Aufgabe in SP.flags['q_' + id]: 1 angenommen, 2 erledigt.
+// bote: ein Botengang zu an. Abgeben geht sofort (fertig ist immer wahr), auf der Karte und im Tagebuch steht er trotzdem unter „Noch offen“, bis man dort war.
 // danach: was der Auftraggeber sagt, wenn alles erledigt ist, danachAn: dasselbe fuer den Empfaenger. Ohne danach gilt wieder sein alter Text.
 // ===================================================================
 const hatWesen = (...n) => n.some(x => SP.gebunden[wesenNr(x)]), warIn = (id) => !!(SP.besucht || {})[id];
@@ -14,10 +15,10 @@ const AUFGABEN = [
     start: ['Der Wind hat mir drei Stücke von der Leine geholt. Einfach so. Ohne zu fragen!', 'Eins ist nach Norden geflogen, zwei nach Süden. Bringst du sie mir?'], text: 'Finde drei Wäschestücke: auf dem Farnpfad, im Moosgarten und in Lianenfurt.',
     ende: ['Mein Hemd! Mein Laken! Und... das ist nicht von mir. Aber es ist hübsch, ich behalte es.', 'Nimm den Sud. Der hilft gegen Schrammen und Grasflecken.'], lohn: [['kraeutersud', 2]] },
   { id: 'paket', name: 'Ein eiliges Paket', geber: ['farnpfad', 'd:Müder Bote'], an: ['lianenfurt', 'd:Koch vor dem Rasthaus'], ab: () => fl('boKampf'), ort: () => 'lianenfurt',
-    start: ['Meine Füße. Oh, meine Füße. Das Paket hier muss zum Koch nach Lianenfurt. Es ist eilig.', 'Seit vorgestern.'], text: 'Bring das Paket zum Koch vor dem Rasthaus in Lianenfurt.', fertig: () => true,
+    start: ['Meine Füße. Oh, meine Füße. Das Paket hier muss zum Koch nach Lianenfurt. Es ist eilig.', 'Seit vorgestern.'], text: 'Bring das Paket zum Koch vor dem Rasthaus in Lianenfurt.', bote: 1, fertig: () => true,
     ende: ['Mein Pfeffer! Zwei Tage lang hat hier alles nach nichts geschmeckt. Die Gäste haben es für Kunst gehalten.', 'Hier, dein Botenlohn. Mit Trinkgeld.'], geld: 400, lohn: [['heiltee', 2]] },
   { id: 'lupe', name: 'Zehn Fußabdrücke', geber: ['farnpfad', 'd:Mädchen mit Lupe'], ab: () => fl('boKampf'), start: ['Ich sammle Fußabdrücke. Von jeder Art einen. Ich habe schon zwei, und einer ist meiner.', 'Wenn du zehn verschiedene Wesen gebunden hast, dürfen sie bei mir in den Matsch treten?'],
-    text: () => 'Binde zehn verschiedene Wesen. Bisher: ' + Object.keys(SP.gebunden).length + ' von 10.', fertig: () => Object.keys(SP.gebunden).length >= 10, ende: ['Zehn! Und der eine hat gar keine Füße, der hat einen Strich gemacht. Das ist der beste!', 'Das ist mein Glitzerzeug. Du hast es verdient.'], lohn: [['silbersiegel', 3]] },
+    text: () => 'Binde zehn verschiedene Wesen. Bisher: ' + Math.min(10, Object.keys(SP.gebunden).length) + ' von 10.', fertig: () => Object.keys(SP.gebunden).length >= 10, ende: ['Zehn! Und der eine hat gar keine Füße, der hat einen Strich gemacht. Das ist der beste!', 'Das ist mein Glitzerzeug. Du hast es verdient.'], lohn: [['silbersiegel', 3]] },
   { id: 'hammer', name: 'Vaters Hammer', geber: ['lianenfurt', 'd:Alter Brückenbauer'], ab: () => fl('boKampf'), ort: () => 'flussaue', geheim: 'grotte',
     start: ['Diese Brücke hat mein Vater gebaut. Mit einem einzigen Hammer. Den hat er vor mir versteckt, damit ich etwas Vernünftiges lerne.', 'Er sagte immer: „Ganz oben an der Flussaue, wo zwei Steine tuscheln.“ Ich bin zu alt zum Suchen.'], text: () => fl('hammer') ? 'Du hast den Hammer. Bring ihn dem alten Brückenbauer in Lianenfurt.' : 'Such ganz oben links an der Flussaue bei den zwei Steinen nach einem Versteck.', fertig: () => fl('hammer'),
     ende: ['Das ist er. Das ist er wirklich. Er ist kleiner, als ich ihn in Erinnerung habe.', 'Oder ich bin größer geworden. Danke dir.'], geld: 600, lohn: [['goldsiegel', 1]] },
@@ -46,7 +47,7 @@ function sammelOrte(q) { const m = /^([^:]*): (.*)\.$/.exec(q.liste || ''), L = 
 function sammelText(q) { const o = sammelOrte(q), offen = o && nochOffen(o[1].map((t, i) => [fl('s_' + q.id + i), t])); return (offen ? o[0] + '. ' + offen : q.liste) + (q.dinge.length > 1 ? ' Gefunden: ' + sammelZahl(q) + ' von ' + q.dinge.length + '.' : ''); }
 function aufgabeVorbereiten(q) { q.bereit = 1; q.fertig = () => sammelZahl(q) === q.dinge.length; if (!q.ort) q.ort = () => (q.dinge.find((_, i) => !fl('s_' + q.id + i)) || [q.geber[0]])[0]; q.liste = q.text; q.text = () => q.fertig() ? 'Alles gefunden! Bring es zurück: ' + geberName(q) + ', ' + KARTEN[q.geber[0]].titel + '.' : sammelText(q); }
 for (const q of AUFGABEN) if (q.dinge) aufgabeVorbereiten(q);
-const qStand = (q) => SP.flags['q_' + q.id] || 0, qText = (q) => typeof q.text === 'function' ? q.text() : q.text, qZiel = (q) => q.an || q.geber;
+const qStand = (q) => SP.flags['q_' + q.id] || 0, qText = (q) => typeof q.text === 'function' ? q.text() : q.text, qZiel = (q) => q.an || q.geber, qGeschafft = (q) => !q.bote && !!q.fertig();
 function geberName(q) { return (fl('moor_fertig') && MOOR_NAME[q.geber[1]]) || (KARTEN[q.geber[0]].figuren.find(f => f.id === q.geber[1]) || {}).name || ''; }
 function qOrt(q) { return q.fertig() ? qZiel(q)[0] : q.ort ? q.ort() : null; }
 function verfolgteAufgabe() { const q = AUFGABEN.find(a => a.id === SP.flags.verfolgt); return q && qStand(q) === 1 ? q : null; }
