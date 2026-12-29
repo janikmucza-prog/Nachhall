@@ -478,7 +478,7 @@ const revanche = {};
     if (n === 0) { await klaenge([72, 76, 79], 0.2, 'triangle', 6); await sag('Du bekommst ' + H.lohn.map(([it, z]) => mengeText(it, z)).join(' und ') + '.'); }
     else if (n === 1) await lehren(h);
     else {
-      await dingZeigen(h); const alle = H_IDS.filter(q => stufe(q) >= 3).length; await sag(H.ding[0] + ' liegt jetzt in deinem Tagebuch, dazu 3 Goldsiegel im Beutel. ' + (alle < 13 ? alle + ' von 13 Andenken.' : 'Das waren alle dreizehn.'));
+      await dingZeigen(h); const alle = H_IDS.filter(q => stufe(q) >= 3).length; await sag(H.ding[0] + ' liegt jetzt in deiner Truhe, dazu 3 Goldsiegel im Beutel. ' + (alle < 13 ? alle + ' von 13 Andenken.' : 'Das waren alle dreizehn.'));
       if (alle >= 13 && !r.bild) await rede('Geh bei Gelegenheit einmal nach Hause. Da war heute etwas los. Mehr verrate ich nicht.', H.wer);
     }
   }
@@ -568,52 +568,6 @@ const revanche = {};
   function dingZeigen(h) { const H = HUETER[h]; let t = 0; for (const [i, n] of [72, 76, 79, 84].entries()) setTimeout(() => ton(n, 0.3, 'triangle', 0.07), i * 110); return fenster({ merk: 'andenken', zeichne() { t++; const q = Math.min(1, t / 14), a = 1 - Math.pow(1 - q, 3); ctx.fillStyle = 'rgba(40,24,18,' + (0.45 * a).toFixed(2) + ')'; ctx.fillRect(0, 0, 240, 160); ctx.save(); ctx.translate(0, (1 - a) * 30); ctx.globalAlpha = a; mb(pergament(292, 190, 61), 47, 29); for (let i = 0; i < 10; i++) { const w = i * 0.628 + bildNr / 160; ctx.fillStyle = 'rgba(255,214,110,0.22)'; ctx.beginPath(); ctx.moveTo(120, 62); ctx.lineTo(120 + Math.cos(w) * 34, 62 + Math.sin(w) * 26); ctx.lineTo(120 + Math.cos(w + 0.26) * 34, 62 + Math.sin(w + 0.26) * 26); ctx.fill(); } ctx.drawImage(dingBildR(h), 98, 39 + Math.sin(bildNr / 24) * 1.2, 44, 44); tx(H.ding[0], 120, 89, { a: 'center', g: 8, fett: true, c: TINTE }); umbruch(H.ding[1], 126, 7).slice(0, 2).forEach((z, i) => tx(z, 120, 99 + i * 8, { a: 'center', g: 7, c: TINTE2 })); ctx.restore(); }, tipp() { if (t > 20) { klick(); this.fertig(); } }, taste(k) { if (t > 20 && (k === 'a' || k === 'b')) { klick(); this.fertig(); } } }); }
 
   // ===================================================================
-  // IM TAGEBUCH: die Seite „Revanche“
-  // ===================================================================
-  const STAND_SATZ = { '': 'Will eine Revanche!', zeit: 'Übt noch. Ungefähr einen Tag lang.', weg: 'Möchte erst sehen, wohin dein Weg noch führt.', feuer: 'Hebt sich die letzte Runde auf, bis du am Feuer der Hüter einen Platz hast.', fertig: 'Dreimal gefordert, dreimal gewonnen.' };
-  function seiten() { const L = [['w', 'Auf den Wegen'], ['a', 'Andenken']]; if (stand().bild) L.push(['b', 'Das Bild']); const o = H_IDS.filter(besiegt); return L.concat(o.filter(h => !fehlt(h)).concat(o.filter(h => fehlt(h))).map(h => ['h', HUETER[h].wer, h])); }
-  const REIHEN = 6, abR = (i, n) => Math.max(0, Math.min(n - REIHEN, i - 2));
-  function punkte(n, x, y, g) { for (let i = 0; i < 3; i++) { const c = i < n; ctx.fillStyle = '#5a3a20'; ctx.beginPath(); ctx.arc(x + i * g * 2.7, y, g, 0, 7); ctx.fill(); ctx.fillStyle = c ? '#f0b838' : '#c8ac80'; ctx.beginPath(); ctx.arc(x + i * g * 2.7, y, g - 0.6, 0, 7); ctx.fill(); if (c) { ctx.fillStyle = '#fff0b0'; ctx.fillRect(x + i * g * 2.7 - g * 0.4, y - g * 0.5, g * 0.6, g * 0.4); } } }
-  function maleRevanchen(i, L) {
-    const r = stand(), P = (t, x, y, w, c, g) => { for (const z of umbruch(t, w, g || 7)) { tx(z, x, y, { g: g || 7, c }); y += (g || 7) + 2; } return y; }, ab = abR(i, L.length);
-    L.slice(ab, ab + REIHEN).forEach(([a, n, h], k) => { const y = 20.5 + k * 22.7, an = ab + k === i, da = a === 'h' ? !fehlt(h) : a === 'w' && r.heute.some(willHeute); mb(holzTafel(166, 42, an, k), 5, y); mt(a === 'h' && breite(n, 7) > (da ? 58 : 70) ? n.split(' ')[0] : passend(n, da ? 58 : 70, 7), 12, y + (a === 'h' ? 3 : 6), { g: 7, c: an ? '#fff6d8' : '#e4caa2' }); if (a === 'h') punkte(stufe(h), 14.6, y + 15.4, 2.2); if (da) ctx.drawImage(marke(), 73.5, y + 3, 11, 13.5); });
-    if (ab > 0) mt('▲', 86, 17, { a: 'right', g: 6, c: '#ffd890' }); if (ab + REIHEN < L.length) mt('▼', 86, 152, { a: 'right', g: 6, c: '#ffd890' });
-    mb(pergament(286, 272, 77), 92, 20); const [art, , h] = L[i];
-    if (art === 'w') {
-      tx('Auf den Wegen', 101, 27, { fett: true, c: TINTE }); strich(101, 38, 124); if (!r.heute.some(id => r.fertig[id] || willHeute(id))) return void P('Noch schuldet dir niemand eine Revanche. Wer auf den Wegen einmal gegen dich verloren hat, meldet sich vielleicht am nächsten Tag.', 101, 43, 124, TINTE);
-      r.heute.filter(id => r.fertig[id] || willHeute(id)).forEach((id, n) => { const T = leute()[id], y = 42 + n * 18.6, ok = r.fertig[id]; if (!ok) ctx.drawImage(marke(), 100, y + 0.5, 9, 11); else { ctx.strokeStyle = '#4a9a4a'; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.moveTo(101.4, y + 6); ctx.lineTo(104, y + 9); ctx.lineTo(108, y + 2.6); ctx.stroke(); } tx(passend(T.f.kampf.name, 113, 7), 112, y, { g: 7, c: ok ? TINTE2 : TINTE }); tx(passend(wo(T.karte), 113, 6), 112, y + 8.4, { g: 6, c: TINTE2 }); });
-      return void tx('Morgen wollen andere.', 225, 144, { g: 6, a: 'right', c: '#b0402e' });
-    }
-    if (art === 'a') {
-      const n = H_IDS.filter(q => stufe(q) >= 3).length; tx('Andenken', 101, 27, { fett: true, c: TINTE }); tx(n + ' von 13', 225, 28, { g: 7, a: 'right', c: TINTE2 }); strich(101, 38, 124);
-      H_IDS.forEach((q, k) => { const x = 101 + (k % 5) * 25.4, y = 42 + Math.floor(k / 5) * 27; ctx.fillStyle = 'rgba(120,76,36,0.16)'; ctx.beginPath(); ctx.roundRect(x, y, 23.4, 24, 5); ctx.fill(); if (stufe(q) >= 3) mb(dingBildR(q), x + 0.7, y + 1); else { ctx.fillStyle = 'rgba(120,76,36,0.3)'; ctx.beginPath(); ctx.arc(x + 11.7, y + 12, 1.6, 0, 7); ctx.fill(); } });
-      return void P(n ? 'Drei Runden, ein Andenken. Verkaufen kann man sie nicht. Das wäre ja noch schöner.' : 'Hüter und Meister wollen nach einer Weile noch dreimal. Nach der dritten Runde gibt es etwas geschenkt.', 101, n ? 126 : 124, 124, TINTE2, 6);
-    }
-    if (art === 'b') { tx('Das Bild', 101, 27, { fett: true, c: TINTE }); strich(101, 38, 124); ctx.drawImage(bildMalen(), 104, 44, 118, 76); goldRahmen(102.5, 42.5, 121, 79); return void tx('A: ansehen', 225, 130, { g: 7, a: 'right', c: '#b0402e' }); }
-    const H = HUETER[h], n = stufe(h), q = fehlt(h); mb(typBuehne(H.typ, 60, 68), 101, 26); goldRahmen(100.5, 25.5, 31, 35); ctx.drawImage(figurBild(LOOK[H.look]), 0, 0, FIG_W, FIG_H, 104, 31, FIG_W / 2, FIG_H / 2);
-    tx(passend(H.wer, 88, 8), 136, 26, { fett: true, c: TINTE }); tx(H.ort, 136, 37, { g: 6, c: TINTE2 }); punkte(n, 139.4, 51.5, 3.4); tx(n + ' von 3', 225, 48, { g: 7, a: 'right', c: TINTE2 }); strich(101, 64, 124);
-    let y = P(STAND_SATZ[q], 101, 68, 124, q ? TINTE : '#b0402e'); if (n >= 2 && !r.lehre[h]) y = P('Schuldet dir noch ' + ATTACKEN[H.lehre].name + '.', 101, y + 2, 124, '#3a7a3a');
-    if (n >= 3) { mb(dingBildR(h), 101, 116); tx(passend(H.ding[0], 98, 7), 127, 113, { g: 7, fett: true, c: TINTE }); P(H.ding[1], 127, 122, 98, TINTE2, 6); } else P(['Nach der ersten Runde: etwas für den Beutel.', 'Nach der zweiten: eine Attacke, die sonst niemand zeigt.', 'Nach der dritten: ein Andenken.'][n], 101, 132, 124, TINTE2, 6);
-  }
-  // Die Schilder oben im Tagebuch, jedes so breit wie sein Wort. Am Schild „Revanche“ hängt der Kringel, solange ein Hüter wartet
-  function schilder(T) { const B = T.map(t => breite(t, 7)), luft = Math.min(16, (178 - 2 * (T.length - 1) - B.reduce((a, b) => a + b, 0)) / T.length); let x = 56; return B.map(b => { const w = Math.floor(b + luft), q = [x, w]; x += w + 2; return q; }); }
-  revanche.reiter = function (T, an) {
-    schilder(T).forEach(([x, w], n) => { mb(holzTafel(w * 2, 28, n === an, n), x, 3); mt(T[n], x + w / 2, 6, { a: 'center', g: 7, c: n === an ? '#fff6d8' : '#d8bc94' }); if (T[n] === 'Revanche' && H_IDS.some(h => !fehlt(h))) ctx.drawImage(marke(), x + w - 5, 0, 8, 9.8); });
-  };
-  revanche.reiterBei = (px, py, T) => py >= 0 && py < 19 ? schilder(T).findIndex(([x, w]) => px >= x - 1 && px < x + w + 1) : -1;
-  revanche.menue = async function () {               // vom Tagebuch aus. Gibt zurück, welcher Reiter als nächstes dran ist (oder null: zu)
-    schauNach(); let i = 0; const T = TAGEBUCH; if (H_IDS.some(h => !fehlt(h))) stand().hinweisH = 1;
-    for (; ;) {
-      const L = seiten(), was = await fenster({
-        merk: 'revanchen', zeiger() { return i; }, zeichne() { mb(holzGrund(3), 0, 0); mt('Tagebuch', 8, 4, { fett: true }); revanche.reiter(T, 3); maleRevanchen(i, L); },
-        tipp(px, py) { const n = revanche.reiterBei(px, py, T); if (n >= 0) { klick(); return n === 3 ? 0 : this.fertig(n); } const ab = abR(i, L.length), q = ab + Math.floor((py - 20.5) / 22.7); if (px < 90 && py >= 20 && q < L.length && q < ab + REIHEN) { i = q; klick(); } else if (px >= 92 && L[i][0] === 'b') this.taste('a'); },
-        taste(k) { if (k === 'b' || k === 'm') return this.fertig(null); if (k === 'left') { klick(); return this.fertig(2); } if (k === 'right') { klick(); return this.fertig(4); } if (k === 'up' || k === 'down') { i = (i + (k === 'up' ? L.length - 1 : 1)) % L.length; klick(); } else if (k === 'a' && L[i][0] === 'b') { klick(); this.fertig('bild'); } },
-      });
-      if (was !== 'bild') return was; await gruppenBild();
-    }
-  };
-
-  // ===================================================================
   // DER ABSCHLUSS: Besuch zu Hause und ein Bild an der Wand
   // ===================================================================
   const BILD_FELD = ['5,0'], alleDrei = () => H_IDS.every(h => stufe(h) >= 3), bildReif = () => !!SP.revanche && !SP.revanche.bild && alleDrei(), bildHaengt = () => W.karte.id === 'haus_spieler' && !!(SP.revanche && SP.revanche.bild);
@@ -653,5 +607,5 @@ const revanche = {};
     }, tipp() { this.taste(hinten ? 'b' : 'a'); }, taste(k) { if (t < 12) return; if (k === 'a' || k === 'left' || k === 'right') { if (hinten && k === 'a') { klick(); return this.fertig(); } hinten = !hinten; klick(); } else if (k === 'b' || k === 'm') { klick(); this.fertig(); } } });
   }
 
-  Object.assign(revanche, { ANGLEICH, HUETER, TRAINER, H_IDS, PLUS, stand, fehlt, stufe, will, willHeute, schauNach, wuerfleTag, wo, hueterTeam, rundenLevel, trainerTeam, trainerLevel, trainerGeld, leute, hueterRunde, trainerRunde, gruppenBild, bildMalen, dingBildR, attacken, lehren, seiten, jetzt });
+  Object.assign(revanche, { ANGLEICH, HUETER, TRAINER, H_IDS, PLUS, stand, fehlt, stufe, will, willHeute, schauNach, wuerfleTag, wo, hueterTeam, rundenLevel, trainerTeam, trainerLevel, trainerGeld, leute, hueterRunde, trainerRunde, gruppenBild, bildMalen, dingBildR, attacken, lehren, jetzt, marke });
 }

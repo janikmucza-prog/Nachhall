@@ -1,6 +1,6 @@
 # Geschichte, Ziele und Aufgaben
 
-Code: `js/08b_geschichte.js` (Hauptgeschichte, Tagebuch, Randorte), `js/08c_aufgaben.js` (Aufgaben), `js/08m_karte.js` (Karte und Aufgaben auf einem Blatt, siehe `docs/karte.md`), `js/08e_biotope.js` (Stufenland, Tieflicht, Splitterküste, Finale), `js/08i_<land>.js` und `js/08k_<land>.js` (die vier vergessenen Länder), Karten in `js/05d_gebiete.js` und den übrigen `js/05…`-Dateien.
+Code: `js/08b_geschichte.js` (Hauptgeschichte, Tagebuch, Randorte), `js/08c_aufgaben.js` (Aufgaben), `js/08m_karte.js` und `js/08r_karte_*.js` (Karte und Aufgaben, siehe `docs/karte.md`), `js/08e_biotope.js` (Stufenland, Tieflicht, Splitterküste, Finale), `js/08i_<land>.js` und `js/08k_<land>.js` (die vier vergessenen Länder), Karten in `js/05d_gebiete.js` und den übrigen `js/05…`-Dateien.
 
 ## Grundidee
 

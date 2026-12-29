@@ -36,6 +36,8 @@ Die 330 Attacken, die Typentabelle, die Chroniktexte, die Dialoge und Ilvas Brie
 | `js/06d_begleiter.js` | Begleiter (Gangarten, Schritt halten) und Schwimmritt (Sprung, Reiten, Kielwasser), geprüft von `BG` |
 | `js/07_kampf.js` | Kampf: alle Bausteine der Attacken, Zustände, Felder, Animationen |
 | `js/08_…` bis `js/08m_…` | Geschichte, Aufgaben, Rätsel und Bilder der Biotope, Hallen und Orte. Welche Datei wozu gehört, steht in `docs/biotope.md` und `docs/hallen.md` |
+| `js/08s_texte.js` | Beschriftung aller Gegenstände: was es tut, wo oder für wen, ein lieber Satz. Beutel, Kampf und Läden fragen dort. Ein neuer Gegenstand bekommt hier seine drei Texte, geprüft von `GE` |
+| `js/08s_…` (die übrigen) | Das Menü als Lager: Bild, Seiten, Beutel, Laden, Team, Bücher. Anleitung in `docs/menue.md`, geprüft von `LG`, `TM`, `GL`, `KL`, `BU` |
 | `js/09_update.js` | Fassungsnummer und Update-Leiste |
 | `fonts/` | Schrift DotGothic16 (SIL Open Font License) |
 | `inhalte/` | Attacken, Typentabelle, Signaturen, Chronik, Dialoge, Briefe |
@@ -44,7 +46,7 @@ Die 330 Attacken, die Typentabelle, die Chroniktexte, die Dialoge und Ilvas Brie
 
 ## Testen
 
-Hallen und Wegkünste sind in `docs/hallen.md` beschrieben. Die Karte mit Aufgaben und Wegen steht in `docs/karte.md`. Wer ein neues Biotop baut, beginnt mit `docs/biotop_bauen.md`.
+Hallen und Wegkünste sind in `docs/hallen.md` beschrieben. Die Karte mit Aufgaben und Wegen steht in `docs/karte.md`, das Menü in `docs/menue.md`. Wer ein neues Biotop baut, beginnt mit `docs/biotop_bauen.md`.
 
 `python3 tools/schnelltest.py` treibt das Spiel Bild für Bild an und prüft Entwicklung, Binden, Halle, Niederlage, Speichern, Trainer, Krämer, jeden Baustein der Attacken, Briefe und Leute sowie Zufallstasten auf allen Karten. `node tools/lerntest.js` prüft die Lernlisten, `node tools/inhalte.js --pruefe` den Stand von `js/00_inhalte.js`. `python3 tools/spieltest.py` spielt den Anfang im echten Tempo und legt Bilder in `shots/` ab. Beide brauchen Python mit Playwright und Chrome.
 

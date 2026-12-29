@@ -48,7 +48,7 @@ Je Land dieselben Dateien, `<land>` ist `heide`, `frost`, `sand` oder `asche`:
 | `js/05e_<land>.js` | Karten der Wege und des besonderen Ortes |
 | `js/05g_<land>.js`, `js/05g_<land>_innen.js` | Karten von Stadt und Dorf, Räume darin |
 | `js/08h_stil_<land>.js` | Baustil der Stadt: Häuser, Boden, Licht am Abend |
-| `js/08i_<land>.js` | Bilder, Regeln und Geschichte der Wege, Ziele, Blatt auf der Weltkarte |
+| `js/08i_<land>.js` | Bilder, Regeln und Geschichte der Wege, Ziele, Orte auf der Weltkarte |
 | `js/08k_<land>.js`, `js/08k_<land>_innen.js` | Leute, Tagesablauf, Ereignisse und Aufgaben in Stadt und Dorf, Bilder der Räume |
 | `js/05f_halle_<land>.js`, `js/08j_halle_<land>.js` | Halle, siehe `docs/hallen.md` |
 

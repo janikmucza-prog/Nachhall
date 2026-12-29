@@ -35,7 +35,7 @@ const GEBIETE = {
     wesen: { zahl: 3, arten: [['Glitz', 8, 10, 20], ['Buh', 8, 10, 25], ['Kerb', 10, 11, 5, 'selten'], ['Bimmel', 8, 10, 20]] } },
   tempel2: { titel: 'Dach der Winde', innen: true, tempel: 2, musik: 'halle', z: [
     '|||||||||||||||', '|c_____c_____c|', '|_1__,,_,,__2_|', '|___,,,_,,,___|', '|c__,,___,,__c|', '|______o______|', '|_~~__________|', '|_~~~___c___c_|', '|c_~____3_____|', '|_____________|', '|c_____c_____c|', '||||||||||||||||'],
-    marken: { 1: { innen: 'tempel1' }, 2: { item: 'lichtsplitter', n: 1, text: 'Ein Splitter, der das Licht festhält, obwohl die Sonne schon weitergezogen ist.' }, 3: { figur: 'Kletterin', look: 'dame', dir: 0, text: ['Ich bin außen hoch. Treppen sind etwas für Leute mit Zeit.', 'Schau dort durch das alte Fernrohr. Und sag mir, dass ich nicht spinne.'] } },
+    marken: { 1: { innen: 'tempel1' }, 2: { item: 'lichtsplitter', n: 1, text: 'Ein Kiesel, der das Licht festhält, obwohl die Sonne schon weitergezogen ist.' }, 3: { figur: 'Kletterin', look: 'dame', dir: 0, text: ['Ich bin außen hoch. Treppen sind etwas für Leute mit Zeit.', 'Schau dort durch das alte Fernrohr. Und sag mir, dass ich nicht spinne.'] } },
     taten: { '7,5': 'fernrohr' },
     wesen: { zahl: 4, arten: [['Piep', 9, 11, 20], ['Träller', 9, 11, 20], ['Glitz', 9, 11, 14], ['Schnuppe', 10, 11, 6, 'selten'], ['Wabernis', 9, 11, 25, 'nacht']] } },
   tempel3: { titel: 'Schläferkammer', innen: true, tempel: 3, musik: 'halle', z: [
@@ -71,7 +71,7 @@ const GEBIETE = {
     wesen: { zahl: 6, arten: [['Summ', 10, 13, 24], ['Tupfkitz', 10, 13, 18], ['Tauknosp', 10, 13, 16], ['Funzel', 10, 13, 14], ['Merk', 12, 14, 5, 'selten'], ['Glimm', 10, 13, 22, 'nacht']] } },
   grotte: { titel: 'Felsspalt', innen: true, tempel: 1, musik: 'halle', geheim: true, z: [
     '||||||||||||||||', '|c___,,____1__c|', '|__,,,,__~~~___|', '|___,,__~~~~~__|', '|c______~~~~~_c|', '|_2______~~~___|', '|____,,________|', '|c__,,,,__,,__c|', '|_____,,_______|', '||||||||m|||||||', '||||||||||||||||'],
-    marken: { 1: { extra: 'hammer', event: 'hammer' }, 2: { item: 'lichtsplitter', n: 1, text: 'In einer Nische steckt ein Splitter. Von ihm kommt das ganze Licht hier.' } },
+    marken: { 1: { extra: 'hammer', event: 'hammer' }, 2: { item: 'lichtsplitter', n: 1, text: 'In einer Nische liegt ein Kiesel. Von ihm kommt das ganze Licht hier.' } },
     wesen: { zahl: 5, arten: [['Glitz', 9, 11, 20], ['Glitsch', 9, 11, 16], ['Bimmel', 9, 11, 14], ['Kerb', 10, 12, 8, 'selten'], ['Munkel', 9, 11, 18]] } },
   nebelinsel: { titel: 'Insel im Nebel', region: 'moor', musik: 'halle', wasser: true, geheim: true, z: [
     '####################', '#~~~~~~~~~~~~~~~~~~#', '#~~~~..,,,...~~~~~~#', '#~~~.,,,,,,,..~~~~~#', '#~~..,,..1.,,,.~~~~#', '#~~.,,,....,,,.~~~~#', '#~~.,,..==..,,,.~~~#', '#~~~.,,.==.,,,.~~~~#', '#~~~..2.==..,..~~~~#', '#~~~~...==....~~~~~#', '#~~~~~~.BB.~~~~~~~~#', '#~~~~~~~BB3~~~~~~~~#', '#~~~~~~~BB~~~~~~~~~#', '#~~~~~~~~~~~~~~~~~~#', '####################'],

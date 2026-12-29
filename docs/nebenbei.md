@@ -45,7 +45,7 @@ Der Quellsee liegt weiter hinten, dort beißt an der Weidenrute Lv 12 bis 14.
 | Flimmersand (E) | Tausendtor, Sternenoase (geheim, dort ist immer Nacht) | Dünenhecht (nur Weidenrute), Wünschel (nachts öfter), Achtwasser |
 | Aschenland (R) | Aschenstrand | Aschenbutt (nur Weidenrute), Zischel (nachts öfter), Bims |
 
-Namen sind ein Wort mit höchstens 12 Zeichen, der Witz steht im Text. Die Fische liegen im Beutel unter Zutaten (Fischsuppe, siehe Beete) oder gehen zurück ins Wasser, dann beißt der nächste schneller.
+Namen sind ein Wort mit höchstens 12 Zeichen, der Witz steht im Text. Die Fische liegen im Beutel im Fach Garten (Fischsuppe, siehe Beete) oder gehen zurück ins Wasser, dann beißt der nächste schneller.
 
 ### Serie, Glanz und stille Stellen
 - **Serie:** Wer am selben Fleck stehen bleibt und nichts entwischen lässt, sammelt bis 10. Seltene Wesen werden damit häufiger, Glanz auch: Serie 0 1 zu 8192, Serie 5 etwa 1 zu 745, Serie 10 etwa 1 zu 390.
@@ -65,7 +65,7 @@ Acht Seiten, eine je Land. Die drei Funde einer Seite bringen ein Silbersiegel, 
 
 ## Revanchen
 
-Datei: `js/08l_revanche.js` (alles unter `revanche`), dazu der Reiter „Revanche“ im Tagebuch (`js/08b_geschichte.js`, `TAGEBUCH`) und der Abschnitt `RE` in `tools/schnelltest.py`.
+Datei: `js/08l_revanche.js` (alles unter `revanche`), dazu der Reiter „Revanche“ im Tagebuch (`js/08s_buecher.js`) und der Abschnitt `RE` in `tools/schnelltest.py`.
 
 **Hüter und Meister.** Alle dreizehn (neun Hüter, vier Meister) fordern dich nach dem Sieg noch dreimal. Zeichen, Rat und Enden bleiben unberührt. Wer eine Runde will, trägt einen roten Kringel über dem Kopf. Man spricht ihn an, er fragt, und bei „Nein“ kommt das alte Gespräch wie immer.
 
@@ -96,7 +96,7 @@ Freiwillig und ohne Zeitdruck. Es wachsen zwölf Beeren, jede mit eigener roher 
 ### Bedienung
 - **Beet:** davor stellen und A. Leerer Platz: Saat wählen (die zuletzt gesäte steht vorn, sonst die des Landes), danach auf Wunsch gleich den Rest des Beets damit. Wächst etwas und ist trocken: das ganze Beet wird gegossen. Gegossen: kurze Zeile, wie lange es noch dauert. Reif: ernten. Keine dieser Meldungen hält das Spiel an, nur die erste Ernte jeder Sorte zeigt einmal eine Karte.
 - **Kessel:** zwei oder drei Zutaten antippen, umrühren. Eine Mischung, die kein Gericht ist, ergibt ein „Löffelding" (25 KP). Bekannte Gerichte lassen sich aus dem Kochbuch direkt in den Topf legen, unbekannte stehen dort als Schatten mit einem Hinweis.
-- **Beutel:** zwei neue Fächer, `kueche` und `zutaten`, dazu Blättern bei mehr als sechs Zeilen. Die Reihenfolge der alten drei Fächer ist unverändert.
+- **Beutel:** Gerichte liegen im Fach Küche, Beeren, Saat und Fische im Fach Garten (`docs/menue.md`).
 - **Roh essen:** jede Beere geht auch ungekocht, im Beutel und im Kampf, für eine Kreatur. Passt sie nicht, sagt das ein kurzer Satz und die Beere bleibt im Beutel. Die Wirkung steht als `roh` in `SORTEN` (`klar`: 1 für jeden Zustand oder eine Liste) und in Worten in `kurz`. Gekocht wirken dieselben Beeren klar stärker, `BE` rechnet das für jedes heilende Gericht nach. Tee und Sud vom Krämer kosten so wenig (Tee 60, Sud 200, Starksud 550, Klartee 100 Marken), dass sie neben Garten und Topf noch einen Kauf wert sind.
 - **Im Kampf:** alles außer Duftkuchen, Happen und Dunbeere. Teamgerichte brauchen keine Auswahl.
 
@@ -206,7 +206,7 @@ Die erste Auswahl sagt zu jeder Kreatur, zu wie vielen der eigenen sie passt, di
 - Glanz: 1 zu 4096, bei fremden Ländern oder einem glänzenden Elternteil 1 zu 1024, bei beidem 1 zu 640, bei zwei glänzenden 1 zu 512. Wild ist es 1 zu 8192.
 
 ### Tragen
-Eier liegen in `SP.eier.korb`, nie in `SP.team`. `teamPlatz()` zieht sie ab, höchstens drei. Das Teambild malt sie in die freien Plätze. Nur `teamListe({ eier: true })` (Menü Team) lässt sie auswählen, jede andere Kreaturwahl bleibt bei Kreaturen. Ist kein Platz, wartet das Ei bei Henna (`SP.eier.lager`), dort wird es weder wärmer noch kälter.
+Eier liegen in `SP.eier.korb`, nie in `SP.team`. `teamPlatz()` zieht sie ab, höchstens drei. Das Lager und die Teamleiste zeigen sie hinter den Kreaturen, ein Tipp öffnet die Seite `ei`. Jede Kreaturwahl (`teamListe`) bleibt bei Kreaturen. Ist kein Platz, wartet das Ei bei Henna (`SP.eier.lager`), dort wird es weder wärmer noch kälter.
 
 Schritte bis zum Schlüpfen: häufig 450, mittel 750, Startfamilien 900, selten 1300. Die beiden geschenkten Eier 420 und 600. `eier.nochEtwa(e)` rechnet Gericht und Glutkreatur ein. Vier Zustände ab 0, 25, 60 und 90 Prozent: still, warm, wackelt, klopft.
 
@@ -290,7 +290,7 @@ Alle unterste Stufe, keine Einzelstücke, sie können also am Nesthof Eier legen
 ### Die Tafel, der Kleine, der Kasten
 Sechs Stücke ergeben ein Bild in drei Teilen. Zeigt man es Stollen, leuchtet hinter dem Laden eine Wand golden (`ECKE`), die nie zubricht. Darin liegt der Kleine. Stollens Lied hat fünf Töne, den letzten hat er vergessen, den sucht man selbst. Danach wohnt der Kleine neben ihm (`SP.graben.freund`: 1 erkannt, 2 gefunden, 4 geweckt). Die Szene verrät nichts über die Seiten 4 und 5.
 
-Das Grabbuch (Beutel oder Schaukasten neben Stollen) zeigt Funde, Schläfer und wo es heute glimmt, Unbekanntes als Schatten. Der Kasten füllt sich sichtbar. Sind alle zwölf Funde da, alle fünf Arten geweckt und der Kleine wach, gibt Stollen sein **Lauschrohr**: Anklopfen kostet nichts mehr und zeigt Umrisse.
+Das Grabbuch (Bücher im Menü oder Schaukasten neben Stollen) zeigt Funde, Schläfer und wo es heute glimmt, Unbekanntes als Schatten. Der Kasten füllt sich sichtbar. Sind alle zwölf Funde da, alle fünf Arten geweckt und der Kleine wach, gibt Stollen sein **Lauschrohr**: Anklopfen kostet nichts mehr und zeigt Umrisse.
 
 ### Gemessen
 Rechenspieler, je Art 50 bis 60 Läufe: alle fünf Arten nach 17 bis 18 (früh), 24 bis 26 (Mitte), 31 bis 36 (spät) Wänden, der erste nach etwa fünf, das Buch gleich danach. Alles frei in 82 bis 86 % der Wände, wer nur hämmert, schafft 56 %. Etwa 18 Schläge je Wand. Ein gemütlicher Spieler, der nur Glimmen, Klang und offene Felder kennt: 19, 28 und 35 Sekunden je Wand (schnell, mittel, langsam), 22 Schläge, alles frei in 61 %, nie ganz leer. Alle fünf Arten nach 19 bis 31 Wänden. Erlös etwa 55 Marken je Wand, bei acht Wänden am Spieltag rund 440 in 40 Minuten. Danach ist Schluss bis morgen.
@@ -367,7 +367,7 @@ Arten, die es nur an der Angel gibt (`LAENDER` in `08l_angeln.js`), gehören nic
 Zu jeder Beere kommt bei Tag und bei Nacht auf jeder Karte jemand. Einzige Ausnahme: Die Nixbeere lockt im Bambuswald nur die Blütenfee. Die sehr Seltenen kommen mit 14 %, nach jedem vergeblichen Warten mit 9 % mehr, höchstens 60 %.
 
 ### Wartbuch, Ziele, Lohn
-Das Wartbuch (Beutel, Pult im Torhaus, Schlich) füllt sich mit allem, was man herausgefunden hat. Die Klappe im Ansitz und das Ohr am Hang verraten je Besuch eine Lieblingsbeere. Acht kleine Ziele zählen von allein mit, den Lohn gibt es bei Schlich: Ruhig, Hand, Wind, Steg, Hall, Nacht, Sechs, Frei. Nach vier Zielen die Filzsohlen (rennen ist so leise wie gehen), nach acht das Falterglas (draußen öffnen, nur zum Freuen).
+Das Wartbuch (Bücher im Menü, Pult im Torhaus, Schlich) füllt sich mit allem, was man herausgefunden hat. Die Klappe im Ansitz und das Ohr am Hang verraten je Besuch eine Lieblingsbeere. Acht kleine Ziele zählen von allein mit, den Lohn gibt es bei Schlich: Ruhig, Hand, Wind, Steg, Hall, Nacht, Sechs, Frei. Nach vier Zielen die Filzsohlen (rennen ist so leise wie gehen), nach acht das Falterglas (draußen öffnen, nur zum Freuen).
 
 ### Spielstand
 `SP.schonung = { besuch: { siegel, korb, da } oder null, liegt: [[Karte, x, y, Sorte, 1 wenn aus dem eigenen Beutel]], buch: { Art: { n, b, lieb, hand, freund, gebunden } }, ziele, lohn, hinweis, tipp, gruss, geduld, besuche, zuletzt }`, dazu `SP.flags.sg_gast` nur während eines Besuchs. Alles fehlt in alten Ständen und wird beim ersten Gebrauch ergänzt (`stand`). Gäste selbst stehen nur in `W.sg`, sie werden nicht gespeichert.

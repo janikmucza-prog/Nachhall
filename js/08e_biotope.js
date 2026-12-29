@@ -370,12 +370,12 @@ KARTEN_WEGE.push(['nebeltreppe', 'terrassen'], ['terrassen', 'spiegelhof'], ['te
 Object.assign(KARTEN_HINWEIS, { terrassen: 'Oben am Ende der Nebeltreppe.', spiegelhof: 'Der linke Weg nach Norden aus den Terrassengärten.', windgrat: 'Der rechte Weg nach Norden aus den Terrassengärten.', drehhof: 'Nördlich vom Spiegelhof.', gipfel: 'Über den Windgrat oder den Drehscheibenhof.', archiv: 'Hinter dem dritten lachenden Gesicht im Drehscheibenhof.', pilzgarten: 'Nach Süden durch das Tropfsteintor.', kristallhalle: 'Der linke Weg nach Süden aus dem Pilzgarten.', unterfluss: 'Der rechte Weg nach Süden aus dem Pilzgarten.', echogrotte: 'Südlich der Kristallhalle. Dunkel.', schwarzersee: 'Südlich vom Unterfluss.', stille: 'Hinter der Echogrotte oder dem Schwarzen See.', fundhafen: 'Den Klippenweg hinunter.', gezeiten: 'Der linke Weg nach Süden aus Fundhafen.', wrackbucht: 'Der rechte Weg nach Süden aus Fundhafen.', inselkette: 'Südlich vom Gezeitenbecken.', leuchtturm: 'Ganz am Ende der Inselkette.', kritzklippe: 'Südlich der Wrackbucht.' });
 const BLATT = [['Wald', 'irrweg'], ['Stufen', 'nebeltreppe'], ['Tief', 'tropfstein'], ['Küste', 'klippenweg']];
 function kartenBlatt(id) { return (KARTEN_ORTE[id] || [])[3] || 0; }
-// Alle Biotope in der Reihenfolge des Rings. Ein neues Biotop braucht hier eine Zeile und in BLATT ein Blatt, Anleitung: docs/biotop_bauen.md
+// Alle Biotope in der Reihenfolge des Rings. Ein neues Land braucht hier eine Zeile, in BLATT ein Blatt und einen Eintrag in LAND (js/08r_karte_welt.js), Anleitung: docs/karte.md
 const WELT = [
-  { name: 'Grünwirr', blatt: 0, art: 'wild', farbe: 'rgba(90,150,80,0.24)', schrift: '#4a7a4a', weg: 'Hier beginnt alles.' },
-  { name: 'Nebelmoor', blatt: 0, region: 'moor', fleck: [124, 118, 27, 34], art: 'moor', farbe: 'rgba(70,110,110,0.26)', schrift: '#4a7072', weg: 'Südlich von Blätterdach. Der Waldhüter lässt dich mit dem Wimmelzeichen durch.' },
-  { name: 'Stufenland', blatt: 1, art: 'stufe', farbe: 'rgba(216,170,80,0.3)', schrift: '#8a6420', weg: 'Am Südrand vom Schilfsee führt eine Treppe hinauf, sobald das Moor seinen Frieden hat.' },
-  { name: 'Tieflicht', blatt: 2, art: 'hoehle', farbe: 'rgba(90,70,170,0.26)', schrift: '#4a3a8a', weg: 'Tief unter dem Gipfeldorf. Der Weg öffnet sich, wenn der Berg gelacht hat.' },
-  { name: 'Splitterküste', blatt: 3, art: 'strand', farbe: 'rgba(40,150,180,0.26)', schrift: '#1a6a84', weg: 'Über den Schwarzen See. Die Fährfrau braucht dafür Wind.' },
+  { name: 'Grünwirr', blatt: 0, weg: 'Hier beginnt alles.' },
+  { name: 'Nebelmoor', blatt: 0, region: 'moor', weg: 'Südlich von Blätterdach. Der Waldhüter lässt dich mit dem Wimmelzeichen durch.' },
+  { name: 'Stufenland', blatt: 1, weg: 'Am Südrand vom Schilfsee führt eine Treppe hinauf, sobald das Moor seinen Frieden hat.' },
+  { name: 'Tieflicht', blatt: 2, weg: 'Tief unter dem Gipfeldorf. Der Weg öffnet sich, wenn der Berg gelacht hat.' },
+  { name: 'Splitterküste', blatt: 3, weg: 'Über den Schwarzen See. Die Fährfrau braucht dafür Wind.' },
 ];
 { const alt = zielHier; zielHier = function () { const k = W.karte, r = k.region || (KARTEN[ortAussen(k.id)] || {}).region, n = { stufen: 2, tief: 3, kueste: 4 }[r]; if (!n) return alt(); const s = schrittVon(ZIELE[n]) || (n === 4 && fl('ende') && !warIn('aschenstrand') ? schrittVon(ZIELE.find(z => z.region === 'asche')) : null); return s ? satzVon(s) : ''; }; }      // nach dem Ende wartet in Fundhafen das Schiff

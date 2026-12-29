@@ -41,7 +41,7 @@ Lauerblatt,Sensenblum|schwarm/ranke|mantis|m|x=sense
 Piekknirps,Stachelturm|ranke|kaktus|c
 Knollrich,Wurzelgnom|ranke/fels|pflanze,gnom|c|x=rumpfhell
 Happs,Fangmaul|ranke/moder|fangmaul|m|x=glatt
-Tauknosp,Florabell,Blütenfee|ranke/licht|blume,blume,geist|m|x3=fl:fee|16,I:Lichtkiesel
+Tauknosp,Florabell,Blütenfee|ranke/licht|blume,blume,geist|m|x3=fl:fee|16,I:lichtsplitter
 Tröt,Rüsselhorn,Mammutan|schall/kraft|vier|m|o=gross;s=quaste;k=breit;c=1;x=ruessel+flach+dick;x3=hauer
 Schuppmaul,Reißkiefer|flut/kraft|echse|m|o=none;x=stacheln
 Emsig,Brandemse|schwarm/glut|ameise|c||18
@@ -55,11 +55,11 @@ Zwack,Kneifzang,Riffknack|flut/kraft|krebs|c
 Wabbel,Quallux,Nesselkron|flut/moder|qualle|c
 Gründel,Teichlord|flut/sturm|vogelseite|c|sn=breit;st=kurz|20
 Holzzahn,Dammwerk|flut/ranke|zwei|c|o=rund;s=keule;x=schnauze|22
-Teichkeim,Lotosia|ranke/flut|blume|m|x=seerose|I:Flutperle
+Teichkeim,Lotosia|ranke/flut|blume|m|x=seerose|I:flutperle
 Husch,Flattrix,Nachtsegler|sturm/schatten|vogel|c|x=fl:fleder|16,V
 Krah,Rabenschalk|sturm/schatten|vogelseite|c|sn=kegel;st=faecher|N24
 Schuhu,Uhubert|sturm/licht|eule|c||N22
-Fuchsfunk,Glutrute|glut|vier|m|o=gross;s=quaste;p=sitz;c=2;x=schnauze+keinFeuer|I:Glutkern
+Fuchsfunk,Glutrute|glut|vier|m|o=gross;s=quaste;p=sitz;c=2;x=schnauze+keinFeuer|I:glutkern
 Rußkäfer,Schmelzpanz|glut/schwarm|kaefer|c||24
 Trotzflamm,Wutglut|glut/kraft|flamme,zwei|m|x=faust
 Asching,Glutmolch|glut/moder|echse|m|o=none;x=flecken
@@ -100,12 +100,12 @@ Glitz,Blendwerk,Prismar|licht/erz|kristall|m|kt=schweb
 Wachkatz,Sphinxa|fels/traum|vier|r|o=spitz;s=duenn;x=flach;x2=maehne
 Noviz,Altmeister|kraft/licht|zwei|r|o=gross;s=ringel;k=birne;zb=kette;x=band|V
 Züngel,Haubenzahn|moder|schlange|m|x=haube
-Eitel,Prunkrad|sturm/licht|vogel|r|x=kamm;st=rad|I:Lichtkiesel
+Eitel,Prunkrad|sturm/licht|vogel|r|x=kamm;st=rad|I:lichtsplitter
 Trippel,Wirbelfuß|kraft/sturm|stelz|m|x=kurzschnabel
 Glimm,Leuchtan,Sonnenmähn|licht|kugel,zwei,vier|m|x3=maehne
 Funkelkorn,Aurelia|licht|stern|m|x=acht|T30
 Schildbub,Glanzritt|licht/erz|zwei,ritter|r
-Frühglanz,Solarion|licht/glut|stern|r|x=sonne+keinFeuer|I:Glutkern
+Frühglanz,Solarion|licht/glut|stern|r|x=sonne+keinFeuer|I:glutkern
 Schnuppe,Kometin,Sternenmeer|licht|stern|r|x=komet|24,N44
 Lüftchen,Brisella,Zephyra|sturm/licht|geist|r|x=fl:fee
 Wusch,Wirbelon|sturm|wirbel|c||24
@@ -129,21 +129,21 @@ Zunder,Magmawurm|glut/fels|raupe,schlange|m
 Rostfleck,Kettgeist,Rüstspuk|erz/schatten|kugel,geist,ritter|r|a=glow;x3=geisterhaft
 Sandzwick,Dünenstich|moder/fels|krebs|m|x=schwanz
 Frostel,Eiszapf,Gletschor|frost|kugel,kristall,golem|m|x=kristall;kt=saeule
-Flöckchen,Firnella,Winterra|frost/traum|geist|r|x3=hut|26,I:Eiskristall
+Flöckchen,Firnella,Winterra|frost/traum|geist|r|x3=hut|26,I:frostkristall
 Watschel,Rutschwin,Eisfrack|frost/flut|pinguin|m
 Bibber,Polartatz|frost|zwei|m|o=rund;s=puschel;x=schnauze
 Heuler,Walrox|frost/flut|robbe|m|x2=hauer
-Schneenas,Polarfux|frost/licht|vier|r|o=spitz;s=busch;x=schnauze|I:Eiskristall
+Schneenas,Polarfux|frost/licht|vier|r|o=spitz;s=busch;x=schnauze|I:frostkristall
 Zottel,Firnriese|frost/kraft|zwei|m|o=none;s=none;k=hoch;z=none;zb=schal;x=faust+armlang
 Eisblum,Frostkern|frost/licht|stern|m|x=flocke
 Frosthauch,Eisschemen|schatten/frost|geist|r
 Pirsch,Mondluchs|schatten|vier|m|o=spitz;s=puschel;x=flach|N30
 Grauwelp,Schattwolf|schatten|vier|m|o=spitz;s=busch;x=schnauze+beinlang|N32
 Schlüpf,Zuckaal|flut/funke|schlange|m
-Klappschal,Perlmuta|flut/licht|schnecke|m|x=muschel|I:Flutperle
+Klappschal,Perlmuta|flut/licht|schnecke|m|x=muschel|I:flutperle
 Paddel,Tortugar|flut/fels|panzer|m
 Krakeel,Sturmmöw|sturm/flut|vogelseite,vogelflug|c|sn=lang;fw=sichel;st=gabel|23
-Sandstern,Fünfarm|flut/licht|stern|c|x=seestern|I:Flutperle
+Sandstern,Fünfarm|flut/licht|stern|c|x=seestern|I:flutperle
 Tintling,Krakonos|flut/kraft|krake|m
 Klabaut,Wrackspuk|schatten/flut|geist|m|x=hut
 Riffast,Korallkron|flut/fels|kaktus|c|x=koralle|28
@@ -230,7 +230,7 @@ const WESEN_NAME = {};          // Name -> nr
       if (k < n - 1) {
         const spec = evoS[k];
         if (spec && /^\d+$/.test(spec)) evo = { art: 'level', lv: +spec };
-        else if (spec && spec.startsWith('I:')) evo = { art: 'item', item: spec.slice(2) };
+        else if (spec && spec.startsWith('I:')) evo = { art: 'item', item: spec.slice(2) };      // Kennung aus ITEMS, nicht der Name
         else if (spec === 'V') evo = { art: 'vertraut' };
         else if (spec && spec[0] === 'N') evo = { art: 'nacht', lv: +spec.slice(1) };
         else if (spec && spec[0] === 'T') evo = { art: 'tag', lv: +spec.slice(1) };

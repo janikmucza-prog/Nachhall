@@ -40,50 +40,7 @@ function satzVon(s) { return typeof s.t === 'function' ? s.t() : s.t; }
 function zielOrte() { return ZIELE.filter(z => z.da()).map(schrittVon).filter(Boolean).map(s => s.ort()).filter(Boolean); }
 function zielHier() { const moor = ['irrweg', 'stelzenried', 'schilfsee', 'altried', 'torfstich', 'moorlager'].includes(ortAussen(W.karte.id)), s = schrittVon(ZIELE[moor ? 1 : 0]); return s ? satzVon(s) : ''; }
 
-// ---------- Tagebuch: Ziel, Seiten, Briefe ----------
-const TAGEBUCH = ['Ziel', 'Aufgaben', 'Seiten', 'Revanche', 'Briefe'];   // Aufgaben fuehrt zur Karte (08m_karte.js), Revanche steht in 08l_revanche.js
-async function tagebuchMenue() {
-  const alle = () => ZIELE.filter(z => z.da()), zuL = () => { const f = alle().filter(z => !schrittVon(z)), o = alle().filter(schrittVon); return SP.zeigErledigt ? f : o; }; let ZL = zuL(), r = 0, i = Math.max(0, SEITEN.findIndex(s => s.da())), v = 0; if (!ZL.length && !SP.zeigErledigt && alle().length) ZL = []; { const hier = zielHier(), q = hier ? ZL.findIndex(z => satzVon(schrittVon(z) || { t: '' }) === hier) : -1; if (q > 0) v = Math.max(0, Math.min(ZL.length - 2, q)); }      // aufgeschlagen wird das Ziel, das auch oben am Rand steht
-  const umschalten = () => { SP.zeigErledigt = !SP.zeigErledigt; ZL = zuL(); v = 0; klick(); };
-  for (; ;) {
-    const was = await fenster({
-      merk: 'tagebuch', zeiger() { return r * 10 + i; },
-      zeichne() {
-        mb(holzGrund(3), 0, 0); mt('Tagebuch', 8, 4, { fett: true }); revanche.reiter(TAGEBUCH, r);
-        if (r === 0) {
-          mb(pergament(460, 272, 71), 5, 20); let y = 26;
-          if (v > 0) tx('▲', 224, 24, { g: 6, c: '#b0402e' }); if (v + 2 < ZL.length) tx('▼', 224, 146, { g: 6, c: '#b0402e' }); if (!ZL.length) tx(SP.zeigErledigt ? 'Noch ist kein Ziel ganz geschafft.' : 'Alles geschafft! Mehr Ziele gibt es gerade nicht.', 14, 30, { g: 7, c: TINTE2 }); if (!SP.zeigErledigt && ZL.length === 1 && alle().length < 3) tx('Weiter im Süden liegt noch mehr. Sehr viel mehr.', 14, 93, { g: 7, c: TINTE2 }); if (SP.zeigErledigt || alle().some(z => !schrittVon(z))) tx(SP.zeigErledigt ? 'A: offene Ziele zeigen (' + alle().filter(schrittVon).length + ')' : 'A: erledigte Ziele zeigen (' + alle().filter(z => !schrittVon(z)).length + ')', 14, 146, { g: 6, c: '#b0402e' });
-          for (const z of ZL.slice(v, v + 2)) {
-            const s = schrittVon(z), n = z.schritte.filter(q => q.ok()).length; tx(z.name, 14, y, { fett: true, c: TINTE });
-            z.schritte.forEach((q, k) => { const x = 222 - (z.schritte.length - k) * 9; ctx.fillStyle = '#6a4426'; ctx.fillRect(x, y + 1, 7, 7); ctx.fillStyle = q.ok() ? '#5aa050' : q === s ? '#ffd04a' : '#e8d8b0'; ctx.fillRect(x + 1, y + 2, 5, 5); });
-            strich(14, y + 12, 210); umbruch(s ? satzVon(s) : z.fertig, 206, 7).slice(0, 4).forEach((t, k) => tx(t, 14, y + 16 + k * 10, { g: 7, c: s ? TINTE : '#3a7a3a' })); y += 63;
-          }
-        } else if (r === 1) maleAufgabenSeite(); else if (r === 2) {
-          mb(pergament(300, 272, 72), 85, 20);
-          SEITEN.forEach((s, k) => { const y = 21 + k * 26.5, an = k === i; mb(holzTafel(152, 48, an, k), 5, y); mt('Seite ' + (k + 1), 12, y + 3, { g: 7, c: an ? '#fff6d8' : '#e4caa2' }); mt(s.da() ? s.ort : 'fehlt', 12, y + 12, { g: 6, c: s.da() ? '#ffd890' : '#a08868' }); });
-          const s = SEITEN[i]; tx('Das Versprechen', 94, 27, { fett: true, c: TINTE }); strich(94, 39, 132); let y = 43;
-          if (s.da()) { for (const a of s.text) { for (const t of umbruch(a, 130, 7)) { tx(t, 94, y, { g: 7, c: TINTE }); y += 9; } y += 3; } tx(s.wer, 226, 139, { g: 6, a: 'right', c: '#b0402e' }); }
-          else umbruch(k2(i), 130, 7).forEach((t, k) => tx(t, 94, y + k * 10, { g: 7, c: TINTE2 }));
-          if (fl('seite_gruen') && fl('versprechen1')) tx('Eine von beiden lügt.', 94, 146, { g: 6, c: '#b0402e' });
-        }
-      },
-      tipp(px, py) {
-        const n = revanche.reiterBei(px, py, TAGEBUCH); if (n >= 0) { klick(); if (n > 2) return this.fertig(n === 3 ? 'revanchen' : 'briefe'); r = n; return; }
-        if (r === 0) return this.taste(py > 142 && px < 180 ? 'a' : py < 84 ? 'up' : 'down');
-        if (r === 1) { if (py >= 100) this.taste('a'); }
-        else if (r === 2 && px < 82 && py >= 21) { const q = Math.floor((py - 21) / 26.5); if (q < 5) { i = q; klick(); } }
-      },
-      taste(k) {
-        const hoch = k === 'up', runter = k === 'down'; if (k === 'b' || k === 'm') return this.fertig(null);
-        if (k === 'left') { if (r > 0) { r--; klick(); } } else if (k === 'right') { klick(); if (r === 2) return this.fertig('revanchen'); r++; }
-        else if (hoch || runter) { if (r === 0) { v = Math.max(0, Math.min(ZL.length - 2, v + (hoch ? -1 : 1))); klick(); } else if (r === 2) { i = (i + (hoch ? 4 : 1)) % 5; klick(); } }
-        else if (k === 'a') { if (r === 0) umschalten(); else if (r === 1) { klick(); this.fertig('karte'); } }
-      },
-    });
-    if (was === 'karte') { if (!fl('starter')) await sag('Du hast noch keine Karte. Ilva hat bestimmt eine.'); else await kartenMenue(); if (W.wechsel) return; continue; }
-    if (was === 'revanchen') { const n = await revanche.menue(); if (n === null) return; if (n < 3) { r = n; continue; } } else if (was !== 'briefe') return; await briefMenue();
-  }
-}
+// ---------- Tagebuch. Die Seite selbst steht in js/08s_buecher.js ----------
 function k2(i) { return i < 2 ? 'Diese Seite fehlt noch. Sie liegt irgendwo in ' + (i ? 'den Händen der Leisen im Nebelmoor.' : 'Grünwirr, an einem Ort, den jemand aus allen Karten radiert hat.') : 'Diese Seite fehlt. Der Rand ist sauber ausgerissen. Sie gehört nach ' + (i === 2 ? 'Stufenland.' : i === 3 ? 'Tieflicht.' : 'ganz am Ende.'); }
 
 // ---------- Bilder ----------

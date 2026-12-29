@@ -63,7 +63,7 @@ EREIGNIS.aufgabe = async function (f) {
   const a = aufgabeBei(f), name = f.name; if (!a) return f.altFn ? EREIGNIS[f.altFn](f) : rede(f.text, name); const [q, art] = a;
   if (art === 'neu') {
     await rede(q.start, name); if (!(await frage('Aufgabe annehmen: „' + q.name + '“?'))) return rede('Kein Problem. Ich bin noch eine Weile hier.', name);
-    SP.flags['q_' + q.id] = 1; if (!verfolgteAufgabe()) SP.flags.verfolgt = q.id; ton(72, 0.12, 'square', 0.05); await pause(6); ton(79, 0.25, 'square', 0.05); await sag('„' + q.name + '“ steht jetzt neben der Karte bei den Aufgaben.'); aufgabenDinge(W.karte.id, W.karte);
+    SP.flags['q_' + q.id] = 1; if (!verfolgteAufgabe()) SP.flags.verfolgt = q.id; ton(72, 0.12, 'square', 0.05); await pause(6); ton(79, 0.25, 'square', 0.05); await sag('„' + q.name + '“ steht jetzt im Menü auf der Karte.'); aufgabenDinge(W.karte.id, W.karte);
     if (!(q.fertig() && !q.an)) return; await rede('Moment, hast du das etwa schon?', name);
   } else if (art === 'offen') { if (f.altFn && f.altFn !== 'aufgabe') await EREIGNIS[f.altFn](f); else if (Math.random() < 0.5 && f.text) await rede(f.text, name); return sag(qText(q)); }
   await rede(q.ende, name); SP.flags['q_' + q.id] = 2; for (const [i, n] of q.lohn || []) gib(i, n); if (q.geld) SP.geld += q.geld; for (const t of [67, 72, 76, 79]) { ton(t, 0.16, 'square', 0.05); await pause(6); }
@@ -121,11 +121,3 @@ Object.assign(EXTRA_BILD, {
   for (const f of W.fig) { const z = zeichenVon(f); if (!z) continue; const x = f.px + 8 - kx / 2, y = f.py - 25 - ky / 2 + Math.round(Math.sin(bildNr / 14 + f.x) * 3) / 2; if (x < -10 || x > 250 || y < -14 || y > 170) continue; mb(stoff('marke' + z, () => { const m = mal(18, 28, 1), F = z === '?' ? ['#ffd84a', '#fff4b0'] : ['#7ae068', '#dcffc8'];
     if (z === '?') { m.re(4, 2, 10, 4, F[0]); m.re(2, 4, 4, 6, F[0]); m.re(12, 4, 4, 7, F[0]); m.re(9, 10, 5, 4, F[0]); m.re(7, 13, 4, 5, F[0]); m.re(7, 21, 4, 4, F[0]); m.re(4, 2, 9, 1, F[1]); m.re(2, 4, 1, 5, F[1]); } else { m.re(6, 2, 6, 16, F[0]); m.re(6, 21, 6, 5, F[0]); m.re(6, 2, 2, 15, F[1]); m.re(6, 21, 2, 4, F[1]); } return umriss(m.c, '#2a1a10'); }), x - 4.5, y - 7); }
 }; }
-
-// ---------- Tagebuch: Seite Aufgaben ----------
-// Die Liste selbst liegt neben der Karte (js/08m_karte.js). Hier steht nur, was gerade verfolgt wird, und der Weg dorthin
-function maleAufgabenSeite() {
-  const q = verfolgteAufgabe(), n = (s) => AUFGABEN.filter(z => qStand(z) === s).length; mb(pergament(460, 272, 73), 5, 20); let y = 27; tx(q ? 'Du verfolgst gerade' : 'Aufgaben', 14, y, { g: q ? 6 : 8, fett: !q, c: q ? TINTE2 : TINTE }); y += q ? 9 : 12;
-  if (q) { tx(q.name, 14, y, { fett: true, c: TINTE }); y += 12; strich(14, y, 210); y += 3; } for (const t of umbruch(q ? qText(q) : n(1) ? 'Gerade verfolgst du keine davon.' : 'Gerade ist nichts offen. Wer ein gelbes ? über dem Kopf hat, sucht jemanden wie dich.', 206, 7).slice(0, 4)) { tx(t, 14, y, { g: 7, c: TINTE }); y += 10; }
-  tx('Offen: ' + n(1) + '     Erledigt: ' + n(2) + ' von ' + AUFGABEN.length, 14, 92, { g: 7, c: TINTE2 }); mb(holzTafel(280, 48, true, 6), 50, 106); goldRahmen(49.5, 105.5, 141, 25); mt('Karte und Aufgaben aufschlagen', 120, 113, { a: 'center', g: 7, c: '#fff6d8' }); tx('Gelbes ? über dem Kopf: neue Aufgabe. Grünes !: hier abgeben.', 120, 142, { a: 'center', g: 6, c: TINTE2 });
-}

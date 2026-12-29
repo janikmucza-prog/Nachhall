@@ -1,7 +1,7 @@
 'use strict';
 // ===================================================================
-// NACHHALL  -  Stoffe und Symbole der Menues: Holz, Pergament, Leder, das Buch der Chronik,
-// Zeichen der Typen, Dinge im Beutel, Symbole im Hauptmenue. Alles eigene Malroutinen, nichts geladen.
+// NACHHALL  -  Stoffe und Symbole der Menues: Holz, Pergament,
+// Zeichen der Typen, Bilder der Gegenstaende, Symbole im Menue. Alles eigene Malroutinen, nichts geladen.
 // Masse in feinen Bildpunkten (480 x 320 fuellt den Schirm).
 // ===================================================================
 const STOFF = {};
@@ -34,10 +34,9 @@ function holzGrund(seed, hell) {               // Dielen, zum Rand hin dunkler
     return tonVon(HOLZ_TON, v, x, y);
   }));
 }
-function pergament(w, h, seed) {               // Blatt mit Fasern, Flecken und angegriffenem Rand
-  return stoff('perg' + w + 'x' + h + '_' + (seed || 1), () => {
+function pergamentPunkt(w, h, seed) {          // Farbe je Punkt: Blatt mit Fasern, Flecken und angegriffenem Rand
     const s = seed || 1, flecken = []; for (let i = 0; i < 3; i++) flecken.push([hashI(i, 1, s) * w, hashI(i, 2, s) * h, 10 + hashI(i, 3, s) * 26]);
-    return formBild(w, h, (x, y) => {
+    return (x, y) => {
       const e = Math.min(x, y, w - 1 - x, h - 1 - y), zacke = Math.floor(rausch2(x, y, 5, s + 3) * 3.2); if (e < zacke - 1) return null;
       const ecke = Math.min(x, w - 1 - x) + Math.min(y, h - 1 - y); if (ecke < 3) return null;
       if (e < zacke) return [104, 74, 44]; if (e < zacke + 1) return PERG_TON[0];
@@ -45,8 +44,14 @@ function pergament(w, h, seed) {               // Blatt mit Fasern, Flecken und 
       for (const f of flecken) { const d = Math.hypot(x - f[0], y - f[1]) / f[2]; if (d < 1 && d > 0.86) v -= 0.07; else if (d < 1) v -= 0.03; }
       if (hashI(x >> 2, y, s + 5) > 0.985) v -= 0.12;
       return tonVon(PERG_TON, v, x, y, 0.5);
-    });
-  });
+    };
+}
+function pergament(w, h, seed) { return stoff('perg' + w + 'x' + h + '_' + (seed || 1), () => formBild(w, h, pergamentPunkt(w, h, seed))); }
+// Dasselbe Blatt in Häppchen, für Bögen, die in Ruhe vorgemalt werden: nach jedem yield darf das Spiel weiterlaufen
+function* pergamentInRuhe(w, h, seed) {
+  const key = 'perg' + w + 'x' + h + '_' + (seed || 1), fn = pergamentPunkt(w, h, seed), c = document.createElement('canvas'); if (STOFF[key]) return; c.width = w; c.height = h; const x = c.getContext('2d');
+  for (let y0 = 0; y0 < h; y0 += 8) { const n = Math.min(8, h - y0), im = x.createImageData(w, n), d = im.data; for (let y = 0; y < n; y++) for (let a = 0; a < w; a++) { const f = fn(a, y0 + y); if (f) { const p = (y * w + a) * 4; d[p] = f[0]; d[p + 1] = f[1]; d[p + 2] = f[2]; d[p + 3] = 255; } } x.putImageData(im, 0, y0); yield; if (STOFF[key]) return; }
+  STOFF[key] = c;
 }
 // Holztafel: Kachel im Menue. an = gewaehlt
 function holzTafel(w, h, an, seed) {
@@ -59,54 +64,6 @@ function holzTafel(w, h, an, seed) {
     if (h > 60) for (const nx of [8, w - 9]) for (const ny of [8]) { const dx = x - nx, dy = y - ny; if (Math.abs(dx) + Math.abs(dy) < 3 && Math.abs(dx) < 2 && Math.abs(dy) < 2) return dx + dy < 0 ? [240, 214, 140] : dx + dy > 1 ? [110, 78, 34] : [198, 152, 70]; }
     let v = 0.42 + maser(x, y, 60 + (seed || 0), 1) * 0.5 + (an ? 0.2 : 0) - (y / h) * 0.12; return an ? misch(tonVon(HOLZ_TON, v, x, y), [214, 150, 76], 0.28) : tonVon(HOLZ_TON, v, x, y);
   }));
-}
-function lederGrund(farben, seed) {            // genarbtes Leder mit Naht, fuer Beutel und Einband
-  return stoff('leder' + farben.join('') + seed, () => { const P = farben.map(farbe3); return formBild(480, 320, (x, y) => {
-    const e = Math.min(x, y, 479 - x, 319 - y); if (e === 5 || e === 7) return P[0]; if (e === 6) return ((x + y) % 9) < 6 ? [228, 196, 140] : P[0];
-    let v = 0.35 + (rausch2(x, y, 90, seed) - 0.5) * 0.5 + (rausch2(x, y, 4, seed + 1) - 0.5) * 0.42 + (hashI(x, y, seed) > 0.94 ? -0.18 : 0); v -= Math.max(0, Math.hypot((x - 240) / 300, (y - 160) / 220) - 0.5) * 0.5;
-    return tonVon(P, v, x, y);
-  }); });
-}
-// Blattwerk fuer die Ecken. ecke: 0 links oben, 1 rechts oben, 2 links unten, 3 rechts unten
-function blattEcke(ecke, seed) {
-  return stoff('ecke' + ecke + '_' + seed, () => {
-    const w = 118, h = 84, r = mulberry(seed * 77 + 5), L = [];
-    for (let i = 0; i < 15; i++) { const t = i / 14, ran = r(); const x = i % 2 ? 4 + ran * 88 * (1 - t * 0.2) : r() * 14, y = i % 2 ? r() * 13 : 4 + ran * 60; L.push([x, y, Math.atan2(20 + y, 18 + x) + (r() - 0.5) * 1.5, 15 + r() * 13, Math.floor(r() * 3)]); }
-    const P = [['#123a2c', '#1f5a3a', '#2f7a48', '#4d9c58', '#8acc78'], ['#16402f', '#2a6a3c', '#418a48', '#68aa54', '#a8d878'], ['#1c3a28', '#355c30', '#527c38', '#7c9e48', '#b8cc6c']].map(p => p.map(farbe3));
-    const c = umriss(formBild(w, h, (px, py) => {
-      const x = ecke & 1 ? w - 1 - px : px, y = ecke & 2 ? h - 1 - py : py;
-      for (let i = L.length - 1; i >= 0; i--) { const q = L[i], dx = x - q[0], dy = y - q[1], u = (dx * Math.cos(q[2]) + dy * Math.sin(q[2])) / q[3], v = (-dx * Math.sin(q[2]) + dy * Math.cos(q[2])); if (u < 0 || u > 1) continue; const b = Math.pow(Math.sin(Math.PI * Math.pow(u, 0.75)), 0.8) * q[3] * 0.3; if (Math.abs(v) > b) continue;
-        if (Math.abs(v) < 0.75) return P[q[4]][4]; const rippe = Math.abs((u * q[3] - Math.abs(v)) % 5) < 1; let t = v < 0 ? 3 : 2; if (rippe) t--; if (Math.abs(v) > b - 1.4) t = v < 0 ? 4 : 1; return P[q[4]][t]; }
-      return null;
-    }), '#0c241c');
-    return c;
-  });
-}
-
-// ---------- Das Buch ----------
-function buchBild() {
-  return stoff('buch', () => {
-    const tisch = holzGrund(3, -0.1).getContext('2d').getImageData(0, 0, 480, 320).data, LED = ['#3a1512', '#521f19', '#6b2b20', '#83392a', '#9a4a35'].map(farbe3), GOLD = ['#7a5320', '#b8862e', '#e8c05a', '#fff0b0'].map(farbe3);
-    const X0 = 8, X1 = 471, Y0 = 26, Y1 = 315, px0 = 18, px1 = 461, py0 = 32, py1 = 306, M = 240;
-    const c = formBild(480, 320, (x, y) => {
-      const e = Math.min(x - X0, X1 - x, y - Y0, Y1 - y), ecke = Math.min(x - X0, X1 - x) + Math.min(y - Y0, Y1 - y);
-      if (e < 0 || ecke < 5) { const p = (y * 480 + x) * 4, sch = x > X0 + 4 && y > Y0 + 4 && x < X1 + 7 && y < Y1 + 5 ? 0.45 : 1; return [tisch[p] * sch, tisch[p + 1] * sch, tisch[p + 2] * sch]; }
-      // Seiten
-      if (x >= px0 && x <= px1 && y >= py0 && y <= py1) {
-        const links = x < M, aussen = links ? x - px0 : px1 - x, unten = py1 - y;
-        if (aussen < 6 || unten < 6) { const k = Math.min(aussen, unten); return k % 2 ? [190, 158, 108] : [236, 216, 172]; }      // Schnitt der vielen Seiten
-        if (aussen === 6 || unten === 6) return [150, 116, 72];
-        const d = Math.abs(x - M + 0.5); let v = 0.56 + (rausch2(x, y, 52, 4) - 0.5) * 0.42 + (rausch2(x, y, 12, 5) - 0.5) * 0.24;
-        v -= Math.exp(-d / 9) * 0.75; v += Math.exp(-Math.pow((d - 46) / 26, 2)) * 0.12; if (aussen < 18) v -= (18 - aussen) * 0.012; if (y - py0 < 8) v -= (8 - y + py0) * 0.02; if (hashI(x >> 2, y, 8) > 0.988) v -= 0.12;
-        if (d < 1) return [70, 44, 28];
-        return tonVon(PERG_TON, v, x, y, 0.5);
-      }
-      // Einband mit Goldecken
-      if (ecke < 6) return [28, 10, 10]; if (ecke < 34) { const t = (x * 7 + y * 5) % 13 < 2 ? 3 : ecke > 31 ? 0 : (x + y) % 2 ? 1 : 2; return GOLD[e < 1 ? 0 : e < 2 ? 3 : t]; }
-      if (e < 1) return [28, 10, 10]; return tonVon(LED, 0.5 + (rausch2(x, y, 4, 2) - 0.5) * 0.7 + (e < 3 ? 0.2 : 0), x, y);
-    });
-    return c;
-  });
 }
 
 // ---------- Zeichen der Typen ----------
@@ -172,14 +129,22 @@ const DING_MALER = {
   weckwurz(m) { vieleck(m, [[11, 11], [22, 11], [23, 17], [19, 24], [17, 31], [15, 25], [10, 19]], '#c8803c'); vieleck(m, [[11, 11], [15, 11], [14, 22], [10, 17]], '#eaac62'); m.li(20, 17, 24, 23, '#a8602c'); m.li(12, 19, 7, 25, '#a8602c'); m.li(18, 14, 21, 14, '#8a4c24'); m.li(13, 18, 17, 18, '#8a4c24'); m.li(16, 23, 18, 23, '#8a4c24'); for (const [x, y, u, v] of [[16, 11, 8, 2], [16, 11, 24, 3], [16, 11, 16, 0]]) { vieleck(m, [[x, y], [(x + u) / 2 - 3, (y + v) / 2 - 1], [u, v], [(x + u) / 2 + 3, (y + v) / 2 + 2]], '#4c9e48'); m.li(x, y, u, v, '#a4dc78'); } },
   glutkern(m) { vieleck(m, [[16, 3], [26, 10], [28, 21], [20, 29], [9, 28], [4, 19], [7, 9]], '#5a2420'); vieleck(m, [[16, 3], [7, 9], [4, 19], [12, 16]], '#7c342a'); m.el(16, 17, 7.6, 8, '#d8481c'); m.el(16, 17, 5.6, 6, '#f88a2c'); m.el(15, 16, 3.2, 3.6, '#ffe27a'); m.li(16, 9, 19, 4, '#f88a2c'); m.li(9, 18, 5, 20, '#d8481c'); m.li(22, 21, 26, 22, '#f88a2c'); m.li(14, 24, 12, 28, '#d8481c'); },
   flutperle(m) { vieleck(m, [[3, 18], [8, 8], [16, 4], [24, 8], [29, 18], [24, 27], [8, 27]], '#e08a9a'); for (let i = -3; i <= 3; i++) m.li(16, 27, 16 + i * 4, 7 + Math.abs(i) * 2, '#f8c4c8'); m.el(16, 25, 11, 3.6, '#a84a62'); m.el(16, 18, 7, 7, '#7ab4e0'); m.el(15.4, 17.4, 5.8, 5.8, '#b8e0f8'); m.el(13.6, 15.4, 2.4, 2.2, '#ffffff'); m.px(19, 22, '#4a7ab0'); m.px(20, 21, '#4a7ab0'); },
-  lichtsplitter(m) { vieleck(m, [[17, 1], [23, 12], [19, 30], [12, 22], [10, 10]], '#e8b830'); vieleck(m, [[17, 1], [10, 10], [12, 22], [16, 14]], '#fff2a8'); vieleck(m, [[17, 1], [16, 14], [23, 12]], '#ffe060'); vieleck(m, [[16, 14], [12, 22], [19, 30]], '#f8d048'); vieleck(m, [[26, 17], [29, 22], [26, 28], [23, 23]], '#ffe878'); vieleck(m, [[6, 20], [8, 24], [6, 29], [3, 25]], '#ffe878'); for (const [x, y] of [[4, 6], [27, 6], [28, 12]]) { m.re(x - 1, y, 3, 1, '#fff8d0'); m.re(x, y - 1, 1, 3, '#fff8d0'); } },
+  // Lichtkiesel: ein runder, glatter Bachkiesel, der von innen leuchtet. Der Schein bleibt durchsichtig, darum bekommt er keinen Umriss
+  lichtsplitter(m) {
+    m.el(16, 17, 15.6, 14, 'rgba(255,206,84,0.24)'); m.el(16, 17, 13.4, 11.8, 'rgba(255,222,120,0.36)');
+    vieleck(m, [[4, 19], [6, 13], [11, 9], [18, 8], [24, 10], [28, 15], [28, 20], [24, 25], [16, 27], [9, 26], [5, 23]], '#8c6a4c');
+    vieleck(m, [[5, 18], [7, 13], [11, 10], [18, 9], [24, 11], [27, 15], [26, 20], [22, 23], [15, 25], [8, 23]], '#b8925e');
+    m.el(15.6, 16.6, 9.2, 6.6, '#e2a63c'); m.el(15.2, 16, 7.6, 5.4, '#f8cc54'); m.el(14.6, 15.4, 5.8, 4, '#ffea96'); m.el(14, 15, 3.6, 2.5, '#fffbe2');
+    m.re(9, 11, 4, 1, '#e8cfa0'); m.re(8, 12, 2, 1, '#e8cfa0'); m.re(13, 10, 5, 1, '#e8cfa0');
+    for (const [x, y] of [[24, 14], [25, 18], [21, 23], [11, 23], [7, 19]]) m.re(x, y, 2, 1, '#6e5038'); for (const [x, y] of [[22, 12], [17, 24]]) m.px(x, y, '#dcbc88');
+  },
   frostkristall(m) { const s = (p, a, b, c) => { vieleck(m, p, a); vieleck(m, [p[0], p[1], p[2], p[0]], b); m.li(p[0][0], p[0][1], p[2][0], p[2][1], c); }; s([[7, 11], [4, 17], [9, 28], [14, 26], [11, 15]], '#6ab4dc', '#a8dcf4', '#e8faff'); s([[26, 13], [21, 17], [20, 28], [25, 27], [29, 19]], '#5aa0d0', '#92ccec', '#e8faff'); s([[16, 2], [10, 9], [11, 27], [20, 29], [22, 10]], '#86ccec', '#c8f0fc', '#ffffff'); m.re(6, 28, 21, 2, '#d8f0f8'); m.re(8, 27, 14, 1, '#ffffff'); },
   brief(m) { vieleck(m, [[3, 10], [29, 6], [30, 24], [5, 28]], '#f0e0b8'); vieleck(m, [[3, 10], [29, 6], [17, 18]], '#e0c890'); m.li(3, 10, 17, 18, '#a8844c'); m.li(17, 18, 29, 6, '#a8844c'); siegelForm(m, '#c84438', 17, 18, 5); },
   leer(m) { m.el(16, 18, 8, 8, '#8a7a64'); },
 };
 function dingBild(id) { return stoff('ding' + id, () => { const m = mal(32, 32, 9); (DING_MALER[id] || DING_MALER.leer)(m); return umriss(m.c, '#2a1a20'); }); }
 
-// ---------- Symbole im Hauptmenue (48 x 48) ----------
+// ---------- Symbole im Menue (48 x 48) ----------
 const SYMBOL_MALER = {
   chronik(m) {
     vieleck(m, [[10, 8], [39, 5], [42, 38], [13, 42]], '#e8d8b0'); for (let i = 0; i < 4; i++) m.li(14, 41 - i, 41, 37 - i, i % 2 ? '#b89a68' : '#f8ecc8'); for (let i = 0; i < 3; i++) m.li(39 + i, 6, 41 + i * 0.6, 37, i % 2 ? '#b89a68' : '#f8ecc8');

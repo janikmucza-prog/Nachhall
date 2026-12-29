@@ -35,14 +35,14 @@ const BEET = {};                                      // was andere Dateien und 
     pfanne: { name: 'Glimpfanne', aus: ['minze', 'pilz', 'pilz'], koch: { satt: 99 }, text: 'Füllt alle Einsätze einer Kreatur. Und das Licht im Zelt spart man sich.', tipp: 'Zwei Lichter und eine Beere, die daran denkt, sie auszumachen.' },
     wickel: { name: 'Windwickel', aus: ['bohne', 'moehre', 'salat'], koch: { heil: 80, klar: 1 }, text: '80 KP und löst jeden Zustand. Rollt sich bei Westwind selbst.', tipp: 'Etwas Süßes und etwas Stilles, eingerollt in den Wind.' },
     brumm: { name: 'Brumsuppe', aus: ['kuerbis', 'moehre'], koch: { heil: 70, team: 1 }, text: '70 KP für alle. Der Topf summt dazu. Meistens Bass.', tipp: 'Eine brummt, eine friert.' },
-    weck: { name: 'Weckbrühe', aus: ['minze', 'radieschen', 'tomate'], koch: { weck: 1 }, text: 'Weckt Besiegte mit halber KP. Trinken muss man nicht, Riechen reicht.', tipp: 'Glut, Rot und etwas gegen das Vergessen. Das hört man noch zwei Zimmer weiter.' },
+    weck: { name: 'Weckbrühe', aus: ['minze', 'radieschen', 'tomate'], koch: { weck: 1 }, text: 'Weckt Besiegte mit halben KP. Trinken muss man nicht, Riechen reicht.', tipp: 'Glut, Rot und etwas gegen das Vergessen. Das hört man noch zwei Zimmer weiter.' },
     gaehn: { name: 'Gähntee', aus: ['kamille', 'minze'], koch: { klar: 1, team: 1 }, text: 'Löst bei allen jeden Zustand. Bitte einmal kräftig strecken.', tipp: 'Die eine macht müde, die andere merkt es sich.' },
     duft: { name: 'Duftkuchen', aus: ['kamille', 'kuerbis'], koch: { duft: 600 }, text: 'Lockt 10 Minuten seltene Wesen ins Gras. Vom Kuchen kriegt keiner was.', tipp: 'Ein Gähnen und ein Brummen, goldbraun gebacken.' },
     happen: { name: 'Happen', aus: ['melone', 'moehre'], koch: { lieb: 20 }, text: 'Vertrauen +20. Man bekommt ein Stück zurück. Das kleinere.', tipp: 'Süß aus dem Schnee, süß aus dem Sand.' },
     eintopf: { name: 'Gluttopf', aus: ['bohne', 'kohl', 'tomate'], koch: { heil: 120, team: 1 }, text: '120 KP für alle. Bleibt warm, bis jemand „Danke“ sagt.', tipp: 'Feuer unten, Wetter oben, und in der Mitte hört jemand zu.' },
     fest: { name: 'Festmahl', aus: ['kuerbis', 'melone', 'tomate'], koch: { heil: 60, lieb: 8, satt: 3, team: 1 }, text: 'Für alle: 60 KP, 3 Einsätze, Vertrauen +8. Ein Stück bleibt übrig.', tipp: 'Gebrumm, Schatten und Glut. Alles auf einen Tisch und alle drum herum.' },
     fisch: { name: 'Fischsuppe', aus: ['fisch', 'tomate'], koch: { heil: 160 }, text: '160 KP. Der Fisch wurde gefragt. Er hat nicht widersprochen.', tipp: 'Etwas Nasses, etwas Warmes.' },
-    kuchen: { name: 'Nixkuchen', aus: ['kuerbis', 'minze', 'ohne'], koch: { heil: 999, klar: 1, satt: 99, team: 1 }, text: 'Macht alle wieder ganz gesund. Jeder denkt dabei an jemanden.', tipp: 'Backe etwas, dem du selbst einen Namen gegeben hast. Dazu das Brummen und die Beere fürs Gedächtnis.' },
+    kuchen: { name: 'Nixkuchen', aus: ['kuerbis', 'minze', 'ohne'], koch: { heil: 999, klar: 1, satt: 99, team: 1 }, text: 'Heilt alles bei allen, die noch stehen. Jeder denkt dabei an jemanden.', tipp: 'Backe etwas, dem du selbst einen Namen gegeben hast. Dazu das Brummen und die Beere fürs Gedächtnis.' },
   };
   const REST = { name: 'Löffelding', koch: { heil: 25 }, text: '25 KP. Niemand weiß, was es ist. Es selbst auch nicht.' };
   const ESSBAR = (it) => it.koch || it.roh;       // Gericht oder rohe Beere, null fuer alles andere
@@ -50,12 +50,11 @@ const BEET = {};                                      // was andere Dateien und 
   const G_NAMEN = Object.keys(GERICHTE), gerichteDa = () => G_NAMEN.filter(g => g !== 'fisch' || MIT_FISCH());
 
   // ---------- Dinge im Beutel ----------
-  let verkauft = 0;                                   // 1, solange man beim Kraemer verkauft: Saat bringt dann nur ein Zehntel, sonst waere sie mehr wert als die Ernte
   for (const s of S_NAMEN) {
     const q = SORTEN[s]; ITEMS['ernte_' + s] = { name: q.name, fach: 'zutaten', preis: q.preis, beet: 'ernte', sorte: s, roh: q.roh, text: 'Roh: ' + q.kurz + '. ' + q.text };
   }
   for (const s of S_NAMEN) {                          // erst alle Beeren, dann alle Saat: so stehen sie auch im Beutel
-    const q = SORTEN[s]; ITEMS['saat_' + s] = { name: q.saat, fach: 'zutaten', beet: 'saat', sorte: s, text: 'Reif in ' + Math.round(q.dauer / 60) + ' Minuten. ' + q.name + ' roh: ' + q.kurz + '.', get preis() { return verkauft ? Math.round(q.saatPreis / 5) : q.saatPreis; } };
+    const q = SORTEN[s]; ITEMS['saat_' + s] = { name: q.saat, fach: 'zutaten', beet: 'saat', sorte: s, text: 'Reif in ' + Math.round(q.dauer / 60) + ' Minuten. ' + q.name + ' roh: ' + q.kurz + '.', preis: q.saatPreis };
   }
   // Die Nixbeere heisst, wie man sie nennt. Saat und Kuchen heissen mit, eine Endung „beere“ faellt dabei weg
   const getauft = () => (SP && SP.beete && SP.beete.name) || '', krautName = () => getauft() || SORTEN.ohne.name, stamm = () => getauft().replace(/beere$/i, '').trim() || getauft();
@@ -67,7 +66,6 @@ const BEET = {};                                      // was andere Dateien und 
   nenne('koch_kuchen', 'name', () => getauft() ? stamm() + 'kuchen' : GERICHTE.kuchen.name);
   ITEMS.koch_rest = { name: REST.name, fach: 'kueche', preis: 0, koch: REST.koch, text: REST.text };
   ITEMS.kochbuch = { name: 'Kochbuch', fach: 'besonderes', preis: 0, text: 'Vorn steht „Rezepte“. Dann kommt lange nichts. Das liegt an dir.' };
-  FAECHER.push(['kueche', 'Küche'], ['zutaten', 'Zutaten']);
 
   // ---------- Spielstand ----------
   // uhr laeuft mit der Spielzeit, aber nie rueckwaerts und auch dort weiter, wo die Sonne stehen bleibt (Flimmersand vor dem Ende seiner Geschichte)
@@ -340,7 +338,7 @@ const BEET = {};                                      // was andere Dateien und 
   DING_MALER.kochbuch = (m) => { vieleck(m, [[5, 6], [26, 4], [28, 27], [7, 30]], '#f0e4c4'); vieleck(m, [[4, 5], [24, 3], [26, 25], [6, 28]], '#ac583c'); vieleck(m, [[4, 5], [8, 4.6], [10, 27.4], [6, 28]], '#7a3a2c'); m.li(9, 5, 24, 3, '#e49464'); m.el(17, 14, 5.6, 5, '#f4d880'); kug(m, 17, 15, 4, 3.4, F.orange); m.re(14, 9, 1, 2, '#fff6e0'); m.re(17, 8, 1, 2, '#fff6e0'); m.re(20, 9, 1, 2, '#fff6e0'); };
 
   // ---------- Herd: ein runder kleiner Ofen mit Topf, in den Farben des Landes ----------
-  const HERD_FARBE = { gruen: ['moos', 'messing'], moor: ['moor', 'tuerkis'], stufen: ['warm', 'moos'], tief: ['humus', 'glimm'], kueste: ['himmel', 'messing'], frost: ['eis', 'rosa'], sand: ['ziegel', 'tuerkis'], asche: ['basalt', 'messing'] };
+  const HERD_FARBE = { gruen: ['moos', 'messing'], moor: ['moor', 'tuerkis'], stufen: ['warm', 'moos'], tief: ['humus', 'glimm'], kueste: ['himmel', 'messing'], heide: ['erde', 'stroh'], frost: ['eis', 'rosa'], sand: ['ziegel', 'tuerkis'], asche: ['basalt', 'messing'] };
   function herdBild(land, n) {
     return stoff('beetherd' + land + n, () => {
       const [a, b] = HERD_FARBE[land].map(q => F[q]), m = mal(44, 60, 3); for (const x of [10, 30]) { m.re(x, 53, 4, 5, css(a[0])); } kug(m, 22, 42, 16, 14, a, { v: 0.58 }); kante(m, 7, 37, 29, 5, a, (x, y, v) => v + 0.12);
@@ -480,24 +478,9 @@ const BEET = {};                                      // was andere Dateien und 
     const it = ITEMS[id]; return fenster({ merk: 'gericht', zeichne() { ctx.fillStyle = 'rgba(30,16,12,0.45)'; ctx.fillRect(0, 0, 240, 160); kasten(34, 30, 172, 96); if (neu) { ctx.fillStyle = 'rgba(255,220,120,0.5)'; for (let q = 0; q < 8; q++) { const w = bildNr / 60 + q * Math.PI / 4; ctx.beginPath(); ctx.moveTo(64, 66); ctx.lineTo(64 + Math.cos(w) * 24, 66 + Math.sin(w) * 24); ctx.lineTo(64 + Math.cos(w + 0.3) * 24, 66 + Math.sin(w + 0.3) * 24); ctx.fill(); } } ctx.drawImage(dingBild(id), 44, 46, 40, 40); tx(it.name, 94, 40, { fett: true, c: TINTE }); umbruch(it.text, 104, 7).slice(0, 6).forEach((z, q) => tx(z, 94, 53 + q * 9.5, { g: 7, c: TINTE2 })); tx(neu ? 'Neu im Kochbuch!' : 'Im Beutel: ' + SP.beutel[id], 44, 110, { g: 7, c: neu ? '#b0402e' : '#5a7a3a' }); },
       tipp() { klick(); this.fertig(); }, taste(k) { if (k === 'a' || k === 'b') { klick(); this.fertig(); } } });
   }
-  // Das Kochbuch: links alle Gerichte als Bildchen, rechts die Seite dazu. Unbekannte verraten sich mit einem Hinweis
-  const BUCH = { i: 0 };
+  // Das Kochbuch. Unbekannte Gerichte zeigen dort nur ihren Schatten und einen Hinweis
   const schemen = (id) => stoff('beetschemen' + id, () => { const m = mal(32, 32, 1); m.x.drawImage(dingBild(id), 0, 0); m.x.globalCompositeOperation = 'source-in'; m.x.fillStyle = '#c4a47a'; m.x.fillRect(0, 0, 32, 32); return m.c; });
-  function kochbuch(amHerd) {
-    const G = gerichteDa(), b = beetStand(), N = G.length, waehle = (f) => { const g = G[BUCH.i]; if (!amHerd) { klick(); return f.fertig(null); } if (b.buch[g] && topfFuer(g)) { klick(); return f.fertig(g); } ton(44, 0.1, 'square', 0.04); }; BUCH.i = Math.min(BUCH.i, N - 1);
-    return fenster({
-      merk: 'kochbuch', zeiger() { return BUCH.i; },
-      zeichne() {
-        mb(lederGrund(['#5a2a1c', '#74382a', '#8c4a34', '#a45e42'], 12), 0, 0); mb(pergament(220, 296, 71), 6, 6); mb(pergament(238, 296, 72), 116, 6); tx('Kochbuch', 13, 11, { fett: true, c: TINTE }); tx(G.filter(g => b.buch[g]).length + ' von ' + N, 108, 12, { a: 'right', g: 7, c: TINTE2 });
-        G.forEach((g, n) => { const x = 11 + (n % 4) * 25.5, y = 26 + Math.floor(n / 4) * 30, kennt = b.buch[g]; ctx.fillStyle = n === BUCH.i ? 'rgba(216,150,60,0.5)' : 'rgba(150,100,50,0.12)'; ctx.fillRect(x, y, 23, 26); if (n === BUCH.i) goldRahmen(x - 0.5, y - 0.5, 24, 27); ctx.drawImage(kennt ? dingBild('koch_' + g) : schemen('koch_' + g), x + 1.5, y + 3, 20, 20); });
-        const g = G[BUCH.i], q = GERICHTE[g]; if (!b.buch[g]) { tx('Noch leer', 175, 12, { a: 'center', fett: true, c: '#a8865a' }); ctx.drawImage(schemen('koch_' + g), 155, 28, 40, 40); umbruch('Am Rand steht: „' + q.tipp + '“', 100, 7).slice(0, 6).forEach((z, i) => tx(z, 125, 78 + i * 10, { g: 7, c: TINTE2 })); tx(q.aus.length + ' Zutaten', 175, 140, { a: 'center', g: 6, c: TINTE2 }); return; }
-        tx(ITEMS['koch_' + g].name, 175, 12, { a: 'center', fett: true, c: TINTE }); ctx.drawImage(dingBild('koch_' + g), 157, 25, 36, 36); q.aus.forEach((z, i) => { const id = z === 'fisch' ? roh().find(r => sorteVon(r) === 'fisch') || Object.keys(ITEMS).find(r => ITEMS[r].fach === 'zutaten' && !ITEMS[r].beet) : 'ernte_' + z, x = 175 - q.aus.length * 13 + i * 26; mb(dingBild(id), x + 5, 64); tx(z === 'fisch' ? 'egal' : 'x' + (SP.beutel[id] || 0), x + 13, 81, { a: 'center', g: 6, c: SP.beutel[id] ? '#5a7a3a' : '#b0402e' }); });
-        umbruch(q.text, 102, 7).slice(0, 5).forEach((z, i) => tx(z, 124, 91 + i * 9, { g: 7, c: TINTE2 })); tx(amHerd ? topfFuer(g) ? 'A: Zutaten in den Topf' : 'Dafür fehlt noch etwas.' : 'Bisher gekocht: ' + b.buch[g], 175, 141, { a: 'center', g: 6, c: amHerd && topfFuer(g) ? '#5a7a3a' : TINTE2 });
-      },
-      tipp(px, py) { const c = Math.floor((px - 11) / 25.5), r = Math.floor((py - 25) / 30), n = r * 4 + c; if (px < 114 && c >= 0 && c < 4 && r >= 0 && n < N) { if (n === BUCH.i) return waehle(this); BUCH.i = n; return ton(76, 0.03, 'square', 0.03); } if (px > 116) waehle(this); },
-      taste(k) { const v = { left: -1, right: 1, up: -4, down: 4 }[k]; if (v) { BUCH.i = Math.abs(v) === 1 ? (BUCH.i + v + N) % N : BUCH.i + v < 0 ? BUCH.i + 4 * Math.floor((N - 1 - BUCH.i) / 4) : BUCH.i + v >= N ? BUCH.i % 4 : BUCH.i + v; ton(76, 0.03, 'square', 0.03); } else if (k === 'b') this.fertig(null); else if (k === 'a') waehle(this); },
-    });
-  }
+  const kochbuch = (amHerd) => LG.buch('kochbuch', { herd: !!amHerd });      // die Seite steht in js/08s_buecher.js
   async function herdTat(x, y) {
     const tat = (W.karte.taten || {})[x + ',' + y], land = HERDE[W.karte.id][2]; if (tat) { const i = await wahl(['Kochen', 'Ansehen', 'Weitergehen'], { x: 142, y: 66, w: 92, zh: 14 }); if (i === 1) return EREIGNIS[tat](x, y); if (i !== 0) return; }
     if (!SP.beutel.kochbuch) { gib('kochbuch', 1); await sag('Ein Topf, ein Löffel und ein Buch voller leerer Seiten. Auf dem Umschlag steht: „Für den Nächsten.“'); await sag('Das bist dann wohl du. Du steckst das Kochbuch ein.'); }
@@ -510,7 +493,7 @@ const BEET = {};                                      // was andere Dateien und 
   const schmeckt = (q, k) => k.kp > 0 && !!((q.heil && k.kp < maxKP(k)) || loest(q, k) || (q.satt && k.att.some(a => a.e < voll(a))) || (q.lieb && !K && k.vertraut < 255));
   const iss = (q, k) => { if (k.kp <= 0) return; if (q.heil) k.kp = Math.min(maxKP(k), k.kp + q.heil); if (loest(q, k)) k.zustand = null; if (q.satt) for (const a of k.att) a.e = Math.min(voll(a), a.e + q.satt); if (q.lieb) k.vertraut = Math.min(255, k.vertraut + q.lieb); };
   { const alt = hilftNicht; hilftNicht = function (it, k) {
-    const q = ESSBAR(it); if (!q || q.weck) return alt(it, k); if (q.duft) return 'Den Duft hebst du besser fürs hohe Gras auf.'; if (q.team) return SP.team.some(t => schmeckt(q, t)) ? '' : 'Alle sind satt und munter.';
+    const q = ESSBAR(it); if (!q || q.weck) return alt(it, k); if (q.duft) return 'Den Duft hebst du besser fürs hohe Gras auf.'; if (q.team) return SP.team.some(t => schmeckt(q, t)) ? '' : SP.team.some(t => t.kp <= 0) ? 'Besiegte essen nicht, den anderen fehlt nichts.' : 'Alle sind satt und munter.';
     if (k.kp <= 0) return wesenName(k) + ' ist besiegt. Das hilft jetzt nicht.'; if (schmeckt(q, k)) return ''; if (q.lieb) return wesenName(k) + ' vertraut dir schon so sehr, dass es lieber dir ein Stück gibt.';
     if (k.zustand) return ZUSTAND_NAME[k.zustand.art] + '? Dagegen hilft ' + it.name + ' nicht.'; if (it.roh && q.klar) return wesenName(k) + ' fehlt nichts.'; if (it.roh && q.satt) return wesenName(k) + ' hat noch alle Einsätze.'; return wesenName(k) + ' ist satt und munter.';
   }; }
@@ -520,57 +503,10 @@ const BEET = {};                                      // was andere Dateien und 
   { const alt = setzeWesen; setzeWesen = function () {   // Duftkuchen: seltene Wesen rascheln fuenfmal so oft
     const k = W.karte, w = k.wesen; if (!SP.beete || !(SP.beete.duft > SP.beete.uhr)) return alt(); k.wesen = Object.assign({}, w, { arten: w.arten.map(a => a[4] === 'selten' ? [a[0], a[1], a[2], a[3] * 5, a[4]] : a) }); try { return alt(); } finally { k.wesen = w; }
   }; }
-  async function beutelNutzen(id) {                   // im Menue: true, wenn das hier erledigt ist
-    const it = ITEMS[id], q = ESSBAR(it), sage = (t) => mitKulisse(maleBeutel, () => sag(t)); if (id === 'kochbuch') { await kochbuch(false); return true; }
-    if (it.beet === 'saat') { await sage('Saat gehört in ein Beet. In jedem Dorf steht eins.'); return true; } if (!q) return false;
-    if (q.duft) { const b = beetStand(); if (b.duft > b.uhr) { await sage('Es riecht noch vom letzten Kuchen. Der nächste kann warten.'); return true; } if (!(await mitKulisse(maleBeutel, () => frage('Den Duftkuchen auspacken?')))) return true; gib(id, -1); b.duft = b.uhr + q.duft; if (W.karte.wesen) { W.wesen = []; for (let i = 0; i < W.karte.wesen.zahl; i++) setzeWesen(); } ton(72, 0.4, 'sine', 0.08); ton(79, 0.5, 'sine', 0.06); await sage('Du hebst nur das Tuch an. Irgendwo weit weg im Gras hebt jemand Seltenes die Nase.'); return true; }
-    if (!SP.team.length) { await sage('Du hast noch niemanden dabei, der mitessen könnte.'); return true; }
-    if (q.team) { const g = hilftNicht(it, SP.team[0]); if (g) { await sage(g); return true; } if (!(await mitKulisse(maleBeutel, () => frage(it.name + ' für alle?')))) return true; wendeAn(it); gib(id, -1); ton(72, 0.2, 'triangle', 0.07); ton(76, 0.3, 'triangle', 0.07); await sage('Kurz ist es ganz still. Dann kratzen alle ihren Napf aus.'); return true; }
-    for (let n = Math.max(0, SP.team.findIndex(k => !hilftNicht(it, k))); SP.beutel[id];) {
-      const o = { titel: it.name + ' (' + SP.beutel[id] + ') für wen?', start: n }; n = await teamListe(o); if (n < 0) break; const k = SP.team[n], amTeam = (t) => mitKulisse(() => maleTeam(o.titel, n, o), () => sag(t)), g = hilftNicht(it, k); if (g) { await amTeam(g); continue; }
-      wendeAn(it, k); gib(id, -1); if (!q.lieb) k.vertraut = Math.min(255, k.vertraut + 1); ton(76, 0.2, 'triangle', 0.07); await amTeam(q.weck ? wesenName(k) + ' riecht daran und steht wieder.' : q.lieb ? wesenName(k) + ' kaut sehr lange und sieht dich dabei an.' : wesenName(k) + (it.roh ? ' schmatzt. Schon besser.' : ' leckt den Löffel ab.'));
-    } return true;
-  }
 
-  // ---------- Beutel: fuenf Faecher als Bilder, lange Faecher lassen sich blaettern ----------
-  const FACH_BILD = ['siegel', 'heiltee', 'brief', 'koch_suppe', 'ernte_radieschen'], FACH_X = (n, an) => 88 + n * 22 + (n > an ? 34 : 0), BR = 5, SICHT = (L) => L.length > 6 ? BR : 6, rolle = { ab: 0 };
-  const fachBei = (px, py) => { if (py < 2 || py > 22) return -1; const an = BEUTEL_PLATZ.fach; for (let n = 0; n < FAECHER.length; n++) if (px >= FACH_X(n, an) - 1 && px < FACH_X(n, an) + (n === an ? 55 : 21)) return n; return -1; };
-  maleBeutel = function () {
-    const B = BEUTEL_PLATZ, L = beutelInhalt(B.fach), id = L[B.i]; mb(lederGrund(['#3a2014', '#52301e', '#6a4028', '#825234'], 2), 0, 0); mb(symbolBild('beutel'), 8, 5); mt(SP.geld + ' M', 80, 14, { a: 'right', c: '#ffe08a' });
-    FAECHER.forEach((f, n) => { const an = n === B.fach, x = FACH_X(n, B.fach); mb(holzTafel(an ? 108 : 40, 32, an, n), x, 4); ctx.drawImage(dingBild(FACH_BILD[n] || 'leer'), x + 3, 5, 14, 14); if (an) mt(f[1], x + 35.5, 8, { a: 'center', g: breite(f[1], 7) > 34 ? 6 : 7, c: '#fff6d8' }); });
-    mb(pergament(292, 262, 41), 88, 23); mb(pergament(156, 238, 42), 6, 35); if (!id) { umbruch(B.fach === 3 ? 'Noch nichts gekocht. In jedem Rasthaus steht ein Kessel.' : B.fach === 4 ? 'Keine Zutaten. In jedem Dorf steht ein Beet.' : 'In diesem Fach ist nichts.', 120, 7).forEach((z, q) => tx(z, 161, 76 + q * 10, { a: 'center', g: 7, c: TINTE2 })); return; }
-    ctx.fillStyle = 'rgba(150,100,50,0.18)'; ctx.fillRect(22, 42, 46, 42); ctx.drawImage(dingBild(id), 29, 47, 32, 32); goldRahmen(21, 41, 48, 44); const nm = ITEMS[id].name; tx(nm, 45, 88, { a: 'center', fett: true, c: TINTE, g: breite(nm, 8) > 72 ? breite(nm, 7) > 72 ? 6 : 7 : 8 }); umbruch(ITEMS[id].text, 66, 7).slice(0, 5).forEach((z, q) => tx(z, 12, 101 + q * 9.5, { g: 7, c: TINTE2 }));
-    const s = SICHT(L); rolle.ab = Math.max(0, Math.min(Math.max(0, L.length - s), B.i < rolle.ab ? B.i : B.i >= rolle.ab + s ? B.i - s + 1 : rolle.ab));
-    L.slice(rolle.ab, rolle.ab + s).forEach((q, n) => { const y = 28 + n * 20, an = n + rolle.ab === B.i; if (an) { ctx.fillStyle = 'rgba(216,150,60,0.4)'; ctx.fillRect(93, y, 136, 19); } mb(dingBild(q), 96, y + 1.5); tx(ITEMS[q].name, 117, y + 5, { c: TINTE, fett: an }); tx('x' + SP.beutel[q], 225, y + 5, { a: 'right', g: 7, c: TINTE2 }); if (n) strich(94, y - 0.5, 134); }); if (L.length > 6) maleRolle(88, 131, 146, rolle.ab, L.length, BR);
-  };
-  function beutelBlatt() {
-    const B = BEUTEL_PLATZ, Z = FAECHER.length, fach = (n) => { B.fach = (n + Z) % Z; B.i = 0; rolle.ab = 0; klick(); }; B.i = Math.max(0, Math.min(B.i, beutelInhalt(B.fach).length - 1));
-    return fenster({
-      merk: 'beutel', zeiger() { return B.i; }, zeichne: maleBeutel,
-      tipp(px, py) { const n = fachBei(px, py); if (n >= 0) return fach(n); const L = beutelInhalt(B.fach), s = SICHT(L); if (L.length > 6) { const r = rollTipp(px, py, 88, 131, 146); if (r) { B.i = Math.max(0, Math.min(L.length - 1, B.i + r * BR)); return ton(76, 0.03, 'square', 0.03); } } const q = Math.floor((py - 28) / 20) + rolle.ab; if (px < 90 || py < 28 || q >= Math.min(L.length, rolle.ab + s)) return; if (q !== B.i) { B.i = q; return ton(76, 0.03, 'square', 0.03); } klick(); this.fertig(L[q]); },
-      taste(k) { const L = beutelInhalt(B.fach), z = L.length; if (k === 'left') fach(B.fach - 1); else if (k === 'right') fach(B.fach + 1); else if (k === 'b') this.fertig(null); else if (!z) return; else if (k === 'up') { B.i = (B.i + z - 1) % z; ton(76, 0.03, 'square', 0.03); } else if (k === 'down') { B.i = (B.i + 1) % z; ton(76, 0.03, 'square', 0.03); } else if (k === 'a') { klick(); this.fertig(L[B.i]); } },
-    });
-  }
-  beutelSeite = async function () { for (; ;) { const id = await beutelBlatt(); if (!id || K) return id; if (!(await beutelNutzen(id))) return id; } };
-  { const alt = kampfBeutel; kampfBeutel = async function (wild) {   // wie im Bestand, dazu Gerichte und rohe Beeren: fuer alle ohne Nachfrage, fuer eine Kreatur mit Auswahl
-    for (; ;) {
-      const id = await beutelSeite(); if (!id) return null; const it = ITEMS[id], q = ESSBAR(it), sage = (t) => mitKulisse(maleBeutel, () => sag(t));
-      if (!q) { const s = beutelSeite; let einmal = 1; beutelSeite = async () => einmal ? (einmal = 0, id) : null; let r; try { r = await alt(wild); } finally { beutelSeite = s; } if (r) return r; continue; }
-      if (q.duft || (q.lieb && !q.heil)) { await sage('Dafür ist gerade zu viel los.'); continue; }
-      if (q.team) { const g = hilftNicht(it, K.ich.k); if (g) { await sage(g); continue; } return { art: 'mittel', id, k: K.ich.k }; }
-      const titel = it.name + ' für wen?', n = await teamListe({ titel, start: Math.max(0, SP.team.indexOf(K.ich.k)) }); if (n < 0) continue; const k = SP.team[n], g = hilftNicht(it, k); if (g) { await mitKulisse(() => maleTeam(titel, n), () => sag(g)); continue; } return { art: 'mittel', id, k };
-    }
-  }; }
-
-  // ---------- Saat beim Kraemer: ein Punkt mehr in seiner Auswahl ----------
+  // ---------- Saat beim Kraemer: sein dritter Reiter im Laden (js/08s_kampf_laden.js) ----------
   const LADEN_LAND = { l: 'gruen', b: 'gruen', s: 'moor', t: 'stufen', g: 'stufen', p: 'tief', f: 'kueste', gw: 'heide', sw: 'heide', dd: 'frost', hh: 'frost', sb: 'sand', tt: 'sand', hg: 'asche', rh: 'asche' };
   const ladenSaat = () => { const id = W.karte.id, land = beetLand(id) || LADEN_LAND[id.split('_').pop()] || 'gruen'; return S_NAMEN.filter(s => SORTEN[s].saatPreis && (SORTEN[s].heim === land || s === 'radieschen' || s === 'minze')).sort((a, b) => (SORTEN[b].heim === land) - (SORTEN[a].heim === land)).map(s => 'saat_' + s); };
-  let beimKraemer = 0, kraemerName = 'Krämer';
-  { const alt = EREIGNIS.kraemer; EREIGNIS.kraemer = async function (f) { beimKraemer++; kraemerName = f && f.laden && f.name || 'Krämer'; try { return await alt(f); } finally { beimKraemer--; verkauft = 0; } }; }
-  { const alt = wahl; wahl = async function (opts, o) {
-    if (!beimKraemer || opts.length !== 3 || opts[0] !== 'Kaufen' || opts[1] !== 'Verkaufen') return alt(opts, o);
-    for (let i = (o || {}).start || 0; ;) { i = await alt(['Kaufen', 'Verkaufen', 'Saatgut', opts[2]], Object.assign({}, o, { y: 54, start: i, titel: 'Geld: ' + SP.geld + ' M' })); verkauft = i === 1 ? 1 : 0; if (i !== 2) return i === 3 ? 2 : i; await handel(ladenSaat(), kraemerName, 'Saatgut wächst von allein. Die Preise auch, darum lieber gleich.', 'Möge es sprießen.'); }
-  }; }
 
   // ---------- Wer einen einfuehrt: die Gaertnerin an den Wurzeln in Wurzelheim ----------
   { const g = KARTEN.wurzelheim.figuren.find(f => f.id === 'd:Gärtnerin an den Wurzeln'); if (g) { g.alt = g.text; g.fn = 'beetGaertnerin'; } }
@@ -608,5 +544,5 @@ const BEET = {};                                      // was andere Dateien und 
     if (!vor[1] && st('kraut') === 1) { gib('saat_ohne', 2); await sag('Du bekommst zwei Körner. Sie sind sehr leicht und ein bisschen ratlos.'); }
     if (vor[1] !== 2 && st('kraut') === 2) { gib('ernte_ohne', -1); const b = beetStand(), p = plaetze('pilzgarten').find(q => q.n === 0 && !platz(q)); if (p) b.p[p.key] = { s: 'ohne', w: 1, t: b.uhr, n: 0, g: 0, r: 0 }; }
   }; }
-  Object.assign(BEET, { SORTEN, GERICHTE, ORTE, HERDE, pflanzenBild, beetBild, herdBild, LANDART, stand: beetStand, plaetze, platz, wuchs, stufe, kochen, kochbuch, gerichteDa });
+  Object.assign(BEET, { SORTEN, GERICHTE, ORTE, HERDE, pflanzenBild, beetBild, herdBild, LANDART, stand: beetStand, plaetze, platz, wuchs, stufe, kochen, kochbuch, gerichteDa, ladenSaat, topfFuer, schemen, roh, sorteVon });      // die letzten vier für das neue Kochbuch in js/08s_buecher.js
 }

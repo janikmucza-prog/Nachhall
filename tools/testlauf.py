@@ -3,7 +3,7 @@
 import os, re, subprocess, sys, time
 from concurrent.futures import ThreadPoolExecutor
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); t0 = time.time()
-alle = re.findall(r"^'([A-Z]\d?)': \(", open(R + '/tools/schnelltest.py', encoding='utf8').read(), re.M); wahl = [a for a in sys.argv[1:] if a in alle] or alle
+alle = re.findall(r"^(?:ABSCHNITTE\[)?'([A-Z][A-Z\d]?)'(?:: |\] = )\(", open(R + '/tools/schnelltest.py', encoding='utf8').read(), re.M); wahl = [a for a in sys.argv[1:] if a in alle] or alle
 def lauf(b):
     t = time.time(); p = subprocess.run(b, cwd=R, capture_output=True, text=True); return b, p.returncode, p.stdout + p.stderr, time.time() - t
 jobs = [['node', 'tools/kartentest.js']] + ([] if sys.argv[1:] else [['node', 'tools/inhalte.js', '--pruefe'], ['node', 'tools/lerntest.js'], ['node', 'tools/version.js', '--pruefe']]) + [[sys.executable, 'tools/schnelltest.py', a] for a in sorted(wahl, key=lambda a: a not in 'FRQZVWZ2')]

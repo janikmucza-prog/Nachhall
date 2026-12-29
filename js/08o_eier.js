@@ -279,27 +279,7 @@ let eier = null;
   const wartet = (e) => e.s >= e.soll && !!W.karte.sgArten;
   const nochEtwa = (e) => { if (wartet(e)) return 'Hier ist es ihm zu still. Es wartet bis zum Torhaus.'; let n = 0; const g = glutDabei() ? 0.5 : 0; for (let r = e.soll - e.s, w = e.warm; r > 0; n++) r -= 1 + (w-- > 0 ? 1 : 0) + g;      // was wirklich noch zu gehen ist, Gericht und Glutkreatur eingerechnet
     return n < 25 ? 'Gleich.' : 'Noch etwa ' + (n < 100 ? Math.ceil(n / 25) * 25 : Math.ceil(n / 50) * 50) + ' Schritte.'; };
-  function ansehen(e) {
-    return fenster({
-      merk: 'eisehen', zeichne() {
-        const n = stufeVon(e), g = glutDabei(); mb(holzGrund(3), 0, 0); mt('Ein Ei', 8, 3, { fett: true }); mb(pergament(180, 280, 62), 4, 17); mb(pergament(278, 280, 63), 97, 17); ctx.fillStyle = 'rgba(120,80,40,0.2)'; ctx.beginPath(); ctx.ellipse(49, 114, 30, 6, 0, 0, 7); ctx.fill(); eiMalen(e, 49, 117, 1); tx(ZUSTAND[n], 49, 125, { a: 'center', g: 8, fett: true, c: TINTE }); for (let q = 0; q < 4; q++) { ctx.fillStyle = q <= n ? '#d8743a' : 'rgba(112,70,40,0.25)'; ctx.beginPath(); ctx.ellipse(34 + q * 10, 142, 3, 3.8, 0, 0, 7); ctx.fill(); }
-        let y = 24; const Z = (t, o) => { for (const z of umbruch(t, 122, (o || {}).g || 7)) { tx(z, 105, y, Object.assign({ g: 7, c: TINTE }, o)); y += 9.4; } y += 3; }; Z(ZUSTAND_SATZ[n]); strich(105, y - 1, 122); y += 3; Z(nochEtwa(e), { fett: true }); if (!wartet(e)) Z(e.warm > 0 ? 'Das Gericht hält noch ' + e.warm + ' Schritte warm.' : 'Etwas Warmes daneben, und es geht schneller.', { c: TINTE2 }); if (g) Z(passend(wesenName(g), 50, 7) + ' wärmt mit. Jeder zweite Schritt zählt doppelt.', { c: '#a8402e' }); strich(105, y - 1, 122); y += 3; Z(e.von && e.von[0] === e.von[1] ? 'Beide Eltern sind ' + WESEN[e.von[0]].name + '.' : e.von ? 'Aus dem Nest von ' + WESEN[e.von[0]].name + ' und ' + WESEN[e.von[1]].name + '.' : HERKUNFT[e.art] || 'Aus einem Nest auf dem Hof.', { c: TINTE2 }); if (y < 138) Z(e.tipp ? 'Dein Tipp: ' + (SP.gesehen[e.tipp] ? WESEN[e.tipp].name : 'das ohne Namen') + '.' : 'Du hast noch nicht geraten.', { c: TINTE2 });
-      }, tipp() { klick(); this.fertig(); }, taste(k) { if (k === 'a' || k === 'b') { klick(); this.fertig(); } },
-    });
-  }
   // So sieht ein Ei auf einem freien Platz im Team aus
-  function maleTafel(n, x, y, an) { const e = korb()[n], q = stufeVon(e), b = eiBild(e.k.nr, false, { glanz: e.k.glanz, riss: q === 3 ? 1 : 0 }); mb(pergament(228, 90, 40 + n), x, y); mb(NESTBILD.klein(3), x + 8, y + 20); ctx.save(); ctx.translate(x + 22, y + 37); ctx.rotate(wackel(e) * 1.6); ctx.drawImage(b, -b.width * 0.36, -b.height * 0.72, b.width * 0.72, b.height * 0.72); ctx.restore(); tx('Ei', x + 47, y + 3, { fett: true, c: TINTE }); tx(ZUSTAND[q], x + 47, y + 14, { g: 7, c: TINTE2 }); for (let i = 0; i < 4; i++) { ctx.fillStyle = i <= q ? '#d8743a' : 'rgba(112,70,40,0.25)'; ctx.beginPath(); ctx.ellipse(x + 50 + i * 8, y + 29, 2.4, 3, 0, 0, 7); ctx.fill(); } if (e.warm > 0) tx('warm', x + 109, y + 14, { a: 'right', g: 6, c: '#a8402e' }); tx(e.tipp ? 'geraten' : '', x + 47, y + 34, { g: 6, c: TINTE2 }); if (an) goldRahmen(x - 1, y - 1, 116, 47); }
-  const maleKlein = (n, cx, unten) => { const e = korb()[n], b = eiBild(e.k.nr, false, { glanz: e.k.glanz }); ctx.save(); ctx.translate(cx, unten); ctx.rotate(wackel(e)); ctx.drawImage(b, -b.width * 0.3, -b.height * 0.6, b.width * 0.6, b.height * 0.6); ctx.restore(); };
-  async function menue(n, male) {
-    for (let j = 0; ;) {
-      const e = korb()[n]; if (!e) return; const sage = (t) => mitKulisse(male, () => sag(t)); j = await mitKulisse(male, () => wahl(['Lauschen', 'Ansehen', 'Warm halten', 'Ins Nest zurück', 'Zurück'], { x: 60, y: 40, w: 120, zh: 14, start: j }));
-      if (j === 0) await lauschen(e); else if (j === 1) await ansehen(e); else if (j === 2) await waermen(e, male); else if (j === 3) { if (await mitKulisse(male, () => frage('Das Ei an Henna zurückgeben? Bei ihr wird es nicht wärmer, aber auch nicht kälter.'))) { const S0 = stand(); S0.lager.push(S0.korb.splice(n, 1)[0]); await sage(W.karte.id.startsWith('nesthof') ? 'Du legst es Henna ins Stroh. Sie deckt es zu und schaut dabei weg.' : 'Du hängst den Korb an den nächsten Wegweiser. Henna findet ihn. Sie findet immer alles, was Eier hat.'); return; } } else return;
-    }
-  }
-  async function waermen(e, male) {
-    const sage = (t) => mitKulisse(male, () => sag(t)), L = warmDa(); if (e.warm > 0) return sage('Das letzte Gericht hält noch ' + e.warm + ' Schritte. Zu heiß mag es niemand.'); if (!L.length) return sage('Du hast nichts Warmes dabei. Ein Gluttopf hält am längsten, eine Glubeere tut es zur Not.');
-    const i = await mitKulisse(male, () => wahl(L.map(id => ({ text: ITEMS[id].name, rechts: WARM[id] + ' Schritte' })).concat('Doch nichts'), { x: 40, y: 30, w: 160, zh: 13, sicht: 6 })); if (i < 0 || i >= L.length) return; const id = L[i]; gib(id, -1); e.warm = WARM[id]; ton(60, 0.4, 'triangle', 0.06); ton(67, 0.5, 'sine', 0.06); await sage(ITEMS[id].name + ' kommt neben das Ei, gut eingewickelt. Die nächsten ' + WARM[id] + ' Schritte zählen doppelt.');
-  }
 
   // ---------- Fenster: die Schalenwand ----------
   function schalenWand() {
@@ -416,5 +396,5 @@ let eier = null;
   KARTEN_ORTE.nesthof = [106, 128, 'wild', 4]; KARTEN_WEGE.push(['lerchenweg', 'nesthof']); KARTEN_HINWEIS.nesthof = 'Rechts vom Lerchenweg, mitten im Korn.';
 
 
-  eier = { stand, zahl: () => korb().length, maleTafel, maleKlein, menue, nochEtwa, beide, passung, legeEi, neuesEi, unterste, stufeVon, stimme, sing, eiBild, WARM, erbAttacken, mutterVon, brutzeit, schluepfen, lauschen, ansehen, schalenWand, hofWahl, SATZ, WECHSEL };
+  eier = { stand, zahl: () => korb().length, nochEtwa, beide, passung, legeEi, neuesEi, unterste, stufeVon, stimme, sing, eiBild, WARM, erbAttacken, mutterVon, brutzeit, schluepfen, lauschen, schalenWand, hofWahl, SATZ, WECHSEL, ZUSTAND_SATZ, HERKUNFT, wartet, warmDa, glutDabei };
 }

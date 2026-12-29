@@ -8,7 +8,7 @@ Für alle, die an der Welt weiterbauen, auch für Claude Code und Cursor. Wer si
 - Vor dem Start und vor dem Zusammenführen `git pull origin main`.
 - In vorhandenen Dateien nur ergänzen, was unten steht. `js/06_spiel.js`, `js/07_kampf.js` und `js/09_update.js` nicht anfassen. `version.json` und die Fassungsnummer setzt nur, wer das Spiel einspielt (`node tools/version.js`).
 - Alle Dateien teilen sich dieselben Namen. Vor einem neuen `const` oder `function` prüfen, ob es den Namen schon gibt.
-- Leute, Orte, Dinge und Aufgaben heißen im Spiel kurz: ein Vorname oder ein Wort, Titel stehen nur im Text. In einer Stadt samt ihren Häusern heißt niemand wie ein anderer, und wer etwas bekommen soll, wird im Aufgabentext so genannt wie über seinem Kopf. Ein Ort passt allein in die Ortszeile der Karte. `MA` meldet, was davon nicht stimmt.
+- Leute, Orte, Dinge und Aufgaben heißen im Spiel kurz: ein Vorname oder ein Wort, Titel stehen nur im Text. In einer Stadt samt ihren Häusern heißt niemand wie ein anderer, und wer etwas bekommen soll, wird im Aufgabentext so genannt wie über seinem Kopf. Ein Ort passt ungekürzt auf den Ortszettel der Karte. `MA` meldet, was davon nicht stimmt.
 - Neue Dateien in `index.html` eintragen: Karten nach `05e_hallen.js`, Ereignisse nach `08g_hallen.js`. Die Prüfungen in `tools/` lesen ihre Dateiliste aus `index.html`.
 
 ## Schritte
@@ -16,10 +16,10 @@ Für alle, die an der Welt weiterbauen, auch für Claude Code und Cursor. Wer si
 1. **Karten anlegen.** Aufbau wie in `js/05e_hallen.js`: Zeichenraster mit gleich langen Zeilen, Ziffern in `marken`. Jede Karte bekommt `region: '<name>'`, dieselbe für das ganze Biotop. Geheime Orte zusätzlich `geheim: true`.
 2. **Eingang setzen.** Ein Tor oder ein Ding auf einer vorhandenen Karte, das ins Biotop führt, und eines zurück. Beispiele stehen am Ende von `js/05e_hallen.js`.
 3. **Farben.** In der eigenen Datei `BIO.<name>` ergänzen, nach dem Vorbild von `stufen` in `js/08d_biotop_bild.js`. Danach auch die Einträge mit `3` am Ende berechnen, so wie die Schleife darunter.
-4. **Karte im Menü.** Drei Listen ergänzen, am besten in der eigenen Datei:
-   - `BLATT.push(['Kurz', '<erste Karte>'])`. Der Reiter fasst etwa sechs Buchstaben. Die Blattnummer ist `BLATT.length - 1`.
-   - `WELT.push({ name, blatt, art, farbe, schrift, weg })`. `weg` ist der Satz, der dort steht, solange das Biotop unentdeckt ist. `art` ist ein Bild aus `kartenZeichen`.
+4. **Karte im Menü.** Die ganze Anleitung samt Beispielen steht in `docs/karte.md` unter „Ein Land eintragen“. Kurz:
+   - `BLATT.push(['Kurz', '<erste Karte>'])` und `WELT.push({ name, blatt, weg })`. Die Blattnummer ist `BLATT.length - 1`. `weg` ist der Satz, der dort steht, solange das Biotop unentdeckt ist.
    - `KARTEN_ORTE.<karte> = [x, y, art, blatt]` für jede Karte im Freien, x von 12 bis 150, y von 20 bis 148, mindestens 13 Abstand. Dazu die Wege in `KARTEN_WEGE` und Hinweise in `KARTEN_HINWEIS`.
+   - Aussehen als Eintrag in `LAND` (`js/08r_karte_welt.js`), danach `python3 tools/kartenbilder.py orte <datei>` für die Bilder der Orte.
    - Hat ein Tor eine Bedingung, bekommt sein Ereignis einen Satz in `WEG_TOR`. Führt etwas anderes als ein Tor hinüber, gehört es in `WEG_STEGE`, trennt ein Rätsel zwei Ausgänge, in `WEG_RIEGEL` (alle in `js/08m_karte.js`, siehe `docs/karte.md`). `MA` meldet, was fehlt.
 5. **Dörfer.** Ein Rasthaus heißt `rasthaus_<kürzel>`. Dann kennt der Windritt es von allein.
 6. **Ziel.** Ein Eintrag in `ZIELE`, damit Tagebuch und Karte das Biotop führen.

@@ -24,11 +24,11 @@ function trainerKampf(f, gesehen) {
     if (sieg) { SP.flags['k_' + f.id] = 1; await rede(f.kampf.nach, f.kampf.name); }
   });
 }
-// Eine Kreatur erinnert sich an eine Attacke. Bei vier Attacken fragt das Spiel, welche weichen soll.
+// Eine Kreatur lernt eine Attacke. Bei vier Attacken fragt das Spiel, welche weichen soll.
 async function lerneAttacke(k, id) {
   const a = ATTACKEN[id]; if (!a || k.att.some(x => x.id === id)) return false; merkeAttacke(k, id);
-  if (k.att.length < 4) { k.att.push({ id, e: a.einsaetze }); ton(79, 0.2, 'square', 0.05); await sag(wesenName(k) + ' erinnert sich an ' + a.name + '! ' + TYP_NAME[a.typ] + ', ' + (a.staerke ? 'Stärke ' + a.staerke : 'ohne Schaden') + '.'); return true; }
-  ton(79, 0.2, 'square', 0.05); await sag(wesenName(k) + ' könnte sich an ' + a.name + ' erinnern, hat aber schon vier Attacken. Vergleich sie und such dir aus, welche gehen darf.');
+  if (k.att.length < 4) { k.att.push({ id, e: a.einsaetze }); ton(79, 0.2, 'square', 0.05); await sag(wesenName(k) + ' lernt ' + a.name + '! ' + TYP_NAME[a.typ] + ', ' + (a.staerke ? 'Stärke ' + a.staerke : 'ohne Schaden') + '.'); return true; }
+  ton(79, 0.2, 'square', 0.05); await sag(wesenName(k) + ' könnte ' + a.name + ' lernen, hat aber schon vier Attacken. Vergleich sie und such dir aus, welche gehen darf.');
   const i = await vergleichAttacke(k, id); if (i < 0 || i > 3) { await sag(wesenName(k) + ' behält seine Attacken. ' + a.name + ' vergisst es nicht: Im Team kannst du jederzeit tauschen.'); return false; }
   const alt = ATTACKEN[k.att[i].id].name; setzeAttacke(k, i, id); await sag(wesenName(k) + ' legt ' + alt + ' beiseite und nutzt jetzt ' + a.name + '. Im Team kannst du jederzeit tauschen.'); return true;
 }
@@ -44,7 +44,7 @@ function vergleichAttacke(k, id) {
     zeichne() {
       mb(holzGrund(2), 0, 0); mt(passend(wesenName(k), 88, 8), 6, 4, { fett: true }); mt('Welche darf gehen?', 6, 16, { g: 6.5, c: '#e4caa2' });
       for (let q = 0; q < z; q++) { const y = 27 + q * 26, A = q < z - 1 && ATTACKEN[k.att[q].id]; mb(holzTafel(180, 48, q === i, q), 4, y); if (A) { mb(typMuenze(A.typ), 8, y + 8); mt(passend(A.name, 68, 7), 20, y + 3, { g: 7, c: q === i ? '#fff6d8' : '#e4caa2' }); mt(A.staerke ? 'Stärke ' + A.staerke : 'Zustand', 20, y + 13, { g: 6, c: '#d8bc94' }); } else mt('Keine, so lassen', 49, y + 8, { a: 'center', g: 7, c: q === i ? '#fff6d8' : '#e4caa2' }); if (q === i) goldRahmen(4, y, 90, 24); }
-      const A = i < z - 1 && ATTACKEN[k.att[i].id]; karte(N, A, 3, 76, 'neu'); if (A) karte(A, N, 81, 76, 'bisher'); else { mb(pergament(280, 152, 82), 98, 81); umbruch(wesenName(k) + ' behält alle vier Attacken. ' + N.name + ' bleibt im Gedächtnis: Im Menü unter Team kannst du später noch tauschen.', 126, 7).forEach((t, q) => tx(t, 104, 88 + q * 10, { g: 7, c: TINTE })); }
+      const A = i < z - 1 && ATTACKEN[k.att[i].id]; karte(N, A, 3, 76, 'neu'); if (A) karte(A, N, 81, 76, 'bisher'); else { mb(pergament(280, 152, 82), 98, 81); umbruch(wesenName(k) + ' behält alle vier Attacken. ' + N.name + ' bleibt im Gedächtnis: Im Menü kannst du später noch tauschen.', 126, 7).forEach((t, q) => tx(t, 104, 88 + q * 10, { g: 7, c: TINTE })); }
     },
     tipp(px, py) { const q = Math.floor((py - 27) / 26); if (px > 96 || q < 0 || q >= z) return; klick(); if (q === i) return this.fertig(i); i = q; },
     taste(t) { if (t === 'up') i = (i + z - 1) % z; else if (t === 'down') i = (i + 1) % z; else if (t === 'a') { klick(); return this.fertig(i); } else if (t === 'b') { i = z - 1; } else return; ton(76, 0.03, 'square', 0.03); },
@@ -250,7 +250,7 @@ async function kampf(gegner, o) {
         await melde(wesenName(k) + ' ist gebunden. Das Versprechen gilt.');
         const neu = !SP.gebunden[k.nr]; SP.gebunden[k.nr] = 1; SP.gesehen[k.nr] = 1;
         if (neu) await melde('Die Chronik erhält einen neuen Eintrag: ' + WESEN[k.nr].name + '.');
-        if (SP.team.length < teamPlatz()) SP.team.push(k); else { SP.gehege.push(k); await melde('Dein Team ist voll. ' + wesenName(k) + ' kommt ins Gehege. Du findest es im Menü unter Team.'); }
+        if (SP.team.length < teamPlatz()) SP.team.push(k); else { SP.gehege.push(k); await melde('Dein Team ist voll. ' + wesenName(k) + ' kommt ins Gehege. Du findest es im Menü beim Gehege.'); }
         ergebnis = 'gebunden'; break;
       }
       K.er.weg = false; K.fx = null; await melde(['Das Siegel hält nicht.', 'Fast! Es hat kurz gewackelt.', 'Beinahe gebunden!', 'So knapp!'][Math.min(3, wackel)]);
@@ -353,7 +353,7 @@ function entwicklungsSzene(alt, neu, glanz) {
         if (q < 16) { ctx.globalAlpha = 1 - q / 16; ctx.fillStyle = '#fffdf2'; ctx.fillRect(0, 0, 240, 116); ctx.globalAlpha = 1; }
         if (q > 50) { const b = breite(w.name, 12) + 26, e = Math.min(1, (q - 50) / 10); ctx.fillStyle = 'rgba(20,16,36,0.82)'; ctx.fillRect(120 - b / 2 * e, 96, b * e, 17); ctx.fillStyle = farbe; ctx.fillRect(120 - b / 2 * e, 96, b * e, 1); ctx.fillRect(120 - b / 2 * e, 112, b * e, 1); if (e === 1) tx(w.name, 120, 99, { g: 12, a: 'center', fett: true, c: '#fff6e0' }); }
       }
-      ctx.restore(); kasten(0, 116, 240, 44); if (t < BLITZ - 14) tx(WESEN[alt].kueken ? 'Mit B bleibt es noch eine Weile klein.' : 'Mit B lässt sich die Erinnerung anhalten.', 9, 122, { g: 7, c: '#6a5a4a' });
+      ctx.restore(); kasten(0, 116, 240, 44); if (t < BLITZ - 14) tx(WESEN[alt].kueken ? 'Mit B bleibt es noch eine Weile klein.' : 'Mit B bleibt es, wie es ist.', 9, 122, { g: 7, c: '#6a5a4a' });
       if (t > ENDE) { lied(musik); this.fertig(false); }
     },
     taste(q) { if (q === 'b' && t < BLITZ - 14) { lied(musik); this.fertig(true); } else if (q === 'a' && t > BLITZ + 80) { lied(musik); this.fertig(false); } },
@@ -366,7 +366,8 @@ async function pruefeEntwicklung(k) {
 }
 async function entwickle(k) {
   const e = WESEN[k.nr].evo;
-  await sag('Was ist das? ' + wesenName(k) + (WESEN[k.nr].kueken ? ' hat nichts, woran es sich erinnern könnte. Es wächst einfach.' : ' erinnert sich an eine ältere Gestalt…'));
+  await sag(wesenName(k) + ' entwickelt sich! ' + (WESEN[k.nr].kueken ? 'Erinnern kann es sich an nichts. Es wächst einfach.' : 'Es erinnert sich an seine alte Gestalt.'));
+  if (!WESEN[k.nr].kueken && !SP.flags.evo_satz) { SP.flags.evo_satz = 1; await sag('So ist das hier: Früher war alles größer. Wer sich daran erinnert, wächst.'); }      // einmal erklärt, danach reicht der kurze Satz
   const alt = k.nr, neu = e.zu, abbruch = await entwicklungsSzene(alt, neu, k.glanz);
   if (abbruch) { k.keinEvo = k.lv; await sag(wesenName(k) + ' schüttelt sich und bleibt, wie es ist.'); return false; }
   const altName = wesenName(k), vor = maxKP(k); if (WESEN[alt].kueken) for (const e of lernliste(WESEN[alt])) if (e[0] <= k.lv) merkeAttacke(k, e[1]); k.nr = neu; k.kp += maxKP(k) - vor; SP.gesehen[neu] = 1; SP.gebunden[neu] = 1;

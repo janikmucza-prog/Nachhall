@@ -43,7 +43,7 @@
   const KLEIN = {
     moosforelle: { name: 'Moosling', ruten: [1], cm: [22, 46], dick: 11, preis: 30, text: 'Trägt hinten Moos. Vorne auch, aber da steht es ihm nicht.' },
     fluesterbarsch: { name: 'Flüsterer', cm: [12, 29], dick: 14, preis: 30, text: 'Sagt beim Anbeißen leise Entschuldigung.' },
-    muschel: { name: 'Muschel', fund: 1, mass: '6 cm, sehr blank', preis: 40, text: 'Gutes Geld. Leider nur unter Plansch.' },
+    muschel: { name: 'Muschel', fund: 1, mass: '6 cm, sehr blank', preis: 40, text: 'Gutes Geld. Leider nur unter Wasser.' },
     nebelschleie: { name: 'Schleie', ruten: [1], cm: [20, 52], dick: 15, preis: 30, zeit: 'nacht', text: 'Man fängt sie öfter, als man sie sieht.' },
     schilfstecher: { name: 'Halmfisch', cm: [24, 61], dick: 5, preis: 30, text: 'Steht senkrecht im Schilf und hält das für ein Versteck. Es ist eins.' },
     klingel: { name: 'Klingel', fund: 1, mass: 'ein Ton, etwas nass', preis: 60, text: 'Aus Altried. Sie geht noch. Es stand nur lange keiner mehr davor.' },
@@ -361,13 +361,14 @@
   function perlen(x, y, n) {                         // die Fangserie: eine Schnur mit zehn Perlen
     if (!n) return; ctx.fillStyle = 'rgba(244,236,214,0.8)'; ctx.fillRect(x, y + 2, SERIE_MAX * 5 - 1, 0.5); for (let i = 0; i < SERIE_MAX; i++) { const an = i < n, c = i >= 8 ? '#f0bc3c' : i >= 4 ? '#58c8c0' : '#f08a70'; ctx.fillStyle = an ? '#4a2c24' : 'rgba(30,20,20,0.5)'; ctx.fillRect(x + i * 5, y + 0.5, 4, 3.5); ctx.fillRect(x + i * 5 + 0.5, y, 3, 4.5); ctx.fillStyle = an ? c : 'rgba(210,190,160,0.35)'; ctx.fillRect(x + i * 5 + 0.5, y + 0.5, 3, 3.5); if (an) { ctx.fillStyle = 'rgba(255,255,255,0.75)'; ctx.fillRect(x + i * 5 + 1, y + 1, 1, 1); } }
   }
+  const welle = () => stoff('angel_welle', () => { const m = mal(32, 32, 3); for (const [y, c, d] of [[10, '#8ad4f0', 0], [17, '#4a9cd8', 4], [24, '#2c6cb0', 0]]) for (let x = 2; x < 30; x++) m.re(x, y + Math.round(Math.sin((x + d) / 28 * Math.PI * 4) * 2.4), 1, 3, c); return umriss(m.c, '#1c2a44'); });      // Schwimmritt ohne Reittier: Wellen, keine Perle
   function ruteWahl(R, start, schwimmen) {
     const L = R.map(n => ({ v: n, b: () => ruteBild(n), t: RUTEN[n].name, s: RUTEN[n].satz })); if (schwimmen) L.push({ v: 'schwimmen', t: 'Schwimmritt', s: 'Lieber selbst hinaus auf das Wasser.' }); L.push({ v: 'buch', b: () => dingBild('angel_buch'), t: 'Fangbuch', s: 'Nachsehen, wer hier noch fehlt.' });
     let i = Math.max(0, L.findIndex(q => q.v === start)); const X = (n) => 8 + n * 34, oben = leisteOben(62, W.s.y + DY[W.s.dir]), Y = () => oben ? 4 : 98;
     return fenster({
       merk: 'angelwahl', zeiger: () => i, eintraege: L.map(q => q.v),
       zeichne() {
-        const y = Y(), n = serie(); kasten(0, y, 240, 58); L.forEach((q, j) => { mb(holzTafel(64, 56, j === i, j), X(j), y + 5); if (q.v === 'schwimmen') { const w = werKann('Schwimmritt'); if (w) ctx.drawImage(wesenBild(w.nr, 'f', w.glanz, true), X(j) + 3, y + 5, 26, 26); else ctx.drawImage(dingBild('flutperle'), X(j) + 8, y + 11, 16, 16); } else if (q.v === 'buch') ctx.drawImage(q.b(), X(j) + 8, y + 11, 16, 16); else ctx.drawImage(q.b(), X(j) + 3, y + 6, 26, 26); });
+        const y = Y(), n = serie(); kasten(0, y, 240, 58); L.forEach((q, j) => { mb(holzTafel(64, 56, j === i, j), X(j), y + 5); if (q.v === 'schwimmen') { const w = werKann('Schwimmritt'); if (w) ctx.drawImage(wesenBild(w.nr, 'f', w.glanz, true), X(j) + 3, y + 5, 26, 26); else mb(welle(), X(j) + 8, y + 11); } else if (q.v === 'buch') ctx.drawImage(q.b(), X(j) + 8, y + 11, 16, 16); else ctx.drawImage(q.b(), X(j) + 3, y + 6, 26, 26); });
         if (n) { tx('Serie', 233, y + 8, { a: 'right', g: 6, c: TINTE2 }); perlen(184, y + 17, n); } tx(L[i].t, 10, y + 35, { fett: true, c: TINTE }); tx(L[i].s, 10, y + 45, { g: 7, c: TINTE2 });
       },
       tipp(px, py) { const y = Y(), j = Math.floor((px - 7) / 34); if (py >= y + 3 && py < y + 36 && j >= 0 && j < L.length) { klick(); i = j; return this.fertig(L[j].v); } if (py >= y && py < y + 58) { klick(); return this.fertig(L[i].v); } this.fertig(0); },
@@ -538,7 +539,7 @@
     const a = stand(), id = fang.id, q = KLEIN[id], alt = a.b[id]; let saat = q.fund && alt && !(id === 'dienstag' && a.dienstag === 1) && Math.random() < 0.35 && ITEMS['saat_' + LAENDER[fang.land].saat] ? 'saat_' + LAENDER[fang.land].saat : null;
     if (saat) { gib(saat, 2); ton(79, 0.2, 'square', 0.05); return sag('Eine Flasche mit Kork. Darin: zweimal ' + ITEMS[saat].name + ', trocken und keimfähig. Irgendwer hat da sehr weit vorausgedacht.'); }
     const cm = q.cm ? messen(id, rute) : 0, rekord = !!alt && cm > (alt.cm || 0); a.b[id] = { n: (alt ? alt.n : 0) + 1, cm: Math.max(alt && alt.cm || 0, cm), o: rekord || !alt ? W.karte.id : alt.o }; ton(79, 0.2, 'square', 0.05);
-    const w = await fangKarte(id, cm, !alt, rekord); if (q.fund || w !== 1) gib('angel_' + id, 1); else { a.dank = 1; ton(60, 0.2, 'sine', 0.08); kurzmeldung(['Platsch. Er dreht sich noch einmal um.', 'Schwupp. Unten wird erzählt, dass du nett bist.', 'Er taucht ab. Der nächste traut sich schon schneller.'][zufall(3)]); } return pruefeSeite(fang.land);
+    const w = await fangKarte(id, cm, !alt, rekord); if (q.fund || w !== 1) { gib('angel_' + id, 1); if (q.fund) kurzmeldung(q.name + ' liegt in der Truhe.'); } else { a.dank = 1; ton(60, 0.2, 'sine', 0.08); kurzmeldung(['Platsch. Er dreht sich noch einmal um.', 'Schwupp. Unten wird erzählt, dass du nett bist.', 'Er taucht ab. Der nächste traut sich schon schneller.'][zufall(3)]); } return pruefeSeite(fang.land);
   }
   let zuletztKarte = 0;
   function fangKarte(id, cm, neu, rekord) {
@@ -568,37 +569,13 @@
   }
 
   // ---------- Das Fangbuch: acht Seiten. Oben die Reiter, auf denen nach und nach ein Name steht ----------
-  const BUCH = { land: 0, i: 0 };
-  const rutenWort = (L) => L.length === 3 ? 'jeder Rute' : L.map(n => RUTEN[n].name).join(' oder ');
   function eintraege(l) { const L = LAENDER[l]; return L.klein.map(id => ({ id })).concat(L.wesen.map(q => ({ wesen: q[0], q }))); }
   function woUndWomit(l, e) {                        // Hinweis für Unbekanntes: welche Rute, welche Zeit
     if (e.id) { const q = KLEIN[e.id]; return ['Beißt an ' + (q.ruten ? 'der ' + q.ruten.map(n => RUTEN[n].name).join(' und der ') : 'jeder Rute') + '.', q.zeit === 'nacht' ? 'Lieber nachts.' : q.zeit === 'tag' ? 'Lieber am Tag.' : '']; }
     if (istEs(e.q, 'stelle')) return ['Nur mit Summrute oder Tiefenrute, und nur dort, wo das Wasser spiegelglatt liegt.', 'Jeden Tag woanders: ' + STELLE.orte.map(o => KARTEN[o].titel).join(', ') + '.'];
     const R = Object.keys(e.q[1]).map(Number); return ['Beißt an der ' + R.map(n => RUTEN[n].name).join(' und der ') + '.', istEs(e.q, 'nacht') ? 'Lieber nachts.' : istEs(e.q, 'tag') ? 'Lieber am Tag.' : istEs(e.q, 'selten') ? 'Selten. Eine lange Serie hilft.' : ''];
   }
-  function fangbuch(l) {
-    if (l) { BUCH.land = Math.max(0, LAND_IDS.indexOf(l)); BUCH.i = 0; } const a = stand(), setz = (n) => { BUCH.land = (n + SEITEN8) % SEITEN8; ton(64, 0.05, 'square', 0.03); }, zelle = (i) => [15 + (i % 3) * 34, i < 3 ? 40 : 82 + (Math.floor(i / 3) - 1) * 31];
-    return fenster({
-      merk: 'fangbuch', zeiger: () => BUCH.land * 10 + BUCH.i, land: () => LAND_IDS[BUCH.land],
-      zeichne() {
-        const l = LAND_IDS[BUCH.land], L = LAENDER[l], E = eintraege(l); mb(buchBild(), 0, 0);
-        LAND_IDS.forEach((o, n) => { const da = a.voll[o], an = n === BUCH.land; mb(holzTafel(40, 30, an, n), 7 + n * 22, 0); if (da) mt(LAENDER[o].buchstabe, 17 + n * 22, 2.5, { a: 'center', g: 9, fett: true, c: '#ffe49a' }); else { ctx.fillStyle = an ? '#fff0c0' : '#c4a47a'; ctx.fillRect(16 + n * 22, 7, 2, 2); } }); mt('T', 17 + SEITEN8 * 22, 2.5, { a: 'center', g: 9, fett: true, c: '#b89468' }); mt(vollZahl() + '/' + SEITEN8, 235, 3, { a: 'right', g: 7, c: '#e4caa2' });
-        tx(L.name, 15, 19, { g: 9, fett: true, c: TINTE }); const zahl = E.filter(e => e.id ? kennt(e.id) : kenntW(l, e.wesen)).length; tx(zahl + ' von ' + E.length, 116, 21, { a: 'right', g: 6.5, c: a.voll[l] ? '#a8402e' : TINTE2 }); strich(15, 30.5, 101);
-        tx('Fische und Fundstücke', 15, 31.5, { g: 6, c: TINTE2 }); tx('Wesen', 15, 73.5, { g: 6, c: TINTE2 });
-        E.forEach((e, i) => { const [x, y] = zelle(i), da = e.id ? kennt(e.id) : kenntW(l, e.wesen), geb = e.wesen && SP.gebunden[wesenNr(e.wesen)]; ctx.fillStyle = da ? 'rgba(255,252,236,0.75)' : 'rgba(150,104,60,0.13)'; ctx.fillRect(x, y, 32, 29); ctx.strokeStyle = 'rgba(112,70,40,0.45)'; ctx.lineWidth = 0.5; ctx.strokeRect(x + 0.25, y + 0.25, 31.5, 28.5);
-          if (e.id) { if (da) ctx.drawImage(stoff('angel_zelle' + e.id, () => klein(gross(e.id), 60, 40)), x + 1, y + 4.5, 30, 20); else ctx.drawImage(stoff('angel_zelles' + e.id, () => klein(schemen(e.id), 60, 40)), x + 1, y + 4.5, 30, 20); } else { ctx.save(); ctx.beginPath(); ctx.rect(x + 0.5, y + 0.5, 31, 28); ctx.clip(); miniMitte(wesenNr(e.wesen), x + 16, y + 27, false, da ? '' : 'riss'); ctx.restore(); if (geb) ctx.drawImage(dingBild('siegel'), x + 24, y + 1, 7, 7); } if (i === BUCH.i) goldRahmen(x - 1, y - 1, 34, 31); });
-        const e = E[BUCH.i], X = 129, B = 95, da = e.id ? kennt(e.id) : kenntW(l, e.wesen), q = e.id && KLEIN[e.id], nr = e.wesen && wesenNr(e.wesen), P = (t, y, c, g, max) => { umbruch(t, B, g || 7).slice(0, max || 9).forEach(z => { tx(z, X, y, { g: g || 7, c }); y += (g || 7) + 1.8; }); return y; };
-        tx(da ? passend(e.id ? q.name : WESEN[nr].name, B, 8.5) : e.wesen && SP.gesehen[nr] ? WESEN[nr].name : '? ? ?', X, 19.5, { g: 8.5, fett: true, c: TINTE }); mb(typBuehne(e.id ? 'flut' : WESEN[nr].t1, 190, 92, !da), X, 32); ctx.save(); ctx.beginPath(); ctx.rect(X, 32, B, 46); ctx.clip();
-        if (e.id) ctx.drawImage(da ? gross(e.id) : schattenriss(gross(e.id), 'angel_' + e.id, '#6e5238'), X + B / 2 - 32, 34, 64, 42.7); else if (da) grossMitte(nr, X + B / 2, 77, 43, false); else { const c = schattenriss(wesenBild(nr, 'f'), 'g' + nr, '#6e5238'), r = ausschnitt(wesenBild(nr, 'f')); ctx.drawImage(c, r.x, r.y, r.w, r.h, X + B / 2 - r.w / 4, 77 - r.h / 2 + Math.max(0, r.h - 86) / 4, r.w / 2, r.h / 2); } ctx.restore(); goldRahmen(X - 1, 31, B + 2, 48); let y = 82;
-        if (!da) { const [w, z] = woUndWomit(l, e); y = P(w, y, TINTE, 7, 5); if (z) y = P(z, y + 1, TINTE2, 7, 4); if (y < 126) P(orteVon(l).filter(o => !KARTEN[o].geheim || warIn(o)).map(o => KARTEN[o].titel).join(', '), 128, TINTE2, 6, 2); return; }
-        if (e.id) { const b = a.b[e.id]; y = P(q.text, y, TINTE, 7, 4); y = Math.max(y + 1, 117); strich(X, y - 1, B); tx(q.fund ? q.mass : 'Größter: ' + b.cm + ' cm, ' + gramm(gewicht(e.id, b.cm)), X, y + 1, { g: 6.5, c: TINTE }); tx(b.n + ' mal, ' + (KARTEN[b.o] ? KARTEN[b.o].titel : ''), X, y + 10, { g: 6.5, c: TINTE2 }); }
-        else { const b = a.w[l + ':' + e.wesen], z = woUndWomit(l, e); y = P(z[0], y, TINTE, 7, 4); if (z[1]) y = P(z[1], y, TINTE2, 6.5, 2); y = Math.max(y + 1, 117); strich(X, y - 1, B); tx('Bis Lv ' + b.lv + ', ' + b.n + ' mal am Haken', X, y + 1, { g: 6.5, c: TINTE }); tx(passend((SP.gebunden[nr] ? 'Gebunden. ' : 'Noch nicht gebunden. ') + (SP.gebunden[nr] && KARTEN[b.o] ? KARTEN[b.o].titel : ''), B, 6.5), X, y + 10, { g: 6.5, c: SP.gebunden[nr] ? '#5a7a3a' : TINTE2 }); }
-      },
-      tipp(px, py) { if (py < 16 && px >= 6 && px < 205) { const n = Math.floor((px - 6) / 22); if (n >= 0 && n < SEITEN8) { BUCH.land = n; klick(); } return; } for (let i = 0; i < 9; i++) { const [x, y] = zelle(i); if (px >= x - 1 && px < x + 33 && py >= y - 1 && py < y + 30) { BUCH.i = i; ton(76, 0.03, 'square', 0.03); return; } } if (px > 126) setz(BUCH.land + 1); },
-      taste(k) { const i = BUCH.i, c = i % 3; if (k === 'b' || k === 'm') { klick(); return this.fertig(); } if (k === 'a') return setz(BUCH.land + 1); if (k === 'left') { if (c) BUCH.i--; else { setz(BUCH.land - 1); BUCH.i += 2; return; } } else if (k === 'right') { if (c < 2) BUCH.i++; else { setz(BUCH.land + 1); BUCH.i -= 2; return; } } else if (k === 'up') BUCH.i = (i + 6) % 9; else if (k === 'down') BUCH.i = (i + 3) % 9; ton(76, 0.03, 'square', 0.03); },
-    });
-  }
-  { const alt = beutelSeite; beutelSeite = async function () { for (; ;) { const id = await alt(); if (id !== 'angel_buch' || K) return id; await fangbuch(W && ORTE[W.karte.id] ? ORTE[W.karte.id][0] : null); } }; }
+  const fangbuch = (l) => LG.buch('fangbuch', l ? { land: l } : {});      // die Seite steht in js/08s_buecher.js
   { const alt = fundorte; fundorte = function (name) { const o = alt(name); if (SP && SP.beutel && SP.beutel.angel_buch) for (const l of LAND_IDS) if (kenntW(l, name)) o.push('an der Angel, ' + LAENDER[l].name); return o; }; }
 
   // ---------- Leute: drei Ruten von dreien, die sie nicht mehr brauchen. Dazu zwei, die von den stillen Stellen wissen ----------
@@ -616,7 +593,7 @@
       await rede(['Siehst du? Stammkunde.', 'Meine Rute steht jetzt nur noch im Weg. Nimm du sie. Weide, selbst gebogen. Beim ersten Mal hat sie zurückgebogen.'], N); gib('angel_buch', 1); await bekommen(1);
       await rede(['Und das Buch dazu. Ist mir mal ins Wasser gefallen, seitdem ist es leer. Vorne stand mein Name drin.', 'Seitdem bin ich „der vom Steg“. Neun Buchstaben waren es. Das T ist mir geblieben. Falls dir da draußen einer von den anderen acht an den Haken geht: Ich nehme sie auch einzeln.'], N); ton(79, 0.2, 'square', 0.05);
       await rede(['Und sei nett zu dem, was herauskommt. Es ist nass und hat schlechte Laune. Mit Feuer brauchst du ihm da nicht zu kommen.'], N);
-      await sag('Du steckst das Fangbuch ein. Es liegt im Beutel unter Besonderes.'); return sag('Wo ab und zu etwas aus dem Wasser springt, kannst du angeln: hinstellen, A drücken, fertig. Hier am Fluss zum Beispiel.');
+      await sag('Du steckst das Fangbuch ein. Es liegt im Menü bei den Büchern.'); return sag('Wo ab und zu etwas aus dem Wasser springt, kannst du angeln: hinstellen, A drücken, fertig. Hier am Fluss zum Beispiel.');
     }
     if (!SP.beutel.angel_buch) { gib('angel_buch', 1); ton(79, 0.2, 'square', 0.05); await rede('Halt, dein Buch! Das lag noch hier. Es ist ein bisschen feucht. Das war es vorher auch schon.', N); }
     const n = vollZahl(); if (n === SEITEN8 && !a.name) {
@@ -706,5 +683,6 @@
   { const alt = weltSchritt; weltSchritt = function () { alt(); if (W && !K && W.angelTag !== undefined && bildNr % 120 === 11 && STELLE.orte.includes(W.karte.id) && W.angelTag !== tagNr() && !sperre) stellenDinge(W.karte.id); }; }
 
   // Für die Prüfung in tools/schnelltest.py und für Messungen
-  window.ANGELN = { ORTE, LAENDER, KLEIN, RUTEN, STELLE, ART, BESITZER, DRILL_MITTE, FINGER, wuerfle, fangWesen, messen, gewicht, stellen, ufer, vorn, drillNeu, drillSchritt, klasseVon, abLv, serie, glanzLose, stand, gross, ruteBild, schwimmerBild, deckelBild, fangbuch, fangKarte, zeigeRute, pruefeSeite, wegwort, geberRede, geberZeichen, amWasser, runde, leisteOben, landung, nachtHier };
+  window.ANGELN = { ORTE, LAENDER, KLEIN, RUTEN, STELLE, ART, BESITZER, DRILL_MITTE, FINGER, wuerfle, fangWesen, messen, gewicht, stellen, ufer, vorn, drillNeu, drillSchritt, klasseVon, abLv, serie, glanzLose, stand, gross, ruteBild, schwimmerBild, deckelBild, fangbuch, fangKarte, zeigeRute, pruefeSeite, wegwort, geberRede, geberZeichen, amWasser, runde, leisteOben, landung, nachtHier,
+    buch: { LAND_IDS, eintraege, woUndWomit, orteVon, schemen, gramm, kennt, kenntW, vollZahl, hat: (l, e) => e.id ? kennt(e.id) : kenntW(l, e.wesen) } };      // für das neue Fangbuch in js/08s_buecher.js
 }

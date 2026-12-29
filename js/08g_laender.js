@@ -45,15 +45,6 @@ Object.assign(EREIGNIS, {
   async frostZu() { await sag('Ein vereistes Schild: „Hier ist kein Weg. Der Schnee gehört niemandem.“'); await sag('Jemand hat dazugekratzt: „Wer oben nicht stehen kann, rutscht unten weiter. Erst das Standzeichen, dann der Schnee.“'); },
   async sandZu() { await sag('Ein sandiges Schild: „Nichts zu sehen. Bitte weitersehen.“'); await sag('Dahinter flimmert es. Geh erst einmal ans Meer hinunter. Der Sand läuft nicht weg. Meistens.'); },
 });
-async function handel(waren, wer, hallo, tschuess) {    // Ladentisch: verkauft genau diese Dinge, in jeder Menge. Der Kraemer selbst steht in js/06c_gehege.js
-  await rede(hallo, wer); const info = (id) => { kasten(0, 116, 240, 44); umbruch(ITEMS[id].text, 222).slice(0, 2).forEach((z, q) => tx(z, 9, 121 + q * 11)); tx('Im Beutel: ' + (SP.beutel[id] || 0), 9, 146, { g: 7, c: '#6a5a4a' }); };
-  for (let i = 0; ;) {
-    i = await wahl(waren.map(id => ({ text: ITEMS[id].name, rechts: ITEMS[id].preis + ' M' })).concat([{ text: 'Fertig' }]), { x: 96, y: 8, w: 140, start: i, titel: 'Geld: ' + SP.geld + ' M', info(n) { if (waren[n]) info(waren[n]); } }); if (i < 0 || i >= waren.length) break;
-    const it = ITEMS[waren[i]], viel = Math.min(99, Math.floor(SP.geld / it.preis)); if (!viel) { await rede('Dafür reicht dein Geld nicht.', wer); continue; }
-    const n = viel > 1 ? await mengenWahl(it.name, viel, it.preis, 'Kaufen') : 1; if (!n) continue; SP.geld -= it.preis * n; gib(waren[i], n); ton(84, 0.08, 'square', 0.05);
-  }
-  await rede(tschuess, wer);
-}
 
 // ---------- Eis: man gleitet, bis etwas im Weg steht oder ein anderer Boden kommt ----------
 async function eisGleiten() {
@@ -141,23 +132,14 @@ async function verleiheZeichen(flag, name) {
   SP.flags[flag] = 1; await klaenge([67, 72, 76, 79, 84], 0.25, 'square', 7); await sag('Du erhältst 3 Goldsiegel.'); return true;
 }
 
-// ---------- Weltkarte: vier Biotope, vier Blaetter. Orte und Wege (KARTEN_ORTE, KARTEN_WEGE) traegt jedes Land in seiner js/08i_ selbst ein ----------
-{ const alt = kartenZeichen; kartenZeichen = function (art) {
-  const M = {
-    stadt(m) { m.re(2, 15, 24, 9, '#b8a88c'); m.re(2, 15, 24, 1, '#ece0c4'); for (let x = 2; x < 26; x += 4) m.re(x, 13, 2, 2, '#d8c8a8'); m.re(12, 18, 5, 6, '#4a3020'); m.re(13, 17, 3, 1, '#4a3020'); for (const [x, y, w, f, g] of [[4, 8, 5, '#4a8ac0', '#7ab4e0'], [11, 4, 6, '#c85040', '#e87a5a'], [19, 7, 5, '#4a8a5a', '#7cc088']]) { m.re(x, y, w, 15 - y, '#f4e6c4'); m.re(x + w - 1, y, 1, 15 - y, '#c8b48c'); vieleck(m, [[x - 1, y], [x + w / 2, y - 6], [x + w + 1, y]], f); vieleck(m, [[x - 1, y], [x + w / 2, y - 6], [x + w / 2, y]], g); m.re(x + (w >> 1), y + 3, 1, 3, '#6a4426'); } m.re(14, 0, 1, 2, '#ffe080'); },
-    heide(m) { m.el(14, 23, 12, 4, '#d8a83c'); m.el(12, 22, 8, 2, '#f4d470'); vieleck(m, [[10, 23], [12, 10], [17, 10], [19, 23]], '#f0e0bc'); m.re(16, 11, 2, 12, '#c8b088'); vieleck(m, [[10, 11], [14.5, 4], [19, 11]], '#a8542c'); for (const [a, b] of [[-9, -5], [9, 5], [5, -9], [-5, 9]]) { m.li(14, 11, 14 + a, 11 + b, '#6a4426'); m.re(14 + a - 1, 11 + b - 1, 3, 3, '#fff4d8'); } },
-    frost(m) { vieleck(m, [[2, 25], [11, 5], [16, 15], [19, 10], [26, 25]], '#6a94b8'); vieleck(m, [[2, 25], [11, 5], [12, 14], [9, 25]], '#a8cce4'); vieleck(m, [[11, 5], [7.5, 13], [10, 12], [12, 14], [14.5, 12]], '#ffffff'); vieleck(m, [[19, 10], [17, 14.5], [19, 14], [21, 14.5]], '#ffffff'); m.re(3, 23, 22, 2, '#e8f4fc'); },
-    sand(m) { m.el(20, 7, 4, 4, '#ffd868'); vieleck(m, [[1, 24], [10, 12], [17, 24]], '#f0b46c'); vieleck(m, [[10, 12], [17, 24], [11, 24]], '#c47c44'); vieleck(m, [[10, 24], [20, 15], [27, 24]], '#f8cc88'); vieleck(m, [[20, 15], [27, 24], [21, 24]], '#d89454'); },
-    asche(m) { vieleck(m, [[1, 25], [10, 9], [18, 9], [27, 25]], '#4a3c48'); vieleck(m, [[1, 25], [10, 9], [12, 9], [9, 25]], '#75606c'); m.re(10, 8, 8, 2, '#ffb03c'); vieleck(m, [[13, 9], [16, 9], [17, 17], [14, 22], [13, 15]], '#f0602c'); m.el(13, 4, 4, 2.4, '#8a7c88'); m.el(17, 2.6, 3, 2, '#a89ca8'); },
-  }[art]; return M ? stoff('kz' + art, () => { const m = mal(28, 28, 2); M(m); return umriss(m.c, '#3a2618'); }) : alt(art);
-}; }
+// ---------- Weltkarte: vier Länder. Orte und Wege (KARTEN_ORTE, KARTEN_WEGE) trägt jedes Land in seiner js/08i_ selbst ein, sein Aussehen steht in LAND (js/08r_karte_welt.js) ----------
 {
   const n = BLATT.length; BLATT.push(['Heide', 'lerchenweg'], ['Frost', 'schneepass'], ['Sand', 'duenenweg'], ['Asche', 'aschenstrand']);
   WELT.push(
-    { name: 'Goldheide', blatt: n, art: 'heide', farbe: 'rgba(224,180,50,0.3)', schrift: '#8a5a14', weg: 'Nördlich von Lianenfurt endet die Karte. Der Weg nicht. Dafür brauchst du das Wimmelzeichen.' },
-    { name: 'Frostkamm', blatt: n + 1, art: 'frost', farbe: 'rgba(120,180,230,0.34)', schrift: '#2a5a8a', weg: 'Hinter dem Gipfeldorf. Granita lässt nur durch, wer oben stehen kann.' },
-    { name: 'Flimmersand', blatt: n + 2, art: 'sand', farbe: 'rgba(236,140,70,0.27)', schrift: '#a04a18', weg: 'Vom Klippenweg aus landeinwärts, wenn du das Meer gesehen hast.' },
-    { name: 'Aschenland', blatt: n + 3, art: 'asche', farbe: 'rgba(90,60,64,0.32)', schrift: '#7a2a1c', weg: 'Weit draußen, wo das Meer raucht. Dorthin fährt erst ein Schiff, wenn alles erzählt ist.' });
+    { name: 'Goldheide', blatt: n, weg: 'Nördlich von Lianenfurt endet die Karte. Der Weg nicht. Dafür brauchst du das Wimmelzeichen.' },
+    { name: 'Frostkamm', blatt: n + 1, weg: 'Hinter dem Gipfeldorf. Granita lässt nur durch, wer oben stehen kann.' },
+    { name: 'Flimmersand', blatt: n + 2, weg: 'Vom Klippenweg aus landeinwärts, wenn du das Meer gesehen hast.' },
+    { name: 'Aschenland', blatt: n + 3, weg: 'Weit draußen, wo das Meer raucht. Dorthin fährt erst ein Schiff, wenn alles erzählt ist.' });
 }
 // Der Ziel-Hinweis am oberen Rand: Ein Land mit eigenen Schritten (ZIELE.push({ region: 'heide', ... })) zeigt sie, wenn man dort ist
 { const alt = zielHier; zielHier = function () { const k = W.karte, r = k.region || (KARTEN[ortAussen(k.id)] || {}).region, L = NEULAND.includes(r) ? ZIELE.filter(z => z.region === r) : []; if (!L.length) return alt(); const s = schrittVon(L.find(schrittVon) || L[0]); return s ? satzVon(s) : ''; }; }

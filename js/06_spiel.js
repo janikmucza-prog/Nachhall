@@ -94,11 +94,12 @@ function wahl(opts, o) {
   return fenster({
     merk: o.merk,
     zeichne() { kasten(x, y, w, h, o); if (o.titel && o.schild) { kasten(x, y - 13, breite(o.titel, 7) + 12, 14, { c: '#fff7e6' }); tx(o.titel, x + 6, y - 10, { g: 7, c: '#8a4a2a' }); } else if (o.titel) tx(o.titel, x + 6, y - 9, { g: 7, c: '#fff', schatten: '#2a2438' }); for (let k = 0; k < zeilen * sp; k++) { const n = ab * sp + k; if (n >= opts.length) break; const cx0 = x + 6 + (k % sp) * ((w - 8) / sp), cy0 = y + 6 + Math.floor(k / sp) * zh, e = opts[n]; if (n === i) { ctx.fillStyle = '#c85040'; ctx.fillRect(cx0, cy0 + 1, 2, 5); ctx.fillRect(cx0 + 2, cy0 + 2, 1, 3); ctx.fillRect(cx0 + 3, cy0 + 3, 1, 1); } tx(String(e.text || e), cx0 + 7, cy0 - 1, { c: e.grau ? '#9a94a8' : '#2a2438' }); if (e.rechts) tx(e.rechts, x + w - 6, cy0 - 1, { a: 'right', c: '#6a5a4a', g: 7 }); }
-      ctx.fillStyle = '#c85040'; for (let q = 0; q < 3; q++) { if (ab > 0) ctx.fillRect(x + w / 2 - q - 0.5, y + 2.5 + q, 2 * q + 1, 1); if ((ab + zeilen) * sp < opts.length) ctx.fillRect(x + w / 2 - q - 0.5, y + h - 3.5 - q, 2 * q + 1, 1); }      // oben oder unten geht es weiter
+      if (opts.length > sicht * sp) for (const [da, ty, auf] of [[ab > 0, y - 4, 1], [(ab + zeilen) * sp < opts.length, y + h - 5, 0]]) if (da) { ctx.fillStyle = '#5a2418'; ctx.fillRect(x + w - 30, ty, 24, 9); ctx.fillStyle = '#c85040'; ctx.fillRect(x + w - 29, ty + 1, 22, 7); ctx.fillStyle = '#fff3d8'; for (let q = 0; q < 4; q++) ctx.fillRect(x + w - 18 - (auf ? q : 3 - q) - 0.5, ty + 2.5 + q, 2 * (auf ? q : 3 - q) + 1, 1); }      // Schildchen zum Antippen: hier geht die Liste weiter
       if (o.info) o.info(i); },
     zeiger() { return i; },
     tipp(px, py) {
-      const bw = (w - 8) / sp;
+      const bw = (w - 8) / sp, letzte = Math.ceil(opts.length / sp) - zeilen, roll = (n) => { ab = Math.max(0, Math.min(letzte, n)); i = Math.max(ab * sp, Math.min(i, Math.min(opts.length, (ab + zeilen) * sp) - 1)); ton(76, 0.03, 'square', 0.03); };
+      if (px >= x + w - 48 && px < x + w + 8) { if (ab > 0 && py >= y - 14 && py < y + 5) return roll(ab - zeilen + 1); if (ab < letzte && py >= y + h - 5 && py < y + h + 14) return roll(ab + zeilen - 1); }      // die Schildchen am Rand blättern
       for (let k = 0; k < zeilen * sp; k++) {
         const n = ab * sp + k; if (n >= opts.length) break; const cx0 = x + 4 + (k % sp) * bw, cy0 = y + 5 + Math.floor(k / sp) * zh;
         if (px < cx0 || px >= cx0 + bw || py < cy0 || py >= cy0 + zh) continue;

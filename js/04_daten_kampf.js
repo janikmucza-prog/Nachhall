@@ -73,7 +73,7 @@ function lernliste(w) {
   for (const id of SIGNATUR[w.name] || []) push(w.tier === 'g' || w.tier === 'y' ? 1 : 52, id);
   L.sort((a, b) => a[0] - b[0]); LERN_CACHE[w.nr] = L; return L;
 }
-// Bei jeder Entwicklung erinnert sich die Kreatur an eine Attacke, die nicht auf der Lernliste steht
+// Bei jeder Entwicklung lernt die Kreatur eine Attacke, die nicht auf der Lernliste steht
 function entwicklungsAttacke(w) {
   const hat = new Set(lernliste(w).map(e => e[1])), koerp = w.basis[1] >= w.basis[3];
   const wunsch = w.k >= 2 || w.k === w.n - 1 ? [koerp ? 'spezial_stark' : 'koerper_stark', 'schutz_schild', 'zustand_feld', 'schutz_hilfe'] : ['effekt_saugen', 'effekt_zustand', 'mehrfach', 'erstschlag', 'effekt_wert'];
