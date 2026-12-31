@@ -23,11 +23,11 @@ const lesen = (c) => { const n = document.createElement('canvas'); n.width = c.w
 LANDBILD.neu = neu; LANDBILD.lesen = lesen;
 
 // ---------- Anmelden ----------
-// daten: siehe js/08t_land_gruenwirr.js. Innenräume, Park und Unterwasserkarten nimmt keine Landschaft auf, auch wenn jemand sie aus Versehen einträgt. Nur ein fertig gemaltes Bild (eigen) darf ein Innenraum sein
+// daten: siehe js/08t_land_gruenwirr.js. Innenräume, Park und Unterwasserkarten nimmt keine Landschaft auf, auch wenn jemand sie aus Versehen einträgt. Nur was sich selbst malt (eigen), darf ein Innenraum sein oder unter Wasser liegen
 LANDBILD.melde = (name, daten) => {
   const L = LANDBILD.laender[name] = Object.assign({ name, zustand: 'fern', nr: Object.keys(LANDBILD.laender).length + 1, gras2: daten.gras, platz: daten.weg, kronen: [], halme: [], blumen: [], streuen: [], fuss: [], ecke: [], unterholz: [], ding: {}, haus: {}, tuer: {}, licht: {}, laub: {} }, daten);
   for (const id in L.sicht) FREIE_SICHT[id] = (FREIE_SICHT[id] || []).concat(L.sicht[id].split(' ').map(p => p.split(',').map(Number)));
-  for (const id of daten.karten) { const k = KARTEN[id]; if (k && (L.raum || (!k.innen || L.eigen) && !k.sg && !k.meerKarte && k.region !== 'Unterblau')) LANDBILD.vonKarte[id] = L; }
+  for (const id of daten.karten) { const k = KARTEN[id]; if (k && (L.raum || (!k.innen || L.eigen) && !k.sg && (L.eigen || !k.meerKarte && k.region !== 'Unterblau'))) LANDBILD.vonKarte[id] = L; }
 };
 // k.wieKarte: ein Probestück, das nicht in KARTEN steht, aber aussehen soll wie diese Karte (die treibende Wiese)
 const landVon = LANDBILD.von = (k) => (k && LANDBILD.vonKarte[k.wieKarte || (KARTEN[k.id] === k ? k.id : '')]) || null;
@@ -206,6 +206,7 @@ function streuen(k, L, t) {
 // ---------- Zeichnen ----------
 // Eine fertig gemalte Karte malt sich selbst. Mit kette: true läuft davor noch die alte Kette, weil dort Lebendiges in bew gelegt wird (Lawine, Karren, Fluss, Fragen im Eis)
 function malen(alt, L, X, k, ...r) {
+  if (!L.eigen.male) return alt(X, k, ...r);              // gemalt sind nur die Teile, gezeichnet wird wie immer (Unterblau)
   if (!L.kette) return L.eigen.male(X, k, L, ...r);
   const vor = FERTIGMALER; FERTIGMALER = { k, umgebung: L.eigen.umgebung, male: (Y, q, ...s) => L.eigen.male(Y, q, L, ...s) }; try { return alt(X, k, ...r); } finally { FERTIGMALER = vor; }
 }
@@ -238,7 +239,7 @@ function nachtLicht(X, k, t, kx, ky, vw, vh, dunkel) {
 const nahe = (k) => [k, ...(k.tore || []).map(t => KARTEN[t[2]])].map(landVon).filter((L, i) => L && (!i || !L.erstNah));      // die eigene Landschaft und alles, wohin hier eine Tür oder ein Weg führt. erstNah: lädt sich selbst, wenn man vor der Tür steht (js/08t_land_innen.js)
 LANDBILD.vorab = (id) => { if (KARTEN[id]) for (const L of nahe(KARTEN[id])) if (L.zustand === 'fern' || L.zustand === 'fehlt') LANDBILD.lade(L); };
 // Felder, auf denen im gemalten Bild etwas steht: Sie sind gesperrt wie jedes feste Ding in W.dinge (frei in js/08g_hallen.js)
-function feldSperren(k) { const L = gemalt(k); if (W && W.karte === k) W.dinge = (W.dinge || []).filter(d => !d.gemalt).concat((L && L.sperren || []).map(([x, y]) => ({ gemalt: true, fest: true, x, y, px: x * TS, py: y * TS, male: () => null }))); }
+function feldSperren(k) { const L = gemalt(k); if (W && W.karte === k) W.dinge = (W.dinge || []).filter(d => !d.gemalt).concat((L && (Array.isArray(L.sperren) ? L.sperren : (L.sperren || {})[k.id]) || []).map(([x, y]) => ({ gemalt: true, fest: true, x, y, px: x * TS, py: y * TS, male: () => null }))); }
 function entscheide(k) { const L = landVon(k); if (!L) return; const soll = L.zustand === 'da'; if (k.gemalt !== soll) { if (k.teile || k.bodenJe) bodenFrei(k); k.gemalt = soll; } }
 let WARTET = null;                                    // { k, bis }: Das Spiel steht still und dunkel, bis die Bilder da sind oder die Zeit um ist
 { const alt = ladeKarte; ladeKarte = function (id, ...rest) {

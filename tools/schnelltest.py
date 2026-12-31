@@ -1872,7 +1872,7 @@ for n in (1, 2): ABSCHNITTE['LI%d' % (n + 1)] = ('Gemalte Innenräume, Teil %d v
 # LB: fertig gemalte Karten (js/08t_land_bildkarte.js). Bild, Wege, Aufgabendinge, Zustände, Rückfall, Zeiten
 ABSCHNITTE['LB'] = ("Bildkarten: fertig gemalte Karten", r"""async () => {
   const aus = { bau: {}, bild: {} }, fehl = [], soll = (n, w) => { if (!w) fehl.push(n); }, still0 = LEUTE.still; LEUTE.still = true; T.neu(30);
-  const LAENDER = Object.values(LANDBILD.laender).filter(L => L.eigen && !L.raum), lesen = (c) => c.getContext('2d').getImageData(0, 0, c.width, c.height).data, summe = (c) => { const d = lesen(c); let h = 7; for (let i = 0; i < d.length; i += 52) h = (Math.imul(h, 31) + d[i] + d[i + 1] * 3) | 0; return h; };
+  const LAENDER = Object.values(LANDBILD.laender).filter(L => L.eigen && !L.raum && L.name !== 'unterblau'), lesen = (c) => c.getContext('2d').getImageData(0, 0, c.width, c.height).data, summe = (c) => { const d = lesen(c); let h = 7; for (let i = 0; i < d.length; i += 52) h = (Math.imul(h, 31) + d[i] + d[i + 1] * 3) | 0; return h; };
   const rein = (id) => { const k = KARTEN[id], t = (k.tore || [])[0] || [5, 5]; ladeKarte(id, Math.min(k.w - 2, Math.max(1, t[0])), Math.min(k.h - 2, Math.max(1, t[1])), 0); W.fade = 0; W.wesen = []; W.fig = []; return k; };
   const raster = (k) => JSON.stringify([k.w, k.h, k.titel, k.z, k.tore, k.figuren, k.items, k.extras, k.briefe, k.schilder, k.taten, k.marken]);
   const gruppe = (x, y) => { const da = new Set([x + ',' + y]), o = [[x, y]]; while (o.length) { const [a, b] = o.pop(); for (let d = 0; d < 4; d++) { const c = a + DX[d], e = b + DY[d], q = c + ',' + e; if (!da.has(q) && frei(c, e)) { da.add(q); o.push([c, e]); } } } return da; };
@@ -1908,6 +1908,33 @@ ABSCHNITTE['LB'] = ("Bildkarten: fertig gemalte Karten", r"""async () => {
     soll('Fehler im Spiel: ' + T.fehler.slice(0, 2), !T.fehler.length);
   } catch (e) { fehl.push('ABBRUCH ' + String(e && e.stack || e).slice(0, 300)); } finally { for (const L of LAENDER) L.zustand = 'da'; LEUTE.still = still0; T.neu(20); }
   aus.ok = !fehl.length; aus.fehl = fehl.slice(0, 16); return aus; }""")
+
+# UB: Unterblau hängt in js/08q_unterblau.js und hat sieben Karten in einem Bogen, darum nicht bei LB. Geprüft wird dasselbe
+ABSCHNITTE['UB'] = ("Gemaltes Unterblau: Boden, Raster, Wege, Zeiten, Kampfplätze", r"""async () => {
+  const aus = { bau: {}, bild: {} }, fehl = [], soll = (n, w) => { if (!w) fehl.push(n); }, still0 = LEUTE.still, modus0 = modus; LEUTE.still = true; T.neu(30);
+  const summe = (c) => { const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let h = 7; for (let i = 0; i < d.length; i += 52) h = (Math.imul(h, 31) + d[i] + d[i + 1] * 3) | 0; return h; };
+  const loecher = (c) => { const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let n = 0; for (let i = 3; i < d.length; i += 4) if (d[i] < 255) n++; return n; };
+  const raster = (k) => JSON.stringify([k.w, k.h, k.titel, k.z, k.tore, k.figuren, k.items, k.extras, k.briefe, k.schilder, k.taten, k.marken]);
+  const rein = (id) => { const k = KARTEN[id], t = (k.tore || [])[0]; ladeKarte(id, Math.min(k.w - 2, Math.max(1, t[0])), Math.min(k.h - 2, Math.max(1, t[1])), 0); W.fade = 0; W.wesen = []; W.fig = []; return k; };
+  const gruppe = (x, y) => { const da = new Set([x + ',' + y]), o = [[x, y]]; while (o.length) { const [a, b] = o.pop(); for (let d = 0; d < 4; d++) { const c = a + DX[d], e = b + DY[d], q = c + ',' + e; if (!da.has(q) && frei(c, e)) { da.add(q); o.push([c, e]); } } } return da; };
+  const neben = (S, x, y) => S.has(x + ',' + y) || [0, 1, 2, 3].some(d => S.has((x + DX[d]) + ',' + (y + DY[d])));
+  const L = Object.values(LANDBILD.laender).find(q => q.name === 'unterblau');
+  try {
+    await LANDBILD.bereit(); soll('Bogen nicht geladen', L.zustand === 'da'); soll(L.karten.length + ' Karten', L.karten.length === 7);
+    for (const id of L.karten) {
+      const k = KARTEN[id]; L.zustand = 'fehlt'; bodenFrei(k); rein(id); const vor = raster(k), starts = (k.tore || []).map(([x, y]) => { for (let r = 0; r < 4; r++) for (let a = -r; a <= r; a++) for (let b = -r; b <= r; b++) if (frei(x + a, y + b)) return [x + a, y + b]; return null; }).filter(Boolean), wege = starts.map(s => gruppe(...s)), altB = kartenTeile(k).boden[0], alt = summe(altB), altLoch = loecher(altB);
+      soll(id + ' ohne Bild gemalt', k.gemalt === false && !(W.dinge || []).some(d => d.gemalt)); L.zustand = 'da'; bodenFrei(k); rein(id); soll(id + ' ist nicht gemalt', k.gemalt === true); bodenFrei(k);
+      const a = performance.now(), t = kartenTeile(k), ms = Math.round(performance.now() - a); aus.bau[id] = ms; soll(id + ' baut ' + ms + ' ms', ms < 1200); soll(id + ' Raster verändert', raster(k) === vor); soll(id + ' Boden noch alt', summe(t.boden[0]) !== alt); soll(id + ' Boden falsch groß', t.boden[0].width === k.w * K2 && t.boden[0].height === k.h * K2);
+      const n = loecher(t.boden[0]); soll(id + ' Löcher im Boden: ' + n + ' statt ' + altLoch, n <= altLoch);      // der Schummergraben ist zwischen den Simsen offen, dort bleibt es bei den alten Löchern
+      const zu = new Set((W.dinge || []).filter(d => d.gemalt).map(d => d.x + ',' + d.y)); starts.forEach((s, i) => { soll(id + ' Eingang gesperrt bei ' + s, !zu.has(s.join(','))); const S = gruppe(...s); for (const q of wege[i]) if (!zu.has(q) && !S.has(q)) { soll(id + ' abgeschnitten: ' + q, false); break; }
+        for (const [was, x, y] of [...(k.figuren || []).map(f => ['Figur ' + f.id, f.x, f.y]), ...(k.items || []).map(f => ['Fund', f.x, f.y]), ...Object.keys(k.taten || {}).map(q => ['Aufgabe', ...q.split(',').map(Number)]), ...Object.keys(k.schilder || {}).map(q => ['Schild', ...q.split(',').map(Number)]), ...(k.extras || []).map(f => [f.bild, f.x, f.y])]) { if (neben(wege[i], x, y)) soll(id + ' ' + was + ' ' + x + ',' + y + ' nicht zu erreichen', neben(S, x, y)); soll(id + ' ' + was + ' auf gesperrtem Feld ' + x + ',' + y, !zu.has(x + ',' + y)); } });
+      const c = document.createElement('canvas'); c.width = 1180; c.height = 787; const X = c.getContext('2d', { willReadFrequently: true }), Z = []; X.imageSmoothingEnabled = false; X.setTransform(2.458, 0, 0, 2.458, 0, 0); for (let i = 0; i < 40; i++) { const b = performance.now(); zeichneKarte(X, k, 300, 260, 480, 320, i * 4, [], i % 2, null); X.getImageData(0, 0, 1, 1); if (i > 9) Z.push(performance.now() - b); } Z.sort((a, b) => a - b); aus.bild[id] = +Z[9].toFixed(1); soll(id + ' Einzelbild ' + aus.bild[id] + ' ms', Z[9] < 12);
+      bodenFrei(k);
+    }
+    modus = 'welt'; if (RAUMBILD.laender.ub_deck1) await RAUMBILD.bereit(['ub_deck1']); const P = new Set(); for (const id of ['ub_riff', 'ub_tang', 'ub_graben', 'ub_deck1']) { rein(id); const b = kampfHintergrund(); soll(id + ' Kampfplatz ' + b.width + 'x' + b.height, b.width === 480 && b.height === 232); P.add(summe(b)); } soll('nur ' + P.size + ' Kampfplätze', P.size === 4);
+    soll('Schiffsbauch nicht gemalt', !!UBMAL.gemalt); rein('ub_grund'); const A = new Set([0, 1, 2].map(n => summe(UBMAL.gemalt.altmuschel(n)))); soll('Altmuschel zeigt nur ' + A.size + ' Stände', A.size === 3); soll('Fehler im Spiel: ' + T.fehler.slice(0, 2), !T.fehler.length);
+  } catch (e) { fehl.push('ABBRUCH ' + String(e && e.stack || e).slice(0, 300)); } finally { L.zustand = 'da'; LEUTE.still = still0; modus = modus0; T.neu(20); }
+  aus.ok = !fehl.length; aus.fehl = fehl.slice(0, 12); return aus; }""")
 
 # KM: jeden Punkt des Kampfmenüs öffnen und wieder schließen. Es darf nichts hängen bleiben und keine Runde vergehen
 ABSCHNITTE['KM'] = ("Kampfmenü: alles öffnen und schließen, wild und Trainer", r"""async () => {

@@ -73,3 +73,12 @@ Eine Karte baut in 0,02 bis 0,4 Sekunden (Grenze 1,2), ein Bild in iPad-Größe 
 - Probestücke außerhalb von `KARTEN` (die treibende Wiese in `js/08k_wege_wald_stufen.js`) nennen mit `wieKarte` die Karte, nach der sie aussehen sollen.
 - Reicht Meer bis an den Kartenrand, wächst draußen kein Wald, das Meer geht weiter.
 - Länder mit eigenen Bäumen (`LAND`, `BIO`) bekommen nur das Bild getauscht. Ob Randstreifen und Wetter dazu passen, zeigt erst das Bild.
+
+## Unterblau
+
+Unter Wasser zeichnet `js/08q_unterblau.js` die Karten, nicht `kartenTeile`. Darum hängt sich das gemalte Unterblau dort ein: Ist `UBMAL.gemalt` gesetzt, kommen Korallen, Tang, Seegras und Boden aus dem Bogen.
+
+- `js/08t_land_unterblau_malen.js` (`UBGEMALT`): die Technik. Boden aus Kacheln mit Riffkante, Wuchs nach Farbfamilien, Seegras, Kampfplätze. `praege` legt gemalte Oberfläche auf Karten, deren Boden eine eigene Form hat (Schummergraben, Atemgrund).
+- `js/08t_land_unterblau.js`: Angaben je Karte (`G.nimm`), oben in der Datei erklärt, und der Bogen. Der Packer nimmt nur Namen, die hier stehen, auch die der Stadt.
+- `js/08t_land_unterblau_stadt.js`: Mittendrin. Häuser und Dinge in der Reihenfolge, in der die alte Stadt sie hinstellt, dazu Spuren der Bewohner und gesperrte Felder.
+- Gezeichnet bleiben: Orgelpfeifen, Dampfer Zugabe, Webstuhl, Kettenglieder und Leute. Dafür gab es keine passenden Vorlagen.
