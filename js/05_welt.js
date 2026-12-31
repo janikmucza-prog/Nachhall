@@ -224,7 +224,6 @@ const KARTEN = {
     ],
     tore: [[11, 0, 'dickichtweg', 11, 23], [5, 4, 'haus_b', 4, 5], [19, 5, 'halle1', 5, 9], [5, 11, 'rasthaus_b', 4, 5], [21, 11, 'haus_b2', 4, 5]],
     schilder: { '10,18': 'BLÄTTERDACH. Halle der Hüterin Imme. Wer oben wohnt, hört den Wald zuerst.' },
-    ranken: 'Hier geht die Reise bald weiter. Der Weg nach Süden wird noch freigeschnitten. (Fortsetzung folgt.)',
     figuren: [
       { id: 'reim', x: 16, y: 6, look: 'kind', dir: 0, text: ['Links gähnt, rechts lacht, die Mitte wacht!', 'Das singen wir beim Seilspringen. Keiner weiß, was es heißt.'] },
       { id: 'alt_b', x: 16, y: 13, look: 'alt', dir: 2, text: ['Imme hütet die Halle und einen alten Kinderreim.', 'Sie hält ihn für einen Zeitvertreib. Ich bin mir da nicht so sicher.'] },

@@ -10,7 +10,9 @@ window.T = {
   weiter() { return new Promise(r => { const c = new MessageChannel(); c.port1.onmessage = () => r(); c.port2.postMessage(0); }); },
   async bilder(n) { for (let i = 0; i < n; i++) { try { bild(); } catch (e) { T.fehler.push(String(e && e.stack || e).slice(0, 400)); } await T.weiter(); } },
   // Im Stehen dreht ein kurzer Druck die Figur nur um. Wer in den Prüfungen eine Richtung drückt, will gehen: also halten, bis die Drehung fertig ist. T.tipp ist der wirklich kurze Druck
-  async halt(k) { druck(k, true); await T.bilder(2); for (let i = 0; i < 12 && W && W.s.dreh > 0 && !K && !UI.length && !sperre; i++) await T.bilder(1); },
+  // Solange hinter der dunklen Blende noch ein Bild lädt, steht das Spiel still. Ein Mensch drückt erst, wenn er etwas sieht
+  async sichtbar() { while (typeof LANDBILD !== 'undefined' && LANDBILD.wartet()) { await new Promise(r => setTimeout(r, 4)); await T.bilder(1); } },
+  async halt(k) { await T.sichtbar(); druck(k, true); await T.bilder(2); for (let i = 0; i < 12 && W && W.s.dreh > 0 && !K && !UI.length && !sperre; i++) await T.bilder(1); },
   async taste(k, n) { await T.halt(k); druck(k, false); await T.bilder(n == null ? 4 : n); },
   async tipp(k, n) { druck(k, true); await T.bilder(n || 3); druck(k, false); await T.bilder(12); },
   frei() { return K === null && UI.length === 0 && sperre === 0; },
@@ -1909,8 +1911,8 @@ ABSCHNITTE['LB'] = ("Bildkarten: fertig gemalte Karten", r"""async () => {
   } catch (e) { fehl.push('ABBRUCH ' + String(e && e.stack || e).slice(0, 300)); } finally { for (const L of LAENDER) L.zustand = 'da'; LEUTE.still = still0; T.neu(20); }
   aus.ok = !fehl.length; aus.fehl = fehl.slice(0, 16); return aus; }""")
 
-# UB: Unterblau hängt in js/08q_unterblau.js und hat sieben Karten in einem Bogen, darum nicht bei LB. Geprüft wird dasselbe
-ABSCHNITTE['UB'] = ("Gemaltes Unterblau: Boden, Raster, Wege, Zeiten, Kampfplätze", r"""async () => {
+# UM: Unterblau hängt in js/08q_unterblau.js und hat sieben Karten in einem Bogen, darum nicht bei LB. Geprüft wird dasselbe
+ABSCHNITTE['UM'] = ("Gemaltes Unterblau: Boden, Raster, Wege, Zeiten, Kampfplätze", r"""async () => {
   const aus = { bau: {}, bild: {} }, fehl = [], soll = (n, w) => { if (!w) fehl.push(n); }, still0 = LEUTE.still, modus0 = modus; LEUTE.still = true; T.neu(30);
   const summe = (c) => { const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let h = 7; for (let i = 0; i < d.length; i += 52) h = (Math.imul(h, 31) + d[i] + d[i + 1] * 3) | 0; return h; };
   const loecher = (c) => { const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let n = 0; for (let i = 3; i < d.length; i += 4) if (d[i] < 255) n++; return n; };
