@@ -526,14 +526,15 @@ ABSCHNITTE = {
   // Optionen bleiben gemerkt
   { const t0 = OPT.text; soll('Optionen auf', await KT.menue('optionen')); soll('Musik mit Tasten', await KT.geh('opt:musik')); await T.taste('a', 3); soll('Musik aus', !OPT.musik && !JSON.parse(localStorage.getItem('nachhall_opt')).musik); await T.taste('a', 3); soll('Optionen zu', await KT.schluss() && OPT.musik && OPT.text === t0); }
   aus.ok = !aus.fehl.length; return aus; }"""),
-'Z': ("Zufallstasten auf allen Karten", r"""async () => { T.neu(14); SP.team.push(neueKreatur(wesenNr('Tschilp'), 12)); SP.geld = 900; let z = 12345; const zuf = (n) => { z = (z * 1103515245 + 12345) & 0x7fffffff; return z % n; };
+'Z': ("Zufallstasten auf allen Karten", r"""async () => { const WAHR = Math.random; let saat = 12345; Math.random = () => { saat = (saat + 0x6D2B79F5) | 0; let t = Math.imul(saat ^ saat >>> 15, 1 | saat); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; try {      // auch der Zufall des Spiels hat einen festen Startwert, damit ein Fehler sich wiederholen lässt
+  T.neu(14); SP.team.push(neueKreatur(wesenNr('Tschilp'), 12)); SP.geld = 900; let z = 12345; const zuf = (n) => { z = (z * 1103515245 + 12345) & 0x7fffffff; return z % n; };
   const tasten = ['up', 'down', 'left', 'right', 'up', 'down', 'left', 'right', 'a', 'a', 'a', 'b', 'm']; const orte = []; let haenger = 0, kaempfe = 0;
   for (const id in KARTEN) { const k = KARTEN[id]; if ((GEBIETE[id] || GEBIETE_INNEN[id] ? 1 : 0) !== NEU) continue; for (let v = 0; v < 2; v++) { let gef = null; for (let n = 0; n < 200 && !gef; n++) { const x = zuf(k.w), y = zuf(k.h); if (!FEST.includes(k.z[y][x]) && k.z[y][x] !== 'L') gef = [id, x, y]; } if (gef) orte.push(gef); } }
   for (const [id, x, y] of orte) { if (!T.frei()) { const n = await T.bisFrei(1500, 'b'); if (n < 0) { const m = await T.bisFrei(3000, 'a'); if (m < 0) { haenger++; T.haengt = { karte: W.karte.id, x: W.s.x, y: W.s.y, K: !!K, sperre, ui: UI.map(f => f.merk || Object.keys(f).join(',')), wartende: wartende.length, fx: K && K.fx && K.fx.art }; UI.length = 0; K = null; sperre = 0; } } }
     SP.team.forEach(k => { k.kp = maxKP(k); }); ladeKarte(id, x, y, 0);
     for (let i = 0; i < 110; i++) { const t = tasten[zuf(tasten.length)]; if (K) kaempfe++; druck(t, true); await T.bilder(2 + zuf(18)); druck(t, false); await T.bilder(1); } }
   const n = await T.bisFrei(1500, 'b'); const m = n < 0 ? await T.bisFrei(4000, 'a') : n;
-  return { ok: haenger === 0 && m >= 0 && T.fehler.length === 0, orte: orte.length, haengt: T.haengt, haenger, kampfBilder: kaempfe, ende: m, karte: W.karte.id, team: T.team(), geld: SP.geld }; }"""),
+  return { ok: haenger === 0 && m >= 0 && T.fehler.length === 0, orte: orte.length, haengt: T.haengt, haenger, kampfBilder: kaempfe, ende: m, karte: W.karte.id, team: T.team(), geld: SP.geld }; } finally { Math.random = WAHR; } }"""),
 'BE': ("Beete, Ernte, Kochen", r'''async () => { const aus = { fehl: [] }, soll = (t, ok) => { if (!ok) aus.fehl.push(t); }, oben = () => UI[UI.length - 1] || {}, bis = async (m, k, max) => { for (let i = 0; i < (max || 200) && oben().merk !== m; i++) await T.taste(k || 'a', 3); return oben().merk === m; }, { SORTEN, GERICHTE, ORTE, HERDE } = BEET;
   const stelle = async (id, x, y, d) => { ladeKarte(id, x, y, d); W.wesen = []; await T.bilder(3); }, zeit = (s) => { SP.zeit += s; }, fertig = async (k) => { for (let i = 0; i < 200 && !T.frei(); i++) await T.taste(k || 'a', 3); return T.frei(); };
   const gruppe = (id, x, y) => { const da = new Set([x + ',' + y]), o = [[x, y]]; while (o.length) { const [a, b] = o.pop(); for (let d = 0; d < 4; d++) { const c = a + DX[d], e = b + DY[d], q = c + ',' + e; if (!da.has(q) && frei(c, e)) { da.add(q); o.push([c, e]); } } } return da; };
@@ -1789,21 +1790,21 @@ ABSCHNITTE['DU'] = ("Mittendrin: Tageslauf, Türen, Aufgaben, Rasten, Beete, Kes
 
 # LD: gemalte Landschaften (js/08t_land*.js). Laden, Rückfall bei fehlender Datei, kein Umspringen, Raster unverändert, Türen, Licht, Zeiten
 ABSCHNITTE['LD'] = ("Gemalte Landschaften", r"""async () => {
-  const aus = {}, fehl = [], soll = (n, w) => { if (!w) fehl.push(n); }, still0 = LEUTE.still; LEUTE.still = true; T.neu(20); let zahl = 0;
+  const aus = {}, fehl = [], soll = (n, w) => { if (!w) fehl.push(n); }, still0 = LEUTE.still; LEUTE.still = true; T.neu(20); let zahl = 0; const LAENDER = Object.values(LANDBILD.laender).filter(L => !L.eigen);      // die fertig gemalten Karten prüft LB
   const lesen = (c) => c.getContext('2d').getImageData(0, 0, c.width, c.height).data, summe = (c) => { const d = lesen(c); let h = 7; for (let i = 0; i < d.length; i += 52) h = (Math.imul(h, 31) + d[i] + d[i + 1] * 3) | 0; return h; }, warte = (ms) => new Promise(r => setTimeout(r, ms));
   const rein = (id) => { const k = KARTEN[id], t = (k.tore || [])[0] || [5, 5]; ladeKarte(id, Math.min(k.w - 2, Math.max(1, t[0])), Math.min(k.h - 2, Math.max(1, t[1])), 0); W.fade = 0; return k; };
   // Alles, was zum Spiel gehört und nicht zum Aussehen
   const raster = (k) => JSON.stringify([k.w, k.h, k.titel, k.z, k.tore, k.figuren, k.items, k.extras, k.briefe, k.schilder, k.taten, k.marken, k.schmuckdicht, k.kahl]);
   try {
     // 1. Geladen, vollständig, und nur die Karten, die gemeint sind
-    await LANDBILD.bereit(); for (const L of Object.values(LANDBILD.laender)) {
+    await LANDBILD.bereit(); for (const L of LAENDER) {
       soll(L.name + ' nicht geladen: ' + L.zustand, L.zustand === 'da'); for (const id of L.karten) soll(id + ' gehört nicht dazu', LANDBILD.von(KARTEN[id]) === L);
       const da = (n) => L.bild[n] && L.bild[n].width > 4; for (const b of L.baum) for (const g of 'kmg') soll('Baum ' + b + '_' + g, da(b + '_' + g));
       for (const n of [L.hoch, L.steine, L.riese, ...L.busch, ...L.halme, ...L.blumen, ...L.streuen, ...L.fuss, ...L.ecke, ...L.unterholz, ...Object.values(L.ding).flat()].filter(Boolean)) soll('Bild fehlt: ' + n, da(n)); for (const n of ['gras', 'gras2', 'weg', 'platz', 'planken']) soll('Kachel fehlt: ' + n, L.kachel[L[n]]);
     }
     for (const id in KARTEN) { const k = KARTEN[id]; if (k.innen || k.sg || k.meerKarte || k.region === 'Unterblau') soll(id + ' darf nicht gemalt sein', !LANDBILD.von(k)); }
     // 2. Jede Karte einmal alt, einmal gemalt: Das Raster bleibt, der Boden ist anders und gleich groß, die Zeiten stimmen
-    aus.bau = {}; let bildMax = 0; for (const L of Object.values(LANDBILD.laender)) for (const id of L.karten) {
+    aus.bau = {}; let bildMax = 0; for (const L of LAENDER) for (const id of L.karten) {
       const k = KARTEN[id]; zahl++; L.zustand = 'laedt'; rein(id); const vor = raster(k), alt = summe(kartenTeile(k).boden[0]); soll(id + ' schon gemalt', k.gemalt === false); L.zustand = 'da'; rein(id); soll(id + ' ist nicht gemalt', k.gemalt === true); bodenFrei(k);
       const a = performance.now(), t = kartenTeile(k), ms = Math.round(performance.now() - a); aus.bau[id] = ms; soll(id + ' baut ' + ms + ' ms', ms < 1200); soll(id + ' Raster verändert', raster(k) === vor); soll(id + ' Boden noch alt', summe(t.boden[0]) !== alt); soll(id + ' Boden falsch groß', t.boden.every(c => c.width === k.w * K2 && c.height === k.h * K2));
       const d = lesen(t.boden[0]); let loch = 0; for (let i = 3; i < d.length; i += 4) if (d[i] < 255) loch++; soll(id + ' Löcher im Boden: ' + loch, !loch); const nochmal = summe(t.boden[0]); bodenFrei(k); soll(id + ' sieht jedes Mal anders aus', summe(kartenTeile(k).boden[0]) === nochmal);
@@ -1826,11 +1827,91 @@ ABSCHNITTE['LD'] = ("Gemalte Landschaften", r"""async () => {
       L.zustand = 'laedt'; const t = k.tore.find(q => q[2] === 'wurzelheim'); starteWechsel(t[2], t[3], t[4], t[5]); const a = performance.now(); let zu = 0; while (W.karte === k && performance.now() - a < 4000) { await T.bilder(1); await warte(8); zu++; } soll('Wechsel wartet nicht: ' + (performance.now() - a), performance.now() - a >= 190); soll('Wechsel hängt', W.karte.id === 'wurzelheim' && performance.now() - a < 1200); soll('zweimal gewartet', !LANDBILD.wartet()); await T.bilder(40); L.zustand = 'da'; soll('nach dem Warten steht das Spiel', !W.wechsel && KARTEN.wurzelheim.gemalt === false);
       starteWechsel('farnpfad', 8, 3, 0); await T.bilder(60); soll('nach dem Wechsel nicht gemalt', W.karte.id === 'farnpfad' && W.karte.gemalt === true); } finally { Object.assign(LAND_WARTEN, z); L.zustand = 'da'; } }
     // 7. Andere Karten bleiben, wie sie waren, und der Speicher räumt auf
-    { const fremd = Object.values(KARTEN).find(k => !k.innen && !LANDBILD.von(k) && k.w * k.h < 700); rein(fremd.id); kartenTeile(fremd); soll(fremd.id + ' wurde gemalt', !fremd.gemalt); for (const L of Object.values(LANDBILD.laender)) for (const id of L.karten) rein(id); const voll = Object.values(KARTEN).filter(k => k.teile && !k.innen && k !== W.karte).reduce((n, k) => n + bildFelder(k), 0); soll('Speicher wächst: ' + voll, voll <= FELDER_MAX); }
+    { const fremd = Object.values(KARTEN).find(k => !k.innen && !LANDBILD.von(k) && k.w * k.h < 700); rein(fremd.id); kartenTeile(fremd); soll(fremd.id + ' wurde gemalt', !fremd.gemalt); for (const L of LAENDER) for (const id of L.karten) rein(id); const voll = Object.values(KARTEN).filter(k => k.teile && !k.innen && k !== W.karte).reduce((n, k) => n + bildFelder(k), 0); soll('Speicher wächst: ' + voll, voll <= FELDER_MAX); }
     // 8. Kampfplatz: gemalt in der Landschaft, sonst der alte
     { rein('farnpfad'); const a = kampfHintergrund(false); W.karte.gemalt = false; const b = kampfHintergrund(false); W.karte.gemalt = true; soll('Kampfplatz', a !== b && a.width === 480 && a.height === b.height); }
-  } catch (e) { fehl.push('ABBRUCH ' + String(e && e.stack || e).slice(0, 300)); } finally { for (const L of Object.values(LANDBILD.laender)) L.zustand = 'da'; LEUTE.still = still0; T.neu(20); }
+  } catch (e) { fehl.push('ABBRUCH ' + String(e && e.stack || e).slice(0, 300)); } finally { for (const L of LAENDER) L.zustand = 'da'; LEUTE.still = still0; T.neu(20); }
   aus.karten = zahl; aus.ok = !fehl.length; aus.fehl = fehl.slice(0, 14); return aus; }""")
+
+
+# LB: fertig gemalte Karten (js/08t_land_bildkarte.js). Bild, Wege, Aufgabendinge, Zustände, Rückfall, Zeiten
+ABSCHNITTE['LB'] = ("Bildkarten: Stufenland und Leisenarchiv gemalt", r"""async () => {
+  const aus = { bau: {}, bild: {} }, fehl = [], soll = (n, w) => { if (!w) fehl.push(n); }, still0 = LEUTE.still; LEUTE.still = true; T.neu(30);
+  const LAENDER = Object.values(LANDBILD.laender).filter(L => L.eigen), lesen = (c) => c.getContext('2d').getImageData(0, 0, c.width, c.height).data, summe = (c) => { const d = lesen(c); let h = 7; for (let i = 0; i < d.length; i += 52) h = (Math.imul(h, 31) + d[i] + d[i + 1] * 3) | 0; return h; };
+  const rein = (id) => { const k = KARTEN[id], t = (k.tore || [])[0] || [5, 5]; ladeKarte(id, Math.min(k.w - 2, Math.max(1, t[0])), Math.min(k.h - 2, Math.max(1, t[1])), 0); W.fade = 0; W.wesen = []; W.fig = []; return k; };
+  const raster = (k) => JSON.stringify([k.w, k.h, k.titel, k.z, k.tore, k.figuren, k.items, k.extras, k.briefe, k.schilder, k.taten, k.marken]);
+  const gruppe = (x, y) => { const da = new Set([x + ',' + y]), o = [[x, y]]; while (o.length) { const [a, b] = o.pop(); for (let d = 0; d < 4; d++) { const c = a + DX[d], e = b + DY[d], q = c + ',' + e; if (!da.has(q) && frei(c, e)) { da.add(q); o.push([c, e]); } } } return da; };
+  const neben = (S, x, y) => S.has(x + ',' + y) || [0, 1, 2, 3].some(d => S.has((x + DX[d]) + ',' + (y + DY[d])));
+  const bild = (k, x, y, dunkel) => { const c = document.createElement('canvas'); c.width = 160; c.height = 160; zeichneKarte(c.getContext('2d'), k, x * K2 - 64, y * K2 - 96, 160, 160, 0, [], dunkel || 0, null); return summe(c); };
+  try {
+    await LANDBILD.bereit(); aus.karten = LAENDER.length; soll('zwölf Karten: ' + LAENDER.length, LAENDER.length === 12);
+    for (const L of LAENDER) {
+      const id = L.karten[0], k = KARTEN[id]; soll(id + ' nicht geladen', L.zustand === 'da'); if (L.zustand !== 'da') continue;
+      soll(id + ' neues Bild für ein Aufgabending, das es hier nicht gibt', Object.keys(L.extras).every(n => (k.extras || []).some(x => x.bild === n)));
+      // 1. Ohne Bild gilt die alte Zeichnung und nichts ist gesperrt. Mit Bild ist der Boden anders, das Raster gleich
+      L.zustand = 'fehlt'; rein(id); const vor = raster(k), starts = (k.tore || []).map(([x, y]) => { for (let r = 0; r < 4; r++) for (let a = -r; a <= r; a++) for (let b = -r; b <= r; b++) if (frei(x + a, y + b)) return [x + a, y + b]; return null; }).filter(Boolean), wege = starts.map(s => gruppe(...s)), alt = summe(kartenTeile(k).boden[0]);
+      soll(id + ' ohne Bild gemalt', k.gemalt === false && !(W.dinge || []).some(d => d.gemalt)); L.zustand = 'da'; rein(id); soll(id + ' ist nicht gemalt', k.gemalt === true); bodenFrei(k);
+      const a = performance.now(), t = kartenTeile(k), ms = Math.round(performance.now() - a); aus.bau[id] = ms; soll(id + ' baut ' + ms + ' ms', ms < 1200); soll(id + ' Raster verändert', raster(k) === vor); soll(id + ' Boden noch alt', summe(t.boden[0]) !== alt); soll(id + ' Boden falsch groß', t.boden[0].width === k.w * K2 && t.boden[0].height === k.h * K2);
+      const d = lesen(t.boden[0]); let loch = 0; for (let i = 3; i < d.length; i += 4) if (d[i] < 255) loch++; soll(id + ' Löcher im Boden: ' + loch, !loch);
+      // 2. Gesperrte Felder schneiden nichts ab: Jedes andere Feld, jede Figur und jede Aufgabe bleibt erreichbar
+      const zu = new Set(L.sperren.map(q => q.join(','))); starts.forEach((s, i) => { soll(id + ' Eingang gesperrt bei ' + s, !zu.has(s.join(','))); const S = gruppe(...s); for (const q of wege[i]) if (!zu.has(q) && !S.has(q)) { soll(id + ' abgeschnitten: ' + q, false); break; }
+        for (const [was, x, y] of [...(k.figuren || []).map(f => ['Figur ' + f.id, f.x, f.y]), ...Object.keys(k.taten || {}).map(q => ['Aufgabe', ...q.split(',').map(Number)]), ...(k.extras || []).map(f => [f.bild, f.x, f.y])]) if (neben(wege[i], x, y)) soll(id + ' ' + was + ' ' + x + ',' + y + ' nicht zu erreichen', neben(S, x, y)); });
+      for (const f of k.figuren || []) soll(id + ' ' + f.id + ' steht auf gesperrtem Feld', !zu.has(f.x + ',' + f.y)); for (const q in k.taten || {}) soll(id + ' Aufgabe auf gesperrtem Feld ' + q, !zu.has(q) || neben(gruppe(...starts[0]), ...q.split(',').map(Number)));
+      // 3. Ein Bild in iPad-Größe bei Tag und Nacht. Der Rechner prüft nebenbei anderes, darum zählt das ruhigste Drittel
+      const c = document.createElement('canvas'); c.width = 1180; c.height = 787; const X = c.getContext('2d', { willReadFrequently: true }), Z = []; X.imageSmoothingEnabled = false; X.setTransform(2.458, 0, 0, 2.458, 0, 0); for (let i = 0; i < 30; i++) { const b = performance.now(); zeichneKarte(X, k, 64, 48, 480, 320, i * 4, [], i % 2, null); X.getImageData(0, 0, 1, 1); Z.push(performance.now() - b); } Z.sort((a, b) => a - b); aus.bild[id] = +Z[9].toFixed(1); soll(id + ' Einzelbild ' + aus.bild[id] + ' ms', Z[9] < 12);
+      if (!L.innen) soll(id + ' nachts wie am Tag', bild(k, 8, 8, 1) !== bild(k, 8, 8, 0)); else soll(id + ' hat sein eigenes Licht', bild(k, 8, 8, 1) === bild(k, 8, 8, 0));
+      // 4. Jede Fassung eines Aufgabendings mit Merker sieht anders aus, sobald der Merker sitzt
+      for (const o of t.leben.filter(o => o.wahl)) for (const m of new Set(o.wahl.filter(q => typeof q === 'object' && /^!?[a-z]\w*$/.test(q.wenn || '')).map(q => q.wenn.replace('!', '')))) { const war = SP.flags[m]; delete SP.flags[m]; const v = bild(k, o.fx, o.fy); SP.flags[m] = 1; const n = bild(k, o.fx, o.fy); if (war === undefined) delete SP.flags[m]; else SP.flags[m] = war; soll(id + ' ' + m + ' ändert das Bild nicht', v !== n); }
+      bodenFrei(k);
+    }
+    // 5. Drehscheibe: vier Stände, vier Böden, und wo Steg gemalt ist, kann man gehen
+    { const k = rein('drehhof'), S = new Set(); for (let i = 0; i < 4; i++) { SP.flags[k.schalter.flag] = i; schalte(k); S.add(summe(kartenTeile(k).boden[0])); } soll('Drehscheibe zeigt nur ' + S.size + ' Stände', S.size === 4); SP.flags[k.schalter.flag] = 0; schalte(k); }
+    // 6. Ein weggerollter Felsen ist auch im Bild weg
+    { let n = 0; for (const L of LAENDER) { const k = rein(L.karten[0]); for (const o of kartenTeile(k).leben.filter(o => o.wenn === '@fels')) { n++; const v = bild(k, o.fx, o.fy), war = k.z[o.fy][o.fx]; k.z[o.fy][o.fx] = '.'; const w = bild(k, o.fx, o.fy); k.z[o.fy][o.fx] = war; soll(L.karten[0] + ' Felsen bleibt im Bild ' + o.fx + ',' + o.fy, v !== w); } } aus.felsen = n; soll('keine Felsen zum Rollen', n > 0); }
+    // 7. Kampf auf einer gemalten Karte, und der Speicher räumt auf
+    { rein('terrassen'); const b = kampfHintergrund(false); soll('Kampfplatz', b.width === 480); for (const L of LAENDER) { rein(L.karten[0]); kartenTeile(W.karte); } const voll = Object.values(KARTEN).filter(k => k.teile && !k.innen && k !== W.karte).reduce((n, k) => n + bildFelder(k), 0); soll('Speicher wächst: ' + voll, voll <= FELDER_MAX); }
+    soll('Fehler im Spiel: ' + T.fehler.slice(0, 2), !T.fehler.length);
+  } catch (e) { fehl.push('ABBRUCH ' + String(e && e.stack || e).slice(0, 300)); } finally { for (const L of LAENDER) L.zustand = 'da'; LEUTE.still = still0; T.neu(20); }
+  aus.ok = !fehl.length; aus.fehl = fehl.slice(0, 16); return aus; }""")
+
+# KM: jeden Punkt des Kampfmenüs öffnen und wieder schließen. Es darf nichts hängen bleiben und keine Runde vergehen
+ABSCHNITTE['KM'] = ("Kampfmenü: alles öffnen und schließen, wild und Trainer", r"""async () => {
+  const aus = { geprueft: 0 }, fehl = [], soll = (n, w) => { aus.geprueft++; if (!w && !fehl.includes(n)) fehl.push(n); }, still0 = LEUTE.still, WAHR = Math.random; LEUTE.still = true; Math.random = () => 0.5;
+  const oben = () => UI[UI.length - 1] || {}, stand = () => JSON.stringify([SP.beutel, SP.team.map(k => [k.nr, k.kp, k.att.map(a => a.e)]), K && [K.ich.k.nr, K.er.k.kp]]);
+  const bisMenue = async (max) => { for (let i = 0; i < (max || 500) && !T.frei() && oben().merk !== 'kampf'; i++) await T.taste('a', 3); return !!K && oben().merk === 'kampf'; };
+  const zurueck = async () => { for (let i = 0; i < 12 && oben().merk !== 'kampf'; i++) await T.taste('b', 3); await T.bilder(3); return oben().merk === 'kampf'; };
+  const punkt = async (n) => { for (let i = 0; i < 6 && oben().zeiger && oben().zeiger() !== n; i++) await T.taste((oben().zeiger() % 2) !== n % 2 ? (n % 2 ? 'right' : 'left') : n > 1 ? 'down' : 'up', 2); const da = oben().zeiger ? oben().zeiger() === n : false; await T.taste('a', 4); return da; };
+  const runde = async (wer, wild) => {
+    soll(wer + 'Menü kommt nicht', await bisMenue()); if (oben().merk !== 'kampf') return; const vor = stand(), gleich = async (was) => { soll(wer + was + ': kommt nicht zurück (' + (oben().merk || '-') + ')', await zurueck()); soll(wer + was + ': etwas hat sich geändert', stand() === vor); };
+    await T.taste('b', 3); soll(wer + 'B schließt das Hauptmenü', oben().merk === 'kampf');
+    // Kampf: jede Attacke ansteuern, zurück
+    soll(wer + 'Kampf nicht anzusteuern', await punkt(0)); soll(wer + 'Attacken gehen nicht auf', oben().merk === 'attacke'); for (const t of ['right', 'down', 'left', 'up']) await T.taste(t, 2); await gleich('Attacken');
+    // Beutel: jedes Fach, darin jedes Ding, zurück
+    soll(wer + 'Beutel nicht anzusteuern', await punkt(1)); await T.bilder(3); soll(wer + 'Beutel geht nicht auf', LG.offen && KS.stand().seite === 'kampfbeutel');
+    for (const f of KT.ids('reiter:')) { soll(wer + f + ' nicht zu tippen', await KT.tipp(f)); await T.bilder(2); for (const d of KT.ids('ding:').slice(0, 6)) await KT.tipp(d); } await gleich('Beutel');
+    // Beutel auf und sofort wieder zu, dreimal, einmal mit dem Knopf auf dem Schirm
+    for (let i = 0; i < 3; i++) { await punkt(1); await T.bilder(2); if (i === 2) { const z = KS.stand().treffer.map(t => t.id).find(t => /^knopf:(zu|weg|nein|zurueck)/.test(t)); if (z) await KT.tipp(z); } await gleich('Beutel ' + (i + 1)); }
+    // Team: jeden Platz ansteuern, den Kämpfenden wählen geht nicht, zurück
+    soll(wer + 'Team nicht anzusteuern', await punkt(2)); soll(wer + 'Team geht nicht auf', oben().merk === 'team'); for (const t of ['right', 'down', 'left', 'up']) await T.taste(t, 2); await gleich('Team');
+    // Aufgeben: nachfragen, Nein
+    if (!wild) { soll(wer + 'Aufgeben nicht anzusteuern', await punkt(3)); for (let i = 0; i < 10 && !(oben().zeiger && oben().merk !== 'kampf'); i++) await T.bilder(3); soll(wer + 'fragt beim Aufgeben nicht nach', oben().merk !== 'kampf' && !!K); await gleich('Aufgeben'); }
+    // Alles durcheinander, ohne auf etwas zu warten
+    for (const n of [1, 0, 2, 0, 1, 2]) { await punkt(n); await T.taste('b', 1); await T.taste('b', 1); await gleich('schnell ' + n); }
+    soll(wer + 'Runde geht danach nicht weiter', await (async () => { await punkt(0); await T.taste('a', 4); for (let i = 0; i < 60 && stand() === vor; i++) await T.taste('a', 3); return stand() !== vor && await bisMenue() || !K; })());
+  };
+  const start = (form) => { T.neu(40); SP.team.push(neueKreatur(wesenNr('Tschilp'), 30)); SP.team.push(neueKreatur(wesenNr('Kerno'), 30)); KS.probe = form ? KT.FORM[form] : null; }, ende = async (wer) => { for (let i = 0; i < 3000 && K; i++) await T.taste('a', 2); const n = await T.bisFrei(1500, 'b'); soll(wer + 'Kampf endet nicht', !K && n >= 0); KS.probe = null; };
+  try {
+    for (const form of [FORM]) {
+      const f = form ? form + ' ' : ''; start(form); wildKampf({ nr: wesenNr('Mümmel'), lv: 38 }); await T.bilder(60); await runde(f + 'wild ', true); await ende(f + 'wild ');
+      start(form); const F = Object.values(KARTEN).flatMap(k => k.figuren || []).find(q => q.kampf && q.kampf.team && q.kampf.team.length > 1); soll('kein Trainer gefunden', !!F); trainerKampf(Object.assign({}, F), false); await T.bilder(60); await runde(f + 'Trainer ', false); await ende(f + 'Trainer ');
+    }
+    // Leerer Beutel und nur eine Kreatur: Auch dann geht alles auf und wieder zu
+    if (!FORM) { start(); SP.beutel = {}; SP.team.length = 1; wildKampf({ nr: wesenNr('Mümmel'), lv: 38 }); await T.bilder(60); await runde('leer ', true); await ende('leer '); }
+    soll('Fehler im Spiel: ' + T.fehler.slice(0, 2), !T.fehler.length);
+  } catch (e) { fehl.push('ABBRUCH ' + String(e && e.stack || e).slice(0, 300)); } finally { Math.random = WAHR; LEUTE.still = still0; KS.probe = null; T.neu(20); }
+  aus.ok = !fehl.length; aus.fehl = fehl.slice(0, 16); return aus; }""")
+for nr, form in (('KM2', "'hoch'"), ('KM3', "'breit'"), ('KM', 'null')):      # je Aufteilung des Schirms ein Abschnitt, damit sie nebeneinander laufen können
+    ABSCHNITTE[nr] = (ABSCHNITTE['KM'][0] + ('' if nr == 'KM' else ' ' + form), ABSCHNITTE['KM'][1].replace('[FORM]', '[' + form + ']').replace('!FORM', '!' + form))
 
 async def main():
     wahl = [a for a in sys.argv[1:] if a in ABSCHNITTE] or list(ABSCHNITTE)
