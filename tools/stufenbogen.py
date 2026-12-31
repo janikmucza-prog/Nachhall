@@ -25,6 +25,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 LAENDER = {
     'stufen': 'terrassen gipfel nebeltreppe windgrat spiegelhof drehhof zwischenstufe wendelstein zungengrat gipfeldach wolkenbank archiv'.split(),
     'tief': 'tropfstein pilzgarten echogrotte unterfluss tanzhoehle kristallhalle kristallherz schwarzersee schneckenmoor stille zwillingsschacht wispersaal'.split(),
+    'heide': 'lerchenweg mohnfelder windallee alterkanal scheuchenfeld ernteglueck nesthof strohweiler grosswinden'.split(),
 }
 LAND = {k: l for l, L in LAENDER.items() for k in L}
 KARTEN = list(LAND)
@@ -45,7 +46,9 @@ REGEL = {
 # Schornsteine: Punkt im Bild, aus dem Rauch steigt
 RAUCH = {'t_rasthaus': [122, 2], 't_schief': [108, 1], 'd_glockenguss': [27, 30]}
 # Diese rücken nie von selbst
-NAGELFEST = {'t_tor', 'n_bett', 'w_haus', 'z_falter', 'z_tee', 'z_uhr', 'mauer', 'teehecke', 'tempel', 'kletterwand', 'zunge', 'fahnen', 'bambus', 'o_zungenberg', 'o_wendel_schuhe', 'o_wendel_bauch', 'o_wendel_kopf', 'berggesicht'}
+NAGELFEST = {'zaunseite', 'n_zaun', 'h_henna', 'h_muehle', 'h_schleuse', 'h_schober', 't_tor', 'n_bett', 'w_haus', 'z_falter', 'z_tee', 'z_uhr', 'mauer', 'teehecke', 'tempel', 'kletterwand', 'zunge', 'fahnen', 'bambus', 'o_zungenberg', 'o_wendel_schuhe', 'o_wendel_bauch', 'o_wendel_kopf', 'berggesicht'}
+# Häuser und Sachen der Orte in der Goldheide heißen haus/NUMMER oder stadt/NUMMER. Sie stehen genau da, wo sie im Spiel schon immer standen, und bringen ihren Rang mit
+Ortsding = lambda n: n.split('/')[0] in ('haus', 'stadt')
 # Durch diese geht man hindurch
 TORBOGEN = {'t_tor'}
 # Auf diesen Karten rollt ein starkes Wesen die Felsen weg (felsStoss in js/08g_hallen.js). Sie sind darum einzelne Dinge
@@ -68,6 +71,8 @@ LICHT = {
     'o_sonnenlampe': [[30, 33, 17, 17, 1]],
     'o_ratsfeuer': [[35, 24, 15, 24, 2]],
     'd_glockenguss': [[27, 50, 9, 9, 2]],
+    'h_henna': [[51, 119, 13, 15, 0], [153, 119, 13, 15, 0]],
+    'h_schleuse': [[37, 85, 12, 11, 0], [89, 85, 12, 11, 0]],
 }
 
 
@@ -173,7 +178,33 @@ class Tief(Entwurf):
         self.g = {'__file__': str(self.pfad), '__name__': 'karte', 'VORLAGE': vorlage, 'RASTER': raster}; self.lauf('vor'); self.g['BODEN'] = self.g['bi'].copy(); self.g['LAMPEN'] = list(self.g['L'])
 
 
-ART = {'stufen': Entwurf, 'tief': Tief}
+class Heide(Entwurf):
+    """Goldheide: Sommerlicht mit Wolkenschatten steht fest im Bild. Häuser und Sachen der beiden Orte holt karte.py aus den Ordnern haeuser und stadt."""
+    def vorlage(werk, name):
+        K = json.loads((werk / 'baukasten/heide/karten' / (name + '.json')).read_text(encoding='utf8'))
+        if K.get('stadt'): K['pflanzen'] = [[n, X / 32, Y / 32] for n, X, Y in (q for q in Heide.stadt(werk, name) if isinstance(q[0], str))]      # stehen an den Plätzen der alten, `ruecken` und `weg` gelten auch für sie
+        return K
+    vorlage = staticmethod(vorlage)
+    stadt = staticmethod(lambda werk, name: json.loads((werk / 'baukasten/heide/stadt' / (name + '.json')).read_text(encoding='utf8')))
+
+    def __init__(self, werk, name, vorlage, raster):
+        self.pfad = werk / 'baukasten/heide/karte.py'; q = self.pfad.read_text(encoding='utf8')
+        # Schleusentore würfeln mit eigenem Würfel, sonst sähe in jedem Stand die ganze Karte anders aus
+        for a, b in (("K_=json.load(open(U+f'karten/{NAME}.json'))", 'K_=VORLAGE'), ("json.load(open(U+f'karten/{NAME}.plan.json'))['raster']", 'RASTER'), ('LEUTE=[q[:2] for q in json.load(open(sys.argv[3]))] if len(sys.argv)>3 else []', "LEUTE=VORLAGE['leute']"),
+                     ("for q in range(a+1,e-2,7): c=r.choice(", "for q in range(a+1,e-2,7): c=random.Random(q*31+b_).choice("), ("n if schatten else 'halme'))", "n if schatten else n+'|halme'))"), ('NAME=sys.argv[1]', 'NAME=%r' % name),
+                     ("STADT=[tuple(q) for q in json.load(open(U+f'stadt/{NAME}.json'))]", "STADT=[tuple(q) for q in json.load(open(U+f'stadt/{NAME}.json')) if not isinstance(q[0],str)]+[(q[0],round(q[1]*32),round(q[2]*32)) for q in K_['pflanzen']];KLEIN={(q[0],round(q[1]*32),round(q[2]*32)):q[3] for q in K_['pflanzen'] if len(q)>3}"),
+                     (".get(n,.9),spiegel=(X//32)%2)", ".get(n,.9)*KLEIN.get((n,X,Y),1),spiegel=(X//32)%2)"),
+                     ("'haus' if K_['stadt']=='pflaster' or q[3]<0 else 'stadt'))", "('haus/' if K_['stadt']=='pflaster' or q[3]<0 else 'stadt/')+str(q[0])))"), ("if n in('figur',", "if n.split('/')[0] in('figur',")):
+            if q.count(a) != 1: raise SystemExit('karte.py hat sich geändert, diese Stelle fehlt: ' + a)
+            q = q.replace(a, b)
+        ort = [q.find(m) for m in ("sch=Image.new('L',(W,HH))", 'for i,j,look,dr in', 'for Y,b,X,T,n in D:', 'for Y,b,X,T,n in sorted(D', '# ---------- Licht:', 'Image.fromarray(a.clip(0,255).astype(np.uint8)).save(')]
+        if -1 in ort or ort != sorted(ort): raise SystemExit('karte.py der Goldheide hat sich geändert: ' + str(ort))
+        self.t = {'vor': q[:ort[0]], 'schatten': 'bi=BODEN.copy()\n' + q[ort[0]:ort[1]] + q[ort[2]:ort[3]] + 'bild_=bi\n', 'licht': 'bi=bild_;r=random.Random(5)\n' + q[ort[4]:ort[5]], 'lampen': ''}
+        nass = [z.replace('B', '~') for z in raster] if name == 'alterkanal' else raster      # die Tore malt karte.py über das Wasser
+        self.g = {'__file__': str(self.pfad), '__name__': 'karte', 'VORLAGE': vorlage, 'RASTER': nass}; self.lauf('vor'); self.g['BODEN'] = self.g['bi'].convert('RGBA')
+
+
+ART = {'stufen': Entwurf, 'tief': Tief, 'heide': Heide}
 
 
 # ---------- Reihenfolge ----------
@@ -229,14 +260,15 @@ def baue(name, werk, daten, probe, pruefen):
     for x0, y0, x1, y1 in A.get('betretbar', []): geht[y0:y1 + 1, x0:x1 + 1] = True      # Felder, die erst durch ein Rätsel oder einen Sprung betreten werden
 
     # ---- Vorlage des Zeichners, dazu unsere Änderungen ----
-    Art = Archiv if name == 'archiv' else ART[LAND[name]]; K = Art.vorlage(werk, name); K.update(A.get('vorlage', {})); K['leute'] = sorted(figuren)
+    Art = Archiv if name == 'archiv' else ART[LAND[name]]; K = Art.vorlage(werk, name); K.setdefault('gross', []); K.update(A.get('vorlage', {})); K['leute'] = sorted(figuren)
     listen = [K['spuren'], K['gross']] if isinstance(K['spuren'], list) else [*K['spuren']['haus'].values(), K['spuren']['frei'], K['spuren'].setdefault('wolken', []), K['gross']]
+    if 'pflanzen' in K: listen.append(K['pflanzen'])
     def finde(n, x, y):
         for L in listen:
             for e in L:
                 if e[0] == n and abs(e[1] - x) < .06 and abs(e[2] - y) < .06: return L, e
         raise SystemExit('%s: %s bei %s,%s steht nicht in der Vorlage' % (name, n, x, y))
-    for n, x, y, a, b in A.get('ruecken', []): e = finde(n, x, y)[1]; e[1], e[2] = a, b
+    for n, x, y, a, b, *f in A.get('ruecken', []): e = finde(n, x, y)[1]; e[1:3] = a, b; e += f
     for n, x, y in A.get('weg', []): L, e = finde(n, x, y); L.remove(e)
     K['gross'] += [list(e) for e in A.get('dazu', [])]
     zahl = np.random.RandomState(5)
@@ -259,15 +291,15 @@ def baue(name, werk, daten, probe, pruefen):
         def verdeckt(Y, b, X, T, n):
             """Steht das Teil vor einem Feld aus LICHTEN und nimmt dort mehr als ein Zwölftel der Sicht?"""
             for x, y in A.get('lichten', []):
-                if rang(Y) <= y * 32 + 1 or n in NAGELFEST or n in haeuser: continue
+                if rang(Y) <= y * 32 + 1 or n in NAGELFEST or Ortsding(n) or n in haeuser: continue
                 l, o = x * 32 - 4 - X, y * 32 - 22 - T; q = np.array(b)[max(0, o):max(0, o + 54), max(0, l):max(0, l + 40), 3]
                 if (q > 127).sum() > 40 * 54 / 12: print('  gelichtet vor %d,%d: %s bei %.2f,%.2f' % (x, y, n, (X + b.width / 2) / 32, (T + b.height) / 32)); return True
         for Y, b, X, T, n in E.g['D']:
             if verdeckt(Y, b, X, T, n): continue
             i, j = int(X + b.width / 2) // 32, int(Y) // 32
             if name in ROLLT and n == 'fels3' and Y % 32 == 30 and 0 <= i < w and 0 <= j < h and z[j][i] == '^' and abs(X + b.width / 2 - i * 32 - 16) < 2: beweglich.append([Y, b, X, T, n, False, {'wenn': '@fels', 'fx': i, 'fy': j}]); continue
-            flach = Y < 0 or (n in FLACH and Y < H * 1.5) or b.height < FLACH_BIS.get(n, 18)
-            if not flach and n not in regel and n not in TORBOGEN:
+            flach = Y < 0 or ('|halme' in n and 0 <= i < w and 0 <= j < h and geht[j, i]) or (n in FLACH and Y < H * 1.5) or b.height < FLACH_BIS.get(n, 18)
+            if not flach and n not in regel and n not in TORBOGEN and not Ortsding(n):
                 wo = lambda X, T: [f for f in fuss(Y, b, X, T) if geht[f[1], f[0]] and z[f[1]][f[0]] not in 'LD']
                 F = wo(X, T)
                 if F and n not in NAGELFEST and n not in haeuser:
@@ -320,13 +352,14 @@ def baue(name, werk, daten, probe, pruefen):
         beweglich.append([round(o['y'] * 32) + o.get('unter', 0), b, int(o['x'] * 32 - b.width / 2), int(o['y'] * 32 - b.height), o['bild'], False, o])
 
     # ---- Vor wem steht was ----
-    raenge = np.array([rang(d[0]) for d in feste] + [-1e6]); tiefe = E.wendel(raenge[wem], True); wem_w = E.wendel(wem, True)
+    hoehe = lambda d: d[0] - 2 if Ortsding(d[4]) else rang(d[0])
+    raenge = np.array([hoehe(d) for d in feste] + [-1e6]); tiefe = E.wendel(raenge[wem], True); wem_w = E.wendel(wem, True)
 
     # ---- Bewegliches: eigenes Bild, mit dem Licht seiner Stelle ----
     bilder, B = {}, {'dinge': [], 'stanzen': [], 'licht': []}
     def gefaerbt(b, X, T):
         a = np.array(b).astype(float); hh, ww = a.shape[:2]; yy, xx = np.clip(np.arange(hh) + T, 0, H - 1), np.clip(np.arange(ww) + X, 0, W - 1); a[..., :3] = (a[..., :3] * faktor[np.ix_(yy, xx)] + zugabe[np.ix_(yy, xx)]).clip(0, 255); return a.astype(np.uint8)
-    leucht = lambda n, b: [l for l in LICHT.get(n, [])] if n in LICHT else []
+    leucht = lambda n, b=None: LICHT.get(n) or A.get('licht', {}).get(n.split('/')[-1] if Ortsding(n) else '', [])
     def einzeln(b, X, T, n, o):
         """Ein bewegliches Bild in den Bogen: Tagbild, dazu das leuchtende und die Lichter."""
         rund = leucht(n, b); roh = np.array(b)
@@ -343,7 +376,7 @@ def baue(name, werk, daten, probe, pruefen):
             kg = 'g' + key; bilder[kg] = Image.fromarray(g); e['g'] = kg; e['l'] = [[x, y, r, art] for x, y, r, hh, art in rund]
         return e
     for Y, b, X, T, n, _, *o in beweglich:
-        o = {**regel.get(n, {}), **(o[0] if o else {})}; o.pop('spiegel', 0); B['dinge'].append({**einzeln(b, X, T, n, o), 'x': X, 't': T, 'y': rang(Y)})
+        o = {**regel.get(n, {}), **(o[0] if o else {})}; o.pop('spiegel', 0); B['dinge'].append({**einzeln(b, X, T, n, o), 'x': X, 't': T, 'y': hoehe((Y, b, X, T, n))})
     # Aufgabendinge aus k.extras: Der Ort steht im Spiel, hier kommen nur die Bilder dazu. Mehrere Fassungen: Es gilt die erste, deren Bedingung stimmt
     extras = {}
     for n, liste in A.get('extras', {}).items():
@@ -363,7 +396,7 @@ def baue(name, werk, daten, probe, pruefen):
     for e in k['items'] + k['briefe']: steht(e['x'] * 32 - 6, e['y'] * 32 - 10, e['x'] * 32 + 38, e['y'] * 32 + 34, e['y'] * 32 + 1)
     for e in k['extras']:
         if extras.get(e['bild'], 1): steht(e['x'] * 32 - 40, e['y'] * 32 - 70, e['x'] * 32 + 72, e['y'] * 32 + 34, e['y'] * 32 + (e.get('vor') or 30))
-    for Y, b, X, T, n, *_ in beweglich: steht(X - 10, T - 6, X + b.width + 10, T + b.height + 4, rang(Y))
+    for Y, b, X, T, n, *_ in beweglich: steht(X - 10, T - 6, X + b.width + 10, T + b.height + 4, hoehe((Y, b, X, T, n)))
     noetig = tiefe > hinten; vor = np.zeros((H, W), bool)
     for rg in np.unique(tiefe[noetig]):
         m = noetig & (tiefe == rg); lab, zahl = nd.label(nd.binary_dilation(m, iterations=5))
@@ -375,7 +408,7 @@ def baue(name, werk, daten, probe, pruefen):
 
     # ---- Nacht: Scheiben der festen Dinge, nur was wirklich zu sehen ist ----
     for n_, (Y, b, X, T, n, _) in enumerate(feste):
-        for x, y, r, hh, art in LICHT.get(n, []):
+        for x, y, r, hh, art in leucht(n):
             cx, cy = X + x, T + y; l, o, re_, u = max(0, cx - r - 1), max(0, cy - hh - 1), min(W, cx + r + 2), min(H, cy + hh + 2)
             if l >= re_ or o >= u: continue
             yy, xx = np.mgrid[o:u, l:re_]; m = (((xx - cx) / (r + .5)) ** 2 + ((yy - cy) / (hh + .5)) ** 2 <= (1.3 if not art else 1.05)) if min(r, hh) > 3 else np.ones(xx.shape, bool)
@@ -383,10 +416,10 @@ def baue(name, werk, daten, probe, pruefen):
             if (g[..., 3] > 0).sum() < 5: continue
             key = 'l%d' % len(B['licht']); bilder[key] = Image.fromarray(g); B['licht'].append([key, l, o, rang(Y), [cx, cy, r, art]])
 
-    rauch = [[X + RAUCH[n][0], T + RAUCH[n][1]] for Y, b, X, T, n, _ in feste if n in RAUCH]
+    rauch = [[X + RAUCH[n][0], T + RAUCH[n][1]] for Y, b, X, T, n, _ in feste if n in RAUCH] + A.get('rauch', [])
 
     # ---- Hohes Gras, in dem die Figur steht ----
-    hoch, hx, ht = next(((b, X, T) for _, b, X, T, n, _ in feste if n in ('hoch', 'a_papier', 'p_gras')), (None, 0, 0))
+    hoch, hx, ht = next(((b, X, T) for _, b, X, T, n, _ in feste if n in ('hoch', 'a_papier', 'p_gras', A.get('hoch'))), (None, 0, 0))
     if hoch is not None:
         t = Image.new('RGBA', (38, 38))
         for a, b in ((-9, -12), (8, -6), (-4, 2)): t.alpha_composite(hoch, (max(0, int(19 + a - hoch.width / 2)), max(0, 33 + b - hoch.height))) if 33 + b - hoch.height >= 0 and int(19 + a - hoch.width / 2) >= 0 else t.alpha_composite(hoch, (max(0, int(19 + a - hoch.width / 2)), 0), (max(0, -int(19 + a - hoch.width / 2)), max(0, hoch.height - 33 - b)))

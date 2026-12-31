@@ -26,6 +26,7 @@ ABSICHT = {
     'sg_tor 4,3': 'hinter dem Tresen steht Schlich auf genau diesem Feld, wer drückt, spricht mit ihm. Der Tresen davor ist ganz zu sehen',
     'knochental 7,5': 'liegt frei hinter dem Backenzahn, der Schädel darüber dunkelt es nur ab',
     'grosswinden 12,16': 'gehört zu den Bienenkörben ein Feld darüber', 'grosswinden 15,16': 'gehört zu den Bienenkörben ein Feld darüber', 'grosswinden 29,33': 'gehört zum Krugstand, der bis zum Schirm frei steht', 'grosswinden 7,40': SELBST,
+    'scheuchenfeld 17,16': 'Vogt, die Scheuche, bewacht die Tür und springt zur Seite, sobald alle Hähne zeigen',
     'tausendtor 23,6': 'das Haus sieht man, nur seine Tür liegt hinter dem Torbogen',
     # an der Rückseite einer Häuserzeile: gemeint sind die Dächer, vor denen man steht
     **{'grosswinden %d,41' % x: 'Eine niedrige Hecke. Dahinter Dächer.' for x in (8, 11, 27, 29)}, **{'tausendtor %d,41' % x: 'Das ist die Rückseite.' for x in range(5, 50)},
@@ -61,7 +62,7 @@ window.SICHT = (() => {
     if (!lauf) for (const id in KARTEN) for (const f of KARTEN[id].figuren || []) if (f.nurAb) SP.flags[f.nurAb] = SP.flags[f.nurAb] || 0;
   }
   function dingeAuf(k, lauf) {                         // alles, was man auf dieser Karte ansprechen, aufheben oder betreten kann
-    const L = [], T = kartenTeile(k).dinge, nah = (x, y) => T.filter(o => !o.baum && o.b && o.b.width <= 200 && Math.abs(o.x + o.b.width / 2 - (x * K2 + 16)) <= 12 && Math.abs(o.t + o.b.height - (y + 1) * K2) <= 14 && !(o.b.width < 34 && o.y < y * K2));
+    const L = [], T = kartenTeile(k).dinge, nah = (x, y) => T.filter(o => !o.baum && !o.stanze && o.b && o.b.width <= 200 && Math.abs(o.x + o.b.width / 2 - (x * K2 + 16)) <= 12 && Math.abs(o.t + o.b.height - (y + 1) * K2) <= 14 && !(o.b.width < 34 && o.y < y * K2));
     W.fig.forEach((f, i) => L.push({ art: 'Figur', name: f.name || (f.kampf && f.kampf.name) || f.id, x: f.x, y: f.y, fig: i, id: 'f' + f.id }));
     let n = -1; for (const d of W.dinge || []) { const b = d.male ? d.male(d) : d.bild; if (!b) continue; n++; if (d.flach || d.ubBlase || b.width > 220) continue;      /* die Luftblase um die Leute spricht niemand an */ L.push({ art: 'Ding', name: Object.keys(d).filter(q => !['x', 'y', 'px', 'py', 'hoch', 'tief', 'male', 'bild'].includes(q)).join(' '), x: Math.round(d.px / TS), y: Math.round(d.py / TS), ding: n, id: 'w' + n }); }
     const stelle = (art, name, x, y) => { const id = x + ',' + y; if (L.some(o => o.id === id)) return; L.push({ art, name, x, y, teile: nah(x, y), id }); };
@@ -94,7 +95,7 @@ window.SICHT = (() => {
       const liste = () => { const t = kartenTeile(k); return t.dinge.map(o => [o.x, o.t, o.y].map(Math.round).join()).concat((t.kaesten || []).map(q => 'Haus ' + [q.l, q.t, q.r, q.b].map(Math.round).join())).sort(); };
       k.teile = null; k.neu = false; const a = liste(); k.neu = true; const b = liste(), A = new Set(a), B = new Set(b); return a.filter(q => !B.has(q)).length + b.filter(q => !A.has(q)).length + Math.abs(a.length - b.length); },
     async karte(id, lauf, grenze, bilder, schon) {
-      stand(lauf); const k = KARTEN[id], T = (k.tore || [])[0], [x, y] = T ? sichererStart(k) : [1, 1]; ladeKarte(id, x, y, 0); W.wesen = []; for (const f of W.fig) f.ruf = 0; mal(); const aus = [], alle = () => { for (const o of dingeAuf(k, lauf)) { const m = id + ' ' + o.id + neu; if (schon[m]) continue; schon[m] = 1; const a = o.art === 'Doppelt' ? { von: [o.x, o.y], anteil: {}, min: 0, gemalt: 1, kasten: [0, 0, 9, 9] } : miss(o, k), e = { karte: id, art: o.art, name: o.name + neu, x: o.x, y: o.y, von: a.von, anteil: a.anteil, min: a.min, gemalt: a.gemalt || 0, voll: a.voll || 0, lauf }; if (bilder && a.min < grenze) e.bild = bild(o, k, a); aus.push(e); } }; let neu = ''; alle(); if (SICHT.umbau(k)) { neu = ' (nach dem Umbau)'; SICHT.geaendert.push(id); alle(); }
+      stand(lauf); const k = KARTEN[id], T = (k.tore || [])[0], [x, y] = T ? sichererStart(k) : [1, 1]; ladeKarte(id, x, y, 0); W.lid = 0; W.wesen = []; for (const f of W.fig) f.ruf = 0; mal(); const aus = [], alle = () => { for (const o of dingeAuf(k, lauf)) { const m = id + ' ' + o.id + neu; if (schon[m]) continue; schon[m] = 1; const a = o.art === 'Doppelt' ? { von: [o.x, o.y], anteil: {}, min: 0, gemalt: 1, kasten: [0, 0, 9, 9] } : miss(o, k), e = { karte: id, art: o.art, name: o.name + neu, x: o.x, y: o.y, von: a.von, anteil: a.anteil, min: a.min, gemalt: a.gemalt || 0, voll: a.voll || 0, lauf }; if (bilder && a.min < grenze) e.bild = bild(o, k, a); aus.push(e); } }; let neu = ''; alle(); if (SICHT.umbau(k)) { neu = ' (nach dem Umbau)'; SICHT.geaendert.push(id); alle(); }
       return aus; } };
   function sichererStart(k) { for (let y = 0; y < k.h; y++) for (let x = 0; x < k.w; x++) if (!FEST.includes(k.z[y][x]) && k.z[y][x] !== 'L' && !(k.tore || []).some(t => t[0] === x && t[1] === y)) return [x, y]; return [1, 1]; }
 })(); SICHT.fertig(); 0;
