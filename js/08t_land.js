@@ -44,7 +44,7 @@ LANDBILD.bereit = () => Promise.all(Object.values(LANDBILD.laender).map(LANDBILD
 // Die Bögen werden einmal in kleine Leinwände zerlegt, danach braucht sie niemand mehr. Darf der Browser sie nicht lesen (Datei ohne Webseite), gilt das als nicht geladen
 function zerlegen(L, teile, boden) {
   const T = L.bild = {}, K = L.kachel = {};
-  for (const n in L.teile) { const [x, y, w, h, licht] = L.teile[n], [c, X] = neu(w, h); X.drawImage(teile, x, y, w, h, 0, 0, w, h); c.licht = L.licht[n] || licht || []; T[n] = c; }
+  for (const n in L.teile) { const [x, y, w, h, licht] = L.teile[n], [c, X] = neu(w, h); X.drawImage(teile, x, y, w, h, 0, 0, w, h); c.licht = L.licht[n] || licht || []; T[n] = fertig(c); }
   for (const n in L.boden) { const [x, y, w, h] = L.boden[n], [c, X] = neu(w, h); X.drawImage(boden, x, y, w, h, 0, 0, w, h); K[n] = { w, h, c, d: lesen(c).data }; }
   for (const n of Object.keys(T)) if (T[n].licht.length) nachtBild(T[n]);
   const haeuser = new Set(Object.values(L.haus).flatMap(o => Object.values(o))); for (const n of haeuser) fussSchatten(T[n]);
@@ -84,6 +84,8 @@ let MALT = null;                                      // die Landschaft, für di
 { const alt = kronenStueck; kronenStueck = function (b, h) { if (!MALT) return alt(b, h); return b.kronenrand || (b.kronenrand = (() => { const hoch = Math.min(h, 44), [c, X] = neu(b.width, hoch); X.drawImage(b, 0, 0); X.globalCompositeOperation = 'destination-in'; X.beginPath(); X.ellipse(b.width / 2, 0, b.width * 0.56, hoch, 0, 0, 7); X.fill(); return c; })()); }; }
 
 // Länder mit eigener Baumzeichnung (LAND, BIO) nehmen ihr Bild nicht aus BAUM. Dort wird nur das Bild getauscht, Fußpunkt und Verschiebung für die freie Sicht bleiben
+// Wo eine Karte bis zum Rand aus Meer besteht, geht das Meer weiter: Dort ragt kein Wald von außen herein
+{ const alt = amAusgang; amAusgang = function (k, x, y) { return alt(k, x, y) || ((x < 0 || y < 0 || x >= k.w || y >= k.h) && !!gemalt(k) && kachelAussen(k, x, y) === '~'); }; }
 { const alt = baumDing; baumDing = function (x, y, tiefe) { const o = alt(x, y, tiefe); if (!MALT || !o || !o.b) return o; const b = BAUM[Math.min(2, tiefe)][baumNr(x, y)]; return o.b === b ? o : Object.assign({}, o, { b, x: o.x + ((o.b.width - b.width) >> 1), t: o.t + o.b.height - b.height }); }; }
 
 // ---------- Busch, kleine Dinge, hohes Gras, Riesenwurzel ----------
@@ -112,12 +114,18 @@ LANDBILD.haeuser = (k, L) => {
 };
 LANDBILD.wurzel = (k, L) => { if (!L.riese) return null; let x0 = 99, x1 = -1, y1 = -1; for (let y = 0; y < k.h; y++) for (let x = 0; x < k.w; x++) if (k.z[y][x] === 'O') { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y1 = y; } if (x1 < 0) return null; const b = L.bild[L.riese], spalte = (L.riesentuer || {})[k.id], m = spalte === undefined ? (x0 + x1 + 1) * 16 : spalte * K2 + 16, u = (y1 + 1) * K2 + 4; return { b, tuer: m, x: m - (L.tuer[L.riese] || b.width >> 1), unten: u, t: u - b.height, riese: true }; };
 let HAUSREIHE = null;                                 // beim Zusammensetzen einer Karte: die Häuser, die hausBild gleich der Reihe nach fragt
-{ const alt = hausBild; hausBild = function (...a) { const h = HAUSREIHE && HAUSREIHE.shift(); return h && h.b ? { c: h.b, fenster: [], licht: [] } : alt(...a); }; }
+{ const alt = hausBild; hausBild = function (...a) { const h = HAUSREIHE && HAUSREIHE.shift(); return h && h.b ? { c: h.b, licht: [] } : alt(...a); }; }      // ohne fenster: Küste und Moor tauschen sonst das Haus wieder aus
+
+// ---------- Küste und Moor ----------
+// Dort färbt das Spiel fertige Bilder nachträglich um (js/08_gebiete.js, js/08d_biotop_bild.js). Gemalte Bilder behalten ihre Farben
+const FERTIG = new WeakSet(), fertig = LANDBILD.fertig = (c) => { FERTIG.add(c); return c; };
+{ const alt = umfaerben; umfaerben = function (c, ...r) { return FERTIG.has(c) ? c : alt(c, ...r); }; }
+{ const alt = bioBoden; bioBoden = function (c, k) { return FERTIG.has(c) ? c : alt(c, k); }; }
 
 // ---------- Eine Karte zusammensetzen ----------
 // Die alte Kette bleibt, wie sie ist: Sie fragt baumDing, busch, zubehoer, hausBild und bodenBild und bekommt hier andere Bilder. Der alte Boden wird gar nicht erst gemalt
 let BAUT = null;
-{ const alt = bodenBild; bodenBild = function (k) { return BAUT && BAUT.k === k ? LANDBILD.boden(k, BAUT.L, BAUT.haeuser) : alt(k); }; }
+{ const alt = bodenBild; bodenBild = function (k) { return BAUT && BAUT.k === k ? LANDBILD.boden(k, BAUT.L, BAUT.haeuser).map(fertig) : alt(k); }; }
 { const alt = kartenTeile; kartenTeile = function (k) {
   const M = landVon(k); if (!M || (k.teile && !k.neu)) return alt(k);
   if (k.gemalt === undefined) k.gemalt = M.zustand === 'da';

@@ -59,6 +59,7 @@ function abstand(G, gruppe) {
 const WEGRAND = [1, 0.6, 0.7, 0.78, 0.86, 0.91, 0.95], GRASRAND = [1, 0.8, 0.86, 1.05, 1.08, 1.05];
 function bodenFarben(G, L) {
   const { B, H, art, dunkel } = G, N = B * H, zW = G.zW = abstand(G, [0, 1, 2, 0, 2]), nass = art.includes(WASSER), zN = G.zN = nass ? abstand(G, [0, 1, 1, 2, 1]) : null;
+  const [SR, SG, SB] = L.schatten || [0.95, 0.72, 0.62];      // was der Schatten unter Bäumen von Rot, Grün und Blau wegnimmt
   const s1 = LANDBILD.saat() % 192, s2 = (LANDBILD.saat() >> 8) % 192, K = L.kachel, A = K[L.gras], A2 = K[L.gras2], E = K[L.weg], S = K[L.platz], [c, X] = neu(B, H), im = X.createImageData(B, H), d = im.data;
   for (let y = 0, p = 0, i = 0; y < H; y++) {
     const zA = ((y + s2) % A.h) * A.w, zA2 = ((y + s2) % A2.h) * A2.w, zE = ((y + s2) % E.h) * E.w, zS = ((y + s2) % S.h) * S.w;
@@ -72,15 +73,20 @@ function bodenFarben(G, L) {
       if (zN && zN[p] < 18 && a !== PLATZ) {          // Ufer: dunkler feuchter Saum, dann ein Streifen Erde, dann saftiges Gras
         const z = zN[p], breit = 4 + fleck(x * 2, y * 2 + 60) * 7; if (z < breit) { const q = (zE + (x + s1) % E.w) * 4, n = z < 3 ? 0.62 : 0.94; r = E.d[q] * 0.92; g = E.d[q + 1] * 1.02; b = E.d[q + 2] * 0.98; v = n; } else v *= 0.8 + 0.2 * Math.min(1, (z - breit) / 9);
       }
-      if (dunkel[p]) { const s = dunkel[p] / 255; r *= 1 - s * 0.95; g *= 1 - s * 0.72; b *= 1 - s * 0.62; }
+      if (dunkel[p]) { const s = dunkel[p] / 255; r *= 1 - s * SR; g *= 1 - s * SG; b *= 1 - s * SB; }
       d[i] = r * v; d[i + 1] = g * v; d[i + 2] = b * v; d[i + 3] = 255;
     }
   }
   if (!nass) { X.putImageData(im, 0, 0); return [c]; }
-  const bilder = []; for (let ph = 0; ph < 3; ph++) { wasser(G, d, ph); const [n, Y] = ph ? neu(B, H) : [c, X]; Y.putImageData(im, 0, 0); bilder.push(n); } return bilder;
+  const bilder = []; for (let ph = 0; ph < 3; ph++) { wasser(G, d, ph, L.wasser && wasserTon(L)); const [n, Y] = ph ? neu(B, H) : [c, X]; Y.putImageData(im, 0, 0); bilder.push(n); } return bilder;
 }
 // Wasser wie bisher: Schaum oben am Ufer, Schatten unten, wandernde Lichter. Dazu wird es zur Mitte hin weich tiefer
-function wasser(G, d, ph) {
+// Landschaften mit eigenem Wasser nennen fünf Farben von tief bis Schaum. Sie treten an die Stelle der alten Töne
+function wasserTon(L) {
+  if (L.wasserTon) return L.wasserTon; const [tief, dunkel, mitte, hell, schaum] = L.wasser.map(farbe3), zwischen = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
+  return L.wasserTon = new Map([[TON.wasserTief, tief], [TON.wasser[2], zwischen(tief, dunkel, 0.7)], [TON.wasser[1], dunkel], [TON.wasser[0], mitte], [TON.wasser[3], hell], [TON.welle, zwischen(hell, schaum, 0.5)], [TON.schaum, schaum]]);
+}
+function wasser(G, d, ph, eigen) {
   const { B, H, art, zN } = G, weit = (p, s, n, grenze) => { for (let i = 1; i <= n; i++) { p += s; if (i > grenze) return 99; if (art[p] !== WASSER) return i - 1; } return 99; };
   for (let y = 0, p = 0; y < H; y++) for (let x = 0; x < B; x++, p++) {
     if (art[p] !== WASSER) continue; const z = zN[p]; let c = wasserFarbe(x, y, ph, z < 4 ? 1 : z > 14 ? 2 : 0), v = 1.14 - 0.2 * glatt((z - 6 + fleck(x, y) * 12) / 24) + (fleck(x * 2 + ph * 5, y * 4) - 0.5) * 0.2;
@@ -89,6 +95,7 @@ function wasser(G, d, ph) {
       if (o < 10) c = o < 2 + w ? TON.schaum : o < 6 ? TON.wasser[3] : z < 4 ? c : TON.wasser[0];
       if (l < 6 && o > 1) c = l < 2 ? TON.schaum : TON.wasser[3]; if (r < 6) c = r < 2 ? TON.wasserTief : TON.wasser[0]; if (u < 8) c = u < 2 ? TON.wasserTief : u < 5 ? TON.wasser[2] : TON.wasser[0];
     }
+    if (eigen) c = eigen.get(c) || c;
     const i = p * 4; d[i] = c[0] * v; d[i + 1] = c[1] * v; d[i + 2] = c[2] * v; d[i + 3] = 255;
   }
 }
@@ -164,18 +171,18 @@ LANDBILD.boden = (k, L, haeuser) => {
 
 // ---------- Kampfplatz: dichter Dschungel statt der hellen Wiese, Podeste und Anhöhe stehen, wo sie immer standen ----------
 LANDBILD.kampf = (L, nacht, alt) => {
-  const B = 480, H = 232, [c, X] = neu(B, H), arten = L.baum, wiese = X.createPattern(L.kachel[L.gras].c, 'repeat'), erde = X.createPattern(L.kachel[L.gras2].c, 'repeat'), z = (i, s) => zahl(i, 7, s);
-  X.drawImage(alt, 0, 0, B, 92, 0, 0, B, 92); const dunst = X.createLinearGradient(0, 30, 0, 160); dunst.addColorStop(0, 'rgba(120,190,150,0)'); dunst.addColorStop(1, 'rgba(60,140,96,0.95)'); X.fillStyle = dunst; X.fillRect(0, 0, B, 160);
+  const B = 480, H = 232, [c, X] = neu(B, H), arten = L.baum, wiese = X.createPattern(L.kachel[L.gras].c, 'repeat'), erde = X.createPattern(L.kachel[L.gras2].c, 'repeat'), z = (i, s) => zahl(i, 7, s), F = Object.assign({ fern: '120,190,150', dunst: '60,140,96', schleier: '150,214,180', nah: '70,150,104', tief: '16,48,30', glanz: '216,255,150', wiese: '120,200,90', grund: '10,50,30', fuss: '12,44,26' }, L.kampf), rgba = (n, a) => 'rgba(' + F[n] + ',' + a + ')';
+  X.drawImage(alt, 0, 0, B, 92, 0, 0, B, 92); const dunst = X.createLinearGradient(0, 30, 0, 160); dunst.addColorStop(0, rgba('fern', 0)); dunst.addColorStop(1, rgba('dunst', 0.95)); X.fillStyle = dunst; X.fillRect(0, 0, B, 160);
   const reihe = (n, schritt, unten, g, s) => { for (let i = 0; i < n; i++) { const b = L.bild[arten[Math.floor(z(i, s) * arten.length)] + g]; stempel(X, b, i * schritt - 10 + z(i, s + 1) * 14, unten + Math.round(z(i, s + 2) * 8), z(i, s + 3) < 0.5); } };
-  reihe(14, 38, 128, '_g', 11); X.fillStyle = 'rgba(150,214,180,0.42)'; X.fillRect(0, 30, B, 110); reihe(15, 35, 152, '_g', 21); X.fillStyle = 'rgba(70,150,104,0.2)'; X.fillRect(0, 40, B, 122); X.fillStyle = 'rgba(16,48,30,0.5)'; X.fillRect(0, 138, B, 24);
-  const flaeche = (pfad, muster, y0, y1) => { X.save(); X.beginPath(); pfad(); X.clip(); X.fillStyle = muster; X.fillRect(0, 0, B, H); const g = X.createLinearGradient(0, y0, 0, y1); g.addColorStop(0, 'rgba(216,255,150,0.26)'); g.addColorStop(0.35, 'rgba(120,200,90,0)'); g.addColorStop(1, 'rgba(10,50,30,0.34)'); X.fillStyle = g; X.fillRect(0, 0, B, H); X.restore(); };
+  reihe(14, 38, 128, '_g', 11); X.fillStyle = rgba('schleier', 0.42); X.fillRect(0, 30, B, 110); reihe(15, 35, 152, '_g', 21); X.fillStyle = rgba('nah', 0.2); X.fillRect(0, 40, B, 122); X.fillStyle = rgba('tief', 0.5); X.fillRect(0, 138, B, 24);
+  const flaeche = (pfad, muster, y0, y1) => { X.save(); X.beginPath(); pfad(); X.clip(); X.fillStyle = muster; X.fillRect(0, 0, B, H); const g = X.createLinearGradient(0, y0, 0, y1); g.addColorStop(0, rgba('glanz', 0.26)); g.addColorStop(0.35, rgba('wiese', 0)); g.addColorStop(1, rgba('grund', 0.34)); X.fillStyle = g; X.fillRect(0, 0, B, H); X.restore(); };
   const huegel = (x) => { const w = glatt((x - 196) / 120); return Math.round(160 - w * 54 + Math.sin(x / 23) * 1.8 + Math.sin(x / 9) * 0.8 + Math.max(0, x - 420) * 0.12); };
   flaeche(() => X.rect(0, 156, B, H - 156), wiese, 156, 232); flaeche(() => { X.moveTo(196, 176); for (let x = 196; x <= B; x += 2) X.lineTo(x, huegel(x)); X.lineTo(B, 176); X.quadraticCurveTo(330, 188, 196, 176); }, wiese, 104, 186);
   const halm = (x, y, i) => stempel(X, L.bild[L.halme[i % L.halme.length]], x, Math.round(y), i % 2);
   for (let i = 0; i < 26; i++) { const x = i * 19 + z(i, 31) * 8; halm(x, (x < 196 ? 160 : huegel(x) + 3) + z(i, 32) * 3, i); }
   for (const [x, y, rx, ry] of [[356, 126, 92, 18], [120, 230, 116, 24]]) {      // die beiden Podeste: ein Fleck Klee, unten im Schatten, ringsum Halme
     const oval = (dy, f) => () => { for (let i = 0; i <= 60; i++) { const w = i / 60 * 6.2832, r = f * (1 + Math.sin(w * 7 + x) * 0.03); X[i ? 'lineTo' : 'moveTo'](x + Math.cos(w) * rx * r, y + dy + Math.sin(w) * ry * r); } };
-    X.fillStyle = 'rgba(12,44,26,0.45)'; X.beginPath(); oval(5, 0.98)(); X.fill(); flaeche(oval(0, 0.95), erde, y - ry, y + ry * 1.6);
+    X.fillStyle = rgba('fuss', 0.45); X.beginPath(); oval(5, 0.98)(); X.fill(); flaeche(oval(0, 0.95), erde, y - ry, y + ry * 1.6);
     for (let i = 0; i < 18; i++) { const w = i / 18 * 6.2832; if (Math.sin(w) < 0.2) halm(x + Math.cos(w) * rx * 0.96, y + Math.sin(w) * ry * 0.95 + 5, i); }
   }
   if (nacht) { X.fillStyle = 'rgba(18,22,78,0.5)'; X.fillRect(0, 0, B, H); }
