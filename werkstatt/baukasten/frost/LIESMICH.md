@@ -25,4 +25,4 @@ Der Besitzer fand, dass die Haeuser neben der neuen Landschaft gar nicht anders 
 * `../haus_neu.py ORDNER [namen]` baut die Spielbilder: Zeichnung vom neuen Bild, Farbflaechen vom alten Haus.
 * `karte.py` nimmt zuerst `haeuser/`, sonst `stadt/`. Schatten, Boden und nicht neu gemalte Teile kommen weiter aus `stadt/`.
 * In Hohenfrost bleiben Boden, Eis und Badebecken aus dem alten Bild. Die Badenden haben eigene neue Bilder (193, 196, 200, Ente 205).
-* Probe Frosthaeuser: die Teile 95, 96, 107 und 145 in Hohenfrost haben neue Waende aus Eis, Schnee, Staemmen und Filz (`f_` in `wahl.json`, Farbe hier vom neuen Bild). Gleiche Groesse, gleiche Tueren. Der Rest folgt, wenn der Besitzer Ja sagt.
+* Probe eigene Hausformen: die Kulissenzeilen 95, 96, 107 und 145 in Hohenfrost bestehen jetzt aus eigenen Formen (Eisbaer, Eiskristall, Schiffsrumpf, Filzzelt, Tasse, Zapfen, Schneebaelle, Schneekugel, Tanne, Schneewirbel, Fellmuetze, Eistor). `haeuser/zeilen.json` sagt was wo steht, `zeile.py [id]` baut die Bilder. Bildgroesse und Durchgang bleiben. Der Rest folgt, wenn der Besitzer Ja sagt.

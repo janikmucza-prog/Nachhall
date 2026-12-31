@@ -874,6 +874,22 @@
    ],
    "vor": "Rebuild these houses as houses of an arctic ice town, detailed pixel art of a video game, thin dark outline, rich visible texture, light from the upper left, soft shadows on the right. Keep the same silhouette, the same number of houses, the same roofs with thick snow, and the same position and size of every door and every window. But change all walls to new materials: ",
    "nach": " Rounded soft shapes, snow drifts lean against the foot of the walls, long icicles hang from the roof edges, all windows glow warm golden with frosted ice frames. No red brick, no plain plaster. The snow on the roofs is plain smooth white with pale blue shadow, without any pattern. Plain flat solid bright magenta background, no ground, no shadow, no text, no letters."
+  },
+  "form": {
+   "vorlage": [
+    "stil_a",
+    "stil_b"
+   ],
+   "vor": "The two pictures only show the art style of a video game: detailed pixel art, thin dark outline, rich texture, light from the upper left, straight front view, round golden glowing windows, small arched wooden doors. Do not copy their shapes. In this art style draw one completely different building of an arctic ice town with its own unusual rounded shape: ",
+   "nach": " Exactly one small arched wooden door at the bottom, clearly visible. Snow lies on top and little snow heaps at the foot. The bottom edge is one straight horizontal line. Straight front view, no perspective. Only this one building, whole building in frame with a margin. Plain flat solid bright magenta background, no ground, no shadow, no people, no face, no text, no letters."
+  },
+  "tor": {
+   "vorlage": [
+    "stil_a",
+    "stil_b"
+   ],
+   "vor": "The two pictures only show the art style of a video game: detailed pixel art, thin dark outline, rich texture, light from the upper left, straight front view, round golden glowing windows, small arched wooden doors. Do not copy their shapes. In this art style draw one free standing gate of an arctic ice town: ",
+   "nach": " There is no door and no window, the opening is completely empty and shows only the bright magenta background. The bottom edge is one straight horizontal line. Straight front view, no perspective, whole gate in frame with a margin. Plain flat solid bright magenta background, no ground, no shadow, no people, no text, no letters."
   }
  },
  "stuecke": {
@@ -2376,6 +2392,162 @@
     157
    ],
    "text": "the left pointed house has walls of upright pale birch trunks with fur between them, the right house has walls of lilac blue ice blocks."
+  },
+  "x_baer": {
+   "art": "form",
+   "malen": [
+    960,
+    768
+   ],
+   "ziel": [
+    150,
+    120
+   ],
+   "text": "a house shaped like a big sleeping polar bear made of packed snow: a round white back as the roof, the resting head with two round ears and closed eyes at the left, the door in its belly, two glowing round windows in its side, a small chimney on its back. Wide building, wider than tall."
+  },
+  "x_kristall": {
+   "art": "form",
+   "malen": [
+    640,
+    960
+   ],
+   "ziel": [
+    112,
+    165
+   ],
+   "text": "a tower house grown from a cluster of thick rounded light blue ice crystals of different height, glowing warm from inside, the door in the biggest crystal in the middle, two round windows. Taller than wide."
+  },
+  "x_boot": {
+   "art": "form",
+   "malen": [
+    896,
+    960
+   ],
+   "ziel": [
+    136,
+    150
+   ],
+   "text": "a house whose roof is an old wooden ship hull turned upside down, keel on top, dark tarred planks, thick snow on it, below a low wall of packed snow blocks, a small anchor and a round porthole window in the hull."
+  },
+  "x_becher": {
+   "art": "form",
+   "malen": [
+    704,
+    960
+   ],
+   "ziel": [
+    118,
+    160
+   ],
+   "text": "a house shaped like a giant blue enamel mug with white dots, white foam and three marshmallows heaped on the top like a roof, the mug handle on the right side, steam chimney, one round window above the door."
+  },
+  "x_jurte": {
+   "art": "form",
+   "malen": [
+    960,
+    896
+   ],
+   "ziel": [
+    140,
+    130
+   ],
+   "text": "a round felt tent house, thick cream white felt walls with a wide band of embroidered blue zigzag pattern, ropes around it, domed felt roof with snow, a small stove pipe on top, fur curtain beside the door. Wider than tall."
+  },
+  "x_zapfen": {
+   "art": "form",
+   "malen": [
+    640,
+    960
+   ],
+   "ziel": [
+    108,
+    165
+   ],
+   "text": "a tower house shaped like a giant brown pine cone standing upright, every wooden scale carries a little snow, round glowing windows between the scales, the door at the bottom. Taller than wide."
+  },
+  "x_globus": {
+   "art": "form",
+   "malen": [
+    768,
+    960
+   ],
+   "ziel": [
+    118,
+    150
+   ],
+   "text": "a house shaped like a giant snow globe: a big clear glass ball with a small snowy fir tree and falling snowflakes inside, standing on a round carved wooden base with the door and two little windows in the base."
+  },
+  "x_tanne": {
+   "art": "form",
+   "malen": [
+    704,
+    960
+   ],
+   "ziel": [
+    124,
+    170
+   ],
+   "text": "a house inside a huge fat round snow covered fir tree: thick snowy blue green branches in three layers as the roof, a wide trunk at the bottom with the door, two glowing round windows between the branches, a small balcony. Taller than wide."
+  },
+  "x_wirbel": {
+   "art": "form",
+   "malen": [
+    576,
+    960
+   ],
+   "ziel": [
+    104,
+    165
+   ],
+   "text": "a tower house of pure snow twisted upwards like a swirl of whipped cream with a curled tip, two round windows following the swirl, light blue shadows, the door at the bottom. Taller than wide."
+  },
+  "x_welle": {
+   "art": "form",
+   "malen": [
+    960,
+    960
+   ],
+   "ziel": [
+    150,
+    150
+   ],
+   "text": "a house under a giant frozen wave of clear turquoise ice, the wave curls over the house to the right like a roof with icicles hanging from its crest, under it a cosy wall of ice blocks with door and round windows."
+  },
+  "x_pelz": {
+   "art": "form",
+   "malen": [
+    960,
+    960
+   ],
+   "ziel": [
+    130,
+    130
+   ],
+   "text": "a house shaped like a giant brown fur winter hat with two thick ear flaps hanging down at the left and right to the ground, soft long fur texture, a cream fur front above, the door between the flaps, one round window."
+  },
+  "x_baelle": {
+   "art": "form",
+   "malen": [
+    576,
+    960
+   ],
+   "ziel": [
+    104,
+    165
+   ],
+   "text": "a tower house of three giant snowballs stacked on each other, big one at the bottom with the door, middle one with a round window and a wooden balcony, small one on top with a tiny window and a chimney pipe. No face, not a snowman. Taller than wide."
+  },
+  "x_tor": {
+   "art": "tor",
+   "malen": [
+    576,
+    832
+   ],
+   "ziel": [
+    84,
+    130
+   ],
+   "text": "two thick round pillars of clear light blue ice blocks joined on top by a rounded arch of ice, a soft thick cap of snow on top with icicles, a small glowing lantern hanging from the middle of the arch, one tall wide open passage below reaching down to the ground. Taller than wide."
   }
  }
 }
