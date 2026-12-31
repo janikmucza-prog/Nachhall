@@ -13,7 +13,7 @@ from playwright.async_api import async_playwright
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 QUELLE, NAMEN, WEIT = pathlib.Path(sys.argv[1]), sys.argv[2:], 16
 HOLEN = """(id) => { const k = KARTEN[id], L = LANDBILD.von(k), t = k.tore[0]; for (const i of k.items || []) SP.flags[i.flag] = 1; if (L) L.zustand = 'fehlt'; ladeKarte(id, t[0], t[1], 1); W.wechsel = null; k.gemalt = false; k.teile = null;
-  const D = kartenTeile(k).dinge.concat(k.schonImBild ? k.schonImBild() : []).filter(o => o.b && isFinite(o.x) && isFinite(o.t)), c = document.createElement('canvas'); c.width = Math.max(1, ...D.map(o => o.b.width)); c.height = Math.max(1, D.reduce((s, o) => s + o.b.height, 0)); const X = c.getContext('2d'); let y = 0;
+  const D = (k.alles ? k.alles() : kartenTeile(k)).dinge.concat(k.schonImBild ? k.schonImBild() : []).filter(o => o.b && isFinite(o.x) && isFinite(o.t)), c = document.createElement('canvas'); c.width = Math.max(1, ...D.map(o => o.b.width)); c.height = Math.max(1, D.reduce((s, o) => s + o.b.height, 0)); const X = c.getContext('2d'); let y = 0;
   const liste = D.map(o => { X.drawImage(o.b, 0, y); y += o.b.height; return [o.x, o.t, o.b.width, o.b.height, y - o.b.height]; }); return { bild: c.toDataURL(), liste }; }"""
 
 
