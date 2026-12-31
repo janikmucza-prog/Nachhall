@@ -62,6 +62,7 @@ Was die Länder verbindet. `js/08v_faden.js` enthält nur Technik, je Faden gibt
 - **Erste Seite** (`08v_faden_seite.js`): Die leere erste Seite der Chronik war immer die eigene. Fünf Sätze in Kinderschrift: Windallee, Schneepass, Glaswüste, Buntriff, Aschenstrand (`seite0_…`). Ausläufer: Kokel bekommt sein Holz (`seite0_kokel`). Den letzten Satz kennt Ilva an der Kritzklippe, nach dem Ende (`seite0_fertig`).
 - **Bos Fundstücke** (`08v_faden_bo.js`): Bo ist in Windallee, Eisspiegel, Tropfsteintor und Flimmerebene unterwegs und schickt seinem Vater je ein Fundstück (`bo_heide`, `bo_frost`, `bo_tief`, `bo_sand`: 1 dabei, 2 abgegeben). Danach steht ein Regal (`bo_regal`), und nach dem Ende führt Bo daheim durch sein Museum (`bo_heim`).
 - **Nach dem Ende** (`08v_faden_ende.js`): 45 Leute sagen beim ersten Ansprechen nach jedem Betreten einen Satz zum gewählten Ende, je Ende einen anderen. Nach Ende 3 sitzt in 16 Orten ein Wesen zu Besuch, nach Ende 1 in dreien.
+- **Feuerrunde** (`08w_feuer*.js`): Bo ist zum ersten Mal vor dir da und Meister am Ratsfeuer. Fünf Kämpfe, siehe `docs/hallen.md`.
 
 Neues Gespräch, Fund, neue Figur oder neuer Gast: ein Eintrag in `FADEN`, siehe Kopf von `08v_faden.js`. Geprüft wird alles mit `FA` in `tools/schnelltest.py`.
 

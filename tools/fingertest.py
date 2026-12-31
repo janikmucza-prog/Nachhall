@@ -103,7 +103,7 @@ async def karte(b, melde, bild):
             if sf or fehler: melde(False, name + ' Fehler', (sf + fehler)[:4])
             await cx.close()
 
-SEITEN = [('lager', ''), ('beutel', "{ fach: 'heilung' }"), ('kreatur', '{ k: SP.team[0] }'), ('gehege', ''), ('zeichen', ''), ('ausweis', ''), ('optionen', ''), ('buecher', ''), ('truhe', ''), ('chronik', ''), ('tagebuch', "{ teil: 'ziele' }"), ('kochbuch', ''), ('fangbuch', ''), ('grabbuch', ''), ('wartbuch', ''), ('heilen', ''), ('duft', "{ id: 'koch_duft' }"), ('attwahl', '{ k: SP.team[0], platz: 0 }'), ('name', '{ k: SP.team[0] }')]
+SEITEN = [('lager', ''), ('beutel', "{ fach: 'heilung' }"), ('kreatur', '{ k: SP.team[0] }'), ('gehege', ''), ('zeichen', ''), ('ausweis', ''), ('optionen', ''), ('buecher', ''), ('truhe', ''), ('chronik', ''), ('tagebuch', "{ teil: 'ziele' }"), ('kochbuch', ''), ('fangbuch', ''), ('grabbuch', ''), ('wartbuch', ''), ('feuerbuch', ''), ('heilen', ''), ('duft', "{ id: 'koch_duft' }"), ('attwahl', '{ k: SP.team[0], platz: 0 }'), ('name', '{ k: SP.team[0] }')]
 async def lager(b, melde, bild):
     for w, h in groessen(KLEIN + [(390, 664), (750, 342)]):
         for kreuz in haelften():

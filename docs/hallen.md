@@ -47,6 +47,24 @@ Sie lehren eine Wegkunst, vergeben aber kein Zeichen.
 
 Auf dem Dach der Welt, vier Kämpfe zu zweit (`RAT`), dazwischen wird das Team geheilt. Die Hüter der fünf jüngeren Hallen sitzen mit am Feuer, sobald man ihr Zeichen hat (`ratText`), kämpfen aber nicht mit. Der Fortschritt bleibt nach einer Niederlage (`rat_n`). Danach gehört dir der freie Platz (`rat`), und das Feuer bietet freundschaftliche Runden an.
 
+## Feuerrunde
+
+Das Turnier am selben Feuer, sobald `rat` und `ende` gesetzt sind. Fünf Kämpfe hintereinander, dazwischen heilt nur der eigene Beutel: drei Hüter (jedes Mal andere als zuletzt), dann Ilva oder Säusel im Wechsel (zuerst, wer am Leuchtfeuer nur zugesehen hat), zuletzt Bo. Wer verliert oder aufhört, bekommt Team und Beutel zurück, wie sie vor der Runde waren, und fängt vorn an.
+
+| Datei | Was darin steht |
+|---|---|
+| `js/08w_feuer.js` | `FEUER`: Stand, Stärke, Aufstellung, Ablauf |
+| `js/08w_feuer_leute.js` | wer kommt, alle Sätze, Lohn, Bo am Feuer, Bos Vater, das Ziel im Tagebuch |
+| `js/08w_feuerbuch.js` | Feuerbuch und Ratsglut |
+
+- **Stand** in `SP.feuer`: `n` Siege, `tag` letzter Sieg (Spieltag der Revanchen), `buch` Einträge mit Datum und Team (höchstens 60, der erste bleibt), `davor`, `glut`. Gewinnen kann man einmal je Spieltag, versuchen beliebig oft.
+- **Stärke** in `FEUER.STAERKE`: Abstand zum Level des eigenen Teams, mindestens Level 44. Je Sieg kommt etwas dazu, höchstens drei Level. Ausgemessen mit gelosten Teams, die nie tauschen und immer den stärksten Schlag nehmen: erste Runde etwa jedes zweite Mal, nach zwanzig Siegen jedes sechste bis achte.
+- **Gäste** (`FEUER.LEUTE.gaeste`): In der zweiten Runde sicher, danach etwa jedes dritte Mal drängelt sich jemand vor den dritten Hüter. Nur Leute, bei denen man schon war. Ein neuer Gast ist ein Eintrag: `id, wenn, wer, name, look, team, vor, nach, sieg`.
+- **Lohn**: beim ersten Sieg Feuerbuch, Ratsglut (heilt einmal am Tag das Team, nur nicht in der Runde), 5 Goldsiegel und 10000 Marken. Danach je Sieg ein Stein zum Entwickeln, 3 Goldsiegel, 2 Starke Sude und Marken.
+- **Bo** (`feuer_bo`) sitzt am Feuer, solange die Runde heute offen ist, sonst ist er daheim. Wartet er dort noch auf ein Gespräch (`bo_regal` ohne `bo_heim`), gibt es so lange keine Runde. Nach dem ersten Sieg hat sein Vater etwas zu sagen (`feuer_papa`).
+
+Geprüft mit `FE` in `tools/schnelltest.py`.
+
 ## Test
 
 `python3 tools/schnelltest.py H J` löst alle Rätsel mit echten Tastendrücken und benutzt jede Wegkunst.

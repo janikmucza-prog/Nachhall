@@ -101,13 +101,17 @@ const BESCHRIFTUNG = (() => {
   setz('sg_sohlen', 'Damit rennst du in der Schonung so leise wie im Gehen.', 'Du trägst sie schon. Sie wirken nur in der Schonung.', 'Man merkt sie daran, dass man sie nicht hört.');
   setz('sg_glas', 'Lässt bunte Falter fliegen. Nur zum Freuen.', 'Draußen öffnen, so oft du willst.', 'Heute ist es voller als gestern. Niemand war dran.');
 
+  // Feuerrunde
+  setz('feuerbuch', 'Zeigt, mit wem du die Feuerrunde gewonnen hast.', 'Hier aufschlagen oder am Ratsfeuer.', 'Riecht nach Rauch. Dabei macht das Feuer gar keinen.');
+  setz('ratsglut', 'Heilt einmal am Tag das ganze Team.', 'Im Beutel benutzen, überall. Nur nicht in der Feuerrunde.', 'Ein Stück vom Ratsfeuer. Es knackt manchmal, wenn man lacht.');
+
   // Unterblau
   setz('ub_kamm', 'Ein Andenken. Tut nichts, summt aber.', 'Aus der letzten der zwölf Summmuscheln in Unterblau.', 'Zwölf Zinken, zwölf Töne. Kämmen kann man sich damit auch.');
 
   const wert = (v) => typeof v === 'function' ? v() : v;
   const holen = (id) => { const t = T[id]; return t ? { wirkt: wert(t.wirkt), wo: wert(t.wo), witz: wert(t.witz), passt: t.passt ? t.passt() : null } : { wirkt: ITEMS[id].text, wo: '', witz: '', passt: null }; };
   // Wohin es gehört. Jedes Ding genau an eine Stelle, nur Ilvas Briefe (liegen im Tagebuch) nirgends
-  const STEINE = Object.keys(ITEMS).filter(id => WESEN.some(w => w && w.evo && w.evo.item === id)), BUECHER = ['kochbuch', 'angel_buch', 'graben_buch', 'sg_buch'];
+  const STEINE = Object.keys(ITEMS).filter(id => WESEN.some(w => w && w.evo && w.evo.item === id)), BUECHER = ['kochbuch', 'angel_buch', 'graben_buch', 'sg_buch', 'feuerbuch'];
   const fach = (id) => id === 'brief' ? '' : STEINE.includes(id) ? 'entwicklung' : BUECHER.includes(id) ? 'buch' : id.startsWith('stein_') ? 'schlaefer' : ['siegel', 'heilung', 'kueche'].includes(ITEMS[id].fach) ? ITEMS[id].fach : ITEMS[id].fach === 'zutaten' ? 'garten'
     : id.startsWith('fund_') || id === 'ub_kamm' || (id.startsWith('angel_') && !/^angel_(rute|schwimmer)/.test(id)) ? 'andenken' : 'werkzeug';
   const gruppe = (id) => { const it = ITEMS[id]; return it.fach !== 'zutaten' ? '' : it.beet === 'ernte' ? 'Beeren' : it.beet === 'saat' ? 'Saat' : 'Fische'; };

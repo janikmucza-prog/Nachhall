@@ -11,7 +11,7 @@ Die Taste Menü öffnet ein gemaltes Lager. Jedes Ding darin ist ein Eintrag: de
 | `js/08s_beutel.js` | Seite `beutel` mit sechs Fächern |
 | `js/08s_kampf_laden.js` | Seiten `kampfbeutel` und `laden`, dazu `kampfBeutel()`, `handel()` und `EREIGNIS.kraemer` |
 | `js/08s_team.js` | `kreatur`, `gehege`, `zeichen`, `ausweis`, `optionen`, `ei`, `teamwahl` und ihre Zettel |
-| `js/08s_buecher.js` | Regal, Truhe, Chronik, Tagebuch, Kochbuch, Fangbuch, Grabbuch, Wartbuch |
+| `js/08s_buecher.js` | Regal, Truhe, Chronik, Tagebuch, Kochbuch, Fangbuch, Grabbuch, Wartbuch. Das Feuerbuch steht in `js/08w_feuerbuch.js` |
 
 Gemalt wird auf der Fläche der Karte (`js/08r_karte_grund.js`, siehe `docs/karte.md`). Finger, Schwung, Tasten und Drehen kommen von dort.
 
@@ -32,9 +32,9 @@ Gemalt wird auf der Fläche der Karte (`js/08r_karte_grund.js`, siehe `docs/kart
 1. `ITEMS.kennung = { name, fach, preis, text, ... }` wie bisher, das Bild in `dingBild`.
 2. In `js/08s_texte.js` eine Zeile mit drei Texten: `setz('kennung', wirkt, wo, witz)`. `wirkt` hat höchstens 58 Zeichen, `wo` 64, `witz` 72. Jeder Text darf eine Funktion sein, wenn er vom Spielstand abhängt.
 3. Das Fach rechnet `BESCHRIFTUNG.fach` aus `ITEMS`. Es gibt `siegel`, `heilung`, `entwicklung`, `kueche`, `garten`, `werkzeug` im Beutel, `buch` im Regal, `andenken` und `schlaefer` in der Truhe.
-4. Ein neues Buch bekommt dazu einen Eintrag in `REGAL` (`js/08s_buecher.js`), ein neuer Stein eine Kennung in `BESCHRIFTUNG.STEINE`.
+4. Ein neues Buch bekommt dazu einen Eintrag in `REGAL` (`js/08s_buecher.js`), aus einer späteren Datei mit `LG.regal({ ... })`, ein neuer Stein eine Kennung in `BESCHRIFTUNG.STEINE`.
 
-Ohne Eintrag zeigt das Ding seinen Text aus `ITEMS` und liegt im Fach Werkzeug, `GE` meldet es. Beutel, Kampf und Laden brauchen keine weitere Zeile. Kann man es geben, erkennt das `LG.wofuer` an `heil`, `klar`, `weck`, `koch` oder `roh`.
+Ohne Eintrag zeigt das Ding seinen Text aus `ITEMS` und liegt im Fach Werkzeug, `GE` meldet es. Beutel, Kampf und Laden brauchen keine weitere Zeile. Kann man es geben, erkennt das `LG.wofuer` an `heil`, `klar`, `weck`, `koch` oder `roh`. Etwas, das man benutzt und behält, bekommt `nutz: { wort, geht(), tu() }` wie die Ratsglut.
 
 ## Eine Seite eintragen
 

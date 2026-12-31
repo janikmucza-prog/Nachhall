@@ -4,7 +4,7 @@
 // Wie man eine Seite oder einen Gegenstand einträgt, steht in docs/menue.md.
 // Schnittstelle und Malhilfen stehen am Kopf von js/08s_grund.js.
 // ===================================================================
-// SEITEN  buecher   das Regal: sechs Einbände. Was man noch nicht hat, steht blass da
+// SEITEN  buecher   das Regal: sieben Einbände. Was man noch nicht hat, steht blass da
 //         chronik { nr, filter }   tagebuch { teil: ziele, seiten, briefe, revanche }   kochbuch { herd }   fangbuch { land }   grabbuch { teil }   wartbuch { teil }
 //         truhe { teil: andenken, schlaefer, geschenke }
 // LG.buch(name, o)   schlägt ein Buch auf, von überall. Im Menü eine Stufe tiefer, sonst allein über den ganzen Schirm, danach geht das Spiel weiter.
@@ -76,13 +76,14 @@ const REGAL = [
   { id: 'grabbuch', ding: 'graben_buch', t: 'Grabbuch', leder: 'lila', unter: () => graben.DING_IDS.filter(i => graben.stand().f[i]).length + ' von ' + graben.DING_IDS.length, bild: inDie(() => graben.hammerBild(0)), wo: 'Das Grabbuch hat jemand, der im Tieflicht an Wände klopft.' },
   { id: 'wartbuch', ding: 'sg_buch', t: 'Wartbuch', leder: 'moos', unter: () => schonung.buch.zahl() + ' von ' + schonung.buch.alle(), bild: inDie(() => dingBild('sg_sohlen')), wo: 'Das Wartbuch liegt in der Schonung auf einem Pult. Pst.' },
 ];
+LG.regal = (b) => REGAL.push(b);                    // ein Buch aus einer späteren Datei (js/08w_feuerbuch.js)
 LG.seite('buecher', { titel: 'Bücher', fokus: () => 'buch:chronik',
   einteilen(F, R) { F('regal', R.x - 5, R.y - 4, R.w + 10, R.h + 8); },
-  felder: { regal: { male(w, h) {
-    const buch = (sp) => { const rn = 6 / sp, zh = h / rn, e = Math.min(zh - 22, 330), bb = Math.min((w - 20 - (sp - 1) * 12) / sp, e * .86, 250), bh = Math.min(e, bb * 1.75); return { sp, rn, zh, bb, bh, gut: bb * Math.min(bh, bb * 1.4) }; };      // so viele in einer Reihe, dass die Einbände am größten werden. Neben dem Lager zwei Reihen, außer das Fenster ist flach
-    const { sp, rn, zh, bb, bh } = LG.gross && h > 300 ? buch(3) : [6, 3, 2].map(buch).sort((a, b) => b.gut - a.gut)[0], luft = (w - 20 - bb * sp) / (sp + 1); KS.holz(0, 0, w, h, 5);
+  felder: { regal: { male(w, h) { const L = REGAL;
+    const buch = (sp) => { const rn = Math.ceil(L.length / sp), zh = h / rn, e = Math.min(zh - 22, 330), bb = Math.min((w - 20 - (sp - 1) * 12) / sp, e * .86, 250), bh = Math.min(e, bb * 1.75); return { sp, rn, zh, bb, bh, gut: bb * Math.min(bh, bb * 1.4) }; };      // so viele in einer Reihe, dass die Einbände am größten werden. Neben dem Lager zwei Reihen, außer das Fenster ist flach
+    const { sp, rn, zh, bb, bh } = LG.gross && h > 300 ? buch(3) : [...new Set([L.length, Math.ceil(L.length / 2), 3, 2])].map(buch).sort((a, b) => b.gut - a.gut)[0], luft = (w - 20 - bb * sp) / (sp + 1); KS.holz(0, 0, w, h, 5);
     for (let r = 0; r < rn; r++) { const u = r * zh + (zh + bh) / 2 - 2; re(4, r * zh + 2, w - 8, u - r * zh - 2, 'rgba(14,6,3,.42)'); KS.holz(4, u, w - 8, 11, 8, .2); re(4, u, w - 8, 1, '#d8a866'); re(4, u + 11, w - 8, 3, 'rgba(10,4,2,.55)'); }
-    REGAL.forEach((b, i) => {
+    L.forEach((b, i) => {
       const x = 10 + luft + (i % sp) * (bb + luft), y = Math.floor(i / sp) * zh + (zh - bh) / 2, da = !b.ding || hat(b.ding); einband(x, y, bb, bh, { da, t: b.t, leder: b.leder, unter: da ? b.unter() : '', bild: b.bild, marke: da && b.marke && b.marke() });
       LG.tippe(x, y, bb, bh, () => !da ? LG.sage(b.wo) : LG.SEITEN[b.id] ? LG.auf(b.id) : LG.aussen(ALTES[b.id]), 'buch:' + b.id); }); } } } });
 const ALTES = { kochbuch: () => BEET.kochbuch(false), fangbuch: () => ANGELN.fangbuch(ANGELN.ORTE[W.karte.id] ? ANGELN.ORTE[W.karte.id][0] : null), grabbuch: () => graben.grabbuch(), wartbuch: () => schonung.wartbuch(W.karte.id) };
