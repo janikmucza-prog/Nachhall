@@ -18,8 +18,8 @@ function umgebungsBild(k) {
   U.zeit = performance.now() - t0; LAGER.unshift({ k, bild, ox, oy }); while (LAGER.length > 2) { const e = LAGER.pop(); e.bild.width = e.bild.height = 0; } return LAGER[0];      // Breite 0 gibt den Speicher auf dem iPad sofort frei
 }
 { const alt = zeichneKarte; zeichneKarte = function (X, k, kx, ky, vw, vh, nr, bew, ...r) {
-  const U = UMGEBUNG[k.id]; if (!U || FERTIGMALER || KARTEN[k.id] !== k) return alt(X, k, kx, ky, vw, vh, nr, bew, ...r); const e = umgebungsBild(k), z = () => X.drawImage(e.bild, -kx - e.ox, -ky - e.oy);
-  if (U.darueber) bew.push({ y: -1e6, z }); else z(); return alt(X, k, kx, ky, vw, vh, nr, bew, ...r);
+  const U = UMGEBUNG[k.id]; if (!U || (FERTIGMALER && !FERTIGMALER.umgebung) || KARTEN[k.id] !== k) return alt(X, k, kx, ky, vw, vh, nr, bew, ...r); const e = umgebungsBild(k), z = () => X.drawImage(e.bild, -kx - e.ox, -ky - e.oy);
+  if (U.darueber && !FERTIGMALER) bew.push({ y: -1e6, z }); else z(); return alt(X, k, kx, ky, vw, vh, nr, bew, ...r);
 }; }
 
 // ---------- Helfer ----------
