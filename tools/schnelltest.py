@@ -1802,7 +1802,8 @@ ABSCHNITTE['LD'] = ("Gemalte Landschaften", r"""async () => {
       const da = (n) => L.bild[n] && L.bild[n].width > 4; for (const b of L.baum) for (const g of 'kmg') soll('Baum ' + b + '_' + g, da(b + '_' + g));
       for (const n of [L.hoch, L.steine, L.riese, ...L.busch, ...L.halme, ...L.blumen, ...L.streuen, ...L.fuss, ...L.ecke, ...L.unterholz, ...Object.values(L.ding).flat()].filter(Boolean)) soll('Bild fehlt: ' + n, da(n)); for (const n of ['gras', 'gras2', 'weg', 'platz', 'planken']) soll('Kachel fehlt: ' + n, L.kachel[L[n]]);
     }
-    for (const id in KARTEN) { const k = KARTEN[id]; if ((k.innen && !(LANDBILD.von(k) || {}).eigen) || k.sg || k.meerKarte || k.region === 'Unterblau') soll(id + ' darf nicht gemalt sein', !LANDBILD.von(k)); }
+    for (const id in KARTEN) { const k = KARTEN[id]; if ((LANDBILD.von(k) || {}).raum) continue;      // Innenräume prüft LI
+      if ((k.innen && !(LANDBILD.von(k) || {}).eigen) || k.sg || k.meerKarte || k.region === 'Unterblau') soll(id + ' darf nicht gemalt sein', !LANDBILD.von(k)); }
     // 2. Jede Karte einmal alt, einmal gemalt: Das Raster bleibt, der Boden ist anders und gleich groß, die Zeiten stimmen
     aus.bau = {}; let bildMax = 0; for (const L of LAENDER) for (const id of L.karten) {
       const k = KARTEN[id]; zahl++; L.zustand = 'laedt'; rein(id); const vor = raster(k), alt = summe(kartenTeile(k).boden[0]); soll(id + ' schon gemalt', k.gemalt === false); L.zustand = 'da'; rein(id); soll(id + ' ist nicht gemalt', k.gemalt === true); bodenFrei(k);

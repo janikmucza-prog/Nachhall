@@ -3,6 +3,7 @@
 #   python3 tools/innenversatz.py BILDER raum1 raum2 …      BILDER wie bei tools/innenbogen.py
 #
 # Verglichen werden Kanten: der alte Umriss samt Zeichnung gegen das neue Bild, bis 16 Punkte in jede Richtung. Eingetragen wird nur, was deutlich besser passt als der alte Platz.
+# Ein Bild ist im Ganzen etwas verschoben oder gestreckt. Darum zählt ein Platz mehr, der zu den anderen Möbeln passt: gleiche Nachbarn, etwa eine Reihe Steine, werden so nicht verwechselt.
 # Damit stimmt der Ausschnitt, der im Spiel vor der Figur steht. Räume, die nicht genannt sind, bleiben, wie sie sind.
 import sys, re, io, json, base64, asyncio, pathlib
 import numpy as np
@@ -29,17 +30,36 @@ def kanten(a):
     g = gaussian_filter(a @ np.array([.3, .55, .15]), 0.8); return np.log1p(np.hypot(sobel(g, 0), sobel(g, 1)))
 
 
+def ebene(M):
+    """Wohin der Raum als Ganzes verrutscht ist: dx und dy als Ebene über x und y, Ausreißer zählen nicht. Ohne genug Möbel: keine Vorhersage"""
+    if len(M) < 6: return None
+    A = np.array([[x, y, 1] for x, y, *_ in M], float); A[:, :2] /= 500; Z = np.array([m[2:4] for m in M], float); gut = np.abs(Z - np.median(Z, 0)).max(1) <= 6
+    for _ in range(3):
+        if gut.sum() < 5: return None
+        K = np.linalg.lstsq(np.vstack([A[gut], [[.5, 0, 0], [0, .5, 0]]]), np.vstack([Z[gut], np.zeros((2, 2))]), rcond=None)[0]; gut = np.abs(A @ K - Z).max(1) <= 4
+    return lambda x, y: np.array([x / 500, y / 500, 1]) @ K
+
+
 def messen(name, alt):
     bogen = np.asarray(Image.open(io.BytesIO(base64.b64decode(alt['bild'].split(',')[1]))).convert('RGBA')).astype(float); neu = np.asarray(Image.open(QUELLE / (name + '.png')).convert('RGB')).astype(float)
-    P = WEIT + 4; E = np.pad(kanten(neu), P, mode='edge'); aus = []
+    P = WEIT + 4; E = np.pad(kanten(neu), P, mode='edge'); aus, erst = [], []; D = []
     for x, t, w, h, oy in alt['liste']:
         rx, rt = round(x), round(t); b = bogen[oy:oy + h, :w]; m = b[..., 3] > 150; x0, y0, x1, y1 = max(0, rx), max(0, rt), min(neu.shape[1], rx + w), min(neu.shape[0], rt + h)
         if m.sum() < 80 or x1 - x0 < 8 or y1 - y0 < 8: continue
         voll = np.pad(np.where(m[..., None], b[..., :3], b[..., :3][m].mean(0)), ((3, 3), (3, 3), (0, 0)), constant_values=200); mm = binary_dilation(np.pad(m, 3), iterations=2); teil = np.s_[y0 - rt + 3:y1 - rt + 3, x0 - rx + 3:x1 - rx + 3]
-        mm = mm[teil]; k = kanten(voll)[teil][mm]; k = (k - k.mean()) / (k.std() + 1e-6)
-        def guete(dx, dy): q = E[y0 + dy + P:y1 + dy + P, x0 + dx + P:x1 + dx + P][mm]; return float((k * (q - q.mean())).mean() / (q.std() + 1e-6))
-        grob = max((guete(dx, dy), dx, dy) for dx in range(-WEIT, WEIT + 1, 2) for dy in range(-WEIT, WEIT + 1, 2)); fein = max((guete(dx, dy), dx, dy) for dx in range(grob[1] - 1, grob[1] + 2) for dy in range(grob[2] - 1, grob[2] + 2))
-        if fein[0] > 0.3 and fein[0] - guete(0, 0) > 0.1 and max(abs(fein[1]), abs(fein[2])) > 1: aus.append('%d,%d:%d,%d' % (rx, rt, fein[1], fein[2]))
+        mm = mm[teil]; k = kanten(voll)[teil][mm]; k = (k - k.mean()) / (k.std() + 1e-6); D.append((rx, rt, x0, y0, x1, y1, mm, k))
+    def guete(d, dx, dy): _, _, x0, y0, x1, y1, mm, k = d; q = E[y0 + dy + P:y1 + dy + P, x0 + dx + P:x1 + dx + P][mm]; return float((k * (q - q.mean())).mean() / (q.std() + 1e-6))
+    def suche(d, nahe):
+        wert = lambda dx, dy: (guete(d, dx, dy) + (0.3 if nahe is not None and max(abs(dx - nahe[0]), abs(dy - nahe[1])) <= 5 else 0), dx, dy); R = range(-WEIT, WEIT + 1, 2)
+        grob = max(wert(dx, dy) for dx in R for dy in R); return max(wert(dx, dy) for dx in range(grob[1] - 1, grob[1] + 2) for dy in range(grob[2] - 1, grob[2] + 2))
+    for d in D:
+        g, dx, dy = suche(d, None)
+        if g > 0.3: erst.append((d[0], d[1], dx, dy))
+    plan = ebene(erst)
+    for d in D:
+        nahe = plan and plan(d[0], d[1]); _, dx, dy = suche(d, nahe); g = guete(d, dx, dy); sicher = g > 0.3 and g - guete(d, 0, 0) > 0.1
+        if not sicher and nahe is not None: dx, dy = map(round, nahe)      # nichts zu erkennen: wie die anderen
+        if (sicher or nahe is not None) and max(abs(dx), abs(dy)) > 1: aus.append('%d,%d:%d,%d' % (d[0], d[1], dx, dy))
     return ' '.join(dict.fromkeys(aus)), len(alt['liste'])
 
 

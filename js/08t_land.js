@@ -27,7 +27,7 @@ LANDBILD.neu = neu; LANDBILD.lesen = lesen;
 LANDBILD.melde = (name, daten) => {
   const L = LANDBILD.laender[name] = Object.assign({ name, zustand: 'fern', nr: Object.keys(LANDBILD.laender).length + 1, gras2: daten.gras, platz: daten.weg, kronen: [], halme: [], blumen: [], streuen: [], fuss: [], ecke: [], unterholz: [], ding: {}, haus: {}, tuer: {}, licht: {}, laub: {} }, daten);
   for (const id in L.sicht) FREIE_SICHT[id] = (FREIE_SICHT[id] || []).concat(L.sicht[id].split(' ').map(p => p.split(',').map(Number)));
-  for (const id of daten.karten) { const k = KARTEN[id]; if (k && (!k.innen || L.eigen) && !k.sg && !k.meerKarte && k.region !== 'Unterblau') LANDBILD.vonKarte[id] = L; }
+  for (const id of daten.karten) { const k = KARTEN[id]; if (k && (L.raum || (!k.innen || L.eigen) && !k.sg && !k.meerKarte && k.region !== 'Unterblau')) LANDBILD.vonKarte[id] = L; }
 };
 // k.wieKarte: ein Probestück, das nicht in KARTEN steht, aber aussehen soll wie diese Karte (die treibende Wiese)
 const landVon = LANDBILD.von = (k) => (k && LANDBILD.vonKarte[k.wieKarte || (KARTEN[k.id] === k ? k.id : '')]) || null;
