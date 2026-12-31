@@ -149,18 +149,6 @@
 "z": 4,
 "schnee": 1
 },
-"h_95": {
-"ort": "hohenfrost",
-"id": "95",
-"z": 4,
-"schnee": 1
-},
-"h_96": {
-"ort": "hohenfrost",
-"id": "96",
-"z": 4,
-"schnee": 1
-},
 "h_99": {
 "ort": "hohenfrost",
 "id": "99",
@@ -183,12 +171,6 @@
 "ort": "hohenfrost",
 "id": "106",
 "z": 1,
-"schnee": 1
-},
-"h_107": {
-"ort": "hohenfrost",
-"id": "107",
-"z": 5,
 "schnee": 1
 },
 "h_111": {
@@ -368,12 +350,6 @@
 "h_144": {
 "ort": "hohenfrost",
 "id": "144",
-"z": 4,
-"schnee": 1
-},
-"h_145": {
-"ort": "hohenfrost",
-"id": "145",
 "z": 4,
 "schnee": 1
 },
@@ -736,5 +712,37 @@
 "id": "213",
 "z": 4,
 "schnee": 1
+},
+"f_95": {
+"ort": "hohenfrost",
+"id": "95",
+"z": 1,
+"schnee": 1,
+"farbe": 0.01,
+"hell": 0
+},
+"f_96": {
+"ort": "hohenfrost",
+"id": "96",
+"z": 3,
+"schnee": 1,
+"farbe": 0.01,
+"hell": 0.3
+},
+"f_145": {
+"ort": "hohenfrost",
+"id": "145",
+"z": 1,
+"schnee": 1,
+"farbe": 0.01,
+"hell": 0.25
+},
+"f_107": {
+"ort": "hohenfrost",
+"id": "107",
+"z": 2,
+"schnee": 1,
+"farbe": 0.01,
+"hell": 0.2
 }
 }

@@ -846,6 +846,34 @@
    ],
    "vor": "Redraw this building as detailed pixel art of a video game: thin dark outline, rich visible texture (wood grain, bricks, plaster), strong shading with light from the upper left and soft shadows on the right. Keep exactly the same silhouette, the same proportions, the same bright colours of every wall and the same position of all parts, of the door and of all windows. The thick snow on the roofs is plain smooth white with pale blue shadow, without any pattern.",
    "nach": " Plain flat solid bright magenta background, no ground, no shadow, no text, no letters, no numbers."
+  },
+  "f_95": {
+   "vorlage": [
+    "h_95"
+   ],
+   "vor": "Rebuild these houses as houses of an arctic ice town, detailed pixel art of a video game, thin dark outline, rich visible texture, light from the upper left, soft shadows on the right. Keep the same silhouette, the same number of houses, the same roofs with thick snow, and the same position and size of every door and every window. But change all walls to new materials: ",
+   "nach": " Rounded soft shapes, snow drifts lean against the foot of the walls, long icicles hang from the roof edges, all windows glow warm golden with frosted ice frames. No red brick, no plain plaster. The snow on the roofs is plain smooth white with pale blue shadow, without any pattern. Plain flat solid bright magenta background, no ground, no shadow, no text, no letters."
+  },
+  "f_96": {
+   "vorlage": [
+    "h_96"
+   ],
+   "vor": "Rebuild these houses as houses of an arctic ice town, detailed pixel art of a video game, thin dark outline, rich visible texture, light from the upper left, soft shadows on the right. Keep the same silhouette, the same number of houses, the same roofs with thick snow, and the same position and size of every door and every window. But change all walls to new materials: ",
+   "nach": " Rounded soft shapes, snow drifts lean against the foot of the walls, long icicles hang from the roof edges, all windows glow warm golden with frosted ice frames. No red brick, no plain plaster. The snow on the roofs is plain smooth white with pale blue shadow, without any pattern. Plain flat solid bright magenta background, no ground, no shadow, no text, no letters."
+  },
+  "f_145": {
+   "vorlage": [
+    "h_145"
+   ],
+   "vor": "Rebuild these houses as houses of an arctic ice town, detailed pixel art of a video game, thin dark outline, rich visible texture, light from the upper left, soft shadows on the right. Keep the same silhouette, the same number of houses, the same roofs with thick snow, and the same position and size of every door and every window. But change all walls to new materials: ",
+   "nach": " Rounded soft shapes, snow drifts lean against the foot of the walls, long icicles hang from the roof edges, all windows glow warm golden with frosted ice frames. No red brick, no plain plaster. The snow on the roofs is plain smooth white with pale blue shadow, without any pattern. Plain flat solid bright magenta background, no ground, no shadow, no text, no letters."
+  },
+  "f_107": {
+   "vorlage": [
+    "h_107"
+   ],
+   "vor": "Rebuild these houses as houses of an arctic ice town, detailed pixel art of a video game, thin dark outline, rich visible texture, light from the upper left, soft shadows on the right. Keep the same silhouette, the same number of houses, the same roofs with thick snow, and the same position and size of every door and every window. But change all walls to new materials: ",
+   "nach": " Rounded soft shapes, snow drifts lean against the foot of the walls, long icicles hang from the roof edges, all windows glow warm golden with frosted ice frames. No red brick, no plain plaster. The snow on the roofs is plain smooth white with pale blue shadow, without any pattern. Plain flat solid bright magenta background, no ground, no shadow, no text, no letters."
   }
  },
  "stuecke": {
@@ -2300,6 +2328,54 @@
     136
    ],
    "text": " It is a snowy winter town building."
+  },
+  "f_95": {
+   "art": "f_95",
+   "malen": [
+    1024,
+    576
+   ],
+   "ziel": [
+    316,
+    167
+   ],
+   "text": "the left house has walls of big translucent light blue ice blocks, the arch in the middle is carved from clear blue ice, the right round house is built of packed white snow blocks with a band of brown fur around the door."
+  },
+  "f_96": {
+   "art": "f_96",
+   "malen": [
+    1472,
+    640
+   ],
+   "ziel": [
+    380,
+    157
+   ],
+   "text": "the left house has walls of thick dark round tree logs with grey fur stuffed between them, the middle round house has walls of deep turquoise glacier ice with frozen leaves inside, the right house has walls of white snow bricks with a red knitted wool band."
+  },
+  "f_145": {
+   "art": "f_145",
+   "malen": [
+    1472,
+    640
+   ],
+   "ziel": [
+    444,
+    177
+   ],
+   "text": "the first house has walls of packed white snow blocks, the second pointed house has walls of clear light blue ice blocks, the third house has walls of dark round logs with brown fur, the fourth house has walls of thick cream coloured felt with big blue stitches."
+  },
+  "f_107": {
+   "art": "f_107",
+   "malen": [
+    1024,
+    896
+   ],
+   "ziel": [
+    188,
+    157
+   ],
+   "text": "the left pointed house has walls of upright pale birch trunks with fur between them, the right house has walls of lilac blue ice blocks."
   }
  }
 }
