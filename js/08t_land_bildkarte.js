@@ -63,10 +63,11 @@ function teile(k, L) {
   }
   const t = { boden, dinge: D, vorn, kaesten: [], leben: D.filter(o => o.wenn || o.wahl || o.regt) }; for (const o of t.leben) stellen(o, k); return t;
 }
-// Was gerade zu sehen ist: Bedingung prüfen, bei Aufgabendingen die passende Fassung nehmen
+// Was gerade zu sehen ist: Bedingung prüfen, bei Aufgabendingen die passende Fassung nehmen. Geändert wird nur, wenn eine andere gilt
 function stellen(o, k) {
-  if (!o.wahl) { o.b = gilt(o, k) ? o.bild : LEER; return; }
-  const w = o.wahl.find(q => typeof q === 'object' && gilt(o, k, q.wenn)); o.b = w ? w.b : LEER; if (!w) return; o.g = w.g; o.l = w.l; o.regt = w.regt; o.x = o.mitte - (w.b.width >> 1) + (w.dx || 0); o.t = o.unten - w.b.height + (w.dy || 0);
+  if (!o.wahl) { const an = gilt(o, k); if (o.jetzt !== an) { o.jetzt = an; o.b = an ? o.bild : LEER; } return; }
+  const w = o.wahl.find(q => typeof q === 'object' && gilt(o, k, q.wenn)) || null; if (o.jetzt === w) return; o.jetzt = w; o.b = w ? w.b : LEER; if (!w) return;
+  o.g = w.g; o.l = w.l; o.regt = w.regt; o.x = o.mitte - (w.b.width >> 1) + (w.dx || 0); o.t = o.unten - w.b.height + (w.dy || 0);
 }
 
 // ---------- Bewegung ----------

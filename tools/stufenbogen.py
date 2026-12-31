@@ -226,7 +226,14 @@ def baue(name, werk, daten, probe, pruefen):
     def male(K, z, geht):
         """Eine Fassung der Karte rechnen lassen und die Teile in feste und bewegliche trennen. karte.py würfelt immer gleich oft, darum bleibt alles andere, wo es ist."""
         E = Art(werk, name, K, [''.join(r) for r in z]); feste, beweglich, streit, geschoben = [], [], [], 0
+        def verdeckt(Y, b, X, T, n):
+            """Steht das Teil vor einem Feld aus LICHTEN und nimmt dort mehr als ein Zwölftel der Sicht?"""
+            for x, y in A.get('lichten', []):
+                if rang(Y) <= y * 32 + 1 or n in NAGELFEST or n in haeuser: continue
+                l, o = x * 32 - 4 - X, y * 32 - 22 - T; q = np.array(b)[max(0, o):max(0, o + 54), max(0, l):max(0, l + 40), 3]
+                if (q > 127).sum() > 40 * 54 / 12: print('  gelichtet vor %d,%d: %s bei %.2f,%.2f' % (x, y, n, (X + b.width / 2) / 32, (T + b.height) / 32)); return True
         for Y, b, X, T, n in E.g['D']:
+            if verdeckt(Y, b, X, T, n): continue
             i, j = int(X + b.width / 2) // 32, int(Y) // 32
             if name in ROLLT and n == 'fels3' and Y % 32 == 30 and 0 <= i < w and 0 <= j < h and z[j][i] == '^' and abs(X + b.width / 2 - i * 32 - 16) < 2: beweglich.append([Y, b, X, T, n, False, {'wenn': '@fels', 'fx': i, 'fy': j}]); continue
             flach = (n in FLACH and Y < H * 1.5) or b.height < 18

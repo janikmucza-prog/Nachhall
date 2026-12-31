@@ -29,6 +29,7 @@ Orte sind Felder mit Nachkommastellen: x ist die Mitte des Teils, y seine Unterk
 | `dazu` | `[n, x, y, {…}]` Teil hinzufügen, das vierte Feld wie in karte.py |
 | `saum` | `[von x, bis x, y]` Halme und Steine vor einer geraden Unterkante |
 | `sperren` | `[x, y]` Feld, auf dem etwas steht und das man nicht mehr betreten kann. Darf keinen Weg und keine Aufgabe abschneiden |
+| `lichten` | `[x, y]` Feld mit Figur, Fund oder Aufgabe, vor dem Bäume, Büsche und Säulen wegbleiben. `tools/sichttest.py` nennt solche Felder |
 | `betretbar` | `[x0, y0, x1, y1]` Felder, die erst nach einem Rätsel oder Sprung betreten werden |
 | `vorlage` | überschreibt Felder der Vorlage aus der Werkstatt |
 | `staende.vorlagen` | je Schalterstand eine Vorlage (Drehscheibe). Gespeichert werden nur die Felder, die anders aussehen |
