@@ -52,11 +52,24 @@ Die Wahl lässt sich wiederholen. Nach jedem Ende lassen sich binden: Urwurz, Ge
 
 Ein eigener Faden, für die drei Enden nicht nötig. Er steht als „Unterblau“ im Tagebuch (`ZIELE` in `js/08q_meerkarte.js`), sobald man Veras Fundzeichen hat und am Leuchtturm war: hinuntertauchen (`ub_riff`), drei der zwölf Summmuscheln hören (`ub_m1` bis `ub_m12`), Senta fragen (`ub_senta`), das Perlzeichen holen (`zeichen_blau`), auf Kopfüber den letzten Ton finden (`ub_zugabe`), am Atemgrund die Altmuschel hören (`ub_fertig`). Zeichen und Ton gehen in beliebiger Reihenfolge, die Altmuschel wartet auf beide. In ihr liegt keine Seite, sondern der Klang des ersten Tages.
 
+Drei Aufgaben aus Mittendrin führen nach oben (`js/08v_faden_blau.js`): `ub_blase` (Bente, Stegangler in Fundhafen), `ub_wind` (Tida, Schirmopa in der Windallee), `ub_oben` (Kunigunde, drei Fässchen). Solange eine davon läuft, bleibt die Person draußen, auch abends.
+
+## Fäden
+
+Was die Länder verbindet. `js/08v_faden.js` enthält nur Technik, je Faden gibt es eine Datei mit Inhalt. Aufgaben, offene Kämpfe und alle älteren Zeichen gehen immer vor. Jeder Faden steht als Ziel im Tagebuch, sobald man das erste Stück gefunden hat.
+
+- **Bettzeug** (`08v_faden_bett.js`): Vor vierzig Jahren haben fünf Länder die drei Schläfer ausgestattet und wurden danach aus den Karten radiert. Lieferscheine bei Mohnika, Oma Wickel, Körnchen, Rosamunde und Tonja Krug (`bett_heide`, `bett_frost`, `bett_sand`, `bett_blau`, `bett_asche`). Überall lag etwas Kleines dabei. Es war für Säusel, die damals ein Kind war und wach bleiben wollte. Nach dem Ende schläft sie in der Stille zum ersten Mal (`bett_fertig`) und schreibt allen fünf (`bett_post_…`). Ausläufer: `bett_mohn` (Urwurz), `bett_socke` (Gebirgon), `bett_prise` (Tiefatem).
+- **Erste Seite** (`08v_faden_seite.js`): Die leere erste Seite der Chronik war immer die eigene. Fünf Sätze in Kinderschrift: Windallee, Schneepass, Glaswüste, Buntriff, Aschenstrand (`seite0_…`). Ausläufer: Kokel bekommt sein Holz (`seite0_kokel`). Den letzten Satz kennt Ilva an der Kritzklippe, nach dem Ende (`seite0_fertig`).
+- **Bos Fundstücke** (`08v_faden_bo.js`): Bo ist in Windallee, Eisspiegel, Tropfsteintor und Flimmerebene unterwegs und schickt seinem Vater je ein Fundstück (`bo_heide`, `bo_frost`, `bo_tief`, `bo_sand`: 1 dabei, 2 abgegeben). Danach steht ein Regal (`bo_regal`), und nach dem Ende führt Bo daheim durch sein Museum (`bo_heim`).
+- **Nach dem Ende** (`08v_faden_ende.js`): 45 Leute sagen beim ersten Ansprechen nach jedem Betreten einen Satz zum gewählten Ende, je Ende einen anderen. Nach Ende 3 sitzt in 16 Orten ein Wesen zu Besuch, nach Ende 1 in dreien.
+
+Neues Gespräch, Fund, neue Figur oder neuer Gast: ein Eintrag in `FADEN`, siehe Kopf von `08v_faden.js`. Geprüft wird alles mit `FA` in `tools/schnelltest.py`.
+
 ## Aufgaben
 
 Eintrag in `AUFGABEN`: `geber` (Karte, Figur), optional `an` (Empfänger), `ab` (ab wann), `text`, `fertig`, `bote: 1` (Botengang zu `an`, den man jederzeit abgeben kann: Dann ist `fertig` immer wahr, und Karte wie Tagebuch zeigen die Aufgabe trotzdem als offen), `lohn`, `geld`, `dinge` (Fundstücke, liegen nur während der Aufgabe da), `geheim` (Ort, zu dem sie führt), `danach` und `danachAn` (was Auftraggeber und Empfänger sagen, wenn alles erledigt ist, sonst gilt wieder ihr alter Text). Gelbes ? heißt verfügbar, grünes ! heißt abgeben. Auftraggeber stehen immer an ihrem Platz (`istGeber`).
 
-Geheime Orte (`KARTEN_ORTE` mit Art `geheim`) erscheinen erst nach dem ersten Besuch auf der Karte, zum Beispiel Alte Lichtung und Insel im Nebel (siehe `docs/biotope.md`). 84 Aufgaben insgesamt.
+Geheime Orte (`KARTEN_ORTE` mit Art `geheim`) erscheinen erst nach dem ersten Besuch auf der Karte, zum Beispiel Alte Lichtung und Insel im Nebel (siehe `docs/biotope.md`). 90 Aufgaben insgesamt.
 
 Liegen Dinge an mehreren Orten, zählt der Text sie nach einem Doppelpunkt auf, in derselben Reihenfolge wie in `dinge`: „Finde drei Funken: im Irrweg, in Altried und im Leisenlager.“ Sobald ein Teil gefunden ist, macht `sammelText` daraus von allein „Noch offen: …“. Was für alle Orte gilt, steht vor dem Doppelpunkt („in der Großen Mühle: im Radkeller, …“), sonst fällt es weg, sobald der letzte Ort gefunden ist. Wer selbst zählt, nimmt `nochOffen([[gefunden, 'im Irrweg'], …])` aus `js/08b_geschichte.js`. Ob jedes Ding zu sehen ist, sagt `tools/sichttest.py`, die Ortslisten prüft Abschnitt `MC`.
 
