@@ -35,6 +35,12 @@ Ordner `sand/`: 8 Karten draußen und 4 Kammern der großen Sanduhr. Probebilder
 
 Ordner `moor/turm/`: `glockenturm.png`, `dach1.png`, `dach2.png`, `schornstein.png` ersetzen `EXTRA_BILD.turm`, `dach`, `schornstein` in Altried. Fuß und Mitte bleiben wie bisher, Probebild `altried.entwurf.png`. Weil der Turm breiter ist, rücken die versunkenen Reste zur Seite: `['dach',2,9]` (Bild 1), `['dach',17,14]` (Bild 2), `['dach',7,20]` (Bild 1), `['schornstein',10,5]`, `[24,8]`, `[9,12]`, `[21,19]`. Die Alte Schule (`alte_schule.png`, 211 mal 174, Tür bei x 105) ersetzt die aus `haeuser/altried/`, Unterkante wie bisher, Fensterlichter in `liste.json`. Neu schneiden mit `schnitt.py`.
 
-## Innenräume (Probe)
+## Innenräume
 
-Ordner `innen/`: Der alte Raum wird als ganzes Bild (ohne Figuren) vorgelegt und neu gemalt, danach auf die alte Größe verkleinert. Möbel, Wände und Wege bleiben dabei an ihrem Platz. Was vor der Figur stehen muss, lässt sich mit den Umrissen der alten Dinge aus dem neuen Bild ausschneiden. Erst eine Probe, noch nicht abgenommen.
+Ordner `innen/bilder/`: alle 189 Räume neu gemalt, je Raum ein Bild in Originalgröße (Name gleich Karte). Noch nicht vom Besitzer abgenommen, noch nicht im Spiel.
+
+- **Was im Bild steckt:** Boden, Wände, Möbel und der gemalte Rand. **Nicht im Bild:** Figuren, Fundsachen (Beutel) und alles, was der Raum laufend selbst zeichnet (`leben`: schlafende Riesentiere, Uhrzeiger, Mühlrad, Glocken, Badegäste, Flammen). Das muss beim Einbau weiter obendrauf gezeichnet werden. Der gemalte Rand dagegen (die Zeichnung mit y = -1e6 aus `08j_umgebung.js`) ist schon drin.
+- `bewegt.json`: `eigenes_leben` = Räume, deren `leben` weiterlaufen muss, `dinge` = weitere Räume mit bewegten Feldern (dort steckt der erste Zustand im Bild, also das bewegte Ding nicht ein zweites Mal davor setzen).
+- **Was vor der Figur steht**, lässt sich mit den Umrissen der alten Dinge (`teile.dinge`) aus dem neuen Bild schneiden. Die Plätze stimmen bis auf wenige Punkte.
+- **Kleine Abweichungen:** Einige Schildchen an der Wand sind leer oder ein Bild geworden (`hg_haus_j`, `hg_esse`, `rh_haus_d`, `hg_haus_c`), in `hh_haus_c` fehlt die rote Tasse im Eis, in `tt_haus_f` steht oben links eine Kanne statt der Torte.
+- **Neu malen:** `werkzeug/leer.js` holt die leeren Räume aus dem Spiel (gehört nach `tools/`), `vorbereiten.py` legt die Vorlagen an, `texte.txt` beschreibt jeden Raum, `wahl.json` nennt den gewählten Versuch, `fertig.py` verkleinert und gleicht die Farben an, `vergleich.py` zeigt die auffälligsten Unterschiede zum alten Raum. Rohbilder und Vorlagen liegen nicht im Projekt.

@@ -1,0 +1,189 @@
+haus_spieler=Z=home of a child in a jungle village. The whole big middle area is the FLOOR seen from straight above: wide warm wooden planks. The narrow strip at the top is the back wall with two windows, the strips at the left, right and bottom are thick walls, all walls made of warm bamboo canes tied with rope, with woven leaf mats, moss and small ferns. On the floor stand: bookshelf with colourful books and writing desk with a letter at the top, potted plants, small iron stove with fire, sink, chair, two tables with food, kitchen counter, a bed with red blanket at the upper right, long red woven carpet
+haus_bo=house of an inventor of maps: blackboard floor with chalk drawings, indoor pond with jetty, desks, shelves, bed
+zelt=Z=explorer tent in a jungle village. The whole big middle area is the FLOOR seen from straight above: patchwork ground sheets and grass mats. The narrow strip at the top is the back wall with two windows, the strips at the left, right and bottom are thick walls, all walls made of sand coloured tent canvas held by bent branches and ropes with small flags. On the floor stand: all furniture as in the picture
+rasthaus_l=Z=inn in a jungle river village. The whole big middle area is the FLOOR seen from straight above: light wooden planks. The narrow strip at the top is the back wall with two windows, the strips at the left, right and bottom are thick walls, all walls made of bamboo canes with green lianas and leaves. On the floor stand: shelves with cups in the upper left and right corner, a long wooden reception counter with three green leaf plates, a long flat woven carpet, two small tables, two white notice boards at the side walls, two potted plants, a door mat
+kraemer_l=Z=shop in a jungle river village. The whole big middle area is the FLOOR seen from straight above: light wooden planks. The narrow strip at the top is the back wall with two windows, the strips at the left, right and bottom are thick walls, all walls made of bamboo canes with green lianas and leaves. On the floor stand: shelves with coloured bottles and jars at the left and right side, a long wooden shop counter with small colourful goods, two small chests, a long flat woven blue carpet at the bottom, a door mat
+haus_l=round woven basket platform in the trees beside a waterfall, green rug, bed, small tables
+haus_b=library inside a snail shell: spiral of bookshelves, green carpet, armchair, lamp
+haus_b2=room in two hollow tree trunks: floor of tree rings, moss and bark walls, shelves, bed
+rasthaus_b=Z=tree house inn in the jungle canopy. The whole big middle area is the FLOOR seen from straight above: round tree slices and planks. The narrow strip at the top is the back wall with two windows, the strips at the left, right and bottom are thick walls, all walls made of thick living branches, bark and big green leaves. On the floor stand: shelves with cups in the upper left and right corner, a long wooden reception counter with three green leaf plates, a long flat woven carpet, two small tables, two white notice boards at the side walls, two potted plants, a door mat
+halle1=S=beehive hall: golden honeycomb floor and walls, honeycomb blocks, dripping honey, hedge row, beehives of straw, green cactus like bushes, windows with warm light
+tempel1=S=overgrown jungle temple: mossy carved stone blocks, round stone pillars, tall green grass patches, dark pits, ferns and roots in the cracks
+tempel2=S=open temple roof high above the jungle in the wind: mossy carved stone slabs, stone pillars, tall green grass patches, small rain pool, golden telescope
+tempel3=S=sleeping chamber of a temple: mossy carved stone slabs, violet niches around, two water basins, tall green grass patches, big carved stone tablet on the back wall
+atem=empty cave under an old tree root: bright green moss floor with brown earth patches, curved brown roots at the edge, dark wood grain walls; the moss floor is empty
+grotte=S=crevice cave: mossy rock floor, dark blue rock walls with crystals and stalagmites, turquoise pond, tall green grass patches
+turm1=round tower room seen from above: grey stone floor ring around a deep dark round well with water at the bottom, spiral stair at lower left, small windows, ivy; the well is open and empty
+turm2=flooded choir room of a bell tower: dark teal stone, four hanging bells, ripples of water, reeds
+turm3=round chamber of names: curved stone wall with engraved lines, pool with an old mossy bell in the middle
+rueckgrat1=temple built from dragon ribs and golden scales, long rib bones, moss
+rueckgrat2=gallery of beige dragon scales high in the clouds with rib bones and moss patches
+rueckgrat3=empty sandy yellow scale-patterned floor with a few moss patches and small blue crystals, low golden ridge wall around it, one dark spiral hole at the bottom, small white pedestal top right; the middle is completely empty floor
+schlaf1=dream bedroom: violet wood, pink round rug, hanging clothes, little clouds, pillars
+schlaf2=rainbow shaped hallway in a night sky with doors and a crescent moon
+schlaf3=giant bed in a violet night room with patchwork blanket, slippers, alarm clock, lamp on night table
+wrack1=sunken shipwreck deck under water, dark planks, broken shelves, papers, seaweed around
+wrack2=curved crew deck of a sunken ship with hammocks and red carpet
+wrack3=captain's cabin: dark wood, golden compass rose on the floor, desk, telescope, globe, bed, starry windows
+turmtreppe=S=round room at the foot of an old lighthouse: wet sea stone slabs with barnacles, algae and moss, stone pillars, curved wall with small warm lamps, stone stairs
+leuchtfeuer=S=open lantern platform on top of an old lighthouse above the dark blue sea: wet sea stone slabs with algae, stone pillars, small lamp house with red roof
+muehle1=cellar of a big mill: stone islands, turquoise water, big wooden water wheel, small bridges, red lamps
+muehle2=grain floor of a mill: yellow grain slides, wooden floor, cog wheels over dark water, flour sacks, grain heap
+muehle3=wooden beams in a mill with huge red brown cog wheels, ropes with weights, grain heap
+muehle4=windmill hub with four wing walkways seen from above, high above a patchwork of yellow green and red fields
+schule_a=old half flooded school: quarter circle rows of small desks, mossy green tiles, blackboard, brick wall
+rasthaus_s=Z=stilt inn in a foggy swamp. The whole big middle area is the FLOOR seen from straight above: weathered grey brown boards. The narrow strip at the top is the back wall with two windows, the strips at the left, right and bottom are thick walls, all walls made of weathered grey brown boards, reed mats and moss, small warm lanterns. On the floor stand: shelves with cups in the upper left and right corner, a long wooden reception counter with three green leaf plates, a long flat woven carpet, two small tables, two white notice boards at the side walls, two potted plants, a door mat
+haus_archiv=tall narrow archive room: walls full of scroll shelves, ladders, papers on the wooden floors
+haus_stelz=stilt hut in a dark foggy swamp: weathered planks, very dark blue teal water with reeds and water lilies, warm lantern, bed, round rug, boat
+rasthaus_t=Z=inn on a mountain terrace. The whole big middle area is the FLOOR seen from straight above: honey coloured planks. The narrow strip at the top is the back wall with two windows, the strips at the left, right and bottom are thick walls, all walls made of warm golden sandstone blocks and wooden beams. On the floor stand: shelves with cups in the upper left and right corner, a long wooden reception counter with three green leaf plates, a long flat woven carpet, two small tables, two white notice boards at the side walls, two potted plants, a door mat
+kraemer_t=Z=shop on a mountain terrace. The whole big middle area is the FLOOR seen from straight above: sandstone slabs. The narrow strip at the top is the back wall with two windows, the strips at the left, right and bottom are thick walls, all walls made of warm golden sandstone blocks and wooden beams. On the floor stand: shelves with coloured bottles and jars at the left and right side, a long wooden shop counter with small colourful goods, two small chests, a long flat woven blue carpet at the bottom, a door mat
+haus_t1=house of floating floors at sunset: checkered kitchen floor, grass rug floor, wooden floor, small stairs, small floating islands
+haus_t2=crooked wooden workshop on a green terrace slope: tools, crooked tables, wood shavings
+rasthaus_g=Z=inn on a high mountain peak. The whole big middle area is the FLOOR seen from straight above: honey coloured planks. The narrow strip at the top is the back wall with two windows, the strips at the left, right and bottom are thick walls, all walls made of pale grey mountain stone and thick wooden beams with a little snow on the outside. On the floor stand: shelves with cups in the upper left and right corner, a long wooden reception counter with three green leaf plates, a long flat woven carpet, two small tables, two white notice boards at the side walls, two potted plants, a door mat
+halle2=mountain cave hall in steps with dark ledges, round skull shaped stones, straw nest, snow at the top
+haus_g1=snow researcher's house: left half snow field with snowman and instruments, right half wooden study with bed and rug
+haus_g2=half round panorama room with snowy mountain windows, telescope, wooden floor, turquoise rug
+rasthaus_p=Z=inn inside a giant mushroom. The whole big middle area is the FLOOR seen from straight above: pale lilac planks. The narrow strip at the top is the back wall with two windows, the strips at the left, right and bottom are thick walls, all walls made of soft pale violet mushroom flesh with fine gills and small glowing blue mushrooms. On the floor stand: shelves with cups in the upper left and right corner, a long wooden reception counter with three green leaf plates, a long flat woven carpet, two small tables, two white notice boards at the side walls, two potted plants, a door mat
+kraemer_p=Z=shop under a giant mushroom. The whole big middle area is the FLOOR seen from straight above: smooth violet cave stone tiles. The narrow strip at the top is the back wall with two windows, the strips at the left, right and bottom are thick walls, all walls made of soft pale violet mushroom flesh with fine gills and small glowing blue mushrooms. On the floor stand: shelves with coloured bottles and jars at the left and right side, a long wooden shop counter with small colourful goods, two small chests, a long flat woven blue carpet at the bottom, a door mat
+haus_p=house in a mushroom: round pale violet walls, mushroom oven with fire, green grass rug, mushroom beds
+halle3=hall of giant coloured mushroom caps as platforms in a dark violet cave
+rasthaus_f=Z=inn at a rocky coast built from an old ship. The whole big middle area is the FLOOR seen from straight above: bleached ship planks. The narrow strip at the top is the back wall with two windows, the strips at the left, right and bottom are thick walls, all walls made of bleached drift wood and blue ship planks with rope, shells, starfish and a fishing net. On the floor stand: shelves with cups in the upper left and right corner, a long wooden reception counter with three green leaf plates, a long flat woven carpet, two small tables, two white notice boards at the side walls, two potted plants, a door mat
+kraemer_f=Z=shop at a rocky coast built from an old ship. The whole big middle area is the FLOOR seen from straight above: bleached ship planks. The narrow strip at the top is the back wall with two windows, the strips at the left, right and bottom are thick walls, all walls made of bleached drift wood and blue ship planks with rope, shells and glass floats. On the floor stand: shelves with coloured bottles and jars at the left and right side, a long wooden shop counter with small colourful goods, two small chests, a long flat woven blue carpet at the bottom, a door mat
+haus_f1=house in a boat hull: wooden deck floor, steering wheel, red white rim, water around
+haus_f2=button house: heaps of colourful buttons, wooden floor, pink sofa, table
+fundbuero=Z=lost property office at a rocky coast. The whole big middle area is the FLOOR seen from straight above: bleached ship planks. The narrow strip at the top is the back wall with two windows, the strips at the left, right and bottom are thick walls, all walls made of bleached drift wood and green ship planks with rope and many hanging lost umbrellas, keys and hats. On the floor stand: shelves with coloured bottles and jars at the left and right side, a long wooden counter, two small chests, a door mat
+haus_ilva=triangular cliff hut with dark blue floor, many notes hanging on strings, plants, white rock and sea outside
+rathaus=town hall: yellow white checkered hall, wooden side rooms, blue round emblem, red white carpets, plants
+halle_heide=round rotating mill hall: ring shaped wooden floor full of craft stations around a dark gap with a big millstone in the middle
+halle_heide2=round wooden room in a windmill head with a big red wheel and round window, kites outside
+halle_frost=long ice organ hall in three frozen levels, icicles, snow edges, organ pipes of ice at the top
+halle_kueste=cross section of an old wooden ship with water filled rooms, mast, cannons, wooden decks
+halle_sand=many small rooms with golden rims in a desert palace: red white spiral rooms, water basins, tiled rooms, violet star rooms
+halle_asche=foundry with a giant cauldron of glowing metal, lava, stone islands, rails, pipes, cog wheels
+kaufhaus1=round department store ground floor with many small market stands, clock, escalator, cream floor
+kaufhaus2=fashion floor of a department store: plum red floor in the shape of a hat, clothes racks, hats, mirrors
+kaufhaus3=toy floor of a department store in the shape of a puzzle piece: sky blue floor, toy train, teddy bear, castle, rainbow slides
+kaufhaus4=roof garden of a department store: glass dome, ferris wheel, flower beds, cafe tables
+gw_haus_a=hat maker's shop in the shape of a hat: green and cream striped floor, yellow carpet path, hat stands
+gw_haus_b=round turning room with a big compass on the wooden floor, stone ring wall
+kartenhaus=map house: white map pieces on a parchment floor, wooden walls, compass tools
+gw_haus_c=crooked wooden room, sloping walls of red bricks, small furniture
+gw_haus_d=village school in a wooden mill shape: parquet floor, small desks, blackboard, gallery
+gw_haus_e=bakery: warm brick floor with flour, big bread oven, tables with loaves
+gw_haus_f=round pigeon post office: colourful tile floor with stamps, letter shelves, counter
+gw_haus_f_oben=round pigeon loft: straw, nest boxes, small doves, colourful letters
+gw_haus_g=honeycomb house: hexagon rooms with golden honeycomb floor and honey jars, flower meadow outside
+gw_haus_h=room by a stream: wooden floor above, grey stone floor below, narrow stream across, shelf, stove, round rug, mill stone, long table, globe, flour sacks, water channel at top; no wheel
+gw_haus_j=small museum: wooden floor, red carpet, pedestals with exhibits, round room with pink flower mosaic
+gw_haus_k=rehearsal room in the shape of a trumpet: golden floor, wooden stage, music stands, instruments, harp
+gw_haus_l=sail maker: long room with red blue white sail cloth on the floor, sewing table, ropes
+gw_haus_m=room inside a big wooden barrel: round planks, barrels at the wall
+gw_muehle=tall mill interior with wooden floors in levels, cog wheels, millstone, stone walls, sky outside
+gw_muehle_oben=wooden round terrace on top of a mill with a straw dome, white fence, fields around
+rasthaus_gw=inn in the shape of a bread loaf: orange yellow diamond tiles, wooden counter, beds, blue runner
+kraemer_gw=shop in the shape of a straw hat: green cream checkered floor, counter, shelves, cloth table
+sw_haus_a=room in a hay stack: straw floor and walls, red white round rug, round table
+sw_haus_b=shepherd's wagon: long red wooden floor, green rug, small sheep toys, stove
+sw_haus_c=very long cottage room with one long laid table on a red carpet, stone floor
+sw_haus_d=burrow under a field: warm earth floor, roots, small furniture
+sw_haus_e=open barn: straw floor, wooden posts, ladder
+sw_haus_f=roof garden in the shape of a big green leaf, watering cans, vegetable beds around
+rasthaus_sw=inn with pink brick floor, black white checkered oval rug, stork eggs, tiled wall
+kraemer_sw=shop inside a green corn husk: wooden counter with little boxes, shelves, garlic string, carrot barrel, corn crate, blue chest, round window, brown stone floor
+hh_haus_a=clock house in the shape of an onion dome: green cream wavy floor, checkered entrance, big clock
+hh_haus_a_oben=round clock room with dial on the floor and a big silver bell, small balcony with snow
+hh_haus_b=cooper's workshop on a red wooden barrel floor, barrels, snow and berries outside
+hh_haus_c=ice storage: pale blue ice blocks floor, round hall with ice drawers, snow outside
+hh_haus_d=room inside a lantern: glowing golden floor, big candle flame in the middle, sleeping cat on a cushion
+hh_haus_e=stove doctor's practice: green tiles, small stoves in beds, fire wood
+hh_haus_f=laundry: oval pool with foam and wooden bridge, wooden floor, washing lines
+hh_haus_g=bakery with quilted pastel floor, brick oven, dough bowls on small stools
+hh_haus_h=sleigh shaped long house with blue wooden floor, red rug, sledge
+hh_haus_i=room in a frozen wave: grey wooden ship floor, big ice wave spiral, ship's wheel, bed
+hh_haus_j=house of two snow globes: left ice blue star floor, right warm wooden floor with coloured blankets
+hh_bad=bath house: turquoise steaming pool, cream tiles, plants, snow and rocks outside
+hh_markthalle=market hall in three levels with stands, wooden floors, blue tiles, stove
+rasthaus_hh=warm wooden inn with beds with thick blankets, counter with knitted hats, small fir trees, fire place
+kraemer_hh=shop in the shape of a tea cup: orange cream swirl tiles, golden pot, shelves
+dd_haus_a=room of knitted wool in the shape of a bobble hat: pink white knit pattern floor
+dd_haus_b=patchwork quilt room: triangular room with many coloured patches, bookshelf
+dd_haus_c=heart shaped wool room: pastel yellow and pink spiral carpet, small knitted chairs, snowmen outside
+dd_haus_d=pillow shaped room with orange striped cloth floor, big pile of cushions in the middle
+dd_haus_e=room of violet knitted wool, yarn balls, knitting basket
+dd_haus_f=slipper workshop in the shape of two slippers: rose felt floor with white flowers, shelf with slippers
+rasthaus_dd=soft inn of feather beds: pink stripes, thick pillows, white counter
+kraemer_dd=shop in the shape of a tea pot: yellow cream diamond tiles, blue striped rim
+tt_haus_a=star shaped observatory: dark blue floor with golden constellations, big telescope
+tt_basar=bazaar hall with three arched stands, terracotta floor, violet star mosaic
+rasthaus_tt=desert inn with rose tiles, striped awning, seat cushions, counter
+tt_haus_b=desert kitchen in the shape of a pan: turquoise mosaic floors, giant copper pot
+tt_haus_c=house of wind towers in a horseshoe shape: rose sand striped floor, wind bags, bottles
+kraemer_tt=desert shop with orange brown floor stones, violet counter, clocks, signs without letters
+tt_haus_d=inside of a giant clay jug: round smooth terracotta walls, empty clean clay floor, pottery patterns outside
+tt_haus_e=tailor of shadows: cloth shaped room of yellow cream striped fabric, small tables, shadows of animals on the floor
+tt_haus_f=tea room in the shape of a grape bunch: round violet rugs between green hedges, small tea tables
+tt_haus_g=palace of the bailiff: cream tiles, four round corner rooms with blue sun mosaics, water basin, small trees
+tt_haus_h=dye works: cream stone floor with colour stains, dye pots, blue cloth, marbled colours outside
+tt_haus_i=round house around a hole with a small palm tree, clay oven, turquoise white swirl floor
+tt_bad=bubble bath house in the shape of a flower: white stone, turquoise tiled pool, foam
+tt_haus_j=long red carpet with little houses woven into it, wool racks, looms
+tt_haus_k=date house in the shape of a crescent: yellow stone path around palms
+tt_haus_l=room in the shape of an open book: cream pages with ink lines, bookshelves, reading lamp
+tt_haus_m=stair house: rose checkered platforms joined by a turquoise stair, small signs without letters, blue violet cube pattern outside
+tt_haus_m_oben=attic room in the shape of a comma: dark wooden floor, bookshelf, kite, striped rug
+tt_haus_n=room in the shape of an open hand: rose henna pattern floor, small jewellery things on the finger tips
+tt_haus_o=painter's studio in two round rooms joined by a ladder: wooden floor, easel, paint stains, framed animal pictures
+sb_haus_a=small flea circus in a tent: round sand ring, benches, small stage
+rasthaus_sb=desert inn with two round straw mats, hammocks, awning
+kraemer_sb=shop in the shape of a watermelon slice: red melon floor with black seeds, green striped counter
+sb_haus_b=spring house in the shape of a shell: turquoise ribbed floor, six small water basins
+sb_haus_c=ice cellar: blue ice floor, ice blocks, snowman, melting icicles, wooden entrance, hot sand waves outside
+sb_haus_d=camel beauty parlour: rose checkered floor, mirrors, straw boxes with camels
+sb_haus_e=round yurt: red felt carpet with white drops, camp fire in the middle, lattice wall
+hg_haus_a=small friendly town jail: dark iron walls, golden brick floor, striped bed, black rock outside
+hg_haus_b=pottery in the shape of a vase: red white circle floor, brick kiln neck, clay pots
+hg_haus_c=forge hall: violet stone, huge iron hammer on a round glowing floor, cog wheels outside
+hg_haus_d=room inside a golden bell: violet round waves on the floor, bell clapper, music notes
+hg_haus_e=tiny room in a silver thimble: red white checkered floor, armchair, sewing things
+hg_haus_f=room inside bellows: folded red wooden floor, golden rim
+hg_haus_g=soup kitchen in the shape of a bowl: blue white checkered floor, giant pot of orange soup
+hg_haus_h=four small round domed rooms in different colours between rocks and plants
+hg_haus_i=rainbow distillery in the shape of a glass pipe: turquoise glass rooms, copper kettle, wooden bridge
+hg_haus_j=iron library: turquoise iron tiles, bookshelves on rails, crane
+hg_haus_j_oben=reading dome in a horseshoe shape: rose checkered floor, telescope, big open book
+hg_haus_k=lucky smithy: green floor with clover pattern, anvil, horse shoes, forge fire
+hg_haus_l=office in the shape of a flower: parquet floor, big desk with papers, golden rope barriers, waiting numbers
+hg_esse=great forge hall in the shape of a cross: grey stone, huge copper hood with coals, anvil, red carpet
+hg_esse_unten=dark brown lava cave with cracked stone floor, glowing orange cracks around, small yellow helmet, one long pipe along the wall, small signs, small window; the floor is empty
+hg_glutmesser=room in the shape of a giant thermometer: colourful round dial floor, long wooden stair, glowing orange ball
+rasthaus_hg=inn in the shape of a copper kettle: red white wavy floor, counter, armchairs, orange walls
+kraemer_hg=shop with orange diamond tiles in a turquoise copper dome, counter, shelves
+rh_haus_a=half round house with rose cream arc floor, violet curtain wall, small furniture
+rh_haus_b=driver's cab in the shape of a cone: yellow wooden floor, red white striped walls, levers, target rug
+rasthaus_rh=spa inn: cream floor with yellow and turquoise dots, bath tubs, shelves
+rh_haus_c=lamp workshop: dark violet floor, glowing lava lamps
+rh_haus_d=stable for small walking houses: straw floor, earth walls, small fences
+rh_haus_e=chili pod barn: pale wooden floor, chili strings, round room with a big plant
+kraemer_rh=shop with turquoise wooden floor, red carpet, yellow white awning, shelves
+halle_kraft=S=wrestling hall in a forest: warm wooden log walls, mossy stone slabs, stone pillars, weights, two square holes, lever
+halle_flut=S=hall of a hundred water pipes: wet mossy stone slabs, copper and turquoise pipes with wheels around, sandy ground field in the middle, water gutter
+halle_kerze=S=hall of the last candle in a swamp ruin: dark mossy stone slabs, stone pillars, hundreds of small melted candles with warm light around
+halle_fund=S=hall of lost things at the coast: pale blue grey stone slabs with light stripes from windows, shelves with tools, keys and shells around
+geroell=S=boulder cave: mossy rock slabs, big round boulders around, tall green grass patches, stone pillars, small stone table
+stollen=S=old mine tunnel: rock slabs with moss, wooden beams, dark shafts, tall green grass patches, stone tablet, brown earth walls with tools
+wispersaal=whispering hall: dark blue round paving, violet crystal pillars, glowing blue shell lamps, small fountain
+versunken=S=sunken wet lane: mossy cobble stones, tall green grass patches, broken wooden hatches, row of small coloured house roofs under water around, stone tablet
+nesthof_stube=cozy round living room woven like a nest: straw walls, wooden floor, red blue round rug, turquoise stove, round windows
+sg_rast=hay inn: hay walls, wooden floor, round pastel rug, bean bags, counter of hay bales
+sg_tor=bamboo gate house: green tatami mats, bamboo counter, red runner, round lamps
+ub_lausch=inside a big white pearl shell: smooth spiral walls in pastel colours, small pink cushion
+ub_deck1=keel corridor of a sunken ship: beige planks with sand, white rib beams, small side cabins, seaweed
+ub_deck2=ball room of a sunken ship: blue white cloud floor, golden rim, candelabra tables, red stage
+ub_deck3=steering house of a sunken ship in the shape of a shell: pale curved floor, ship's wheel, hour glass, dark sea
+rasthaus_ub=underwater inn in the shape of a fish: wooden floor, shell beds, turquoise round rug, table
+ub_kram=underwater shop in a snail shell: violet cream curved stripes, shelves with bottles, counter
+ub_haus_a=round wooden underwater house: shell sofa, turquoise rug, tables, ladder
+ub_haus_b=round underwater house in the shape of a pastry spiral: cream spiral floor, small blue pool, shells
+ub_haus_c=museum of things from above: red floor with golden pattern, pedestals with household things, blue carpet
+ub_glocke=round breathing room: turquoise white rings, deep blue pool in the middle, wooden shelves, shells
+halle_glocken=round bell hall under water: many bells on frames, turquoise and golden floor
