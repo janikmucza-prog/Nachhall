@@ -4,6 +4,7 @@ Zwoelf Karten: Schneepass, Eisspiegel, Tannengrund, Lawinenhang, Gletschertor, D
 
 ## Dateien
 * `stuecke.json` Beschreibungen, `roh/` gemalte Bilder auf rosa Grund (Schnee ist weiss, darum kein weisser Grund), `wahl.json` gewaehltes Bild je Teil, `ausschneiden.py [namen]` schneidet aus und verkleinert.
+* Die fertigen Teile stammen aus den ungekuerzten Rohbildern. `roh/` ist auf 256 Farben verkleinert, ein neues Ausschneiden kann um einen Punkt abweichen.
 * `karten/NAME.json` was wo steht, `karten/NAME.plan.json` das Raster, `karten/NAME.licht.json` Lichtpunkte der Hoehlen.
 * `stadt/` Haeuser und Sachen von Daunendorf und Hohenfrost, aus dem laufenden Spiel uebernommen. Die Haeuser bleiben, neu sind Schnee, Wald, Felskanten und Steg. In Hohenfrost bleibt auch das Pflaster (`stadt/hohenfrost/boden.png`).
 * `wesen/` Winterra und Polarhorn aus dem Spiel, nur zur Ansicht.
