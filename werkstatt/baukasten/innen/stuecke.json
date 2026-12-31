@@ -1,0 +1,54 @@
+{
+ "arten": {
+  "raum": {
+   "vor": "Repaint this top-down video game room in a much richer hand painted detailed pixel art style: thin dark outlines, soft rounded shapes, warm soft shading and shadows under the furniture, rich natural materials, lovely small details. ",
+   "nach": " Keep the camera, the room outline, the size and the exact position of every single thing unchanged, everything stays exactly where it is in the picture, same walkable empty floor. No people, no animals, no text, no letters, no added objects."
+  }
+ },
+ "stuecke": {
+  "haus_spieler": {
+   "art": "raum",
+   "vorlage": [
+    "haus_spieler"
+   ],
+   "malen": [
+    960,
+    768
+   ],
+   "text": "It is a cozy home inside a jungle village: walls of thick bamboo and woven leaves with moss and small ferns, floor of warm wooden planks, woven red carpet, wooden furniture with rounded edges."
+  },
+  "haus_stelz": {
+   "art": "raum",
+   "vorlage": [
+    "haus_stelz"
+   ],
+   "malen": [
+    960,
+    576
+   ],
+   "text": "It is a stilt hut in a dark foggy swamp: weathered grey brown planks, dark green water with reeds and water lilies around it, warm lantern light."
+  },
+  "tt_haus_d": {
+   "art": "raum",
+   "vorlage": [
+    "tt_haus_d"
+   ],
+   "malen": [
+    960,
+    896
+   ],
+   "text": "It is the inside of a giant clay jug in a desert town: round smooth terracotta walls, pottery patterns, turquoise details."
+  },
+  "rasthaus_l": {
+   "art": "raum",
+   "vorlage": [
+    "rasthaus_l"
+   ],
+   "malen": [
+    960,
+    768
+   ],
+   "text": "It is a cozy inn in a jungle village at a river: walls of bamboo and hanging lianas with leaves, floor of light wooden planks, woven red carpet, wooden counter with rounded edges."
+  }
+ }
+}

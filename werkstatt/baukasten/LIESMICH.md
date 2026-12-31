@@ -30,3 +30,11 @@ Ordner `sand/`: 8 Karten draußen und 4 Kammern der großen Sanduhr. Probebilder
 - Rippen im Knochental (`rippen`) sind Bögen, unter denen man durchgeht. Oasen (`oasen`) sind einzelne Bilder, damit die falschen verschwinden können. Inseln im Treibsand heißen `felsen`.
 - In der vierten Kammer fehlt das große Wesen auf dem Probebild, es kommt aus dem laufenden Spiel.
 - Prüfen: `pruefen.py NAME FIGUREN` nennt die Felder, die zu sperren sind. `fuss.py` prüft die Häuser. In der Glaswüste wird ein einzelnes Feld (27,17) hinter dem Glasofen unerreichbar.
+
+## Altried: Glockenturm, Dächer, Schornsteine
+
+Ordner `moor/turm/`: `glockenturm.png`, `dach1.png`, `dach2.png`, `schornstein.png` ersetzen `EXTRA_BILD.turm`, `dach`, `schornstein` in Altried. Fuß und Mitte bleiben wie bisher, Probebild `altried.entwurf.png`. Weil der Turm breiter ist, rücken die versunkenen Reste zur Seite: `['dach',2,9]` (Bild 1), `['dach',17,14]` (Bild 2), `['dach',7,20]` (Bild 1), `['schornstein',10,5]`, `[24,8]`, `[9,12]`, `[21,19]`. Neu schneiden mit `schnitt.py`.
+
+## Innenräume (Probe)
+
+Ordner `innen/`: Der alte Raum wird als ganzes Bild (ohne Figuren) vorgelegt und neu gemalt, danach auf die alte Größe verkleinert. Möbel, Wände und Wege bleiben dabei an ihrem Platz. Was vor der Figur stehen muss, lässt sich mit den Umrissen der alten Dinge aus dem neuen Bild ausschneiden. Erst eine Probe, noch nicht abgenommen.

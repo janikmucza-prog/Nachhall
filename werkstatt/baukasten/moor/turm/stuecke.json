@@ -1,0 +1,100 @@
+{
+ "arten": {
+  "turm": {
+   "vorlage": [
+    "schule",
+    "halle"
+   ],
+   "vor": "The pictures only show the art style of a video game: detailed pixel art, thin dark outline, soft shading, rich hand made details. Do not copy their shapes or buildings. In this art style draw one completely different building with its own shape: ",
+   "nach": " It is an old bell tower that has sunk a little into a flooded swamp long ago. One dark open arched doorway without a door in the middle at the bottom, completely free and clearly visible, with a flat stone doorstep. Wide heavy and stout, only a little taller than wide, soft rounded shapes. Mossy quiet colours: grey green stone, moss, slate blue, warm brass bell. Exact straight front view, no perspective, soft even light. Only this one building, whole building in frame with a margin, plain pure flat magenta background, no ground, no water, no shadow, no people, no face, no text, no letters, no clock."
+  },
+  "ding": {
+   "vorlage": [
+    "schule"
+   ],
+   "vor": "The pictures only show the art style of a video game: detailed pixel art, thin dark outline, soft shading, rich hand made details. Do not copy their shapes or objects. In this art style draw one completely different object with its own shape: ",
+   "nach": " Mossy quiet colours. Exact straight front view, slightly from above. Lower edge is one straight horizontal line, as if it sticks out of water. Only this one object, whole object in frame with a margin, plain pure flat magenta background, no water, no ground, no shadow, no people, no text."
+  },
+  "nach": {
+   "vorlage": [
+    "wurzel"
+   ],
+   "vor": "Redraw this old swamp bell tower in exactly the same art style, same green willow curtain on top, same thick twisted roots, same grey blue stone, same dark open arched doorway with flat stone doorstep in the middle at the bottom. ",
+   "nach": " Exact straight front view. Background plain pure flat bright magenta everywhere, also in every gap between roots and wall. No ground, no water, no shadow, no people, no text."
+  }
+ },
+ "stuecke": {
+  "t_rund": {
+   "art": "turm",
+   "malen": [
+    832,
+    1024
+   ],
+   "text": "a very wide round stone tower with a fat bulging belly, big rounded field stones half covered with thick moss and hanging ivy, at the top a wide open belfry with four stout stone pillars and one huge brass bell clearly visible in it, above it a wide drooping mushroom like shingle roof in slate blue with moss, bent tip."
+  },
+  "t_glocke": {
+   "art": "turm",
+   "malen": [
+    832,
+    1024
+   ],
+   "text": "the whole tower is shaped like one giant old bell: a flared wide bottom rim, rounded shoulders, made of green weathered copper plates with moss and rivets, a few small round windows with warm light, on top a small open wooden belfry with a little shingle roof and a shining brass bell."
+  },
+  "t_wurzel": {
+   "art": "turm",
+   "malen": [
+    832,
+    1024
+   ],
+   "text": "a stout stone tower held together by the thick twisted roots of a huge old swamp willow that grows out of its broken top, the hanging willow branches form the roof like a green curtain, below them a wide open arched belfry with one huge brass bell, moss and small glowing mushrooms on the stones."
+  },
+  "t_schief": {
+   "art": "turm",
+   "malen": [
+    832,
+    1024
+   ],
+   "text": "a stout old stone tower in three stacked slightly crooked rounded storeys, each storey wider than the one above, each with its own drooping mossy slate blue shingle eave, the top storey is an open belfry with one huge brass bell hanging in it, small round windows with warm light, ivy, water plants at the foot."
+  },
+  "dach1": {
+   "art": "ding",
+   "malen": [
+    896,
+    576
+   ],
+   "text": "only the top part of a sunken village house roof: a crooked slate blue shingle roof with a ridge, moss, a few missing shingles with a dark hole, one small round attic window. Wide and low."
+  },
+  "dach2": {
+   "art": "ding",
+   "malen": [
+    896,
+    576
+   ],
+   "text": "only the top part of a sunken village house roof: a rounded drooping reed thatch roof, brown and olive, thick moss patches and small white flowers, a tiny dormer window in the middle. Wide and low."
+  },
+  "schorn": {
+   "art": "ding",
+   "malen": [
+    576,
+    768
+   ],
+   "text": "only the top of an old brick chimney of a sunken house, slightly crooked, reddish brown bricks with moss, a small bird nest of twigs on top."
+  },
+  "t_neu1": {
+   "art": "nach",
+   "malen": [
+    896,
+    1024
+   ],
+   "text": "Change: the tower is wider, and above the doorway there is one single very wide round arched opening with only one huge golden brass bell hanging in it, the bell fills the opening. Only one bell. The roots grow tightly on the wall without gaps."
+  },
+  "t_neu2": {
+   "art": "nach",
+   "malen": [
+    896,
+    1024
+   ],
+   "text": "Change: the tower is wider and leans a little to the left, half a storey sunk, with one single big open belfry window with one large golden brass bell, only one bell in the whole picture, two small round windows with warm yellow light left and right of the doorway, roots tightly on the wall without gaps, big moss cushions."
+  }
+ }
+}
