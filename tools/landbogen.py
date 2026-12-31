@@ -28,7 +28,7 @@ def putzen(im):
     for x in range(w):
         unten = next((y for y in range(h - 1, h - 5, -1) if p[x, y][3]), None); oben = unten
         while oben and p[x, oben - 1][3]: oben -= 1
-        if h > 110 and unten is not None and unten - oben < 3:
+        if h > 110 and abs(x - w / 2) > 28 and unten is not None and unten - oben < 3:      # in der Mitte liegt die unterste Stufe der Treppe
             for y in range(oben, unten + 1): p[x, y] = (0, 0, 0, 0)
         for y in range(h):
             if p[x, y][3] == 0: p[x, y] = (0, 0, 0, 0)
