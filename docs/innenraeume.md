@@ -38,7 +38,8 @@ Das Bild zeigt den Raum, wie er am Anfang ist.
 | `k.fundSelbst` | Der Raum zeigt seinen Fund selbst (das Nest in `halle_heide`), es kommt kein Beutel dazu |
 | `k.alles` | Baut den ganzen Raum auf einmal, wenn er sonst nur nach und nach erscheint (die Kammern in `halle_sand`) |
 | `o.genau` | Steht an einem Möbel: Hier kommt es auf jede Einzelheit an (Kerzen, die man zählen muss), es behält seine alte Zeichnung |
-| `SAUM` | So viele Punkte am Bildrand gehen weich in den alten Boden über, an den die Umgebung anschließt |
+| `HELL` | Räume, die ab einem Merker heller sind, und die Farbe, mit der das Bild aufgehellt wird |
+| `SAUM` | So viele Punkte am Bildrand gehen weich in das über, was der alte Raum dort zeigt (Boden oder Umgebung) |
 | `ECHT` | Möbel, die im Bild falsch gemalt sind, behalten ebenso ihre alte Zeichnung |
 
 Ein geändertes Feld ohne Eintrag in `STATT` zeigt die alte Zeichnung. So geht keine Änderung verloren, auch wenn niemand daran gedacht hat.

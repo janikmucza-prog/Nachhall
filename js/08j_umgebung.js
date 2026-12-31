@@ -14,7 +14,8 @@ const { RAUM, MALZEUG } = window.AR_PRUEFUNG, { Blatt, rausch2, P3, klemm, weich
 const LAGER = [];                                    // zuletzt benutzt steht vorn
 function umgebungsBild(k) {
   let i = LAGER.findIndex(e => e.k === k); if (i === 0) return LAGER[0]; if (i > 0) { LAGER.unshift(LAGER.splice(i, 1)[0]); return LAGER[0]; }
-  kartenTeile(k); const U = UMGEBUNG[k.id], t0 = performance.now(), w = k.w * 32, h = k.h * 32, [sx, sy] = U.rand || [16, 48], ox = Math.max(sx, Math.ceil((480 - w) / 2) + 8), oy = Math.max(sy, Math.ceil((320 - h) / 2) + 8), r = U.malen(k, w + ox * 2, h + oy * 2, ox, oy), bild = r.bild ? r.bild() : r;
+  const jetzt = kartenTeile(k), U = UMGEBUNG[k.id], t0 = performance.now(), w = k.w * 32, h = k.h * 32, [sx, sy] = U.rand || [16, 48], ox = Math.max(sx, Math.ceil((480 - w) / 2) + 8), oy = Math.max(sy, Math.ceil((320 - h) / 2) + 8);
+  let r; if (jetzt.umriss) k.teile = jetzt.umriss; try { r = U.malen(k, w + ox * 2, h + oy * 2, ox, oy); } finally { if (jetzt.umriss) k.teile = jetzt; } const bild = r.bild ? r.bild() : r;      // Ein gemalter Raum (js/08t_land_innen.js) füllt sein ganzes Bild, wo die Hauswand steht, weiß nur der alte
   U.zeit = performance.now() - t0; LAGER.unshift({ k, bild, ox, oy }); while (LAGER.length > 2) { const e = LAGER.pop(); e.bild.width = e.bild.height = 0; } return LAGER[0];      // Breite 0 gibt den Speicher auf dem iPad sofort frei
 }
 { const alt = zeichneKarte; zeichneKarte = function (X, k, kx, ky, vw, vh, nr, bew, ...r) {

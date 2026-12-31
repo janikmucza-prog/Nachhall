@@ -64,7 +64,7 @@ def messen(name, alt):
         N = sorted((f for f in fest if f[0] is not d), key=lambda f: (f[0][0] - d[0]) ** 2 + (f[0][1] - d[1]) ** 2)[:5]
         if gilt and len(N) > 2:
             mx, my = (int(np.median([f[k] for f in N])) for k in (1, 2))
-            if max(abs(dx - mx), abs(dy - my)) >= 8:
+            if max(abs(dx - mx), abs(dy - my)) >= 6:
                 g, a, b = max((guete(d, x, y), x, y) for x in range(mx - 4, mx + 5) for y in range(my - 4, my + 5) if max(abs(x), abs(y)) <= WEIT)
                 if g > 0.6 * guete(d, dx, dy) or max(abs(dx), abs(dy)) >= WEIT: dx, dy = a, b
         if gilt and max(abs(dx), abs(dy)) > 1: aus.append('%d,%d:%d,%d' % (d[0], d[1], dx, dy))
