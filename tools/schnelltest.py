@@ -1844,7 +1844,7 @@ ABSCHNITTE['LB'] = ("Bildkarten: fertig gemalte Karten", r"""async () => {
   const neben = (S, x, y) => S.has(x + ',' + y) || [0, 1, 2, 3].some(d => S.has((x + DX[d]) + ',' + (y + DY[d])));
   const bild = (k, x, y, dunkel) => { const c = document.createElement('canvas'); c.width = 160; c.height = 160; zeichneKarte(c.getContext('2d'), k, x * K2 - 64, y * K2 - 96, 160, 160, 0, [], dunkel || 0, null); return summe(c); };
   try {
-    await LANDBILD.bereit(); aus.karten = LAENDER.length; { const je = {}; for (const L of LAENDER) je[L.ordner] = (je[L.ordner] || 0) + 1; aus.je = je; for (const [o, n] of [['stufen', 12], ['tief', 12], ['heide', 9], ['frost', 12]]) soll(o + ' hat ' + je[o] + ' Karten', je[o] === n); }
+    await LANDBILD.bereit(); aus.karten = LAENDER.length; { const je = {}; for (const L of LAENDER) je[L.ordner] = (je[L.ordner] || 0) + 1; aus.je = je; for (const [o, n] of [['stufen', 12], ['tief', 12], ['heide', 9], ['frost', 12], ['sand', 12]]) soll(o + ' hat ' + je[o] + ' Karten', je[o] === n); }
     for (const L of LAENDER) {
       const id = L.karten[0], k = KARTEN[id]; soll(id + ' nicht geladen', L.zustand === 'da'); if (L.zustand !== 'da') continue;
       soll(id + ' neues Bild für ein Aufgabending, das es hier nicht gibt', Object.keys(L.extras).every(n => (k.extras || []).some(x => x.bild === n)));
