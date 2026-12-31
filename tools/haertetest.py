@@ -10,7 +10,7 @@ async def main():
         logs = []
         pg.on('console', lambda m: logs.append(m.type + ': ' + m.text[:400]) if m.type in ('error','warning') and 'ERR_FILE_NOT_FOUND' not in m.text else None)
         pg.on('pageerror', lambda e: logs.append('PAGEERROR ' + str(e)[:500]))
-        await pg.goto('file://' + ROOT + '/index.html'); await pg.wait_for_timeout(600)
+        await pg.goto('file://' + ROOT + '/index.html'); await pg.wait_for_timeout(600); await pg.evaluate("typeof LANDBILD === 'undefined' ? 0 : LANDBILD.bereit().then(() => 0)")
         async def t(key, ms=60, hold=40):
             await pg.keyboard.down(key); await pg.wait_for_timeout(hold); await pg.keyboard.up(key); await pg.wait_for_timeout(ms)
         async def bis_frei(maxn=400, taste='Enter'):
