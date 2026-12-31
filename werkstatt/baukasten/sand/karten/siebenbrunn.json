@@ -1,0 +1,48 @@
+{
+"saat": 9,
+"rand": [
+[
+0.3,
+[
+"p_palme1",
+"p_palme2",
+"p_palme3"
+]
+],
+[
+0.44,
+[
+"p_duene1",
+"p_duene4"
+]
+],
+[
+0.6,
+[
+"p_mesa1",
+"p_saeule",
+"p_kaktus1",
+"p_fels1"
+]
+],
+[
+1.6,
+[
+"p_palme2",
+"p_akazie",
+"p_duene4",
+"p_kaktus3"
+]
+]
+],
+"gras": [
+"p_gras"
+],
+"stadt": "sand",
+"stern": [
+"p_palme2",
+"p_palme3",
+"p_blume",
+"p_palme1"
+]
+}

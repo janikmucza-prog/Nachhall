@@ -1,0 +1,130 @@
+{
+"saat": 8,
+"sterne": 1,
+"tiefe": 70,
+"wasserfarben": [
+[
+120,
+176,
+236
+],
+[
+78,
+126,
+216
+],
+[
+52,
+88,
+190
+],
+[
+40,
+66,
+160
+],
+[
+32,
+52,
+136
+]
+],
+"ufer": [
+86,
+120,
+112
+],
+"nacht": [
+0.62,
+0.66,
+1.0
+],
+"nass": "~T",
+"rand": [
+[
+0.4,
+[
+"p_palme1",
+"p_palme2"
+]
+],
+[
+0.55,
+[
+"p_drachen",
+"n_kristall",
+"p_palme3"
+]
+],
+[
+0.7,
+[
+"p_saeule",
+"p_affenbrot",
+"p_palme1"
+]
+],
+[
+1.6,
+[
+"p_palme2",
+"p_palme1",
+"n_kristall"
+]
+]
+],
+"klein": [
+"n_kristall",
+"p_busch",
+"p_palme3",
+"p_fels3",
+"p_aloe"
+],
+"gras": [
+"p_gras"
+],
+"blume": "n_blume",
+"saum": [
+"n_blume",
+"p_busch",
+"p_gras"
+],
+"k": [
+"n_kristall"
+],
+"gross": [
+[
+"n_fernrohr",
+14.6,
+4
+],
+[
+"n_stern1",
+16.5,
+6
+],
+[
+"n_stern2",
+22.5,
+13
+],
+[
+"n_stern1",
+11.5,
+22
+],
+[
+"n_stern2",
+18.6,
+22
+]
+],
+"spuren": [
+[
+"n_angel",
+10,
+11
+]
+],
+"leer": "16,5 22,12 11,21 19,21"
+}

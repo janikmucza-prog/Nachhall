@@ -1,0 +1,39 @@
+{
+"saat": 21,
+"stadt": "pflaster",
+"rand": [
+[
+0.32,
+[
+"p_palme1",
+"p_palme2",
+"p_palme3"
+]
+],
+[
+0.42,
+[
+"p_duene1",
+"p_duene4"
+]
+],
+[
+0.58,
+[
+"p_mesa1",
+"p_mesa2",
+"p_kaktus1",
+"p_kaktus3"
+]
+],
+[
+1.6,
+[
+"p_palme2",
+"p_palme1",
+"p_saeule",
+"p_kaktus1"
+]
+]
+]
+}

@@ -1,0 +1,1095 @@
+{
+"tt_34": {
+"ort": "tausendtor",
+"id": "34",
+"z": 1,
+"farbe": 0,
+"frei": {
+"kern": 0.03
+}
+},
+"tt_35": {
+"ort": "tausendtor",
+"id": "35",
+"z": 2,
+"farbe": 0,
+"frei": {
+"kern": 0.03
+}
+},
+"tt_36": {
+"ort": "tausendtor",
+"id": "36",
+"z": 1,
+"farbe": 0.6,
+"hell": 0.3,
+"frei": {
+"kern": 0.03
+}
+},
+"tt_37": {
+"ort": "tausendtor",
+"id": "37",
+"z": 2,
+"farbe": 0,
+"frei": {
+"kern": 0.03
+}
+},
+"tt_38": {
+"ort": "tausendtor",
+"id": "38",
+"z": 2,
+"farbe": 0,
+"frei": {
+"kern": 0.03
+}
+},
+"tt_40": {
+"ort": "tausendtor",
+"id": "40",
+"z": 1,
+"farbe": 0,
+"frei": {
+"ecke": [
+0.2,
+0.75
+],
+"kern": 0.05
+}
+},
+"tt_42": {
+"ort": "tausendtor",
+"id": "42",
+"z": 2,
+"farbe": 0,
+"frei": {
+"kern": 0.03
+}
+},
+"tt_43": {
+"ort": "tausendtor",
+"id": "43",
+"z": 1,
+"farbe": 0,
+"frei": {
+"kern": 0.03
+}
+},
+"tt_49": {
+"ort": "tausendtor",
+"id": "49",
+"z": 1,
+"farbe": 0,
+"frei": {
+"ecke": [
+0.5,
+0.5
+],
+"kern": 0.05
+}
+},
+"tt_50": {
+"ort": "tausendtor",
+"id": "50",
+"z": 2,
+"farbe": 0,
+"frei": {
+"kern": 0.03
+}
+},
+"tt_52": {
+"ort": "tausendtor",
+"id": "52",
+"z": 1,
+"farbe": 0,
+"frei": {
+"kern": 0.03
+}
+},
+"tt_53": {
+"ort": "tausendtor",
+"id": "53",
+"z": 2,
+"farbe": 0,
+"frei": {
+"kern": 0.03
+}
+},
+"tt_51": {
+"ort": "tausendtor",
+"id": "51",
+"z": 2,
+"farbe": 0,
+"frei": {
+"kern": 0.03
+}
+},
+"sb_41": {
+"ort": "siebenbrunn",
+"id": "41",
+"z": 1,
+"farbe": 0,
+"frei": {
+"kern": 0.03
+}
+},
+"sb_42": {
+"ort": "siebenbrunn",
+"id": "42",
+"z": 1,
+"farbe": 0,
+"frei": {
+"ecke": [
+0.3,
+1.02
+],
+"kern": 0.05
+}
+},
+"sb_43": {
+"ort": "siebenbrunn",
+"id": "43",
+"z": 2,
+"farbe": 0,
+"frei": {
+"kern": 0.03
+}
+},
+"sb_44": {
+"ort": "siebenbrunn",
+"id": "44",
+"z": 1,
+"farbe": 0,
+"frei": {
+"kern": 0.03
+}
+},
+"sb_45": {
+"ort": "siebenbrunn",
+"id": "45",
+"z": 1,
+"farbe": 0,
+"frei": {
+"kern": 0.03
+}
+},
+"sb_46": {
+"ort": "siebenbrunn",
+"id": "46",
+"z": 3,
+"farbe": 0.7,
+"hell": 0.3,
+"frei": {
+"kern": 0.03
+}
+},
+"sb_47": {
+"ort": "siebenbrunn",
+"id": "47",
+"z": 2,
+"farbe": 0,
+"frei": {
+"kern": 0.03
+}
+},
+"tt_54": {
+"ort": "tausendtor",
+"id": "54",
+"z": 1,
+"farbe": 0,
+"frei": {
+"ecke": [
+0.5,
+0.3
+],
+"kern": 0.1
+}
+},
+"tt_57": {
+"ort": "tausendtor",
+"id": "57",
+"z": 1,
+"farbe": 0,
+"frei": {
+"kern": 0.03
+}
+},
+"tt_60": {
+"ort": "tausendtor",
+"id": "60",
+"z": 2,
+"farbe": 0,
+"frei": {
+"ecke": [
+0.5,
+0.3
+],
+"kern": 0.1
+}
+},
+"tt_55": {
+"ort": "tausendtor",
+"id": "55",
+"z": 1,
+"farbe": 0,
+"frei": {
+"kern": 0.03
+}
+},
+"tt_56": {
+"ort": "tausendtor",
+"id": "56",
+"z": 1,
+"farbe": 0,
+"frei": {
+"kern": 0.03
+}
+},
+"tt_59": {
+"ort": "tausendtor",
+"id": "59",
+"z": 2,
+"farbe": 0,
+"frei": {
+"kern": 0.03
+}
+},
+"tt_64": {
+"ort": "tausendtor",
+"id": "64",
+"z": 2,
+"farbe": 0,
+"frei": {
+"kern": 0.03
+}
+},
+"tt_58": {
+"ort": "tausendtor",
+"id": "58",
+"z": 1,
+"farbe": 0,
+"frei": {
+"kern": 0.03
+}
+},
+"tt_349": {
+"ort": "tausendtor",
+"id": "349",
+"z": 1,
+"farbe": 0,
+"frei": {
+"kern": 0.03
+}
+},
+"tt_351": {
+"ort": "tausendtor",
+"id": "351",
+"z": 2,
+"farbe": 0,
+"frei": {
+"kern": 0.03
+}
+},
+"tt_334": {
+"ort": "tausendtor",
+"id": "334",
+"z": 1,
+"farbe": 0,
+"frei": {}
+},
+"tt_335": {
+"ort": "tausendtor",
+"id": "335",
+"z": 1,
+"farbe": 0,
+"frei": {}
+},
+"tt_336": {
+"ort": "tausendtor",
+"id": "336",
+"z": 2,
+"farbe": 0,
+"frei": {
+"kern": 0.03
+}
+},
+"tt_337": {
+"ort": "tausendtor",
+"id": "337",
+"z": 2,
+"farbe": 0,
+"frei": {
+"kern": 0.03
+}
+},
+"tt_338": {
+"ort": "tausendtor",
+"id": "338",
+"z": 2,
+"farbe": 0,
+"frei": {
+"kern": 0.03
+}
+},
+"tt_340": {
+"ort": "tausendtor",
+"id": "340",
+"z": 2,
+"farbe": 0,
+"frei": {
+"ecke": [
+0.62,
+0.4
+],
+"kern": 0.1
+}
+},
+"tt_361": {
+"ort": "tausendtor",
+"id": "361",
+"z": 2,
+"farbe": 0,
+"frei": {
+"kern": 0.03
+}
+},
+"tt_73": {
+"ort": "tausendtor",
+"id": "73",
+"z": 1,
+"farbe": 0,
+"frei": {
+"kern": 0.03
+}
+},
+"tt_88": {
+"ort": "tausendtor",
+"id": "88",
+"z": 2,
+"farbe": 0,
+"frei": {
+"kern": 0.03
+}
+},
+"tt_93": {
+"ort": "tausendtor",
+"id": "93",
+"z": 2,
+"farbe": 0,
+"frei": {
+"ecke": [
+0.52,
+0.42
+],
+"kern": 0.06
+}
+},
+"tt_74": {
+"ort": "tausendtor",
+"id": "74",
+"z": 2,
+"farbe": 0,
+"frei": {
+"kern": 0.03
+}
+},
+"tt_75": {
+"ort": "tausendtor",
+"id": "75",
+"z": 2,
+"farbe": 0,
+"frei": {
+"kern": 0.03
+}
+},
+"tt_76": {
+"ort": "tausendtor",
+"id": "76",
+"z": 2,
+"farbe": 0,
+"frei": {
+"kern": 0.03
+}
+},
+"tt_77": {
+"ort": "tausendtor",
+"id": "77",
+"z": 2,
+"farbe": 0,
+"frei": {
+"kern": 0.03
+}
+},
+"tt_81": {
+"ort": "tausendtor",
+"id": "81",
+"z": 1,
+"farbe": 0,
+"frei": {
+"kern": 0.004
+}
+},
+"tt_85": {
+"ort": "tausendtor",
+"id": "85",
+"z": 2,
+"farbe": 0,
+"frei": {
+"kern": 0.08
+}
+},
+"tt_86": {
+"ort": "tausendtor",
+"id": "86",
+"z": 2,
+"farbe": 0,
+"frei": {
+"kern": 0.08
+}
+},
+"tt_91": {
+"ort": "tausendtor",
+"id": "91",
+"z": 2,
+"farbe": 0,
+"frei": {
+"kern": 0.03
+}
+},
+"tt_80": {
+"ort": "tausendtor",
+"id": "80",
+"z": 3,
+"farbe": 0,
+"frei": {
+"kern": 0.08
+}
+},
+"tt_99": {
+"ort": "tausendtor",
+"id": "99",
+"z": 2,
+"farbe": 0,
+"frei": {
+"kern": 0.03
+}
+},
+"tt_61": {
+"ort": "tausendtor",
+"id": "61",
+"z": 1,
+"farbe": 0.5,
+"hell": 0.2,
+"frei": {
+"kern": 0.03
+}
+},
+"tt_62": {
+"ort": "tausendtor",
+"id": "62",
+"z": 1,
+"farbe": 0,
+"frei": {
+"kern": 0.03
+}
+},
+"tt_71": {
+"ort": "tausendtor",
+"id": "71",
+"z": 2,
+"farbe": 0,
+"frei": {
+"kern": 0.08
+}
+},
+"tt_72": {
+"ort": "tausendtor",
+"id": "72",
+"z": 2,
+"farbe": 0,
+"frei": {
+"kern": 0.03
+}
+},
+"tt_65": {
+"ort": "tausendtor",
+"id": "65",
+"z": 1,
+"farbe": 0,
+"frei": {
+"kern": 0.03
+}
+},
+"tt_63": {
+"ort": "tausendtor",
+"id": "63",
+"z": 2,
+"farbe": 0,
+"frei": {
+"kern": 0.08
+}
+},
+"tt_66": {
+"ort": "tausendtor",
+"id": "66",
+"z": 1,
+"farbe": 0,
+"frei": {
+"kern": 0.03
+}
+},
+"tt_67": {
+"ort": "tausendtor",
+"id": "67",
+"z": 2,
+"farbe": 0.8,
+"hell": 0.2,
+"frei": {
+"kern": 0.03
+}
+},
+"tt_14": {
+"ort": "tausendtor",
+"id": "14",
+"z": 1,
+"farbe": 0,
+"frei": {
+"ecke": [
+0.35,
+0.3
+],
+"kern": 0.1
+}
+},
+"tt_20": {
+"ort": "tausendtor",
+"id": "20",
+"z": 1,
+"farbe": 0,
+"frei": {
+"kern": 0.03
+}
+},
+"tt_22": {
+"ort": "tausendtor",
+"id": "22",
+"z": 1,
+"farbe": 0,
+"frei": {
+"ecke": [
+0.35,
+0.3
+],
+"kern": 0.1
+}
+},
+"tt_23": {
+"ort": "tausendtor",
+"id": "23",
+"z": 1,
+"farbe": 0,
+"frei": {
+"kern": 0.03
+}
+},
+"tt_25": {
+"ort": "tausendtor",
+"id": "25",
+"z": 1,
+"farbe": 0,
+"frei": {
+"kern": 0.03
+}
+},
+"tt_31": {
+"ort": "tausendtor",
+"id": "31",
+"z": 2,
+"farbe": 0,
+"frei": {
+"kern": 0.03
+}
+},
+"tt_97": {
+"ort": "tausendtor",
+"id": "97",
+"z": 1,
+"farbe": 0,
+"frei": {
+"kern": 0.08
+}
+},
+"tt_16": {
+"ort": "tausendtor",
+"id": "16",
+"z": 1,
+"farbe": 0,
+"frei": {
+"kern": 0.03
+}
+},
+"tt_94": {
+"ort": "tausendtor",
+"id": "94",
+"z": 3,
+"farbe": 0,
+"frei": {
+"kern": 0.03
+}
+},
+"tt_106": {
+"ort": "tausendtor",
+"id": "106",
+"z": 2,
+"farbe": 0,
+"frei": {
+"kern": 0.03
+}
+},
+"tt_92": {
+"ort": "tausendtor",
+"id": "92",
+"z": 2,
+"farbe": 0,
+"frei": {
+"kern": 0.03
+}
+},
+"tt_95": {
+"ort": "tausendtor",
+"id": "95",
+"z": 1,
+"farbe": 0,
+"frei": {
+"kern": 0.03
+}
+},
+"tt_78": {
+"ort": "tausendtor",
+"id": "78",
+"z": 2,
+"farbe": 0,
+"frei": {
+"kern": 0.03
+}
+},
+"tt_87": {
+"ort": "tausendtor",
+"id": "87",
+"z": 2,
+"farbe": 0,
+"frei": {
+"kern": 0.03
+}
+},
+"tt_89": {
+"ort": "tausendtor",
+"id": "89",
+"z": 1,
+"farbe": 0,
+"frei": {
+"kern": 0.03
+}
+},
+"tt_17": {
+"ort": "tausendtor",
+"id": "17",
+"z": 2,
+"farbe": 0,
+"frei": {
+"kern": 0.03
+}
+},
+"sb_49": {
+"ort": "siebenbrunn",
+"id": "49",
+"z": 2,
+"farbe": 0,
+"frei": {
+"kern": 0.03
+}
+},
+"sb_51": {
+"ort": "siebenbrunn",
+"id": "51",
+"z": 2,
+"farbe": 0,
+"frei": {
+"kern": 0.03
+}
+},
+"sb_52": {
+"ort": "siebenbrunn",
+"id": "52",
+"z": 2,
+"farbe": 0,
+"frei": {
+"kern": 0.03
+}
+},
+"sb_53": {
+"ort": "siebenbrunn",
+"id": "53",
+"z": 2,
+"farbe": 0,
+"frei": {
+"kern": 0.03
+}
+},
+"sb_35": {
+"ort": "siebenbrunn",
+"id": "35",
+"z": 2,
+"farbe": 0,
+"frei": {
+"kern": 0.03
+}
+},
+"sb_59": {
+"ort": "siebenbrunn",
+"id": "59",
+"z": 1,
+"farbe": 0,
+"frei": {
+"kern": 0.03
+}
+},
+"tt_339": {
+"ort": "tausendtor",
+"id": "339",
+"z": 2,
+"farbe": 0,
+"bild": "tt_337",
+"frei": {
+"kern": 0.03
+}
+},
+"tt_28": {
+"ort": "tausendtor",
+"id": "28",
+"z": 1,
+"farbe": 0,
+"bild": "tt_23",
+"frei": {
+"kern": 0.03
+}
+},
+"tt_107": {
+"ort": "tausendtor",
+"id": "107",
+"z": 1,
+"farbe": 0,
+"bild": "tt_23",
+"frei": {
+"kern": 0.03
+}
+},
+"tt_30": {
+"ort": "tausendtor",
+"id": "30",
+"z": 1,
+"farbe": 0,
+"bild": "tt_20",
+"frei": {
+"kern": 0.03
+}
+},
+"tt_108": {
+"ort": "tausendtor",
+"id": "108",
+"z": 1,
+"farbe": 0,
+"bild": "tt_20",
+"frei": {
+"kern": 0.03
+}
+},
+"tt_29": {
+"ort": "tausendtor",
+"id": "29",
+"z": 1,
+"farbe": 0,
+"bild": "tt_22",
+"frei": {
+"ecke": [
+0.35,
+0.3
+],
+"kern": 0.1
+}
+},
+"tt_109": {
+"ort": "tausendtor",
+"id": "109",
+"z": 1,
+"farbe": 0,
+"bild": "tt_14",
+"frei": {
+"ecke": [
+0.35,
+0.3
+],
+"kern": 0.1
+}
+},
+"tt_26": {
+"ort": "tausendtor",
+"id": "26",
+"z": 1,
+"farbe": 1,
+"bild": "tt_16",
+"hell": 0.3,
+"frei": {
+"kern": 0.03
+}
+},
+"tt_32": {
+"ort": "tausendtor",
+"id": "32",
+"z": 1,
+"farbe": 1,
+"bild": "tt_16",
+"hell": 0.3,
+"frei": {
+"kern": 0.03
+}
+},
+"tt_79": {
+"ort": "tausendtor",
+"id": "79",
+"z": 2,
+"farbe": 0,
+"bild": "tt_78",
+"frei": {
+"kern": 0.03
+}
+},
+"tt_98": {
+"ort": "tausendtor",
+"id": "98",
+"z": 2,
+"farbe": 0,
+"bild": "tt_78",
+"frei": {
+"kern": 0.03
+}
+},
+"tt_96": {
+"ort": "tausendtor",
+"id": "96",
+"z": 1,
+"farbe": 1,
+"bild": "tt_95",
+"hell": 0.3,
+"frei": {
+"kern": 0.03
+}
+},
+"tt_90": {
+"ort": "tausendtor",
+"id": "90",
+"z": 1,
+"farbe": 1,
+"bild": "tt_89",
+"hell": 0.3,
+"frei": {
+"kern": 0.03
+}
+},
+"tt_110": {
+"ort": "tausendtor",
+"id": "110",
+"z": 2,
+"farbe": 0,
+"bild": "tt_87",
+"frei": {
+"kern": 0.03
+}
+},
+"tt_68": {
+"ort": "tausendtor",
+"id": "68",
+"z": 2,
+"farbe": 1,
+"bild": "tt_63",
+"hell": 0.3,
+"frei": {
+"kern": 0.08
+}
+},
+"tt_69": {
+"ort": "tausendtor",
+"id": "69",
+"z": 2,
+"farbe": 1,
+"hell": 0.3,
+"bild": "tt_67",
+"frei": {
+"kern": 0.03
+}
+},
+"tt_70": {
+"ort": "tausendtor",
+"id": "70",
+"z": 1,
+"farbe": 1,
+"bild": "tt_65",
+"hell": 0.3,
+"frei": {
+"kern": 0.03
+}
+},
+"sb_26": {
+"ort": "siebenbrunn",
+"id": "26",
+"z": 1,
+"farbe": 0,
+"bild": "tt_22",
+"frei": {
+"ecke": [
+0.35,
+0.3
+],
+"kern": 0.1
+}
+},
+"sb_31": {
+"ort": "siebenbrunn",
+"id": "31",
+"z": 1,
+"farbe": 0,
+"bild": "tt_20",
+"frei": {
+"kern": 0.03
+}
+},
+"sb_32": {
+"ort": "siebenbrunn",
+"id": "32",
+"z": 1,
+"farbe": 0,
+"bild": "tt_20",
+"frei": {
+"kern": 0.03
+}
+},
+"sb_36": {
+"ort": "siebenbrunn",
+"id": "36",
+"z": 1,
+"farbe": 0,
+"bild": "tt_14",
+"frei": {
+"ecke": [
+0.35,
+0.3
+],
+"kern": 0.1
+}
+},
+"sb_39": {
+"ort": "siebenbrunn",
+"id": "39",
+"z": 1,
+"farbe": 0,
+"bild": "tt_14",
+"frei": {
+"ecke": [
+0.35,
+0.3
+],
+"kern": 0.1
+}
+},
+"sb_54": {
+"ort": "siebenbrunn",
+"id": "54",
+"z": 1,
+"farbe": 0,
+"bild": "tt_20",
+"frei": {
+"kern": 0.03
+}
+},
+"sb_29": {
+"ort": "siebenbrunn",
+"id": "29",
+"z": 2,
+"farbe": 0,
+"bild": "tt_17",
+"frei": {
+"kern": 0.03
+}
+},
+"sb_34": {
+"ort": "siebenbrunn",
+"id": "34",
+"z": 1,
+"farbe": 0,
+"bild": "tt_25",
+"frei": {
+"kern": 0.03
+}
+},
+"sb_37": {
+"ort": "siebenbrunn",
+"id": "37",
+"z": 1,
+"farbe": 0,
+"bild": "tt_16",
+"frei": {
+"kern": 0.03
+}
+},
+"sb_38": {
+"ort": "siebenbrunn",
+"id": "38",
+"z": 1,
+"farbe": 0,
+"bild": "tt_16",
+"frei": {
+"kern": 0.03
+}
+},
+"sb_55": {
+"ort": "siebenbrunn",
+"id": "55",
+"z": 1,
+"farbe": 0,
+"bild": "tt_95",
+"frei": {
+"kern": 0.03
+}
+},
+"sb_57": {
+"ort": "siebenbrunn",
+"id": "57",
+"z": 2,
+"farbe": 0,
+"bild": "tt_87",
+"frei": {
+"kern": 0.03
+}
+},
+"sb_58": {
+"ort": "siebenbrunn",
+"id": "58",
+"z": 2,
+"farbe": 0,
+"bild": "tt_87",
+"frei": {
+"kern": 0.03
+}
+},
+"sb_56": {
+"ort": "siebenbrunn",
+"id": "56",
+"z": 2,
+"farbe": 0,
+"bild": "tt_99",
+"frei": {
+"kern": 0.03
+}
+}
+}

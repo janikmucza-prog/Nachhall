@@ -1,0 +1,1760 @@
+{
+ "arten": {
+  "ding": {
+   "vorlage": [
+    "stil"
+   ],
+   "vor": "The picture only shows the art style of a video game: detailed pixel art, thin dark outline, soft shading with light from the upper left. Do not copy its content. In this art style draw one single object: ",
+   "nach": " Plain flat solid bright magenta background, no shadow, no text, no letters."
+  },
+  "nach": {
+   "vorlage": [
+    "schaedel"
+   ],
+   "vor": "Take only the giant horned animal skull from this picture and redraw it as detailed pixel art of a video game: thin dark outline, rich bone texture with cracks, strong soft shading with light from the upper left. Keep the same broad shape, the two horns, the sleepy half closed dark eye hollows and the row of teeth. ",
+   "nach": " Plain flat solid bright magenta background everywhere around the skull, no ground, no other bones, no shadow, no text, no letters."
+  }
+ },
+ "stuecke": {
+  "p_palme1": {
+   "art": "ding",
+   "malen": [
+    832,
+    960
+   ],
+   "ziel": [
+    104,
+    138
+   ],
+   "text": "one tall date palm with a slightly curved scaly brown trunk, a full crown of long deep green palm leaves and two hanging bunches of golden orange dates. Straight front view, flat bottom, no letters."
+  },
+  "p_palme2": {
+   "art": "ding",
+   "malen": [
+    896,
+    960
+   ],
+   "ziel": [
+    112,
+    126
+   ],
+   "text": "two date palms of different height growing from one root and leaning apart, full green palm leaves, scaly trunks, golden dates. Straight front view, flat bottom, no letters."
+  },
+  "p_palme3": {
+   "art": "ding",
+   "malen": [
+    960,
+    832
+   ],
+   "ziel": [
+    84,
+    72
+   ],
+   "text": "one short young fan palm with big round fan shaped green leaves and almost no trunk. Straight front view, flat bottom, no letters."
+  },
+  "p_akazie": {
+   "art": "ding",
+   "malen": [
+    960,
+    896
+   ],
+   "ziel": [
+    132,
+    122
+   ],
+   "text": "one old umbrella acacia tree of the savanna, twisted dark brown trunk that forks, flat wide crown of small olive green leaves. Straight front view, flat bottom, no letters."
+  },
+  "p_drachen": {
+   "art": "ding",
+   "malen": [
+    896,
+    960
+   ],
+   "ziel": [
+    116,
+    122
+   ],
+   "text": "one dragon blood tree, thick pale trunk, many branches spreading upward like an umbrella turned inside out, dense dark green crown on top. Straight front view, flat bottom, no letters."
+  },
+  "p_affenbrot": {
+   "art": "ding",
+   "malen": [
+    896,
+    960
+   ],
+   "ziel": [
+    124,
+    128
+   ],
+   "text": "one baobab tree with a very fat smooth grey brown bottle shaped trunk and a few short branches with small green leaf tufts. Straight front view, flat bottom, no letters."
+  },
+  "p_kaktus1": {
+   "art": "ding",
+   "malen": [
+    768,
+    960
+   ],
+   "ziel": [
+    62,
+    106
+   ],
+   "text": "one tall saguaro cactus with two arms, deep green with clear ribs and pale spines, pink flowers on the tips. Straight front view, flat bottom, no letters."
+  },
+  "p_kaktus2": {
+   "art": "ding",
+   "malen": [
+    960,
+    832
+   ],
+   "ziel": [
+    66,
+    56
+   ],
+   "text": "a group of three round barrel cactuses of different size, green with golden spines, orange flowers on top. Straight front view, flat bottom, no letters."
+  },
+  "p_kaktus3": {
+   "art": "ding",
+   "malen": [
+    896,
+    960
+   ],
+   "ziel": [
+    72,
+    74
+   ],
+   "text": "one prickly pear cactus with many flat oval green pads and bright red fruits on the edges. Straight front view, flat bottom, no letters."
+  },
+  "p_aloe": {
+   "art": "ding",
+   "malen": [
+    960,
+    832
+   ],
+   "ziel": [
+    56,
+    46
+   ],
+   "text": "one aloe plant, thick pointed blue green leaves in a rosette and one tall orange flower stalk. Straight front view, flat bottom, no letters."
+  },
+  "p_busch": {
+   "art": "ding",
+   "malen": [
+    960,
+    704
+   ],
+   "ziel": [
+    58,
+    42
+   ],
+   "text": "a low round desert bush with small silver green leaves and tiny yellow flowers. Straight front view, flat bottom, no letters."
+  },
+  "p_gras": {
+   "art": "ding",
+   "malen": [
+    960,
+    832
+   ],
+   "ziel": [
+    46,
+    42
+   ],
+   "text": "a tuft of tall dry golden desert grass with feathery pale seed heads. Straight front view, flat bottom, no letters."
+  },
+  "p_ried": {
+   "art": "ding",
+   "malen": [
+    832,
+    960
+   ],
+   "ziel": [
+    42,
+    52
+   ],
+   "text": "a clump of green papyrus reed with round feathery heads. Straight front view, flat bottom, no letters."
+  },
+  "p_rot": {
+   "art": "ding",
+   "malen": [
+    960,
+    832
+   ],
+   "ziel": [
+    44,
+    38
+   ],
+   "text": "a tuft of short thick jointed red glasswort salt plant stems, crimson with some green. Straight front view, flat bottom, no letters."
+  },
+  "p_blume": {
+   "art": "ding",
+   "malen": [
+    960,
+    832
+   ],
+   "ziel": [
+    38,
+    34
+   ],
+   "text": "a small tuft of desert flowers in bright pink and violet with grey green leaves. Straight front view, flat bottom, no letters."
+  },
+  "p_glasgras": {
+   "art": "ding",
+   "malen": [
+    896,
+    960
+   ],
+   "ziel": [
+    46,
+    50
+   ],
+   "text": "a tuft of thin upright grass blades made of clear blue turquoise glass with light tips. Straight front view, flat bottom, no letters."
+  },
+  "p_knochgras": {
+   "art": "ding",
+   "malen": [
+    960,
+    832
+   ],
+   "ziel": [
+    46,
+    42
+   ],
+   "text": "a tuft of pale cream white dry grass with small round white seed heads. Straight front view, flat bottom, no letters."
+  },
+  "p_dorn": {
+   "art": "ding",
+   "malen": [
+    960,
+    832
+   ],
+   "ziel": [
+    54,
+    46
+   ],
+   "text": "a round dry tumbleweed ball of tangled thin brown thorn twigs. Straight front view, flat bottom, no letters."
+  },
+  "p_saeule": {
+   "art": "ding",
+   "malen": [
+    704,
+    960
+   ],
+   "ziel": [
+    72,
+    118
+   ],
+   "text": "a tall sandstone pillar rock shaped by the wind, narrow in the middle and wider at the top, horizontal layers in orange, red brown and cream. Straight front view, flat bottom, no letters."
+  },
+  "p_tafel": {
+   "art": "ding",
+   "malen": [
+    960,
+    832
+   ],
+   "ziel": [
+    122,
+    92
+   ],
+   "text": "a wide table mountain rock of layered sandstone, orange, rust red and cream bands, flat top, deep cracks. Straight front view, flat bottom, no letters."
+  },
+  "p_bogen": {
+   "art": "ding",
+   "malen": [
+    960,
+    832
+   ],
+   "ziel": [
+    150,
+    118
+   ],
+   "text": "a natural sandstone rock arch, layered orange and rust red stone, the opening in the middle shows the plain magenta background. Straight front view, flat bottom, no letters."
+  },
+  "p_fels1": {
+   "art": "ding",
+   "malen": [
+    960,
+    832
+   ],
+   "ziel": [
+    72,
+    56
+   ],
+   "text": "a rounded desert boulder with warm orange brown layers and a crack. Straight front view, flat bottom, no letters."
+  },
+  "p_fels2": {
+   "art": "ding",
+   "malen": [
+    960,
+    704
+   ],
+   "ziel": [
+    56,
+    36
+   ],
+   "text": "three rounded warm brown desert stones close together. Straight front view, flat bottom, no letters."
+  },
+  "p_pilz": {
+   "art": "ding",
+   "malen": [
+    896,
+    960
+   ],
+   "ziel": [
+    96,
+    108
+   ],
+   "text": "a mushroom rock of the desert: a thick stone cap balancing on a thin worn stone neck, layered orange and red brown sandstone. Straight front view, flat bottom, no letters."
+  },
+  "p_rose": {
+   "art": "ding",
+   "malen": [
+    960,
+    832
+   ],
+   "ziel": [
+    60,
+    48
+   ],
+   "text": "a desert rose crystal, many thin pale pink and sand coloured stone blades grown together like a flower. Straight front view, flat bottom, no letters."
+  },
+  "p_salz1": {
+   "art": "ding",
+   "malen": [
+    960,
+    832
+   ],
+   "ziel": [
+    70,
+    52
+   ],
+   "text": "a heap of white salt rock blocks with sharp edges and pale pink shadows. Straight front view, flat bottom, no letters."
+  },
+  "p_salz2": {
+   "art": "ding",
+   "malen": [
+    832,
+    960
+   ],
+   "ziel": [
+    60,
+    88
+   ],
+   "text": "a tall crusty pillar of white salt with rounded knobs and pale pink and lilac shadows. Straight front view, flat bottom, no letters."
+  },
+  "p_glas1": {
+   "art": "ding",
+   "malen": [
+    832,
+    960
+   ],
+   "ziel": [
+    60,
+    80
+   ],
+   "text": "a cluster of big pointed shards of clear turquoise and blue glass standing upright in a little sand, bright edges. Straight front view, flat bottom, no letters."
+  },
+  "p_blitz": {
+   "art": "ding",
+   "malen": [
+    832,
+    960
+   ],
+   "ziel": [
+    86,
+    112
+   ],
+   "text": "a leafless branched tree made of rough frozen lightning glass, blue turquoise and white, jagged twigs. Straight front view, flat bottom, no letters."
+  },
+  "p_glas2": {
+   "art": "ding",
+   "malen": [
+    960,
+    704
+   ],
+   "ziel": [
+    56,
+    34
+   ],
+   "text": "a few small flat broken shards of turquoise glass lying in a little sand. Straight front view, flat bottom, no letters."
+  },
+  "g_saeule": {
+   "art": "ding",
+   "malen": [
+    640,
+    960
+   ],
+   "ziel": [
+    54,
+    128
+   ],
+   "text": "a broken ancient column of violet stone with golden rings, glass growing over its foot. Straight front view, flat bottom, no letters."
+  },
+  "g_tor": {
+   "art": "ding",
+   "malen": [
+    960,
+    960
+   ],
+   "ziel": [
+    150,
+    150
+   ],
+   "text": "an old stone gate arch of violet stone with golden bands, half melted into blue glass, the opening shows the plain magenta background. Straight front view, flat bottom, no letters."
+  },
+  "g_krug": {
+   "art": "ding",
+   "malen": [
+    832,
+    960
+   ],
+   "ziel": [
+    60,
+    72
+   ],
+   "text": "a huge red clay jar half sunk into turquoise glass. Straight front view, flat bottom, no letters."
+  },
+  "g_uhr": {
+   "art": "ding",
+   "malen": [
+    832,
+    960
+   ],
+   "ziel": [
+    58,
+    78
+   ],
+   "text": "a big round golden pocket clock standing on its edge in turquoise glass, blank white face with two hands, no numbers. Straight front view, flat bottom, no letters."
+  },
+  "g_lampe": {
+   "art": "ding",
+   "malen": [
+    832,
+    960
+   ],
+   "ziel": [
+    58,
+    72
+   ],
+   "text": "a golden oil lamp with a long spout, half sunk into turquoise glass, glowing. Straight front view, flat bottom, no letters."
+  },
+  "g_truhe": {
+   "art": "ding",
+   "malen": [
+    960,
+    832
+   ],
+   "ziel": [
+    66,
+    56
+   ],
+   "text": "a wooden treasure chest with golden bands, half sunk into turquoise glass. Straight front view, flat bottom, no letters."
+  },
+  "k_schaedel": {
+   "art": "ding",
+   "malen": [
+    960,
+    768
+   ],
+   "ziel": [
+    410,
+    320
+   ],
+   "text": "the giant fossil skull of an ancient friendly desert giant beast seen from the front, broad and rounded, cream coloured old bone with cracks and moss, two curved horns, big empty eye hollows that look sleepy, a wide open mouth with blunt teeth like a big dark gate in the middle at the bottom. Straight front view, flat bottom, no letters."
+  },
+  "k_wirbel1": {
+   "art": "ding",
+   "malen": [
+    832,
+    960
+   ],
+   "ziel": [
+    46,
+    60
+   ],
+   "text": "one big cream coloured fossil vertebra bone with a pointed spike on top, half buried in sand. Straight front view, flat bottom, no letters."
+  },
+  "k_wirbel2": {
+   "art": "ding",
+   "malen": [
+    960,
+    832
+   ],
+   "ziel": [
+    58,
+    46
+   ],
+   "text": "one wide cream coloured fossil vertebra bone with two side wings, half buried in sand. Straight front view, flat bottom, no letters."
+  },
+  "k_rippe": {
+   "art": "ding",
+   "malen": [
+    704,
+    960
+   ],
+   "ziel": [
+    78,
+    130
+   ],
+   "text": "three big curved cream coloured fossil rib bones sticking up out of the sand side by side, all curving to the right. Straight front view, flat bottom, no letters."
+  },
+  "k_haufen": {
+   "art": "ding",
+   "malen": [
+    960,
+    832
+   ],
+   "ziel": [
+    74,
+    56
+   ],
+   "text": "a heap of old cream coloured fossil bones, half buried in sand. Straight front view, flat bottom, no letters."
+  },
+  "k_horn": {
+   "art": "ding",
+   "malen": [
+    832,
+    960
+   ],
+   "ziel": [
+    62,
+    90
+   ],
+   "text": "one huge curved ribbed fossil horn sticking out of the sand, cream and brown. Straight front view, flat bottom, no letters."
+  },
+  "k_schale": {
+   "art": "ding",
+   "malen": [
+    960,
+    832
+   ],
+   "ziel": [
+    80,
+    60
+   ],
+   "text": "a giant spiral ammonite fossil shell half buried in sand, cream and brown. Straight front view, flat bottom, no letters."
+  },
+  "k_boden": {
+   "art": "ding",
+   "malen": [
+    960,
+    704
+   ],
+   "ziel": [
+    48,
+    30
+   ],
+   "text": "two small old cream coloured bones lying on the sand. Straight front view, flat bottom, no letters."
+  },
+  "p_tafel2": {
+   "art": "ding",
+   "malen": [
+    960,
+    832
+   ],
+   "ziel": [
+    122,
+    92
+   ],
+   "text": "a natural massive desert butte mountain: rough broken cliff walls of layered red orange sandstone with rubble at the foot, irregular flat top, not a tent, not cloth. Straight front view, flat bottom, no letters."
+  },
+  "p_bogen2": {
+   "art": "ding",
+   "malen": [
+    960,
+    832
+   ],
+   "ziel": [
+    150,
+    112
+   ],
+   "text": "a natural rock arch formed by wind and water, one single rough curved piece of red orange sandstone, uneven thick and thin, no bricks, no blocks, the hole below shows the plain magenta background. Straight front view, flat bottom, no letters."
+  },
+  "p_fels3": {
+   "art": "ding",
+   "malen": [
+    960,
+    704
+   ],
+   "ziel": [
+    58,
+    36
+   ],
+   "text": "a few angular broken desert rocks of layered orange and rust brown sandstone, different sizes, close together. Straight front view, flat bottom, no letters."
+  },
+  "p_salz3": {
+   "art": "ding",
+   "malen": [
+    896,
+    960
+   ],
+   "ziel": [
+    66,
+    84
+   ],
+   "text": "three crusty white salt mounds growing together like melted candles, rounded knobs, soft pink and lilac shadows, natural, no pedestal. Straight front view, flat bottom, no letters."
+  },
+  "p_knochgras2": {
+   "art": "ding",
+   "malen": [
+    960,
+    832
+   ],
+   "ziel": [
+    46,
+    40
+   ],
+   "text": "a wide clump of cream white dry steppe grass with many soft fluffy round seed heads. Straight front view, flat bottom, no letters."
+  },
+  "p_rot2": {
+   "art": "ding",
+   "malen": [
+    960,
+    832
+   ],
+   "ziel": [
+    48,
+    36
+   ],
+   "text": "a wide low clump of many short thick crimson red fleshy plant fingers, like red glasswort of a salt lake. Straight front view, flat bottom, no letters."
+  },
+  "g_krug2": {
+   "art": "ding",
+   "malen": [
+    832,
+    960
+   ],
+   "ziel": [
+    62,
+    72
+   ],
+   "text": "a big round belly clay amphora jar of red brown terracotta with two handles and a painted zigzag band, leaning a little. Straight front view, flat bottom, no letters."
+  },
+  "k_schaedel2": {
+   "art": "ding",
+   "malen": [
+    960,
+    832
+   ],
+   "ziel": [
+    410,
+    330
+   ],
+   "text": "the giant fossil skull of a prehistoric horned dinosaur animal like a triceratops, seen exactly from the front, broad low head wider than tall, long snout ending in a wide open mouth, big bony neck frill behind, sleepy small eye hollows at the sides, cream coloured old bone with cracks and moss, the open mouth is a big dark cave gate in the middle at the bottom. Straight front view, flat bottom, no letters."
+  },
+  "k_schaedel3": {
+   "art": "ding",
+   "malen": [
+    960,
+    832
+   ],
+   "ziel": [
+    410,
+    330
+   ],
+   "text": "the giant fossil skull of a prehistoric tortoise seen exactly from the front, broad and round, big round sleepy eye hollows far apart, two thick short horns on the sides, blunt beak, the wide open mouth is a big dark cave gate in the middle at the bottom, cream coloured old bone with cracks and green moss. Straight front view, flat bottom, no letters."
+  },
+  "t_kamel": {
+   "art": "ding",
+   "malen": [
+    960,
+    896
+   ],
+   "ziel": [
+    118,
+    104
+   ],
+   "text": "a friendly resting camel lying in the sand, two humps with a red and turquoise woven saddle blanket with tassels, bags and a rolled carpet on its back, looking to the left. Straight front view, flat bottom, no letters."
+  },
+  "t_zaehl": {
+   "art": "ding",
+   "malen": [
+    832,
+    960
+   ],
+   "ziel": [
+    48,
+    60
+   ],
+   "text": "a wooden abacus frame with rows of colourful round beads standing in a little sand. Straight front view, flat bottom, no letters."
+  },
+  "t_welle": {
+   "art": "ding",
+   "malen": [
+    960,
+    832
+   ],
+   "ziel": [
+    60,
+    46
+   ],
+   "text": "a striped red and white swim ring and a folded turquoise towel with diving goggles. Straight front view, flat bottom, no letters."
+  },
+  "t_burg": {
+   "art": "ding",
+   "malen": [
+    960,
+    832
+   ],
+   "ziel": [
+    74,
+    58
+   ],
+   "text": "a sand castle with three towers and shell decoration, a small red bucket and a yellow shovel beside it. Straight front view, flat bottom, no letters."
+  },
+  "t_rucksack": {
+   "art": "ding",
+   "malen": [
+    896,
+    960
+   ],
+   "ziel": [
+    54,
+    56
+   ],
+   "text": "a big brown hiking backpack with a rolled blanket on top, a tin cup and a wooden walking stick leaning on it. Straight front view, flat bottom, no letters."
+  },
+  "t_schlauch": {
+   "art": "ding",
+   "malen": [
+    896,
+    960
+   ],
+   "ziel": [
+    62,
+    68
+   ],
+   "text": "a wooden rack with three hanging leather water bags. Straight front view, flat bottom, no letters."
+  },
+  "t_schirme": {
+   "art": "ding",
+   "malen": [
+    896,
+    960
+   ],
+   "ziel": [
+    74,
+    84
+   ],
+   "text": "a round basket holding three closed colourful sun umbrellas, and one open striped sun umbrella behind it. Straight front view, flat bottom, no letters."
+  },
+  "t_staffel": {
+   "art": "ding",
+   "malen": [
+    832,
+    960
+   ],
+   "ziel": [
+    58,
+    74
+   ],
+   "text": "a painter easel with a canvas showing only blurry waves of warm air in yellow and blue, a pot with brushes at the foot. Straight front view, flat bottom, no letters."
+  },
+  "t_liege": {
+   "art": "ding",
+   "malen": [
+    960,
+    832
+   ],
+   "ziel": [
+    76,
+    50
+   ],
+   "text": "a wooden beach lounger with a striped cushion and a small side table with a glass of orange drink. Straight front view, flat bottom, no letters."
+  },
+  "t_ziel": {
+   "art": "ding",
+   "malen": [
+    896,
+    960
+   ],
+   "ziel": [
+    64,
+    66
+   ],
+   "text": "two sticks in the sand with a torn red ribbon hanging between them and a pair of worn running shoes in front. Straight front view, flat bottom, no letters."
+  },
+  "s_mann1": {
+   "art": "ding",
+   "malen": [
+    704,
+    960
+   ],
+   "ziel": [
+    44,
+    74
+   ],
+   "text": "a cairn of seven flat balanced stones in orange, cream and brown, a small red flag on top. Straight front view, flat bottom, no letters."
+  },
+  "s_mann2": {
+   "art": "ding",
+   "malen": [
+    704,
+    960
+   ],
+   "ziel": [
+    44,
+    74
+   ],
+   "text": "a cairn of six rounded balanced stones, a small turquoise flag on top. Straight front view, flat bottom, no letters."
+  },
+  "s_mann3": {
+   "art": "ding",
+   "malen": [
+    704,
+    960
+   ],
+   "ziel": [
+    48,
+    70
+   ],
+   "text": "a cairn of balanced flat stones that looks like a little man with stretched stone arms. Straight front view, flat bottom, no letters."
+  },
+  "s_boot": {
+   "art": "ding",
+   "malen": [
+    960,
+    896
+   ],
+   "ziel": [
+    134,
+    120
+   ],
+   "text": "a small old sailing boot stranded on the desert sand, hull painted turquoise with peeling paint, one white patched sail, leaning a little. Straight front view, flat bottom, no letters."
+  },
+  "s_hand": {
+   "art": "ding",
+   "malen": [
+    832,
+    960
+   ],
+   "ziel": [
+    92,
+    104
+   ],
+   "text": "a giant ancient sandstone hand reaching up out of the ground, open palm with five fingers, cracked, a golden bracelet around the wrist. Straight front view, flat bottom, no letters."
+  },
+  "s_karren": {
+   "art": "ding",
+   "malen": [
+    960,
+    832
+   ],
+   "ziel": [
+    100,
+    76
+   ],
+   "text": "a tipped over wooden two wheeled cart with three colourful clay jugs, one jug rolled out onto the sand. Straight front view, flat bottom, no letters."
+  },
+  "t_trommel": {
+   "art": "ding",
+   "malen": [
+    896,
+    960
+   ],
+   "ziel": [
+    66,
+    72
+   ],
+   "text": "a huge desert drum of wood with a red and gold painted body and a light skin on top, two drum sticks lying on it. Straight front view, flat bottom, no letters."
+  },
+  "t_decke": {
+   "art": "ding",
+   "malen": [
+    960,
+    832
+   ],
+   "ziel": [
+    70,
+    40
+   ],
+   "text": "a small woven blanket with a zigzag pattern lying on the sand, a tea pot and two small cups on it. Straight front view, flat bottom, no letters."
+  },
+  "t_pilger": {
+   "art": "ding",
+   "malen": [
+    832,
+    960
+   ],
+   "ziel": [
+    52,
+    70
+   ],
+   "text": "a tall pilgrim staff stuck in the sand with a little bell, a bottle gourd and colourful ribbons. Straight front view, flat bottom, no letters."
+  },
+  "t_tisch": {
+   "art": "ding",
+   "malen": [
+    960,
+    896
+   ],
+   "ziel": [
+    74,
+    62
+   ],
+   "text": "a folding wooden table with sorted small old bones, a magnifying glass and a brush. Straight front view, flat bottom, no letters."
+  },
+  "t_hund": {
+   "art": "ding",
+   "malen": [
+    960,
+    832
+   ],
+   "ziel": [
+    76,
+    56
+   ],
+   "text": "a small brown and white dog sleeping happily on a heap of old bones. Straight front view, flat bottom, no letters."
+  },
+  "t_ei": {
+   "art": "ding",
+   "malen": [
+    960,
+    896
+   ],
+   "ziel": [
+    72,
+    68
+   ],
+   "text": "a huge broken dinosaur egg shell, cream with brown spots, colourful flowers growing inside it. Straight front view, flat bottom, no letters."
+  },
+  "t_ersatz": {
+   "art": "ding",
+   "malen": [
+    960,
+    832
+   ],
+   "ziel": [
+    66,
+    58
+   ],
+   "text": "an upside down red drum with golden zigzag, leaning against three big curved ribs. Straight front view, flat bottom, no letters."
+  },
+  "t_putz": {
+   "art": "ding",
+   "malen": [
+    896,
+    960
+   ],
+   "ziel": [
+    58,
+    58
+   ],
+   "text": "a metal bucket full of soap foam, a long squeegee and a sponge. Straight front view, flat bottom, no letters."
+  },
+  "t_ofen": {
+   "art": "ding",
+   "malen": [
+    896,
+    960
+   ],
+   "ziel": [
+    72,
+    84
+   ],
+   "text": "a small round clay glass maker oven with glowing fire inside, a blowpipe with a turquoise glass bubble leaning on it. Straight front view, flat bottom, no letters."
+  },
+  "t_sandale": {
+   "art": "ding",
+   "malen": [
+    960,
+    832
+   ],
+   "ziel": [
+    44,
+    30
+   ],
+   "text": "one single worn leather sandal and a roll of white bandage. Straight front view, flat bottom, no letters."
+  },
+  "t_spiegel": {
+   "art": "ding",
+   "malen": [
+    832,
+    960
+   ],
+   "ziel": [
+    48,
+    76
+   ],
+   "text": "a tall oval standing mirror with a golden frame, light blue glass without any reflection of a person. Straight front view, flat bottom, no letters."
+  },
+  "t_stern": {
+   "art": "ding",
+   "malen": [
+    832,
+    960
+   ],
+   "ziel": [
+    50,
+    76
+   ],
+   "text": "a wooden post with a hanging star shaped glass lantern, glowing warm yellow. Straight front view, flat bottom, no letters."
+  },
+  "t_tonne": {
+   "art": "ding",
+   "malen": [
+    960,
+    960
+   ],
+   "ziel": [
+    40,
+    40
+   ],
+   "text": "a small wooden barrel tilted, half sunk in sand. Straight front view, flat bottom, no letters."
+  },
+  "t_horn": {
+   "art": "ding",
+   "malen": [
+    960,
+    832
+   ],
+   "ziel": [
+    42,
+    34
+   ],
+   "text": "a golden trumpet horn half sunk in sand. Straight front view, flat bottom, no letters."
+  },
+  "t_ente": {
+   "art": "ding",
+   "malen": [
+    960,
+    832
+   ],
+   "ziel": [
+    40,
+    34
+   ],
+   "text": "a yellow rubber duck toy half sunk in sand. Straight front view, flat bottom, no letters."
+  },
+  "t_stuhl": {
+   "art": "ding",
+   "malen": [
+    832,
+    960
+   ],
+   "ziel": [
+    40,
+    50
+   ],
+   "text": "an old wooden chair with a red cushion, tilted and half sunk in sand. Straight front view, flat bottom, no letters."
+  },
+  "s_kamel": {
+   "art": "ding",
+   "malen": [
+    960,
+    896
+   ],
+   "ziel": [
+    100,
+    92
+   ],
+   "text": "a calm camel lying with folded legs, one single hump with a coral red saddle, blue glasses frame no, looking to the right, long eyelashes. Straight front view, flat bottom, no letters."
+  },
+  "s_pflock": {
+   "art": "ding",
+   "malen": [
+    832,
+    960
+   ],
+   "ziel": [
+    50,
+    58
+   ],
+   "text": "a thick wooden peg in the sand with a long rope wound around it, golden cap on top. Straight front view, flat bottom, no letters."
+  },
+  "s_uhr": {
+   "art": "ding",
+   "malen": [
+    896,
+    960
+   ],
+   "ziel": [
+    84,
+    86
+   ],
+   "text": "a huge round golden tower clock half sunk in the sand and leaning, white face with only small dots and two hands pointing up, no numbers. Straight front view, flat bottom, no letters."
+  },
+  "t_retter": {
+   "art": "ding",
+   "malen": [
+    832,
+    960
+   ],
+   "ziel": [
+    64,
+    92
+   ],
+   "text": "a tall wooden lifeguard chair with a red and white life ring hanging on it and a small flag. Straight front view, flat bottom, no letters."
+  },
+  "t_steig": {
+   "art": "ding",
+   "malen": [
+    896,
+    960
+   ],
+   "ziel": [
+    58,
+    56
+   ],
+   "text": "a coil of climbing rope, an ice axe and an iron hook on a flat stone. Straight front view, flat bottom, no letters."
+  },
+  "t_wind": {
+   "art": "ding",
+   "malen": [
+    832,
+    960
+   ],
+   "ziel": [
+    46,
+    72
+   ],
+   "text": "a big colourful paper pinwheel on a stick in the sand. Straight front view, flat bottom, no letters."
+  },
+  "t_bus": {
+   "art": "ding",
+   "malen": [
+    832,
+    960
+   ],
+   "ziel": [
+    44,
+    74
+   ],
+   "text": "a bus stop pole with a round yellow empty sign and a tiny wooden bench beside it. Straight front view, flat bottom, no letters."
+  },
+  "p_krater": {
+   "art": "ding",
+   "malen": [
+    960,
+    832
+   ],
+   "ziel": [
+    70,
+    46
+   ],
+   "text": "a flat rounded grey violet rock that stands out of sand, smooth top to stand on. Straight front view, flat bottom, no letters."
+  },
+  "n_fernrohr": {
+   "art": "ding",
+   "malen": [
+    896,
+    960
+   ],
+   "ziel": [
+    78,
+    84
+   ],
+   "text": "a big golden telescope on a three legged wooden stand, pointing up to the right. Straight front view, flat bottom, no letters."
+  },
+  "n_stern1": {
+   "art": "ding",
+   "malen": [
+    960,
+    960
+   ],
+   "ziel": [
+    40,
+    40
+   ],
+   "text": "a fallen golden star stuck in the sand, softly glowing, five points. Straight front view, flat bottom, no letters."
+  },
+  "n_stern2": {
+   "art": "ding",
+   "malen": [
+    960,
+    832
+   ],
+   "ziel": [
+    44,
+    36
+   ],
+   "text": "three small fallen stars, golden and pale blue, lying in the sand and glowing. Straight front view, flat bottom, no letters."
+  },
+  "n_angel": {
+   "art": "ding",
+   "malen": [
+    896,
+    960
+   ],
+   "ziel": [
+    60,
+    66
+   ],
+   "text": "a folding stool, a fishing rod with a tiny star on its hook and a bucket with glowing little stars. Straight front view, flat bottom, no letters."
+  },
+  "n_blume": {
+   "art": "ding",
+   "malen": [
+    832,
+    960
+   ],
+   "ziel": [
+    36,
+    46
+   ],
+   "text": "a night flower with a glowing pale blue star shaped blossom and dark violet leaves. Straight front view, flat bottom, no letters."
+  },
+  "n_kristall": {
+   "art": "ding",
+   "malen": [
+    832,
+    960
+   ],
+   "ziel": [
+    52,
+    72
+   ],
+   "text": "a cluster of tall violet and pale blue night crystals glowing softly from inside. Straight front view, flat bottom, no letters."
+  },
+  "k_schaedel4": {
+   "art": "nach",
+   "malen": [
+    960,
+    704
+   ],
+   "ziel": [
+    404,
+    300
+   ],
+   "text": "It is the friendly sleeping fossil skull of a giant desert beast, cream coloured old bone with moss and small green plants in the cracks, the wide open mouth below the upper teeth is a big black gate standing on the ground."
+  },
+  "k_bogen": {
+   "art": "ding",
+   "malen": [
+    960,
+    832
+   ],
+   "ziel": [
+    330,
+    250
+   ],
+   "text": "a giant tall arch made of two huge curved fossil rib bones that meet at the top at one round vertebra bone, cream coloured old bone, very wide opening, both ends stick in small sand heaps, the opening shows the plain magenta background. Straight front view, flat bottom, no letters."
+  },
+  "p_duene1": {
+   "art": "ding",
+   "malen": [
+    1024,
+    576
+   ],
+   "ziel": [
+    230,
+    96
+   ],
+   "text": "one big sand dune with a sharp S curved crest line, warm golden apricot sand, bright sunny side on the left, soft violet brown shadow side on the right, fine wind ripples. Straight front view, flat bottom, no letters."
+  },
+  "p_duene2": {
+   "art": "ding",
+   "malen": [
+    960,
+    512
+   ],
+   "ziel": [
+    170,
+    70
+   ],
+   "text": "one low crescent shaped sand dune, warm golden apricot sand, bright crest, soft violet brown shadow side, fine wind ripples. Straight front view, flat bottom, no letters."
+  },
+  "p_duene3": {
+   "art": "ding",
+   "malen": [
+    1024,
+    640
+   ],
+   "ziel": [
+    230,
+    110
+   ],
+   "text": "three overlapping sand dunes one behind the other with sharp crest lines, warm golden apricot sand with violet brown shadow sides and fine wind ripples. Straight front view, flat bottom, no letters."
+  },
+  "g_palme": {
+   "art": "ding",
+   "malen": [
+    832,
+    960
+   ],
+   "ziel": [
+    96,
+    126
+   ],
+   "text": "one palm tree made completely of clear turquoise and blue glass, glittering glass leaves, faceted glass trunk. Straight front view, flat bottom, no letters."
+  },
+  "p_laterne": {
+   "art": "ding",
+   "malen": [
+    704,
+    960
+   ],
+   "ziel": [
+    34,
+    78
+   ],
+   "text": "a tall bent bamboo pole with one hanging colourful mosaic glass lantern glowing warm. Straight front view, flat bottom, no letters."
+  },
+  "p_schild": {
+   "art": "ding",
+   "malen": [
+    832,
+    960
+   ],
+   "ziel": [
+    42,
+    46
+   ],
+   "text": "a small signpost of sun bleached driftwood with one empty board tied with rope. Straight front view, flat bottom, no letters."
+  },
+  "p_mesa1": {
+   "art": "ding",
+   "malen": [
+    1024,
+    704
+   ],
+   "ziel": [
+    150,
+    98
+   ],
+   "text": "a wide flat topped table mountain in the desert made of stacked horizontal stone layers, clear horizontal bands of cream, orange, rust red and brown, stepped cliff edges, broken rubble at the foot. Straight front view, flat bottom, no letters."
+  },
+  "p_mesa2": {
+   "art": "ding",
+   "malen": [
+    960,
+    896
+   ],
+   "ziel": [
+    112,
+    104
+   ],
+   "text": "a group of three rounded desert rock towers of different height standing close together, clear horizontal bands of cream, orange and rust red, worn smooth by wind. Straight front view, flat bottom, no letters."
+  },
+  "p_fels4": {
+   "art": "ding",
+   "malen": [
+    960,
+    704
+   ],
+   "ziel": [
+    76,
+    50
+   ],
+   "text": "one low wide desert rock half buried in sand, irregular worn shape, horizontal bands of cream, orange and rust red, small sand heap at the foot. Straight front view, flat bottom, no letters."
+  },
+  "p_duene4": {
+   "art": "ding",
+   "malen": [
+    1024,
+    512
+   ],
+   "ziel": [
+    240,
+    92
+   ],
+   "text": "one long low soft sand dune in warm golden apricot colour, gently curved S shaped crest line, sunny side light golden, shadow side soft brown violet, fine wind ripples, no outline at the bottom. Straight front view, flat bottom, no letters."
+  },
+  "p_duene5": {
+   "art": "ding",
+   "malen": [
+    1024,
+    512
+   ],
+   "ziel": [
+    200,
+    80
+   ],
+   "text": "one long low crescent sand dune in warm golden apricot colour with a curved crest, sunny side light golden, shadow side soft brown violet, fine wind ripples, no outline at the bottom. Straight front view, flat bottom, no letters."
+  },
+  "o_oase1": {
+   "art": "ding",
+   "malen": [
+    960,
+    832
+   ],
+   "ziel": [
+    150,
+    130
+   ],
+   "text": "a small oasis seen from slightly above like in a top down role playing game: a round turquoise water pond with a green grass rim, pink flowers and stones, two date palms leaning over it from behind, a few reeds. Straight front view, flat bottom, no letters."
+  },
+  "o_oase2": {
+   "art": "ding",
+   "malen": [
+    960,
+    832
+   ],
+   "ziel": [
+    150,
+    130
+   ],
+   "text": "a small oasis seen from slightly above like in a top down role playing game: an oval turquoise water pond with water lilies and a green grass rim, one tall and one short date palm behind it on the left, a small reed clump on the right. Straight front view, flat bottom, no letters."
+  },
+  "o_oase3": {
+   "art": "ding",
+   "malen": [
+    960,
+    832
+   ],
+   "ziel": [
+    150,
+    130
+   ],
+   "text": "a small oasis seen from slightly above like in a top down role playing game: a round turquoise water pond with a green grass rim, three fan palms and date palms behind it on the right, blue flowers and a flat stone in front. Straight front view, flat bottom, no letters."
+  },
+  "p_insel1": {
+   "art": "ding",
+   "malen": [
+    960,
+    640
+   ],
+   "ziel": [
+    78,
+    46
+   ],
+   "text": "a flat wide stone platform in sand seen from slightly above like in a top down role playing game: smooth worn sandstone slab with a flat light top surface big enough to stand on, short rock sides in orange and rust red. Straight front view, flat bottom, no letters."
+  },
+  "p_insel2": {
+   "art": "ding",
+   "malen": [
+    960,
+    832
+   ],
+   "ziel": [
+    48,
+    42
+   ],
+   "text": "a flat round stone platform in sand seen from slightly above like in a top down role playing game: smooth worn sandstone rock with a flat light top surface to stand on, short rock sides in orange and rust red. Straight front view, flat bottom, no letters."
+  },
+  "k_bogen2": {
+   "art": "ding",
+   "malen": [
+    960,
+    832
+   ],
+   "ziel": [
+    330,
+    250
+   ],
+   "text": "a giant arch made of only two long slender smooth curved fossil rib bones that meet at the top at one small vertebra bone, cream coloured old bone, thin, no small bones, no teeth inside, very wide empty opening, both ends stick in small sand heaps, the opening shows the plain magenta background. Straight front view, flat bottom, no letters."
+  },
+  "u_haufen_rot": {
+   "art": "ding",
+   "malen": [
+    832,
+    832
+   ],
+   "ziel": [
+    46,
+    46
+   ],
+   "text": "one neat cone shaped heap of fine glittering coral red sand, a few loose grains at the foot, a bright highlight on the upper left side. Straight front view, whole object in frame, no letters, no numbers."
+  },
+  "u_haufen_tuerkis": {
+   "art": "ding",
+   "malen": [
+    832,
+    832
+   ],
+   "ziel": [
+    46,
+    46
+   ],
+   "text": "one neat cone shaped heap of fine glittering turquoise sand, a few loose grains at the foot, a bright highlight on the upper left side. Straight front view, whole object in frame, no letters, no numbers."
+  },
+  "u_haufen_lila": {
+   "art": "ding",
+   "malen": [
+    832,
+    832
+   ],
+   "ziel": [
+    46,
+    46
+   ],
+   "text": "one neat cone shaped heap of fine glittering purple sand, a few loose grains at the foot, a bright highlight on the upper left side. Straight front view, whole object in frame, no letters, no numbers."
+  },
+  "u_uhr": {
+   "art": "ding",
+   "malen": [
+    704,
+    1088
+   ],
+   "ziel": [
+    44,
+    68
+   ],
+   "text": "one big old hourglass with golden round plates at top and bottom and carved brown wooden posts, clear glass, coral red sand running through the middle. Straight front view, whole object in frame, no letters, no numbers."
+  },
+  "u_taschenuhr": {
+   "art": "ding",
+   "malen": [
+    832,
+    896
+   ],
+   "ziel": [
+    44,
+    46
+   ],
+   "text": "one golden pocket watch with a white round dial with simple strokes, two dark hands and a ring at the top. Straight front view, whole object in frame, no letters, no numbers."
+  },
+  "u_zahnrad": {
+   "art": "ding",
+   "malen": [
+    896,
+    896
+   ],
+   "ziel": [
+    50,
+    48
+   ],
+   "text": "one brass gear wheel with chunky teeth lying slightly tilted, shiny highlights, hole in the middle. Straight front view, whole object in frame, no letters, no numbers."
+  },
+  "u_kissen": {
+   "art": "ding",
+   "malen": [
+    960,
+    832
+   ],
+   "ziel": [
+    54,
+    42
+   ],
+   "text": "two soft cushions lying on each other, one turquoise and one coral red, with golden tassels. Straight front view, whole object in frame, no letters, no numbers."
+  },
+  "u_kerzen": {
+   "art": "ding",
+   "malen": [
+    832,
+    960
+   ],
+   "ziel": [
+    44,
+    54
+   ],
+   "text": "a group of four cream candles of different height with small warm flames and dripping wax, on a small brass plate. Straight front view, whole object in frame, no letters, no numbers."
+  },
+  "u_kalender": {
+   "art": "ding",
+   "malen": [
+    832,
+    960
+   ],
+   "ziel": [
+    42,
+    48
+   ],
+   "text": "one small wall calendar block with a coral red top strip, cream page with rows of small plain brown squares, one corner curled. Straight front view, whole object in frame, no letters, no numbers."
+  },
+  "u_tee": {
+   "art": "ding",
+   "malen": [
+    1024,
+    832
+   ],
+   "ziel": [
+    54,
+    44
+   ],
+   "text": "a small turquoise tea pot and a cup on a round brown wooden tray. Straight front view, whole object in frame, no letters, no numbers."
+  },
+  "u_topf": {
+   "art": "ding",
+   "malen": [
+    832,
+    832
+   ],
+   "ziel": [
+    34,
+    34
+   ],
+   "text": "one small round brown clay honey pot with a golden cloth lid tied with string. Straight front view, whole object in frame, no letters, no numbers."
+  },
+  "u_korn_gelb": {
+   "art": "ding",
+   "malen": [
+    896,
+    896
+   ],
+   "ziel": [
+    140,
+    148
+   ],
+   "text": "one gigantic single grain of sand like a big smooth rounded boulder of honey yellow translucent quartz, soft facets, small pits, glittering highlights at the upper left, darker shade at the lower right. Straight front view, whole object in frame, no letters, no numbers."
+  },
+  "u_korn_rot": {
+   "art": "ding",
+   "malen": [
+    896,
+    896
+   ],
+   "ziel": [
+    140,
+    148
+   ],
+   "text": "one gigantic single grain of sand like a big smooth rounded boulder of coral red translucent quartz, soft facets, small pits, glittering highlights at the upper left, darker shade at the lower right. Straight front view, whole object in frame, no letters, no numbers."
+  },
+  "u_korn_weiss": {
+   "art": "ding",
+   "malen": [
+    896,
+    896
+   ],
+   "ziel": [
+    140,
+    148
+   ],
+   "text": "one gigantic single grain of sand like a big smooth rounded boulder of cream white translucent quartz, soft facets, small pits, glittering highlights at the upper left, darker shade at the lower right. Straight front view, whole object in frame, no letters, no numbers."
+  },
+  "u_korn_tuerkis": {
+   "art": "ding",
+   "malen": [
+    896,
+    896
+   ],
+   "ziel": [
+    140,
+    148
+   ],
+   "text": "one gigantic single grain of sand like a big smooth rounded boulder of turquoise translucent quartz, soft facets, small pits, glittering highlights at the upper left, darker shade at the lower right. Straight front view, whole object in frame, no letters, no numbers."
+  },
+  "u_korn_apricot": {
+   "art": "ding",
+   "malen": [
+    896,
+    896
+   ],
+   "ziel": [
+    140,
+    148
+   ],
+   "text": "one gigantic single grain of sand like a big smooth rounded boulder of apricot orange translucent quartz, soft facets, small pits, glittering highlights at the upper left, darker shade at the lower right. Straight front view, whole object in frame, no letters, no numbers."
+  },
+  "u_korn_lila": {
+   "art": "ding",
+   "malen": [
+    896,
+    896
+   ],
+   "ziel": [
+    140,
+    148
+   ],
+   "text": "one gigantic single grain of sand like a big smooth rounded boulder of purple translucent quartz, soft facets, small pits, glittering highlights at the upper left, darker shade at the lower right. Straight front view, whole object in frame, no letters, no numbers."
+  },
+  "u_leiter": {
+   "art": "ding",
+   "malen": [
+    704,
+    1088
+   ],
+   "ziel": [
+    30,
+    48
+   ],
+   "text": "one short wooden ladder with rope bindings standing upright. Straight front view, whole object in frame, no letters, no numbers."
+  },
+  "u_loch": {
+   "art": "ding",
+   "malen": [
+    896,
+    832
+   ],
+   "ziel": [
+    44,
+    38
+   ],
+   "text": "a round dark hole in the sand seen from slightly above, with a ring of white and coral pearls and shells around the rim. Straight front view, whole object in frame, no letters, no numbers."
+  },
+  "u_stamm": {
+   "art": "ding",
+   "malen": [
+    1344,
+    384
+   ],
+   "ziel": [
+    128,
+    30
+   ],
+   "text": "one long horizontal round wooden log lying on its side, dark brown bark, golden rope wound around it at four places, seen exactly from the side, both cut ends visible. Straight front view, whole object in frame, no letters, no numbers."
+  },
+  "u_rohr": {
+   "art": "ding",
+   "malen": [
+    1344,
+    384
+   ],
+   "ziel": [
+    128,
+    30
+   ],
+   "text": "one long horizontal shiny turquoise enamel pipe with big round golden rivets and golden rings, seen exactly from the side, rounded ends. Straight front view, whole object in frame, no letters, no numbers."
+  },
+  "u_stange": {
+   "art": "ding",
+   "malen": [
+    1344,
+    384
+   ],
+   "ziel": [
+    128,
+    30
+   ],
+   "text": "one long horizontal thick golden bamboo pole with ring joints and coral red round stones set into the joints, seen exactly from the side, rounded ends. Straight front view, whole object in frame, no letters, no numbers."
+  },
+  "u_pfosten": {
+   "art": "ding",
+   "malen": [
+    704,
+    768
+   ],
+   "ziel": [
+    34,
+    36
+   ],
+   "text": "one short thick round golden post with a coral red ball on top, seen from the front. Straight front view, whole object in frame, no letters, no numbers."
+  },
+  "u_rad": {
+   "art": "ding",
+   "malen": [
+    960,
+    960
+   ],
+   "ziel": [
+    170,
+    170
+   ],
+   "text": "one huge old clockwork gear wheel with six spokes, dark weathered bronze with green patina, seen exactly from the front, holes between the spokes. Straight front view, whole object in frame, no letters, no numbers."
+  },
+  "u_schluessel": {
+   "art": "ding",
+   "malen": [
+    1024,
+    640
+   ],
+   "ziel": [
+    66,
+    30
+   ],
+   "text": "one old ornate brass key lying horizontally. Straight front view, whole object in frame, no letters, no numbers."
+  },
+  "u_graete": {
+   "art": "ding",
+   "malen": [
+    1152,
+    640
+   ],
+   "ziel": [
+    96,
+    42
+   ],
+   "text": "one cream coloured fossil fish skeleton lying horizontally with head, ribs and tail fin. Straight front view, whole object in frame, no letters, no numbers."
+  },
+  "u_truhe": {
+   "art": "ding",
+   "malen": [
+    896,
+    832
+   ],
+   "ziel": [
+    54,
+    46
+   ],
+   "text": "one small old closed wooden treasure chest with brass fittings. Straight front view, whole object in frame, no letters, no numbers."
+  }
+ }
+}

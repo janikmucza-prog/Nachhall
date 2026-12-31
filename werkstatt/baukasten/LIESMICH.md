@@ -18,3 +18,15 @@ Das Spiel färbt Teile für Moor und Küste nachträglich um (`umfaerben`) und e
 ## Unterblau
 `plan.json` ordnet je Karte Boden, Wand, Rand und Kampfgras zu. Korallen heißen `kor_FORM_FARBE_GRÖSSE` (k, m, g), `licht` und `licht2` sind die leuchtenden für die Tiefe. Häuser heißen `h_*`, der Fußpunkt in `liste.json` ist die Türmitte.
 Farbfassungen entstehen beim Verkleinern: `reihe` in `wahl.json` legt die Helligkeit auf eine eigene Farbreihe, `dreh` dreht den Farbton. `klein.py NAME ...` rechnet nur diese Stücke neu.
+
+## Flimmersand
+
+Ordner `sand/`: 8 Karten draußen und 4 Kammern der großen Sanduhr. Probebilder liegen als `sand/karten/NAME.entwurf.png`.
+
+- `karte.py NAME ZIEL [FIGUREN]` setzt eine Karte draußen zusammen, `sanduhr.py` eine Kammer. Was wo steht, sagt `karten/NAME.json`, das Raster steht in `karten/NAME.plan.json`.
+- `ausschneiden.py` schneidet die gemalten Teile zu, `haus.py` die Häuser und Sachen der beiden Orte. Bildgröße, Lage und Türen bleiben wie im alten Bild (`stadt/ORT/ID.png`, neu in `haeuser/ORT/ID.png`).
+- Tausendtor: Sieben Häuser zum Betreten haben eine neue Form (Kochtopf, Ammonit, Teppichrollen, Sonnenschirm, Teekanne, Öllampe, Dattelpalme, siehe `haeuser/zeilen.json`), die übrigen behalten ihre alte Form in neuer Malweise. Die Häuserzeilen dahinter sind ganz neu. Stadtmauer, Pflaster und Teich sind noch das alte Bild.
+- Siebenbrunn: Alle sieben Häuser behalten ihre Form in neuer Malweise.
+- Rippen im Knochental (`rippen`) sind Bögen, unter denen man durchgeht. Oasen (`oasen`) sind einzelne Bilder, damit die falschen verschwinden können. Inseln im Treibsand heißen `felsen`.
+- In der vierten Kammer fehlt das große Wesen auf dem Probebild, es kommt aus dem laufenden Spiel.
+- Prüfen: `pruefen.py NAME FIGUREN` nennt die Felder, die zu sperren sind. `fuss.py` prüft die Häuser. In der Glaswüste wird ein einzelnes Feld (27,17) hinter dem Glasofen unerreichbar.

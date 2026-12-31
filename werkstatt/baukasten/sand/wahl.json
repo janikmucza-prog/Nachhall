@@ -1,0 +1,551 @@
+{
+"p_palme1": {
+"z": 1
+},
+"p_akazie": {
+"z": 1
+},
+"p_drachen": {
+"z": 1,
+"frei": {
+"strich": 0.93
+}
+},
+"p_affenbrot": {
+"z": 1
+},
+"p_kaktus1": {
+"z": 1,
+"frei": {
+"strich": 0.93
+}
+},
+"p_kaktus2": {
+"z": 1
+},
+"p_gras": {
+"z": 1
+},
+"p_blume": {
+"z": 1
+},
+"p_aloe": {
+"z": 1
+},
+"p_saeule": {
+"z": 1
+},
+"p_fels1": {
+"z": 1
+},
+"p_rose": {
+"z": 1
+},
+"p_salz1": {
+"z": 1
+},
+"p_glas1": {
+"z": 1
+},
+"p_blitz": {
+"z": 1,
+"frei": {
+"strich": 0.93
+}
+},
+"p_glas2": {
+"z": 1
+},
+"g_saeule": {
+"z": 1
+},
+"g_lampe": {
+"z": 1
+},
+"k_wirbel1": {
+"z": 1
+},
+"k_wirbel2": {
+"z": 1
+},
+"k_haufen": {
+"z": 1
+},
+"k_horn": {
+"z": 1
+},
+"k_schale": {
+"z": 1
+},
+"p_palme2": {
+"z": 2
+},
+"p_palme3": {
+"z": 2
+},
+"p_kaktus3": {
+"z": 2
+},
+"p_busch": {
+"z": 2
+},
+"p_ried": {
+"z": 2
+},
+"p_glasgras": {
+"z": 2
+},
+"p_dorn": {
+"z": 2
+},
+"p_pilz": {
+"z": 2
+},
+"g_tor": {
+"z": 1
+},
+"g_uhr": {
+"z": 2
+},
+"g_truhe": {
+"z": 2
+},
+"k_rippe": {
+"z": 2
+},
+"k_boden": {
+"z": 2
+},
+"p_bogen2": {
+"z": 1
+},
+"p_fels3": {
+"z": 1
+},
+"p_knochgras2": {
+"z": 1
+},
+"g_krug2": {
+"z": 1
+},
+"t_welle": {
+"z": 1
+},
+"t_schlauch": {
+"z": 1
+},
+"t_liege": {
+"z": 1
+},
+"s_mann1": {
+"z": 1
+},
+"s_boot": {
+"z": 1,
+"frei": {
+"unten": 838
+}
+},
+"s_karren": {
+"z": 1
+},
+"t_trommel": {
+"z": 1
+},
+"t_hund": {
+"z": 1
+},
+"t_putz": {
+"z": 1
+},
+"t_spiegel": {
+"z": 1
+},
+"t_stern": {
+"z": 1,
+"frei": {}
+},
+"t_tonne": {
+"z": 1
+},
+"t_ente": {
+"z": 1
+},
+"s_kamel": {
+"z": 1
+},
+"s_pflock": {
+"z": 1
+},
+"t_retter": {
+"z": 1
+},
+"t_wind": {
+"z": 1
+},
+"n_stern2": {
+"z": 1,
+"frei": {}
+},
+"n_blume": {
+"z": 1
+},
+"n_kristall": {
+"z": 1,
+"frei": {
+"strich": 0.93
+}
+},
+"g_palme": {
+"z": 1
+},
+"p_laterne": {
+"z": 1,
+"frei": {}
+},
+"p_salz3": {
+"z": 2
+},
+"p_rot2": {
+"z": 2
+},
+"t_kamel": {
+"z": 2
+},
+"t_zaehl": {
+"z": 2
+},
+"t_burg": {
+"z": 2
+},
+"t_rucksack": {
+"z": 2
+},
+"t_schirme": {
+"z": 2
+},
+"t_staffel": {
+"z": 2
+},
+"t_ziel": {
+"z": 2,
+"farben": 60
+},
+"s_mann2": {
+"z": 2
+},
+"s_mann3": {
+"z": 2
+},
+"s_hand": {
+"z": 2
+},
+"t_decke": {
+"z": 2
+},
+"t_pilger": {
+"z": 2
+},
+"t_tisch": {
+"z": 2
+},
+"t_ei": {
+"z": 2
+},
+"t_ersatz": {
+"z": 2
+},
+"t_ofen": {
+"z": 2
+},
+"t_sandale": {
+"z": 2
+},
+"t_horn": {
+"z": 2
+},
+"t_stuhl": {
+"z": 2
+},
+"s_uhr": {
+"z": 2
+},
+"t_steig": {
+"z": 2
+},
+"t_bus": {
+"z": 2
+},
+"n_fernrohr": {
+"z": 2
+},
+"n_stern1": {
+"z": 2,
+"frei": {}
+},
+"n_angel": {
+"z": 2
+},
+"p_schild": {
+"z": 2
+},
+"k_schaedel4": {
+"z": 2,
+"farben": 70
+},
+"k_bogen5": {
+"z": 2,
+"stueck": "k_bogen2",
+"ziel": [
+190,
+163
+],
+"farben": 50,
+"breit": 1.0
+},
+"k_bogen6": {
+"z": 2,
+"stueck": "k_bogen2",
+"ziel": [
+222,
+191
+],
+"farben": 50,
+"breit": 1.0
+},
+"k_bogen7": {
+"z": 2,
+"stueck": "k_bogen2",
+"ziel": [
+254,
+218
+],
+"farben": 50,
+"breit": 1.0
+},
+"k_bogen8": {
+"z": 2,
+"stueck": "k_bogen2",
+"ziel": [
+286,
+246
+],
+"farben": 50,
+"breit": 1.0
+},
+"k_bogen9": {
+"z": 2,
+"stueck": "k_bogen2",
+"ziel": [
+318,
+273
+],
+"farben": 50,
+"breit": 1.0
+},
+"k_bogen10": {
+"z": 2,
+"stueck": "k_bogen2",
+"ziel": [
+350,
+301
+],
+"farben": 50,
+"breit": 1.0
+},
+"p_mesa1": {
+"z": 1,
+"ton": [
+1,
+0.95,
+0.86
+]
+},
+"p_mesa2": {
+"z": 1,
+"ton": [
+1,
+0.93,
+0.8
+]
+},
+"p_fels4": {
+"z": 2,
+"ton": [
+1,
+0.9,
+0.76
+]
+},
+"p_duene4": {
+"z": 2,
+"ton": [
+1.04,
+0.98,
+0.9
+],
+"frei": {
+"schein": 96
+}
+},
+"p_duene5": {
+"z": 1,
+"frei": {
+"schein": 96
+}
+},
+"p_duene1": {
+"z": 2,
+"ton": [
+1.03,
+1,
+0.98
+],
+"frei": {
+"schein": 96
+}
+},
+"p_duene2": {
+"z": 2,
+"frei": {
+"schein": 96
+}
+},
+"o_oase1": {
+"z": 2
+},
+"o_oase2": {
+"z": 2
+},
+"o_oase3": {
+"z": 1
+},
+"p_insel1": {
+"z": 1,
+"stueck": "p_insel2",
+"ziel": [
+84,
+40
+]
+},
+"p_insel2": {
+"z": 1,
+"ziel": [
+46,
+34
+]
+},
+"k_bogen4": {
+"z": 2,
+"stueck": "k_bogen2",
+"ziel": [
+158,
+136
+],
+"farben": 50
+},
+"u_haufen_rot": {
+"z": 1
+},
+"u_haufen_tuerkis": {
+"z": 1,
+"frei": {
+"kern": 0.02
+}
+},
+"u_haufen_lila": {
+"z": 1,
+"stueck": "u_haufen_rot",
+"farbton": 0.76
+},
+"u_uhr": {
+"z": 1,
+"glas": 1
+},
+"u_taschenuhr": {
+"z": 1
+},
+"u_zahnrad": {
+"z": 1
+},
+"u_kissen": {
+"z": 2
+},
+"u_kerzen": {
+"z": 1
+},
+"u_kalender": {
+"z": 1
+},
+"u_tee": {
+"z": 1
+},
+"u_topf": {
+"z": 2
+},
+"u_korn_gelb": {
+"z": 2
+},
+"u_korn_rot": {
+"z": 2
+},
+"u_korn_weiss": {
+"z": 2
+},
+"u_korn_tuerkis": {
+"z": 1
+},
+"u_korn_apricot": {
+"z": 2
+},
+"u_korn_lila": {
+"z": 1,
+"stueck": "u_korn_tuerkis",
+"farbton": 0.77
+},
+"u_leiter": {
+"z": 2
+},
+"u_loch": {
+"z": 2
+},
+"u_stamm": {
+"z": 1
+},
+"u_rohr": {
+"z": 2
+},
+"u_stange": {
+"z": 2
+},
+"u_pfosten": {
+"z": 2
+},
+"u_rad": {
+"z": 1,
+"farben": 40
+},
+"u_schluessel": {
+"z": 1
+},
+"u_graete": {
+"z": 1
+},
+"u_truhe": {
+"z": 1
+},
+"u_uhr_tuerkis": {
+"z": 1,
+"stueck": "u_uhr",
+"glas": 1,
+"farbton": 0.5,
+"nur_rot": 1
+},
+"u_uhr_lila": {
+"z": 1,
+"stueck": "u_uhr",
+"glas": 1,
+"farbton": 0.76,
+"nur_rot": 1
+}
+}
