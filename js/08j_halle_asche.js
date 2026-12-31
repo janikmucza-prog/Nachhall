@@ -421,5 +421,5 @@ Object.assign(LIEDER, {
 // Anmeldung der Halle: Menü, Tagebuch, Karte und Rat der Hüter zählen sie damit von allein mit
 ZEICHEN.push({ name: 'Glutzeichen', biotop: 'Aschenland', bild: 'asche', wer: 'Fay Erabend', look: 'schicht_fay', ort: 'Hammerglut', karte: 'hammerglut',
   // Vor dem Leuchtfeuer faehrt noch kein Schiff ins Aschenland. Der Hinweis und der Stern auf der Karte zeigen darum immer nur den naechsten Schritt
-  get wo() { return warIn('aschenstrand') ? 'In Hammerglut dauert die Schicht schon ewig. Im Leitstand wartet Fay Erabend auf die Ablösung.' : fl('ende') ? 'In Fundhafen liegt ein Schiff ins Aschenland. Drüben in Hammerglut wartet Fay Erabend auf die Ablösung.' : 'Weit draußen raucht das Meer. Dorthin fährt erst ein Schiff, wenn das Leuchtfeuer wieder brennt.'; },
+  get wo() { return warIn('aschenstrand') ? 'In Hammerglut dauert die Schicht schon ewig. Im Leitstand wartet Fay Erabend auf die Ablösung.' : fl('ende') ? 'In Fundhafen liegt ein Schiff ins Aschenland. Drüben in Hammerglut wartet Fay Erabend auf die Ablösung.' : 'Weit draußen raucht das Meer. Dorthin fährt erst ein Schiff, wenn alles erzählt ist.'; },
   hin: () => warIn('aschenstrand') ? 'hammerglut' : fl('ende') ? 'fundhafen' : 'leuchtturm', ratText: 'Ich sitze. Am Feuer. Ohne Schichtplan. Sag mir bitte, dass das hier als Pause zählt.' });

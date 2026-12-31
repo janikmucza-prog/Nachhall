@@ -78,7 +78,7 @@ Object.assign(GEBIETE_MEHR, {
       γ: { figur: 'Otto', look: 'mann', dir: 3, sicht: 3, kampf: kf([['Nadelrund', 29], ['Grimasso', 29]], 1160, 'Ich habe mein Spiegelbild zum Duell gefordert. Es war sofort einverstanden. Es ist nur nie dran!', 'Drüben habe ich auch verloren. Das tröstet mich mehr, als es sollte.') },
       ε: { figur: 'Krax', look: 'dame', dir: 2, sicht: 4, kampf: kf([['Nachtsegler', 28], ['Splitter', 29]], 1140, 'Leise! Mein Spiegelbild ist schon oben. Es soll nicht merken, dass ich Pause mache. Kampf!', 'Es hat runtergewinkt. Ich habe nicht gewinkt. Ich steige jetzt lieber ab.') },
       η: { figur: 'Anna Renner', look: 'frau', dir: 2, sicht: 3, kampf: kf([['Kristallon', 30], ['Trugbild', 31]], 1240, 'Anna Renner. Von vorn wie von hinten gleich. Meine Kreaturen auch, und beide Seiten beißen!', 'Nochmal von vorn? Oder von hinten? Mir ist es gleich.') },
-      δ: { item: 'weckwurz', n: 2, text: 'Zwei Weckwurzeln. Im Spiegel drüben liegen keine. Da ist nur dein Gesicht, und es schaut neidisch.' },
+      δ: { item: 'weckwurz', n: 2, text: 'Zwei Weckwurzen. Im Spiegel drüben liegen keine. Da ist nur dein Gesicht, und es schaut neidisch.' },
       λ: { item: 'silbersiegel', n: 3, text: 'Drei Silbersiegel. Von der anderen Seite sah es aus, als gehörten sie deinem Spiegelbild.' },
       ζ: { item: 'goldsiegel', n: 1, text: 'Ein Goldsiegel im türkisen Gras. Hier oben hat keiner ein Spiegelbild. Man muss sich also nur mit sich selbst einigen.' },
     },

@@ -65,7 +65,7 @@
       '||||____||||||||||||||||||||||',
       '||||m|||||||||||||||||||||||||'],
       grasnass: 1, taten: { '17,6': 'ubKabine', '19,6': 'ubKabine', '21,6': 'ubKabine', '26,6': 'ubKabine', '14,2': 'ubKuchen', '4,8': 'ubRippe' },
-      items: [{ x: 22, y: 3, item: 'weckwurz', n: 1, flag: 'fund_ub_deck1', text: 'Unter einem Kopfkissen, das an der Decke klebt, wächst ein Weckwurz. Er ist als Einziger hier ausgeschlafen.' }],
+      items: [{ x: 22, y: 3, item: 'weckwurz', n: 1, flag: 'fund_ub_deck1', text: 'Unter einem Kopfkissen, das an der Decke klebt, wächst eine Weckwurz. Sie ist als Einzige hier ausgeschlafen.' }],
       wesen: { zahl: 4, arten: [['Klabaut', 41, 42, 16], ['Klappschal', 41, 42, 12], ['Tränchen', 41, 42, 12], ['Nixengeist', 42, 43, 6, 'selten']] } });
     const z = KARTEN.ub_deck1.z; for (const [x, y] of [[4, 2], [5, 2], [3, 3], [4, 3], [8, 4], [9, 5], [9, 6], [2, 5], [2, 11], [2, 10], [3, 12], [8, 12], [9, 11], [13, 4], [13, 3], [18, 12], [19, 12], [17, 13], [18, 13], [28, 8], [28, 9], [27, 9]]) z[y][x] = ','; }
   { const T = [[14, 21, 'ub_deck1', 27, 1], [3, 0, 'ub_deck3', 9, 11]];

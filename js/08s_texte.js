@@ -84,7 +84,7 @@ const BESCHRIFTUNG = (() => {
   for (const id in ITEMS) if (id.startsWith('angel_') && !T[id]) {
     const fisch = ITEMS[id].fach === 'zutaten', alt = ITEMS[id].text;
     if (fisch) setz(id, 'Zum Kochen. Daraus wird Fischsuppe.', () => 'Am Kessel im Rasthaus' + (kenntGericht('fisch') ? ', mit einer Glubeere. ' : '. Es fehlt etwas Warmes. ') + kauft(id), alt);
-    else if (id === 'angel_dienstag') setz(id, () => stand0().dienstag === 1 ? 'Den will der Stegangler im Fundhafen haben.' : 'Ein Andenken. Tut nichts, glänzt aber.', () => stand0().dienstag === 1 ? 'Bring ihn hin. Er gibt dir seine Rute dafür.' : SP.beutel.angel_rute3 ? 'Zum Behalten. ' + kauft(id) : 'Heb einen auf. Im Fundhafen sucht ihn jemand.', alt);
+    else if (id === 'angel_dienstag') setz(id, () => stand0().dienstag === 1 ? 'Den will der Stegangler in Fundhafen haben.' : 'Ein Andenken. Tut nichts, glänzt aber.', () => stand0().dienstag === 1 ? 'Bring ihn hin. Er gibt dir seine Rute dafür.' : SP.beutel.angel_rute3 ? 'Zum Behalten. ' + kauft(id) : 'Heb einen auf. In Fundhafen sucht ihn jemand.', alt);
     else setz(id, 'Ein Andenken. Tut nichts, glänzt aber.', () => 'Zum Behalten. ' + kauft(id) + ' Im Fangbuch bleibt es.', alt);
   }
 
