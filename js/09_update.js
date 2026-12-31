@@ -4,7 +4,7 @@
 // Die Nummer setzt tools/version.js, hier und in version.json. Auf einer gewoehnlichen Webseite fragt das Spiel version.json,
 // als Claude Artefakt den Eintrag spiel/update in der Datenbank (Claude schreibt ihn kurz vor dem Hochladen).
 // ===================================================================
-const SPIEL_V = 47;
+const SPIEL_V = 48;
 const UPDATE = { neu: 0, rest: 0, laedt: false, versucht: false };
 function updateMerker(k, v) { try { if (v === undefined) return sessionStorage.getItem(k); if (v === null) sessionStorage.removeItem(k); else sessionStorage.setItem(k, v); } catch (e) { } return null; }
 function updateDa(v) {
