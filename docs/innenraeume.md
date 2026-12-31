@@ -9,13 +9,13 @@ Jeder gemalte Innenraum ist ein ganzes Bild in Originalgröße (Feld = 32 Punkte
 | `grafik/land/innen/<karte>.webp` | das Bild |
 | `tools/innenbogen.py` | verkleinert die Bilder und schreibt den Block `BILDER` |
 | `tools/innenversatz.py` | misst, welche Möbel ein paar Punkte neben ihrem alten Platz stehen, und schreibt den Block `VERSATZ` |
-| Abschnitte `LI` und `LI2` in `tools/schnelltest.py` | Prüfung für alle gemalten Räume |
+| Abschnitte `LI`, `LI2` und `LI3` in `tools/schnelltest.py` | Prüfung für alle gemalten Räume |
 
 ## Einen Raum dazunehmen oder ein Bild tauschen
 
 1. `python3 tools/innenbogen.py BILDER raum1 raum2`, danach `python3 tools/innenversatz.py BILDER raum1 raum2`. Damit ist der Raum gemalt.
 2. Ändert sich der Raum im Lauf des Spiels, in `js/08t_land_innen.js` eintragen, was sich ändert (siehe unten).
-3. `python3 tools/schnelltest.py LI LI2` und `python3 tools/sichttest.py raum1 raum2`, dann den Raum im Spiel ansehen, auch in den geänderten Zuständen.
+3. `python3 tools/schnelltest.py LI LI2 LI3` und `python3 tools/sichttest.py raum1 raum2`, dann den Raum im Spiel ansehen, auch in den geänderten Zuständen.
 
 ## Was woher kommt
 
@@ -38,6 +38,7 @@ Das Bild zeigt den Raum, wie er am Anfang ist.
 | `k.fundSelbst` | Der Raum zeigt seinen Fund selbst (das Nest in `halle_heide`), es kommt kein Beutel dazu |
 | `k.alles` | Baut den ganzen Raum auf einmal, wenn er sonst nur nach und nach erscheint (die Kammern in `halle_sand`) |
 | `o.genau` | Steht an einem Möbel: Hier kommt es auf jede Einzelheit an (Kerzen, die man zählen muss), es behält seine alte Zeichnung |
+| `SAUM` | So viele Punkte am Bildrand gehen weich in den alten Boden über, an den die Umgebung anschließt |
 | `ECHT` | Möbel, die im Bild falsch gemalt sind, behalten ebenso ihre alte Zeichnung |
 
 Ein geändertes Feld ohne Eintrag in `STATT` zeigt die alte Zeichnung. So geht keine Änderung verloren, auch wenn niemand daran gedacht hat.

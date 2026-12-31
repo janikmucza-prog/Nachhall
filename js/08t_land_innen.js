@@ -22,24 +22,28 @@ const BILDER = {
   fundbuero: 0xc4c02cbd, geroell: 0xef678b98, grotte: 0xb60e950b, gw_haus_a: 0x25be492e, gw_haus_b: 0x90623405, gw_haus_c: 0x8c459002, gw_haus_d: 0x8472c40b,
   gw_haus_e: 0x0e7585ff, gw_haus_f: 0x1ceca43a, gw_haus_f_oben: 0x7bb76cdf, gw_haus_g: 0x9c0a4e59, gw_haus_h: 0x55ed9cd8, gw_haus_j: 0x8a4add15, gw_haus_k: 0x5252ce3f,
   gw_haus_l: 0x3ac91f1a, gw_haus_m: 0x40ca2327, gw_muehle: 0xbee0e569, gw_muehle_oben: 0x54bf23a4, halle1: 0xabd55fca, halle2: 0x452150ee, halle3: 0xf4759a5c,
-  halle_flut: 0xc3489807, halle_frost: 0xf7f0dc56, halle_fund: 0xe9ff0d3a, halle_heide: 0xc608c090, halle_heide2: 0x74ace6a3, halle_kerze: 0x7e2514f3,
-  halle_kraft: 0x293e9991, halle_kueste: 0x7aad5fb6, halle_sand: 0xd68d4251, haus_archiv: 0xf821ddee, haus_b: 0x734a2489, haus_b2: 0x46c5461d, haus_bo: 0xcc9825c5,
-  haus_f1: 0x68fc88e9, haus_f2: 0xb65da1ca, haus_g1: 0xf1404e37, haus_g2: 0xc4c7d68a, haus_ilva: 0x9cbfb583, haus_l: 0x86a967ed, haus_p: 0xffe46876,
-  haus_spieler: 0xfa979a59, haus_stelz: 0x04fed37f, haus_t1: 0x87e6349f, haus_t2: 0x6e4cdd2b, hh_bad: 0xcb95c214, hh_haus_a: 0xcb910a75, hh_haus_a_oben: 0x867c9cc5,
-  hh_haus_b: 0x68577758, hh_haus_c: 0xe92f78c7, hh_haus_d: 0x2ce7f377, hh_haus_e: 0xa882f9e7, hh_haus_f: 0x96ecce19, hh_haus_g: 0x13712089, hh_haus_h: 0xff100edd,
-  hh_haus_i: 0x19e68b5a, hh_haus_j: 0xc34ec573, hh_markthalle: 0x07f940a2, kartenhaus: 0x7ae9b521, kaufhaus1: 0x8389e749, kaufhaus2: 0x00c27dd5, kaufhaus3: 0x3e4db0c7,
-  kaufhaus4: 0x034f81ae, kraemer_dd: 0x429d37e6, kraemer_f: 0xa9c476e6, kraemer_gw: 0xa29a0978, kraemer_hh: 0x83363c29, kraemer_l: 0xa0401653, kraemer_p: 0xef79169a,
-  kraemer_sb: 0xd4bd72e4, kraemer_sw: 0x9b3f20c0, kraemer_t: 0x7a372e0e, kraemer_tt: 0x1646ef3c, leuchtfeuer: 0x11648c33, muehle1: 0x6000d780, muehle2: 0x90c152ff,
-  muehle3: 0x8c02b41d, muehle4: 0x58ed8d53, nesthof_stube: 0xfc89505a, rasthaus_b: 0x22644b5c, rasthaus_dd: 0x581e9808, rasthaus_f: 0x43e389f0, rasthaus_g: 0x057a272d,
-  rasthaus_gw: 0x2054dd0f, rasthaus_hh: 0x260257c6, rasthaus_l: 0x9bbe6e38, rasthaus_p: 0x22ab14a6, rasthaus_s: 0x79f7e872, rasthaus_sb: 0xa48c83ef,
-  rasthaus_sw: 0x17dc9adb, rasthaus_t: 0x7a6f8908, rasthaus_tt: 0xb3f9a976, rathaus: 0x97c0047c, rueckgrat1: 0xf0459c8e, rueckgrat2: 0xbf544ddb, rueckgrat3: 0x45fec8c6,
-  sb_haus_a: 0xbefeddfe, sb_haus_b: 0x36f227cd, sb_haus_c: 0xea574107, sb_haus_d: 0x227341b3, sb_haus_e: 0xfedb8666, schlaf1: 0x1edcb4bd, schlaf2: 0xf054e2f6,
-  schlaf3: 0x26f4e10a, schule_a: 0x15187bb7, sg_tor: 0x99ff5ee2, stollen: 0xa8dfafa6, sw_haus_a: 0x69888401, sw_haus_b: 0x6f44fd92, sw_haus_c: 0xdf48f323,
-  sw_haus_d: 0x40b682a4, sw_haus_e: 0xbe68aaaf, sw_haus_f: 0xe39697fc, tempel1: 0x31278543, tempel2: 0x2793f528, tempel3: 0x822ee2ea, tt_bad: 0x18f9583a,
-  tt_basar: 0x01a9a656, tt_haus_a: 0x7984222d, tt_haus_b: 0xc04a1acd, tt_haus_c: 0x010c2bf6, tt_haus_d: 0x53ae4849, tt_haus_e: 0xb7771f1e, tt_haus_f: 0x7d7c4f24,
-  tt_haus_g: 0xc8953e83, tt_haus_h: 0xe5e74efe, tt_haus_i: 0x4dc04602, tt_haus_j: 0x1ad8f4bb, tt_haus_k: 0x62dcbb42, tt_haus_l: 0xa9686493, tt_haus_m: 0x61888421,
-  tt_haus_m_oben: 0x498d9c32, tt_haus_n: 0x269c1dc9, tt_haus_o: 0x9524a649, turm1: 0x7697cfe7, turm2: 0xb98653aa, turm3: 0xcc1705db, turmtreppe: 0xf80cfc82,
-  versunken: 0x143fea6c, wrack1: 0x1d39fc40, wrack2: 0x0314fd5e, wrack3: 0x62ca8a0c, zelt: 0x42036524,
+  halle_asche: 0x018066f2, halle_flut: 0xc3489807, halle_frost: 0xf7f0dc56, halle_fund: 0xe9ff0d3a, halle_heide: 0xc608c090, halle_heide2: 0x74ace6a3,
+  halle_kerze: 0x7e2514f3, halle_kraft: 0x293e9991, halle_kueste: 0x7aad5fb6, halle_sand: 0xd68d4251, haus_archiv: 0xf821ddee, haus_b: 0x734a2489, haus_b2: 0x46c5461d,
+  haus_bo: 0xcc9825c5, haus_f1: 0x68fc88e9, haus_f2: 0xb65da1ca, haus_g1: 0xf1404e37, haus_g2: 0xc4c7d68a, haus_ilva: 0x9cbfb583, haus_l: 0x86a967ed, haus_p: 0xffe46876,
+  haus_spieler: 0xfa979a59, haus_stelz: 0x04fed37f, haus_t1: 0x87e6349f, haus_t2: 0x6e4cdd2b, hg_esse: 0x018dd5d9, hg_esse_unten: 0x31f808d1, hg_glutmesser: 0x5b0b53d0,
+  hg_haus_a: 0xa54e8705, hg_haus_b: 0x4ac0e249, hg_haus_c: 0xf0636f1b, hg_haus_d: 0x334d8a8c, hg_haus_e: 0x5c9ecd66, hg_haus_f: 0x314018f6, hg_haus_g: 0xb64130b1,
+  hg_haus_h: 0xae9ecb05, hg_haus_i: 0x8f136ed6, hg_haus_j: 0x78c555fa, hg_haus_j_oben: 0xc81742e5, hg_haus_k: 0xaceb3bfa, hg_haus_l: 0x696d8e9a, hh_bad: 0xcb95c214,
+  hh_haus_a: 0xcb910a75, hh_haus_a_oben: 0x867c9cc5, hh_haus_b: 0x68577758, hh_haus_c: 0xe92f78c7, hh_haus_d: 0x2ce7f377, hh_haus_e: 0xa882f9e7, hh_haus_f: 0x96ecce19,
+  hh_haus_g: 0x13712089, hh_haus_h: 0xff100edd, hh_haus_i: 0x19e68b5a, hh_haus_j: 0xc34ec573, hh_markthalle: 0x07f940a2, kartenhaus: 0x7ae9b521, kaufhaus1: 0x8389e749,
+  kaufhaus2: 0x00c27dd5, kaufhaus3: 0x3e4db0c7, kaufhaus4: 0x034f81ae, kraemer_dd: 0x429d37e6, kraemer_f: 0xa9c476e6, kraemer_gw: 0xa29a0978, kraemer_hg: 0x9d4154f2,
+  kraemer_hh: 0x83363c29, kraemer_l: 0xa0401653, kraemer_p: 0xef79169a, kraemer_rh: 0x9607102e, kraemer_sb: 0xd4bd72e4, kraemer_sw: 0x9b3f20c0, kraemer_t: 0x7a372e0e,
+  kraemer_tt: 0x1646ef3c, leuchtfeuer: 0x11648c33, muehle1: 0x6000d780, muehle2: 0x90c152ff, muehle3: 0x8c02b41d, muehle4: 0x58ed8d53, nesthof_stube: 0xfc89505a,
+  rasthaus_b: 0x22644b5c, rasthaus_dd: 0x581e9808, rasthaus_f: 0x43e389f0, rasthaus_g: 0x057a272d, rasthaus_gw: 0x2054dd0f, rasthaus_hg: 0x91a5e8ce,
+  rasthaus_hh: 0x260257c6, rasthaus_l: 0x9bbe6e38, rasthaus_p: 0x22ab14a6, rasthaus_rh: 0x565890db, rasthaus_s: 0x79f7e872, rasthaus_sb: 0xa48c83ef,
+  rasthaus_sw: 0x17dc9adb, rasthaus_t: 0x7a6f8908, rasthaus_tt: 0xb3f9a976, rathaus: 0x97c0047c, rh_haus_a: 0x6fc49fe8, rh_haus_b: 0x45adc19a, rh_haus_c: 0xc5a885f0,
+  rh_haus_d: 0xecd87b84, rh_haus_e: 0x27d4466a, rueckgrat1: 0xf0459c8e, rueckgrat2: 0xbf544ddb, rueckgrat3: 0x45fec8c6, sb_haus_a: 0xbefeddfe, sb_haus_b: 0x36f227cd,
+  sb_haus_c: 0xea574107, sb_haus_d: 0x227341b3, sb_haus_e: 0xfedb8666, schlaf1: 0x1edcb4bd, schlaf2: 0xf054e2f6, schlaf3: 0x26f4e10a, schule_a: 0x15187bb7,
+  sg_tor: 0x99ff5ee2, stollen: 0xa8dfafa6, sw_haus_a: 0x69888401, sw_haus_b: 0x6f44fd92, sw_haus_c: 0xdf48f323, sw_haus_d: 0x40b682a4, sw_haus_e: 0xbe68aaaf,
+  sw_haus_f: 0xe39697fc, tempel1: 0x31278543, tempel2: 0x2793f528, tempel3: 0x822ee2ea, tt_bad: 0x18f9583a, tt_basar: 0x01a9a656, tt_haus_a: 0x7984222d,
+  tt_haus_b: 0xc04a1acd, tt_haus_c: 0x010c2bf6, tt_haus_d: 0x53ae4849, tt_haus_e: 0xb7771f1e, tt_haus_f: 0x7d7c4f24, tt_haus_g: 0xc8953e83, tt_haus_h: 0xe5e74efe,
+  tt_haus_i: 0x4dc04602, tt_haus_j: 0x1ad8f4bb, tt_haus_k: 0x62dcbb42, tt_haus_l: 0xa9686493, tt_haus_m: 0x61888421, tt_haus_m_oben: 0x498d9c32, tt_haus_n: 0x269c1dc9,
+  tt_haus_o: 0x9524a649, turm1: 0x7697cfe7, turm2: 0xb98653aa, turm3: 0xcc1705db, turmtreppe: 0xf80cfc82, versunken: 0x143fea6c, wrack1: 0x1d39fc40, wrack2: 0x0314fd5e,
+  wrack3: 0x62ca8a0c, zelt: 0x42036524,
 };
 // BILDER ENDE
 // Wo ein Möbel im neuen Bild neben seinem alten Platz steht: 'x,y:dx,dy' in Punkten. Gemessen von tools/innenversatz.py
@@ -71,8 +75,9 @@ const VERSATZ = {
   gw_muehle_oben: '124,-15:3,3 122,137:2,3 312,163:3,3 21,107:0,3 412,151:1,3 20,201:2,2',
   halle2: '220,159:3,8 248,162:6,7 189,196:5,7 215,196:5,8 249,195:5,8 278,196:6,7 188,224:4,8 284,221:7,8 218,316:5,8 343,321:8,8 408,324:6,7 155,350:3,9 187,351:5,9 220,355:4,8 251,355:6,8 280,356:6,8 315,348:7,9 346,351:7,8 373,356:6,8 411,356:7,9 151,384:3,8 278,385:6,9 406,381:7,8 247,508:4,10 347,511:5,10 156,544:3,11 187,545:4,12 220,548:4,12 252,544:6,12 283,544:6,12 311,548:5,12 341,541:7,12 375,546:6,12 412,543:6,10 158,572:3,12 408,573:6,10 93,656:2,12 475,464:7,9 428,260:6,8 507,630:4,11 60,622:-1,11 410,648:6,10 474,604:4,10 126,412:2,8 346,252:8,8',
   halle3: '413,161:6,-5 381,225:4,-5 477,289:5,-7 573,289:6,-7 349,353:2,-5 381,513:3,-1 189,577:1,2 285,577:1,3 477,577:7,3 573,577:6,2 87,502:2,3 631,214:5,-7 639,514:4,-4 304,38:4,-8',
+  halle_asche: '60,606:3,1 223,610:8,0 255,610:8,1 287,610:7,1 56,694:5,1 127,772:5,1 286,738:7,1 216,272:5,-1 58,300:4,-1 216,370:6,0 444,50:6,-2 415,132:7,-1 607,132:8,-1 1018,310:12,0 987,398:13,0 863,420:11,0 826,612:12,-1 985,642:11,2 792,742:12,2 990,746:13,1 91,614:5,1',
   halle_flut: '124,144:0,2 409,250:7,5 31,-10:-5,-3 479,-10:6,-3 31,278:-5,6 479,278:6,7',
-  halle_frost: '370,784:3,12 50,464:-5,11 402,624:6,10 242,304:1,16 92,432:-3,15 412,784:6,12 216,272:0,14 88,280:-8,-17 184,312:-1,14 344,312:2,15 184,440:0,13 88,504:-3,11 152,504:-1,11 312,536:2,12 344,568:1,11 280,632:1,12 344,824:3,12 184,920:0,10 344,920:2,11 376,952:3,11 120,984:-3,9 344,1016:2,9 442,654:7,10 314,1070:3,9',
+  halle_frost: '370,784:3,12 50,464:-5,11 402,624:6,10 242,304:1,16 92,432:-3,15 412,784:6,12 216,272:0,14 88,280:4,12 184,312:-1,14 344,312:2,15 184,440:0,13 88,504:-3,11 152,504:-1,11 312,536:2,12 344,568:1,11 280,632:1,12 344,824:3,12 184,920:0,10 344,920:2,11 376,952:3,11 120,984:-3,9 344,1016:2,9 442,654:7,10 314,1070:3,9',
   halle_fund: '31,-10:-5,-3 415,-10:6,-3',
   halle_heide: '246,74:6,1 482,104:8,2 474,84:6,1 284,70:4,0 118,72:3,0 92,204:3,-1 58,290:0,-4 20,336:-2,-4 24,498:3,-2 58,538:2,-5 54,584:1,-6 150,672:5,-3 312,706:7,-3 278,738:6,-5 476,722:8,-5 474,782:8,-5 474,660:9,-4 540,674:9,-3 632,524:9,-4 692,544:8,-5 634,286:9,-3 732,330:8,-5 690,488:10,-5 734,506:9,-5',
   halle_heide2: '212,196:2,8 82,92:2,3 56,172:2,6 440,176:4,6 486,178:3,6',
@@ -94,6 +99,22 @@ const VERSATZ = {
   haus_stelz: '52,22:0,2 91,38:0,2 155,42:0,2 89,110:-1,2 93,162:0,3 342,116:2,2 323,194:4,3 282,212:0,3',
   haus_t1: '280,34:3,1 86,140:5,0 128,180:5,1 158,280:5,2 336,296:2,1 156,358:7,1 255,372:4,0',
   haus_t2: '160,1:2,0 199,10:2,1 243,1:3,1 238,68:2,2 123,112:2,0 150,130:2,0 281,184:2,0 244,198:2,0',
+  hg_esse: '293,99:8,6 461,147:11,4 314,35:6,-1 378,35:7,-1 59,183:1,4 670,241:8,9 186,303:-2,12 287,355:5,12 415,355:9,12',
+  hg_esse_unten: '224,73:0,3 574,247:-1,-12 575,283:3,3 322,145:0,5 479,301:3,3 28,75:-1,10',
+  hg_glutmesser: '156,361:-1,-2 32,301:1,-2',
+  hg_haus_a: '32,193:1,2 192,193:2,2 170,165:5,1 63,151:0,-2 33,245:-2,3 60,301:0,6 287,265:5,5 411,51:3,-3',
+  hg_haus_b: '132,3:3,-4 193,69:3,-1 152,235:2,0 286,199:4,0 255,367:4,3 257,347:4,2',
+  hg_haus_c: '184,11:3,1 211,217:2,2 192,3:3,1 256,19:6,2 96,51:2,1 352,51:5,0 416,211:2,2 64,307:1,5 384,307:3,4',
+  hg_haus_d: '261,47:4,7 188,75:2,2 382,99:2,5 26,297:-1,9 542,291:2,7 353,43:3,2',
+  hg_haus_e: '97,51:2,0',
+  hg_haus_f: '57,81:-3,1 508,67:5,1 385,67:4,1 94,167:-2,1 470,177:4,1',
+  hg_haus_g: '213,157:3,0 95,71:-4,-1 414,87:4,0 32,145:-3,0 478,153:7,2 122,301:-3,4 378,301:5,4',
+  hg_haus_h: '191,289:1,5 190,367:1,7 316,349:1,7 161,243:2,0',
+  hg_haus_i: '162,45:4,-4 468,285:1,3 543,263:0,2',
+  hg_haus_j: '92,81:5,1 220,81:4,1 380,81:1,2 156,145:5,2 444,145:1,2 284,171:2,3 563,73:-1,3 58,197:3,5 542,1:0,2',
+  hg_haus_j_oben: '154,33:2,-2 32,125:1,5 289,165:2,2 61,211:-2,5',
+  hg_haus_k: '28,83:-1,6 444,21:1,2 304,113:1,3 544,115:1,3 126,279:3,4 447,277:2,3',
+  hg_haus_l: '137,122:6,4 233,122:4,4 329,122:4,3 105,154:10,6 108,162:7,6 105,186:1,9 108,194:7,3 105,218:6,3 108,226:-12,8 105,250:6,3 111,258:6,3 108,258:6,3 105,282:6,2 361,154:4,5 364,162:1,4 361,186:-1,6 364,194:1,7 361,218:-7,0 364,226:-10,-12 361,250:4,3 364,258:-8,-14 361,282:3,1 169,314:6,-1 175,322:6,2 201,314:5,2 207,322:6,2 233,314:5,1 239,322:4,2 265,314:4,-1 271,322:3,1 297,314:4,1 303,322:2,2 329,314:4,1 137,250:6,3 143,258:6,3 169,250:6,1 175,258:5,2 201,250:5,2 207,258:5,2 233,250:5,2 239,258:5,2 265,250:4,2 271,258:4,2 297,250:4,2 158,169:4,3 161,107:5,4 257,107:2,3 257,147:4,3 321,141:4,3 257,357:4,0 191,364:6,0 33,165:5,4',
   hh_bad: '299,14:4,0 31,180:-2,1 456,112:8,0 477,176:9,1 120,312:1,4 187,330:6,4',
   hh_haus_a: '179,-8:3,2 157,135:3,3 61,140:-4,3 64,234:-4,3 313,226:4,3 99,392:-1,4',
   hh_haus_a_oben: '275,88:3,1 187,158:4,2 126,180:4,3',
@@ -110,7 +131,9 @@ const VERSATZ = {
   kartenhaus: '240,-1:3,-3 188,21:-3,-2 380,21:7,10 151,217:-4,8 60,237:-7,7 507,247:7,7 25,343:-7,7 540,321:5,6',
   kraemer_dd: '29,-10:0,2 217,-10:-2,1 94,42:0,2 31,80:0,2 30,104:0,2 242,110:1,2',
   kraemer_gw: '285,-3:4,1 123,45:1,2 312,33:4,2 25,115:-2,1 154,113:1,2 348,99:3,3',
+  kraemer_hg: '255,37:2,-1 156,109:2,-1 319,67:4,-2 351,147:3,0',
   kraemer_hh: '217,-8:2,1 94,42:2,0 217,106:2,0',
+  kraemer_rh: '287,33:2,0 156,111:2,3 350,85:2,2 287,183:2,4',
   kraemer_sb: '154,79:3,-1 314,35:5,-1 279,115:5,1',
   kraemer_sw: '219,37:2,2 25,113:0,3 218,109:2,2',
   kraemer_tt: '155,79:2,4 89,23:2,-1 278,25:5,0 345,99:4,0 284,167:4,2',
@@ -120,11 +143,18 @@ const VERSATZ = {
   muehle3: '56,338:-3,4 504,338:9,5',
   rasthaus_dd: '30,-10:0,-2 212,76:2,1 92,118:2,2 35,138:0,2 219,138:2,2',
   rasthaus_gw: '58,17:-1,2 316,15:2,1 32,78:-2,2 342,78:2,2 124,77:2,2 59,147:-3,3 283,147:3,4 153,143:1,3 54,193:-2,4 313,209:2,4',
+  rasthaus_hg: '95,37:0,2 287,37:3,2 156,111:3,1 444,93:3,2 351,133:3,0 284,211:4,0',
   rasthaus_hh: '30,-2:2,0 94,42:2,1 29,76:2,2 213,76:1,2 92,116:3,3 158,114:1,3 36,134:1,4 220,134:1,4',
+  rasthaus_rh: '62,199:1,2 382,199:3,1 219,141:2,0 63,133:2,0 447,133:2,-1 319,65:4,-2 221,247:3,3',
   rasthaus_sb: '268,125:5,1 332,189:6,4 120,213:0,4 415,97:2,0',
   rasthaus_sw: '25,-15:0,2 281,5:1,2 92,49:0,2 249,46:1,2 28,109:-1,2 121,113:1,2 282,115:2,1',
   rasthaus_tt: '154,81:4,1 319,21:6,0 55,129:-2,2 311,129:6,3 188,189:4,2 95,213:0,4',
   rathaus: '348,11:3,-1 279,3:3,-1 217,103:3,1 28,115:-3,1 92,115:-4,1 28,243:-3,1 476,243:4,2 30,211:-3,1 89,257:-2,2 473,121:4,1 543,99:2,2 382,215:3,0 318,279:3,1 540,203:3,0 541,261:2,2 377,299:2,1',
+  rh_haus_a: '188,65:5,3 416,57:5,4 284,145:4,5 541,147:6,6 63,133:3,4 124,217:1,4 509,209:5,4',
+  rh_haus_b: '174,11:5,1 129,135:3,1 94,207:5,2 282,209:1,2 26,297:2,4 347,297:0,6',
+  rh_haus_c: '190,185:3,-4 191,395:3,-1',
+  rh_haus_d: '218,123:2,-1 314,181:4,1 153,285:2,3 380,243:5,3 58,229:-1,3',
+  rh_haus_e: '188,115:8,1 284,115:7,1 62,199:8,1 282,239:7,1 380,81:11,1 418,59:11,1 509,185:6,1',
   rueckgrat1: '410,28:8,-6 90,592:-1,8 476,532:10,7 220,94:3,-4',
   rueckgrat2: '508,130:2,0 540,130:2,0 348,162:-3,-4 476,162:2,0 508,162:2,0 540,162:2,0 604,322:2,0 636,322:2,0 668,322:2,0 700,322:2,0 732,322:3,0 604,354:2,0 636,354:2,0 668,354:2,0 700,354:2,0 205,58:2,-1 621,58:7,0 525,250:6,-2 749,90:4,1 845,250:3,0 435,246:6,-1 824,84:3,-2 29,164:-3,-1',
   sb_haus_a: '203,161:3,1 124,85:2,-1 308,101:3,-2 198,25:2,-4 60,215:2,0 379,191:1,2 79,285:1,2 335,285:2,1',
@@ -158,13 +188,13 @@ const VERSATZ = {
   tt_haus_g: '216,27:7,-4 505,25:5,-3 56,321:2,7 403,131:6,0 147,259:6,7 403,259:5,7',
   tt_haus_h: '178,137:5,5 274,137:7,5 370,137:7,5 146,233:2,5 242,233:7,5 338,233:8,5 222,21:6,5 440,227:7,2 474,171:7,4 25,33:3,2 156,321:2,3',
   tt_haus_i: '90,93:3,-2 375,225:0,2 312,315:1,3',
-  tt_haus_j: '534,25:6,3 57,183:0,4 440,183:6,4 607,189:-10,-14',
+  tt_haus_j: '534,25:6,3 57,183:0,4 440,183:6,4 607,189:4,5',
   tt_haus_k: '229,241:2,4 119,275:2,5 439,37:4,0',
   tt_haus_l: '434,199:5,3 122,189:4,2 84,23:4,5 468,23:4,2 153,5:5,2 409,5:2,2 506,157:4,2 58,157:0,2 274,65:4,2',
   tt_haus_m: '28,485:-3,-2 188,463:7,-1 217,323:9,3 380,297:13,-2 314,225:10,-2 479,175:11,0 444,39:14,0',
   tt_haus_n: '310,339:1,5 345,385:-1,6 538,145:3,2 159,69:1,4 277,53:2,0 411,45:1,4 59,273:0,6 477,317:-3,7',
   tt_haus_o: '117,213:2,-3 27,169:-2,-3 252,65:4,-1 220,11:5,-1',
-  turm1: '477,262:2,-13 445,294:2,0 477,294:-11,-6 477,326:-12,-3 275,38:4,4 49,526:2,0',
+  turm1: '477,262:-10,-6 445,294:2,0 477,294:-2,-5 477,326:-12,-3 275,38:4,4 49,526:2,0',
   turm2: '190,130:1,-10 382,130:0,-7 190,290:0,-4 382,290:1,-2 254,354:0,-2 286,354:0,-2 190,482:-5,-5 79,180:0,-8 463,180:2,-3 79,308:0,-3 463,308:3,1 283,266:2,-4 281,26:3,-7 281,480:2,7',
   turm3: '98,130:4,2 89,167:-2,-7 130,319:7,-14 248,160:2,-1',
   turmtreppe: '351,-10:2,-3 95,150:1,3 287,150:4,3 351,214:2,4',
@@ -183,6 +213,7 @@ const WANDEL = {
   gw_haus_j: ['gw_schild'], rathaus: ['gw_gast'], muehle2: ['gm_klappe+'], muehle3: ['gm_keil1', 'gm_keil2'], muehle4: ['gm_segel+'],
   halle_frost: ['hf_ofen1', 'hf_ofen2', 'hf_ofen3', 'hf_ofen4', 'zeichen_frost'], hh_haus_c: ['hh_block', 'q_hh_streit=2'], hh_haus_e: ['fi_ofen'], hh_haus_f: ['fi_socken'], dd_haus_a: ['fi_fach'], dd_haus_c: ['fi_schal'], dd_haus_e: ['fi_faden'],
   halle_sand: ['sand_t1', 'sand_t2', 'sand_t3', 'sand_t4', 'sand_t5', 'sandProbe', 'zeichen_sand'], tt_haus_h: ['si_mittwoch'], tt_haus_l: ['fs_fertig'], sb_haus_c: ['fs_fertig'], sb_haus_d: ['fs_fertig'],
+  hg_esse: ['asche_fertig+', 'q_hg_mahlzeit=2'], hg_glutmesser: ['asche_fertig+'], hg_haus_b: ['hg_topf'], hg_haus_i: ['hg_regen+'], hg_haus_j: ['q_hg_buch=2'], hg_haus_l: ['hg_drei=2+'], rh_haus_b: ['rh_ort+'], rh_haus_c: ['rh_licht+'],
 };
 // Ein Feld, das sich im Lauf der Geschichte ändert, und das Feld, dessen Bild dann dort liegt: 'x,y' -> [x, y] oder [x, y, Punkte, die es ringsum weiter reicht]
 const STATT = {
@@ -216,7 +247,7 @@ const { neu, lesen } = LANDBILD, LEER = neu(1, 1)[0];
 
 // ---------- Laden und wieder freigeben ----------
 const lade = (L) => new Promise((gut, schlecht) => {
-  const i = new Image(), da = () => { const [c, X] = neu(i.width, i.height); X.drawImage(i, 0, 0); L.grund = c; gut(); };
+  const i = new Image(), da = () => { const [c, X] = neu(i.width, i.height); X.drawImage(i, 0, 0); L.grund = c; L.saum = false; gut(); };
   i.onload = () => (i.decode ? i.decode().then(da, da) : da()); i.onerror = () => schlecht(new Error('fehlt: ' + L.raum)); i.src = 'grafik/land/innen/' + L.raum + '.webp?' + L.stand.toString(16);
 });
 const FRISCH = [];                                    // zuletzt betreten oder vor der Tür geladen steht hinten
@@ -233,7 +264,7 @@ function freigeben(id) {
 // ---------- Einen Raum zusammensetzen ----------
 // Die ersten Felder eines Raums. Hat er einen Schalter, steht der auf seiner ersten Stellung
 const anfang = (k) => { const z = kopie(k.z), s = k.schalter; if (s) s.felder.forEach((g, n) => g.forEach(([x, y]) => { z[y][x] = s.zustand[0].includes(n) ? s.auf : s.zu; })); return z; };
-const kopie = (z) => z.map(r => Array.from(r)), merker = (n) => n.replace(/[@+]|=.*/g, ''), gesetzt = (n) => n[0] === '@' ? !!(W[merker(n)] || []).length : n.includes('=') ? SP.flags[merker(n)] === +n.split('=')[1] : !!SP.flags[merker(n)];
+const kopie = (z) => z.map(r => Array.from(r)), merker = (n) => n.replace(/[@+]|=.*/g, ''), gesetzt = (n) => n[0] === '@' ? !!(W[merker(n)] || []).length : n.includes('=') ? SP.flags[merker(n)] === parseInt(n.split('=')[1]) : !!SP.flags[merker(n)];
 // Felder, die anders sind als am Anfang. Fundsachen zählen nicht, sie stehen nie im Bild
 const andereFelder = (k, L) => { const fund = new Set((k.items || []).map(i => i.x + ',' + i.y)), F = []; L.ur.forEach((r, y) => r.forEach((c, x) => { if (k.z[y][x] !== c && !fund.has(x + ',' + y)) F.push([x, y]); })); return F; };
 // Der alte Raum, wie er jetzt oder (anfang) mit den ersten Feldern und ohne die Merker aus WANDEL aussieht
@@ -272,6 +303,13 @@ function wellen(k, alte, boden) {
     M.putImageData(im, 0, 0); k.z.forEach((r, y) => r.forEach((f, x) => { if (f !== '~') M.clearRect(x * 32, y * 32, 32, 32); })); M.globalCompositeOperation = 'source-in'; M.drawImage(boden, i === 1 ? 2 : -2, i === 1 ? 0 : 1); B.drawImage(boden, 0, 0); B.drawImage(m, 0, 0); return b;
   });
 }
+// Außen geht das Bild auf SAUM Punkten weich in den alten Boden über, denn an den schließt die Umgebung an (js/08j_umgebung.js). Sonst sähe man um kleine Räume eine Kante
+const SAUM = 12;
+function saeumen(L, alt) {
+  const w = alt.width, h = alt.height, [m, M] = neu(w, h), [c, X] = neu(w, h); L.saum = true;
+  for (const [x, y, u, v] of [[0, 0, SAUM, 0], [0, 0, 0, SAUM], [w, 0, w - SAUM, 0], [0, h, 0, h - SAUM]]) { const g = M.createLinearGradient(x, y, u, v); g.addColorStop(0, '#000'); g.addColorStop(1, 'rgba(0,0,0,0)'); M.fillStyle = g; M.fillRect(0, 0, w, h); }
+  X.drawImage(alt, 0, 0); X.globalCompositeOperation = 'destination-in'; X.drawImage(m, 0, 0); L.grund.getContext('2d').drawImage(c, 0, 0);
+}
 const abschrift = (b) => { const [c, X] = neu(b.width, b.height); X.drawImage(b, 0, 0); return [c, X]; };
 function freiraum(frei, boden, alt) {
   const [c, X] = abschrift(boden);
@@ -287,6 +325,7 @@ function floesse(L, k, boden) {
 function teile(k, L, bauen) {
   if (k.alles) bauen = () => k.alles();                // eine Halle, die ihre Kammern sonst erst nach und nach zeigt
   const floss = new Set((FLOSS[k.id] || []).flatMap(o => k.schalter.felder[o.hier].concat(k.schalter.felder[o.dort])).map(String)), F = andereFelder(k, L).filter(f => !floss.has(String(f))), S = STATT[k.id] || {}, statt = F.filter(f => S[f]), anders = F.length > statt.length || (WANDEL[k.id] || []).some(gesetzt), erst = anders ? alterRaum(k, L, bauen, true) : null, jetzt = alterRaum(k, L, bauen), dinge = [], rest = erst ? erst.dinge.slice() : null; let boden = L.grund;
+  if (!L.saum) saeumen(L, jetzt.boden[0]);
   const altes = [], neues = [], genau = []; for (const o of jetzt.dinge) {
     if (istFund(k, o)) { altes.push(o); continue; } const echt = istEcht(k, o); if (echt) genau.push(o);
     const n = rest ? rest.findIndex(q => q.x === o.x && q.t === o.t && gleich(q.b, o.b)) : 0; if (n < 0 || echt) { if (n >= 0 && rest) rest.splice(n, 1); const [dx, dy] = verrueckt(L, o); altes.push(Object.assign({}, o, { x: o.x + dx, t: o.t + dy })); } else { if (rest) rest.splice(n, 1); neues.push(o); }

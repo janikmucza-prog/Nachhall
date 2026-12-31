@@ -1845,7 +1845,7 @@ ABSCHNITTE['LI'] = ("Gemalte Innenräume", r"""async () => {
   const anders = (a, b) => a.reduce((n, v, i) => n + (v !== b[i]), 0);
   try {
     let bauMax = 0, malMax = 0; const TEIL = 0; aus.raeume = 0; for (const [nr, id] of Object.keys(R).entries()) {
-      if (nr % 2 !== TEIL) continue; aus.raeume++;
+      if (nr % 3 !== TEIL) continue; aus.raeume++;
       const k = KARTEN[id], L = R[id]; L.ur.forEach((r, y) => r.forEach((f, x) => { k.z[y][x] = f; })); T.neu(20); L.zustand = 'fehlt'; LANDBILD.vorab = ((alt) => (q) => q === id ? 0 : alt(q))(LANDBILD.vorabEcht = LANDBILD.vorabEcht || LANDBILD.vorab); rein(id); soll(id + ' ohne Bild gemalt', k.gemalt === false); const vor = raster(k), dinge = kartenTeile(k).dinge.filter(o => o.b).length, alt = bild(k); LANDBILD.vorab = LANDBILD.vorabEcht;
       await RAUMBILD.bereit([id]); soll(id + ' nicht geladen', L.zustand === 'da'); if (L.zustand !== 'da') continue; rein(id); soll(id + ' nicht gemalt', k.gemalt === true); k.teile = null; L.alt = null; const a = performance.now(), t = kartenTeile(k), ms = performance.now() - a; bauMax = Math.max(bauMax, ms); soll(id + ' baut ' + Math.round(ms) + ' ms', ms < 1200);
       soll(id + ' Raster verändert', raster(k) === vor); soll(id + ' Bild falsch groß', t.boden.every(c => c.width === k.w * 32 && c.height === k.h * 32)); soll(id + ' Möbel ' + dinge + ' -> ' + t.dinge.length, t.dinge.length >= dinge); const neu = bild(k); soll(id + ' sieht noch alt aus', anders(alt, neu) > neu.length * 0.5);
@@ -1867,7 +1867,7 @@ ABSCHNITTE['LI'] = ("Gemalte Innenräume", r"""async () => {
       const r = L.raum; L.raum = 'gibt_es_nicht'; frei(); rein('haus_spieler'); await L.fertig; await T.bilder(4); soll('fehlende Datei', L.zustand === 'fehlt' && KARTEN.haus_spieler.gemalt === false && kartenTeile(KARTEN.haus_spieler).boden.length > 0); L.raum = r; await RAUMBILD.bereit(['haus_spieler']); rein('haus_spieler'); soll('zweiter Versuch', KARTEN.haus_spieler.gemalt === true); }
   } catch (e) { fehl.push('ABBRUCH ' + String(e && e.stack || e).slice(0, 300)); } finally { if (LANDBILD.vorabEcht) LANDBILD.vorab = LANDBILD.vorabEcht; LEUTE.still = still0; T.neu(20); }
   aus.ok = !fehl.length; aus.fehl = fehl.slice(0, 20); return aus; }""")
-ABSCHNITTE['LI2'] = ("Gemalte Innenräume, zweite Hälfte", ABSCHNITTE['LI'][1].replace('const TEIL = 0', 'const TEIL = 1'))
+for n in (1, 2): ABSCHNITTE['LI%d' % (n + 1)] = ('Gemalte Innenräume, Teil %d von 3' % (n + 1), ABSCHNITTE['LI'][1].replace('const TEIL = 0', 'const TEIL = %d' % n))
 
 # LB: fertig gemalte Karten (js/08t_land_bildkarte.js). Bild, Wege, Aufgabendinge, Zustände, Rückfall, Zeiten
 ABSCHNITTE['LB'] = ("Bildkarten: fertig gemalte Karten", r"""async () => {
