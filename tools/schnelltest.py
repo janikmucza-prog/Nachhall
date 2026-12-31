@@ -1802,7 +1802,7 @@ ABSCHNITTE['LD'] = ("Gemalte Landschaften", r"""async () => {
       const da = (n) => L.bild[n] && L.bild[n].width > 4; for (const b of L.baum) for (const g of 'kmg') soll('Baum ' + b + '_' + g, da(b + '_' + g));
       for (const n of [L.hoch, L.steine, L.riese, ...L.busch, ...L.halme, ...L.blumen, ...L.streuen, ...L.fuss, ...L.ecke, ...L.unterholz, ...Object.values(L.ding).flat()].filter(Boolean)) soll('Bild fehlt: ' + n, da(n)); for (const n of ['gras', 'gras2', 'weg', 'platz', 'planken']) soll('Kachel fehlt: ' + n, L.kachel[L[n]]);
     }
-    for (const id in KARTEN) { const k = KARTEN[id]; if (k.innen || k.sg || k.meerKarte || k.region === 'Unterblau') soll(id + ' darf nicht gemalt sein', !LANDBILD.von(k)); }
+    for (const id in KARTEN) { const k = KARTEN[id]; if ((k.innen && !(LANDBILD.von(k) || {}).eigen) || k.sg || k.meerKarte || k.region === 'Unterblau') soll(id + ' darf nicht gemalt sein', !LANDBILD.von(k)); }
     // 2. Jede Karte einmal alt, einmal gemalt: Das Raster bleibt, der Boden ist anders und gleich groß, die Zeiten stimmen
     aus.bau = {}; let bildMax = 0; for (const L of LAENDER) for (const id of L.karten) {
       const k = KARTEN[id]; zahl++; L.zustand = 'laedt'; rein(id); const vor = raster(k), alt = summe(kartenTeile(k).boden[0]); soll(id + ' schon gemalt', k.gemalt === false); L.zustand = 'da'; rein(id); soll(id + ' ist nicht gemalt', k.gemalt === true); bodenFrei(k);
@@ -1835,7 +1835,7 @@ ABSCHNITTE['LD'] = ("Gemalte Landschaften", r"""async () => {
 
 
 # LB: fertig gemalte Karten (js/08t_land_bildkarte.js). Bild, Wege, Aufgabendinge, Zustände, Rückfall, Zeiten
-ABSCHNITTE['LB'] = ("Bildkarten: Stufenland und Leisenarchiv gemalt", r"""async () => {
+ABSCHNITTE['LB'] = ("Bildkarten: fertig gemalte Karten", r"""async () => {
   const aus = { bau: {}, bild: {} }, fehl = [], soll = (n, w) => { if (!w) fehl.push(n); }, still0 = LEUTE.still; LEUTE.still = true; T.neu(30);
   const LAENDER = Object.values(LANDBILD.laender).filter(L => L.eigen), lesen = (c) => c.getContext('2d').getImageData(0, 0, c.width, c.height).data, summe = (c) => { const d = lesen(c); let h = 7; for (let i = 0; i < d.length; i += 52) h = (Math.imul(h, 31) + d[i] + d[i + 1] * 3) | 0; return h; };
   const rein = (id) => { const k = KARTEN[id], t = (k.tore || [])[0] || [5, 5]; ladeKarte(id, Math.min(k.w - 2, Math.max(1, t[0])), Math.min(k.h - 2, Math.max(1, t[1])), 0); W.fade = 0; W.wesen = []; W.fig = []; return k; };
@@ -1844,7 +1844,7 @@ ABSCHNITTE['LB'] = ("Bildkarten: Stufenland und Leisenarchiv gemalt", r"""async 
   const neben = (S, x, y) => S.has(x + ',' + y) || [0, 1, 2, 3].some(d => S.has((x + DX[d]) + ',' + (y + DY[d])));
   const bild = (k, x, y, dunkel) => { const c = document.createElement('canvas'); c.width = 160; c.height = 160; zeichneKarte(c.getContext('2d'), k, x * K2 - 64, y * K2 - 96, 160, 160, 0, [], dunkel || 0, null); return summe(c); };
   try {
-    await LANDBILD.bereit(); aus.karten = LAENDER.length; soll('zwölf Karten: ' + LAENDER.length, LAENDER.length === 12);
+    await LANDBILD.bereit(); aus.karten = LAENDER.length; { const je = {}; for (const L of LAENDER) je[L.ordner] = (je[L.ordner] || 0) + 1; aus.je = je; for (const [o, n] of [['stufen', 12], ['tief', 12]]) soll(o + ' hat ' + je[o] + ' Karten', je[o] === n); }
     for (const L of LAENDER) {
       const id = L.karten[0], k = KARTEN[id]; soll(id + ' nicht geladen', L.zustand === 'da'); if (L.zustand !== 'da') continue;
       soll(id + ' neues Bild für ein Aufgabending, das es hier nicht gibt', Object.keys(L.extras).every(n => (k.extras || []).some(x => x.bild === n)));

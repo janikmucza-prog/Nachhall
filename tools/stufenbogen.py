@@ -1,6 +1,7 @@
 # Baut aus der Werkstatt die gemalten Karten des Stufenlands und das Leisenarchiv: je Karte ein fertiges Bild, einen Bogen mit Schablonen und beweglichen Dingen und das Verzeichnis dazu.
 #
-#   python3 tools/stufenbogen.py WERKSTATT                      alle zwölf Karten
+#   python3 tools/stufenbogen.py WERKSTATT                      alle Karten
+#   python3 tools/stufenbogen.py WERKSTATT tief                 alle Karten einer Landschaft
 #   python3 tools/stufenbogen.py WERKSTATT gipfel windgrat      nur diese
 #   --probe ORDNER    dazu Bilder zum Ansehen: <karte>.png (Raster, gesperrte Felder rot, Beanstandetes gelb umrandet) und <karte>_vor.png (rosa: liegt vor Figuren)
 #   --nur-pruefen     nichts schreiben, nur sagen, welche Teile auf begehbaren Feldern stehen
@@ -20,12 +21,20 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 from scipy import ndimage as nd
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-KARTEN = 'terrassen gipfel nebeltreppe windgrat spiegelhof drehhof zwischenstufe wendelstein zungengrat gipfeldach wolkenbank archiv'.split()
+# Karten je Landschaft. Der Name der Landschaft ist auch der Ordner in der Werkstatt, in grafik/land/ und in den Dateinamen
+LAENDER = {
+    'stufen': 'terrassen gipfel nebeltreppe windgrat spiegelhof drehhof zwischenstufe wendelstein zungengrat gipfeldach wolkenbank archiv'.split(),
+    'tief': 'tropfstein pilzgarten echogrotte unterfluss tanzhoehle kristallhalle kristallherz schwarzersee schneckenmoor stille zwillingsschacht wispersaal'.split(),
+}
+LAND = {k: l for l, L in LAENDER.items() for k in L}
+KARTEN = list(LAND)
 BREIT, LUFT, GUETE = 1024, 2, 82
 
 # ---------- Was für jede Karte gilt ----------
 # Flach: liegt am Boden, verdeckt nie eine Figur und darf auf begehbaren Feldern liegen
-FLACH = {'halme1', 'halme2', 'enzian', 'steine', 'hoch', 'd_verwehung', 'd_edelweiss', 'zunge', 'o_scheibe', 'o_treppe_frei', 'o_wolkenboot', 'a_papier'}
+FLACH = {'halme1', 'halme2', 'enzian', 'steine', 'hoch', 'd_verwehung', 'd_edelweiss', 'zunge', 'o_scheibe', 'o_treppe_frei', 'o_wolkenboot', 'a_papier', 'p_gras', 'p_gras2', 'p_klein', 'gruenwirr/halme1', 'gruenwirr/halme2', 'gruenwirr/halme3'}
+# Kleine Fassungen dieser Teile gelten auch als flach, bis zu dieser Höhe in Bildpunkten
+FLACH_BIS = {'p_fels': 30, 'p_farn': 30}
 # Diese Teile sind immer beweglich. Angaben einer Karte gehen vor
 REGEL = {
     'wolkenschaf': {'wenn': 'q_horn=2', 'regt': 'schaf', 'schatten': 0},      # die Herde kommt erst nach der Aufgabe „Die Wolkenherde“
@@ -36,7 +45,9 @@ REGEL = {
 # Schornsteine: Punkt im Bild, aus dem Rauch steigt
 RAUCH = {'t_rasthaus': [122, 2], 't_schief': [108, 1], 'd_glockenguss': [27, 30]}
 # Diese rücken nie von selbst
-NAGELFEST = {'mauer', 'teehecke', 'tempel', 'kletterwand', 'zunge', 'fahnen', 'bambus', 'o_zungenberg', 'o_wendel_schuhe', 'o_wendel_bauch', 'o_wendel_kopf', 'berggesicht'}
+NAGELFEST = {'t_tor', 'n_bett', 'w_haus', 'z_falter', 'z_tee', 'z_uhr', 'mauer', 'teehecke', 'tempel', 'kletterwand', 'zunge', 'fahnen', 'bambus', 'o_zungenberg', 'o_wendel_schuhe', 'o_wendel_bauch', 'o_wendel_kopf', 'berggesicht'}
+# Durch diese geht man hindurch
+TORBOGEN = {'t_tor'}
 # Auf diesen Karten rollt ein starkes Wesen die Felsen weg (felsStoss in js/08g_hallen.js). Sie sind darum einzelne Dinge
 ROLLT = {'gipfel', 'nebeltreppe', 'wendelstein'}
 # Streusteine, die karte.py auf die Wiese würfelt. Stehen sie auf einem begehbaren Feld, rücken sie von selbst an den nächsten Rand
@@ -146,6 +157,25 @@ class Archiv(Entwurf):
         self.g = {'__file__': str(self.pfad), '__name__': 'karte', 'VORLAGE': vorlage, 'RASTER': raster}; self.lauf('vor'); self.g['BODEN'] = self.g['bi'].copy()
 
 
+class Tief(Entwurf):
+    """Tieflicht: Licht und Leuchten stehen fest im Bild. karte.py braucht die Figuren schon beim Würfeln, damit kein Riesenpilz vor ihnen steht."""
+    def vorlage(werk, name): return json.loads((werk / 'baukasten/tief/karten' / (name + '.json')).read_text(encoding='utf8'))
+    vorlage = staticmethod(vorlage)
+
+    def __init__(self, werk, name, vorlage, raster):
+        self.pfad = werk / 'baukasten/tief/karte.py'; q = self.pfad.read_text(encoding='utf8')
+        for a, b in (("K_=json.load(open(U+f'karten/{NAME}.json'))", 'K_=VORLAGE'), ("json.load(open(U+f'karten/{NAME}.plan.json'))['raster']", 'RASTER'), ('LEUTE=[q[:2] for q in json.load(open(sys.argv[3]))] if len(sys.argv)>3 else []', "LEUTE=VORLAGE['leute']")):
+            if q.count(a) != 1: raise SystemExit('karte.py hat sich geändert, diese Stelle fehlt: ' + a)
+            q = q.replace(a, b)
+        ort = [q.find(m) for m in ("sch=Image.new('L',(W,HH))", 'for i,j,look,dr in', 'for Y,b,X,T,n in D:', 'for Y,b,X,T,n in sorted(D', '# ---------- Licht:', 'Image.fromarray(a.clip(0,255).astype(np.uint8)).save(')]
+        if -1 in ort or q.count('NAME=sys.argv[1]') != 1 or ort != sorted(ort): raise SystemExit('karte.py des Tieflichts hat sich geändert: ' + str(ort))
+        self.t = {'vor': q[:ort[0]].replace('NAME=sys.argv[1]', 'NAME=%r' % name), 'schatten': 'bi=BODEN.copy()\n' + q[ort[0]:ort[1]] + q[ort[2]:ort[3]] + 'bild_=bi\n', 'licht': 'bi=bild_;L=list(LAMPEN)\n' + q[ort[4]:ort[5]], 'lampen': ''}
+        self.g = {'__file__': str(self.pfad), '__name__': 'karte', 'VORLAGE': vorlage, 'RASTER': raster}; self.lauf('vor'); self.g['BODEN'] = self.g['bi'].copy(); self.g['LAMPEN'] = list(self.g['L'])
+
+
+ART = {'stufen': Entwurf, 'tief': Tief}
+
+
 # ---------- Reihenfolge ----------
 def rang(Y):
     """Fußpunkt in Bildpunkten -> Rang im Spiel. Eine Figur in Zeile j hat dort den Rang 32 j. Endet ein Teil im oberen Teil eines Feldes, steht es dahinter, sonst davor."""
@@ -176,7 +206,7 @@ def glas(farbe, maske, art):
 
 
 def baue(name, werk, daten, probe, pruefen):
-    js = ROOT / ('js/08t_land_stufen_%s.js' % name); text, A = angaben(js); k = daten['k'][name]; w, h = k['w'], k['h']; W, H = w * 32, h * 32; meldung = []
+    js = ROOT / ('js/08t_land_%s_%s.js' % (LAND[name], name)); text, A = angaben(js); k = daten['k'][name]; w, h = k['w'], k['h']; W, H = w * 32, h * 32; meldung = []
     # ---- Raster: Funde und Briefe malt das Spiel, darunter geht der Boden weiter ----
     z = [list(r) for r in k['z']]
     for e in k['items'] + k['briefe']:
@@ -199,8 +229,8 @@ def baue(name, werk, daten, probe, pruefen):
     for x0, y0, x1, y1 in A.get('betretbar', []): geht[y0:y1 + 1, x0:x1 + 1] = True      # Felder, die erst durch ein Rätsel oder einen Sprung betreten werden
 
     # ---- Vorlage des Zeichners, dazu unsere Änderungen ----
-    Art = Archiv if name == 'archiv' else Entwurf; K = Art.vorlage(werk, name); K.update(A.get('vorlage', {}))
-    listen = [K['spuren'], K['gross']] if name == 'archiv' else [*K['spuren']['haus'].values(), K['spuren']['frei'], K['spuren'].setdefault('wolken', []), K['gross']]
+    Art = Archiv if name == 'archiv' else ART[LAND[name]]; K = Art.vorlage(werk, name); K.update(A.get('vorlage', {})); K['leute'] = sorted(figuren)
+    listen = [K['spuren'], K['gross']] if isinstance(K['spuren'], list) else [*K['spuren']['haus'].values(), K['spuren']['frei'], K['spuren'].setdefault('wolken', []), K['gross']]
     def finde(n, x, y):
         for L in listen:
             for e in L:
@@ -236,8 +266,8 @@ def baue(name, werk, daten, probe, pruefen):
             if verdeckt(Y, b, X, T, n): continue
             i, j = int(X + b.width / 2) // 32, int(Y) // 32
             if name in ROLLT and n == 'fels3' and Y % 32 == 30 and 0 <= i < w and 0 <= j < h and z[j][i] == '^' and abs(X + b.width / 2 - i * 32 - 16) < 2: beweglich.append([Y, b, X, T, n, False, {'wenn': '@fels', 'fx': i, 'fy': j}]); continue
-            flach = (n in FLACH and Y < H * 1.5) or b.height < 18
-            if not flach and n not in regel:
+            flach = Y < 0 or (n in FLACH and Y < H * 1.5) or b.height < FLACH_BIS.get(n, 18)
+            if not flach and n not in regel and n not in TORBOGEN:
                 wo = lambda X, T: [f for f in fuss(Y, b, X, T) if geht[f[1], f[0]] and z[f[1]][f[0]] not in 'LD']
                 F = wo(X, T)
                 if F and n not in NAGELFEST and n not in haeuser:
@@ -356,7 +386,7 @@ def baue(name, werk, daten, probe, pruefen):
     rauch = [[X + RAUCH[n][0], T + RAUCH[n][1]] for Y, b, X, T, n, _ in feste if n in RAUCH]
 
     # ---- Hohes Gras, in dem die Figur steht ----
-    hoch, hx, ht = next(((b, X, T) for _, b, X, T, n, _ in feste if n in ('hoch', 'a_papier')), (None, 0, 0))
+    hoch, hx, ht = next(((b, X, T) for _, b, X, T, n, _ in feste if n in ('hoch', 'a_papier', 'p_gras')), (None, 0, 0))
     if hoch is not None:
         t = Image.new('RGBA', (38, 38))
         for a, b in ((-9, -12), (8, -6), (-4, 2)): t.alpha_composite(hoch, (max(0, int(19 + a - hoch.width / 2)), max(0, 33 + b - hoch.height))) if 33 + b - hoch.height >= 0 and int(19 + a - hoch.width / 2) >= 0 else t.alpha_composite(hoch, (max(0, int(19 + a - hoch.width / 2)), 0), (max(0, -int(19 + a - hoch.width / 2)), max(0, hoch.height - 33 - b)))
@@ -380,7 +410,7 @@ def baue(name, werk, daten, probe, pruefen):
     if pruefen: return 0
 
     # ---- Schreiben ----
-    ziel = ROOT / 'grafik/land/stufen'; ziel.mkdir(parents=True, exist_ok=True); flicken, extra = [], []
+    ziel = ROOT / 'grafik/land' / LAND[name]; ziel.mkdir(parents=True, exist_ok=True); flicken, extra = [], []
     for f in fassungen[1:]:                                                # andere Stände: nur die Felder, die anders aussehen, unten an das Bild gehängt
         L = []
         for j in range(h):
@@ -408,8 +438,8 @@ def main():
     if '--probe' in a: i = a.index('--probe'); probe = pathlib.Path(a[i + 1]); del a[i:i + 2]
     pruefen = '--nur-pruefen' in a; a = [q for q in a if q != '--nur-pruefen']
     if not a: raise SystemExit('Aufruf: python3 tools/stufenbogen.py WERKSTATT [karte ...]')
-    werk, wahl = pathlib.Path(a[0]).resolve(), a[1:] or KARTEN; falsch = [n for n in wahl if n not in KARTEN]
-    if falsch: raise SystemExit('Diese Karten gehören nicht zum Stufenland: ' + ', '.join(falsch))
+    werk, wahl = pathlib.Path(a[0]).resolve(), [n for q in a[1:] for n in LAENDER.get(q, [q])] or KARTEN; falsch = [n for n in wahl if n not in KARTEN]
+    if falsch: raise SystemExit('Diese Karten kennt das Werkzeug nicht: ' + ', '.join(falsch))
     daten = spiel(); s = sum(baue(n, werk, daten, probe, pruefen) for n in wahl)
     if not pruefen: print('Zusammen %d KB' % (s // 1024))
 

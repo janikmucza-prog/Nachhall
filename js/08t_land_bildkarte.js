@@ -38,7 +38,7 @@ async function lade(L) {
 
 // ---------- Bedingungen ----------
 Object.assign(BILDKARTE.frage, {
-  spiegel: (o) => !!spiegelStand(o.fx, o.fy), sturmaar: () => !!SP.gebunden[wesenNr('Sturmaar')], fels: (o, k) => k.z[o.fy][o.fx] === '^',
+  spiegel: (o) => !!spiegelStand(o.fx, o.fy), sturmaar: () => !!SP.gebunden[wesenNr('Sturmaar')], aeonechs: () => !!SP.gebunden[wesenNr('Äonechs')], fels: (o, k) => k.z[o.fy][o.fx] === '^',
 });
 const gilt = BILDKARTE.gilt = (o, k, wenn = o.wenn) => !wenn || wenn.split('&').every(t => {
   const nicht = t[0] === '!', n = nicht ? t.slice(1) : t, [name, wert] = n.split('='), ja = n[0] === '@' ? BILDKARTE.frage[n.slice(1)](o, k) : wert === undefined ? fl(name) : String(SP.flags[name] || 0) === wert; return !!ja !== nicht;
