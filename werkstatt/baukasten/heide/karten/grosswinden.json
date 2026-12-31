@@ -1,0 +1,40 @@
+{
+ "saat": 12,
+ "stadt": "pflaster",
+ "rand": "hecke",
+ "baumdichte": 0.75,
+ "stoppel": 0.42,
+ "baeume": [
+  [
+   0.36,
+   "p_apfel"
+  ],
+  [
+   0.6,
+   "p_linde"
+  ],
+  [
+   0.72,
+   "p_pappel"
+  ],
+  [
+   1.3,
+   "p_eiche"
+  ]
+ ],
+ "beete": [
+  [
+   46,
+   25,
+   48,
+   27
+  ],
+  [
+   3,
+   37,
+   6,
+   40
+  ]
+ ],
+ "spuren": []
+}

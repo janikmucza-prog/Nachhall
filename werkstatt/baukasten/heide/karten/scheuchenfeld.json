@@ -1,0 +1,99 @@
+{
+ "saat": 5,
+ "rand": "mais",
+ "ackerboden": 1,
+ "baumdichte": 0.05,
+ "baeume": [
+  [
+   0.6,
+   "p_linde"
+  ],
+  [
+   1.3,
+   "p_eiche"
+  ]
+ ],
+ "saum": [
+  "p_sonne",
+  "p_kuerbis",
+  "p_sonne",
+  "p_kuerbis",
+  "p_bl_orange"
+ ],
+ "wiese": [
+  "p_kuerbis",
+  "p_bl_gelb",
+  "p_gerste"
+ ],
+ "gross": [
+  [
+   "h_muehle",
+   17.5,
+   17
+  ],
+  [
+   "v_blau",
+   29.5,
+   11
+  ],
+  [
+   "v_orange",
+   31.5,
+   21
+  ],
+  [
+   "v_gruen",
+   17.5,
+   27
+  ],
+  [
+   "v_rot",
+   12.5,
+   23
+  ],
+  [
+   "v_lila",
+   12.5,
+   20
+  ],
+  [
+   "v_vogt",
+   17.5,
+   18.1,
+   {
+    "f": 0.86
+   }
+  ]
+ ],
+ "spuren": [
+  [
+   "t_elke",
+   19.6,
+   5,
+   0.9
+  ],
+  [
+   "t_enna",
+   21.6,
+   19
+  ],
+  [
+   "t_kolk",
+   8.45,
+   12.0,
+   0.75
+  ],
+  [
+   "t_kompass",
+   17.4,
+   24
+  ],
+  [
+   "t_werk",
+   26.0,
+   27,
+   0.85
+  ]
+ ],
+ "leer": "18,4 19,4 20,4 17,23 16,23"
+}

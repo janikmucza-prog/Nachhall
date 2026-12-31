@@ -1,0 +1,925 @@
+{
+ "p_korn": {
+  "datei": "roh/p_korn_2.png",
+  "farben": 48,
+  "loch": true,
+  "ab": 25,
+  "ziel": [
+   66,
+   58
+  ],
+  "ton": [
+   1.1,
+   1.13,
+   1.0
+  ]
+ },
+ "p_korn2": {
+  "datei": "roh/p_korn2_2p.png",
+  "farben": 48,
+  "loch": true,
+  "ab": 25,
+  "ziel": [
+   66,
+   56
+  ],
+  "ton": [
+   1.08,
+   1.1,
+   1.0
+  ]
+ },
+ "p_gerste": {
+  "datei": "roh/p_gerste_1.png",
+  "farben": 48,
+  "loch": true,
+  "ab": 25,
+  "ziel": [
+   60,
+   46
+  ],
+  "ton": [
+   1.1,
+   1.09,
+   0.66
+  ]
+ },
+ "p_mais": {
+  "datei": "roh/p_mais_2.png",
+  "farben": 48,
+  "loch": true,
+  "ab": 25,
+  "ziel": [
+   62,
+   76
+  ]
+ },
+ "p_mais2": {
+  "datei": "roh/p_mais2_2p.png",
+  "farben": 48,
+  "loch": true,
+  "ab": 25,
+  "ziel": [
+   60,
+   70
+  ]
+ },
+ "p_sonne": {
+  "datei": "roh/p_sonne_2p.png",
+  "farben": 48,
+  "loch": true,
+  "ab": 25,
+  "ziel": [
+   54,
+   74
+  ]
+ },
+ "p_kuerbis": {
+  "datei": "roh/p_kuerbis_2.png",
+  "farben": 48,
+  "loch": false,
+  "ab": 25,
+  "ziel": [
+   46,
+   34
+  ]
+ },
+ "p_apfel": {
+  "datei": "roh/p_apfel_1p.png",
+  "farben": 48,
+  "loch": true,
+  "ab": 25,
+  "ziel": [
+   136,
+   142
+  ]
+ },
+ "p_eiche": {
+  "datei": "roh/p_eiche_1p.png",
+  "farben": 48,
+  "loch": true,
+  "ab": 25,
+  "ziel": [
+   150,
+   152
+  ]
+ },
+ "p_linde": {
+  "datei": "roh/p_linde_2p.png",
+  "farben": 48,
+  "loch": true,
+  "ab": 25,
+  "ziel": [
+   140,
+   150
+  ]
+ },
+ "p_pappel": {
+  "datei": "roh/p_pappel_11.png",
+  "farben": 48,
+  "loch": true,
+  "ab": 25,
+  "ziel": [
+   66,
+   166
+  ],
+  "ton": [
+   0.84,
+   0.84,
+   0.6
+  ]
+ },
+ "p_pappel2": {
+  "datei": "roh/p_pappel2_1p.png",
+  "farben": 48,
+  "loch": false,
+  "ab": 25,
+  "ziel": [
+   58,
+   150
+  ]
+ },
+ "p_weide": {
+  "datei": "roh/p_weide_1p.png",
+  "farben": 48,
+  "loch": true,
+  "ab": 25,
+  "ziel": [
+   156,
+   150
+  ],
+  "ton": [
+   0.84,
+   0.9,
+   0.72
+  ]
+ },
+ "p_busch": {
+  "datei": "roh/p_busch_2.png",
+  "farben": 48,
+  "loch": true,
+  "ab": 25,
+  "ziel": [
+   84,
+   62
+  ]
+ },
+ "p_busch2": {
+  "datei": "roh/p_busch2_4.png",
+  "farben": 48,
+  "loch": false,
+  "ab": 25,
+  "ziel": [
+   80,
+   58
+  ],
+  "ton": [
+   1.0,
+   1.16,
+   0.95
+  ]
+ },
+ "p_fels": {
+  "datei": "roh/p_fels_2p.png",
+  "farben": 48,
+  "loch": false,
+  "ab": 25,
+  "ziel": [
+   66,
+   46
+  ]
+ },
+ "p_schilf": {
+  "datei": "roh/p_schilf_2p.png",
+  "farben": 48,
+  "loch": true,
+  "ab": 25,
+  "ziel": [
+   52,
+   66
+  ],
+  "ton": [
+   1.3,
+   1.18,
+   1.0
+  ]
+ },
+ "p_garbe": {
+  "datei": "roh/p_garbe_1.png",
+  "farben": 48,
+  "loch": true,
+  "ab": 25,
+  "ziel": [
+   48,
+   60
+  ]
+ },
+ "p_ballen": {
+  "datei": "roh/p_ballen_2.png",
+  "farben": 48,
+  "loch": false,
+  "ab": 25,
+  "ziel": [
+   60,
+   52
+  ]
+ },
+ "p_mohn": {
+  "datei": "roh/p_mohn_1.png",
+  "farben": 48,
+  "loch": true,
+  "ab": 25,
+  "ziel": [
+   48,
+   38
+  ],
+  "ton": [
+   1.15,
+   1.1,
+   1.05
+  ]
+ },
+ "p_bl_weiss": {
+  "datei": "roh/p_bl_weiss_1.png",
+  "farben": 48,
+  "loch": true,
+  "ab": 25,
+  "ziel": [
+   46,
+   34
+  ],
+  "ton": [
+   1.18,
+   1.18,
+   1.12
+  ]
+ },
+ "p_bl_rosa": {
+  "datei": "roh/p_bl_rosa_1.png",
+  "farben": 48,
+  "loch": false,
+  "ab": 25,
+  "ziel": [
+   46,
+   34
+  ],
+  "ton": [
+   1.12,
+   1.14,
+   1.1
+  ]
+ },
+ "p_bl_gelb": {
+  "datei": "roh/p_bl_gelb_2.png",
+  "farben": 48,
+  "loch": false,
+  "ab": 25,
+  "ziel": [
+   46,
+   34
+  ],
+  "ton": [
+   1.14,
+   1.12,
+   1.0
+  ]
+ },
+ "p_bl_lila": {
+  "datei": "roh/p_bl_lila_2.png",
+  "farben": 48,
+  "loch": true,
+  "ab": 25,
+  "ziel": [
+   46,
+   38
+  ]
+ },
+ "p_bl_orange": {
+  "datei": "roh/p_bl_orange_1.png",
+  "farben": 48,
+  "loch": false,
+  "ab": 25,
+  "ziel": [
+   46,
+   34
+  ]
+ },
+ "p_bl_blau": {
+  "datei": "roh/p_bl_blau_2p.png",
+  "farben": 48,
+  "loch": true,
+  "ab": 25,
+  "ziel": [
+   44,
+   36
+  ]
+ },
+ "p_traum1": {
+  "datei": "roh/p_traum1_1.png",
+  "farben": 48,
+  "loch": false,
+  "ab": 25,
+  "ziel": [
+   140,
+   146
+  ],
+  "dicht": 3
+ },
+ "p_traum2": {
+  "datei": "roh/p_traum2_2.png",
+  "farben": 48,
+  "loch": false,
+  "ab": 25,
+  "ziel": [
+   140,
+   146
+  ],
+  "dicht": 3
+ },
+ "p_traum3": {
+  "datei": "roh/p_traum3_1.png",
+  "farben": 48,
+  "loch": false,
+  "ab": 25,
+  "ziel": [
+   136,
+   140
+  ],
+  "dicht": 3
+ },
+ "p_schild": {
+  "datei": "roh/p_schild_2.png",
+  "farben": 48,
+  "loch": true,
+  "ab": 25,
+  "ziel": [
+   38,
+   46
+  ],
+  "ton": [
+   1.2,
+   1.2,
+   1.1
+  ]
+ },
+ "p_bank": {
+  "datei": "roh/p_bank_1.png",
+  "farben": 48,
+  "loch": true,
+  "ab": 25,
+  "ziel": [
+   66,
+   42
+  ]
+ },
+ "h_muehle": {
+  "datei": "roh/h_muehle_2.png",
+  "farben": 48,
+  "loch": false,
+  "ab": 25,
+  "ziel": [
+   262,
+   322
+  ],
+  "dicht": 3
+ },
+ "h_schleuse": {
+  "datei": "roh/h_schleuse_2.png",
+  "farben": 48,
+  "loch": false,
+  "ab": 25,
+  "ziel": [
+   166,
+   140
+  ]
+ },
+ "h_henna": {
+  "datei": "roh/h_henna_2.png",
+  "farben": 48,
+  "loch": false,
+  "ab": 25,
+  "ziel": [
+   224,
+   196
+  ]
+ },
+ "h_schober": {
+  "datei": "roh/h_schober_3.png",
+  "farben": 48,
+  "loch": true,
+  "ab": 25,
+  "ziel": [
+   104,
+   122
+  ]
+ },
+ "h_heuwagen": {
+  "datei": "roh/h_heuwagen_2.png",
+  "farben": 48,
+  "loch": true,
+  "ab": 25,
+  "ziel": [
+   146,
+   112
+  ]
+ },
+ "h_kahn": {
+  "datei": "roh/h_kahn_2.png",
+  "farben": 48,
+  "loch": true,
+  "ab": 25,
+  "ziel": [
+   206,
+   142
+  ]
+ },
+ "h_nest": {
+  "datei": "roh/h_nest_4.png",
+  "farben": 48,
+  "loch": false,
+  "ab": 25,
+  "ziel": [
+   226,
+   176
+  ]
+ },
+ "s_hahn": {
+  "datei": "roh/s_hahn_2.png",
+  "farben": 48,
+  "loch": true,
+  "ab": 25,
+  "ziel": [
+   42,
+   74
+  ]
+ },
+ "s_stange": {
+  "datei": "roh/s_stange_1.png",
+  "farben": 48,
+  "loch": true,
+  "ab": 25,
+  "ziel": [
+   24,
+   72
+  ]
+ },
+ "s_kurbel": {
+  "datei": "roh/s_kurbel_2.png",
+  "farben": 48,
+  "loch": true,
+  "ab": 25,
+  "ziel": [
+   38,
+   48
+  ]
+ },
+ "s_schuetz": {
+  "datei": "roh/s_schuetz_2.png",
+  "farben": 48,
+  "loch": true,
+  "ab": 25,
+  "ziel": [
+   40,
+   56
+  ]
+ },
+ "s_fracht": {
+  "datei": "roh/s_fracht_2.png",
+  "farben": 48,
+  "loch": false,
+  "ab": 25,
+  "ziel": [
+   78,
+   54
+  ]
+ },
+ "s_staffelei": {
+  "datei": "roh/s_staffelei_2.png",
+  "farben": 48,
+  "loch": true,
+  "ab": 25,
+  "ziel": [
+   46,
+   62
+  ]
+ },
+ "s_liege": {
+  "datei": "roh/s_liege_1.png",
+  "farben": 48,
+  "loch": true,
+  "ab": 25,
+  "ziel": [
+   54,
+   44
+  ]
+ },
+ "s_koerbe": {
+  "datei": "roh/s_koerbe_1.png",
+  "farben": 48,
+  "loch": true,
+  "ab": 25,
+  "ziel": [
+   82,
+   54
+  ]
+ },
+ "s_tafel": {
+  "datei": "roh/s_tafel_1.png",
+  "farben": 48,
+  "loch": false,
+  "ab": 25,
+  "ziel": [
+   134,
+   76
+  ],
+  "dicht": 3
+ },
+ "s_bett": {
+  "datei": "roh/s_bett_2p.png",
+  "farben": 48,
+  "loch": false,
+  "ab": 25,
+  "ziel": [
+   78,
+   54
+  ]
+ },
+ "s_klee": {
+  "datei": "roh/s_klee_2.png",
+  "farben": 48,
+  "loch": false,
+  "ab": 25,
+  "ziel": [
+   42,
+   54
+  ]
+ },
+ "n_eier": {
+  "datei": "roh/n_eier_2.png",
+  "farben": 48,
+  "loch": false,
+  "ab": 25,
+  "ziel": [
+   46,
+   30
+  ]
+ },
+ "n_paar": {
+  "datei": "roh/n_paar_2.png",
+  "farben": 48,
+  "loch": false,
+  "ab": 25,
+  "ziel": [
+   62,
+   44
+  ]
+ },
+ "n_zaun": {
+  "datei": "roh/n_zaun_2.png",
+  "farben": 48,
+  "loch": true,
+  "ab": 25,
+  "ziel": [
+   70,
+   44
+  ]
+ },
+ "n_trog": {
+  "datei": "roh/n_trog_2.png",
+  "farben": 48,
+  "loch": false,
+  "ab": 25,
+  "ziel": [
+   46,
+   28
+  ]
+ },
+ "v_blau": {
+  "datei": "roh/v_blau_1.png",
+  "farben": 48,
+  "loch": false,
+  "ab": 25,
+  "ziel": [
+   56,
+   74
+  ]
+ },
+ "v_orange": {
+  "datei": "roh/v_orange_2.png",
+  "farben": 48,
+  "loch": false,
+  "ab": 25,
+  "ziel": [
+   56,
+   74
+  ]
+ },
+ "v_gruen": {
+  "datei": "roh/v_gruen_2.png",
+  "farben": 48,
+  "loch": false,
+  "ab": 25,
+  "ziel": [
+   56,
+   74
+  ]
+ },
+ "v_rot": {
+  "datei": "roh/v_rot_1.png",
+  "farben": 48,
+  "loch": true,
+  "ab": 25,
+  "ziel": [
+   56,
+   74
+  ]
+ },
+ "v_lila": {
+  "datei": "roh/v_lila_2.png",
+  "farben": 48,
+  "loch": false,
+  "ab": 25,
+  "ziel": [
+   56,
+   74
+  ]
+ },
+ "v_vogt": {
+  "datei": "roh/v_vogt_2.png",
+  "farben": 48,
+  "loch": false,
+  "ab": 25,
+  "ziel": [
+   62,
+   84
+  ]
+ },
+ "t_zaehlen": {
+  "datei": "roh/t_zaehlen_3.png",
+  "farben": 48,
+  "loch": false,
+  "ab": 25,
+  "ziel": [
+   58,
+   40
+  ]
+ },
+ "t_sense": {
+  "datei": "roh/t_sense_2.png",
+  "farben": 48,
+  "loch": true,
+  "ab": 25,
+  "ziel": [
+   48,
+   58
+  ]
+ },
+ "t_drachen": {
+  "datei": "roh/t_drachen_2.png",
+  "farben": 48,
+  "loch": true,
+  "ab": 25,
+  "ziel": [
+   50,
+   62
+  ]
+ },
+ "t_lerche": {
+  "datei": "roh/t_lerche_3p.png",
+  "farben": 48,
+  "loch": false,
+  "ab": 25,
+  "ziel": [
+   44,
+   66
+  ]
+ },
+ "t_halm": {
+  "datei": "roh/t_halm_2.png",
+  "farben": 48,
+  "loch": false,
+  "ab": 25,
+  "ziel": [
+   46,
+   30
+  ]
+ },
+ "t_decke": {
+  "datei": "roh/t_decke_2.png",
+  "farben": 48,
+  "loch": false,
+  "ab": 25,
+  "ziel": [
+   58,
+   38
+  ]
+ },
+ "t_mass": {
+  "datei": "roh/t_mass_5.png",
+  "farben": 48,
+  "loch": false,
+  "ab": 25,
+  "ziel": [
+   58,
+   38
+  ],
+  "dicht": 3
+ },
+ "t_kraeuter": {
+  "datei": "roh/t_kraeuter_2.png",
+  "farben": 48,
+  "loch": true,
+  "ab": 25,
+  "ziel": [
+   62,
+   54
+  ]
+ },
+ "t_huete": {
+  "datei": "roh/t_huete_2.png",
+  "farben": 48,
+  "loch": true,
+  "ab": 25,
+  "ziel": [
+   56,
+   72
+  ]
+ },
+ "t_schuhe": {
+  "datei": "roh/t_schuhe_2.png",
+  "farben": 48,
+  "loch": false,
+  "ab": 25,
+  "ziel": [
+   46,
+   36
+  ]
+ },
+ "t_schirm": {
+  "datei": "roh/t_schirm_2p.png",
+  "farben": 48,
+  "loch": true,
+  "ab": 25,
+  "ziel": [
+   66,
+   76
+  ]
+ },
+ "t_huette": {
+  "datei": "roh/t_huette_3.png",
+  "farben": 48,
+  "loch": false,
+  "ab": 25,
+  "ziel": [
+   62,
+   56
+  ]
+ },
+ "t_hedda": {
+  "datei": "roh/t_hedda_2p.png",
+  "farben": 48,
+  "loch": true,
+  "ab": 25,
+  "ziel": [
+   58,
+   50
+  ]
+ },
+ "t_jonte": {
+  "datei": "roh/t_jonte_1.png",
+  "farben": 48,
+  "loch": false,
+  "ab": 25,
+  "ziel": [
+   52,
+   38
+  ]
+ },
+ "t_swidde": {
+  "datei": "roh/t_swidde_1.png",
+  "farben": 48,
+  "loch": true,
+  "ab": 25,
+  "ziel": [
+   58,
+   52
+  ]
+ },
+ "t_martje": {
+  "datei": "roh/t_martje_2.png",
+  "farben": 48,
+  "loch": false,
+  "ab": 25,
+  "ziel": [
+   66,
+   50
+  ],
+  "dicht": 3
+ },
+ "t_werk": {
+  "datei": "roh/t_werk_2.png",
+  "farben": 48,
+  "loch": true,
+  "ab": 25,
+  "ziel": [
+   74,
+   62
+  ]
+ },
+ "t_kompass": {
+  "datei": "roh/t_kompass_2.png",
+  "farben": 48,
+  "loch": true,
+  "ab": 25,
+  "ziel": [
+   46,
+   56
+  ]
+ },
+ "t_kolk": {
+  "datei": "roh/t_kolk_1.png",
+  "farben": 48,
+  "loch": false,
+  "ab": 25,
+  "ziel": [
+   48,
+   62
+  ]
+ },
+ "t_enna": {
+  "datei": "roh/t_enna_3.png",
+  "farben": 48,
+  "loch": false,
+  "ab": 25,
+  "ziel": [
+   52,
+   56
+  ]
+ },
+ "t_elke": {
+  "datei": "roh/t_elke_3.png",
+  "farben": 48,
+  "loch": true,
+  "ab": 25,
+  "ziel": [
+   66,
+   52
+  ]
+ },
+ "t_matte": {
+  "datei": "roh/t_matte_1.png",
+  "farben": 48,
+  "loch": true,
+  "ab": 25,
+  "ziel": [
+   92,
+   64
+  ]
+ },
+ "t_post": {
+  "datei": "roh/t_post_1.png",
+  "farben": 48,
+  "loch": false,
+  "ab": 25,
+  "ziel": [
+   46,
+   38
+  ]
+ },
+ "p_pappel3": {
+  "datei": "roh/p_pappel3_12.png",
+  "farben": 48,
+  "loch": true,
+  "ab": 25,
+  "ziel": [
+   66,
+   160
+  ],
+  "ton": [
+   0.82,
+   0.88,
+   0.5
+  ]
+ },
+ "p_hecke": {
+  "datei": "roh/p_hecke_11.png",
+  "farben": 48,
+  "loch": false,
+  "ab": 25,
+  "ziel": [
+   92,
+   60
+  ]
+ },
+ "p_hecke2": {
+  "datei": "roh/p_hecke_13.png",
+  "farben": 48,
+  "loch": false,
+  "ab": 25,
+  "ziel": [
+   86,
+   56
+  ],
+  "stueck": "p_hecke"
+ }
+}

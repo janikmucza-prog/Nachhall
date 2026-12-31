@@ -1,0 +1,71 @@
+{
+ "saat": 6,
+ "rand": "hecke",
+ "baumdichte": 0.05,
+ "waldrand": 1,
+ "stoppel": 0.45,
+ "baeume": [
+  [
+   0.42,
+   "p_pappel"
+  ],
+  [
+   0.62,
+   "p_pappel3"
+  ],
+  [
+   1.3,
+   "p_pappel2"
+  ]
+ ],
+ "saum": [
+  "p_gerste",
+  "p_bl_lila",
+  "p_bl_weiss",
+  "p_gerste"
+ ],
+ "wiese": [
+  "p_bl_lila",
+  "p_bl_weiss",
+  "p_gerste"
+ ],
+ "gross": [
+  [
+   "h_schober",
+   21.3,
+   7
+  ],
+  [
+   "s_hahn",
+   20.5,
+   8
+  ]
+ ],
+ "spuren": [
+  [
+   "t_huette",
+   8.6,
+   6.95,
+   0.8
+  ],
+  [
+   "t_schuhe",
+   9.6,
+   18.6,
+   0.9
+  ],
+  [
+   "t_schirm",
+   16.8,
+   31.9,
+   0.9
+  ],
+  [
+   "t_huete",
+   13.0,
+   34.0,
+   0.95
+  ]
+ ],
+ "gitter": 4
+}

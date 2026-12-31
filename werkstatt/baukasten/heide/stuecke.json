@@ -1,0 +1,1021 @@
+{
+ "arten": {
+  "ding": {
+   "vorlage": [
+    "stil"
+   ],
+   "vor": "The picture only shows the art style of a video game: detailed pixel art, thin dark outline, soft shading with light from the upper left. Do not copy its content. In this art style draw one single object: ",
+   "nach": " Plain pure white background, no shadow, no text, no letters."
+  }
+ },
+ "stuecke": {
+  "p_korn": {
+   "art": "ding",
+   "malen": [
+    960,
+    832
+   ],
+   "ziel": [
+    66,
+    58
+   ],
+   "text": "a dense clump of ripe golden wheat, about fifteen stalks close together, heavy bent ears with fine whiskers, warm gold with darker honey brown between the stalks, stalks turning olive green at the foot. Straight front view, flat bottom, no letters."
+  },
+  "p_korn2": {
+   "art": "ding",
+   "malen": [
+    960,
+    832
+   ],
+   "ziel": [
+    66,
+    56
+   ],
+   "text": "a dense clump of ripe golden wheat leaning to the right in the wind, heavy ears, two tiny red poppies and one blue cornflower between the stalks, warm gold and honey brown. Straight front view, flat bottom, no letters."
+  },
+  "p_gerste": {
+   "art": "ding",
+   "malen": [
+    960,
+    768
+   ],
+   "ziel": [
+    60,
+    46
+   ],
+   "text": "a soft clump of young pale green barley with long silky whiskers, about twelve stalks, fresh light green and cream. Straight front view, flat bottom, no letters."
+  },
+  "p_mais": {
+   "art": "ding",
+   "malen": [
+    832,
+    960
+   ],
+   "ziel": [
+    62,
+    76
+   ],
+   "text": "a dense clump of three tall maize plants close together, broad arching deep green leaves, two ripe yellow corn cobs, feathery straw colored tassels on top. Straight front view, flat bottom, no letters."
+  },
+  "p_mais2": {
+   "art": "ding",
+   "malen": [
+    832,
+    960
+   ],
+   "ziel": [
+    60,
+    70
+   ],
+   "text": "a dense clump of tall maize plants, broad drooping green leaves with yellow edges, one open corn cob, straw colored tassels, a green pumpkin vine at the foot. Straight front view, flat bottom, no letters."
+  },
+  "p_sonne": {
+   "art": "ding",
+   "malen": [
+    832,
+    960
+   ],
+   "ziel": [
+    54,
+    74
+   ],
+   "text": "three sunflowers of different height growing close together, big golden petals, dark brown hearts, broad green leaves. Straight front view, flat bottom, no letters."
+  },
+  "p_kuerbis": {
+   "art": "ding",
+   "malen": [
+    960,
+    704
+   ],
+   "ziel": [
+    46,
+    34
+   ],
+   "text": "two ripe orange pumpkins of different size lying close together with a curly green vine and one big leaf. Straight front view, flat bottom, no letters."
+  },
+  "p_apfel": {
+   "art": "ding",
+   "malen": [
+    960,
+    960
+   ],
+   "ziel": [
+    136,
+    142
+   ],
+   "text": "one old gnarled apple tree with a wide irregular crown of many small leaves, clusters of red apples, thick twisted trunk with a hollow, a small wooden ladder leaning on it. Straight front view, flat bottom, no letters."
+  },
+  "p_eiche": {
+   "art": "ding",
+   "malen": [
+    960,
+    960
+   ],
+   "ziel": [
+    150,
+    152
+   ],
+   "text": "one big autumn oak tree with a wide crown of many separate leaf clusters in amber, rust orange and olive green, strong brown trunk with visible roots. Straight front view, flat bottom, no letters."
+  },
+  "p_linde": {
+   "art": "ding",
+   "malen": [
+    960,
+    960
+   ],
+   "ziel": [
+    140,
+    150
+   ],
+   "text": "one broad leafy lime tree, crown made of many separate leaf clusters in fresh and dark green with some first yellow leaves, straight brown trunk. Straight front view, flat bottom, no letters."
+  },
+  "p_pappel": {
+   "art": "ding",
+   "malen": [
+    512,
+    960
+   ],
+   "ziel": [
+    62,
+    166
+   ],
+   "text": "one tall slim deciduous tree shaped like a candle flame, round soft clusters of small light green leaves with yellow green highlights, smooth outline, narrow at the bottom, widest in the middle, pointed tip, short brown trunk. Not a conifer, no needles, no cypress. Straight front view, flat bottom, no letters."
+  },
+  "p_pappel2": {
+   "art": "ding",
+   "malen": [
+    512,
+    960
+   ],
+   "ziel": [
+    58,
+    150
+   ],
+   "text": "one tall slim poplar tree, narrow crown of small leaves turning from green to gold at the top, some leaves flying off to the right, short trunk. Straight front view, flat bottom, no letters."
+  },
+  "p_weide": {
+   "art": "ding",
+   "malen": [
+    960,
+    960
+   ],
+   "ziel": [
+    156,
+    150
+   ],
+   "text": "one old weeping willow with long hanging curtains of slim yellow green leaves, thick crooked trunk. Straight front view, flat bottom, no letters."
+  },
+  "p_busch": {
+   "art": "ding",
+   "malen": [
+    960,
+    704
+   ],
+   "ziel": [
+    84,
+    62
+   ],
+   "text": "a round wild rose hedge bush, many small green leaves, pink rose blossoms and orange rose hips. Straight front view, flat bottom, no letters."
+  },
+  "p_busch2": {
+   "art": "ding",
+   "malen": [
+    960,
+    704
+   ],
+   "ziel": [
+    80,
+    58
+   ],
+   "text": "a low wide hedge bush without a trunk, leaves touch the ground, many small leaves in olive green, golden yellow and rust, some red berries. Straight front view, flat bottom, no letters."
+  },
+  "p_fels": {
+   "art": "ding",
+   "malen": [
+    960,
+    704
+   ],
+   "ziel": [
+    66,
+    46
+   ],
+   "text": "three pale grey rounded field stones lying together, a little moss and dry grass between them. Straight front view, flat bottom, no letters."
+  },
+  "p_schilf": {
+   "art": "ding",
+   "malen": [
+    832,
+    960
+   ],
+   "ziel": [
+    52,
+    66
+   ],
+   "text": "a clump of tall green reeds with brown cattails. Straight front view, flat bottom, no letters."
+  },
+  "p_garbe": {
+   "art": "ding",
+   "malen": [
+    832,
+    960
+   ],
+   "ziel": [
+    48,
+    60
+   ],
+   "text": "one sheaf of golden wheat standing upright, tied with a straw band in the middle, ears spread at the top, stalks spread at the bottom. Straight front view, flat bottom, no letters."
+  },
+  "p_ballen": {
+   "art": "ding",
+   "malen": [
+    960,
+    832
+   ],
+   "ziel": [
+    60,
+    52
+   ],
+   "text": "one big round bale of golden straw lying on its side, spiral visible at the front, a few loose stalks. Straight front view, flat bottom, no letters."
+  },
+  "p_mohn": {
+   "art": "ding",
+   "malen": [
+    960,
+    704
+   ],
+   "ziel": [
+    48,
+    38
+   ],
+   "text": "a dense low clump of nine red poppies with black hearts, thin green stems, small green leaves at the foot. Straight front view, flat bottom, no letters."
+  },
+  "p_bl_weiss": {
+   "art": "ding",
+   "malen": [
+    960,
+    704
+   ],
+   "ziel": [
+    46,
+    34
+   ],
+   "text": "a dense low clump of many white daisies with yellow hearts and green leaves. Straight front view, flat bottom, no letters."
+  },
+  "p_bl_rosa": {
+   "art": "ding",
+   "malen": [
+    960,
+    704
+   ],
+   "ziel": [
+    46,
+    34
+   ],
+   "text": "a dense low clump of pink cosmos flowers with green leaves. Straight front view, flat bottom, no letters."
+  },
+  "p_bl_gelb": {
+   "art": "ding",
+   "malen": [
+    960,
+    704
+   ],
+   "ziel": [
+    46,
+    34
+   ],
+   "text": "a dense low clump of yellow buttercups with green leaves. Straight front view, flat bottom, no letters."
+  },
+  "p_bl_lila": {
+   "art": "ding",
+   "malen": [
+    960,
+    704
+   ],
+   "ziel": [
+    46,
+    38
+   ],
+   "text": "a dense low clump of violet lavender and purple bellflowers with grey green leaves. Straight front view, flat bottom, no letters."
+  },
+  "p_bl_orange": {
+   "art": "ding",
+   "malen": [
+    960,
+    704
+   ],
+   "ziel": [
+    46,
+    34
+   ],
+   "text": "a dense low clump of orange marigolds with green leaves. Straight front view, flat bottom, no letters."
+  },
+  "p_bl_blau": {
+   "art": "ding",
+   "malen": [
+    960,
+    704
+   ],
+   "ziel": [
+    44,
+    36
+   ],
+   "text": "a dense low clump of bright blue cornflowers on thin grey green stems. Straight front view, flat bottom, no letters."
+  },
+  "p_traum1": {
+   "art": "ding",
+   "malen": [
+    960,
+    960
+   ],
+   "ziel": [
+    140,
+    146
+   ],
+   "text": "one dream tree with a wide airy crown of tiny lilac and violet blossoms with pale glowing tips, slim curved white trunk, some petals falling. Straight front view, flat bottom, no letters."
+  },
+  "p_traum2": {
+   "art": "ding",
+   "malen": [
+    960,
+    960
+   ],
+   "ziel": [
+    140,
+    146
+   ],
+   "text": "one dream tree with a wide airy crown of honey gold blossoms and small glowing golden fruits, slim curved white trunk, some petals falling. Straight front view, flat bottom, no letters."
+  },
+  "p_traum3": {
+   "art": "ding",
+   "malen": [
+    960,
+    960
+   ],
+   "ziel": [
+    136,
+    140
+   ],
+   "text": "one dream tree with a wide airy crown of soft pink and peach blossoms, slim curved white trunk, some petals falling. Straight front view, flat bottom, no letters."
+  },
+  "p_schild": {
+   "art": "ding",
+   "malen": [
+    832,
+    960
+   ],
+   "ziel": [
+    38,
+    46
+   ],
+   "text": "a small wooden signpost with one empty board, a wheat ear tied to the post. Straight front view, flat bottom, no letters."
+  },
+  "p_bank": {
+   "art": "ding",
+   "malen": [
+    960,
+    640
+   ],
+   "ziel": [
+    66,
+    42
+   ],
+   "text": "a simple wooden bench with a folded checkered blanket on it. Straight front view, flat bottom, no letters."
+  },
+  "h_muehle": {
+   "art": "ding",
+   "malen": [
+    832,
+    1024
+   ],
+   "ziel": [
+    262,
+    322
+   ],
+   "text": "a huge very old forgotten windmill, tall round slightly crooked stone tower getting narrower to the top, plaster worn away in large patches, wooden gallery around the middle, blue grey shingle cap like an old hat, four long wooden sails set like a diagonal cross with torn cream cloth, some sail slats missing, two round dark windows, ivy and sunflowers at the foot, some parts of the wall are bleached almost white as if rubbed out. Exactly one door: a round topped wooden door in the middle at the bottom, completely free and clearly visible. It stands firmly flat on the ground, the bottom edge is one straight horizontal line. Exact straight front view, whole building in frame, no ground, no people, no letters."
+  },
+  "h_schleuse": {
+   "art": "ding",
+   "malen": [
+    960,
+    832
+   ],
+   "ziel": [
+    166,
+    140
+   ],
+   "text": "a small cozy lock keeper cottage at a canal, thick wavy thatched roof with moss, white walls with blue painted window frames, an old red and white life ring and a coiled rope on the wall, rain barrel, smoking crooked chimney. Exactly one door: a blue round topped door in the middle at the bottom, clearly visible. It stands firmly flat on the ground, the bottom edge is one straight horizontal line. Exact straight front view, whole building in frame, no ground, no people, no letters."
+  },
+  "h_henna": {
+   "art": "ding",
+   "malen": [
+    1024,
+    896
+   ],
+   "ziel": [
+    224,
+    196
+   ],
+   "text": "a big round house woven from straw and willow branches like a giant upside down bird nest basket, thick straw rings, a soft roof of feathers and dry grass on top, small red brick chimney, two round windows with white frames and flower boxes, a row of colored egg shells hanging under the roof. Exactly one door: a red egg shaped wooden door in the middle at the bottom, clearly visible. It stands firmly flat on the ground, the bottom edge is one straight horizontal line. Exact straight front view, whole building in frame, no ground, no people, no letters."
+  },
+  "h_schober": {
+   "art": "ding",
+   "malen": [
+    832,
+    960
+   ],
+   "ziel": [
+    104,
+    122
+   ],
+   "text": "one tall round haystack on a farm field, shaped like a fat bell, golden hay in soft shaggy layers with single stalks sticking out, a wooden pole sticks out at the top, a small resting hollow pressed into the hay at the bottom, a wooden pitchfork leans on it. No building, no door. Straight front view, flat bottom, no letters."
+  },
+  "h_heuwagen": {
+   "art": "ding",
+   "malen": [
+    960,
+    768
+   ],
+   "ziel": [
+    146,
+    112
+   ],
+   "text": "an old wooden harvest wagon with two big spoked wheels, loaded very high with golden hay and wild flowers, the empty horse shafts rest on the ground, a birds nest on top of the hay. Straight front view, flat bottom, no letters."
+  },
+  "h_kahn": {
+   "art": "ding",
+   "malen": [
+    1152,
+    768
+   ],
+   "ziel": [
+    206,
+    142
+   ],
+   "text": "an old wide wooden canal barge lying at rest, tar black hull with a green stripe, small white wheel cabin with blue roof, flower pots and a cat basket on deck, folded brown sail, washing line. Exact side view. Straight front view, flat bottom, no letters."
+  },
+  "h_nest": {
+   "art": "ding",
+   "malen": [
+    1024,
+    832
+   ],
+   "ziel": [
+    226,
+    176
+   ],
+   "text": "a giant shallow birds nest, very wide and low like a flat bowl, woven rim of thick branches and straw, the whole inside filled with soft flat golden straw, a few big feathers. View from above at an angle. Straight front view, flat bottom, no letters."
+  },
+  "s_hahn": {
+   "art": "ding",
+   "malen": [
+    640,
+    960
+   ],
+   "ziel": [
+    42,
+    74
+   ],
+   "text": "an old weather vane: a green copper rooster on a wooden post with a brass arrow below it. Straight front view, flat bottom, no letters."
+  },
+  "s_stange": {
+   "art": "ding",
+   "malen": [
+    384,
+    960
+   ],
+   "ziel": [
+    24,
+    72
+   ],
+   "text": "an empty weather vane pole: wooden post with an iron rod, a brass arrow and compass cross, nothing on top. Straight front view, flat bottom, no letters."
+  },
+  "s_kurbel": {
+   "art": "ding",
+   "malen": [
+    832,
+    960
+   ],
+   "ziel": [
+    38,
+    48
+   ],
+   "text": "a cast iron hand crank winch of a canal lock on a stone base, big toothed wheel, red painted wooden handle. Straight front view, flat bottom, no letters."
+  },
+  "s_schuetz": {
+   "art": "ding",
+   "malen": [
+    768,
+    960
+   ],
+   "ziel": [
+    40,
+    56
+   ],
+   "text": "a small wooden sluice frame with a green painted sliding board and a rack and pinion lever. Straight front view, flat bottom, no letters."
+  },
+  "s_fracht": {
+   "art": "ding",
+   "malen": [
+    960,
+    704
+   ],
+   "ziel": [
+    78,
+    54
+   ],
+   "text": "old empty flour sacks and two wooden crates on a pallet, one sack open and empty with a little flour dust. Straight front view, flat bottom, no letters."
+  },
+  "s_staffelei": {
+   "art": "ding",
+   "malen": [
+    832,
+    960
+   ],
+   "ziel": [
+    46,
+    62
+   ],
+   "text": "a painters wooden easel with a small landscape painting of a red poppy field, paint pots and brushes at the foot. Straight front view, flat bottom, no letters."
+  },
+  "s_liege": {
+   "art": "ding",
+   "malen": [
+    960,
+    768
+   ],
+   "ziel": [
+    54,
+    44
+   ],
+   "text": "a wooden deck chair with blue and white striped cloth and a small red pillow. Straight front view, flat bottom, no letters."
+  },
+  "s_koerbe": {
+   "art": "ding",
+   "malen": [
+    960,
+    704
+   ],
+   "ziel": [
+    82,
+    54
+   ],
+   "text": "two old woven straw bee hives on a low wooden bench, round entrance holes, tiny sleeping caps of cloth on top of the hives. Straight front view, flat bottom, no letters."
+  },
+  "s_tafel": {
+   "art": "ding",
+   "malen": [
+    1152,
+    704
+   ],
+   "ziel": [
+    134,
+    76
+   ],
+   "text": "a long wooden garden table with a white cloth, round bread, plum cake with one piece missing, a blue jug, fruit bowl, three plates, two stools. Front view slightly from above. Straight front view, flat bottom, no letters."
+  },
+  "s_bett": {
+   "art": "ding",
+   "malen": [
+    960,
+    704
+   ],
+   "ziel": [
+    78,
+    54
+   ],
+   "text": "a big cozy bed made of hay with a patchwork blanket of many colors and a round pillow, on a low wooden frame. Straight front view, flat bottom, no letters."
+  },
+  "s_klee": {
+   "art": "ding",
+   "malen": [
+    832,
+    960
+   ],
+   "ziel": [
+    42,
+    54
+   ],
+   "text": "one giant four leaf clover as big as a hat, on one strong stem, softly shining dew drops. Straight front view, flat bottom, no letters."
+  },
+  "n_eier": {
+   "art": "ding",
+   "malen": [
+    960,
+    640
+   ],
+   "ziel": [
+    46,
+    30
+   ],
+   "text": "a small straw nest on the ground with four eggs in different pastel colors with spots. Straight front view, flat bottom, no letters."
+  },
+  "n_paar": {
+   "art": "ding",
+   "malen": [
+    960,
+    704
+   ],
+   "ziel": [
+    62,
+    44
+   ],
+   "text": "a freshly fluffed double nest of straw with a small checkered table cloth in it, two feathers. Straight front view, flat bottom, no letters."
+  },
+  "n_zaun": {
+   "art": "ding",
+   "malen": [
+    960,
+    576
+   ],
+   "ziel": [
+    70,
+    44
+   ],
+   "text": "one straight section of a low rustic fence woven from willow branches between three rough wooden posts, exact front view. Straight front view, flat bottom, no letters."
+  },
+  "n_trog": {
+   "art": "ding",
+   "malen": [
+    960,
+    576
+   ],
+   "ziel": [
+    46,
+    28
+   ],
+   "text": "a shallow round stone drinking bowl filled with clear water. Straight front view, flat bottom, no letters."
+  },
+  "v_blau": {
+   "art": "ding",
+   "malen": [
+    832,
+    960
+   ],
+   "ziel": [
+    56,
+    74
+   ],
+   "text": "one friendly crooked scarecrow on a wooden pole, face is a round linen sack with button eyes and one simple stitched line as mouth, straw hands, wearing a blue farmer shirt and a floppy yellow straw hat. Straight front view, flat bottom, no letters."
+  },
+  "v_orange": {
+   "art": "ding",
+   "malen": [
+    832,
+    960
+   ],
+   "ziel": [
+    56,
+    74
+   ],
+   "text": "one friendly crooked scarecrow on a wooden pole, face is a round linen sack with button eyes and one simple stitched line as mouth, straw hands, wearing an orange knitted sweater, a pan as hat and a red scarf. Straight front view, flat bottom, no letters."
+  },
+  "v_gruen": {
+   "art": "ding",
+   "malen": [
+    832,
+    960
+   ],
+   "ziel": [
+    56,
+    74
+   ],
+   "text": "one friendly crooked scarecrow on a wooden pole, face is a round linen sack with button eyes and one simple stitched line as mouth, straw hands, wearing a green old raincoat and a grey rain hat, a crow doll on the shoulder. Straight front view, flat bottom, no letters."
+  },
+  "v_rot": {
+   "art": "ding",
+   "malen": [
+    832,
+    960
+   ],
+   "ziel": [
+    56,
+    74
+   ],
+   "text": "one friendly crooked scarecrow on a wooden pole, face is a round linen sack with button eyes and one simple stitched line as mouth, straw hands, wearing a red waistcoat with gold buttons and a black top hat with a hole. Straight front view, flat bottom, no letters."
+  },
+  "v_lila": {
+   "art": "ding",
+   "malen": [
+    832,
+    960
+   ],
+   "ziel": [
+    56,
+    74
+   ],
+   "text": "one friendly crooked scarecrow on a wooden pole, face is a round linen sack with button eyes and one simple stitched line as mouth, straw hands, wearing a purple dress with patches and a red flower hat. Straight front view, flat bottom, no letters."
+  },
+  "v_vogt": {
+   "art": "ding",
+   "malen": [
+    832,
+    960
+   ],
+   "ziel": [
+    62,
+    84
+   ],
+   "text": "one friendly crooked scarecrow on a wooden pole, face is a round linen sack with button eyes and one simple stitched line as mouth, straw hands, tall and dignified like an old gatekeeper, long dark blue coat, brown wide hat, big rusty key on a cord around the neck. Straight front view, flat bottom, no letters."
+  },
+  "t_zaehlen": {
+   "art": "ding",
+   "malen": [
+    960,
+    704
+   ],
+   "ziel": [
+    58,
+    40
+   ],
+   "text": "a checkered cloth on the ground with twelve tiny bundles of golden straw lying in neat rows, beside it an old wooden abacus with red and yellow beads. No house, no building. Straight front view, flat bottom, no letters."
+  },
+  "t_sense": {
+   "art": "ding",
+   "malen": [
+    832,
+    960
+   ],
+   "ziel": [
+    48,
+    58
+   ],
+   "text": "a big scythe leaning on a wooden post, a whetstone in a tin can and a lunch basket with a checkered cloth at the foot. Straight front view, flat bottom, no letters."
+  },
+  "t_drachen": {
+   "art": "ding",
+   "malen": [
+    832,
+    960
+   ],
+   "ziel": [
+    50,
+    62
+   ],
+   "text": "a torn colorful paper kite with a long ribbon tail caught on a bare wooden stick. Straight front view, flat bottom, no letters."
+  },
+  "t_lerche": {
+   "art": "ding",
+   "malen": [
+    832,
+    960
+   ],
+   "ziel": [
+    44,
+    66
+   ],
+   "text": "a tiny wooden bird house with a small balcony on a pole, a long curved brass ear trumpet is mounted on the pole below it, one small brown lark sits on the roof. Straight front view, flat bottom, no letters."
+  },
+  "t_halm": {
+   "art": "ding",
+   "malen": [
+    960,
+    640
+   ],
+   "ziel": [
+    46,
+    30
+   ],
+   "text": "five little toy animals made of braided straw standing in a row, one straw horse, one bird, one hedgehog. Straight front view, flat bottom, no letters."
+  },
+  "t_decke": {
+   "art": "ding",
+   "malen": [
+    960,
+    640
+   ],
+   "ziel": [
+    58,
+    38
+   ],
+   "text": "a blue wool blanket spread on the ground, a small pillow, an alarm clock without numbers lying on its side and an empty soup bowl. Straight front view, flat bottom, no letters."
+  },
+  "t_mass": {
+   "art": "ding",
+   "malen": [
+    960,
+    640
+   ],
+   "ziel": [
+    58,
+    38
+   ],
+   "text": "a yellow wooden folding yardstick opened in zigzag standing on the ground, beside it a big white pillow with a striped night cap lying on it. No writing, no numbers. Straight front view, flat bottom, no letters."
+  },
+  "t_kraeuter": {
+   "art": "ding",
+   "malen": [
+    960,
+    832
+   ],
+   "ziel": [
+    62,
+    54
+   ],
+   "text": "a small wooden table with herb bunches, five baskets sorted by color with red, yellow and violet dried petals, a mortar. Straight front view, flat bottom, no letters."
+  },
+  "t_huete": {
+   "art": "ding",
+   "malen": [
+    832,
+    960
+   ],
+   "ziel": [
+    56,
+    72
+   ],
+   "text": "a crooked wooden coat stand full of eight lost hats of all kinds, straw hat, bowler, cap, one hat just flying off. Straight front view, flat bottom, no letters."
+  },
+  "t_schuhe": {
+   "art": "ding",
+   "malen": [
+    960,
+    704
+   ],
+   "ziel": [
+    46,
+    36
+   ],
+   "text": "a pair of worn running shoes on a flat stone, a small towel and a wooden trophy cup beside them. Straight front view, flat bottom, no letters."
+  },
+  "t_schirm": {
+   "art": "ding",
+   "malen": [
+    832,
+    960
+   ],
+   "ziel": [
+    66,
+    76
+   ],
+   "text": "a huge dark blue umbrella with one patched panel stuck in the ground, below it a small wooden stool and a teapot. Straight front view, flat bottom, no letters."
+  },
+  "t_huette": {
+   "art": "ding",
+   "malen": [
+    960,
+    832
+   ],
+   "ziel": [
+    62,
+    56
+   ],
+   "text": "a small simple wooden kennel for a dog made of planks, pointed red roof, big round dark opening at the front, one silver bowl before it, a colorful wind chime and blue ribbons blow from the roof. No windows, no door. Straight front view, flat bottom, no letters."
+  },
+  "t_hedda": {
+   "art": "ding",
+   "malen": [
+    960,
+    832
+   ],
+   "ziel": [
+    58,
+    50
+   ],
+   "text": "a fishing place: a low folding chair, a fishing rod in a holder, a tin bucket, a thermos bottle. Straight front view, flat bottom, no letters."
+  },
+  "t_jonte": {
+   "art": "ding",
+   "malen": [
+    960,
+    704
+   ],
+   "ziel": [
+    52,
+    38
+   ],
+   "text": "a thick rope towing harness with leather shoulder strap lying over a wooden bollard. Straight front view, flat bottom, no letters."
+  },
+  "t_swidde": {
+   "art": "ding",
+   "malen": [
+    960,
+    832
+   ],
+   "ziel": [
+    58,
+    52
+   ],
+   "text": "a proud captains chair on a small wooden platform, a brass telescope on a tripod and a small ship bell. Straight front view, flat bottom, no letters."
+  },
+  "t_martje": {
+   "art": "ding",
+   "malen": [
+    960,
+    768
+   ],
+   "ziel": [
+    66,
+    50
+   ],
+   "text": "a short washing line between two posts, on it hang wet crumpled empty paper sheets and one boot drying in the wind. Straight front view, flat bottom, no letters."
+  },
+  "t_werk": {
+   "art": "ding",
+   "malen": [
+    960,
+    832
+   ],
+   "ziel": [
+    74,
+    62
+   ],
+   "text": "an outdoor workbench with an unfinished scarecrow doll body, a heap of straw, a bowl of buttons, a needle with red thread and old trousers. Straight front view, flat bottom, no letters."
+  },
+  "t_kompass": {
+   "art": "ding",
+   "malen": [
+    832,
+    960
+   ],
+   "ziel": [
+    46,
+    56
+   ],
+   "text": "a wooden tripod with a big brass compass without letters, many small arrows of straw lie at its foot. Straight front view, flat bottom, no letters."
+  },
+  "t_kolk": {
+   "art": "ding",
+   "malen": [
+    832,
+    960
+   ],
+   "ziel": [
+    48,
+    62
+   ],
+   "text": "a wooden perch with three small rag doll crows, one wears a tiny scarf, a corn cob on a string. Straight front view, flat bottom, no letters."
+  },
+  "t_enna": {
+   "art": "ding",
+   "malen": [
+    832,
+    960
+   ],
+   "ziel": [
+    52,
+    56
+   ],
+   "text": "a painting in a wooden picture frame standing on the ground, leaning on a big round grey millstone, the painting shows a golden field under blue sky with one clean empty white spot in the middle. Straight front view, flat bottom, no letters."
+  },
+  "t_elke": {
+   "art": "ding",
+   "malen": [
+    960,
+    832
+   ],
+   "ziel": [
+    66,
+    52
+   ],
+   "text": "a yellow bicycle standing on its kickstand, a big brown leather mail bag at the back, a basket with small parcels at the front. Nothing behind the bicycle. Straight front view, flat bottom, no letters."
+  },
+  "t_matte": {
+   "art": "ding",
+   "malen": [
+    960,
+    704
+   ],
+   "ziel": [
+    92,
+    64
+   ],
+   "text": "a hammock of cream cloth hanging between two short wooden posts, a straw hat lies in it. Straight front view, flat bottom, no letters."
+  },
+  "t_post": {
+   "art": "ding",
+   "malen": [
+    960,
+    768
+   ],
+   "ziel": [
+    46,
+    38
+   ],
+   "text": "an opened parcel lined with straw and a soft cloth, one big spotted egg shell inside, a ribbon. Straight front view, flat bottom, no letters."
+  },
+  "p_pappel3": {
+   "art": "ding",
+   "malen": [
+    512,
+    960
+   ],
+   "ziel": [
+    62,
+    166
+   ],
+   "text": "one tall slim deciduous poplar tree bent to the right by strong wind, narrow crown of soft round leaf clusters in light green and silver green, some leaves blow away to the right, short brown trunk. Not a conifer, no needles. Straight front view, flat bottom, no letters."
+  },
+  "p_hecke": {
+   "art": "ding",
+   "malen": [
+    1024,
+    704
+   ],
+   "ziel": [
+    92,
+    60
+   ],
+   "text": "a wide natural field hedge bush, many separate fresh green leaves of different shades, some white hawthorn blossoms and a few red berries, leaves touch the ground, no trunk. Straight front view, flat bottom, no letters."
+  }
+ }
+}
