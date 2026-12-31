@@ -54,3 +54,13 @@ Ordner `asche/bilder/`: alle 12 Karten neu gemalt, je Karte ein Bild in Original
 - **Fest im Bild:** Schlund, Wrack, Fernrohr, Handtuch.
 - **Beim Einbau beachten:** Rußheims Häuser stehen abends auf Beinen (`08k_asche.js`), dafür müssen sie aus dem Bild geschnitten werden. Krater, Glutpass und Nest haben eine Ebene vor der Figur (`k.tiefe`). Lava bewegt sich. Rauchplätze in Hammerglut sind fest.
 - **Neu malen:** `rand/` hat die Felsen und Bäume für den Rand, `vorbereiten.py` legt Vorlagen an, `zwei.py` den feineren zweiten Durchgang, `fertig.py` richtet aus und gleicht die Farben an, `kalt.py` macht die erloschenen Krater, `ding.py` schneidet die Einzelstücke zu.
+
+## Park
+
+Ordner `park/bilder/`: alle 10 Karten neu gemalt, Name gleich Karte, Originalgröße, dazu `sg_platz_offen`. Noch nicht vom Besitzer abgenommen, noch nicht im Spiel.
+
+- **Wartplatz:** `sg_platz` = die sechs Ländertore zu (mit Seil und Zettel), `sg_platz_offen` = alle offen (Wimpel, Farben und Bäume des Landes). Wo sich im Spiel nichts ändert, sind beide Bilder Punkt für Punkt fast gleich. Je offenem Tor einen weichen Kreis um `TOR[id]` aus dem offenen Bild einblenden, zwischen zwei nahen Toren gilt das nähere (wie in `platzBoden`).
+- **Einzelstücke** in `park/ding/`, Bildgröße wie im Spiel: neun Fundstücke für die Sockel (Name gleich Zone, ersetzt `stueckBild`), `hoehle` und `hoehle2` (`sgHoehle` v 0 und 1), `ohr` (`sgOhr`), `ansitz` (`sgAnsitz`), `kahn` (`sgKahn`). Diese Extras sind **nicht** in den Kartenbildern.
+- **Weiter live zeichnen:** Korn im Kornmeer (die vorhandenen Büschel passen gut auf den neuen Acker), Fährten im Schnee, Wasser, Schatten und Leuchten im Riff, Ringe im Sand, Gluten, Köder auf den Stellen, Figuren und Wesen.
+- **Neu malen:** Werkzeug aus `asche/` mit `ORT=<Pfad>/park` (`vorbereiten.py`, `fertig.py`), dann `park/platz.py LEER` für den Wartplatz und `park/ding.py` für die Einzelstücke. Der zweite Durchgang (`zwei.py`) war hier schlechter und wird nicht benutzt.
+

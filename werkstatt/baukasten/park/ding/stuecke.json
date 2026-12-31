@@ -1,0 +1,164 @@
+{
+ "arten": {
+  "d": {
+   "vor": "Redraw exactly this one object as a beautiful, highly detailed hand painted pixel art game object: crisp thin dark outline, rich textures, plastic soft shading. Same shape, same view, same proportions, same colours. It shows ",
+   "nach": ". Plain flat solid bright magenta background, no ground, no shadow, no text, no letters."
+  }
+ },
+ "stuecke": {
+  "schonung": {
+   "art": "d",
+   "vorlage": [
+    "schonung"
+   ],
+   "malen": [
+    832,
+    832
+   ],
+   "text": "a round ring woven from bamboo with a few green leaves"
+  },
+  "stillwasser": {
+   "art": "d",
+   "vorlage": [
+    "stillwasser"
+   ],
+   "malen": [
+    832,
+    832
+   ],
+   "text": "a small glass jar of dark green pond water with a cork lid and a tiny water lily"
+  },
+  "mooshang": {
+   "art": "d",
+   "vorlage": [
+    "mooshang"
+   ],
+   "malen": [
+    832,
+    832
+   ],
+   "text": "a round cushion of bright green moss with tiny stalks"
+  },
+  "pk_heide": {
+   "art": "d",
+   "vorlage": [
+    "pk_heide"
+   ],
+   "malen": [
+    832,
+    832
+   ],
+   "text": "a bundle of golden wheat ears tied with a red ribbon"
+  },
+  "pk_schnee": {
+   "art": "d",
+   "vorlage": [
+    "pk_schnee"
+   ],
+   "malen": [
+    832,
+    832
+   ],
+   "text": "a red mug heaped with white snow"
+  },
+  "pk_kristall": {
+   "art": "d",
+   "vorlage": [
+    "pk_kristall"
+   ],
+   "malen": [
+    832,
+    832
+   ],
+   "text": "a small pile of sparkling violet crystal dust"
+  },
+  "pk_lagune": {
+   "art": "d",
+   "vorlage": [
+    "pk_lagune"
+   ],
+   "malen": [
+    832,
+    832
+   ],
+   "text": "a pink and white scallop sea shell"
+  },
+  "pk_wueste": {
+   "art": "d",
+   "vorlage": [
+    "pk_wueste"
+   ],
+   "malen": [
+    832,
+    832
+   ],
+   "text": "a small sand castle cone of orange sand with a tiny blue flag"
+  },
+  "pk_vulkan": {
+   "art": "d",
+   "vorlage": [
+    "pk_vulkan"
+   ],
+   "malen": [
+    832,
+    832
+   ],
+   "text": "a dark stone bowl of grey ash with small glowing orange embers"
+  },
+  "hoehle": {
+   "art": "d",
+   "vorlage": [
+    "hoehle"
+   ],
+   "malen": [
+    832,
+    832
+   ],
+   "text": "a round hill of layered grey slate rock covered with bright green moss, a dark round cave entrance at the bottom centre, small glowing teal mushrooms and ferns beside it"
+  },
+  "hoehle2": {
+   "art": "d",
+   "vorlage": [
+    "hoehle2"
+   ],
+   "malen": [
+    832,
+    832
+   ],
+   "text": "a round hill of layered grey slate rock covered with bright green moss, a dark round cave entrance at the bottom centre, small glowing teal mushrooms and ferns beside it"
+  },
+  "ohr": {
+   "art": "d",
+   "vorlage": [
+    "ohr"
+   ],
+   "malen": [
+    832,
+    832
+   ],
+   "text": "a wide mossy hill of layered grey slate rock. In the middle a big funnel of smooth pale beige stone, shaped like the wide open bell of a trumpet or a morning glory flower, with soft folds that wind like a snail shell down into a round dark hole, green leaves hang over its upper rim, one tiny golden ring at its lower rim, ferns at the bottom. It is not an eye"
+  },
+  "ansitz": {
+   "art": "d",
+   "vorlage": [
+    "ansitz"
+   ],
+   "malen": [
+    832,
+    832
+   ],
+   "text": "a wooden bird watching hut on two posts with a thick straw roof, two dark window openings in the plank wall, a small lantern"
+  },
+  "kahn": {
+   "art": "d",
+   "vorlage": [
+    "kahn"
+   ],
+   "malen": [
+    832,
+    832
+   ],
+   "text": "a small old wooden rowing boat seen from the side with a little cushion and reeds inside"
+  }
+ }
+}
