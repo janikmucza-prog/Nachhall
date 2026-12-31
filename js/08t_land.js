@@ -29,7 +29,8 @@ LANDBILD.melde = (name, daten) => {
   for (const id in L.sicht) FREIE_SICHT[id] = (FREIE_SICHT[id] || []).concat(L.sicht[id].split(' ').map(p => p.split(',').map(Number)));
   for (const id of daten.karten) { const k = KARTEN[id]; if (k && (!k.innen || L.eigen) && !k.sg && !k.meerKarte && k.region !== 'Unterblau') LANDBILD.vonKarte[id] = L; }
 };
-const landVon = LANDBILD.von = (k) => (k && KARTEN[k.id] === k && LANDBILD.vonKarte[k.id]) || null;
+// k.wieKarte: ein Probestück, das nicht in KARTEN steht, aber aussehen soll wie diese Karte (die treibende Wiese)
+const landVon = LANDBILD.von = (k) => (k && LANDBILD.vonKarte[k.wieKarte || (KARTEN[k.id] === k ? k.id : '')]) || null;
 const gemalt = (k) => { const L = landVon(k); return L && k.gemalt ? L : null; };
 
 // ---------- Laden ----------
@@ -86,7 +87,9 @@ let MALT = null;                                      // die Landschaft, für di
 // Länder mit eigener Baumzeichnung (LAND, BIO) nehmen ihr Bild nicht aus BAUM. Dort wird nur das Bild getauscht, Fußpunkt und Verschiebung für die freie Sicht bleiben
 // Wo eine Karte bis zum Rand aus Meer besteht, geht das Meer weiter: Dort ragt kein Wald von außen herein
 { const alt = amAusgang; amAusgang = function (k, x, y) { return alt(k, x, y) || ((x < 0 || y < 0 || x >= k.w || y >= k.h) && !!gemalt(k) && kachelAussen(k, x, y) === '~'); }; }
-{ const alt = baumDing; baumDing = function (x, y, tiefe) { const o = alt(x, y, tiefe); if (!MALT || !o || !o.b) return o; const b = BAUM[Math.min(2, tiefe)][baumNr(x, y)]; return o.b === b ? o : Object.assign({}, o, { b, x: o.x + ((o.b.width - b.width) >> 1), t: o.t + o.b.height - b.height }); }; }
+{ const alt = baumDing; baumDing = function (x, y, tiefe) {
+  if (!MALT) return alt(x, y, tiefe); const vor = [MOOR, BIOJETZT]; MOOR = false; BIOJETZT = null; let o; try { o = alt(x, y, tiefe); } finally { [MOOR, BIOJETZT] = vor; } if (!o || !o.b) return o;      // Küste und Moor setzen sonst eigene Bäume ein, und die freie Sicht rechnet mit deren Größe
+  const b = BAUM[Math.min(2, tiefe)][baumNr(x, y)]; return o.b === b ? o : Object.assign({}, o, { b, x: o.x + ((o.b.width - b.width) >> 1), t: o.t + o.b.height - b.height }); }; }
 
 // ---------- Busch, kleine Dinge, hohes Gras, Riesenwurzel ----------
 const eins = (L, liste, x, y, s) => L.bild[liste[Math.floor(streuZahl(x, y, s) * liste.length)]];
@@ -144,7 +147,14 @@ function einrichten(k, L, t, haeuser) {
     if (o.b.licht && o.b.licht.length) o.licht = h ? [] : o.b.licht.map(l => [o.x + l[0], o.t + l[1], 1]);
   }
   if (!k.z.some(r => r.includes('C'))) { bewuchs(k, L, t, haeuser); streuen(k, L, t); }
-  unterholz(k, L, t);
+  unterholz(k, L, t); aufgestellt(k, L, t);
+}
+// Einzelne Dinge an festen Stellen (L.stellen): [Bild, Mitte x, Fuß y in Punkten, 'g' gespiegelt, 'f' flach auf dem Wasser]
+function aufgestellt(k, L, t) {
+  for (const [name, x, y, wie = ''] of (L.stellen || {})[k.id] || []) {
+    const b = wie.includes('g') ? stoff('landspiegel' + L.name + name, () => { const q = L.bild[name], [c, X] = neu(q.width, q.height); X.translate(q.width, 0); X.scale(-1, 1); X.drawImage(q, 0, 0); return c; }) : L.bild[name];
+    t.dinge.push({ extra: true, x: x - (b.width >> 1), y: wie.includes('f') ? -999 : y - 2, t: y - b.height, b });
+  }
 }
 // Nur die Krone eines kleinen Baums, unten rund abgeschnitten
 const wipfel = (L, art) => stoff('landwipfel' + L.name + art, () => { const b = L.bild[art + '_k'], h = Math.round(b.height * 0.62), [c, X] = neu(b.width, h); X.drawImage(b, 0, 0); X.globalCompositeOperation = 'destination-in'; X.beginPath(); X.ellipse(b.width / 2, h * 0.42, b.width * 0.52, h * 0.58, 0, 0, 7); X.fill(); return c; });

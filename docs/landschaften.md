@@ -1,6 +1,6 @@
 # Gemalte Landschaften
 
-Eine gemalte Landschaft tauscht nur das Aussehen: Bäume, Boden, Häuser, kleine Dinge, hohes Gras, Kampfplatz. Raster, Wege, Türen, Figuren, Funde und Geschichte bleiben, wie sie sind. So gemalt sind Grünwirr, die Startwelt als Dschungel, und die Splitterküste. Karten, die als ein einziges fertiges Bild gemalt sind (Stufenland, Leisenarchiv), stehen in `docs/bildkarten.md`.
+Eine gemalte Landschaft tauscht nur das Aussehen: Bäume, Boden, Häuser, kleine Dinge, hohes Gras, Kampfplatz. Raster, Wege, Türen, Figuren, Funde und Geschichte bleiben, wie sie sind. So gemalt sind Grünwirr, die Startwelt als Dschungel, die Splitterküste und das Nebelmoor. Karten, die als ein einziges fertiges Bild gemalt sind (Stufenland, Leisenarchiv), stehen in `docs/bildkarten.md`.
 
 | Datei | Inhalt |
 |---|---|
@@ -45,6 +45,8 @@ In `index.html` stehen die drei Sorten in dieser Reihenfolge als letzte vor `09_
 | `wasser` | eigene Wasserfarben, fünf Töne von tief bis Schaum. Fehlt das Feld, gilt das Wasser von Grünwirr |
 | `schatten` | wie viel Rot, Grün und Blau der Schatten unter Bäumen wegnimmt. Auf Sand weich und warm, auf Gras kräftig und kühl |
 | `kampf` | Farben für Luft und Licht auf dem Kampfplatz, Namen siehe `LANDBILD.kampf` in `js/08t_land_boden.js` |
+| `steg` | je Karte: Zeichen, die auf Stegen stehen. Darunter laufen die Bretter weiter, und die Häuser der Karte stehen auf Pfählen im Wasser |
+| `stellen` | je Karte: einzelne Dinge an festen Stellen, `[Bild, Mitte x, Fuß y, 'g' gespiegelt, 'f' flach auf dem Wasser]` in Punkten |
 | `sicht` | Felder, vor denen die Bäume niedriger wachsen, wie `FREIE_SICHT` in `js/08n_sicht.js` |
 
 ## Regeln
@@ -67,5 +69,6 @@ Eine Karte baut in 0,02 bis 0,4 Sekunden (Grenze 1,2), ein Bild in iPad-Größe 
 - Prüfungen, die gleich nach dem Laden Karten ansehen, rufen vorher `LANDBILD.bereit()`.
 - Karten mit Wasserfall, Schluchten oder eigenem Boden (`SEITENWEG`) malen ihren Teil in den fertigen Boden. Nach dem Einbau dort zuerst hinsehen.
 - Küste und Moor färben fertige Bilder nachträglich um und tauschen Häuser aus. Alles aus einem Bogen steht in `FERTIG` (`js/08t_land.js`) und behält seine Farben. Selbst gebaute Leinwände, die an `kartenTeile` gehen, mit `LANDBILD.fertig(c)` anmelden.
+- Probestücke außerhalb von `KARTEN` (die treibende Wiese in `js/08k_wege_wald_stufen.js`) nennen mit `wieKarte` die Karte, nach der sie aussehen sollen.
 - Reicht Meer bis an den Kartenrand, wächst draußen kein Wald, das Meer geht weiter.
 - Länder mit eigenen Bäumen (`LAND`, `BIO`) bekommen nur das Bild getauscht. Ob Randstreifen und Wetter dazu passen, zeigt erst das Bild.

@@ -30,7 +30,7 @@ LANDBILD.melde('kueste', {
     kritzklippe: { haus_ilva: 'haus_ilva' },
   },
 
-  sicht: { klippenweg: '17,3,40', gezeiten: '20,25' },             // hier wachsen die Bäume davor niedriger oder rücken zur Seite
+  sicht: { klippenweg: '17,3,40 4,20', gezeiten: '20,25' },             // hier wachsen die Bäume davor niedriger oder rücken zur Seite
 
   // BOGEN ANFANG (schreibt tools/landbogen.py, nicht von Hand ändern)
   stand: '2d143fbc',

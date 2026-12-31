@@ -15,7 +15,8 @@ const { neu, lesen, zahl } = LANDBILD, WIESE = 1, WEG = 2, WASSER = 3, PLATZ = 4
 const imFeld = (k, x, y) => (k.z[y] || [])[x];
 const glatt = (t) => t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t);
 // Unter einem Brief geht der Weg weiter
-const feldLeser = (k) => { const unter = {}; for (const b of k.briefe || []) if (imFeld(k, b.x, b.y) === 'E' && '=:B'.includes(b.unter)) unter[b.x + ',' + b.y] = b.unter; return (x, y) => unter[x + ',' + y] || kachelAussen(k, x, y); };
+// Dasselbe gilt für alles, was auf einem Steg steht (L.steg): Darunter laufen die Bretter weiter, und die Häuser dort stehen auf Pfählen im Wasser
+const feldLeser = (k, L) => { const unter = {}, darauf = L && (L.steg || {})[k.id]; if (darauf) k.z.forEach((r, y) => { for (let x = 0; x < k.w; x++) if (darauf.includes(r[x])) unter[x + ',' + y] = 'B'; else if ('RWZHD'.includes(r[x])) unter[x + ',' + y] = '~'; }); for (const b of k.briefe || []) if (imFeld(k, b.x, b.y) === 'E' && '=:B'.includes(b.unter)) unter[b.x + ',' + b.y] = b.unter; return (x, y) => unter[x + ',' + y] || kachelAussen(k, x, y); };
 
 // ---------- 1. Grundriss ----------
 function grundriss(k, at) {
@@ -137,11 +138,11 @@ function absaetze(X, k, L) {
 function hohesGras(X, k, L) {
   const b = L.bild[L.hoch]; for (let y = 0; y < k.h; y++) for (const [a, unten, s] of [[0, 14, 1], [15, 23, 2], [3, 33, 3]]) for (let x = 0; x < k.w; x++) if (k.z[y][x] === ',') { const z = zahl(x, y, s + 80); if (z < 0.93) stempel(X, b, x * K2 + a + 9 + Math.floor(z * 9), y * K2 + unten + 4, z > 0.46); }
 }
-// Stege: Die Bretter liegen quer zur Laufrichtung. Rand, Stirnseite und Pfosten, wo es darunter hinabgeht
+// Stege: Die Bretter liegen quer zur Laufrichtung, auf breiten Plätzen (ab drei mal drei Feldern) alle gleich. Rand, Stirnseite und Pfosten, wo es darunter hinabgeht
 const quer = (L) => { const K = L.kachel[L.planken]; if (!K.quer) { const [c, X] = neu(K.h, K.w); X.translate(K.h, 0); X.rotate(Math.PI / 2); X.drawImage(K.c, 0, 0); K.quer = c; } return K.quer; };
 function stege(X, k, L, istSteg, tief) {
-  const K = L.kachel[L.planken], an = (x, y) => x >= 0 && y >= 0 && x < k.w && y < k.h && istSteg(k.z[y][x], x, y), lauf = (x, y, a, b) => { let n = 1; for (const s of [1, -1]) for (let i = 1; an(x + a * i * s, y + b * i * s); i++) n++; return n; }, R = (x, y, w, h, f) => { X.fillStyle = f; X.fillRect(x, y, w, h); };
-  for (let y = 0; y < k.h; y++) for (let x = 0; x < k.w; x++) if (an(x, y)) { const ox = x * K2, oy = y * K2; if (!tief && lauf(x, y, 1, 0) > lauf(x, y, 0, 1)) X.drawImage(quer(L), ox % K.h, oy % K.w, K2, K2, ox, oy, K2, K2); else X.drawImage(K.c, ox % K.w, oy % K.h, K2, K2, ox, oy, K2, K2); }
+  const K = L.kachel[L.planken], an = (x, y) => x >= 0 && y >= 0 && x < k.w && y < k.h && istSteg(k.z[y][x], x, y), lauf = (x, y, a, b) => { let n = 1; for (const s of [1, -1]) for (let i = 1; an(x + a * i * s, y + b * i * s); i++) n++; return n; }, platz = (x, y) => { for (let j = -2; j < 1; j++) for (let i = -2; i < 1; i++) { let voll = true; for (let b = 0; b < 3 && voll; b++) for (let a = 0; a < 3 && voll; a++) voll = an(x + i + a, y + j + b); if (voll) return true; } return false; }, R = (x, y, w, h, f) => { X.fillStyle = f; X.fillRect(x, y, w, h); };
+  for (let y = 0; y < k.h; y++) for (let x = 0; x < k.w; x++) if (an(x, y)) { const ox = x * K2, oy = y * K2; if (!tief && !platz(x, y) && lauf(x, y, 1, 0) > lauf(x, y, 0, 1)) X.drawImage(quer(L), ox % K.h, oy % K.w, K2, K2, ox, oy, K2, K2); else X.drawImage(K.c, ox % K.w, oy % K.h, K2, K2, ox, oy, K2, K2); }
   for (let y = 0; y < k.h; y++) for (let x = 0; x < k.w; x++) if (an(x, y)) {
     const ox = x * K2, oy = y * K2, leer = (a, b) => !an(a, b) && '~#C'.includes(imFeld(k, a, b) || '#');
     if (leer(x, y - 1)) { R(ox, oy, K2, 1, '#3a241a'); R(ox, oy + 1, K2, 3, '#96704c'); R(ox, oy + 4, K2, 2, 'rgba(40,20,10,0.35)'); } if (leer(x - 1, y)) { R(ox, oy, 1, K2, '#3a241a'); R(ox + 1, oy, 3, K2, '#96704c'); R(ox + 4, oy, 1, K2, 'rgba(40,20,10,0.35)'); } if (leer(x + 1, y)) { R(ox + 31, oy, 1, K2, '#2a1810'); R(ox + 28, oy, 3, K2, '#7c5a3c'); }
@@ -164,8 +165,8 @@ LANDBILD.boden = (k, L, haeuser) => {
   if (L.kronen.includes(k.id)) return kronenBoden(k, L, haeuser);
   const kaesten = hausKaesten(k); k.ohneBaum = new Set();      // wie in bodenBild: Wo ein Baum einem Haus weicht, wächst Wiese
   if (kaesten.length) for (let y = 0; y < k.h; y++) for (let x = 0; x < k.w; x++) if (k.z[y][x] === '#') { let t = 0; while (t < 2 && (y - 1 - t < 0 || k.z[y - 1 - t][x] === '#')) t++; if (baumTrifftHaus(x, y, t, kaesten)) k.ohneBaum.add(y * k.w + x); }
-  const G = grundriss(k, feldLeser(k)); trampeln(G, haeuser); const bilder = bodenFarben(G, L), [auf, X] = neu(G.B, G.H);
-  hausSchatten(X, haeuser, G.B, G.H); bewachsen(X, k, L, G); blumen(X, k, L); absaetze(X, k, L); stege(X, k, L, (f) => f === 'B', false); hohesGras(X, k, L);
+  const at = feldLeser(k, L), G = grundriss(k, at); trampeln(G, haeuser); const bilder = bodenFarben(G, L), [auf, X] = neu(G.B, G.H);
+  hausSchatten(X, haeuser, G.B, G.H); bewachsen(X, k, L, G); blumen(X, k, L); absaetze(X, k, L); stege(X, k, L, (f, x, y) => at(x, y) === 'B', false); hohesGras(X, k, L);
   for (const c of bilder) c.getContext('2d').drawImage(auf, 0, 0); return bilder;
 };
 
