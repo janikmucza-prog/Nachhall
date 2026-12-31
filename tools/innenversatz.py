@@ -42,7 +42,7 @@ def ebene(M):
 
 def messen(name, alt):
     bogen = np.asarray(Image.open(io.BytesIO(base64.b64decode(alt['bild'].split(',')[1]))).convert('RGBA')).astype(float); neu = np.asarray(Image.open(QUELLE / (name + '.png')).convert('RGB')).astype(float)
-    P = WEIT + 4; E = np.pad(kanten(neu), P, mode='edge'); aus, erst = [], []; D = []
+    P = WEIT + 4; E = np.pad(kanten(neu), P, mode='edge'); aus, erst, fest, D = [], [], [], []
     for x, t, w, h, oy in alt['liste']:
         rx, rt = round(x), round(t); b = bogen[oy:oy + h, :w]; m = b[..., 3] > 150; x0, y0, x1, y1 = max(0, rx), max(0, rt), min(neu.shape[1], rx + w), min(neu.shape[0], rt + h)
         if m.sum() < 80 or x1 - x0 < 8 or y1 - y0 < 8: continue
@@ -59,7 +59,15 @@ def messen(name, alt):
     for d in D:
         nahe = plan and plan(d[0], d[1]); _, dx, dy = suche(d, nahe); g = guete(d, dx, dy); sicher = g > 0.3 and g - guete(d, 0, 0) > 0.1
         if not sicher and nahe is not None: dx, dy = map(round, nahe)      # nichts zu erkennen: wie die anderen
-        if (sicher or nahe is not None) and max(abs(dx), abs(dy)) > 1: aus.append('%d,%d:%d,%d' % (d[0], d[1], dx, dy))
+        gilt = sicher or nahe is not None; fest.append([d, dx if gilt else 0, dy if gilt else 0, gilt])
+    for i, (d, dx, dy, gilt) in enumerate(fest):      # ein Möbel, das ganz anders verrutscht ist als seine Nachbarn, ist meist eine Verwechslung: Passt es bei ihnen fast so gut, gilt ihr Platz
+        N = sorted((f for f in fest if f[0] is not d), key=lambda f: (f[0][0] - d[0]) ** 2 + (f[0][1] - d[1]) ** 2)[:5]
+        if gilt and len(N) > 2:
+            mx, my = (int(np.median([f[k] for f in N])) for k in (1, 2))
+            if max(abs(dx - mx), abs(dy - my)) >= 8:
+                g, a, b = max((guete(d, x, y), x, y) for x in range(mx - 4, mx + 5) for y in range(my - 4, my + 5) if max(abs(x), abs(y)) <= WEIT)
+                if g > 0.6 * guete(d, dx, dy) or max(abs(dx), abs(dy)) >= WEIT: dx, dy = a, b
+        if gilt and max(abs(dx), abs(dy)) > 1: aus.append('%d,%d:%d,%d' % (d[0], d[1], dx, dy))
     return ' '.join(dict.fromkeys(aus)), len(alt['liste'])
 
 
