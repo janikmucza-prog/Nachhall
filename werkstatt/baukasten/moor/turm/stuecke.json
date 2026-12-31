@@ -21,6 +21,13 @@
    ],
    "vor": "Redraw this old swamp bell tower in exactly the same art style, same green willow curtain on top, same thick twisted roots, same grey blue stone, same dark open arched doorway with flat stone doorstep in the middle at the bottom. ",
    "nach": " Exact straight front view. Background plain pure flat bright magenta everywhere, also in every gap between roots and wall. No ground, no water, no shadow, no people, no text."
+  },
+  "schule": {
+   "vorlage": [
+    "turmneu"
+   ],
+   "vor": "The picture only shows the art style and the materials of a video game: detailed pixel art, thin dark outline, mossy blue grey stone, twisted roots, green willow leaves. Do not copy the tower. In this art style draw its neighbour, one completely different building with its own shape: ",
+   "nach": " It is a small old village school in a flooded swamp, half sunken, wide and low, clearly wider than tall, soft crooked rounded shapes, no straight box. Exactly one arched wooden door in the middle at the bottom, completely free and clearly visible, with a flat stone doorstep. Several windows with warm yellow light. No bell. Exact straight front view, no perspective. The lower edge is one straight horizontal line. Only this one building with a margin, plain pure flat bright magenta background, no water, no ground, no shadow, no people, no face, no text, no letters."
   }
  },
  "stuecke": {
@@ -95,6 +102,38 @@
     1024
    ],
    "text": "Change: the tower is wider and leans a little to the left, half a storey sunk, with one single big open belfry window with one large golden brass bell, only one bell in the whole picture, two small round windows with warm yellow light left and right of the doorway, roots tightly on the wall without gaps, big moss cushions."
+  },
+  "s_boot": {
+   "art": "schule",
+   "malen": [
+    1024,
+    832
+   ],
+   "text": "the roof is one huge old wooden ship hull turned upside down, dark tarred planks with moss and small ferns, keel on top, standing on a low wall of mossy blue grey field stones, round porthole windows, thick roots holding the hull at both ends."
+  },
+  "s_stumpf": {
+   "art": "schule",
+   "malen": [
+    1024,
+    832
+   ],
+   "text": "the house is one giant hollow tree stump, very wide, thick bark and spreading roots, a drooping mossy slate blue shingle roof like a crooked hat, small crooked windows, little branches with green leaves, a tiny chimney."
+  },
+  "s_moos": {
+   "art": "schule",
+   "malen": [
+    1024,
+    832
+   ],
+   "text": "a long crooked stone cottage under one enormous thick green moss roof that hangs down deep on both sides like a sleepy blanket, with wild flowers and ferns growing on it, two rounded dormer windows, blue grey field stones, willow roots around the corners."
+  },
+  "s_kuppel": {
+   "art": "schule",
+   "malen": [
+    1024,
+    832
+   ],
+   "text": "three round stone domes grown together, the middle one bigger, covered with slate blue scales and moss, each with a big round school window, ivy, thick twisted roots between them, a small green willow growing out of the left dome."
   }
  }
 }
