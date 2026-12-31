@@ -1,4 +1,5 @@
 'use strict';
+let SANDUHRTURM = null;                              // glas(nr): das Glas des Turms zur Stunde im Spiel, auch für die gemalte Stadt (js/08t_land_bildkarte.js)
 // ===================================================================
 // NACHHALL  -  Bauformen, Boden und Stadtmoebel: Flimmersand und Tausendtor
 // Alles ist aus weichen Lehmkoerpern gebaut: eine Abstandsformel gibt den Umriss, ihr Gefaelle das Licht. Kein Raster, kein Lineal.
@@ -798,6 +799,7 @@
       setz(b, x, y, c); b.d[(y * b.w + x) * 4 + 3] = Math.round(al * 255); } }
     const c = document.createElement('canvas'); c.width = b.w; c.height = b.h; c.getContext('2d').putImageData(new ImageData(b.d, b.w, b.h), 0, 0); return c;
   });
+  SANDUHRTURM = { glas: (nr) => sanduhrGlas(Math.floor(7 + (SP.zeit % 2400) / 100) % 12, (nr >> 3) & 3) };
   function* sanduhrStueck() {
     const b = flaeche(TB, TH), m = TB / 2, u = TH - 3, P = CREME, KO = leise(KORALL, 0.1), band = (y, hw, n, r, q) => { for (let i = 0; i < n; i++) { const a = PI * (0.03 + i / (n - 1) * 0.94), x = m + Math.cos(a) * hw; linse(b, x, y + Math.sin(a) * q, r, r * 1.1, [TUERK, SAFRAN, KORALL, KALK][i % 4], { v: 0.36 }); } };
     // Sockel: zwei runde Stufen, darin ein bewohnter Kranz mit Boegen

@@ -1,6 +1,6 @@
 # Bildkarten
 
-Eine Bildkarte ist eine Karte, die als ein fertiges Bild gemalt ist: die elf Karten des Stufenlands, das Leisenarchiv, die zwölf Karten des Tieflichts und die neun der Goldheide. Wie bei jeder gemalten Landschaft (`docs/landschaften.md`) ändert sich nur das Aussehen. Raster, Türen, Figuren, Funde und Aufgaben bleiben. Fehlt ein Bild, gilt die alte Zeichnung.
+Eine Bildkarte ist eine Karte, die als ein fertiges Bild gemalt ist: die elf Karten des Stufenlands, das Leisenarchiv, die zwölf Karten des Tieflichts die neun der Goldheide, die zwölf des Frostkamms und die zwölf der Flimmersande. Wie bei jeder gemalten Landschaft (`docs/landschaften.md`) ändert sich nur das Aussehen. Raster, Türen, Figuren, Funde und Aufgaben bleiben. Fehlt ein Bild, gilt die alte Zeichnung.
 
 | Datei | Inhalt |
 |---|---|
@@ -34,6 +34,8 @@ Orte sind Felder mit Nachkommastellen: x ist die Mitte des Teils, y seine Unterk
 | `vorlage` | überschreibt Felder der Vorlage aus der Werkstatt |
 | `staende.vorlagen` | je Schalterstand eine Vorlage (Drehscheibe). Gespeichert werden nur die Felder, die anders aussehen |
 | `hoch` | Name des Teils, das als hohes Gras vor der Figur steht (Goldheide: `p_gerste\|halme`, `p_mohn\|halme`) |
+| `vorrat` | Bilder, die eine ältere Datei selbst setzt, weil sie vom Spielstand abhängen: `{"schaedel": {"bild": "k_schaedel", "f": 0.8}}`, statt `f` auch `passt: [Breite, Höhe]`. Im Spiel holt `BILDKARTE.vorrat(k, name)` das Bild, ohne gemalte Karte kommt `null` |
+| `masken` | Flächen, die das Spiel kennen muss, als Schablone in Viertelgröße: `["GLAS"]` für die Spiegelscherben der Glaswüste |
 | `guete` | Güte des Bilds, sonst 82 |
 
 ## Angaben für Bewegliches
@@ -48,7 +50,7 @@ Orte sind Felder mit Nachkommastellen: x ist die Mitte des Teils, y seine Unterk
 Felder darin: `f` Größe, `spiegel`, `schatten` (0 oder 1), `dx` und `dy` Verschiebung in Punkten, `wenn` Bedingung, `regt` Bewegung.
 
 - **Bedingung:** `lach1` Merker gesetzt, `!griff` nicht gesetzt, `q_horn=2` Merker hat diesen Wert, `@spiegel` Frage aus `BILDKARTE.frage`. Mit `&` verbunden müssen alle gelten.
-- **Bewegung:** `schaf`, `schnur`, `fahnen`, `pendel`, `boot`, `drachen`, `wetterhahn`, `picken`, `windmuehle`, `radlinks`, `radrechts`, `brunnen`, `uhrturm`. Eine neue kommt in `BILDKARTE.regt`.
+- **Bewegung:** `schaf`, `schnur`, `fahnen`, `pendel`, `boot`, `drachen`, `wetterhahn`, `picken`, `windmuehle`, `radlinks`, `radrechts`, `brunnen`, `springbrunnen`, `uhrturm`, `sanduhr`. Eine neue kommt in `BILDKARTE.regt`.
 
 Was nicht in Angaben passt, steht im dritten Wert von `BILDKARTE.karte`: `bewege(k, t, nr)` setzt in jedem Bild Dinge an ihren Ort (die springenden Scheuchen), `boden(X, k)` malt in den fertigen Boden (Kreidestriche am Zungengrat), `innen: true` heißt, dass das Licht schon im Bild ist und weder Nacht noch Dunkelheit darüber kommt (Leisenarchiv).
 
@@ -62,7 +64,7 @@ Häuser und Sachen heißen dort `stadt/NUMMER` und `haus/NUMMER`, die Nummern st
 - **Was sich im Spiel ändert, darf nicht im Bild stecken.** Rollende Felsen, Spiegel, Lachgesichter, Griff und Kurbel sind einzelne Dinge.
 - **Was im Weg steht, sperrt.** Lieber ein Teil an den Rand rücken als ein Feld sperren.
 - **Beete, Sprungstellen und Aufgabenfelder bleiben frei.**
-- Fenster und Lampen stehen in der Tabelle `LICHT` im Werkzeug, nach Bildnamen.
+- Fenster und Lampen stehen in der Tabelle `LICHT` im Werkzeug, nach Bildnamen. Häuser der Orte stehen in der Angabe `licht`: Nummer und Liste aus x, y, halbe Breite, halbe Höhe, Art. Art 0 ist eine Scheibe, 1 eine Lampe in ihrer Farbe, 2 Feuer, 3 eine dunkle Öffnung ohne Glas.
 
 ## Zeiten
 
@@ -74,3 +76,5 @@ Im Frostkamm legen ältere Dateien Lebendiges auf die Karte: Lawine, Karren, Flu
 
 - `dazu(k, t)` hängt Dinge an, die vom Spielstand abhängen (im Frostkamm `FROSTDINGE` am Ende von `js/08i_frost.js`).
 - `finster(licht, k)` sagt, welche Fenster noch dunkel bleiben.
+
+In den Flimmersanden ist es genauso, dort heißt die Stelle `SANDDINGE` (Ende von `js/08i_sand.js`). Oasen, Schädel, Spiegelbilder, Treibgut, Sanduhren und Sandhaufen kommen aus dem `vorrat`, weil sie verschwinden, sich umdrehen oder rieseln. Der Strudel im Treibsand ist ein runder Ausschnitt des fertigen Bodens, der sich dreht. Das Glas der großen Sanduhr in Tausendtor malt `SANDUHRTURM` aus `js/08h_stil_sand.js`, weil es die Stunde zeigt.

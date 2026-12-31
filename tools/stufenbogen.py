@@ -26,6 +26,7 @@ LAENDER = {
     'stufen': 'terrassen gipfel nebeltreppe windgrat spiegelhof drehhof zwischenstufe wendelstein zungengrat gipfeldach wolkenbank archiv'.split(),
     'tief': 'tropfstein pilzgarten echogrotte unterfluss tanzhoehle kristallhalle kristallherz schwarzersee schneckenmoor stille zwillingsschacht wispersaal'.split(),
     'frost': 'schneepass lawinenhang eisspiegel tannengrund daunendorf hohenfrost gletschertor gletscher1 gletscher2 gletscher3 gletscher4 nordlicht'.split(),
+    'sand': 'duenenweg flimmerebene knochental glaswueste treibsand sternenoase siebenbrunn tausendtor sanduhr1 sanduhr2 sanduhr3 sanduhr4'.split(),
     'heide': 'lerchenweg mohnfelder windallee alterkanal scheuchenfeld ernteglueck nesthof strohweiler grosswinden'.split(),
 }
 LAND = {k: l for l, L in LAENDER.items() for k in L}
@@ -34,7 +35,7 @@ BREIT, LUFT, GUETE = 1024, 2, 82
 
 # ---------- Was für jede Karte gilt ----------
 # Flach: liegt am Boden, verdeckt nie eine Figur und darf auf begehbaren Feldern liegen
-FLACH = {'halme1', 'halme2', 'enzian', 'steine', 'hoch', 'd_verwehung', 'd_edelweiss', 'zunge', 'o_scheibe', 'o_treppe_frei', 'o_wolkenboot', 'a_papier', 'p_gras', 'p_gras2', 'p_klein', 'gruenwirr/halme1', 'gruenwirr/halme2', 'gruenwirr/halme3', 'k_gras|halme', 'k_blume|halme', 'p_gras|halme', 'p_gras2|halme', 'p_haufen|halme', 'h_bogen'}
+FLACH = {'halme1', 'halme2', 'enzian', 'steine', 'hoch', 'd_verwehung', 'd_edelweiss', 'zunge', 'o_scheibe', 'o_treppe_frei', 'o_wolkenboot', 'a_papier', 'p_gras', 'p_gras2', 'p_klein', 'gruenwirr/halme1', 'gruenwirr/halme2', 'gruenwirr/halme3', 'k_gras|halme', 'k_blume|halme', 'p_gras|halme', 'p_gras2|halme', 'p_haufen|halme', 'h_bogen', 'k_boden|halme', 'p_rot2|halme', 'p_knochgras2|halme', 'p_glasgras|halme', 'u_leiter', 'u_loch'}
 # Kleine Fassungen dieser Teile gelten auch als flach, bis zu dieser Höhe in Bildpunkten
 FLACH_BIS = {'p_fels': 30, 'p_farn': 30}
 # Diese Teile sind immer beweglich. Angaben einer Karte gehen vor
@@ -51,7 +52,7 @@ NAGELFEST = {'zaunseite', 'n_zaun', 'h_henna', 'h_muehle', 'h_schleuse', 'h_scho
 # Häuser und Sachen der Orte in der Goldheide heißen haus/NUMMER oder stadt/NUMMER. Sie stehen genau da, wo sie im Spiel schon immer standen, und bringen ihren Rang mit
 Ortsding = lambda n: n.split('/')[0] in ('haus', 'stadt')
 # Durch diese geht man hindurch
-TORBOGEN = {'t_tor'}
+TORBOGEN = {'t_tor', 'bogen'}
 # Auf diesen Karten rollt ein starkes Wesen die Felsen weg (felsStoss in js/08g_hallen.js). Sie sind darum einzelne Dinge
 ROLLT = {'gipfel', 'nebeltreppe', 'wendelstein'}
 # Streusteine, die karte.py auf die Wiese würfelt. Stehen sie auf einem begehbaren Feld, rücken sie von selbst an den nächsten Rand
@@ -240,7 +241,46 @@ class Frost(Entwurf):
         self.g = {'__file__': str(self.pfad), '__name__': 'karte', 'VORLAGE': vorlage, 'RASTER': raster, 'VORRAT': self.bogen_teilen(self.pfad.parent) if name == 'gletschertor' else {}}; self.lauf('vor'); self.g['BODEN'] = self.g['bi'].convert('RGBA')
 
 
-ART = {'stufen': Entwurf, 'tief': Tief, 'heide': Heide, 'frost': Frost}
+class Sand(Entwurf):
+    """Flimmersand. Draußen und die beiden Orte setzt karte.py zusammen, die vier Kammern sanduhr.py. Das Licht steht fest im Bild, in der Sternenoase ist es immer Nacht."""
+    stadt = staticmethod(lambda werk, name: json.loads((werk / 'baukasten/sand/stadt' / (name + '.json')).read_text(encoding='utf8')))
+
+    def vorlage(werk, name):
+        K = json.loads((werk / 'baukasten/sand/karten' / (name + '.json')).read_text(encoding='utf8')); K.setdefault('spuren', [])
+        if K.get('stadt'): K['pflanzen'] = [[n, X / 32, Y / 32] for n, X, Y in (q for q in Sand.stadt(werk, name) if isinstance(q[0], str))]
+        return K
+    vorlage = staticmethod(vorlage)
+
+    def __init__(self, werk, name, vorlage, raster):
+        # Was das Spiel selbst hinstellt, kommt nicht ins Bild: Oasen, Spiegelbilder, Schädel, Sandhaufen, Sanduhren und Funde
+        for q, weg in (('oasen', ''), ('spiegel', ''), ('gross', 'k_schaedel'), ('dinge', ('u_haufen', 'u_uhr', 'u_topf'))):
+            if q in vorlage: vorlage[q] = [e for e in vorlage[q] if isinstance(e[0], str) and not e[0].startswith(weg)] if weg else []
+        kammer = name.startswith('sanduhr'); self.pfad = werk / 'baukasten/sand' / ('sanduhr.py' if kammer else 'karte.py'); q = self.pfad.read_text(encoding='utf8')
+        tausch = [("K_=json.load(open(U+f'karten/{NAME}.json'))", 'K_=VORLAGE'), ('NAME=sys.argv[1]', 'NAME=%r' % name)]
+        if kammer: tausch += [("Z=P_['raster']", 'Z=RASTER'), ('for Y,b,X,T in D: yy', 'for Y,b,X,T,*_ in D: yy'), ('int(T+h_-q.height)))', 'int(T+h_-q.height),n))'),
+            ("j*32+31-b.height))\n        else:", "j*32+31-b.height,'u_pfosten'))\n        else:"), ('j*32+31-28+(k%2)))', "j*32+31-28+(k%2),'u_'+bk))"), ('j*32+18-b.height+14))', "j*32+18-b.height+14,'u_leiter'))"), ('j*32+34-b.height))', "j*32+34-b.height,'u_loch'))")]
+        else: tausch += [
+            ("json.load(open(U+f'karten/{NAME}.plan.json'))['raster']", 'RASTER'), ('LEUTE=[q[:2] for q in json.load(open(sys.argv[3]))] if len(sys.argv)>3 else []', "LEUTE=VORLAGE['leute']"), ("n if schatten and 'duene' not in n else 'halme'))", "n if schatten and 'duene' not in n else n+'|halme'))"),
+            ("STADT=[tuple(q) for q in json.load(open(U+f'stadt/{NAME}.json'))]", "ENGER={(q[0],round(q[1]*32),round(q[2]*32)):q[3] for q in K_.get('pflanzen',[]) if len(q)>3};STADT=[tuple(q) for q in json.load(open(U+f'stadt/{NAME}.json')) if not isinstance(q[0],str)]+[(q[0],round(q[1]*32),round(q[2]*32)) for q in K_['pflanzen']]"),
+            ("int(j*32+h_*32-q.height+6),'halme'))", "int(j*32+h_*32-q.height+6),'insel|halme'))"), ('.get(n,.8),spiegel=(X//32)%2)', '.get(n,.8)*ENGER.get((n,X,Y),1),spiegel=(X//32)%2)'), ("int(q[1]),int(q[2]),'haus'))", "int(q[1]),int(q[2]),'haus/'+str(q[0])))"), ("if n in('figur','haus')", "if n.split('/')[0] in('figur','haus')")]
+        for a, b in tausch:
+            if q.count(a) != 1: raise SystemExit(self.pfad.name + ' des Flimmersands hat sich geändert, diese Stelle fehlt: ' + a)
+            q = q.replace(a, b)
+        ort = [q.find(m) for m in ("sch=Image.new('L',(W,HH))", 'for i,j,look,dr in', *(('sa=np.array(sch.filter', 'for Y,b,X,T in sorted(D', 'a=np.array(bi)[...,:3].astype(float);rp=') if kammer else ('for Y,b,X,T,n in D:', 'for Y,b,X,T,n in sorted(D', '# ---------- Licht')), 'Image.fromarray(a.clip(0,255).astype(np.uint8)).save(')]
+        if -1 in ort or ort != sorted(ort): raise SystemExit(self.pfad.name + ' des Flimmersands hat sich geändert: ' + str(ort))
+        self.t = {'vor': q[:ort[0]], 'schatten': 'bi=BODEN.copy()\n' + q[ort[0]:ort[1]] + q[ort[2]:ort[3]] + 'bild_=bi\n', 'licht': 'bi=bild_\n' + q[ort[4]:ort[5]], 'lampen': ''}
+        self.g = {'__file__': str(self.pfad), '__name__': 'karte', 'VORLAGE': vorlage, 'RASTER': raster}; self.lauf('vor'); self.g['BODEN'] = self.g['bi'].convert('RGBA'); self.nacht = vorlage.get('nacht')
+
+    def licht(self):
+        f, self.zugabe = super().licht(); return f, self.zugabe
+
+    def wendel(self, feld, hart=False):
+        """Nachts mischt karte.py die Farben untereinander. Das geht nicht mit Faktor und Zugabe, darum kommt es hier nachträglich dazu."""
+        if not self.nacht or hart or feld.ndim < 3: return feld
+        n = np.array(self.nacht); a = (feld - self.zugabe) / n; return (a * .72 + a.mean(-1, keepdims=True) * .28) * n + self.zugabe
+
+
+ART = {'stufen': Entwurf, 'tief': Tief, 'heide': Heide, 'frost': Frost, 'sand': Sand}
 
 
 # ---------- Reihenfolge ----------
@@ -267,7 +307,8 @@ def sauber(a):
 def glas(farbe, maske, art):
     """Helles Bild einer Scheibe. farbe: H x B x 3, maske: Punkte, die dazugehören."""
     f = farbe.astype(float); hell = f @ np.array([.3, .55, .15]); aus = np.zeros(f.shape[:2] + (4,), np.uint8)
-    if art: m = maske & (f.max(-1) > (110 if art == 2 else 150)); aus[m, :3] = np.clip(f[m] * 1.12 + 8, 0, 255)
+    if art == 3: m = nd.binary_fill_holes(maske & (hell < 112)); licht = np.where(hell < 112, .86 + .14 * hell / 112, .5 + .3 * hell / 255) * np.linspace(.88, 1.04, len(f))[:, None]; aus[m, :3] = np.clip(np.array([255, 208, 112]) * licht[m][:, None], 0, 255)      # Öffnung ohne Glas: Drinnen brennt Licht, was davor steht, bleibt dunkler
+    elif art: m = maske & (f.max(-1) > (110 if art == 2 else 150)); aus[m, :3] = np.clip(f[m] * 1.12 + 8, 0, 255)
     else: m = maske & (hell > 112); aus[m, :3] = np.clip(np.array([255, 214, 122]) * (.5 + .55 * hell[m][:, None] / 255) + np.array([10, 14, 6]), 0, 255)
     aus[m, 3] = 255; return aus
 
@@ -424,6 +465,13 @@ def baue(name, werk, daten, probe, pruefen):
             b = E.bild(o['bild']); f = o.get('f', 1); b = b if f == 1 else b.resize((round(b.width * f), round(b.height * f)), Image.LANCZOS)
             extras[n].append(einzeln(b, int(ort[0] * 32 + 16 - b.width / 2), int(ort[1] * 32 + 32 - b.height), o['bild'], o))
 
+    # ---- Vorrat: Bilder, die das Spiel selbst an ihren Platz stellt (BILDKARTE.vorrat), und Masken aus dem Entwurf ----
+    for n, o in A.get('vorrat', {}).items():
+        b = E.bild(o.get('bild', n)); f = o.get('f', 1)
+        if o.get('passt'): f = min(o['passt'][0] / b.width, o['passt'][1] / b.height) * 1.04      # so groß, wie sanduhr.py es in seinen Rahmen setzt
+        bilder['v' + n] = sauber(b if f == 1 else b.resize((round(b.width * f), round(b.height * f)), Image.LANCZOS))
+    for n in A.get('masken', []): m = np.uint8(E.g[n][2::4, 2::4]) * 255; bilder['v' + n] = Image.fromarray(np.dstack([m, m, m, m]))
+
     # ---- Brücken nach Merker: die ganze Karte noch einmal rechnen und nur nehmen, was anders aussieht ----
     for merker, felder in A.get('wechsel', {}).items():
         r = [list(q) for q in z]
@@ -466,7 +514,7 @@ def baue(name, werk, daten, probe, pruefen):
     rauch = [[X + RAUCH[n][0], T + RAUCH[n][1]] for Y, b, X, T, n, _ in feste if n in RAUCH] + A.get('rauch', [])
 
     # ---- Hohes Gras, in dem die Figur steht ----
-    hoch, hx, ht = next(((b, X, T) for _, b, X, T, n, _ in feste if n in ('hoch', 'a_papier', 'p_gras', 'p_gras|halme', 'k_gras|halme', 'k_blume|halme', A.get('hoch'))), (None, 0, 0))
+    hoch, hx, ht = next(((b, X, T) for _, b, X, T, n, _ in feste if n in ('hoch', 'a_papier', 'p_gras', 'p_gras|halme', 'k_gras|halme', 'k_blume|halme', 'p_rot2|halme', 'p_knochgras2|halme', 'p_glasgras|halme', A.get('hoch'))), (None, 0, 0))
     if hoch is not None:
         t = Image.new('RGBA', (38, 38))
         for a, b in ((-9, -12), (8, -6), (-4, 2)): t.alpha_composite(hoch, (max(0, int(19 + a - hoch.width / 2)), max(0, 33 + b - hoch.height))) if 33 + b - hoch.height >= 0 and int(19 + a - hoch.width / 2) >= 0 else t.alpha_composite(hoch, (max(0, int(19 + a - hoch.width / 2)), 0), (max(0, -int(19 + a - hoch.width / 2)), max(0, hoch.height - 33 - b)))
@@ -503,7 +551,7 @@ def baue(name, werk, daten, probe, pruefen):
     p = io.BytesIO(); Image.fromarray(ganz).save(p, 'WEBP', quality=A.get('guete', GUETE), method=6); grund = p.getvalue()
     platz, bogen = packe(bilder); p = io.BytesIO(); bogen.save(p, 'WEBP', lossless=True, quality=100, method=6, exact=False); teile = p.getvalue()
     (ziel / (name + '.webp')).write_bytes(grund); (ziel / (name + '_teile.webp')).write_bytes(teile); f = fertig[::8, ::8].reshape(-1, 3).mean(0).astype(int)
-    V = {'stand': hashlib.sha1(grund + teile).hexdigest()[:8], 'farbe': '#%02x%02x%02x' % tuple(f), 'hoch': platz.get('hoch'), 'rauch': rauch, 'flicken': flicken,
+    V = {'stand': hashlib.sha1(grund + teile).hexdigest()[:8], 'farbe': '#%02x%02x%02x' % tuple(f), 'hoch': platz.get('hoch'), 'rauch': rauch, 'flicken': flicken, **({'vorrat': {n[1:]: platz[n] for n in ['v' + q for q in [*A.get('vorrat', {}), *A.get('masken', [])]]}} if 'vorrat' in A or 'masken' in A else {}),
          'extras': {n: [{**{q: v for q, v in d.items() if q not in 'bg'}, 'b': platz[d['b']], **({'g': platz[d['g']]} if 'g' in d else {})} if isinstance(d, dict) else d for d in L] for n, L in extras.items()},
          'stanzen': [platz[a] + [x, y, r] for a, x, y, r in B['stanzen']], 'licht': [platz[a] + [x, y, r, l] for a, x, y, r, l in B['licht']],
          'dinge': [{**{q: v for q, v in d.items() if q not in 'bg'}, 'b': platz[d['b']], **({'g': platz[d['g']]} if 'g' in d else {})} for d in B['dinge']]}

@@ -24,7 +24,7 @@ ABSICHT = {
     'atem 7,9': 'die Stufen sieht man, nur der Rand liegt davor', 'rueckgrat3 13,3': 'der Höhlenmund ist gemalt und offen', 'stille 14,19': 'das gemalte Tor ist selbst der Ausgang',
     'hg_haus_e 2,2': 'der Riese wird eigens gemalt und füllt das halbe Zimmer', 'hohenfrost 16,38': 'Fiene rennt ihre Runde durch das Tor und steht nur beim Betreten kurz darin',
     'sg_tor 4,3': 'hinter dem Tresen steht Schlich auf genau diesem Feld, wer drückt, spricht mit ihm. Der Tresen davor ist ganz zu sehen',
-    'knochental 7,5': 'liegt frei hinter dem Backenzahn, der Schädel darüber dunkelt es nur ab',
+    'knochental 7,5': 'liegt frei hinter dem Backenzahn, der Schädel darüber dunkelt es nur ab',  'knochental 12,4': 'Pauk steht in der Augenhöhle, der Schädel darüber ist durchsichtig und dunkelt nur ab',
     'grosswinden 12,16': 'gehört zu den Bienenkörben ein Feld darüber', 'grosswinden 15,16': 'gehört zu den Bienenkörben ein Feld darüber', 'grosswinden 29,33': 'gehört zum Krugstand, der bis zum Schirm frei steht', 'grosswinden 7,40': SELBST,
     'scheuchenfeld 17,16': 'Vogt, die Scheuche, bewacht die Tür und springt zur Seite, sobald alle Hähne zeigen',
     'tausendtor 23,6': 'das Haus sieht man, nur seine Tür liegt hinter dem Torbogen',

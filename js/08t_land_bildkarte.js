@@ -33,8 +33,12 @@ async function lade(L) {
   const id = L.karten[0], [grund, bogen] = await Promise.all([hole(L, id), hole(L, id + '_teile')]), aus = (d) => Object.assign({}, d, { b: stueck(bogen, d.b), g: d.g ? stueck(bogen, d.g) : null });
   L.grund = grund; L.bild = L.hochbild ? { hoch: stueck(bogen, L.hochbild) } : {};
   L.masken = L.stanzen.map(s => stueck(bogen, s)); L.scheiben = L.licht.map(s => ({ b: stueck(bogen, s), x: s[4], t: s[5], y: s[6], l: s[7] })); L.lose = L.dinge.map(aus); L.neuExtra = {};
+  L.lager = {}; for (const n in L.vorrat) L.lager[n] = stueck(bogen, L.vorrat[n]);
   for (const n in L.extras) L.neuExtra[n] = L.extras[n].map(d => typeof d === 'object' ? aus(d) : d);
 }
+
+// Ein Bild aus dem Vorrat der Karte k (Angabe vorrat). Ältere Dateien stellen damit ihre Dinge gemalt hin. null, solange die alte Zeichnung zu sehen ist
+BILDKARTE.vorrat = (k, n) => { const L = k.gemalt && LANDBILD.laender['bild_' + k.id]; return (L && L.lager && L.lager[n]) || null; };
 
 // ---------- Bedingungen ----------
 Object.assign(BILDKARTE.frage, {
@@ -82,6 +86,8 @@ const wasserrad = (ab, achse) => (X, b, x, y, nr) => {
   X.drawImage(b, achse, my - 5, 8, 10, x + (achse > mx ? mx : mx - r), y + my - 5, r, 10);
   X.save(); X.beginPath(); X.rect(x, y, b.width, tief); X.clip(); X.translate(x + mx, y + my); X.rotate(nr / 60 * (achse > mx ? 1 : -1)); X.drawImage(rad, -r, -r); X.restore(); X.drawImage(b, 0, tief, b.width, b.height - tief, x, y + tief, b.width, b.height - tief);
 };
+// Tropfen, die von einem Punkt nach beiden Seiten fallen
+const spritzer = (mx, my) => (X, b, x, y, nr) => { X.drawImage(b, x, y); X.fillStyle = 'rgba(214,246,255,0.9)'; for (let i = 0; i < 8; i++) { const p = (nr / 44 + i * 0.37) % 1, s = i & 1 ? 1 : -1; X.fillRect(Math.round(x + mx + s * (3 + p * (12 + i * 2))), Math.round(y + my - Math.sin(p * Math.PI) * 9 + p * 24), 2, 2); } };
 Object.assign(BILDKARTE.regt, {
   schaf(X, b, x, y, nr, saat) { const t = nr + saat * 7; X.drawImage(b, x + Math.round(Math.sin(t / 190) * 5), y + Math.round(Math.sin(t / 46) * 1.5)); },      // treibt auf der Wolke
   schnur(X, b, x, y, nr, saat) { streifen(X, b, x, y, 4, i => Math.sin(i / b.width * Math.PI) * Math.sin((nr + saat * 9) / 38) * 1.6); },      // an den Enden fest
@@ -94,7 +100,8 @@ Object.assign(BILDKARTE.regt, {
   picken(X, b, x, y, nr, saat) { const w = Math.ceil(b.width / 3); for (let i = 0; i < 3; i++) { const p = Math.sin((nr + saat * 13 + i * 71) / 23) > 0.72 && nr >> 3 & 1 ? 1 : 0, br = Math.min(w, b.width - i * w); X.drawImage(b, i * w, 0, br, b.height, x + i * w, y + p, br, b.height); } },      // drei Tiere nebeneinander, mal nickt das eine, mal das andere
   windmuehle(X, b, x, y, nr) { X.save(); X.translate(x + b.width / 2, y + b.height / 2); X.rotate(windWinkel(nr)); X.drawImage(b, -b.width / 2, -b.height / 2); X.restore(); },
   radlinks: wasserrad(278, 6), radrechts: wasserrad(190, 88),      // wohin die Achse zeigt
-  brunnen(X, b, x, y, nr) { X.drawImage(b, x, y); X.fillStyle = 'rgba(214,246,255,0.9)'; for (let i = 0; i < 8; i++) { const p = (nr / 44 + i * 0.37) % 1, s = i & 1 ? 1 : -1; X.fillRect(Math.round(x + 61 + s * (3 + p * (12 + i * 2))), Math.round(y + 66 - Math.sin(p * Math.PI) * 9 + p * 24), 2, 2); } },
+  brunnen: spritzer(61, 66), springbrunnen: spritzer(55, 34),
+  sanduhr(X, b, x, y, nr) { X.drawImage(SANDUHRTURM.glas(nr), x, y); },      // das große Glas in Tausendtor zeigt die Stunde im Spiel
   uhrturm(X, b, x, y) { X.drawImage(b, x, y); const alt = stadtBild('uhrturm', 0, STADT_DING.uhrturm.phase()); X.save(); X.beginPath(); X.arc(x + 62.5, y + 104, 18, 0, 7); X.clip(); X.drawImage(alt, x, y); X.restore(); },      // das Zifferblatt zeigt die Stunde im Spiel
   pendel(X, b, x, y, nr, saat) { const w = Math.sin((nr + saat * 5) / 30) * 2; for (let j = 0; j < b.height; j += 4) X.drawImage(b, 0, j, b.width, 4, x + Math.round(w * j / b.height), y + j, b.width, 4); },
 });
