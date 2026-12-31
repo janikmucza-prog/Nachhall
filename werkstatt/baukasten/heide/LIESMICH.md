@@ -14,3 +14,11 @@ Schalter in `karten/NAME.json`:
 * `stadt`: Strohweiler und Großwinden behalten ihre Häuser und Sachen (`stadt/`, aus dem laufenden Spiel geholt, Fassung 28). Neu sind Gras, Korn, Hecken, Bäume. In Großwinden bleiben auch Pflaster, Brücken und Ufer.
 
 Die Scheuchen (`v_*`) stehen an ihrem ersten Platz aus HEIDE_SCHEUCHEN, `v_vogt` vor der Mühlentür. Kein Bild trägt Schrift.
+
+## Haeuser neu gemalt (Fassung nach der Rueckmeldung des Besitzers)
+Der Besitzer fand, dass die Haeuser neben der neuen Landschaft gar nicht anders aussehen. Darum sind jetzt alle Haeuser und kleinen Dinge beider Orte neu gemalt.
+* `haeuser/ORT/ID.png` neue Bilder. Gleiche Bildgroesse, gleiche Lage, gleiche Nummern wie `stadt/ORT/ID.png`, sie koennen eins zu eins getauscht werden. Raster und Tueren aendern sich nicht.
+* `haeuser/stuecke.json` Beschreibungen, `haeuser/vorlage/` altes Haus auf rosa Grund als Vorlage, `haeuser/roh/` gemaltes Bild, `haeuser/wahl.json` Wahl je Teil.
+* `../haus_neu.py ORDNER [namen]` baut die Spielbilder: Zeichnung vom neuen Bild, Farbflaechen vom alten Haus.
+* `karte.py` nimmt zuerst `haeuser/`, sonst `stadt/`. Schatten, Boden und nicht neu gemalte Teile kommen weiter aus `stadt/`.
+* In Grosswinden dreht das Spiel die Fluegel (209) und die Raeder selbst, die neuen Bilder haben dieselbe Mitte. Das Schild 138 ist nicht neu gemalt, die Schatten 2 bis 42 bleiben.

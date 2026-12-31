@@ -1,0 +1,740 @@
+{
+"d_73": {
+"ort": "daunendorf",
+"id": "73",
+"z": 1,
+"schnee": 1
+},
+"d_75": {
+"ort": "daunendorf",
+"id": "75",
+"z": 1,
+"schnee": 1
+},
+"d_76": {
+"ort": "daunendorf",
+"id": "76",
+"z": 1,
+"schnee": 1
+},
+"d_79": {
+"ort": "daunendorf",
+"id": "79",
+"z": 1,
+"schnee": 1
+},
+"d_81": {
+"ort": "daunendorf",
+"id": "81",
+"z": 1,
+"schnee": 1,
+"schild": [
+77,
+86,
+107,
+110
+]
+},
+"d_85": {
+"ort": "daunendorf",
+"id": "85",
+"z": 1,
+"schnee": 1
+},
+"d_87": {
+"ort": "daunendorf",
+"id": "87",
+"z": 1,
+"schnee": 1
+},
+"d_91": {
+"ort": "daunendorf",
+"id": "91",
+"z": 1,
+"schnee": 1
+},
+"d_107": {
+"ort": "daunendorf",
+"id": "107",
+"z": 1,
+"schnee": 1
+},
+"d_108": {
+"ort": "daunendorf",
+"id": "108",
+"z": 1,
+"schnee": 1
+},
+"d_109": {
+"ort": "daunendorf",
+"id": "109",
+"z": 1,
+"schnee": 1
+},
+"d_110": {
+"ort": "daunendorf",
+"id": "110",
+"z": 1,
+"schnee": 1
+},
+"d_111": {
+"ort": "daunendorf",
+"id": "111",
+"z": 1,
+"schnee": 1
+},
+"d_112": {
+"ort": "daunendorf",
+"id": "112",
+"z": 1,
+"schnee": 1
+},
+"d_115": {
+"ort": "daunendorf",
+"id": "115",
+"z": 1,
+"schnee": 1
+},
+"d_116": {
+"ort": "daunendorf",
+"id": "116",
+"z": 1,
+"schnee": 1
+},
+"d_118": {
+"ort": "daunendorf",
+"id": "118",
+"z": 1,
+"schnee": 1
+},
+"d_120": {
+"ort": "daunendorf",
+"id": "120",
+"z": 1,
+"schnee": 1
+},
+"d_121": {
+"ort": "daunendorf",
+"id": "121",
+"z": 1,
+"schnee": 1
+},
+"d_122": {
+"ort": "daunendorf",
+"id": "122",
+"z": 1,
+"schnee": 1
+},
+"d_125": {
+"ort": "daunendorf",
+"id": "125",
+"z": 4,
+"schnee": 1
+},
+"d_126": {
+"ort": "daunendorf",
+"id": "126",
+"z": 1,
+"schnee": 1
+},
+"d_128": {
+"ort": "daunendorf",
+"id": "128",
+"z": 1,
+"schnee": 1
+},
+"h_90": {
+"ort": "hohenfrost",
+"id": "90",
+"z": 4,
+"schnee": 1
+},
+"h_95": {
+"ort": "hohenfrost",
+"id": "95",
+"z": 4,
+"schnee": 1
+},
+"h_96": {
+"ort": "hohenfrost",
+"id": "96",
+"z": 4,
+"schnee": 1
+},
+"h_99": {
+"ort": "hohenfrost",
+"id": "99",
+"z": 1,
+"schnee": 1
+},
+"h_102": {
+"ort": "hohenfrost",
+"id": "102",
+"z": 3,
+"schnee": 1
+},
+"h_104": {
+"ort": "hohenfrost",
+"id": "104",
+"z": 1,
+"schnee": 1
+},
+"h_106": {
+"ort": "hohenfrost",
+"id": "106",
+"z": 1,
+"schnee": 1
+},
+"h_107": {
+"ort": "hohenfrost",
+"id": "107",
+"z": 5,
+"schnee": 1
+},
+"h_111": {
+"ort": "hohenfrost",
+"id": "111",
+"z": 3,
+"schnee": 1
+},
+"h_114": {
+"ort": "hohenfrost",
+"id": "114",
+"z": 4,
+"schnee": 1
+},
+"h_115": {
+"ort": "hohenfrost",
+"id": "115",
+"z": 1,
+"schnee": 1
+},
+"h_116": {
+"ort": "hohenfrost",
+"id": "116",
+"z": 4,
+"schnee": 1
+},
+"h_117": {
+"ort": "hohenfrost",
+"id": "117",
+"z": 4,
+"schnee": 1
+},
+"h_118": {
+"ort": "hohenfrost",
+"id": "118",
+"z": 4,
+"schnee": 1
+},
+"h_119": {
+"ort": "hohenfrost",
+"id": "119",
+"z": 1,
+"schnee": 1
+},
+"h_120": {
+"ort": "hohenfrost",
+"id": "120",
+"z": 4,
+"schnee": 1
+},
+"h_121": {
+"ort": "hohenfrost",
+"id": "121",
+"z": 1,
+"schnee": 1
+},
+"h_122": {
+"ort": "hohenfrost",
+"id": "122",
+"z": 4,
+"schnee": 1
+},
+"h_123": {
+"ort": "hohenfrost",
+"id": "123",
+"z": 4,
+"schnee": 1
+},
+"h_124": {
+"ort": "hohenfrost",
+"id": "124",
+"z": 1,
+"schnee": 1
+},
+"h_125": {
+"ort": "hohenfrost",
+"id": "125",
+"z": 1,
+"schnee": 1
+},
+"h_126": {
+"ort": "hohenfrost",
+"id": "126",
+"z": 1,
+"schnee": 1
+},
+"h_127": {
+"ort": "hohenfrost",
+"id": "127",
+"z": 1,
+"schnee": 1
+},
+"h_128": {
+"ort": "hohenfrost",
+"id": "128",
+"z": 3,
+"schnee": 1
+},
+"h_130": {
+"ort": "hohenfrost",
+"id": "130",
+"z": 1,
+"schnee": 1
+},
+"h_131": {
+"ort": "hohenfrost",
+"id": "131",
+"z": 1,
+"schnee": 1
+},
+"h_132": {
+"ort": "hohenfrost",
+"id": "132",
+"z": 1,
+"schnee": 1
+},
+"h_133": {
+"ort": "hohenfrost",
+"id": "133",
+"z": 1,
+"schnee": 1
+},
+"h_134": {
+"ort": "hohenfrost",
+"id": "134",
+"z": 1,
+"schnee": 1
+},
+"h_135": {
+"ort": "hohenfrost",
+"id": "135",
+"z": 1,
+"schnee": 1
+},
+"h_136": {
+"ort": "hohenfrost",
+"id": "136",
+"z": 4,
+"schnee": 1
+},
+"h_137": {
+"ort": "hohenfrost",
+"id": "137",
+"z": 1,
+"schnee": 1
+},
+"h_138": {
+"ort": "hohenfrost",
+"id": "138",
+"z": 1,
+"schnee": 1
+},
+"h_140": {
+"ort": "hohenfrost",
+"id": "140",
+"z": 4,
+"schnee": 1
+},
+"h_141": {
+"ort": "hohenfrost",
+"id": "141",
+"z": 4,
+"schnee": 1
+},
+"h_142": {
+"ort": "hohenfrost",
+"id": "142",
+"z": 4,
+"schnee": 1
+},
+"h_143": {
+"ort": "hohenfrost",
+"id": "143",
+"z": 4,
+"schnee": 1
+},
+"h_144": {
+"ort": "hohenfrost",
+"id": "144",
+"z": 4,
+"schnee": 1
+},
+"h_145": {
+"ort": "hohenfrost",
+"id": "145",
+"z": 4,
+"schnee": 1
+},
+"h_146": {
+"ort": "hohenfrost",
+"id": "146",
+"z": 1,
+"schnee": 1
+},
+"h_147": {
+"ort": "hohenfrost",
+"id": "147",
+"z": 1,
+"schnee": 1
+},
+"h_148": {
+"ort": "hohenfrost",
+"id": "148",
+"z": 4,
+"schnee": 1
+},
+"h_149": {
+"ort": "hohenfrost",
+"id": "149",
+"z": 4,
+"schnee": 1
+},
+"h_150": {
+"ort": "hohenfrost",
+"id": "150",
+"z": 4,
+"schnee": 1
+},
+"h_151": {
+"ort": "hohenfrost",
+"id": "151",
+"z": 4,
+"schnee": 1,
+"schild": [
+76,
+82,
+107,
+106
+]
+},
+"h_152": {
+"ort": "hohenfrost",
+"id": "152",
+"z": 1,
+"schnee": 1
+},
+"h_153": {
+"ort": "hohenfrost",
+"id": "153",
+"z": 1,
+"schnee": 1
+},
+"h_154": {
+"ort": "hohenfrost",
+"id": "154",
+"z": 5,
+"schnee": 1
+},
+"h_155": {
+"ort": "hohenfrost",
+"id": "155",
+"z": 3,
+"schnee": 1
+},
+"h_157": {
+"ort": "hohenfrost",
+"id": "157",
+"z": 1,
+"schnee": 1
+},
+"h_158": {
+"ort": "hohenfrost",
+"id": "158",
+"z": 4,
+"schnee": 1
+},
+"h_159": {
+"ort": "hohenfrost",
+"id": "159",
+"z": 1,
+"schnee": 1
+},
+"h_160": {
+"ort": "hohenfrost",
+"id": "160",
+"z": 1,
+"schnee": 1
+},
+"h_161": {
+"ort": "hohenfrost",
+"id": "161",
+"z": 3,
+"schnee": 1
+},
+"h_163": {
+"ort": "hohenfrost",
+"id": "163",
+"z": 1,
+"schnee": 1
+},
+"h_164": {
+"ort": "hohenfrost",
+"id": "164",
+"z": 1,
+"schnee": 1
+},
+"h_166": {
+"ort": "hohenfrost",
+"id": "166",
+"z": 4,
+"schnee": 1
+},
+"h_167": {
+"ort": "hohenfrost",
+"id": "167",
+"z": 4,
+"schnee": 1
+},
+"h_168": {
+"ort": "hohenfrost",
+"id": "168",
+"z": 1,
+"schnee": 1
+},
+"h_169": {
+"ort": "hohenfrost",
+"id": "169",
+"z": 1,
+"schnee": 1
+},
+"h_170": {
+"ort": "hohenfrost",
+"id": "170",
+"z": 4,
+"schnee": 1
+},
+"h_171": {
+"ort": "hohenfrost",
+"id": "171",
+"z": 4,
+"schnee": 1
+},
+"h_172": {
+"ort": "hohenfrost",
+"id": "172",
+"z": 1,
+"schnee": 1
+},
+"h_173": {
+"ort": "hohenfrost",
+"id": "173",
+"z": 1,
+"schnee": 1
+},
+"h_174": {
+"ort": "hohenfrost",
+"id": "174",
+"z": 1,
+"schnee": 1
+},
+"h_177": {
+"ort": "hohenfrost",
+"id": "177",
+"z": 1,
+"schnee": 1
+},
+"h_178": {
+"ort": "hohenfrost",
+"id": "178",
+"z": 1,
+"schnee": 1
+},
+"h_179": {
+"ort": "hohenfrost",
+"id": "179",
+"z": 3,
+"schnee": 1
+},
+"h_180": {
+"ort": "hohenfrost",
+"id": "180",
+"z": 1,
+"schnee": 1
+},
+"h_181": {
+"ort": "hohenfrost",
+"id": "181",
+"z": 4,
+"schnee": 1
+},
+"h_182": {
+"ort": "hohenfrost",
+"id": "182",
+"z": 3,
+"schnee": 1
+},
+"h_183": {
+"ort": "hohenfrost",
+"id": "183",
+"z": 1,
+"schnee": 1
+},
+"h_184": {
+"ort": "hohenfrost",
+"id": "184",
+"z": 1,
+"schnee": 1
+},
+"h_186": {
+"ort": "hohenfrost",
+"id": "186",
+"z": 4,
+"schnee": 1
+},
+"h_187": {
+"ort": "hohenfrost",
+"id": "187",
+"z": 4,
+"schnee": 1
+},
+"h_188": {
+"ort": "hohenfrost",
+"id": "188",
+"z": 5,
+"schnee": 1
+},
+"h_189": {
+"ort": "hohenfrost",
+"id": "189",
+"z": 5,
+"schnee": 1
+},
+"h_190": {
+"ort": "hohenfrost",
+"id": "190",
+"z": 4,
+"schnee": 1
+},
+"h_191": {
+"ort": "hohenfrost",
+"id": "191",
+"z": 4,
+"schnee": 1
+},
+"h_192": {
+"ort": "hohenfrost",
+"id": "192",
+"z": 4,
+"schnee": 1
+},
+"h_193": {
+"ort": "hohenfrost",
+"id": "193",
+"z": 3,
+"schnee": 1
+},
+"h_195": {
+"ort": "hohenfrost",
+"id": "195",
+"z": 4,
+"schnee": 1
+},
+"h_196": {
+"ort": "hohenfrost",
+"id": "196",
+"z": 3,
+"schnee": 1
+},
+"h_198": {
+"ort": "hohenfrost",
+"id": "198",
+"z": 3,
+"schnee": 1
+},
+"h_199": {
+"ort": "hohenfrost",
+"id": "199",
+"z": 4,
+"schnee": 1
+},
+"h_200": {
+"ort": "hohenfrost",
+"id": "200",
+"z": 3,
+"schnee": 1
+},
+"h_202": {
+"ort": "hohenfrost",
+"id": "202",
+"z": 1,
+"schnee": 1
+},
+"h_203": {
+"ort": "hohenfrost",
+"id": "203",
+"z": 4,
+"schnee": 1
+},
+"h_204": {
+"ort": "hohenfrost",
+"id": "204",
+"z": 4,
+"schnee": 1
+},
+"h_205": {
+"ort": "hohenfrost",
+"id": "205",
+"z": 1,
+"schnee": 1
+},
+"h_206": {
+"ort": "hohenfrost",
+"id": "206",
+"z": 1,
+"schnee": 1
+},
+"h_207": {
+"ort": "hohenfrost",
+"id": "207",
+"z": 4,
+"schnee": 1
+},
+"h_208": {
+"ort": "hohenfrost",
+"id": "208",
+"z": 4,
+"schnee": 1
+},
+"h_209": {
+"ort": "hohenfrost",
+"id": "209",
+"z": 1,
+"schnee": 1
+},
+"h_210": {
+"ort": "hohenfrost",
+"id": "210",
+"z": 4,
+"schnee": 1
+},
+"h_211": {
+"ort": "hohenfrost",
+"id": "211",
+"z": 4,
+"schnee": 1
+},
+"h_212": {
+"ort": "hohenfrost",
+"id": "212",
+"z": 4,
+"schnee": 1
+},
+"h_213": {
+"ort": "hohenfrost",
+"id": "213",
+"z": 4,
+"schnee": 1
+}
+}

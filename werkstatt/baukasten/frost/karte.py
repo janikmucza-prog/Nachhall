@@ -18,6 +18,7 @@ G=np.array([list(z) for z in Z]);feld=lambda c,*a:feldm(np.isin(G,list(c)),*a)
 def misch(q,farbe):
     global B
     q=np.clip(q,0,1)[...,None];B=B*(1-q)+np.array(farbe,float)*q
+NEU=lambda i:next(p for p in (U+f'haeuser/{NAME}/{i}.png',U+f'stadt/{NAME}/{i}.png') if os.path.exists(p)) # neu gemalte Haeuser gehen vor
 STADT=[tuple(q) for q in json.load(open(U+f'stadt/{NAME}.json'))] if K_.get('stadt') else []
 LEUTE=[q[:2] for q in json.load(open(sys.argv[3]))] if len(sys.argv)>3 else []
 # ---------- Schnee: weiche Wehen mit blauen Schatten, vom Wind schraeg gekaemmt ----------
@@ -162,7 +163,7 @@ for j in range(h):
 for n,i,j,*q_ in K_.get('gross',[]): ding(n,i*32,j*32,**(q_[0] if q_ else {}))
 for q in STADT:                                                              # Haeuser und Sachen der Stadt aus dem laufenden Spiel, dazu neue Baeume an den alten Plaetzen
     if isinstance(q[0],str): n,X,Y=q;ding(n,X,Y-2,f=dict(p_busch=.62,p_fels1=.62,p_fels2=.8).get(n,.8),spiegel=(X//32)%2)
-    else: D.append((q[3],Image.open(U+f'stadt/{NAME}/{q[0]}.png').convert('RGBA'),int(q[1]),int(q[2]),'haus'))
+    else: D.append((q[3],Image.open(NEU(q[0])).convert('RGBA'),int(q[1]),int(q[2]),'haus'))
 # ---------- Buehne: Bretterboden ----------
 if K_.get('buehne'):
     a_,b_,c_,d_=[round(v*32) for v in K_['buehne']];b=Image.new('RGBA',(c_-a_,d_-b_+26));d=ImageDraw.Draw(b);H_=d_-b_

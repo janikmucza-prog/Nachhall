@@ -22,7 +22,7 @@ def frei(p,schein=36,unten=0,strich=0,fuell=None,kern=0):
     if fuell:                                                              # Luecke hinter dem Eistor dunkelblau schliessen
         zu=nd.binary_fill_holes(m)&~m;zu=nd.binary_dilation(zu,iterations=3)&~m;y=np.arange(h)[:,None,None]/h;a=np.where(zu[...,None],np.array(fuell)*(.7+.7*y),a);m|=zu
     return a.clip(0,255),m
-os.makedirs(H+'/gross',exist_ok=True)
+if __name__!="__main__": W={}
 for n,w in W.items():
     if nur and n not in nur: continue
     k=ST[w.get('stueck',n)];a,m=frei(f"{H}/roh/{w.get('stueck',n)}_{w['z']}.png",**w.get('frei',{}));a=(a*np.array(w.get('ton',[1,1,1]))).clip(0,255);o=klein(a,m,w.get('ziel',k['ziel']),w.get('farben',52));Image.fromarray(o).save(f'{H}/{n}.png')

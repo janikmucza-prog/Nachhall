@@ -27,6 +27,7 @@ B*=(1+(rausch(150,6)-.5)*.2)[...,None]
 rand=feld('#',9,.3) if RAND!='nest' else feld('#',12,.1)&~feld('=',7,.1);wasser=feld('~',7,.06) if any('~' in z for z in Z) else np.zeros((HH,W),bool);weg=feld('=',9,.3)&~wasser
 if K_.get('ackerboden'): q=np.clip(rausch(60,71)*2.2-.3,0,1)*.8*(~weg);ac=np.array(F_['acker'])*(.86+.2*(np.sin((y+x*.22+rausch(40,72)*40)/4.2)>0)[...,None])*(.92+.16*rausch(5,73)[...,None]);B=B*(1-q[...,None])+ac*q[...,None]
 sw=np.array(F_['weg'])*(.9+.13*rausch(34,14)+.1*rausch(5,15)+.06*rausch(2,16))[...,None];t=kachel('moor/weg',(1,1,1),.16);sw*=t
+NEU=lambda i:next(p for p in (U+f'haeuser/{NAME}/{i}.png',U+f'stadt/{NAME}/{i}.png') if os.path.exists(p)) # neu gemalte Haeuser gehen vor
 STADT=[tuple(q) for q in json.load(open(U+f'stadt/{NAME}.json'))] if K_.get('stadt') else []
 if K_.get('stadt')=='pflaster':                                              # Pflaster, Bruecken und Uferkanten der Stadt bleiben, nur das Gras darunter ist neu
     pf=np.array(Image.open(U+f'stadt/{NAME}/boden.png').convert('RGBA')).astype(float);wasser=pf[...,3]<128;q=pf[...,:3];gr=(np.minimum(q[...,0],q[...,1])-q[...,2]>58)&(q[...,0]-q[...,1]<46);gr=nd.gaussian_filter(gr.astype(float),2.4)>.6;gr=nd.binary_opening(gr,iterations=4)
@@ -175,7 +176,7 @@ for n,i,j,*q_ in K_.get('gross',[]):
 for n,i,j,*q_ in K_.get('gross',[]): ding(n,i*32,j*32,**(q_[0] if q_ else {}))
 for q in STADT:                                                              # Haeuser und Sachen der Stadt aus dem laufenden Spiel, dazu neue Pflanzen an den alten Plaetzen
     if isinstance(q[0],str): n,X,Y=q;ding(n,X,Y-2,f=dict(p_apfel=.86,p_eiche=.8,p_linde=.82,p_pappel=.86,p_weide=1.,p_busch=.7,p_sonne=.86,p_kuerbis=.8).get(n,.9),spiegel=(X//32)%2)
-    else: D.append((q[3],Image.open(U+f'stadt/{NAME}/{q[0]}.png').convert('RGBA'),int(q[1]),int(q[2]),'haus' if K_['stadt']=='pflaster' or q[3]<0 else 'stadt'))
+    else: D.append((q[3],Image.open(NEU(q[0])).convert('RGBA'),int(q[1]),int(q[2]),'haus' if K_['stadt']=='pflaster' or q[3]<0 else 'stadt'))
 # ---------- Schleusentore: zu ist es eine Bruecke, offen liegt es an beiden Ufern ----------
 def tor(x0,y0,x1,y1,auf):
     b_=(x1-x0)*32;H_=(y1-y0)*32;b=Image.new('RGBA',(b_+8,H_+16));d=ImageDraw.Draw(b)

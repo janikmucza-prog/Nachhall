@@ -1,0 +1,599 @@
+{
+"s_71": {
+"ort": "strohweiler",
+"id": "71",
+"z": 1
+},
+"s_73": {
+"ort": "strohweiler",
+"id": "73",
+"z": 1
+},
+"s_74": {
+"ort": "strohweiler",
+"id": "74",
+"z": 1
+},
+"s_75": {
+"ort": "strohweiler",
+"id": "75",
+"z": 1
+},
+"s_78": {
+"ort": "strohweiler",
+"id": "78",
+"z": 1,
+"links": 10
+},
+"s_79": {
+"ort": "strohweiler",
+"id": "79",
+"z": 1
+},
+"s_80": {
+"ort": "strohweiler",
+"id": "80",
+"z": 1
+},
+"s_82": {
+"ort": "strohweiler",
+"id": "82",
+"z": 4,
+"hell": 0.6
+},
+"s_84": {
+"ort": "strohweiler",
+"id": "84",
+"z": 1
+},
+"s_85": {
+"ort": "strohweiler",
+"id": "85",
+"z": 1
+},
+"s_86": {
+"ort": "strohweiler",
+"id": "86",
+"z": 1
+},
+"s_87": {
+"ort": "strohweiler",
+"id": "87",
+"z": 1
+},
+"s_88": {
+"ort": "strohweiler",
+"id": "88",
+"z": 1
+},
+"s_89": {
+"ort": "strohweiler",
+"id": "89",
+"z": 1
+},
+"s_90": {
+"ort": "strohweiler",
+"id": "90",
+"z": 1
+},
+"s_93": {
+"ort": "strohweiler",
+"id": "93",
+"z": 1
+},
+"s_94": {
+"ort": "strohweiler",
+"id": "94",
+"z": 1
+},
+"s_98": {
+"ort": "strohweiler",
+"id": "98",
+"z": 1
+},
+"s_101": {
+"ort": "strohweiler",
+"id": "101",
+"z": 1
+},
+"s_104": {
+"ort": "strohweiler",
+"id": "104",
+"z": 1
+},
+"s_105": {
+"ort": "strohweiler",
+"id": "105",
+"z": 1
+},
+"s_106": {
+"ort": "strohweiler",
+"id": "106",
+"z": 1
+},
+"s_107": {
+"ort": "strohweiler",
+"id": "107",
+"z": 1
+},
+"s_109": {
+"ort": "strohweiler",
+"id": "109",
+"z": 1
+},
+"s_110": {
+"ort": "strohweiler",
+"id": "110",
+"z": 1
+},
+"s_111": {
+"ort": "strohweiler",
+"id": "111",
+"z": 1
+},
+"s_113": {
+"ort": "strohweiler",
+"id": "113",
+"z": 4,
+"hell": 0.6
+},
+"s_115": {
+"ort": "strohweiler",
+"id": "115",
+"z": 1
+},
+"s_116": {
+"ort": "strohweiler",
+"id": "116",
+"z": 1
+},
+"s_117": {
+"ort": "strohweiler",
+"id": "117",
+"z": 4,
+"hell": 0.6
+},
+"s_118": {
+"ort": "strohweiler",
+"id": "118",
+"z": 1
+},
+"g_117": {
+"ort": "grosswinden",
+"id": "117",
+"z": 1
+},
+"g_118": {
+"ort": "grosswinden",
+"id": "118",
+"z": 4,
+"hell": 0.6
+},
+"g_120": {
+"ort": "grosswinden",
+"id": "120",
+"z": 4,
+"hell": 0.6
+},
+"g_122": {
+"ort": "grosswinden",
+"id": "122",
+"z": 1
+},
+"g_126": {
+"ort": "grosswinden",
+"id": "126",
+"z": 1
+},
+"g_127": {
+"ort": "grosswinden",
+"id": "127",
+"z": 1
+},
+"g_128": {
+"ort": "grosswinden",
+"id": "128",
+"z": 1
+},
+"g_129": {
+"ort": "grosswinden",
+"id": "129",
+"z": 1
+},
+"g_130": {
+"ort": "grosswinden",
+"id": "130",
+"z": 4,
+"hell": 0.6
+},
+"g_132": {
+"ort": "grosswinden",
+"id": "132",
+"z": 1
+},
+"g_133": {
+"ort": "grosswinden",
+"id": "133",
+"z": 4,
+"hell": 0.6
+},
+"g_134": {
+"ort": "grosswinden",
+"id": "134",
+"z": 1
+},
+"g_136": {
+"ort": "grosswinden",
+"id": "136",
+"z": 1
+},
+"g_137": {
+"ort": "grosswinden",
+"id": "137",
+"z": 1
+},
+"g_139": {
+"ort": "grosswinden",
+"id": "139",
+"z": 1
+},
+"g_140": {
+"ort": "grosswinden",
+"id": "140",
+"z": 1
+},
+"g_141": {
+"ort": "grosswinden",
+"id": "141",
+"z": 1
+},
+"g_142": {
+"ort": "grosswinden",
+"id": "142",
+"z": 1
+},
+"g_143": {
+"ort": "grosswinden",
+"id": "143",
+"z": 1
+},
+"g_144": {
+"ort": "grosswinden",
+"id": "144",
+"z": 1
+},
+"g_149": {
+"ort": "grosswinden",
+"id": "149",
+"z": 1
+},
+"g_150": {
+"ort": "grosswinden",
+"id": "150",
+"z": 1
+},
+"g_151": {
+"ort": "grosswinden",
+"id": "151",
+"z": 1
+},
+"g_152": {
+"ort": "grosswinden",
+"id": "152",
+"z": 1
+},
+"g_155": {
+"ort": "grosswinden",
+"id": "155",
+"z": 1
+},
+"g_156": {
+"ort": "grosswinden",
+"id": "156",
+"z": 1
+},
+"g_157": {
+"ort": "grosswinden",
+"id": "157",
+"z": 1
+},
+"g_158": {
+"ort": "grosswinden",
+"id": "158",
+"z": 1
+},
+"g_159": {
+"ort": "grosswinden",
+"id": "159",
+"z": 1
+},
+"g_160": {
+"ort": "grosswinden",
+"id": "160",
+"z": 1
+},
+"g_161": {
+"ort": "grosswinden",
+"id": "161",
+"z": 4,
+"hell": 0.6
+},
+"g_162": {
+"ort": "grosswinden",
+"id": "162",
+"z": 1
+},
+"g_163": {
+"ort": "grosswinden",
+"id": "163",
+"z": 1
+},
+"g_164": {
+"ort": "grosswinden",
+"id": "164",
+"z": 1
+},
+"g_165": {
+"ort": "grosswinden",
+"id": "165",
+"z": 1
+},
+"g_166": {
+"ort": "grosswinden",
+"id": "166",
+"z": 1
+},
+"g_167": {
+"ort": "grosswinden",
+"id": "167",
+"z": 1
+},
+"g_168": {
+"ort": "grosswinden",
+"id": "168",
+"z": 1
+},
+"g_169": {
+"ort": "grosswinden",
+"id": "169",
+"z": 1
+},
+"g_170": {
+"ort": "grosswinden",
+"id": "170",
+"z": 1
+},
+"g_171": {
+"ort": "grosswinden",
+"id": "171",
+"z": 1
+},
+"g_172": {
+"ort": "grosswinden",
+"id": "172",
+"z": 1
+},
+"g_173": {
+"ort": "grosswinden",
+"id": "173",
+"z": 4,
+"hell": 0.6
+},
+"g_174": {
+"ort": "grosswinden",
+"id": "174",
+"z": 1
+},
+"g_175": {
+"ort": "grosswinden",
+"id": "175",
+"z": 1
+},
+"g_176": {
+"ort": "grosswinden",
+"id": "176",
+"z": 1
+},
+"g_177": {
+"ort": "grosswinden",
+"id": "177",
+"z": 1
+},
+"g_178": {
+"ort": "grosswinden",
+"id": "178",
+"z": 1
+},
+"g_179": {
+"ort": "grosswinden",
+"id": "179",
+"z": 1
+},
+"g_180": {
+"ort": "grosswinden",
+"id": "180",
+"z": 1
+},
+"g_181": {
+"ort": "grosswinden",
+"id": "181",
+"z": 1
+},
+"g_182": {
+"ort": "grosswinden",
+"id": "182",
+"z": 1
+},
+"g_183": {
+"ort": "grosswinden",
+"id": "183",
+"z": 1
+},
+"g_184": {
+"ort": "grosswinden",
+"id": "184",
+"z": 1
+},
+"g_185": {
+"ort": "grosswinden",
+"id": "185",
+"z": 4,
+"hell": 0.6
+},
+"g_186": {
+"ort": "grosswinden",
+"id": "186",
+"z": 1
+},
+"g_187": {
+"ort": "grosswinden",
+"id": "187",
+"z": 1
+},
+"g_189": {
+"ort": "grosswinden",
+"id": "189",
+"z": 1
+},
+"g_190": {
+"ort": "grosswinden",
+"id": "190",
+"z": 1
+},
+"g_191": {
+"ort": "grosswinden",
+"id": "191",
+"z": 1
+},
+"g_192": {
+"ort": "grosswinden",
+"id": "192",
+"z": 1
+},
+"g_194": {
+"ort": "grosswinden",
+"id": "194",
+"z": 1
+},
+"g_195": {
+"ort": "grosswinden",
+"id": "195",
+"z": 1
+},
+"g_197": {
+"ort": "grosswinden",
+"id": "197",
+"z": 1
+},
+"g_199": {
+"ort": "grosswinden",
+"id": "199",
+"z": 1
+},
+"g_200": {
+"ort": "grosswinden",
+"id": "200",
+"z": 1
+},
+"g_201": {
+"ort": "grosswinden",
+"id": "201",
+"z": 1
+},
+"g_202": {
+"ort": "grosswinden",
+"id": "202",
+"z": 1
+},
+"g_203": {
+"ort": "grosswinden",
+"id": "203",
+"z": 1
+},
+"g_204": {
+"ort": "grosswinden",
+"id": "204",
+"z": 1
+},
+"g_205": {
+"ort": "grosswinden",
+"id": "205",
+"z": 1
+},
+"g_206": {
+"ort": "grosswinden",
+"id": "206",
+"z": 1
+},
+"g_207": {
+"ort": "grosswinden",
+"id": "207",
+"z": 1
+},
+"g_208": {
+"ort": "grosswinden",
+"id": "208",
+"z": 1
+},
+"g_209": {
+"ort": "grosswinden",
+"id": "209",
+"z": 1
+},
+"g_210": {
+"ort": "grosswinden",
+"id": "210",
+"z": 1
+},
+"g_212": {
+"ort": "grosswinden",
+"id": "212",
+"z": 1
+},
+"g_213": {
+"ort": "grosswinden",
+"id": "213",
+"z": 1
+},
+"g_214": {
+"ort": "grosswinden",
+"id": "214",
+"z": 1
+},
+"g_215": {
+"ort": "grosswinden",
+"id": "215",
+"z": 1
+},
+"g_216": {
+"ort": "grosswinden",
+"id": "216",
+"z": 1
+},
+"g_217": {
+"ort": "grosswinden",
+"id": "217",
+"z": 1
+},
+"g_218": {
+"ort": "grosswinden",
+"id": "218",
+"z": 1
+},
+"g_222": {
+"ort": "grosswinden",
+"id": "222",
+"z": 4,
+"hell": 0.6
+},
+"g_223": {
+"ort": "grosswinden",
+"id": "223",
+"z": 1
+},
+"g_224": {
+"ort": "grosswinden",
+"id": "224",
+"z": 1
+}
+}
