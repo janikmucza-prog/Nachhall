@@ -23,11 +23,11 @@ const lesen = (c) => { const n = document.createElement('canvas'); n.width = c.w
 LANDBILD.neu = neu; LANDBILD.lesen = lesen;
 
 // ---------- Anmelden ----------
-// daten: siehe js/08t_land_gruenwirr.js. Innenräume, Park und Unterwasserkarten nimmt keine Landschaft auf, auch wenn jemand sie aus Versehen einträgt
+// daten: siehe js/08t_land_gruenwirr.js. Innenräume, Park und Unterwasserkarten nimmt keine Landschaft auf, auch wenn jemand sie aus Versehen einträgt. Nur ein fertig gemaltes Bild (eigen) darf ein Innenraum sein
 LANDBILD.melde = (name, daten) => {
   const L = LANDBILD.laender[name] = Object.assign({ name, zustand: 'fern', nr: Object.keys(LANDBILD.laender).length + 1, gras2: daten.gras, platz: daten.weg, kronen: [], halme: [], blumen: [], streuen: [], fuss: [], ecke: [], unterholz: [], ding: {}, haus: {}, tuer: {}, licht: {}, laub: {} }, daten);
   for (const id in L.sicht) FREIE_SICHT[id] = (FREIE_SICHT[id] || []).concat(L.sicht[id].split(' ').map(p => p.split(',').map(Number)));
-  for (const id of daten.karten) { const k = KARTEN[id]; if (k && !k.innen && !k.sg && !k.meerKarte && k.region !== 'Unterblau') LANDBILD.vonKarte[id] = L; }
+  for (const id of daten.karten) { const k = KARTEN[id]; if (k && (!k.innen || L.eigen) && !k.sg && !k.meerKarte && k.region !== 'Unterblau') LANDBILD.vonKarte[id] = L; }
 };
 const landVon = LANDBILD.von = (k) => (k && KARTEN[k.id] === k && LANDBILD.vonKarte[k.id]) || null;
 const gemalt = (k) => { const L = landVon(k); return L && k.gemalt ? L : null; };

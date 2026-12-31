@@ -1,20 +1,20 @@
 # Bildkarten
 
-Eine Bildkarte ist eine Karte, die als ein fertiges Bild gemalt ist: die elf Karten des Stufenlands und das Leisenarchiv. Wie bei jeder gemalten Landschaft (`docs/landschaften.md`) ändert sich nur das Aussehen. Raster, Türen, Figuren, Funde und Aufgaben bleiben. Fehlt ein Bild, gilt die alte Zeichnung.
+Eine Bildkarte ist eine Karte, die als ein fertiges Bild gemalt ist: die elf Karten des Stufenlands, das Leisenarchiv und die zwölf Karten des Tieflichts. Wie bei jeder gemalten Landschaft (`docs/landschaften.md`) ändert sich nur das Aussehen. Raster, Türen, Figuren, Funde und Aufgaben bleiben. Fehlt ein Bild, gilt die alte Zeichnung.
 
 | Datei | Inhalt |
 |---|---|
 | `js/08t_land.js` | Laden, Blende, Rückfall, gesperrte Felder. Gilt für alle Landschaften |
 | `js/08t_land_bildkarte.js` | Zusammensetzen, Zustände, Bewegung, Nacht. Die eine Stelle für alle Bildkarten |
-| `js/08t_land_stufen_<karte>.js` | je Karte: oben Angaben von Hand, unten das Verzeichnis vom Werkzeug |
-| `grafik/land/stufen/<karte>.webp` | das Bild der Karte |
-| `grafik/land/stufen/<karte>_teile.webp` | Schablonen, Bewegliches, leuchtende Scheiben |
+| `js/08t_land_<land>_<karte>.js` | je Karte: oben Angaben von Hand, unten das Verzeichnis vom Werkzeug |
+| `grafik/land/<land>/<karte>.webp` | das Bild der Karte |
+| `grafik/land/<land>/<karte>_teile.webp` | Schablonen, Bewegliches, leuchtende Scheiben |
 | `tools/stufenbogen.py` | packt die Bilder aus der Werkstatt |
 | Abschnitt `LB` in `tools/schnelltest.py` | Prüfung für alle Bildkarten |
 
 ## Etwas ändern
 
-1. Angaben in `js/08t_land_stufen_<karte>.js` ändern (zwischen `ANGABEN ANFANG` und `ANGABEN ENDE`, strenges JSON).
+1. Angaben in `js/08t_land_<land>_<karte>.js` ändern (zwischen `ANGABEN ANFANG` und `ANGABEN ENDE`, strenges JSON).
 2. `python3 tools/stufenbogen.py WERKSTATT <karte> --nur-pruefen --probe ORDNER`. Das nennt Teile, die auf begehbaren Feldern stehen, und Felder, die durch Sperren unerreichbar werden. Das Probebild zeigt beides.
 3. Ohne `--nur-pruefen` packen. Danach `python3 tools/schnelltest.py LB` und die Karte im Spiel ansehen, am Tag und in der Nacht.
 
