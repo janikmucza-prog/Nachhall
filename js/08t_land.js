@@ -146,8 +146,16 @@ function einrichten(k, L, t, haeuser) {
     if (h) { o.x = h.x; o.haus = h; if (o.s) o.s = null; if (h.riese) o.y -= 10; }      // vor dem Riesen steht später seine Tür
     if (o.b.licht && o.b.licht.length) o.licht = h ? [] : o.b.licht.map(l => [o.x + l[0], o.t + l[1], 1]);
   }
+  ersetzt(k, L, t);
   if (!k.z.some(r => r.includes('C'))) { bewuchs(k, L, t, haeuser); streuen(k, L, t); }
   unterholz(k, L, t); aufgestellt(k, L, t);
+}
+// Alte Aufgaben- und Schmuckdinge (EXTRA_BILD) in neuem Bild (L.ersatz): Fuß und Mitte bleiben. null lässt das Ding weg
+function ersetzt(k, L, t) {
+  for (const [name, bild] of Object.entries((L.ersatz || {})[k.id] || {})) {
+    const alt = EXTRA_BILD[name]({}, k); if (!bild) { t.dinge = t.dinge.filter(o => o.b !== alt); continue; }
+    const b = L.bild[bild]; for (const o of t.dinge) if (o.b === alt) { o.x += (alt.width - b.width) >> 1; o.t += alt.height - b.height; o.b = b; }
+  }
 }
 // Einzelne Dinge an festen Stellen (L.stellen): [Bild, Mitte x, Fuß y in Punkten, 'g' gespiegelt, 'f' flach auf dem Wasser]
 function aufgestellt(k, L, t) {
