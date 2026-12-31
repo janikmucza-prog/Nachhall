@@ -1,6 +1,6 @@
 # Gemalte Landschaften
 
-Eine gemalte Landschaft tauscht nur das Aussehen: Bäume, Boden, Häuser, kleine Dinge, hohes Gras, Kampfplatz. Raster, Wege, Türen, Figuren, Funde und Geschichte bleiben, wie sie sind. Die erste ist Grünwirr, die Startwelt als Dschungel.
+Eine gemalte Landschaft tauscht nur das Aussehen: Bäume, Boden, Häuser, kleine Dinge, hohes Gras, Kampfplatz. Raster, Wege, Türen, Figuren, Funde und Geschichte bleiben, wie sie sind. Die erste ist Grünwirr, die Startwelt als Dschungel. Karten, die als ein einziges fertiges Bild gemalt sind (Stufenland, Leisenarchiv), stehen in `docs/bildkarten.md`.
 
 | Datei | Inhalt |
 |---|---|
