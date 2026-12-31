@@ -1,0 +1,186 @@
+{
+ "arten": {
+  "d": {
+   "vor": "Redraw exactly this one object as a beautiful, highly detailed hand painted pixel art game object: crisp thin dark outline, rich textures, plastic soft shading with light from the upper left. Same shape, same view, same proportions, same colours. It shows ",
+   "nach": ". Plain flat solid bright magenta background, no ground, no shadow, no text, no letters."
+  }
+ },
+ "stuecke": {
+  "schale": {
+   "art": "d",
+   "vorlage": [
+    "schale"
+   ],
+   "malen": [
+    832,
+    832
+   ],
+   "text": "a stone pedestal of dark basalt carrying a wide shiny copper fire bowl filled with dark cold ash, on the front of the pedestal one plain round dark disc without any sign"
+  },
+  "spiegel": {
+   "art": "d",
+   "vorlage": [
+    "spiegel"
+   ],
+   "malen": [
+    832,
+    832
+   ],
+   "text": "a standing oval mirror with a copper frame on a round dark stone base, the glass is clear blue with white reflections"
+  },
+  "prisma": {
+   "art": "d",
+   "vorlage": [
+    "prisma"
+   ],
+   "malen": [
+    832,
+    832
+   ],
+   "text": "a tall sharp dark violet crystal standing upright in a copper holder on a round dark stone base"
+  },
+  "windspiel": {
+   "art": "d",
+   "vorlage": [
+    "windspiel"
+   ],
+   "malen": [
+    832,
+    832
+   ],
+   "text": "an empty copper gate: two copper posts on dark stones and one roof shaped copper beam with small hooks, open and empty in the middle"
+  },
+  "winde": {
+   "art": "d",
+   "vorlage": [
+    "winde"
+   ],
+   "malen": [
+    832,
+    832
+   ],
+   "text": "a big winch: a large copper wheel with wooden spokes and a golden hub on a wooden stand, with an iron chain"
+  },
+  "decke": {
+   "art": "d",
+   "vorlage": [
+    "decke"
+   ],
+   "malen": [
+    832,
+    832
+   ],
+   "text": "a colourful patchwork blanket lying spread out on the ground with waves, a small tea cup beside it"
+  },
+  "decke2": {
+   "art": "d",
+   "vorlage": [
+    "decke2"
+   ],
+   "malen": [
+    832,
+    832
+   ],
+   "text": "a colourful patchwork blanket neatly folded, a small tea cup beside it"
+  },
+  "schiff": {
+   "art": "d",
+   "vorlage": [
+    "schiff"
+   ],
+   "malen": [
+    832,
+    832
+   ],
+   "text": "a wooden sailing ship seen from the side with two masts, cream sails with red stripes, a small red flag, three round glowing portholes, some foam below"
+  },
+  "burg": {
+   "art": "d",
+   "vorlage": [
+    "burg"
+   ],
+   "malen": [
+    832,
+    832
+   ],
+   "text": "a sand castle of black sand with three round towers, a dark blue shell as gate, small white pebbles in front, a small red flag"
+  },
+  "haufen": {
+   "art": "d",
+   "vorlage": [
+    "haufen"
+   ],
+   "malen": [
+    832,
+    832
+   ],
+   "text": "a low soft pile of grey volcanic ash"
+  },
+  "staffelei": {
+   "art": "d",
+   "vorlage": [
+    "staffelei"
+   ],
+   "malen": [
+    832,
+    832
+   ],
+   "text": "a wooden painter's easel with a landscape painting in grey tones, a small second painting leaning at the foot"
+  },
+  "mann": {
+   "art": "d",
+   "vorlage": [
+    "mann"
+   ],
+   "malen": [
+    832,
+    832
+   ],
+   "text": "a snowman made of dark grey ash: two round balls, small stone buttons, small dark eyes, a carrot nose, stick arms, a broom beside it"
+  },
+  "nest": {
+   "art": "d",
+   "vorlage": [
+    "nest"
+   ],
+   "malen": [
+    832,
+    832
+   ],
+   "text": "one big orange speckled egg lying in a round straw nest"
+  },
+  "nest2": {
+   "art": "d",
+   "vorlage": [
+    "nest2"
+   ],
+   "malen": [
+    832,
+    832
+   ],
+   "text": "a round straw nest with two empty broken brown egg shell halves"
+  },
+  "perle": {
+   "art": "d",
+   "vorlage": [
+    "perle"
+   ],
+   "malen": [
+    832,
+    832
+   ],
+   "text": "a shallow oval bowl of dark volcanic stone, empty and black inside"
+  },
+  "glutnest": {
+   "art": "d",
+   "vorlage": [
+    "glutnest"
+   ],
+   "malen": [
+    832,
+    832
+   ],
+   "text": "a low round heap of grey ash with a ring of small glowing orange embers on top"
+  }
+ }
+}

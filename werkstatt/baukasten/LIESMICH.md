@@ -37,10 +37,20 @@ Ordner `moor/turm/`: `glockenturm.png`, `dach1.png`, `dach2.png`, `schornstein.p
 
 ## Innenräume
 
-Ordner `innen/bilder/`: alle 189 Räume neu gemalt, je Raum ein Bild in Originalgröße (Name gleich Karte). Noch nicht vom Besitzer abgenommen, noch nicht im Spiel.
+Ordner `innen/bilder/`: alle 189 Räume neu gemalt, je Raum ein Bild in Originalgröße (Name gleich Karte). Vom Besitzer abgenommen und seit Fassung 45 im Spiel. Danach noch einmal genau ausgerichtet: Das Malprogramm hatte die Bilder um bis zu 13 Punkte verschoben, `rueck.py` schiebt sie zurück. Wer die Bilder vorher geholt hat, muss sie neu holen.
 
 - **Was im Bild steckt:** Boden, Wände, Möbel und der gemalte Rand. **Nicht im Bild:** Figuren, Fundsachen (Beutel) und alles, was der Raum laufend selbst zeichnet (`leben`: schlafende Riesentiere, Uhrzeiger, Mühlrad, Glocken, Badegäste, Flammen). Das muss beim Einbau weiter obendrauf gezeichnet werden. Der gemalte Rand dagegen (die Zeichnung mit y = -1e6 aus `08j_umgebung.js`) ist schon drin.
 - `bewegt.json`: `eigenes_leben` = Räume, deren `leben` weiterlaufen muss, `dinge` = weitere Räume mit bewegten Feldern (dort steckt der erste Zustand im Bild, also das bewegte Ding nicht ein zweites Mal davor setzen).
-- **Was vor der Figur steht**, lässt sich mit den Umrissen der alten Dinge (`teile.dinge`) aus dem neuen Bild schneiden. Die Plätze stimmen bis auf wenige Punkte.
+- **Was vor der Figur steht**, lässt sich mit den Umrissen der alten Dinge (`teile.dinge`) aus dem neuen Bild schneiden. Die Plätze stimmen nach dem Ausrichten bis auf etwa einen Punkt.
 - **Kleine Abweichungen:** Einige Schildchen an der Wand sind leer oder ein Bild geworden (`hg_haus_j`, `hg_esse`, `rh_haus_d`, `hg_haus_c`), in `hh_haus_c` fehlt die rote Tasse im Eis, in `tt_haus_f` steht oben links eine Kanne statt der Torte.
 - **Neu malen:** `werkzeug/leer.js` holt die leeren Räume aus dem Spiel (gehört nach `tools/`), `vorbereiten.py` legt die Vorlagen an, `texte.txt` beschreibt jeden Raum, `wahl.json` nennt den gewählten Versuch, `fertig.py` verkleinert und gleicht die Farben an, `vergleich.py` zeigt die auffälligsten Unterschiede zum alten Raum. Rohbilder und Vorlagen liegen nicht im Projekt.
+
+## Aschenland
+
+Ordner `asche/bilder/`: alle 12 Karten neu gemalt, je Karte ein Bild in Originalgröße (Name gleich Karte), dazu `krater1_kalt`, `krater2_kalt`, `krater4_kalt` für die Zeit vor `asche_fertig`. Noch nicht vom Besitzer abgenommen, noch nicht im Spiel.
+
+- **Nicht im Bild (weiter obendrauf zeichnen):** alles aus `asche.dinge` (Wellen, Rauch, Säulen und Trittsteine, Dampf, Flammen auf den Schalen, Lichtstrahlen, Kokel, Herz im Lavasee, Dinge im Nest), Figuren, Funde und die Einzelstücke, die ihren Zustand wechseln.
+- **Einzelstücke** in `asche/ding/`, gleiche Bildgröße wie die alten in `EXTRA_BILD`, ohne Schatten: `schale0` bis `schale3` (Mond, Tropfen, Stern, Flamme), `spiegel` und `spiegel_sonne` (für alle vier Plätze, die alte Drehung fehlt), `prisma` und `prisma_hell`, `windspiel`, `winde`, `decke` und `decke2` (gefaltet), `schiff`, `burg` und `burg_warm`, `haufen`, `staffelei` und `staffelei_warm`, `mann` und `mann_warm`, `nest` (mit Ei) und `nest2`, `perle` (leere Schale, die runde Perle zeichnet das Spiel), `glutnest`. Phönax bleibt sein Wesenbild.
+- **Fest im Bild:** Schlund, Wrack, Fernrohr, Handtuch.
+- **Beim Einbau beachten:** Rußheims Häuser stehen abends auf Beinen (`08k_asche.js`), dafür müssen sie aus dem Bild geschnitten werden. Krater, Glutpass und Nest haben eine Ebene vor der Figur (`k.tiefe`). Lava bewegt sich. Rauchplätze in Hammerglut sind fest.
+- **Neu malen:** `rand/` hat die Felsen und Bäume für den Rand, `vorbereiten.py` legt Vorlagen an, `zwei.py` den feineren zweiten Durchgang, `fertig.py` richtet aus und gleicht die Farben an, `kalt.py` macht die erloschenen Krater, `ding.py` schneidet die Einzelstücke zu.
