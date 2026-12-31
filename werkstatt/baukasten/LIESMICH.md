@@ -53,7 +53,7 @@ Ordner `asche/bilder/`: alle 12 Karten neu gemalt, je Karte ein Bild in Original
 - **Einzelstücke** in `asche/ding/`, gleiche Bildgröße wie die alten in `EXTRA_BILD`, ohne Schatten: `schale0` bis `schale3` (Mond, Tropfen, Stern, Flamme), `spiegel` und `spiegel_sonne` (für alle vier Plätze, die alte Drehung fehlt), `prisma` und `prisma_hell`, `windspiel`, `winde`, `decke` und `decke2` (gefaltet), `schiff`, `burg` und `burg_warm`, `haufen`, `staffelei` und `staffelei_warm`, `mann` und `mann_warm`, `nest` (mit Ei) und `nest2`, `perle` (leere Schale, die runde Perle zeichnet das Spiel), `glutnest`. Phönax bleibt sein Wesenbild.
 - **Fest im Bild:** Schlund, Wrack, Fernrohr, Handtuch.
 - **Beim Einbau beachten:** Rußheims Häuser stehen abends auf Beinen (`08k_asche.js`), dafür müssen sie aus dem Bild geschnitten werden. Krater, Glutpass und Nest haben eine Ebene vor der Figur (`k.tiefe`). Lava bewegt sich. Rauchplätze in Hammerglut sind fest.
-- **Neu malen:** `rand/` hat die Felsen und Bäume für den Rand, `vorbereiten.py` legt Vorlagen an, `zwei.py` den feineren zweiten Durchgang, `fertig.py` richtet aus und gleicht die Farben an, `kalt.py` macht die erloschenen Krater, `ding.py` schneidet die Einzelstücke zu.
+- **Neu malen:** `rand/` hat die Felsen und Bäume für den Rand, `vorbereiten.py` legt Vorlagen an, `zwei.py` den feineren zweiten Durchgang, `fertig.py` richtet aus und gleicht die Farben an, `flicken.py` bessert danach Hammerglut nach, `kalt.py` macht die erloschenen Krater, `ding.py` schneidet die Einzelstücke zu.
 
 ## Park
 
