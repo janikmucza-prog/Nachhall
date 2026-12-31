@@ -6,6 +6,7 @@
 //   js/08t_land.js          diese hier: lädt die Bögen, entscheidet je Karte und umhüllt die Zeichenfunktionen
 //   js/08t_land_boden.js    malt den Boden: Wiese, Weg, Platz, Ufer, Wasser, Stege, Absätze, hohes Gras
 //   js/08t_land_<name>.js   je Landschaft nur Daten: welche Karten, welches Bild an welche Stelle, wo es im Bogen liegt
+//   js/08t_land_bildkarte.js  Karten, die als ganzes Bild gemalt sind (L.eigen). Diese Datei fragt sie nur nach Laden, Teilen und Zeichnen
 //
 // WAS UNVERÄNDERT BLEIBT
 //   Kartenraster, Wege, Türen, Figuren, Funde. Ausgetauscht wird nur, wie ein Feld aussieht. Karten, die in keiner Landschaft stehen, reicht jede Hülle unverändert durch.
@@ -37,7 +38,7 @@ const bogenHolen = (L, bogen) => new Promise((gut, schlecht) => { const i = new 
 LANDBILD.lade = (L) => {
   if (!L || L.zustand === 'da' || L.zustand === 'laedt') return L ? L.fertig : Promise.resolve(false);
   L.zustand = 'laedt';
-  return L.fertig = Promise.all([bogenHolen(L, 'teile'), bogenHolen(L, 'boden')]).then(([t, b]) => { zerlegen(L, t, b); L.zustand = 'da'; return true; }).catch(() => { L.zustand = 'fehlt'; return false; });
+  return L.fertig = (L.eigen ? L.eigen.lade(L) : Promise.all([bogenHolen(L, 'teile'), bogenHolen(L, 'boden')]).then(([t, b]) => zerlegen(L, t, b))).then(() => { L.zustand = 'da'; return true; }).catch(() => { L.zustand = 'fehlt'; return false; });
 };
 LANDBILD.bereit = () => Promise.all(Object.values(LANDBILD.laender).map(LANDBILD.lade));      // für Prüfungen und Bilder: alles laden und warten
 // Die Bögen werden einmal in kleine Leinwände zerlegt, danach braucht sie niemand mehr. Darf der Browser sie nicht lesen (Datei ohne Webseite), gilt das als nicht geladen
@@ -120,6 +121,7 @@ let BAUT = null;
 { const alt = kartenTeile; kartenTeile = function (k) {
   const M = landVon(k); if (!M || (k.teile && !k.neu)) return alt(k);
   if (k.gemalt === undefined) k.gemalt = M.zustand === 'da';
+  if (k.gemalt && M.eigen) { k.neu = false; return k.teile = M.eigen.teile(k, M); }      // fertig gemalte Karte: js/08t_land_bildkarte.js
   const vor = [MALT, HAUSREIHE, BAUT, SAAT], L = MALT = k.gemalt ? M : null; if (!L) { try { return alt(k); } finally { MALT = vor[0]; } }
   SAAT = hashStr(k.id) & 0xffffff; const titel = k.titel, dicht = k.schmuckdicht, haeuser = LANDBILD.haeuser(k, L), wurzel = LANDBILD.wurzel(k, L); HAUSREIHE = haeuser.slice(); BAUT = { k, L, haeuser: haeuser.filter(h => h.b).concat(wurzel || []) };
   if (L.kronen.includes(k.id)) k.titel = '';      // die alten Baumstützen und der alte Kronenboden hängen in 05b am Titel
@@ -177,7 +179,7 @@ function streuen(k, L, t) {
 
 // ---------- Zeichnen ----------
 { const alt = zeichneKarte; zeichneKarte = function (X, k, kx, ky, vw, vh, nr, bew, dunkel, ...rest) {
-  const M = landVon(k); if (!M) return alt(X, k, kx, ky, vw, vh, nr, bew, dunkel, ...rest);
+  const M = landVon(k); if (!M) return alt(X, k, kx, ky, vw, vh, nr, bew, dunkel, ...rest); if (M.eigen && k.gemalt) return M.eigen.male(X, k, M, kx, ky, vw, vh, nr, bew, dunkel, ...rest);
   const t = kartenTeile(k), vor = MALT; MALT = gemalt(k); if (!MALT) { try { return alt(X, k, kx, ky, vw, vh, nr, bew, dunkel, ...rest); } finally { MALT = vor; } }
   // Die alten Holzbalken an den Kartenausgängen passen nicht dazu: Der Bodenstreifen kommt noch einmal darüber, bevor Bäume und Figuren gemalt werden
   const boden = t.boden[t.boden.length > 1 ? (nr >> 4) % t.boden.length : 0], H = k.h * K2, streifen = { y: -1e6, z(Y) { for (const [y, h] of [[0, 34], [H - 24, 24]]) if (y + h > ky && y < ky + vh) { const x0 = Math.max(0, kx), b = Math.min(vw, k.w * K2 - x0); Y.drawImage(boden, x0, y, b, h, x0 - kx, y - ky, b, h); } } };
@@ -204,10 +206,12 @@ function nachtLicht(X, k, t, kx, ky, vw, vh, dunkel) {
 // ---------- Betreten, vorausladen, hinter der Blende warten ----------
 const nahe = (k) => [k, ...(k.tore || []).map(t => KARTEN[t[2]])].map(landVon).filter(Boolean);      // die eigene Landschaft und alles, wohin hier eine Tür oder ein Weg führt
 LANDBILD.vorab = (id) => { if (KARTEN[id]) for (const L of nahe(KARTEN[id])) if (L.zustand === 'fern' || L.zustand === 'fehlt') LANDBILD.lade(L); };
+// Felder, auf denen im gemalten Bild etwas steht: Sie sind gesperrt wie jedes feste Ding in W.dinge (frei in js/08g_hallen.js)
+function feldSperren(k) { const L = gemalt(k); if (W && W.karte === k) W.dinge = (W.dinge || []).filter(d => !d.gemalt).concat((L && L.sperren || []).map(([x, y]) => ({ gemalt: true, fest: true, x, y, px: x * TS, py: y * TS, male: () => null }))); }
 function entscheide(k) { const L = landVon(k); if (!L) return; const soll = L.zustand === 'da'; if (k.gemalt !== soll) { if (k.teile || k.bodenJe) bodenFrei(k); k.gemalt = soll; } }
 let WARTET = null;                                    // { k, bis }: Das Spiel steht still und dunkel, bis die Bilder da sind oder die Zeit um ist
 { const alt = ladeKarte; ladeKarte = function (id, ...rest) {
-  LANDBILD.vorab(id); const k = KARTEN[id], L = landVon(k); WARTET = null; entscheide(k); const wechsel = W && W.wechsel; alt(id, ...rest);
+  LANDBILD.vorab(id); const k = KARTEN[id], L = landVon(k); WARTET = null; entscheide(k); const wechsel = W && W.wechsel; alt(id, ...rest); feldSperren(k);
   if (L && L.zustand === 'laedt' && !(wechsel && wechsel.gewartet)) WARTET = { k, bis: performance.now() + (wechsel ? LAND_WARTEN.wechsel : LAND_WARTEN.start) };
 }; }
 { const alt = wechselSchritt; wechselSchritt = function () {      // ist die Landschaft hinter der Tür noch nicht da, bleibt die Blende zu
@@ -215,17 +219,17 @@ let WARTET = null;                                    // { k, bis }: Das Spiel s
   return alt();
 }; }
 { const alt = weltSchritt; weltSchritt = function () {
-  if (WARTET) { const L = landVon(WARTET.k); if (W.karte === WARTET.k && L.zustand === 'laedt' && performance.now() < WARTET.bis) return; if (W.karte === WARTET.k) { entscheide(WARTET.k); W.fade = 12; } WARTET = null; }
+  if (WARTET) { const L = landVon(WARTET.k); if (W.karte === WARTET.k && L.zustand === 'laedt' && performance.now() < WARTET.bis) return; if (W.karte === WARTET.k) { entscheide(WARTET.k); feldSperren(WARTET.k); W.fade = 12; } WARTET = null; }
   return alt();
 }; }
 { const alt = zeichneWelt; zeichneWelt = function () {
   if (WARTET) { ctx.fillStyle = '#080a10'; ctx.fillRect(0, 0, LW, LH); return; }
-  const k = W.karte; if (!gemalt(k) || k.kahl) return alt(); k.kahl = true; try { return alt(); } finally { delete k.kahl; }      // kahl: ohne die bunten Blütenpunkte, die zur alten Wiese gehören
+  const k = W.karte; if (!gemalt(k) || k.kahl) return alt(); const L = landVon(k), d = k.dunkelheit; k.kahl = true; if (L.innen) k.dunkelheit = 0; try { return alt(); } finally { delete k.kahl; if (L.innen) k.dunkelheit = d; }      // kahl: ohne die bunten Blütenpunkte, die zur alten Wiese gehören. Gemalte Innenräume haben ihr Halbdunkel schon im Bild
 }; }
 LANDBILD.wartet = () => !!WARTET;
 // Schon hinter dem Startbild: die Landschaft des gespeicherten Orts, bei einem neuen Spiel die der Startkarte
 document.addEventListener('DOMContentLoaded', () => { let id = null; try { const s = laden(); id = s && s.karte; } catch (e) { } LANDBILD.vorab(id || neuerStand('').karte); });
 
 // ---------- Kampf ----------
-{ const alt = kampfHintergrund; kampfHintergrund = function (n) { const L = modus !== 'titel' && W && gemalt(W.karte); return L ? stoff('landkampf' + L.name + (n ? 'n' : ''), () => LANDBILD.kampf(L, n, alt(n))) : alt(n); }; }
+{ const alt = kampfHintergrund; kampfHintergrund = function (n) { const L = modus !== 'titel' && W && gemalt(W.karte); return L && !L.eigen ? stoff('landkampf' + L.name + (n ? 'n' : ''), () => LANDBILD.kampf(L, n, alt(n))) : alt(n); }; }
 }

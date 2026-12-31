@@ -1,13 +1,13 @@
-# Baut aus der Werkstatt die gemalten Karten des Stufenlands: je Karte ein fertiges Bild, einen Bogen mit Schablonen und beweglichen Dingen und das Verzeichnis dazu.
+# Baut aus der Werkstatt die gemalten Karten des Stufenlands und das Leisenarchiv: je Karte ein fertiges Bild, einen Bogen mit Schablonen und beweglichen Dingen und das Verzeichnis dazu.
 #
-#   python3 tools/stufenbogen.py WERKSTATT                      alle elf Karten
+#   python3 tools/stufenbogen.py WERKSTATT                      alle zwölf Karten
 #   python3 tools/stufenbogen.py WERKSTATT gipfel windgrat      nur diese
 #   --probe ORDNER    dazu Bilder zum Ansehen: <karte>.png (Raster, gesperrte Felder rot, Beanstandetes gelb umrandet) und <karte>_vor.png (rosa: liegt vor Figuren)
 #   --nur-pruefen     nichts schreiben, nur sagen, welche Teile auf begehbaren Feldern stehen
 #
-# WERKSTATT ist der Ordner mit baukasten/stufen (karte.py, karten/NAME.json) und haeuser/ (terrassen, gipfeldorf). Er liegt nicht im Spiel.
+# WERKSTATT ist der Ordner mit baukasten/stufen (karte.py, karten/NAME.json), baukasten/archiv (karte.py, archiv.json) und haeuser/ (terrassen, gipfeldorf). Er liegt nicht im Spiel.
 # Gerechnet wird mit karte.py des Zeichners, darum gleicht das Bild dem Entwurf Punkt für Punkt. Was im Spiel anders sein soll, steht als Angabe in
-# js/08t_land_stufen_<karte>.js zwischen ANGABEN ANFANG und ANGABEN ENDE (strenges JSON). Alle Felder erklärt docs/stufenland.md.
+# js/08t_land_stufen_<karte>.js zwischen ANGABEN ANFANG und ANGABEN ENDE (strenges JSON). Alle Felder erklärt docs/bildkarten.md.
 #
 # WIE EINE KARTE ENTSTEHT
 #   1. karte.py läuft bis kurz vor dem Zusammensetzen. Danach gibt es den nackten Boden und die Liste D aller Teile mit Bild, Ort und Fußpunkt.
@@ -20,12 +20,12 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 from scipy import ndimage as nd
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-KARTEN = 'terrassen gipfel nebeltreppe windgrat spiegelhof drehhof zwischenstufe wendelstein zungengrat gipfeldach wolkenbank'.split()
+KARTEN = 'terrassen gipfel nebeltreppe windgrat spiegelhof drehhof zwischenstufe wendelstein zungengrat gipfeldach wolkenbank archiv'.split()
 BREIT, LUFT, GUETE = 1024, 2, 82
 
 # ---------- Was für jede Karte gilt ----------
 # Flach: liegt am Boden, verdeckt nie eine Figur und darf auf begehbaren Feldern liegen
-FLACH = {'halme1', 'halme2', 'enzian', 'steine', 'hoch', 'd_verwehung', 'd_edelweiss', 'zunge', 'o_scheibe', 'o_treppe_frei', 'o_wolkenboot'}
+FLACH = {'halme1', 'halme2', 'enzian', 'steine', 'hoch', 'd_verwehung', 'd_edelweiss', 'zunge', 'o_scheibe', 'o_treppe_frei', 'o_wolkenboot', 'a_papier'}
 # Diese Teile sind immer beweglich. Angaben einer Karte gehen vor
 REGEL = {
     'wolkenschaf': {'wenn': 'q_horn=2', 'regt': 'schaf', 'schatten': 0},      # die Herde kommt erst nach der Aufgabe „Die Wolkenherde“
@@ -37,6 +37,8 @@ REGEL = {
 RAUCH = {'t_rasthaus': [122, 2], 't_schief': [108, 1], 'd_glockenguss': [27, 30]}
 # Diese rücken nie von selbst
 NAGELFEST = {'mauer', 'teehecke', 'tempel', 'kletterwand', 'zunge', 'fahnen', 'bambus', 'o_zungenberg', 'o_wendel_schuhe', 'o_wendel_bauch', 'o_wendel_kopf', 'berggesicht'}
+# Auf diesen Karten rollt ein starkes Wesen die Felsen weg (felsStoss in js/08g_hallen.js). Sie sind darum einzelne Dinge
+ROLLT = {'gipfel', 'nebeltreppe', 'wendelstein'}
 # Streusteine, die karte.py auf die Wiese würfelt. Stehen sie auf einem begehbaren Feld, rücken sie von selbst an den nächsten Rand
 STREU = {'steinturm', 'fels1', 'fels2', 'fels3'}
 # Fenster und Lampen im Bild: [x, y, halbe Breite, halbe Höhe, Art]. Art: 0 Scheibe (nachts warm), 1 bunt (behält die Farbe), 2 Feuer (bunt und flackert)
@@ -100,6 +102,9 @@ class Entwurf:
         try: self.lauf('vor')
         finally: sys.argv = alt
 
+    def vorlage(werk, name): return json.loads((werk / 'baukasten/stufen/karten' / (name + '.json')).read_text(encoding='utf8'))
+    vorlage = staticmethod(vorlage)
+
     def lauf(self, teil): exec(compile(self.t[teil], 'karte.py:' + teil, 'exec'), self.g)
     def bild(self, n): return self.g['bild'](n)
 
@@ -123,6 +128,22 @@ class Entwurf:
         for n in range(feld.shape[1] // b):
             if n != v: s = slice(n * b, (n + 1) * b); aus[:, s] = np.where(m[:, s], feld[:, v * b:(v + 1) * b], feld[:, s])
         return aus
+
+
+class Archiv(Entwurf):
+    """Das Leisenarchiv hat ein eigenes, kürzeres karte.py. Auch sein Licht ist linear, die Lampen stecken darin."""
+    def vorlage(werk, name): return json.loads((werk / 'baukasten/archiv/archiv.json').read_text(encoding='utf8'))
+    vorlage = staticmethod(vorlage)
+
+    def __init__(self, werk, name, vorlage, raster):
+        self.pfad = werk / 'baukasten/archiv/karte.py'; q = self.pfad.read_text(encoding='utf8')
+        for a, b in (("K_=json.load(open(U+'archiv.json'))", 'K_=VORLAGE'), ("json.load(open(U+'archiv.plan.json'))['raster']", 'RASTER')):
+            if q.count(a) != 1: raise SystemExit('karte.py hat sich geändert, diese Stelle fehlt: ' + a)
+            q = q.replace(a, b)
+        ort = [q.find(m) for m in ("sch=Image.new('L',(W,HH))", 'for i,j,look,dr in', 'for Y,b,X,T_,n in D:', 'for Y,b,X,T_,n in sorted(D', '# ---------- Licht:', 'Image.fromarray(a.clip')]
+        if -1 in ort or ort != sorted(ort): raise SystemExit('karte.py des Archivs hat sich geändert: ' + str(ort))
+        self.t = {'vor': q[:ort[0]], 'schatten': 'bi=BODEN.copy()\n' + q[ort[0]:ort[1]] + q[ort[2]:ort[3]] + 'bild_=bi\n', 'licht': 'bi=bild_\n' + q[ort[4]:ort[5]], 'lampen': ''}
+        self.g = {'__file__': str(self.pfad), '__name__': 'karte', 'VORLAGE': vorlage, 'RASTER': raster}; self.lauf('vor'); self.g['BODEN'] = self.g['bi'].copy()
 
 
 # ---------- Reihenfolge ----------
@@ -172,13 +193,14 @@ def baue(name, werk, daten, probe, pruefen):
         L, _ = nd.label(F); return L
     vorher, nachher = erreicht(frei0), erreicht(frei)
     for n in set(vorher[frei].tolist()):
-        if len(set(nachher[(vorher == n) & frei].tolist())) > 1: raise SystemExit('%s: sperren schneidet einen Weg ab' % name)
+        L = sorted(set(nachher[(vorher == n) & frei].tolist()), key=lambda q: -(nachher == q).sum())
+        if len(L) > 1: raise SystemExit('%s: sperren schneidet einen Weg ab, unerreichbar wären %s' % (name, [(int(x), int(y)) for q in L[1:] for y, x in zip(*np.where(nachher == q))][:12]))
     geht = frei.copy()
     for x0, y0, x1, y1 in A.get('betretbar', []): geht[y0:y1 + 1, x0:x1 + 1] = True      # Felder, die erst durch ein Rätsel oder einen Sprung betreten werden
 
     # ---- Vorlage des Zeichners, dazu unsere Änderungen ----
-    K = json.loads((werk / 'baukasten/stufen/karten' / (name + '.json')).read_text(encoding='utf8')); K.update(A.get('vorlage', {}))
-    listen = [*K['spuren']['haus'].values(), K['spuren']['frei'], K['spuren'].setdefault('wolken', []), K['gross']]
+    Art = Archiv if name == 'archiv' else Entwurf; K = Art.vorlage(werk, name); K.update(A.get('vorlage', {}))
+    listen = [K['spuren'], K['gross']] if name == 'archiv' else [*K['spuren']['haus'].values(), K['spuren']['frei'], K['spuren'].setdefault('wolken', []), K['gross']]
     def finde(n, x, y):
         for L in listen:
             for e in L:
@@ -187,6 +209,10 @@ def baue(name, werk, daten, probe, pruefen):
     for n, x, y, a, b in A.get('ruecken', []): e = finde(n, x, y)[1]; e[1], e[2] = a, b
     for n, x, y in A.get('weg', []): L, e = finde(n, x, y); L.remove(e)
     K['gross'] += [list(e) for e in A.get('dazu', [])]
+    zahl = np.random.RandomState(5)
+    for x0, x1, y in A.get('saum', []):                                     # Halme und Steine vor einer geraden Unterkante
+        x = x0
+        while x < x1: K['gross'].append([['halme1', 'halme1', 'halme2', 'halme1', 'steine'][zahl.randint(5)], x, y + zahl.randint(5) / 32, {'unter': 3, 'f': [.55, .7, .8, .9][zahl.randint(4)]}]); x += .24 + zahl.rand() * .16
     # ---- Teile auf begehbaren Feldern ----
     def fuss(Y, b, X, T):
         """Felder, auf denen das Teil steht: die Spalten, die knapp über dem Fuß noch Bild haben."""
@@ -196,11 +222,13 @@ def baue(name, werk, daten, probe, pruefen):
         return [(i, zeile) for i in range(max(0, l // 32), min(w - 1, r // 32) + 1) if 0 <= zeile < h and min(r, i * 32 + 31) - max(l, i * 32) + 1 > min(24, .4 * (r - l + 1))]
     platz_frei = lambda i, j: 0 <= i < w and 0 <= j < h and z[j][i] in '#^' and not any(0 <= i + a < w and 0 <= j + b < h and z[j + b][i + a] == '~' for a, b in ((0, 1),))
     regel = {n: {**REGEL.get(n, {}), **A.get('regeln', {}).get(n, {})} for n in {*REGEL, *A.get('regeln', {})}}
-    haeuser = {e[0] for e in K['haeuser']}; schritte = sorted(((dx, dy) for dx in range(-26, 27, 2) for dy in range(-16, 13, 4)), key=lambda q: (abs(q[0]) + 1.4 * abs(q[1]), q))
+    haeuser = {e[0] for e in K.get('haeuser', [])}; schritte = sorted(((dx, dy) for dx in range(-26, 27, 2) for dy in range(-16, 13, 4)), key=lambda q: (abs(q[0]) + 1.4 * abs(q[1]), q))
     def male(K, z, geht):
         """Eine Fassung der Karte rechnen lassen und die Teile in feste und bewegliche trennen. karte.py würfelt immer gleich oft, darum bleibt alles andere, wo es ist."""
-        E = Entwurf(werk, name, K, [''.join(r) for r in z]); feste, beweglich, streit, geschoben = [], [], [], 0
+        E = Art(werk, name, K, [''.join(r) for r in z]); feste, beweglich, streit, geschoben = [], [], [], 0
         for Y, b, X, T, n in E.g['D']:
+            i, j = int(X + b.width / 2) // 32, int(Y) // 32
+            if name in ROLLT and n == 'fels3' and Y % 32 == 30 and 0 <= i < w and 0 <= j < h and z[j][i] == '^' and abs(X + b.width / 2 - i * 32 - 16) < 2: beweglich.append([Y, b, X, T, n, False, {'wenn': '@fels', 'fx': i, 'fy': j}]); continue
             flach = (n in FLACH and Y < H * 1.5) or b.height < 18
             if not flach and n not in regel:
                 wo = lambda X, T: [f for f in fuss(Y, b, X, T) if geht[f[1], f[0]] and z[f[1]][f[0]] not in 'LD']
@@ -270,7 +298,7 @@ def baue(name, werk, daten, probe, pruefen):
         if o.get('schatten', 1):                                           # weicher Schatten am Fuß, wie karte.py ihn unter feste Dinge legt
             s = Image.new('L', b.size); ImageDraw.Draw(s).ellipse((b.width * .14, b.height - 9, b.width * .98, b.height + 5), fill=85); s = np.array(s.filter(ImageFilter.GaussianBlur(2))); m = a[..., 3] == 0; a[m] = np.dstack([np.full_like(s, 46), np.full_like(s, 38), np.full_like(s, 58), s])[m]
         key = hashlib.sha1(a.tobytes()).hexdigest()[:10]; bilder[key] = sauber(a); e = {'b': key, 'n': n}
-        for q in ('wenn', 'regt', 'art', 'dx', 'dy', 'tief', 'takt', 'weit'):
+        for q in ('wenn', 'regt', 'art', 'dx', 'dy', 'tief', 'takt', 'weit', 'fx', 'fy'):
             if q in o: e[q] = o[q]
         if rund:
             g = np.zeros_like(roh); yy, xx = np.mgrid[:b.height, :b.width]
@@ -321,11 +349,11 @@ def baue(name, werk, daten, probe, pruefen):
     rauch = [[X + RAUCH[n][0], T + RAUCH[n][1]] for Y, b, X, T, n, _ in feste if n in RAUCH]
 
     # ---- Hohes Gras, in dem die Figur steht ----
-    hoch = next((b for _, b, _, _, n, _ in feste if n == 'hoch'), None)
+    hoch, hx, ht = next(((b, X, T) for _, b, X, T, n, _ in feste if n in ('hoch', 'a_papier')), (None, 0, 0))
     if hoch is not None:
         t = Image.new('RGBA', (38, 38))
         for a, b in ((-9, -12), (8, -6), (-4, 2)): t.alpha_composite(hoch, (max(0, int(19 + a - hoch.width / 2)), max(0, 33 + b - hoch.height))) if 33 + b - hoch.height >= 0 and int(19 + a - hoch.width / 2) >= 0 else t.alpha_composite(hoch, (max(0, int(19 + a - hoch.width / 2)), 0), (max(0, -int(19 + a - hoch.width / 2)), max(0, hoch.height - 33 - b)))
-        bilder['hoch'] = Image.fromarray(gefaerbt(t, W // 2, H // 2))
+        bilder['hoch'] = Image.fromarray(gefaerbt(t, hx, ht))
 
     if probe:
         probe.mkdir(parents=True, exist_ok=True); im = Image.fromarray(fertig).convert('RGBA')
@@ -362,7 +390,7 @@ def baue(name, werk, daten, probe, pruefen):
          'extras': {n: [{**{q: v for q, v in d.items() if q not in 'bg'}, 'b': platz[d['b']], **({'g': platz[d['g']]} if 'g' in d else {})} if isinstance(d, dict) else d for d in L] for n, L in extras.items()},
          'stanzen': [platz[a] + [x, y, r] for a, x, y, r in B['stanzen']], 'licht': [platz[a] + [x, y, r, l] for a, x, y, r, l in B['licht']],
          'dinge': [{**{q: v for q, v in d.items() if q not in 'bg'}, 'b': platz[d['b']], **({'g': platz[d['g']]} if 'g' in d else {})} for d in B['dinge']]}
-    kurz = lambda v: json.dumps(v, ensure_ascii=False, separators=(',', ':')); block = 'STUFEN.bogen(%s, {\n' % json.dumps(name) + ',\n'.join('  %s: %s' % (q, '[\n    ' + ',\n    '.join(kurz(e) for e in v) + ']' if q == 'dinge' and v else kurz(v)) for q, v in V.items()) + '\n});'
+    kurz = lambda v: json.dumps(v, ensure_ascii=False, separators=(',', ':')); block = 'BILDKARTE.bogen(%s, {\n' % json.dumps(name) + ',\n'.join('  %s: %s' % (q, '[\n    ' + ',\n    '.join(kurz(e) for e in v) + ']' if q == 'dinge' and v else kurz(v)) for q, v in V.items()) + '\n});'
     kopf, rest = text.split('// BOGEN ANFANG', 1); schwanz = rest.split('// BOGEN ENDE', 1)[1]
     js.write_text(kopf + '// BOGEN ANFANG (schreibt tools/stufenbogen.py, nicht von Hand ändern)\n' + block + '\n// BOGEN ENDE' + schwanz, encoding='utf8')
     print('  Bild %d x %d %d KB, Bogen %d x %d %d KB' % (W, H, len(grund) // 1024, *bogen.size, len(teile) // 1024)); return len(grund) + len(teile)
