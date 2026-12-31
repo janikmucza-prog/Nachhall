@@ -1,0 +1,73 @@
+{
+ "saat": 3,
+ "ein": [
+  "s_boot",
+  "t_hut",
+  "s_uhr",
+  "t_ruder",
+  "s_sofa",
+  "s_kasten",
+  "s_schirm",
+  "s_wanne",
+  "t_reise",
+  "s_pferd",
+  "t_kamera",
+  "s_ski",
+  "t_post",
+  "s_fernrohr"
+ ],
+ "einzahl": 15,
+ "dunkel": 0.25,
+ "gross": [
+  [
+   "k_block",
+   3.5,
+   18,
+   {
+    "f": 0.86
+   }
+  ],
+  [
+   "k_block",
+   16.5,
+   18,
+   {
+    "f": 0.86
+   }
+  ],
+  [
+   "k_block",
+   16.5,
+   22,
+   {
+    "f": 0.86
+   }
+  ]
+ ],
+ "leer": "3,17 16,17 16,21",
+ "spuren": [
+  [
+   "t_labor",
+   9,
+   24.95,
+   0.95
+  ],
+  [
+   "t_echo",
+   23.3,
+   16.9
+  ],
+  [
+   "t_hut",
+   15.9,
+   11.9,
+   0.8
+  ],
+  [
+   "k_schale",
+   8.5,
+   5.9,
+   0.8
+  ]
+ ]
+}

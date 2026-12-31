@@ -1,0 +1,89 @@
+{
+ "saat": 6,
+ "ein": [
+  "s_boot",
+  "t_hut",
+  "s_uhr",
+  "t_ruder",
+  "s_sofa",
+  "s_kasten",
+  "s_schirm",
+  "s_wanne",
+  "t_reise",
+  "s_pferd",
+  "t_kamera",
+  "s_ski",
+  "t_post",
+  "s_fernrohr"
+ ],
+ "einzahl": 9,
+ "dunkel": 0.25,
+ "gross": [
+  [
+   "k_block",
+   31.5,
+   10,
+   {
+    "f": 0.86
+   }
+  ]
+ ],
+ "leer": "31,9",
+ "farben": {
+  "berg1": [
+   74,
+   154,
+   178
+  ],
+  "berg2": [
+   34,
+   92,
+   128
+  ],
+  "wand2": [
+   28,
+   104,
+   138
+  ],
+  "wand1": [
+   150,
+   222,
+   224
+  ],
+  "boden": [
+   210,
+   234,
+   240
+  ],
+  "tal": [
+   148,
+   196,
+   214
+  ]
+ },
+ "spuren": [
+  [
+   "t_bruecke",
+   24.5,
+   18.95,
+   0.9
+  ],
+  [
+   "t_seil",
+   31.9,
+   18.95
+  ],
+  [
+   "t_seil",
+   8.7,
+   14.9,
+   0.9
+  ],
+  [
+   "k_schale",
+   14.5,
+   4.9,
+   0.7
+  ]
+ ]
+}

@@ -1,0 +1,58 @@
+{
+ "saat": 12,
+ "stadt": "pflaster",
+ "rand": [
+  [
+   0.34,
+   [
+    "p_tanne1",
+    "p_tanne4"
+   ]
+  ],
+  [
+   0.44,
+   [
+    "p_laerche",
+    "p_laerche2"
+   ]
+  ],
+  [
+   0.62,
+   [
+    "p_tanne2",
+    "p_tanne1"
+   ]
+  ],
+  [
+   0.68,
+   [
+    "p_zacken",
+    "p_birke"
+   ]
+  ],
+  [
+   1.6,
+   [
+    "p_tanne3",
+    "p_tanne1",
+    "p_tanne4"
+   ]
+  ]
+ ],
+ "wolken": 0.1,
+ "spuren": [
+  [
+   "s_schneemann",
+   31.4,
+   5.1,
+   0.66
+  ],
+  [
+   "s_schneemann",
+   52.4,
+   39.4,
+   0.66
+  ]
+ ],
+ "leer": "30,4 35,4"
+}

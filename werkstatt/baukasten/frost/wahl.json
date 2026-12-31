@@ -1,0 +1,316 @@
+{
+"p_tanne1": {
+"z": 1
+},
+"w_welle": {
+"z": 1
+},
+"p_fels1": {
+"z": 1
+},
+"p_tanne2": {
+"z": 1
+},
+"p_tanne3": {
+"z": 2
+},
+"p_laerche": {
+"z": 1
+},
+"p_birke": {
+"z": 2,
+"frei": {
+"strich": 0.8
+}
+},
+"p_busch": {
+"z": 1
+},
+"p_fels2": {
+"z": 1
+},
+"p_zacken": {
+"z": 1
+},
+"p_eis1": {
+"z": 2
+},
+"p_eis2": {
+"z": 1,
+"frei": {
+"strich": 0.8
+}
+},
+"p_gras": {
+"z": 1,
+"ziel": [
+46,
+34
+]
+},
+"p_gras2": {
+"z": 1,
+"ziel": [
+46,
+34
+]
+},
+"p_stumpf": {
+"z": 1
+},
+"p_haufen": {
+"z": 2,
+"ton": [
+0.96,
+1,
+1.02
+]
+},
+"p_schild": {
+"z": 2
+},
+"p_bank": {
+"z": 2
+},
+"p_laterne": {
+"z": 1
+},
+"p_bruch": {
+"z": 2
+},
+"p_schilf": {
+"z": 1,
+"frei": {
+"strich": 0.8
+}
+},
+"h_koenig": {
+"z": 2
+},
+"h_bogen": {
+"z": 2,
+"frei": {
+"fuell": [
+24,
+52,
+108
+]
+}
+},
+"w_welle2": {
+"z": 2
+},
+"s_boot": {
+"z": 1,
+"frei": {}
+},
+"s_wanne": {
+"z": 2
+},
+"s_sofa": {
+"z": 2
+},
+"s_bett": {
+"z": 1
+},
+"s_pferd": {
+"z": 1
+},
+"s_schirm": {
+"z": 2
+},
+"s_uhr": {
+"z": 2
+},
+"s_kasten": {
+"z": 1
+},
+"s_fernrohr": {
+"z": 1
+},
+"s_wetter": {
+"z": 2
+},
+"s_bim": {
+"z": 2
+},
+"s_ski": {
+"z": 2
+},
+"s_drachen": {
+"z": 2
+},
+"s_holz": {
+"z": 1
+},
+"s_schneemann": {
+"z": 1
+},
+"s_hohl": {
+"z": 1
+},
+"n_nase": {
+"z": 2
+},
+"r_tor": {
+"z": 1
+},
+"b_vorhang": {
+"z": 2
+},
+"b_kasse": {
+"z": 1
+},
+"b_garderobe": {
+"z": 1
+},
+"b_bank": {
+"z": 2
+},
+"b_lampen": {
+"z": 2
+},
+"k_kristall": {
+"z": 2
+},
+"k_block": {
+"z": 2
+},
+"k_zapfen": {
+"z": 1
+},
+"k_gras": {
+"z": 1
+},
+"k_weiche": {
+"z": 2
+},
+"k_blume": {
+"z": 1,
+"frei": {
+"strich": 0.8
+}
+},
+"k_schale": {
+"z": 2
+},
+"t_zaehl": {
+"z": 2
+},
+"t_hut": {
+"z": 2
+},
+"t_sturz": {
+"z": 2
+},
+"t_wetter": {
+"z": 2
+},
+"t_post": {
+"z": 2
+},
+"t_schleif": {
+"z": 1
+},
+"t_ruder": {
+"z": 2
+},
+"t_angel": {
+"z": 1
+},
+"t_stern": {
+"z": 1
+},
+"t_zapfen": {
+"z": 1
+},
+"t_spur": {
+"z": 1
+},
+"t_axt": {
+"z": 1
+},
+"t_kamera": {
+"z": 1
+},
+"t_schlitten": {
+"z": 2
+},
+"t_gleiter": {
+"z": 1
+},
+"t_baelle": {
+"z": 1
+},
+"t_warn": {
+"z": 2
+},
+"t_kritik": {
+"z": 1
+},
+"t_labor": {
+"z": 2
+},
+"t_echo": {
+"z": 1
+},
+"t_bruecke": {
+"z": 1
+},
+"t_seil": {
+"z": 1
+},
+"t_reise": {
+"z": 2
+},
+"t_halt": {
+"z": 1
+},
+"t_leiter": {
+"z": 1
+},
+"p_eis3": {
+"stueck": "p_eis2",
+"z": 2,
+"ziel": [
+40,
+104
+]
+},
+"p_tanne4": {
+"stueck": "p_tanne1",
+"z": 2,
+"ziel": [
+84,
+136
+]
+},
+"p_fels3": {
+"stueck": "p_fels1",
+"z": 2,
+"ziel": [
+64,
+56
+]
+},
+"p_laerche2": {
+"stueck": "p_laerche",
+"z": 2
+},
+"k_kristall2": {
+"stueck": "k_kristall",
+"z": 1,
+"ziel": [
+52,
+52
+]
+},
+"p_zacken2": {
+"stueck": "p_zacken",
+"z": 2,
+"ziel": [
+84,
+122
+]
+}
+}

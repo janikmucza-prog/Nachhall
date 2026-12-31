@@ -1,0 +1,961 @@
+{
+ "arten": {
+  "ding": {
+   "vorlage": [
+    "stil"
+   ],
+   "vor": "The picture only shows the art style of a video game: detailed pixel art, thin dark outline, soft shading with light from the upper left. Do not copy its content. In this art style draw one single object: ",
+   "nach": " Plain flat solid bright magenta background, no shadow, no text, no letters."
+  }
+ },
+ "stuecke": {
+  "p_tanne1": {
+   "art": "ding",
+   "malen": [
+    768,
+    960
+   ],
+   "ziel": [
+    96,
+    132
+   ],
+   "text": "one tall fir tree covered with thick snow, deep blue green branches with many needles visible below the snow, snow is white with pale blue shadows, short brown trunk. Straight front view, flat bottom."
+  },
+  "w_welle": {
+   "art": "ding",
+   "malen": [
+    960,
+    832
+   ],
+   "ziel": [
+    56,
+    48
+   ],
+   "text": "one ocean wave frozen into clear ice in the middle of breaking, turquoise and light blue glassy ice, curled crest with frozen white foam and small icicles. Straight front view, flat bottom."
+  },
+  "p_fels1": {
+   "art": "ding",
+   "malen": [
+    960,
+    832
+   ],
+   "ziel": [
+    72,
+    56
+   ],
+   "text": "a rugged grey blue mountain rock with a thick cap of white snow and small icicles. Straight front view, flat bottom."
+  },
+  "p_tanne2": {
+   "art": "ding",
+   "malen": [
+    768,
+    960
+   ],
+   "ziel": [
+    84,
+    120
+   ],
+   "text": "one slightly crooked fir tree with snow on every branch, dark green needles clearly visible, some orange brown cones hanging. Straight front view, flat bottom, no letters."
+  },
+  "p_tanne3": {
+   "art": "ding",
+   "malen": [
+    832,
+    960
+   ],
+   "ziel": [
+    72,
+    84
+   ],
+   "text": "one small round young fir tree almost completely buried under a thick soft snow cap, only green branch tips look out, funny leaning tip. Straight front view, flat bottom, no letters."
+  },
+  "p_laerche": {
+   "art": "ding",
+   "malen": [
+    768,
+    960
+   ],
+   "ziel": [
+    98,
+    140
+   ],
+   "text": "one golden larch tree in winter, airy branches with warm golden yellow needles, some snow lying on the branches, brown trunk. Straight front view, flat bottom, no letters."
+  },
+  "p_birke": {
+   "art": "ding",
+   "malen": [
+    960,
+    960
+   ],
+   "ziel": [
+    116,
+    128
+   ],
+   "text": "one bare birch tree in winter, white trunk with black marks, fine branches covered with snow and frost, a few orange leaves left. Straight front view, flat bottom, no letters."
+  },
+  "p_busch": {
+   "art": "ding",
+   "malen": [
+    960,
+    704
+   ],
+   "ziel": [
+    72,
+    50
+   ],
+   "text": "a round holly bush with dark green leaves, many bright red berries and a cap of white snow. Straight front view, flat bottom, no letters."
+  },
+  "p_fels2": {
+   "art": "ding",
+   "malen": [
+    960,
+    704
+   ],
+   "ziel": [
+    58,
+    38
+   ],
+   "text": "three rounded grey blue stones close together, each with its own soft white snow cap. Straight front view, flat bottom, no letters."
+  },
+  "p_zacken": {
+   "art": "ding",
+   "malen": [
+    832,
+    960
+   ],
+   "ziel": [
+    92,
+    122
+   ],
+   "text": "a tall sharp mountain rock spire in blue grey, layered stone, snow on every ledge and icicles. Straight front view, flat bottom, no letters."
+  },
+  "p_eis1": {
+   "art": "ding",
+   "malen": [
+    832,
+    960
+   ],
+   "ziel": [
+    60,
+    76
+   ],
+   "text": "a cluster of big clear ice crystals, light blue and turquoise, sharp edges, white frost at the foot. Straight front view, flat bottom, no letters."
+  },
+  "p_eis2": {
+   "art": "ding",
+   "malen": [
+    640,
+    960
+   ],
+   "ziel": [
+    58,
+    128
+   ],
+   "text": "one tall pillar of glacier ice, turquoise to deep blue, cut like a tall crystal, white snow on the top. Straight front view, flat bottom, no letters."
+  },
+  "p_gras": {
+   "art": "ding",
+   "malen": [
+    960,
+    704
+   ],
+   "ziel": [
+    42,
+    30
+   ],
+   "text": "a tuft of tall dry golden grass stalks growing out of a small snow heap. Straight front view, flat bottom, no letters."
+  },
+  "p_gras2": {
+   "art": "ding",
+   "malen": [
+    960,
+    704
+   ],
+   "ziel": [
+    42,
+    28
+   ],
+   "text": "a small tuft of dry reddish brown heather twigs with frost, growing out of a small snow heap. Straight front view, flat bottom, no letters."
+  },
+  "p_stumpf": {
+   "art": "ding",
+   "malen": [
+    960,
+    704
+   ],
+   "ziel": [
+    44,
+    32
+   ],
+   "text": "an old tree stump with year rings and a thick snow cap. Straight front view, flat bottom, no letters."
+  },
+  "p_haufen": {
+   "art": "ding",
+   "malen": [
+    960,
+    704
+   ],
+   "ziel": [
+    62,
+    32
+   ],
+   "text": "a soft low heap of fresh snow with pale blue shadows. Straight front view, flat bottom, no letters."
+  },
+  "p_schild": {
+   "art": "ding",
+   "malen": [
+    832,
+    960
+   ],
+   "ziel": [
+    40,
+    46
+   ],
+   "text": "a small wooden signpost with one empty board, snow on the top and a small icicle. Straight front view, flat bottom, no letters."
+  },
+  "p_bank": {
+   "art": "ding",
+   "malen": [
+    960,
+    704
+   ],
+   "ziel": [
+    64,
+    44
+   ],
+   "text": "a simple wooden bench, snow cushion on the seat, a folded red checkered blanket. Straight front view, flat bottom, no letters."
+  },
+  "p_laterne": {
+   "art": "ding",
+   "malen": [
+    512,
+    960
+   ],
+   "ziel": [
+    30,
+    66
+   ],
+   "text": "an iron lantern on a wooden post with warm yellow light, small snow cap. Straight front view, flat bottom, no letters."
+  },
+  "p_bruch": {
+   "art": "ding",
+   "malen": [
+    960,
+    704
+   ],
+   "ziel": [
+    104,
+    62
+   ],
+   "text": "a broken fallen fir trunk with splintered end, roots and snow on top. Straight front view, flat bottom, no letters."
+  },
+  "p_schilf": {
+   "art": "ding",
+   "malen": [
+    832,
+    960
+   ],
+   "ziel": [
+    46,
+    58
+   ],
+   "text": "a clump of frozen brown cattail reeds with snow caps and frost. Straight front view, flat bottom, no letters."
+  },
+  "h_koenig": {
+   "art": "ding",
+   "malen": [
+    960,
+    960
+   ],
+   "ziel": [
+    178,
+    226
+   ],
+   "text": "one gigantic very old majestic fir tree, wide layered branches full of snow, dark green needles, many small golden glowing lights and straw stars in it, very thick trunk with a tiny door shaped hollow. Straight front view, flat bottom, no letters."
+  },
+  "h_bogen": {
+   "art": "ding",
+   "malen": [
+    1024,
+    832
+   ],
+   "ziel": [
+    348,
+    262
+   ],
+   "text": "a huge glacier gate: a giant natural arch of deep blue and turquoise glacier ice with snow on top and long icicles, in the middle a tall closed egg shaped plug of white ice with spiral grooves. Straight front view, flat bottom, no letters."
+  },
+  "w_welle2": {
+   "art": "ding",
+   "malen": [
+    960,
+    704
+   ],
+   "ziel": [
+    58,
+    42
+   ],
+   "text": "a low frozen wave of clear blue ice with a small curled crest and frozen white foam. Straight front view, flat bottom, no letters."
+  },
+  "s_boot": {
+   "art": "ding",
+   "malen": [
+    960,
+    704
+   ],
+   "ziel": [
+    104,
+    54
+   ],
+   "text": "an old red wooden rowing boat with one oar, stuck in a small block of clear ice, snow in the boat. Side view. Straight front view, flat bottom, no letters."
+  },
+  "s_wanne": {
+   "art": "ding",
+   "malen": [
+    960,
+    704
+   ],
+   "ziel": [
+    68,
+    54
+   ],
+   "text": "a white bathtub with golden lion feet, full of frozen soap bubbles, a yellow rubber duck on top. Straight front view, flat bottom, no letters."
+  },
+  "s_sofa": {
+   "art": "ding",
+   "malen": [
+    960,
+    704
+   ],
+   "ziel": [
+    72,
+    48
+   ],
+   "text": "an old green velvet sofa with a snow cushion and one yellow pillow. Straight front view, flat bottom, no letters."
+  },
+  "s_bett": {
+   "art": "ding",
+   "malen": [
+    960,
+    704
+   ],
+   "ziel": [
+    74,
+    52
+   ],
+   "text": "an old wooden bed with a red checkered blanket, half frozen in clear blue ice. Straight front view, flat bottom, no letters."
+  },
+  "s_pferd": {
+   "art": "ding",
+   "malen": [
+    832,
+    960
+   ],
+   "ziel": [
+    60,
+    70
+   ],
+   "text": "one wooden carousel horse with golden pole, white body, red saddle, small icicles at the mane. Straight front view, flat bottom, no letters."
+  },
+  "s_schirm": {
+   "art": "ding",
+   "malen": [
+    832,
+    960
+   ],
+   "ziel": [
+    40,
+    58
+   ],
+   "text": "a closed red and white beach umbrella stuck in a block of ice with a snow cap. Straight front view, flat bottom, no letters."
+  },
+  "s_uhr": {
+   "art": "ding",
+   "malen": [
+    640,
+    960
+   ],
+   "ziel": [
+    34,
+    72
+   ],
+   "text": "an old wooden grandfather clock with a pendulum, clock face without numbers, snow on top, icicles. Straight front view, flat bottom, no letters."
+  },
+  "s_kasten": {
+   "art": "ding",
+   "malen": [
+    640,
+    960
+   ],
+   "ziel": [
+    30,
+    52
+   ],
+   "text": "a yellow mailbox on a post with a snow cap, one frozen envelope looks out. Straight front view, flat bottom, no letters."
+  },
+  "s_fernrohr": {
+   "art": "ding",
+   "malen": [
+    832,
+    960
+   ],
+   "ziel": [
+    48,
+    54
+   ],
+   "text": "a brass telescope on a wooden tripod with a small snow cap. Straight front view, flat bottom, no letters."
+  },
+  "s_wetter": {
+   "art": "ding",
+   "malen": [
+    960,
+    960
+   ],
+   "ziel": [
+    72,
+    76
+   ],
+   "text": "a small wooden weather house with two doors like a toy house, a tiny wooden man with umbrella and a tiny wooden woman with a sun hat stand in the two doors, snow on the roof. Straight front view, flat bottom, no letters."
+  },
+  "s_bim": {
+   "art": "ding",
+   "malen": [
+    832,
+    960
+   ],
+   "ziel": [
+    50,
+    58
+   ],
+   "text": "a small golden bell frozen inside one clear block of blue ice. Straight front view, flat bottom, no letters."
+  },
+  "s_ski": {
+   "art": "ding",
+   "malen": [
+    832,
+    960
+   ],
+   "ziel": [
+    50,
+    62
+   ],
+   "text": "a pair of crossed old wooden skis and poles stuck in a snow heap, a red woolen hat hangs on one ski. Straight front view, flat bottom, no letters."
+  },
+  "s_drachen": {
+   "art": "ding",
+   "malen": [
+    832,
+    960
+   ],
+   "ziel": [
+    48,
+    62
+   ],
+   "text": "a torn orange paper kite with a long ribbon tail caught on a snowy pole. Straight front view, flat bottom, no letters."
+  },
+  "s_holz": {
+   "art": "ding",
+   "malen": [
+    960,
+    704
+   ],
+   "ziel": [
+    76,
+    52
+   ],
+   "text": "a neat stack of firewood logs with snow on top. Straight front view, flat bottom, no letters."
+  },
+  "s_schneemann": {
+   "art": "ding",
+   "malen": [
+    832,
+    960
+   ],
+   "ziel": [
+    58,
+    76
+   ],
+   "text": "one friendly snowman with a blue hat, carrot nose, green scarf, stick arms, a small bird sits on his hand. Straight front view, flat bottom, no letters."
+  },
+  "s_hohl": {
+   "art": "ding",
+   "malen": [
+    960,
+    960
+   ],
+   "ziel": [
+    86,
+    72
+   ],
+   "text": "one big hollow tree stump with a round dark entrance, a small green curtain and a tiny lamp, thick snow cap. Straight front view, flat bottom, no letters."
+  },
+  "n_nase": {
+   "art": "ding",
+   "malen": [
+    960,
+    704
+   ],
+   "ziel": [
+    92,
+    62
+   ],
+   "text": "an overhanging rock ledge like a small stone roof, grey blue stone, thick snow on top, long icicles hanging down, dark dry hollow below. Straight front view, flat bottom, no letters."
+  },
+  "r_tor": {
+   "art": "ding",
+   "malen": [
+    960,
+    704
+   ],
+   "ziel": [
+    78,
+    60
+   ],
+   "text": "a wooden start gate of a sled run: two posts with a yellow banner without writing, small flags, snow. Straight front view, flat bottom, no letters."
+  },
+  "b_vorhang": {
+   "art": "ding",
+   "malen": [
+    640,
+    960
+   ],
+   "ziel": [
+    52,
+    86
+   ],
+   "text": "one red velvet theatre curtain tied to the side with a golden rope, hanging at a wooden post with snow on top. Straight front view, flat bottom, no letters."
+  },
+  "b_kasse": {
+   "art": "ding",
+   "malen": [
+    960,
+    960
+   ],
+   "ziel": [
+    78,
+    82
+   ],
+   "text": "a small theatre ticket booth, yellow and red striped roof with snow, round window opening, golden bell. Straight front view, flat bottom, no letters."
+  },
+  "b_garderobe": {
+   "art": "ding",
+   "malen": [
+    960,
+    960
+   ],
+   "ziel": [
+    72,
+    68
+   ],
+   "text": "a wooden clothes rack with five colorful winter coats and hats, snow on top. Straight front view, flat bottom, no letters."
+  },
+  "b_bank": {
+   "art": "ding",
+   "malen": [
+    960,
+    704
+   ],
+   "ziel": [
+    58,
+    38
+   ],
+   "text": "a small theatre bench with a red velvet seat and wooden back, some snow on the back rest. Straight front view, flat bottom, no letters."
+  },
+  "b_lampen": {
+   "art": "ding",
+   "malen": [
+    1024,
+    512
+   ],
+   "ziel": [
+    64,
+    26
+   ],
+   "text": "a row of three brass footlights with shell shaped reflectors and warm yellow light. Straight front view, flat bottom, no letters."
+  },
+  "k_kristall": {
+   "art": "ding",
+   "malen": [
+    832,
+    960
+   ],
+   "ziel": [
+    48,
+    60
+   ],
+   "text": "a bright cluster of turquoise glacier crystals with inner light, some small crystals at the foot. Straight front view, flat bottom, no letters."
+  },
+  "k_block": {
+   "art": "ding",
+   "malen": [
+    960,
+    704
+   ],
+   "ziel": [
+    62,
+    50
+   ],
+   "text": "one big clear rectangular block of ice, smooth empty front side, white frost at the edges. Straight front view, flat bottom, no letters."
+  },
+  "k_zapfen": {
+   "art": "ding",
+   "malen": [
+    832,
+    960
+   ],
+   "ziel": [
+    42,
+    72
+   ],
+   "text": "a group of ice stalagmites rising from the ground like white blue candles. Straight front view, flat bottom, no letters."
+  },
+  "k_gras": {
+   "art": "ding",
+   "malen": [
+    960,
+    704
+   ],
+   "ziel": [
+    40,
+    28
+   ],
+   "text": "a tuft of delicate white blue frost flowers like feathers of ice. Straight front view, flat bottom, no letters."
+  },
+  "k_weiche": {
+   "art": "ding",
+   "malen": [
+    832,
+    960
+   ],
+   "ziel": [
+    42,
+    54
+   ],
+   "text": "an old iron railway switch lever with a red handle and round counterweight on a stone base, frost. Straight front view, flat bottom, no letters."
+  },
+  "k_blume": {
+   "art": "ding",
+   "malen": [
+    960,
+    704
+   ],
+   "ziel": [
+    44,
+    34
+   ],
+   "text": "glowing pale green ice flowers with star shaped petals. Straight front view, flat bottom, no letters."
+  },
+  "k_schale": {
+   "art": "ding",
+   "malen": [
+    960,
+    704
+   ],
+   "ziel": [
+    60,
+    40
+   ],
+   "text": "a round shallow bowl of ice filled with softly glowing golden light. Straight front view, flat bottom, no letters."
+  },
+  "t_zaehl": {
+   "art": "ding",
+   "malen": [
+    960,
+    704
+   ],
+   "ziel": [
+    56,
+    44
+   ],
+   "text": "a slate board on a small stand with many chalk tally marks and a pair of mountain boots beside it. Straight front view, flat bottom, no letters."
+  },
+  "t_hut": {
+   "art": "ding",
+   "malen": [
+    640,
+    960
+   ],
+   "ziel": [
+    40,
+    64
+   ],
+   "text": "a wooden post with three lost winter hats and a long striped scarf blowing to the right. Straight front view, flat bottom, no letters."
+  },
+  "t_sturz": {
+   "art": "ding",
+   "malen": [
+    960,
+    704
+   ],
+   "ziel": [
+    66,
+    40
+   ],
+   "text": "a big soft mattress in the snow with a deep body print, one broken ski beside it. Straight front view, flat bottom, no letters."
+  },
+  "t_wetter": {
+   "art": "ding",
+   "malen": [
+    960,
+    704
+   ],
+   "ziel": [
+    66,
+    54
+   ],
+   "text": "a wooden notice board with six small painted pictures: sun, big feather, cloud, wind swirl, hail balls, snow flake. Straight front view, flat bottom, no letters."
+  },
+  "t_post": {
+   "art": "ding",
+   "malen": [
+    960,
+    704
+   ],
+   "ziel": [
+    74,
+    50
+   ],
+   "text": "a small wooden sled loaded with frozen blue envelopes and parcels, a brass horn lies on top. Straight front view, flat bottom, no letters."
+  },
+  "t_schleif": {
+   "art": "ding",
+   "malen": [
+    960,
+    704
+   ],
+   "ziel": [
+    62,
+    52
+   ],
+   "text": "a foot powered grindstone on a wooden frame, two pairs of old ice skates hang on it. Straight front view, flat bottom, no letters."
+  },
+  "t_ruder": {
+   "art": "ding",
+   "malen": [
+    832,
+    960
+   ],
+   "ziel": [
+    44,
+    60
+   ],
+   "text": "two old wooden oars and a captains hat leaning on a snowy post with a rope. Straight front view, flat bottom, no letters."
+  },
+  "t_angel": {
+   "art": "ding",
+   "malen": [
+    960,
+    704
+   ],
+   "ziel": [
+    62,
+    42
+   ],
+   "text": "a round ice fishing hole with blue water, a tiny folding stool and a short fishing rod in a holder. Straight front view, flat bottom, no letters."
+  },
+  "t_stern": {
+   "art": "ding",
+   "malen": [
+    832,
+    960
+   ],
+   "ziel": [
+    50,
+    58
+   ],
+   "text": "a small table with a round star map without letters, a candle glass and a warm teapot. Straight front view, flat bottom, no letters."
+  },
+  "t_zapfen": {
+   "art": "ding",
+   "malen": [
+    960,
+    704
+   ],
+   "ziel": [
+    58,
+    44
+   ],
+   "text": "a wooden sorting box with many compartments, each with different fir cones and one icicle. Straight front view, flat bottom, no letters."
+  },
+  "t_spur": {
+   "art": "ding",
+   "malen": [
+    960,
+    704
+   ],
+   "ziel": [
+    60,
+    44
+   ],
+   "text": "a pair of old snowshoes leaning on a basket, beside it three white plaster casts of animal paw prints. Straight front view, flat bottom, no letters."
+  },
+  "t_axt": {
+   "art": "ding",
+   "malen": [
+    960,
+    704
+   ],
+   "ziel": [
+    60,
+    46
+   ],
+   "text": "a tree stump used as a table with a thermos bottle, a sandwich and an axe with a flower tied to the handle. Straight front view, flat bottom, no letters."
+  },
+  "t_kamera": {
+   "art": "ding",
+   "malen": [
+    832,
+    960
+   ],
+   "ziel": [
+    44,
+    60
+   ],
+   "text": "an old wooden folding camera on a tripod with a dark green cloth over it, snow on top. Straight front view, flat bottom, no letters."
+  },
+  "t_schlitten": {
+   "art": "ding",
+   "malen": [
+    960,
+    704
+   ],
+   "ziel": [
+    66,
+    50
+   ],
+   "text": "three wooden sleds stacked and leaning on a snowy post, one with a small red cushion. Straight front view, flat bottom, no letters."
+  },
+  "t_gleiter": {
+   "art": "ding",
+   "malen": [
+    960,
+    704
+   ],
+   "ziel": [
+    92,
+    58
+   ],
+   "text": "a small folded hang glider with yellow and white cloth wings lying in the snow, a flying cap beside it. Straight front view, flat bottom, no letters."
+  },
+  "t_baelle": {
+   "art": "ding",
+   "malen": [
+    960,
+    704
+   ],
+   "ziel": [
+    58,
+    44
+   ],
+   "text": "a perfect pyramid of ten round white snowballs on a small blue cloth, a ruler and a brush beside it. Straight front view, flat bottom, no letters."
+  },
+  "t_warn": {
+   "art": "ding",
+   "malen": [
+    832,
+    960
+   ],
+   "ziel": [
+    44,
+    66
+   ],
+   "text": "a watch post: a pole with an orange flag, a brass bell and binoculars hanging on a hook, snow. Straight front view, flat bottom, no letters."
+  },
+  "t_kritik": {
+   "art": "ding",
+   "malen": [
+    960,
+    704
+   ],
+   "ziel": [
+    56,
+    48
+   ],
+   "text": "a folding armchair with a fur blanket, a crate of tomatoes and an hourglass beside it. Straight front view, flat bottom, no letters."
+  },
+  "t_labor": {
+   "art": "ding",
+   "malen": [
+    960,
+    704
+   ],
+   "ziel": [
+    78,
+    56
+   ],
+   "text": "a scientist table in the ice with glass flasks, a big gramophone horn, a notebook without writing and a heater. Straight front view, flat bottom, no letters."
+  },
+  "t_echo": {
+   "art": "ding",
+   "malen": [
+    960,
+    704
+   ],
+   "ziel": [
+    64,
+    50
+   ],
+   "text": "a small shelf with eight glass jars closed with cloth, each jar holds a softly glowing swirl. Straight front view, flat bottom, no letters."
+  },
+  "t_bruecke": {
+   "art": "ding",
+   "malen": [
+    960,
+    704
+   ],
+   "ziel": [
+    82,
+    50
+   ],
+   "text": "a small unfinished wooden plank bridge on two trestles with a hammer, a saw and a pile of boards. Straight front view, flat bottom, no letters."
+  },
+  "t_seil": {
+   "art": "ding",
+   "malen": [
+    960,
+    704
+   ],
+   "ziel": [
+    50,
+    40
+   ],
+   "text": "a coil of climbing rope, an ice pick and a small blue backpack. Straight front view, flat bottom, no letters."
+  },
+  "t_reise": {
+   "art": "ding",
+   "malen": [
+    960,
+    704
+   ],
+   "ziel": [
+    58,
+    46
+   ],
+   "text": "an old brown suitcase used as a seat with a yellow cushion, a basket with knitting wool and a teacup. Straight front view, flat bottom, no letters."
+  },
+  "t_halt": {
+   "art": "ding",
+   "malen": [
+    832,
+    960
+   ],
+   "ziel": [
+    44,
+    64
+   ],
+   "text": "a small railway stop post with a round green signal lamp and a brass bell, snow on top. Straight front view, flat bottom, no letters."
+  },
+  "t_leiter": {
+   "art": "ding",
+   "malen": [
+    832,
+    960
+   ],
+   "ziel": [
+    46,
+    66
+   ],
+   "text": "a small wooden step ladder with a long lamp lighter stick and three glass lanterns in green, blue and yellow. Straight front view, flat bottom, no letters."
+  }
+ }
+}
