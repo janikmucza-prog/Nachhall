@@ -1,6 +1,6 @@
 # Bildkarten
 
-Eine Bildkarte ist eine Karte, die als ein fertiges Bild gemalt ist: die elf Karten des Stufenlands, das Leisenarchiv und die zwölf Karten des Tieflichts. Wie bei jeder gemalten Landschaft (`docs/landschaften.md`) ändert sich nur das Aussehen. Raster, Türen, Figuren, Funde und Aufgaben bleiben. Fehlt ein Bild, gilt die alte Zeichnung.
+Eine Bildkarte ist eine Karte, die als ein fertiges Bild gemalt ist: die elf Karten des Stufenlands, das Leisenarchiv, die zwölf Karten des Tieflichts und die neun der Goldheide. Wie bei jeder gemalten Landschaft (`docs/landschaften.md`) ändert sich nur das Aussehen. Raster, Türen, Figuren, Funde und Aufgaben bleiben. Fehlt ein Bild, gilt die alte Zeichnung.
 
 | Datei | Inhalt |
 |---|---|
@@ -25,7 +25,7 @@ Orte sind Felder mit Nachkommastellen: x ist die Mitte des Teils, y seine Unterk
 | Feld | Bedeutung |
 |---|---|
 | `weg` | `[n, x, y]` Teil weglassen |
-| `ruecken` | `[n, x, y, neu x, neu y]` Teil versetzen |
+| `ruecken` | `[n, x, y, neu x, neu y]` Teil versetzen. Bei Bäumen in einem Ort der Goldheide geht dahinter noch eine Größe, 1 ist unverändert |
 | `dazu` | `[n, x, y, {…}]` Teil hinzufügen, das vierte Feld wie in karte.py |
 | `saum` | `[von x, bis x, y]` Halme und Steine vor einer geraden Unterkante |
 | `sperren` | `[x, y]` Feld, auf dem etwas steht und das man nicht mehr betreten kann. Darf keinen Weg und keine Aufgabe abschneiden |
@@ -33,6 +33,7 @@ Orte sind Felder mit Nachkommastellen: x ist die Mitte des Teils, y seine Unterk
 | `betretbar` | `[x0, y0, x1, y1]` Felder, die erst nach einem Rätsel oder Sprung betreten werden |
 | `vorlage` | überschreibt Felder der Vorlage aus der Werkstatt |
 | `staende.vorlagen` | je Schalterstand eine Vorlage (Drehscheibe). Gespeichert werden nur die Felder, die anders aussehen |
+| `hoch` | Name des Teils, das als hohes Gras vor der Figur steht (Goldheide: `p_gerste\|halme`, `p_mohn\|halme`) |
 | `guete` | Güte des Bilds, sonst 82 |
 
 ## Angaben für Bewegliches
@@ -46,9 +47,13 @@ Orte sind Felder mit Nachkommastellen: x ist die Mitte des Teils, y seine Unterk
 Felder darin: `f` Größe, `spiegel`, `schatten` (0 oder 1), `dx` und `dy` Verschiebung in Punkten, `wenn` Bedingung, `regt` Bewegung.
 
 - **Bedingung:** `lach1` Merker gesetzt, `!griff` nicht gesetzt, `q_horn=2` Merker hat diesen Wert, `@spiegel` Frage aus `BILDKARTE.frage`. Mit `&` verbunden müssen alle gelten.
-- **Bewegung:** `schaf`, `schnur`, `fahnen`, `pendel`. Eine neue kommt in `BILDKARTE.regt`.
+- **Bewegung:** `schaf`, `schnur`, `fahnen`, `pendel`, `boot`, `drachen`, `wetterhahn`, `picken`, `windmuehle`, `radlinks`, `radrechts`, `brunnen`, `uhrturm`. Eine neue kommt in `BILDKARTE.regt`.
 
-Was nicht in Angaben passt, steht im dritten Wert von `BILDKARTE.karte`: `boden(X, k)` malt in den fertigen Boden (Kreidestriche am Zungengrat), `innen: true` heißt, dass das Licht schon im Bild ist und weder Nacht noch Dunkelheit darüber kommt (Leisenarchiv).
+Was nicht in Angaben passt, steht im dritten Wert von `BILDKARTE.karte`: `bewege(k, t, nr)` setzt in jedem Bild Dinge an ihren Ort (die springenden Scheuchen), `boden(X, k)` malt in den fertigen Boden (Kreidestriche am Zungengrat), `innen: true` heißt, dass das Licht schon im Bild ist und weder Nacht noch Dunkelheit darüber kommt (Leisenarchiv).
+
+## Strohweiler und Großwinden
+
+Häuser und Sachen heißen dort `stadt/NUMMER` und `haus/NUMMER`, die Nummern stehen in der Werkstatt unter `baukasten/heide/stadt`. Neu gemalte Bilder aus `baukasten/heide/haeuser` gehen vor. Alle stehen genau da, wo sie immer standen, darum meldet das Werkzeug bei ihnen keine begehbaren Felder. Die Bäume heißen wie sonst und lassen sich mit `ruecken` und `weg` verschieben. Zwei Angaben gibt es nur hier: `licht` nennt je Nummer die Fenster als `[x, y, halbe Breite, halbe Höhe, Art]` im Bild, `rauch` die Schornsteine in Punkten der Karte.
 
 ## Regeln
 

@@ -38,7 +38,7 @@ async function lade(L) {
 
 // ---------- Bedingungen ----------
 Object.assign(BILDKARTE.frage, {
-  spiegel: (o) => !!spiegelStand(o.fx, o.fy), sturmaar: () => !!SP.gebunden[wesenNr('Sturmaar')], aeonechs: () => !!SP.gebunden[wesenNr('Äonechs')], fels: (o, k) => k.z[o.fy][o.fx] === '^',
+  spiegel: (o) => !!spiegelStand(o.fx, o.fy), sturmaar: () => !!SP.gebunden[wesenNr('Sturmaar')], schleuseleer: () => [8, 9].includes(SP.flags.heide_schleuse || 0), aeonechs: () => !!SP.gebunden[wesenNr('Äonechs')], fels: (o, k) => k.z[o.fy][o.fx] === '^',
 });
 const gilt = BILDKARTE.gilt = (o, k, wenn = o.wenn) => !wenn || wenn.split('&').every(t => {
   const nicht = t[0] === '!', n = nicht ? t.slice(1) : t, [name, wert] = n.split('='), ja = n[0] === '@' ? BILDKARTE.frage[n.slice(1)](o, k) : wert === undefined ? fl(name) : String(SP.flags[name] || 0) === wert; return !!ja !== nicht;
@@ -53,7 +53,7 @@ function grundBild(k, L) {
 }
 function teile(k, L) {
   const alt = k.teile || (k.bodenJe && k.bodenJe[k.bodenStand] && { boden: k.bodenJe[k.bodenStand] }), boden = alt ? alt.boden : [grundBild(k, L)], D = [];
-  const vorn = (alt && alt.vorn) || L.stanzen.map(([, , w, h, x, t, y], i) => { const [b, X] = neu(w, h); X.drawImage(L.masken[i], 0, 0); X.globalCompositeOperation = 'source-in'; X.drawImage(boden[0], x, t, w, h, 0, 0, w, h); return { x, t, y, b, stanze: true }; });
+  const vorn = (alt && alt.vorn) || vordergrund(L, boden[0]);
   D.push(...vorn); for (const o of L.lose) D.push(Object.assign({}, o, { extra: true, bild: o.b }));
   for (let y = 0; y < k.h; y++) for (let x = 0; x < k.w; x++) if ('TE'.includes(k.z[y][x])) { const f = k.z[y][x] === 'T', b = zubehoer(f ? 'beutel' : 'brief'); D.push({ extra: true, x: x * K2 + 16 - (b.width >> 1), t: y * K2 + (f ? 27 : 25) - b.height, y: y * K2 + 31, b }); }
   for (const e of k.extras || []) {
@@ -63,6 +63,7 @@ function teile(k, L) {
   }
   const t = { boden, dinge: D, vorn, kaesten: [], leben: D.filter(o => o.wenn || o.wahl || o.regt) }; for (const o of t.leben) stellen(o, k); return t;
 }
+const vordergrund = (L, boden) => L.stanzen.map(([, , w, h, x, t, y], i) => { const [b, X] = neu(w, h); X.drawImage(L.masken[i], 0, 0); X.globalCompositeOperation = 'source-in'; X.drawImage(boden, x, t, w, h, 0, 0, w, h); return { x, t, y, b, stanze: true, extra: true }; });
 // Was gerade zu sehen ist: Bedingung prüfen, bei Aufgabendingen die passende Fassung nehmen. Geändert wird nur, wenn eine andere gilt
 function stellen(o, k) {
   if (!o.wahl) { const an = gilt(o, k); if (o.jetzt !== an) { o.jetzt = an; o.b = an ? o.bild : LEER; } return; }
@@ -73,10 +74,26 @@ function stellen(o, k) {
 // ---------- Bewegung ----------
 // Jede Art malt ihr Bild b an die Stelle x, y. nr zählt die Bilder, saat ist je Ding anders
 const streifen = (X, b, x, y, breit, hub) => { for (let i = 0; i < b.width; i += breit) X.drawImage(b, i, 0, Math.min(breit, b.width - i), b.height, x + i, y + Math.round(hub(i)), Math.min(breit, b.width - i), b.height); };
+const windWinkel = (nr) => nr / 137;      // der Winkel der großen Mühle
+// Ein Wasserrad mit zehn Speichen: Gischt und Achse bleiben stehen, das Rad dreht sich. Es entsteht aus einem sauberen Fünftel des Bilds, das beim Winkel ab beginnt. Die Achse ist bei achse frei zu sehen
+const wasserrad = (ab, achse) => (X, b, x, y, nr) => {
+  const mx = 52, my = 42, r = 36, tief = 64, grad = Math.PI / 180, rad = stoff('wasserrad' + ab, () => { const [c, Y] = neu(r * 2, r * 2); for (let i = 0; i < 5; i++) { Y.save(); Y.translate(r, r); Y.rotate(i * 72 * grad); Y.beginPath(); Y.moveTo(0, 0); Y.arc(0, 0, r, (ab - 0.6) * grad, (ab + 72.6) * grad); Y.clip(); Y.drawImage(b, -mx, -my); Y.restore(); } return c; });
+  X.save(); X.beginPath(); X.rect(x, y, b.width, b.height); X.arc(x + mx, y + my, r, 0, 7); X.clip('evenodd'); X.drawImage(b, x, y); X.restore();
+  X.drawImage(b, achse, my - 5, 8, 10, x + (achse > mx ? mx : mx - r), y + my - 5, r, 10);
+  X.save(); X.beginPath(); X.rect(x, y, b.width, tief); X.clip(); X.translate(x + mx, y + my); X.rotate(nr / 60 * (achse > mx ? 1 : -1)); X.drawImage(rad, -r, -r); X.restore(); X.drawImage(b, 0, tief, b.width, b.height - tief, x, y + tief, b.width, b.height - tief);
+};
 Object.assign(BILDKARTE.regt, {
   schaf(X, b, x, y, nr, saat) { const t = nr + saat * 7; X.drawImage(b, x + Math.round(Math.sin(t / 190) * 5), y + Math.round(Math.sin(t / 46) * 1.5)); },      // treibt auf der Wolke
   schnur(X, b, x, y, nr, saat) { streifen(X, b, x, y, 4, i => Math.sin(i / b.width * Math.PI) * Math.sin((nr + saat * 9) / 38) * 1.6); },      // an den Enden fest
   fahnen(X, b, x, y, nr, saat) { streifen(X, b, x, y, 3, i => i < 8 || i > b.width - 10 ? 0 : Math.sin(nr / 11 - i / 9 + saat) * 1.4); },
+  boot(X, b, x, y, nr) { X.drawImage(b, x, y + Math.round(Math.sin(nr / 40) * 1.6)); },
+  drachen(X, b, x, y, nr, saat) { X.drawImage(b, x + Math.round(Math.sin(nr / 50 + saat) * 30), y + Math.round(Math.sin(nr / 34 + saat) * 14)); },
+  wetterhahn(X, b, x, y, nr) { const f = Math.cos(nr / 9 + 1), w = Math.max(2, Math.abs(f) * b.width); X.save(); X.translate(x + b.width / 2, y); X.scale(f < 0 ? -w / b.width : w / b.width, 1); X.drawImage(b, -b.width / 2, 0); X.restore(); },      // findet die Richtung nicht
+  picken(X, b, x, y, nr, saat) { const w = Math.ceil(b.width / 3); for (let i = 0; i < 3; i++) { const p = Math.sin((nr + saat * 13 + i * 71) / 23) > 0.72 && nr >> 3 & 1 ? 1 : 0, br = Math.min(w, b.width - i * w); X.drawImage(b, i * w, 0, br, b.height, x + i * w, y + p, br, b.height); } },      // drei Tiere nebeneinander, mal nickt das eine, mal das andere
+  windmuehle(X, b, x, y, nr) { X.save(); X.translate(x + b.width / 2, y + b.height / 2); X.rotate(windWinkel(nr)); X.drawImage(b, -b.width / 2, -b.height / 2); X.restore(); },
+  radlinks: wasserrad(278, 6), radrechts: wasserrad(190, 88),      // wohin die Achse zeigt
+  brunnen(X, b, x, y, nr) { X.drawImage(b, x, y); X.fillStyle = 'rgba(214,246,255,0.9)'; for (let i = 0; i < 8; i++) { const p = (nr / 44 + i * 0.37) % 1, s = i & 1 ? 1 : -1; X.fillRect(Math.round(x + 61 + s * (3 + p * (12 + i * 2))), Math.round(y + 66 - Math.sin(p * Math.PI) * 9 + p * 24), 2, 2); } },
+  uhrturm(X, b, x, y) { X.drawImage(b, x, y); const alt = stadtBild('uhrturm', 0, STADT_DING.uhrturm.phase()); X.save(); X.beginPath(); X.arc(x + 62.5, y + 104, 18, 0, 7); X.clip(); X.drawImage(alt, x, y); X.restore(); },      // das Zifferblatt zeigt die Stunde im Spiel
   pendel(X, b, x, y, nr, saat) { const w = Math.sin((nr + saat * 5) / 30) * 2; for (let j = 0; j < b.height; j += 4) X.drawImage(b, 0, j, b.width, 4, x + Math.round(w * j / b.height), y + j, b.width, 4); },
 });
 const maleDing = (X, o, b, kx, ky, nr) => (BILDKARTE.regt[o.regt] || ((Y, c, x, y) => Y.drawImage(c, x, y)))(X, b, o.x - kx, o.t - ky, nr, (o.x + o.t) % 97);
@@ -85,13 +102,18 @@ const maleDing = (X, o, b, kx, ky, nr) => (BILDKARTE.regt[o.regt] || ((Y, c, x, 
 const glanz = (r, f) => stoff('bildglanz' + r + f, () => { const [c, X] = neu(r * 2, r * 2), g = X.createRadialGradient(r, r, 0, r, r, r); g.addColorStop(0, 'rgba(' + f + ',0.42)'); g.addColorStop(0.35, 'rgba(' + f + ',0.19)'); g.addColorStop(1, 'rgba(' + f + ',0)'); X.fillStyle = g; X.fillRect(0, 0, r * 2, r * 2); return c; });
 function male(X, k, L, kx, ky, vw, vh, nr, bew, dunkel, danach) {
   const t = kartenTeile(k), sicht = [], im = (o, rand = 0) => o.x - rand < kx + vw && o.x + o.b.width + rand > kx && o.t - rand < ky + vh && o.t + o.b.height + rand > ky; if (L.innen) dunkel = 0;
-  X.fillStyle = L.farbe; X.fillRect(0, 0, vw, vh); X.drawImage(t.boden[0], -kx, -ky); for (const o of t.leben) stellen(o, k);
+  X.fillStyle = L.farbe; X.fillRect(0, 0, vw, vh); X.drawImage(t.boden[0], -kx, -ky); for (const o of t.leben) stellen(o, k); if (L.bewege) L.bewege(k, t, nr);
   for (const o of t.dinge) if (im(o)) sicht.push(o); for (const o of bew) sicht.push(o); sicht.sort((a, b) => a.y - b.y);
   for (const o of sicht) if (o.regt) maleDing(X, o, o.b, kx, ky, nr); else if (o.b) X.drawImage(o.b, o.x - kx, o.t - ky); else o.z(X);
   if (danach) danach(X); rauch(X, L, kx, ky, vw, vh, nr); if (dunkel > 0) nacht(X, L, t, kx, ky, vw, vh, nr, dunkel, im);
 }
+function trifftFluegel(o, x, y, nr) {
+  const b = o.b, w = windWinkel(nr), dx = x - o.x - b.width / 2, dy = y - o.t - b.height / 2, a = Math.round(dx * Math.cos(w) + dy * Math.sin(w) + b.width / 2), c = Math.round(dy * Math.cos(w) - dx * Math.sin(w) + b.height / 2); if (a < 0 || c < 0 || a >= b.width || c >= b.height) return false;
+  o.dicht = o.dicht || b.getContext('2d').getImageData(0, 0, b.width, b.height).data; return o.dicht[(c * b.width + a) * 4 + 3] > 120;
+}
 function nacht(X, L, t, kx, ky, vw, vh, nr, dunkel, im) {
-  const lampen = [...L.scheiben.map(s => ({ o: s, b: s.b, l: [s.l] })), ...t.dinge.filter(o => o.g && o.b !== LEER).map(o => ({ o, b: o.g, l: o.l.map(l => [o.x + l[0], o.t + l[1], l[2], l[3]]) }))].filter(q => im(q.o, 50));
+  const fluegel = t.dinge.filter(o => o.regt === 'windmuehle' && im(o));      // was ein Flügel gerade verdeckt, leuchtet nicht
+  const lampen = [...L.scheiben.map(s => ({ o: s, b: s.b, l: [s.l] })), ...t.dinge.filter(o => o.g && o.b !== LEER).map(o => ({ o, b: o.g, l: o.l.map(l => [o.x + l[0], o.t + l[1], l[2], l[3]]) }))].filter(q => im(q.o, 50) && !fluegel.some(f => f.y > q.o.y && q.l.some(l => trifftFluegel(f, l[0], l[1], nr))));
   X.save(); X.fillStyle = 'rgba(18,22,78,' + (0.48 * dunkel).toFixed(3) + ')'; X.fillRect(0, 0, vw, vh);
   for (const { o, b, l } of lampen) {
     X.globalAlpha = Math.min(1, dunkel); X.globalCompositeOperation = 'source-over'; if (o.regt) maleDing(X, o, b, kx, ky, nr); else X.drawImage(b, o.x - kx, o.t - ky); X.globalCompositeOperation = 'lighter';
