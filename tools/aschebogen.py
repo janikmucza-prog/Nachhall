@@ -19,6 +19,7 @@ KARTEN = 'aschenstrand glutpass krater1 krater2 krater3 krater4 lavafurt russhei
 KALT = {'krater1', 'krater2', 'krater4'}                                    # ein zweites Bild, bis Phönax wieder brennt
 IM_BILD = {'ascheschlund', 'aschewrack', 'aschefernrohr', 'aschehandtuch', 'kletterwand', 'felsblock'}      # Aufgabendinge, die der Zeichner ins Bild gemalt hat
 OHNE_LAVA = {'phoenixnest', 'schwefelweg', 'obsidianfeld', 'krater3'}      # goldenes Stroh und bunter Sinter fließen nicht
+KEIN_LICHT = {'hammerglut': [(340, 381)]}                                # eine orange Fahne
 NICHT = {'krater3': [(315, 535)]}                                         # was hier als Schablone erkannt wird, ist Boden
 STUECK = 900                                                               # breiter wird kein Stück im Bogen
 
@@ -172,7 +173,7 @@ def baue(name, k, quelle, probe):
             q = np.s_[s[0], x0:min(s[1].stop, x0 + STUECK)]; a = np.zeros(weich[q].shape + (4,), np.uint8); a[..., :3] = 255; a[..., 3] = np.round(weich[q] * (L[q] == i) * 15) * 17
             if (a[..., 3] > 0).sum() > 200: key = 'l%d' % len(B['strom']); bilder[key] = sauber(a); B['strom'].append([key, x0, s[0].start])
     for i, (f, x, t, y, l) in enumerate(scheiben(neu, k, W, H)):
-        if glut[t:y, x:x + f.shape[1]].mean() > .5: continue
+        if glut[t:y, x:x + f.shape[1]].mean() > .5 or any(abs(l[0] - a) < 9 and abs(l[1] - c) < 9 for a, c in KEIN_LICHT.get(name, [])): continue
         bilder['n%d' % i] = Image.fromarray(f); B['licht'].append(['n%d' % i, x, t, y, l])
     gras = halme(neu, k)
     if gras: bilder['hoch'] = gras
