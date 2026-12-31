@@ -19,7 +19,7 @@ Jeder gemalte Innenraum ist ein ganzes Bild in Originalgröße (Feld = 32 Punkte
 
 ## Was woher kommt
 
-- **Vor der Figur:** Der alte Raum sagt mit den Umrissen seiner Möbel, was verdecken kann. Ausgeschnitten wird aus dem neuen Bild.
+- **Vor der Figur:** Der alte Raum sagt mit den Umrissen seiner Möbel, was verdecken kann. Ausgeschnitten wird aus dem neuen Bild.  Solche Ausschnitte tragen `imBild`, damit `tools/sichttest.py` weiß, dass das Möbel auch im Bild darunter steht.
 - **Bewegtes** (`leben`, `stimmung`): malt der Raum weiter selbst.
 - **Fundsachen:** Beutel stehen nie im Bild und werden immer gezeichnet.
 - **Außen herum:** weiter `js/08j_umgebung.js`.
