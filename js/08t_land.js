@@ -41,7 +41,7 @@ LANDBILD.lade = (L) => {
   L.zustand = 'laedt';
   return L.fertig = (L.eigen ? L.eigen.lade(L) : Promise.all([bogenHolen(L, 'teile'), bogenHolen(L, 'boden')]).then(([t, b]) => zerlegen(L, t, b))).then(() => { L.zustand = 'da'; return true; }).catch(() => { L.zustand = 'fehlt'; return false; });
 };
-LANDBILD.bereit = () => Promise.all(Object.values(LANDBILD.laender).map(LANDBILD.lade));      // für Prüfungen und Bilder: alles laden und warten
+LANDBILD.bereit = () => Promise.all(Object.values(LANDBILD.laender).filter(L => !L.erstNah).map(LANDBILD.lade));      // für Prüfungen und Bilder: alles laden und warten (Innenräume: RAUMBILD.bereit)
 // Die Bögen werden einmal in kleine Leinwände zerlegt, danach braucht sie niemand mehr. Darf der Browser sie nicht lesen (Datei ohne Webseite), gilt das als nicht geladen
 function zerlegen(L, teile, boden) {
   const T = L.bild = {}, K = L.kachel = {};
@@ -98,7 +98,7 @@ const eins = (L, liste, x, y, s) => L.bild[liste[Math.floor(streuZahl(x, y, s) *
 { const alt = riesenwurzelBild; riesenwurzelBild = function () { return MALT && MALT.riese ? MALT.bild[MALT.riese] : alt(); }; }
 // Der Halm, der vor der Figur steht (vorn), ist nur die untere Hälfte. Der Aufrufer malt 38 x 38 Punkte, drei Punkte über das Feld hinaus
 { const alt = hochBild; hochBild = function (saat, vorn) {
-  const L = MALT || (W && gemalt(W.karte)); if (!L) return alt(saat, vorn); const s = saat % 2;
+  const L = MALT || (W && gemalt(W.karte)); if (L && L.halm) return L.halm(L, alt(saat, vorn)); if (!L || !L.hoch) return alt(saat, vorn); const s = saat % 2;
   return stoff('landhoch' + L.name + s + (vorn ? 'v' : ''), () => { const q = L.bild[L.hoch], [c, X] = neu(38, 38), h = vorn ? Math.round(q.height * 0.5) : q.height; if (s) { X.translate(38, 0); X.scale(-1, 1); } X.drawImage(q, 0, q.height - h, q.width, h, (38 - q.width) >> 1, 38 - h, q.width, h); return c; });
 }; }
 
@@ -132,7 +132,7 @@ let BAUT = null;
 { const alt = kartenTeile; kartenTeile = function (k) {
   const M = landVon(k); if (!M || (k.teile && !k.neu)) return M && M.kette && k.gemalt ? k.teile : alt(k);
   if (k.gemalt === undefined) k.gemalt = M.zustand === 'da';
-  if (k.gemalt && M.eigen) { k.neu = false; return k.teile = M.eigen.teile(k, M); }      // fertig gemalte Karte: js/08t_land_bildkarte.js
+  if (k.gemalt && M.eigen) { k.neu = false; return k.teile = M.eigen.teile(k, M, () => alt(k)); }      // fertig gemalte Karte: js/08t_land_bildkarte.js, Innenraum: js/08t_land_innen.js
   const vor = [MALT, HAUSREIHE, BAUT, SAAT], L = MALT = k.gemalt ? M : null; if (!L) { try { return alt(k); } finally { MALT = vor[0]; } }
   SAAT = hashStr(k.id) & 0xffffff; const titel = k.titel, dicht = k.schmuckdicht, haeuser = LANDBILD.haeuser(k, L), wurzel = LANDBILD.wurzel(k, L); HAUSREIHE = haeuser.slice(); BAUT = { k, L, haeuser: haeuser.filter(h => h.b).concat(wurzel || []) };
   if (L.kronen.includes(k.id)) k.titel = '';      // die alten Baumstützen und der alte Kronenboden hängen in 05b am Titel
@@ -207,7 +207,7 @@ function streuen(k, L, t) {
 // Eine fertig gemalte Karte malt sich selbst. Mit kette: true läuft davor noch die alte Kette, weil dort Lebendiges in bew gelegt wird (Lawine, Karren, Fluss, Fragen im Eis)
 function malen(alt, L, X, k, ...r) {
   if (!L.kette) return L.eigen.male(X, k, L, ...r);
-  const vor = FERTIGMALER; FERTIGMALER = { k, male: (Y, q, ...s) => L.eigen.male(Y, q, L, ...s) }; try { return alt(X, k, ...r); } finally { FERTIGMALER = vor; }
+  const vor = FERTIGMALER; FERTIGMALER = { k, umgebung: L.eigen.umgebung, male: (Y, q, ...s) => L.eigen.male(Y, q, L, ...s) }; try { return alt(X, k, ...r); } finally { FERTIGMALER = vor; }
 }
 { const alt = zeichneKarte; zeichneKarte = function (X, k, kx, ky, vw, vh, nr, bew, dunkel, ...rest) {
   const M = landVon(k); if (!M) return alt(X, k, kx, ky, vw, vh, nr, bew, dunkel, ...rest); if (M.eigen && k.gemalt) return malen(alt, M, X, k, kx, ky, vw, vh, nr, bew, dunkel, ...rest);
@@ -235,7 +235,7 @@ function nachtLicht(X, k, t, kx, ky, vw, vh, dunkel) {
 }
 
 // ---------- Betreten, vorausladen, hinter der Blende warten ----------
-const nahe = (k) => [k, ...(k.tore || []).map(t => KARTEN[t[2]])].map(landVon).filter(Boolean);      // die eigene Landschaft und alles, wohin hier eine Tür oder ein Weg führt
+const nahe = (k) => [k, ...(k.tore || []).map(t => KARTEN[t[2]])].map(landVon).filter((L, i) => L && (!i || !L.erstNah));      // die eigene Landschaft und alles, wohin hier eine Tür oder ein Weg führt. erstNah: lädt sich selbst, wenn man vor der Tür steht (js/08t_land_innen.js)
 LANDBILD.vorab = (id) => { if (KARTEN[id]) for (const L of nahe(KARTEN[id])) if (L.zustand === 'fern' || L.zustand === 'fehlt') LANDBILD.lade(L); };
 // Felder, auf denen im gemalten Bild etwas steht: Sie sind gesperrt wie jedes feste Ding in W.dinge (frei in js/08g_hallen.js)
 function feldSperren(k) { const L = gemalt(k); if (W && W.karte === k) W.dinge = (W.dinge || []).filter(d => !d.gemalt).concat((L && L.sperren || []).map(([x, y]) => ({ gemalt: true, fest: true, x, y, px: x * TS, py: y * TS, male: () => null }))); }

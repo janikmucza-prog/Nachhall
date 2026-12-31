@@ -114,7 +114,7 @@ async def main():
         if teil: n, m = map(int, teil.split('/')); ids = ids[n - 1::m]
         L = []
         for id in ids:
-            schon = {}
+            schon = {}; await pg.evaluate('(id) => typeof RAUMBILD !== "undefined" && RAUMBILD.laender[id] ? RAUMBILD.bereit([id]).then(() => 0) : 0', id)      # gemalte Innenräume laden erst bei Bedarf
             for lauf in (0, 1):
                 try: r = await asyncio.wait_for(pg.evaluate('async ([id, l, g, b, s]) => { const e = await SICHT.karte(id, l, g, b, s); return [e, s]; }', [id, lauf, GRENZE, bool(ordner), schon]), 600)
                 except Exception as e: fehler.append(id + ' ' + str(lauf) + ': ' + str(e)[:300]); continue

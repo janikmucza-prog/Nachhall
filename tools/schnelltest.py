@@ -1834,10 +1834,39 @@ ABSCHNITTE['LD'] = ("Gemalte Landschaften", r"""async () => {
   aus.karten = zahl; aus.ok = !fehl.length; aus.fehl = fehl.slice(0, 14); return aus; }""")
 
 
+# LI: gemalte Innenräume (js/08t_land_innen.js). Bild, Raster, Möbel, Fundsachen, Zustände, Laden vor der Tür, Rückfall, Speicher, Zeiten
+ABSCHNITTE['LI'] = ("Gemalte Innenräume", r"""async () => {
+  const aus = {}, fehl = [], soll = (n, w) => { if (!w) fehl.push(n); }, still0 = LEUTE.still; LEUTE.still = true; T.neu(20); const R = RAUMBILD.laender, warte = (ms) => new Promise(r => setTimeout(r, ms)), leinwand = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; const X = c.getContext('2d', { willReadFrequently: true }); X.imageSmoothingEnabled = false; return [c, X]; };
+  const rein = (id) => { const k = KARTEN[id], t = k.tore[0]; ladeKarte(id, t[0], t[1], 1); W.wechsel = null; W.fade = 0; return k; };
+  const raster = (k) => JSON.stringify([k.w, k.h, k.titel, k.z, k.tore, k.figuren, k.items, k.extras, k.briefe, k.schilder, k.taten, k.dunkelheit]);
+  // Der ganze Raum ohne Bewegtes, als Punkte. anders zählt die Punkte, die zwei Bilder unterscheiden
+  const bild = (k) => { const [c, X] = leinwand(k.w * 32, k.h * 32), t = kartenTeile(k); X.drawImage(t.boden[0], 0, 0); for (const o of t.dinge.slice().sort((a, b) => a.y - b.y)) if (o.b) X.drawImage(o.b, o.x, o.t); return new Uint32Array(X.getImageData(0, 0, c.width, c.height).data.buffer); };
+  const anders = (a, b) => a.reduce((n, v, i) => n + (v !== b[i]), 0);
+  try {
+    let bauMax = 0, malMax = 0; aus.raeume = Object.keys(R).length; for (const id in R) {
+      const k = KARTEN[id], L = R[id]; L.ur.forEach((r, y) => r.forEach((f, x) => { k.z[y][x] = f; })); T.neu(20); L.zustand = 'fehlt'; LANDBILD.vorab = ((alt) => (q) => q === id ? 0 : alt(q))(LANDBILD.vorabEcht = LANDBILD.vorabEcht || LANDBILD.vorab); rein(id); soll(id + ' ohne Bild gemalt', k.gemalt === false); const vor = raster(k), dinge = kartenTeile(k).dinge.filter(o => o.b).length, alt = bild(k); LANDBILD.vorab = LANDBILD.vorabEcht;
+      await RAUMBILD.bereit([id]); soll(id + ' nicht geladen', L.zustand === 'da'); if (L.zustand !== 'da') continue; rein(id); soll(id + ' nicht gemalt', k.gemalt === true); k.teile = null; L.alt = null; const a = performance.now(), t = kartenTeile(k), ms = performance.now() - a; bauMax = Math.max(bauMax, ms); soll(id + ' baut ' + Math.round(ms) + ' ms', ms < 1200);
+      soll(id + ' Raster verändert', raster(k) === vor); soll(id + ' Bild falsch groß', t.boden.every(c => c.width === k.w * 32 && c.height === k.h * 32)); soll(id + ' Möbel ' + dinge + ' -> ' + t.dinge.length, t.dinge.length >= dinge); const neu = bild(k); soll(id + ' sieht noch alt aus', anders(alt, neu) > neu.length * 0.5);
+      // Jeder Beutel ist zu sehen, und nur einmal. Ist er weg, steht dort nichts mehr
+      for (const i of k.items || []) { const am = () => kartenTeile(k).dinge.filter(o => o.b.width < 48 && Math.abs(o.x + o.b.width / 2 - i.x * 32 - 16) < 12 && Math.abs(o.t + o.b.height - i.y * 32 - 28) < 14).length, n = am(); SP.flags[i.flag] = 1; k.z[i.y][i.x] = '.'; k.neu = true; const m = am(); delete SP.flags[i.flag]; k.z[i.y][i.x] = 'T'; k.neu = true; soll(id + ' Beutel bei ' + i.x + ',' + i.y + ': ' + n + ' dann ' + m, n >= 1 && m === n - 1); }
+      const [, X] = leinwand(1180, 787), Z = []; X.setTransform(2.458, 0, 0, 2.458, 0, 0); for (let i = 0; i < 12; i++) { const b = performance.now(); zeichneKarte(X, k, 0, 0, 480, 320, i * 4, [], 0, null); X.getImageData(0, 0, 1, 1); Z.push(performance.now() - b); } Z.sort((a, b) => a - b); malMax = Math.max(malMax, Z[3]); if (Z[3] > 14) soll(id + ' malt ' + Z[3].toFixed(1) + ' ms', false);
+      // Zustände: Jeder Merker ändert etwas, und ohne ihn ist alles wieder wie vorher
+      k.teile = null; const anfang = bild(k); for (const n of RAUMBILD.wandel[id] || []) { const w = n.replace(/[@+]/g, ''), [name, wert] = w.split('='), ort = n[0] === '@' ? W : SP.flags, war = ort[name]; ort[name] = n[0] === '@' ? RAUMBILD.probe[name] || [1] : wert === undefined ? 1 : +wert; k.neu = true; const z = anders(anfang, bild(k)); if (war === undefined) delete ort[name]; else ort[name] = war; k.neu = true; soll(id + ' ' + n + ' ändert nichts', z > 8); soll(id + ' ' + n + ' bleibt hängen', anders(anfang, bild(k)) === 0); }
+      for (const f in RAUMBILD.statt[id] || {}) { const [x, y] = f.split(',').map(Number), war = k.z[y][x]; k.z[y][x] = war === '_' ? '.' : '_'; k.neu = true; const z = anders(anfang, bild(k)); k.z[y][x] = war; k.neu = true; soll(id + ' Feld ' + f + ' ändert nichts', z > 20); soll(id + ' Feld ' + f + ' bleibt hängen', anders(anfang, bild(k)) === 0); }
+      await T.bilder(3); if (T.fehler.length) { soll(id + ' Fehler: ' + T.fehler.splice(0)[0].slice(0, 160), false); }
+    }
+    aus.bau = Math.round(bauMax); aus.bild = +malMax.toFixed(1); aus.speicher = Object.values(R).filter(L => L.zustand === 'da').length; soll('zu viele Räume im Speicher: ' + aus.speicher, aus.speicher <= 9);
+    // Vor der Tür lädt der Raum schon, weit weg noch nicht. Durch die Tür ist er gemalt. Fehlt die Datei, gilt der alte Raum
+    { const L = R.haus_spieler, d = KARTEN.wurzelheim, t = d.tore.find(q => q[2] === 'haus_spieler'); T.neu(20); await LANDBILD.lade(LANDBILD.von(d)); const frei = () => { L.zustand = 'fern'; KARTEN.haus_spieler.teile = null; }; ladeKarte('wurzelheim', t[0] > d.w / 2 ? 2 : d.w - 3, d.h - 3, 0); frei(); await T.bilder(40); soll('lädt zu früh', L.zustand === 'fern');
+      ladeKarte('wurzelheim', t[0], t[1] + 2, 1); await T.bilder(20); soll('lädt vor der Tür nicht', L.zustand !== 'fern'); await L.fertig; starteWechsel('haus_spieler', t[3], t[4], t[5]); await T.bilder(80); soll('hinter der Tür nicht gemalt', W.karte.id === 'haus_spieler' && W.karte.gemalt === true);
+      const r = L.raum; L.raum = 'gibt_es_nicht'; frei(); rein('haus_spieler'); await L.fertig; await T.bilder(4); soll('fehlende Datei', L.zustand === 'fehlt' && KARTEN.haus_spieler.gemalt === false && kartenTeile(KARTEN.haus_spieler).boden.length > 0); L.raum = r; await RAUMBILD.bereit(['haus_spieler']); rein('haus_spieler'); soll('zweiter Versuch', KARTEN.haus_spieler.gemalt === true); }
+  } catch (e) { fehl.push('ABBRUCH ' + String(e && e.stack || e).slice(0, 300)); } finally { if (LANDBILD.vorabEcht) LANDBILD.vorab = LANDBILD.vorabEcht; LEUTE.still = still0; T.neu(20); }
+  aus.ok = !fehl.length; aus.fehl = fehl.slice(0, 20); return aus; }""")
+
 # LB: fertig gemalte Karten (js/08t_land_bildkarte.js). Bild, Wege, Aufgabendinge, Zustände, Rückfall, Zeiten
 ABSCHNITTE['LB'] = ("Bildkarten: fertig gemalte Karten", r"""async () => {
   const aus = { bau: {}, bild: {} }, fehl = [], soll = (n, w) => { if (!w) fehl.push(n); }, still0 = LEUTE.still; LEUTE.still = true; T.neu(30);
-  const LAENDER = Object.values(LANDBILD.laender).filter(L => L.eigen), lesen = (c) => c.getContext('2d').getImageData(0, 0, c.width, c.height).data, summe = (c) => { const d = lesen(c); let h = 7; for (let i = 0; i < d.length; i += 52) h = (Math.imul(h, 31) + d[i] + d[i + 1] * 3) | 0; return h; };
+  const LAENDER = Object.values(LANDBILD.laender).filter(L => L.eigen && !L.raum), lesen = (c) => c.getContext('2d').getImageData(0, 0, c.width, c.height).data, summe = (c) => { const d = lesen(c); let h = 7; for (let i = 0; i < d.length; i += 52) h = (Math.imul(h, 31) + d[i] + d[i + 1] * 3) | 0; return h; };
   const rein = (id) => { const k = KARTEN[id], t = (k.tore || [])[0] || [5, 5]; ladeKarte(id, Math.min(k.w - 2, Math.max(1, t[0])), Math.min(k.h - 2, Math.max(1, t[1])), 0); W.fade = 0; W.wesen = []; W.fig = []; return k; };
   const raster = (k) => JSON.stringify([k.w, k.h, k.titel, k.z, k.tore, k.figuren, k.items, k.extras, k.briefe, k.schilder, k.taten, k.marken]);
   const gruppe = (x, y) => { const da = new Set([x + ',' + y]), o = [[x, y]]; while (o.length) { const [a, b] = o.pop(); for (let d = 0; d < 4; d++) { const c = a + DX[d], e = b + DY[d], q = c + ',' + e; if (!da.has(q) && frei(c, e)) { da.add(q); o.push([c, e]); } } } return da; };
