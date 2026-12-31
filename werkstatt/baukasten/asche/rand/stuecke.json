@@ -1,0 +1,241 @@
+{
+ "arten": {
+  "ding": {
+   "vorlage": [
+    "stil"
+   ],
+   "vor": "The picture only shows the art style of a video game: detailed pixel art, thin dark outline, rich colours, soft shading with light from the upper left. Do not copy its content. In this art style draw one single object: ",
+   "nach": " Straight front view slightly from above, flat bottom, the whole object visible. Plain flat solid bright magenta background, no ground, no shadow, no text, no letters."
+  }
+ },
+ "stuecke": {
+  "f1": {
+   "art": "ding",
+   "malen": [
+    896,
+    1024
+   ],
+   "ziel": [
+    108,
+    128
+   ],
+   "text": "a tall jagged dark basalt crag with several sharp peaks, dark violet grey stone with bright facets, thin glowing orange cracks near the foot, a little green moss on the ledges."
+  },
+  "f2": {
+   "art": "ding",
+   "malen": [
+    896,
+    1024
+   ],
+   "ziel": [
+    112,
+    132
+   ],
+   "text": "a tall group of craggy hexagonal basalt columns broken off at different heights like a wild natural rock tower, dark violet grey, with glowing orange light deep between the columns, green ferns at the foot."
+  },
+  "f3": {
+   "art": "ding",
+   "malen": [
+    896,
+    1024
+   ],
+   "ziel": [
+    104,
+    118
+   ],
+   "text": "a rugged dark volcanic rock wall piece with two peaks, thick green moss and hanging plants on top, some small red mushrooms at the foot."
+  },
+  "f4": {
+   "art": "ding",
+   "malen": [
+    1024,
+    768
+   ],
+   "ziel": [
+    116,
+    88
+   ],
+   "text": "a wide low craggy dark basalt rock with sharp broken edges, moss on top and one glowing orange crack."
+  },
+  "f5": {
+   "art": "ding",
+   "malen": [
+    1024,
+    768
+   ],
+   "ziel": [
+    112,
+    92
+   ],
+   "text": "a wide heap of large angular broken dark violet grey basalt blocks, green ferns growing between them."
+  },
+  "b1": {
+   "art": "ding",
+   "malen": [
+    896,
+    1024
+   ],
+   "ziel": [
+    128,
+    140
+   ],
+   "text": "one big old tree with a thick twisted almost black trunk and roots, a full wide crown of rusty red and ember orange leaves."
+  },
+  "b2": {
+   "art": "ding",
+   "malen": [
+    896,
+    1024
+   ],
+   "ziel": [
+    128,
+    140
+   ],
+   "text": "one big old jungle tree with a thick dark brown trunk and strong roots, a full wide crown of deep green leaves with some red leaves."
+  },
+  "b3": {
+   "art": "ding",
+   "malen": [
+    896,
+    1024
+   ],
+   "ziel": [
+    112,
+    128
+   ],
+   "text": "one tree with a dark crooked trunk and a round crown of dark crimson leaves, small glowing orange fruits."
+  },
+  "b4": {
+   "art": "ding",
+   "malen": [
+    896,
+    1024
+   ],
+   "ziel": [
+    116,
+    136
+   ],
+   "text": "one tall tree fern with a dark shaggy trunk and a wide crown of long green fronds, one young curled frond."
+  },
+  "b5": {
+   "art": "ding",
+   "malen": [
+    896,
+    1024
+   ],
+   "ziel": [
+    116,
+    132
+   ],
+   "text": "one very big mushroom as tall as a tree, thick pale stem, wide dark red cap with softly glowing orange dots, two smaller mushrooms at the foot."
+  },
+  "b6": {
+   "art": "ding",
+   "malen": [
+    896,
+    1024
+   ],
+   "ziel": [
+    84,
+    118
+   ],
+   "text": "one charred black dead tree with few bare branches and glowing orange cracks in the bark, a little grass at the foot."
+  },
+  "k1": {
+   "art": "ding",
+   "malen": [
+    1024,
+    768
+   ],
+   "ziel": [
+    66,
+    52
+   ],
+   "text": "a small jagged dark basalt rock with two peaks and one thin glowing orange crack."
+  },
+  "k2": {
+   "art": "ding",
+   "malen": [
+    1024,
+    768
+   ],
+   "ziel": [
+    68,
+    50
+   ],
+   "text": "two small angular dark violet grey rocks with green moss on top."
+  },
+  "k3": {
+   "art": "ding",
+   "malen": [
+    1024,
+    768
+   ],
+   "ziel": [
+    64,
+    54
+   ],
+   "text": "a short group of broken dark hexagonal basalt columns of different heights with a small fern."
+  },
+  "k4": {
+   "art": "ding",
+   "malen": [
+    1024,
+    768
+   ],
+   "ziel": [
+    68,
+    50
+   ],
+   "text": "a big lush green fern bush with long curved fronds."
+  },
+  "k5": {
+   "art": "ding",
+   "malen": [
+    1024,
+    768
+   ],
+   "ziel": [
+    62,
+    50
+   ],
+   "text": "a group of four small red mushrooms with softly glowing orange dots, with grass blades."
+  },
+  "k6": {
+   "art": "ding",
+   "malen": [
+    896,
+    1024
+   ],
+   "ziel": [
+    68,
+    76
+   ],
+   "text": "a small young tree with a dark trunk and a round crown of rusty red leaves."
+  },
+  "k7": {
+   "art": "ding",
+   "malen": [
+    896,
+    1024
+   ],
+   "ziel": [
+    68,
+    76
+   ],
+   "text": "a small young tree with a dark trunk and a round crown of deep green leaves."
+  },
+  "k8": {
+   "art": "ding",
+   "malen": [
+    1024,
+    768
+   ],
+   "ziel": [
+    66,
+    48
+   ],
+   "text": "a dense dark green shrub with small ember orange flowers."
+  }
+ }
+}
