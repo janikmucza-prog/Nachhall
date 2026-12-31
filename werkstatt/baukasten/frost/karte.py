@@ -35,7 +35,7 @@ eis=feldm(eisz,8,.22) if eisz.any() else np.zeros((HH,W),bool)
 wasser=feld('~',9,.2) if (G=='~').any() else np.zeros((HH,W),bool);weg=feld('=',9,.3)&~eis&~wasser
 PFL=np.zeros((HH,W),bool)
 if K_.get('stadt')=='pflaster':                                              # Pflaster, Treppen, Bruecken und Eisflaechen der Stadt bleiben
-    pf=np.array(Image.open(U+f'stadt/{NAME}/boden.png').convert('RGBA')).astype(float);q=pf[...,:3];sn=(q.mean(-1)>208)&(q[...,2]>=q[...,0]-2);sn=nd.binary_opening(nd.gaussian_filter(sn.astype(float),2)>.6,iterations=3);sn&=~nd.binary_dilation(nd.zoom(np.isin(G,list('%B')).astype(np.uint8),32,order=0)>0,iterations=16);l_,n_=nd.label(~sn);g_=nd.sum(~sn,l_,range(n_+1));sn|=g_[l_]<5000;PFL=~sn&(pf[...,3]>0);B[PFL]=q[PFL];weg=eis=wasser=np.zeros((HH,W),bool);rand&=~PFL
+    pf=np.array(Image.open(NEU('boden')).convert('RGBA')).astype(float);q=pf[...,:3];sn=(q.mean(-1)>208)&(q[...,2]>=q[...,0]-2);sn=nd.binary_opening(nd.gaussian_filter(sn.astype(float),2)>.6,iterations=3);sn&=~nd.binary_dilation(nd.zoom(np.isin(G,list('%B')).astype(np.uint8),32,order=0)>0,iterations=16);l_,n_=nd.label(~sn);g_=nd.sum(~sn,l_,range(n_+1));sn|=g_[l_]<5000;PFL=~sn&(pf[...,3]>0);B[PFL]=q[PFL];weg=eis=wasser=np.zeros((HH,W),bool);rand&=~PFL
     s=nd.gaussian_filter(sn.astype(float),1.2);kn=sn&nd.binary_dilation(PFL,iterations=3);B[kn]=B[kn]*.86
 # ---------- Weg: festgetretener Schnee mit Erde, Steinchen und Fussspuren, Schneerand darueber ----------
 sw=np.array(F_['weg'])*(.9+.13*rausch(34,14)+.1*rausch(6,15)+.06*rausch(2,16))[...,None];q=np.clip((rausch(44,17)-.56)*3,0,.55)[...,None];sw=sw*(1-q)+np.array([222,218,224])*q

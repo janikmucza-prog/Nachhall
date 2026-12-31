@@ -25,4 +25,6 @@ Der Besitzer fand, dass die Haeuser neben der neuen Landschaft gar nicht anders 
 * `../haus_neu.py ORDNER [namen]` baut die Spielbilder: Zeichnung vom neuen Bild, Farbflaechen vom alten Haus.
 * `karte.py` nimmt zuerst `haeuser/`, sonst `stadt/`. Schatten, Boden und nicht neu gemalte Teile kommen weiter aus `stadt/`.
 * In Hohenfrost bleiben Boden, Eis und Badebecken aus dem alten Bild. Die Badenden haben eigene neue Bilder (193, 196, 200, Ente 205).
-* Probe eigene Hausformen: die Kulissenzeilen 95, 96, 107 und 145 in Hohenfrost bestehen jetzt aus eigenen Formen (Eisbaer, Eiskristall, Schiffsrumpf, Filzzelt, Tasse, Zapfen, Schneebaelle, Schneekugel, Tanne, Schneewirbel, Fellmuetze, Eistor). `haeuser/zeilen.json` sagt was wo steht, `zeile.py [id]` baut die Bilder. Bildgroesse und Durchgang bleiben. Der Rest folgt, wenn der Besitzer Ja sagt.
+* Eigene Hausformen in Hohenfrost: alle gewoehnlichen Haeuser sind ersetzt, `haeuser/zeilen.json` sagt was in welchem Bild steht, `zeile.py [id]` baut die Bilder. Bildgroesse und Lage bleiben. Alle diese Haeuser sind Kulisse auf gesperrten Feldern (`|`), die zehn begehbaren Haeuser und ihre Tueren sind gleich geblieben. Durch die Luecken zwischen den Haeusern sieht man den Boden, betreten kann man sie nicht.
+* `haeuser/hohenfrost/boden.png` (aus `boden_hell.py`) ersetzt `stadt/hohenfrost/boden.png`: die dunklen Durchgangskaesten der alten Tore sind heraus.
+* Schneewehen an den Hauswaenden in Daunendorf stehen unter `gross` in `karten/daunendorf.json`, nichts davon muss gesperrt werden.

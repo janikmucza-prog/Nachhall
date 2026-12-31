@@ -10,7 +10,9 @@ from haus_neu import bau
 def teil(t):
     if 'alt' in t:
         q=bau(H[:-1],t['name'],dict(ort='hohenfrost',id=t['id'],z=t['z'],farbe=.01,hell=0,schnee=1));q=q[:,t['alt'][0]:t['alt'][1]];return Image.fromarray(q)
-    a,m=frei(f"{H}haeuser/roh/{t['name']}_{t['z']}.png",**t.get('frei',{}));Y,X=np.where(m);a=a[Y.min():Y.max()+1,X.min():X.max()+1];m=m[Y.min():Y.max()+1,X.min():X.max()+1];b=t['b'];h=t.get('h',round(b*a.shape[0]/a.shape[1]))
+    a,m=frei(f"{H}haeuser/roh/{t['name']}_{t['z']}.png",**t.get('frei',{}))
+    for u in t.get('weg',[]): hh,ww=m.shape;m[int(u[1]*hh):int(u[3]*hh),int(u[0]*ww):int(u[2]*ww)]=False # Beiwerk am Rand abschneiden
+    Y,X=np.where(m);a=a[Y.min():Y.max()+1,X.min():X.max()+1];m=m[Y.min():Y.max()+1,X.min():X.max()+1];b=t['b'];h=t.get('h',round(b*a.shape[0]/a.shape[1]))
     q=klein(a,m,(b,h),110)
     if t.get('blau'): r,g,bl=[q[...,i].astype(int) for i in range(3)];v=(r>g)&(bl>r-12)&(bl-g>18);q[...,0]=np.where(v,(g*.9+r*.1),r).astype(np.uint8);q[...,1]=np.where(v,np.clip(g+(r-g)*.45,0,255),g).astype(np.uint8) # rosa Grund schimmert durch Glas
     return Image.fromarray(q)
