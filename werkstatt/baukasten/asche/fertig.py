@@ -3,7 +3,7 @@ import sys,os,json
 import numpy as np
 from PIL import Image,ImageFilter
 from scipy import ndimage as nd
-H=os.path.dirname(os.path.abspath(__file__));sys.path.insert(0,H);from rueck import zurecht
+H=os.path.dirname(os.path.abspath(__file__));sys.path.insert(0,H+'/..');from rueck import zurecht
 K=json.load(open(H+'/stuecke.json'))['karten']
 W0=dict(hell=.78,farbe=.65,plus=8,satt=1.22,kraft=1.1)
 def karte(n,z,LEER,zwei=0,**w):

@@ -3,7 +3,7 @@ import os,sys,json
 import numpy as np
 from PIL import Image
 from scipy import ndimage as nd
-H=os.path.dirname(os.path.abspath(__file__));sys.path.insert(0,H)
+H=os.path.dirname(os.path.abspath(__file__));sys.path.insert(0,H+'/..')
 from rueck import zurecht
 yc=lambda im:np.array(im.convert('YCbCr')).astype(float)
 for n in('krater1','krater2','krater4'):
