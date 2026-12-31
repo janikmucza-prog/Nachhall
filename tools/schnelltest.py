@@ -1933,7 +1933,7 @@ ABSCHNITTE['AS'] = ("Gemaltes Aschenland: kalt und warm, Lava, Häuser am Abend,
       const e = k.extras.find(q => q.bild === 'aschewindspiel'), leer = EXTRA_BILD.aschewindspiel(e, k), war = SP.flags.q_aschetraene; SP.flags.q_aschetraene = 2; soll('Windspiel ohne Tropfen', EXTRA_BILD.aschewindspiel(e, k) !== leer); SP.flags.q_aschetraene = war; }
     for (const id of ['krater1', 'krater2', 'krater3']) { const k = rein(id); bild(k, 0, 0, 8, 8); const S = kartenTeile(k).leben.filter(o => o.wahl && k.schalen.some(([x, y]) => x === o.fx && y === o.fy)); soll(id + ' Schalen: ' + S.length, S.length === k.schalen.length && new Set(S.map(o => o.b)).size === S.length && S.every(o => o.b.width > 1)); }
     // 5. Der Große Hammer fällt und steigt
-    { const k = rein('hammerglut'), h = [780, 1070, 70, 90]; soll('Hammer steht', anders(bild(k, ...h, 299), bild(k, ...h, 320)) > 0.1); }
+    { const k = rein('hammerglut'), h = [780, 1070, 70, 90]; soll('Hammer steht', anders(bild(k, ...h, 299), bild(k, ...h, 320)) > 0.1); soll('Hammer liegt nicht vor der Glut', hell(bild(k, 800, 1124, 34, 22, 320)) < hell(bild(k, 800, 1124, 34, 22, 299)) - 60); }
     soll('Fehler im Spiel: ' + T.fehler.slice(0, 2), !T.fehler.length);
   } catch (e) { fehl.push('ABBRUCH ' + String(e && e.stack || e).slice(0, 300)); } finally { bildNr = zeit0; LEUTE.still = still0; T.neu(20); }
   aus.ok = !fehl.length; aus.fehl = fehl; return aus; }""")

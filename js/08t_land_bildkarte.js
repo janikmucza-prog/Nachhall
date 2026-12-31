@@ -119,7 +119,7 @@ function male(X, k, L, kx, ky, vw, vh, nr, bew, dunkel, danach) {
   if (L.kalt && k.teile && k.teile.kalt !== istKalt(k, L)) bodenFrei(k);
   const t = kartenTeile(k), sicht = [], im = (o, rand = 0) => o.x - rand < kx + vw && o.x + o.b.width + rand > kx && o.t - rand < ky + vh && o.t + o.b.height + rand > ky; if (L.innen) dunkel = 0;
   X.fillStyle = L.farbe; X.fillRect(0, 0, vw, vh); X.drawImage(t.boden[0], -kx, -ky); if (!t.kalt || L.kaltStrom) fliessen(X, L, t, kx, ky, vw, vh, nr); for (const o of t.leben) stellen(o, k); if (L.bewege) L.bewege(k, t, nr);
-  for (const o of t.dinge) if (im(o)) sicht.push(o); for (const o of bew) sicht.push(o); sicht.sort((a, b) => a.y - b.y);
+  for (const o of t.dinge) if (im(o, o.rand)) sicht.push(o); for (const o of bew) sicht.push(o); sicht.sort((a, b) => a.y - b.y);
   for (const o of sicht) if (o.regt) maleDing(X, o, o.b, kx, ky, nr); else if (o.b) X.drawImage(o.b, o.x - kx, o.t - ky); else o.z(X);
   if (danach) danach(X); rauch(X, L, kx, ky, vw, vh, nr); if (dunkel > 0) nacht(X, k, L, t, kx, ky, vw, vh, nr, dunkel, im);
 }

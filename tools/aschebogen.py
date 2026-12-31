@@ -20,7 +20,7 @@ KALT = {'krater1', 'krater2', 'krater4'}                                    # ei
 IM_BILD = {'ascheschlund', 'aschewrack', 'aschefernrohr', 'aschehandtuch', 'kletterwand', 'felsblock'}      # Aufgabendinge, die der Zeichner ins Bild gemalt hat
 OHNE_LAVA = {'phoenixnest', 'schwefelweg', 'obsidianfeld', 'krater3'}      # goldenes Stroh und bunter Sinter fließen nicht
 KEIN_LICHT = {'hammerglut': [(340, 381)]}                                # eine orange Fahne
-NICHT = {'krater3': [(315, 535)]}                                         # was hier als Schablone erkannt wird, ist Boden
+NICHT = {'krater3': [(315, 535)], 'hammerglut': [(817, 1132)]}            # keine Schablone: Boden, und die Glut hinter dem Hammer
 STUECK = 900                                                               # breiter wird kein Stück im Bogen
 
 # Aufgabendinge mit eigenem Bild: Name im Spiel -> Fassungen [Datei, Bedingung]. Die erste, die gilt, wird gezeigt
@@ -153,7 +153,7 @@ def baue(name, k, quelle, probe):
     fertig = neu.copy()
     if name == 'hammerglut':                                              # der Hammer der Großen Esse bewegt sich: sein Kopf ist ein eigenes Ding, dahinter glüht es
         x0, y0, x1, y1 = 790, 1076, 844, 1103; bilder['hammer'] = Image.fromarray(np.dstack([neu[y0:y1, x0:x1], np.full((y1 - y0, x1 - x0), 255)]).astype(np.uint8)); streifen = neu[y1:y1 + 4, x0:x1].mean(0); fertig[y0 + 4:y1, x0:x1] = np.clip(streifen * np.linspace(.45, 1, y1 - y0 - 4)[:, None, None], 0, 255)
-        esse = max((o for o in dinge if o['x'] < x0 and o['x'] + o['w'] > x1 and o['t'] < y0 and o['h'] > 300), key=lambda o: o['h']); B['dinge'].append({'x': x0, 't': y0, 'y': esse['y'] + .2, 'b': 'hammer', 'regt': 'eschhammer'})
+        esse = max((o for o in dinge if o['x'] < x0 and o['x'] + o['w'] > x1 and o['t'] < y0 and o['h'] > 300), key=lambda o: o['h']); B['dinge'].append({'x': x0, 't': y0, 'y': esse['y'] + .2, 'b': 'hammer', 'regt': 'eschhammer', 'rand': 46})
     if loch.any(): fertig = cv2.inpaint(fertig, (nd.binary_dilation(loch, iterations=3) * 255).astype(np.uint8), 5, cv2.INPAINT_TELEA)
     # Schablonen: je Fußpunkt eine
     je = {}
