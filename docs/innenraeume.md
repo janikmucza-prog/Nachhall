@@ -34,7 +34,7 @@ Das Bild zeigt den Raum, wie er am Anfang ist.
 | `STATT` | Ein Feld, das sich ändert (eine Tür geht auf), bekommt das Bild eines anderen Felds aus dem neuen Bild |
 | `FLOSS` | Etwas, das der Schalter der Karte zwischen zwei Plätzen bewegt (die Flöße in `muehle1`): Ausschnitt, Weg und womit der alte Platz gefüllt wird |
 | `FREI` | Stellen, an denen der Raum selbst etwas Bewegtes malt, das im Bild schon steht (Riesenrad, Wasserrad). Dort liegt der alte Boden oder ein Loch, sonst sähe man es doppelt |
-| `k.moebel` | Steht an der Karte, nicht hier: Möbel, die der alte Raum an `kartenTeile` vorbei malt. Sie werden aus dem Bild geschnitten, und der Raum lässt sie bei `k.gemalt` weg |
+| `k.schonImBild` | Steht an der Karte, nicht hier: Möbel, die der alte Raum an `kartenTeile` vorbei malt. Sie werden aus dem Bild geschnitten, und der Raum lässt sie bei `k.gemalt` weg |
 | `k.fundSelbst` | Der Raum zeigt seinen Fund selbst (das Nest in `halle_heide`), es kommt kein Beutel dazu |
 
 Ein geändertes Feld ohne Eintrag in `STATT` zeigt die alte Zeichnung. So geht keine Änderung verloren, auch wenn niemand daran gedacht hat.
