@@ -11,6 +11,8 @@
 //   dinge     Bewegliches und alles mit Bedingung, mit eigenem Bild
 //   extras    neue Bilder für die Aufgabendinge der Karte (k.extras). Fehlt ein Name, bleibt das alte Bild. Eine leere Liste heißt: steckt schon im Grund
 //   licht     helle Scheiben und Lampen für die Nacht
+//   strom     Schablonen für Lava: Der Grund fließt dort und leuchtet nachts
+//   <karte>_kalt.webp  ein zweiter Grund. Er gilt, solange mehr.kalt(k) es sagt (Krater im Aschenland)
 //
 // BEDINGUNGEN (wenn): 'lach1' Merker gesetzt, '!griff' nicht gesetzt, 'q_horn=2' Merker hat diesen Wert, '@spiegel' Frage aus BILDKARTE.frage. Mit & verbunden müssen alle gelten
 // ===================================================================
@@ -19,11 +21,11 @@ const BILDKARTE = { ordner: {}, frage: {}, regt: {} };
 const { neu } = LANDBILD;
 
 // ---------- Anmelden ----------
-// angaben: von Hand (docs/bildkarten.md). mehr: { ordner, boden(X, k), innen, kette, dazu(k, t), finster(licht, k) } für das, was nicht in Angaben passt
+// angaben: von Hand (docs/bildkarten.md). mehr: { ordner, boden(X, k), innen, kette, dazu(k, t), finster(licht, k), kalt(k), kaltStrom: auch im kalten Bild fließt es } für das, was nicht in Angaben passt
 BILDKARTE.karte = (id, angaben, mehr = {}) => { BILDKARTE.ordner[id] = { angaben, mehr }; };
 BILDKARTE.bogen = (id, daten) => {
   const { angaben, mehr } = BILDKARTE.ordner[id];
-  LANDBILD.melde('bild_' + id, Object.assign({ karten: [id], baum: [], eigen: { lade, teile, male }, ordner: 'stufen', sperren: angaben.sperren || [] }, daten, mehr, { hochbild: daten.hoch, hoch: 'hoch' }));
+  LANDBILD.melde('bild_' + id, Object.assign({ karten: [id], baum: [], eigen: { lade, teile, male }, ordner: 'stufen', sperren: angaben.sperren || [] }, daten, mehr, { hochbild: daten.hoch, hoch: daten.hoch ? 'hoch' : undefined }));
 };
 
 // ---------- Laden ----------
@@ -31,6 +33,7 @@ const hole = (L, datei) => new Promise((gut, schlecht) => { const i = new Image(
 const stueck = (bild, [x, y, w, h]) => { const [c, X] = neu(w, h); X.drawImage(bild, x, y, w, h, 0, 0, w, h); return c; };
 async function lade(L) {
   const id = L.karten[0], [grund, bogen] = await Promise.all([hole(L, id), hole(L, id + '_teile')]), aus = (d) => Object.assign({}, d, { b: stueck(bogen, d.b), g: d.g ? stueck(bogen, d.g) : null });
+  if (L.kalt) L.grundKalt = await hole(L, id + '_kalt'); L.stroeme = (L.strom || []).map(s => ({ b: stueck(bogen, s), x: s[4], t: s[5] }));
   L.grund = grund; L.bild = L.hochbild ? { hoch: stueck(bogen, L.hochbild) } : {};
   L.masken = L.stanzen.map(s => stueck(bogen, s)); L.scheiben = L.licht.map(s => ({ b: stueck(bogen, s), x: s[4], t: s[5], y: s[6], l: s[7] })); L.lose = L.dinge.map(aus); L.neuExtra = {};
   L.lager = {}; for (const n in L.vorrat) L.lager[n] = stueck(bogen, L.vorrat[n]);
@@ -39,6 +42,9 @@ async function lade(L) {
 
 // Ein Bild aus dem Vorrat der Karte k (Angabe vorrat). Ältere Dateien stellen damit ihre Dinge gemalt hin. null, solange die alte Zeichnung zu sehen ist
 BILDKARTE.vorrat = (k, n) => { const L = k.gemalt && LANDBILD.laender['bild_' + k.id]; return (L && L.lager && L.lager[n]) || null; };
+
+// Der kalte Grund der Karte k, null ohne gemaltes Bild
+BILDKARTE.kaltBild = (k) => { const L = k.gemalt && LANDBILD.laender['bild_' + k.id]; return (L && L.grundKalt) || null; };
 
 // ---------- Bedingungen ----------
 Object.assign(BILDKARTE.frage, {
@@ -49,9 +55,9 @@ const gilt = BILDKARTE.gilt = (o, k, wenn = o.wenn) => !wenn || wenn.split('&').
 });
 
 // ---------- Eine Karte zusammensetzen ----------
-const LEER = neu(1, 1)[0];
+const LEER = neu(1, 1)[0], istKalt = (k, L) => !!(L.kalt && L.kalt(k));
 function grundBild(k, L) {
-  const [c, X] = neu(k.w * K2, k.h * K2), stand = k.schalter ? (SP.flags[k.schalter.flag] || 0) % (L.flicken.length + 1) : 0; X.drawImage(L.grund, 0, 0);
+  const [c, X] = neu(k.w * K2, k.h * K2), stand = k.schalter ? (SP.flags[k.schalter.flag] || 0) % (L.flicken.length + 1) : 0; X.drawImage(istKalt(k, L) ? L.grundKalt : L.grund, 0, 0);
   for (const [sx, sy, x, y] of stand ? L.flicken[stand - 1] : []) X.drawImage(L.grund, sx * K2, sy * K2, K2, K2, x * K2, y * K2, K2, K2);
   if (L.boden) L.boden(X, k); return c;
 }
@@ -65,7 +71,7 @@ function teile(k, L) {
     if (!wahl) { const b = EXTRA_BILD[e.bild](e, k); if (b) D.push({ extra: true, x: mitte - (b.width >> 1), t: (e.y + 1) * K2 - b.height, y, b }); }
     else if (wahl.length) D.push({ extra: true, mitte, unten: (e.y + 1) * K2, y, wahl, fx: e.x, fy: e.y, x: mitte, t: 0, b: LEER });
   }
-  const t = { boden, dinge: D, vorn, kaesten: [], leben: D.filter(o => o.wenn || o.wahl || o.regt) }; for (const o of t.leben) stellen(o, k); if (L.dazu) L.dazu(k, t); return t;
+  const t = { boden, dinge: D, vorn, kalt: alt ? !!alt.kalt : istKalt(k, L), kaesten: [], leben: D.filter(o => o.wenn || o.wahl || o.regt) }; for (const o of t.leben) stellen(o, k); if (L.dazu) L.dazu(k, t); return t;
 }
 const vordergrund = (L, boden) => L.stanzen.map(([, , w, h, x, t, y], i) => { const [b, X] = neu(w, h); X.drawImage(L.masken[i], 0, 0); X.globalCompositeOperation = 'source-in'; X.drawImage(boden, x, t, w, h, 0, 0, w, h); return { x, t, y, b, stanze: true, extra: true }; });
 // Was gerade zu sehen ist: Bedingung prüfen, bei Aufgabendingen die passende Fassung nehmen. Geändert wird nur, wenn eine andere gilt
@@ -110,11 +116,27 @@ const maleDing = (X, o, b, kx, ky, nr) => (BILDKARTE.regt[o.regt] || ((Y, c, x, 
 // ---------- Zeichnen ----------
 const glanz = (r, f) => stoff('bildglanz' + r + f, () => { const [c, X] = neu(r * 2, r * 2), g = X.createRadialGradient(r, r, 0, r, r, r); g.addColorStop(0, 'rgba(' + f + ',0.42)'); g.addColorStop(0.35, 'rgba(' + f + ',0.19)'); g.addColorStop(1, 'rgba(' + f + ',0)'); X.fillStyle = g; X.fillRect(0, 0, r * 2, r * 2); return c; });
 function male(X, k, L, kx, ky, vw, vh, nr, bew, dunkel, danach) {
+  if (L.kalt && k.teile && k.teile.kalt !== istKalt(k, L)) bodenFrei(k);
   const t = kartenTeile(k), sicht = [], im = (o, rand = 0) => o.x - rand < kx + vw && o.x + o.b.width + rand > kx && o.t - rand < ky + vh && o.t + o.b.height + rand > ky; if (L.innen) dunkel = 0;
-  X.fillStyle = L.farbe; X.fillRect(0, 0, vw, vh); X.drawImage(t.boden[0], -kx, -ky); for (const o of t.leben) stellen(o, k); if (L.bewege) L.bewege(k, t, nr);
+  X.fillStyle = L.farbe; X.fillRect(0, 0, vw, vh); X.drawImage(t.boden[0], -kx, -ky); if (!t.kalt || L.kaltStrom) fliessen(X, L, t, kx, ky, vw, vh, nr); for (const o of t.leben) stellen(o, k); if (L.bewege) L.bewege(k, t, nr);
   for (const o of t.dinge) if (im(o)) sicht.push(o); for (const o of bew) sicht.push(o); sicht.sort((a, b) => a.y - b.y);
   for (const o of sicht) if (o.regt) maleDing(X, o, o.b, kx, ky, nr); else if (o.b) X.drawImage(o.b, o.x - kx, o.t - ky); else o.z(X);
   if (danach) danach(X); rauch(X, L, kx, ky, vw, vh, nr); if (dunkel > 0) nacht(X, k, L, t, kx, ky, vw, vh, nr, dunkel, im);
+}
+// ---------- Lava ----------
+// Der Grund schwankt zeilenweise hinter der Schablone. Nachts bleibt die Dunkelheit über der Lava weg, auch über dem, was davor steht: Es wird ja angeleuchtet
+const BLATT = {}, blatt = (n, w, h) => { const b = BLATT[n] || (BLATT[n] = neu(w, h)); if (b[0].width < w || b[0].height < h) { b[0].width = Math.max(b[0].width, w); b[0].height = Math.max(b[0].height, h); } else b[1].clearRect(0, 0, w, h); b[1].globalCompositeOperation = 'source-over'; b[1].globalAlpha = 1; return b; };
+const ZEILE = 3, inSicht = (s, kx, ky, vw, vh) => s.x < kx + vw && s.x + s.b.width > kx && s.t < ky + vh && s.t + s.b.height > ky;
+function fliessen(X, L, t, kx, ky, vw, vh, nr) {
+  for (const s of L.stroeme) {
+    if (!inSicht(s, kx, ky, vw, vh)) continue; const x0 = Math.max(s.x, kx), y0 = Math.max(s.t, ky), w = Math.ceil(Math.min(s.x + s.b.width, kx + vw) - x0), h = Math.ceil(Math.min(s.t + s.b.height, ky + vh) - y0), [c, Y] = blatt('lava', w, h), ab = ((y0 % ZEILE) + ZEILE) % ZEILE;
+    for (let j = -ab; j < h; j += ZEILE) { const y = y0 + j; Y.drawImage(t.boden[0], x0, y, w, ZEILE, Math.round(Math.sin(y / 13 + nr / 31) * 2.6 + Math.sin(y / 5.3 - nr / 47) * 1.4), j, w, ZEILE); }
+    Y.globalCompositeOperation = 'destination-in'; Y.drawImage(s.b, x0 - s.x, y0 - s.t, w, h, 0, 0, w, h); X.drawImage(c, 0, 0, w, h, x0 - kx, y0 - ky, w, h);
+  }
+}
+function schatten(X, stroeme, kx, ky, vw, vh, dunkel) {
+  const farbe = 'rgba(18,22,78,' + (0.48 * dunkel).toFixed(3) + ')', da = stroeme.filter(s => inSicht(s, kx, ky, vw, vh)); if (!da.length) { X.fillStyle = farbe; X.fillRect(0, 0, vw, vh); return; }
+  const w = Math.ceil(vw), h = Math.ceil(vh), [c, Y] = blatt('nacht', w, h); Y.fillStyle = farbe; Y.fillRect(0, 0, w, h); Y.globalCompositeOperation = 'destination-out'; Y.globalAlpha = 0.85; for (const s of da) Y.drawImage(s.b, s.x - kx, s.t - ky); X.drawImage(c, 0, 0, w, h, 0, 0, w, h);
 }
 function trifftFluegel(o, x, y, nr) {
   const b = o.b, w = windWinkel(nr), dx = x - o.x - b.width / 2, dy = y - o.t - b.height / 2, a = Math.round(dx * Math.cos(w) + dy * Math.sin(w) + b.width / 2), c = Math.round(dy * Math.cos(w) - dx * Math.sin(w) + b.height / 2); if (a < 0 || c < 0 || a >= b.width || c >= b.height) return false;
@@ -123,7 +145,7 @@ function trifftFluegel(o, x, y, nr) {
 function nacht(X, k, L, t, kx, ky, vw, vh, nr, dunkel, im) {
   const fluegel = t.dinge.filter(o => o.regt === 'windmuehle' && im(o));      // was ein Flügel gerade verdeckt, leuchtet nicht
   const lampen = [...(L.finster ? L.scheiben.filter(s => !L.finster(s, k)) : L.scheiben).map(s => ({ o: s, b: s.b, l: [s.l] })), ...t.dinge.filter(o => o.g && o.b !== LEER).map(o => ({ o, b: o.g, l: o.l.map(l => [o.x + l[0], o.t + l[1], l[2], l[3]]) }))].filter(q => im(q.o, 50) && !fluegel.some(f => f.y > q.o.y && q.l.some(l => trifftFluegel(f, l[0], l[1], nr))));
-  X.save(); X.fillStyle = 'rgba(18,22,78,' + (0.48 * dunkel).toFixed(3) + ')'; X.fillRect(0, 0, vw, vh);
+  X.save(); schatten(X, t.kalt && !L.kaltStrom ? [] : L.stroeme, kx, ky, vw, vh, dunkel);
   for (const { o, b, l } of lampen) {
     X.globalAlpha = Math.min(1, dunkel); X.globalCompositeOperation = 'source-over'; if (o.regt) maleDing(X, o, b, kx, ky, nr); else X.drawImage(b, o.x - kx, o.t - ky); X.globalCompositeOperation = 'lighter';
     for (const [x, y, r, art] of l) { X.globalAlpha = dunkel * (art === 1 ? 0.6 : 1); if (art === 2) X.globalAlpha = dunkel * (0.8 + 0.2 * Math.sin(nr / 5 + x) * Math.sin(nr / 7)); const R = r < 4 ? 10 : Math.min(art === 2 ? 60 : 40, 16 + r * 2), g = glanz(R, art === 1 ? '255,206,130' : art === 2 ? '255,150,60' : '255,184,88'); X.drawImage(g, Math.round(x - R - kx), Math.round(y - R - ky)); }

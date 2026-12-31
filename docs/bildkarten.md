@@ -78,3 +78,16 @@ Im Frostkamm legen ältere Dateien Lebendiges auf die Karte: Lawine, Karren, Flu
 - `finster(licht, k)` sagt, welche Fenster noch dunkel bleiben.
 
 In den Flimmersanden ist es genauso, dort heißt die Stelle `SANDDINGE` (Ende von `js/08i_sand.js`). Oasen, Schädel, Spiegelbilder, Treibgut, Sanduhren und Sandhaufen kommen aus dem `vorrat`, weil sie verschwinden, sich umdrehen oder rieseln. Der Strudel im Treibsand ist ein runder Ausschnitt des fertigen Bodens, der sich dreht. Das Glas der großen Sanduhr in Tausendtor malt `SANDUHRTURM` aus `js/08h_stil_sand.js`, weil es die Stunde zeigt.
+
+## Aschenland
+
+Diese zwölf Karten kommen als ganze Bilder, nicht als Einzelteile. Darum packt sie ein eigenes Werkzeug: `python3 tools/aschebogen.py BILDER [--probe ORDNER] [karte …]`. BILDER ist der Ordner `werkstatt/baukasten/asche` des Zeichen-Zweigs.
+
+- Was vor einer Figur steht, sagt der Umriss des alten Dings. Das Werkzeug zieht ihn am neuen Bild nach. Mit `--probe` ist es rosa eingefärbt, Lava blau, eigene Dinge grün, Fenster türkis.
+- Aufgabendinge und ihre Fassungen stehen in `DINGE` im Werkzeug. Was der Zeichner schon ins Bild gemalt hat, steht in `IM_BILD`.
+- `js/08t_land_asche.js` meldet die Karten an und enthält, was sich bewegt oder vom Spielstand abhängt. `js/08t_land_asche_bogen.js` schreibt das Werkzeug.
+- `kalt(k)`: Solange das stimmt, gilt `<karte>_kalt.webp`. So werden die Krater bunt, sobald Phönax brennt.
+- `strom`: Schablonen für Lava. Dort schwankt der Boden, und nachts bleibt es hell.
+- Säulen, Trittsteine, Dampf, Strahlen und Flammen malt weiter `js/08i_asche.js`.
+
+`LB` prüft diese Karten mit, `AS` prüft den Wechsel kalt und warm, Lava, Häuser am Abend, Spiegel und Schalen.

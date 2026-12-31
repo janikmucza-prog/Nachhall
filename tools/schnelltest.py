@@ -1882,9 +1882,10 @@ ABSCHNITTE['LB'] = ("Bildkarten: fertig gemalte Karten", r"""async () => {
   const neben = (S, x, y) => S.has(x + ',' + y) || [0, 1, 2, 3].some(d => S.has((x + DX[d]) + ',' + (y + DY[d])));
   const bild = (k, x, y, dunkel) => { const c = document.createElement('canvas'); c.width = 160; c.height = 160; zeichneKarte(c.getContext('2d'), k, x * K2 - 64, y * K2 - 96, 160, 160, 0, [], dunkel || 0, null); return summe(c); };
   try {
-    await LANDBILD.bereit(); aus.karten = LAENDER.length; { const je = {}; for (const L of LAENDER) je[L.ordner] = (je[L.ordner] || 0) + 1; aus.je = je; for (const [o, n] of [['stufen', 12], ['tief', 12], ['heide', 9], ['frost', 12], ['sand', 12]]) soll(o + ' hat ' + je[o] + ' Karten', je[o] === n); }
+    await LANDBILD.bereit(); aus.karten = LAENDER.length; { const je = {}; for (const L of LAENDER) je[L.ordner] = (je[L.ordner] || 0) + 1; aus.je = je; for (const [o, n] of [['stufen', 12], ['tief', 12], ['heide', 9], ['frost', 12], ['sand', 12], ['asche', 12]]) soll(o + ' hat ' + je[o] + ' Karten', je[o] === n); }
     for (const L of LAENDER) {
-      const id = L.karten[0], k = KARTEN[id]; soll(id + ' nicht geladen', L.zustand === 'da'); if (L.zustand !== 'da') continue;
+      const id = L.karten[0], k = KARTEN[id]; soll(id + ' nicht geladen', L.zustand === 'da'); if (L.zustand !== 'da') continue; rein(id);      // Steilwände und Felsblöcke kommen erst beim Betreten dazu
+     
       soll(id + ' neues Bild für ein Aufgabending, das es hier nicht gibt', Object.keys(L.extras).every(n => (k.extras || []).some(x => x.bild === n)));
       // 1. Ohne Bild gilt die alte Zeichnung und nichts ist gesperrt. Mit Bild ist der Boden anders, das Raster gleich
       L.zustand = 'fehlt'; rein(id); const vor = raster(k), starts = (k.tore || []).map(([x, y]) => { for (let r = 0; r < 4; r++) for (let a = -r; a <= r; a++) for (let b = -r; b <= r; b++) if (frei(x + a, y + b)) return [x + a, y + b]; return null; }).filter(Boolean), wege = starts.map(s => gruppe(...s)), alt = summe(kartenTeile(k).boden[0]);
@@ -1911,6 +1912,31 @@ ABSCHNITTE['LB'] = ("Bildkarten: fertig gemalte Karten", r"""async () => {
     soll('Fehler im Spiel: ' + T.fehler.slice(0, 2), !T.fehler.length);
   } catch (e) { fehl.push('ABBRUCH ' + String(e && e.stack || e).slice(0, 300)); } finally { for (const L of LAENDER) L.zustand = 'da'; LEUTE.still = still0; T.neu(20); }
   aus.ok = !fehl.length; aus.fehl = fehl.slice(0, 16); return aus; }""")
+
+# AS: was am gemalten Aschenland anders ist als an den übrigen Bildkarten (die prüft LB)
+ABSCHNITTE['AS'] = ("Gemaltes Aschenland: kalt und warm, Lava, Häuser am Abend, Spiegel und Schalen", r"""async () => {
+  const fehl = [], aus = {}, soll = (n, w) => { if (!w) fehl.push(n); }, still0 = LEUTE.still, zeit0 = bildNr; LEUTE.still = true; T.neu(30); await LANDBILD.bereit();
+  const rein = (id, x, y) => { const k = KARTEN[id], t = k.tore[0]; ladeKarte(id, x === undefined ? t[0] : x, y === undefined ? t[1] : y, 0); W.fade = 0; W.wesen = []; W.fig = []; soll(id + ' nicht gemalt', k.gemalt === true); return k; };
+  const bild = (k, x, y, w, h, nr = 0, dunkel = 0, bew = []) => { const c = document.createElement('canvas'); c.width = w; c.height = h; zeichneKarte(c.getContext('2d'), k, x, y, w, h, nr, bew, dunkel, null); return c.getContext('2d').getImageData(0, 0, w, h).data; };
+  const anders = (a, b, ab = 24) => { let n = 0; for (let i = 0; i < a.length; i += 4) if (Math.abs(a[i] - b[i]) + Math.abs(a[i + 1] - b[i + 1]) + Math.abs(a[i + 2] - b[i + 2]) > ab) n++; return n / (a.length / 4); }, hell = (a) => { let s = 0; for (let i = 0; i < a.length; i += 4) s += a[i]; return s / (a.length / 4); };
+  try {
+    // 1. Krater: kalt, bis Phönax brennt. Der Wechsel kommt ohne die Karte zu verlassen, im Herzen blendet er über
+    for (const id of ['krater1', 'krater2', 'krater4']) { delete SP.flags.asche_fertig; W && (W.aschHeiss = 0); const k = rein(id), a = bild(k, 0, 0, 320, 240); soll(id + ' ist am Anfang nicht kalt', k.teile.kalt); SP.flags.asche_fertig = 1; if (id === 'krater4') for (let i = 0; i < 200; i++) bild(k, 0, 0, 8, 8); const b = bild(k, 0, 0, 320, 240); soll(id + ' wird nicht warm', !k.teile.kalt && anders(a, b) > 0.3); aus[id] = +anders(a, b).toFixed(2); delete SP.flags.asche_fertig; }
+    { const k = rein('krater4'), see = [240, 170, 60, 40], a = bild(k, ...see); W.aschHeiss = 1; const b = bild(k, ...see); soll('Herz springt statt zu blenden', anders(a, b) < 0.5); for (let i = 0; i < 200; i++) bild(k, ...see); const c = bild(k, ...see); soll('Herz wird nicht heiß', hell(c) > hell(a) + 60); W.aschHeiss = 0; }
+    // 2. Lava fließt, und nachts leuchtet sie, der Weg daneben nicht
+    { const k = rein('lavafurt'), l = [500, 540, 120, 60], w = [420, 40, 40, 40]; bildNr = 1e6; soll('Lava steht still', anders(bild(k, ...l, 0), bild(k, ...l, 60), 6) > 0.1); const L = hell(bild(k, ...l, 0, 1)) / hell(bild(k, ...l, 0)), G = hell(bild(k, ...w, 0, 1)) / hell(bild(k, ...w, 0)); aus.nacht = [+L.toFixed(2), +G.toFixed(2)]; soll('Lava nachts dunkel', L > 0.88); soll('Weg nachts hell', G < 0.75); }
+    // 3. Rußheim: Jede Haustür hat ihr eigenes Hausbild, und abends steht jedes Haus einmal auf
+    { const k = rein('russheim', 18, 9), T1 = k.tore.filter(q => k.z[q[1]][q[0]] === 'D'), auf = new Set(), D = kartenTeile(k).dinge.filter(d => d.b && d.b.width > 100 && !d.stanze), ruhe = D.map(d => d.t); soll('Häuser: ' + D.length + ' statt ' + T1.length, D.length === T1.length); const mal = CanvasRenderingContext2D.prototype.drawImage;
+      CanvasRenderingContext2D.prototype.drawImage = function (b, x, y) { const i = D.findIndex(d => d.b === b); if (i >= 0 && arguments.length === 3 && y < ruhe[i] - 8) auf.add(i); return mal.apply(this, arguments); }; try { for (let i = 0; i < 160; i++) { SP.zeit = 1205 + i * 0.3; zeichneKarte(document.createElement('canvas').getContext('2d'), k, 0, 0, k.w * 32, k.h * 32, 0, [{ y: 0, z() {} }], 0, null); } } finally { CanvasRenderingContext2D.prototype.drawImage = mal; } aus.haeuser = auf.size; soll('nur ' + auf.size + ' Häuser strecken sich', auf.size === T1.length); soll('Häuser bleiben oben', D.every((d, i) => d.t === ruhe[i])); SP.zeit = 600; }
+    // 4. Spiegel fangen die Sonne, jede Schale trägt ihr Zeichen, das Windspiel bekommt seine Tropfen
+    { delete SP.flags.asche_strahl; delete SP.flags.asche_sonne; const k = rein('obsidianfeld'), O = () => { bild(k, 0, 0, 8, 8); return kartenTeile(k).leben.filter(o => o.wahl && k.spiegel.some(([x, y]) => x === o.fx && y === o.fy)); }; asche.sonne.an = [0, 0, 0, 0]; const a = O().map(o => o.b); soll('Spiegel: ' + a.length, a.length === 4); asche.sonne.an[1] = 50; const b = O(); soll('genau ein Spiegel leuchtet', b.filter((o, i) => o.b !== a[i]).length === 1 && k.spiegel[1][0] === b.find((o, i) => o.b !== a[i]).fx); asche.sonne.an = [0, 0, 0, 0];
+      const e = k.extras.find(q => q.bild === 'aschewindspiel'), leer = EXTRA_BILD.aschewindspiel(e, k), war = SP.flags.q_aschetraene; SP.flags.q_aschetraene = 2; soll('Windspiel ohne Tropfen', EXTRA_BILD.aschewindspiel(e, k) !== leer); SP.flags.q_aschetraene = war; }
+    for (const id of ['krater1', 'krater2', 'krater3']) { const k = rein(id); bild(k, 0, 0, 8, 8); const S = kartenTeile(k).leben.filter(o => o.wahl && k.schalen.some(([x, y]) => x === o.fx && y === o.fy)); soll(id + ' Schalen: ' + S.length, S.length === k.schalen.length && new Set(S.map(o => o.b)).size === S.length && S.every(o => o.b.width > 1)); }
+    // 5. Der Große Hammer fällt und steigt
+    { const k = rein('hammerglut'), h = [780, 1070, 70, 90]; soll('Hammer steht', anders(bild(k, ...h, 299), bild(k, ...h, 320)) > 0.1); }
+    soll('Fehler im Spiel: ' + T.fehler.slice(0, 2), !T.fehler.length);
+  } catch (e) { fehl.push('ABBRUCH ' + String(e && e.stack || e).slice(0, 300)); } finally { bildNr = zeit0; LEUTE.still = still0; T.neu(20); }
+  aus.ok = !fehl.length; aus.fehl = fehl; return aus; }""")
 
 # UM: Unterblau hängt in js/08q_unterblau.js und hat sieben Karten in einem Bogen, darum nicht bei LB. Geprüft wird dasselbe
 ABSCHNITTE['UM'] = ("Gemaltes Unterblau: Boden, Raster, Wege, Zeiten, Kampfplätze", r"""async () => {
