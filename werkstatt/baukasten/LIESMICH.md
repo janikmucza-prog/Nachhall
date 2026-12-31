@@ -33,7 +33,7 @@ Ordner `sand/`: 8 Karten draußen und 4 Kammern der großen Sanduhr. Probebilder
 
 ## Altried: Glockenturm, Dächer, Schornsteine
 
-Ordner `moor/turm/`: `glockenturm.png`, `dach1.png`, `dach2.png`, `schornstein.png` ersetzen `EXTRA_BILD.turm`, `dach`, `schornstein` in Altried. Fuß und Mitte bleiben wie bisher, Probebild `altried.entwurf.png`. Weil der Turm breiter ist, rücken die versunkenen Reste zur Seite: `['dach',2,9]` (Bild 1), `['dach',17,14]` (Bild 2), `['dach',7,20]` (Bild 1), `['schornstein',10,5]`, `[24,8]`, `[9,12]`, `[21,19]`. Neu schneiden mit `schnitt.py`.
+Ordner `moor/turm/`: `glockenturm.png`, `dach1.png`, `dach2.png`, `schornstein.png` ersetzen `EXTRA_BILD.turm`, `dach`, `schornstein` in Altried. Fuß und Mitte bleiben wie bisher, Probebild `altried.entwurf.png`. Weil der Turm breiter ist, rücken die versunkenen Reste zur Seite: `['dach',2,9]` (Bild 1), `['dach',17,14]` (Bild 2), `['dach',7,20]` (Bild 1), `['schornstein',10,5]`, `[24,8]`, `[9,12]`, `[21,19]`. Die Alte Schule (`alte_schule.png`, 211 mal 174, Tür bei x 105) ersetzt die aus `haeuser/altried/`, Unterkante wie bisher, Fensterlichter in `liste.json`. Neu schneiden mit `schnitt.py`.
 
 ## Innenräume (Probe)
 

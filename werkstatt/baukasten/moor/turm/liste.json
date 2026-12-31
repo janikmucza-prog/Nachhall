@@ -1,0 +1,49 @@
+[
+ {
+  "name": "glockenturm",
+  "datei": "glockenturm.png",
+  "breite": 152,
+  "hoehe": 186
+ },
+ {
+  "name": "dach1",
+  "datei": "dach1.png",
+  "breite": 93,
+  "hoehe": 30
+ },
+ {
+  "name": "dach2",
+  "datei": "dach2.png",
+  "breite": 93,
+  "hoehe": 45
+ },
+ {
+  "name": "schornstein",
+  "datei": "schornstein.png",
+  "breite": 36,
+  "hoehe": 59
+ },
+ {
+  "name": "alte_schule",
+  "datei": "alte_schule.png",
+  "breite": 211,
+  "hoehe": 174,
+  "licht": [
+   [
+    66,
+    99,
+    6,
+    0,
+    9
+   ],
+   [
+    146,
+    100,
+    6,
+    0,
+    9
+   ]
+  ],
+  "tuer": 105
+ }
+]

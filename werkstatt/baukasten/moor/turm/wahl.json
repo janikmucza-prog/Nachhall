@@ -75,20 +75,7 @@
   "wasser": 1,
   "rosa": 60
  },
- "schule_boot": {
-  "roh": "s_boot_1",
-  "ziel": [
-   212,
-   176
-  ],
-  "farben": 80,
-  "ton": [
-   0.9,
-   0.92,
-   0.9
-  ]
- },
- "schule_stumpf": {
+ "alte_schule": {
   "roh": "s_stumpf_2",
   "ziel": [
    212,
@@ -99,19 +86,7 @@
    0.9,
    0.92,
    0.9
-  ]
- },
- "schule_kuppel": {
-  "roh": "s_kuppel_2",
-  "ziel": [
-   212,
-   176
   ],
-  "farben": 80,
-  "ton": [
-   0.9,
-   0.92,
-   0.9
-  ]
+  "rosa": 22
  }
 }
