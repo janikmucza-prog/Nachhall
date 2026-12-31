@@ -40,7 +40,8 @@ Orte sind Felder mit Nachkommastellen: x ist die Mitte des Teils, y seine Unterk
 
 | Feld | Bedeutung |
 |---|---|
-| `regeln` | für alle Teile eines Namens auf dieser Karte: `{"wolkenschaf": {"wenn": ""}}` |
+| `regeln` | für alle Teile eines Namens auf dieser Karte: `{"wolkenschaf": {"wenn": ""}}` `davor` schiebt ein bewegtes Teil um so viele Punkte nach vorn |
+| `wechsel` | Brücken, die erst später da sind: Merker und Felder, `{"frost_fr1": [[10, 21]]}`. Das Grundbild zeigt dort Wasser, die Brücke ist ein eigenes Stück |
 | `dinge` | einzelne bewegliche Teile: `bild`, `x`, `y`, dazu die Felder unten |
 | `extras` | Bilder für die Aufgabendinge der Karte (`k.extras`), nach Namen. Es gilt die erste Fassung, deren Bedingung stimmt. `[]` heißt: steckt schon im Bild. Fehlt der Name, bleibt das alte Bild |
 
@@ -66,3 +67,10 @@ Häuser und Sachen heißen dort `stadt/NUMMER` und `haus/NUMMER`, die Nummern st
 ## Zeiten
 
 Eine Karte baut in unter 0,1 Sekunden (Grenze 1,2), ein Bild in iPad-Größe in rund 2 ms (Grenze 12). `LB` misst beides.
+
+## Wenn die alte Karte noch mitredet
+
+Im Frostkamm legen ältere Dateien Lebendiges auf die Karte: Lawine, Karren, Fluss, Fragen im Eis. Solche Karten bekommen am Schluss `kette: true`. Dann läuft die alte Zeichenkette mit, gemalt wird aber nur das fertige Bild (`FERTIGMALER` in `js/05b_bilder.js`).
+
+- `dazu(k, t)` hängt Dinge an, die vom Spielstand abhängen (im Frostkamm `FROSTDINGE` am Ende von `js/08i_frost.js`).
+- `finster(licht, k)` sagt, welche Fenster noch dunkel bleiben.

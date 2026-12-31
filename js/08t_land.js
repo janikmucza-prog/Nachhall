@@ -130,7 +130,7 @@ const FERTIG = new WeakSet(), fertig = LANDBILD.fertig = (c) => { FERTIG.add(c);
 let BAUT = null;
 { const alt = bodenBild; bodenBild = function (k) { return BAUT && BAUT.k === k ? LANDBILD.boden(k, BAUT.L, BAUT.haeuser).map(fertig) : alt(k); }; }
 { const alt = kartenTeile; kartenTeile = function (k) {
-  const M = landVon(k); if (!M || (k.teile && !k.neu)) return alt(k);
+  const M = landVon(k); if (!M || (k.teile && !k.neu)) return M && M.kette && k.gemalt ? k.teile : alt(k);
   if (k.gemalt === undefined) k.gemalt = M.zustand === 'da';
   if (k.gemalt && M.eigen) { k.neu = false; return k.teile = M.eigen.teile(k, M); }      // fertig gemalte Karte: js/08t_land_bildkarte.js
   const vor = [MALT, HAUSREIHE, BAUT, SAAT], L = MALT = k.gemalt ? M : null; if (!L) { try { return alt(k); } finally { MALT = vor[0]; } }
@@ -196,8 +196,13 @@ function streuen(k, L, t) {
 }
 
 // ---------- Zeichnen ----------
+// Eine fertig gemalte Karte malt sich selbst. Mit kette: true läuft davor noch die alte Kette, weil dort Lebendiges in bew gelegt wird (Lawine, Karren, Fluss, Fragen im Eis)
+function malen(alt, L, X, k, ...r) {
+  if (!L.kette) return L.eigen.male(X, k, L, ...r);
+  const vor = FERTIGMALER; FERTIGMALER = { k, male: (Y, q, ...s) => L.eigen.male(Y, q, L, ...s) }; try { return alt(X, k, ...r); } finally { FERTIGMALER = vor; }
+}
 { const alt = zeichneKarte; zeichneKarte = function (X, k, kx, ky, vw, vh, nr, bew, dunkel, ...rest) {
-  const M = landVon(k); if (!M) return alt(X, k, kx, ky, vw, vh, nr, bew, dunkel, ...rest); if (M.eigen && k.gemalt) return M.eigen.male(X, k, M, kx, ky, vw, vh, nr, bew, dunkel, ...rest);
+  const M = landVon(k); if (!M) return alt(X, k, kx, ky, vw, vh, nr, bew, dunkel, ...rest); if (M.eigen && k.gemalt) return malen(alt, M, X, k, kx, ky, vw, vh, nr, bew, dunkel, ...rest);
   const t = kartenTeile(k), vor = MALT; MALT = gemalt(k); if (!MALT) { try { return alt(X, k, kx, ky, vw, vh, nr, bew, dunkel, ...rest); } finally { MALT = vor; } }
   // Die alten Holzbalken an den Kartenausgängen passen nicht dazu: Der Bodenstreifen kommt noch einmal darüber, bevor Bäume und Figuren gemalt werden
   const boden = t.boden[t.boden.length > 1 ? (nr >> 4) % t.boden.length : 0], H = k.h * K2, streifen = { y: -1e6, z(Y) { for (const [y, h] of [[0, 34], [H - 24, 24]]) if (y + h > ky && y < ky + vh) { const x0 = Math.max(0, kx), b = Math.min(vw, k.w * K2 - x0); Y.drawImage(boden, x0, y, b, h, x0 - kx, y - ky, b, h); } } };

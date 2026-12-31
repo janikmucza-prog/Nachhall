@@ -5,6 +5,7 @@
 // 6 Der Gletscher: Bild, Umgebung, Fragen und gefrorene Antworten, Flusslinie  7 Ereignisse  8 Aufgaben, Ziele, Landkarte
 // Flaggen: frost_* (rodel, gerufen, theater, spur1 bis spur3, wda, wich, wbin, wschon, fr1 bis fr7, rille0 bis rille3, satz, weiche, geantwortet), karte_frost, Aufgaben q_frostworte, q_frostfarben, q_frostschaufeln
 // ===================================================================
+let FROSTDINGE = null;                                // für die fertig gemalten Karten (js/08t_land_frost_*.js), siehe Abschnitt 9
 {
   // ---------- 1 Malwerkzeug ----------
   const klemm = (v) => v < 0 ? 0 : v > 1 ? 1 : v, glatt = (a, b, v) => { const t = klemm((v - a) / (b - a)); return t * t * (3 - 2 * t); };
@@ -712,6 +713,16 @@
     async frostLeiter() { if (!warIn('nordlicht')) { await sag('Das Nordlicht hängt so tief, dass es den Boden berührt. Die Farben liegen übereinander wie Stufen.'); await sag('Du setzt vorsichtig einen Fuß darauf. Es hält. Es summt sogar ein bisschen.'); } if (await frage('Ins Nordlicht hinaufsteigen?')) starteWechsel('nordlicht', 13, 2, 2); },
     async frostPolarhorn() { await hueter('Polarhorn', 31, ['Im innersten Kringel schläft ein Wesen. Bei jedem Atemzug wird das Licht ein bisschen grüner.', 'Es träumt laut. Offenbar von sehr viel Heu.', 'Ein Ohr dreht sich zu dir. Dann das andere. Dann schaut dich ein ganzes Nordlicht an.'], 'Vorsichtig näher treten?', 'Polarhorn stupst dich mit der Schnauze an. Deine Nasenspitze leuchtet jetzt grün. Das geht wieder weg. Bald.', 'Polarhorn hat sich umgedreht und schläft weiter. Es nimmt dir nichts übel. Es hat ja Heu.'); if (W && W.karte.id === 'nordlicht') neu(); },
   });
+  // ---------- 9 Was auf den Karten vom Spielstand abhaengt ----------
+  // Boden, Baeume und alles Feste stecken im gemalten Bild. Hier kommt dazu, was entsteht, verschwindet oder ein Wort traegt
+  const wortImEis = (w) => stoff('frostimeis' + w, () => { const c = document.createElement('canvas'); c.width = w.length * 14 + 16; c.height = 28; const X = c.getContext('2d'), m = c.width / 2; X.font = 'bold ' + (w.length > 4 ? 15 : 18) + 'px Georgia, serif'; X.textAlign = 'center'; X.lineJoin = 'round'; X.strokeStyle = 'rgba(255,255,255,0.95)'; X.lineWidth = 4; X.strokeText(w, m, 20); X.fillStyle = '#b0641c'; X.fillText(w, m, 20); return c; });
+  FROSTDINGE = (k, t) => {
+    const imBild = new Set([rilleBild(), schollenBild()]), neu = { dinge: [] };
+    if (k.id === 'tannengrund') for (const q in HAUFEN) { const [x, y] = q.split(',').map(Number); steht(neu, EXTRA_BILD[fl('frost_haufen' + q.replace(',', '_')) ? 'frostgraboffen' : 'frostgrab']({}), x, y); }
+    for (const q in k.fd || {}) { const e = k.fd[q], b = e.bild && e.bild !== 'frostbogentuer' && EXTRA_BILD[e.bild](e, k); if (b) steht(neu, b, e.x, e.y, e.dx, e.dy, e.z); }      // die Eistuer am Bogen ist gemalt
+    for (const e of k.extras || []) { const w = WORTE.find(n => e.bild === 'frostwort' + n.toLowerCase()); if (w) if (fl(wortFlagge(w))) steht(neu, EXTRA_BILD[e.bild](e, k), e.x, e.y); else steht(neu, wortImEis(w), e.x, e.y, 0, -14, e.y * 32 + 30.5); }
+    if (HOEHLENDING[k.id] && k.id !== 'gletscher2') HOEHLENDING[k.id](k, neu); plattenHin(k, neu); t.dinge.push(...neu.dinge.filter(o => !imBild.has(o.b)));
+  };
 }
 // ---------- 8 Aufgaben, Ziele, Landkarte ----------
 AUFGABEN.push(
@@ -757,4 +768,5 @@ Object.assign(KARTEN_HINWEIS, {
     ['fundhafen', 'g:fundhafenη', () => N('frostworte'), 'Eine Rieke vom Schneepass schreibt mir. Bei ihr friert die Post ein, bei mir wird sie nass. Wir haben beschlossen, dass das ein richtiger Beruf ist.']];
   { const alt = betreten; betreten = function (id, k) { alt(id, k); for (const [o, f, ab, t] of GRUSS) { if (o !== id || KARTEN[id] !== k || !ab()) continue; const g = W.fig.find(q => q.id === f); if (!g) continue; if (g.kampf) { if (fl('k_' + f) && ![].concat(g.kampf.nach).includes(t)) g.kampf = Object.assign({}, g.kampf, { nach: [].concat(g.kampf.nach, t) }); } else if (Array.isArray(g.text) && !g.text.includes(t)) g.text = g.text.concat(t); } }; }
   { const alt = EREIGNIS.mora; if (alt) EREIGNIS.mora = async function (...a) { await alt.apply(this, a); if (fl('stufen_fertig') && fl('frost_fertig')) await rede(['Jeden Abend rufe ich „Essen ist fertig“ über den Kamm. Aus Gewohnheit. Gestern hat jemand „Kommt doch rein“ zurückgerufen.', 'Jetzt weiß ich nicht: Gehen wir hin, oder kommen die her? Ich habe vorsichtshalber doppelt gekocht.'], 'Mora'); }; }
+
 }

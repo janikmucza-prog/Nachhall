@@ -25,6 +25,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 LAENDER = {
     'stufen': 'terrassen gipfel nebeltreppe windgrat spiegelhof drehhof zwischenstufe wendelstein zungengrat gipfeldach wolkenbank archiv'.split(),
     'tief': 'tropfstein pilzgarten echogrotte unterfluss tanzhoehle kristallhalle kristallherz schwarzersee schneckenmoor stille zwillingsschacht wispersaal'.split(),
+    'frost': 'schneepass lawinenhang eisspiegel tannengrund daunendorf hohenfrost gletschertor gletscher1 gletscher2 gletscher3 gletscher4 nordlicht'.split(),
     'heide': 'lerchenweg mohnfelder windallee alterkanal scheuchenfeld ernteglueck nesthof strohweiler grosswinden'.split(),
 }
 LAND = {k: l for l, L in LAENDER.items() for k in L}
@@ -33,7 +34,7 @@ BREIT, LUFT, GUETE = 1024, 2, 82
 
 # ---------- Was für jede Karte gilt ----------
 # Flach: liegt am Boden, verdeckt nie eine Figur und darf auf begehbaren Feldern liegen
-FLACH = {'halme1', 'halme2', 'enzian', 'steine', 'hoch', 'd_verwehung', 'd_edelweiss', 'zunge', 'o_scheibe', 'o_treppe_frei', 'o_wolkenboot', 'a_papier', 'p_gras', 'p_gras2', 'p_klein', 'gruenwirr/halme1', 'gruenwirr/halme2', 'gruenwirr/halme3'}
+FLACH = {'halme1', 'halme2', 'enzian', 'steine', 'hoch', 'd_verwehung', 'd_edelweiss', 'zunge', 'o_scheibe', 'o_treppe_frei', 'o_wolkenboot', 'a_papier', 'p_gras', 'p_gras2', 'p_klein', 'gruenwirr/halme1', 'gruenwirr/halme2', 'gruenwirr/halme3', 'k_gras|halme', 'k_blume|halme', 'p_gras|halme', 'p_gras2|halme', 'p_haufen|halme', 'h_bogen'}
 # Kleine Fassungen dieser Teile gelten auch als flach, bis zu dieser Höhe in Bildpunkten
 FLACH_BIS = {'p_fels': 30, 'p_farn': 30}
 # Diese Teile sind immer beweglich. Angaben einer Karte gehen vor
@@ -66,6 +67,7 @@ LICHT = {
     'g_aussicht': [[47, 109, 11, 17, 1], [114, 109, 10, 17, 1]],
     'g_halle2': [[56, 132, 11, 11, 1], [182, 132, 11, 11, 1]] + [[x, y, 2, 3, 1] for x, y in ((42, 105), (51, 99), (61, 94), (69, 89), (76, 85), (86, 80), (95, 75), (103, 71), (112, 65), (123, 65), (132, 70), (140, 75), (150, 80), (164, 89), (173, 94), (182, 99), (187, 103), (195, 106))],
     'steinlaterne': [[14, 20, 5, 6, 0]],
+    'p_laterne': [[13, 28, 5, 8, 0]],
     'laternenschnur': [[11, 19, 9, 9, 1], [31, 29, 9, 9, 1], [56, 36, 9, 9, 1], [83, 26, 9, 9, 1], [102, 15, 9, 9, 1]],
     'o_ringlaterne': [[22, 28, 8, 9, 1]],
     'o_sonnenlampe': [[30, 33, 17, 17, 1]],
@@ -204,7 +206,41 @@ class Heide(Entwurf):
         self.g = {'__file__': str(self.pfad), '__name__': 'karte', 'VORLAGE': vorlage, 'RASTER': nass}; self.lauf('vor'); self.g['BODEN'] = self.g['bi'].convert('RGBA')
 
 
-ART = {'stufen': Entwurf, 'tief': Tief, 'heide': Heide}
+class Frost(Entwurf):
+    """Frostkamm. Draußen und die beiden Orte setzt karte.py zusammen, den Gletscher und das Nordlicht hoehle.py. Das Licht steht fest im Bild."""
+    HOEHLE = {'gletscher1', 'gletscher2', 'gletscher3', 'gletscher4', 'nordlicht'}
+    stadt = staticmethod(lambda werk, name: json.loads((werk / 'baukasten/frost/stadt' / (name + '.json')).read_text(encoding='utf8')))
+
+    def vorlage(werk, name):
+        K = json.loads((werk / 'baukasten/frost/karten' / (name + '.json')).read_text(encoding='utf8')); K.pop('spielbild', 0); K['wetter'] = []; K.setdefault('spuren', [])      # Wesen und Wetter kommen aus dem Spiel
+        if K.get('stadt'): K['pflanzen'] = [[n, X / 32, Y / 32] for n, X, Y in (q for q in Frost.stadt(werk, name) if isinstance(q[0], str))]
+        return K
+    vorlage = staticmethod(vorlage)
+
+    def bogen_teilen(self, ordner):
+        """Der Eisbogen am Gletschertor hat eine Tür aus Eis. Im Spiel geht sie auf, darum ist sie ein eigenes Bild. Dahinter geht das Dunkel des Bogens weiter."""
+        a = np.array(Image.open(ordner / 'h_bogen.png').convert('RGBA')); ei = np.zeros_like(a); x0, x1, y0, y1 = 111, 189, 105, 247; s = a[y0:y1, x0:x1]; hell = (s[..., 0] > 105) & (s[..., 3] > 0)
+        L, n = nd.label(hell); g = nd.sum(hell, L, range(n + 1)); m = nd.binary_fill_holes(nd.binary_dilation(L == int(np.argmax(g)), iterations=2)); ei[y0:y1, x0:x1][m] = s[m]
+        for j in range(y0, y1): r = m[j - y0]; a[j, x0:x1][r] = a[min(j, 241), x0 - 3]
+        return {'h_bogen': Image.fromarray(a), 'h_ei': Image.fromarray(ei).crop((x0, y0, x1, y1))}
+
+    def __init__(self, werk, name, vorlage, raster):
+        hoehle = name in self.HOEHLE; self.pfad = werk / 'baukasten/frost' / ('hoehle.py' if hoehle else 'karte.py'); q = self.pfad.read_text(encoding='utf8')
+        tausch = [("K_=json.load(open(U+f'karten/{NAME}.json'))", 'K_=VORLAGE'), ("json.load(open(U+f'karten/{NAME}.plan.json'))['raster']", 'RASTER'), ('LEUTE=[q[:2] for q in json.load(open(sys.argv[3]))] if len(sys.argv)>3 else []', "LEUTE=VORLAGE['leute']"), ('NAME=sys.argv[1]', 'NAME=%r' % name), ("n if schatten else 'halme'))", "n if schatten else n+'|halme'))"), ('_b={}', '_b=VORRAT')]
+        if not hoehle: tausch += [
+            ("STADT=[tuple(q) for q in json.load(open(U+f'stadt/{NAME}.json'))]", "ENGER={(q[0],round(q[1]*32),round(q[2]*32)):q[3] for q in K_.get('pflanzen',[]) if len(q)>3};STADT=[tuple(q) for q in json.load(open(U+f'stadt/{NAME}.json')) if not isinstance(q[0],str)]+[(q[0],round(q[1]*32),round(q[2]*32)) for q in K_['pflanzen']]"),
+            ('.get(n,.8),spiegel=(X//32)%2)', '.get(n,.8)*ENGER.get((n,X,Y),1),spiegel=(X//32)%2)'), ("int(q[1]),int(q[2]),'haus'))", "int(q[1]),int(q[2]),'haus/'+str(q[0])))"), ("if n in('figur','haus')", "if n.split('/')[0] in('figur','haus')")]
+        for a, b in tausch:
+            if q.count(a) != 1: raise SystemExit(self.pfad.name + ' des Frostkamms hat sich geändert, diese Stelle fehlt: ' + a)
+            q = q.replace(a, b)
+        ort = [q.find(m) for m in ("sch=Image.new('L',(W,HH))", 'for i,j,look,dr in', 'for Y,b,X,T,n in D:', 'for Y,b,X,T,n in sorted(D', '# ---------- Licht', 'Image.fromarray(a.clip(0,255).astype(np.uint8)).save(')]
+        if hoehle: ort[4] = q.find('# ---------- Licht ----------')
+        if -1 in ort or ort != sorted(ort): raise SystemExit(self.pfad.name + ' des Frostkamms hat sich geändert: ' + str(ort))
+        self.t = {'vor': q[:ort[0]], 'schatten': 'bi=BODEN.copy()\n' + q[ort[0]:ort[1]] + q[ort[2]:ort[3]] + 'bild_=bi\n', 'licht': 'bi=bild_\n' + q[ort[4]:ort[5]], 'lampen': ''}
+        self.g = {'__file__': str(self.pfad), '__name__': 'karte', 'VORLAGE': vorlage, 'RASTER': raster, 'VORRAT': self.bogen_teilen(self.pfad.parent) if name == 'gletschertor' else {}}; self.lauf('vor'); self.g['BODEN'] = self.g['bi'].convert('RGBA')
+
+
+ART = {'stufen': Entwurf, 'tief': Tief, 'heide': Heide, 'frost': Frost}
 
 
 # ---------- Reihenfolge ----------
@@ -243,6 +279,8 @@ def baue(name, werk, daten, probe, pruefen):
     for e in k['items'] + k['briefe']:
         if z[e['y']][e['x']] in 'TE': z[e['y']][e['x']] = '?' if e.get('unter', '.') == '.' else e['unter']
     fest = np.array([[c in daten['FEST'] for c in r] for r in z])
+    for felder in A.get('wechsel', {}).values():                            # Brücken, die erst ein Merker baut: Das Bild zeigt den Spalt, die Brücke ist ein eigenes Stück
+        for x, y in felder: z[y][x] = '~'
     for e in k['items'] + k['briefe']: fest[e['y'], e['x']] = True
     figuren = {(f['x'], f['y']) for f in k['figuren']}
     for x, y in A.get('sperren', []):
@@ -376,7 +414,7 @@ def baue(name, werk, daten, probe, pruefen):
             kg = 'g' + key; bilder[kg] = Image.fromarray(g); e['g'] = kg; e['l'] = [[x, y, r, art] for x, y, r, hh, art in rund]
         return e
     for Y, b, X, T, n, _, *o in beweglich:
-        o = {**regel.get(n, {}), **(o[0] if o else {})}; o.pop('spiegel', 0); B['dinge'].append({**einzeln(b, X, T, n, o), 'x': X, 't': T, 'y': hoehe((Y, b, X, T, n))})
+        o = {**regel.get(n, {}), **(o[0] if o else {})}; o.pop('spiegel', 0); davor = o.pop('davor', 0); B['dinge'].append({**einzeln(b, X, T, n, o), 'x': X, 't': T, 'y': hoehe((Y, b, X, T, n)) + davor})
     # Aufgabendinge aus k.extras: Der Ort steht im Spiel, hier kommen nur die Bilder dazu. Mehrere Fassungen: Es gilt die erste, deren Bedingung stimmt
     extras = {}
     for n, liste in A.get('extras', {}).items():
@@ -385,6 +423,15 @@ def baue(name, werk, daten, probe, pruefen):
             if not isinstance(o, dict): extras[n].append(o); continue
             b = E.bild(o['bild']); f = o.get('f', 1); b = b if f == 1 else b.resize((round(b.width * f), round(b.height * f)), Image.LANCZOS)
             extras[n].append(einzeln(b, int(ort[0] * 32 + 16 - b.width / 2), int(ort[1] * 32 + 32 - b.height), o['bild'], o))
+
+    # ---- Brücken nach Merker: die ganze Karte noch einmal rechnen und nur nehmen, was anders aussieht ----
+    for merker, felder in A.get('wechsel', {}).items():
+        r = [list(q) for q in z]
+        for x, y in felder: r[y][x] = 'B'
+        neu = male(K, r, geht)[-1]; m = nd.binary_dilation(np.abs(neu.astype(int) - fertig.astype(int)).max(-1) > 6, iterations=1); xs, ys = [f[0] for f in felder], [f[1] for f in felder]
+        kasten = np.zeros_like(m); kasten[max(0, min(ys) * 32 - 48):max(ys) * 32 + 80, max(0, min(xs) * 32 - 48):max(xs) * 32 + 80] = True; fern = int((m & ~kasten).sum()); m &= kasten
+        if fern: meldung.append('%s: %d Punkte außerhalb der Brücke sehen auch anders aus, sie bleiben weg' % (merker, fern))
+        yy, xx = np.where(m); T, X, u, r_ = yy.min(), xx.min(), yy.max() + 1, xx.max() + 1; key = 'w' + merker; bilder[key] = sauber(np.dstack([neu[T:u, X:r_], m[T:u, X:r_] * np.uint8(255)])); B['dinge'].append({'b': key, 'n': merker, 'wenn': merker, 'x': int(X), 't': int(T), 'y': -900})
 
     # ---- Schablonen: Wo kann jemand hinter einem Teil stehen? ----
     hinten = np.full((H, W), 1e7)
@@ -419,7 +466,7 @@ def baue(name, werk, daten, probe, pruefen):
     rauch = [[X + RAUCH[n][0], T + RAUCH[n][1]] for Y, b, X, T, n, _ in feste if n in RAUCH] + A.get('rauch', [])
 
     # ---- Hohes Gras, in dem die Figur steht ----
-    hoch, hx, ht = next(((b, X, T) for _, b, X, T, n, _ in feste if n in ('hoch', 'a_papier', 'p_gras', A.get('hoch'))), (None, 0, 0))
+    hoch, hx, ht = next(((b, X, T) for _, b, X, T, n, _ in feste if n in ('hoch', 'a_papier', 'p_gras', 'p_gras|halme', 'k_gras|halme', 'k_blume|halme', A.get('hoch'))), (None, 0, 0))
     if hoch is not None:
         t = Image.new('RGBA', (38, 38))
         for a, b in ((-9, -12), (8, -6), (-4, 2)): t.alpha_composite(hoch, (max(0, int(19 + a - hoch.width / 2)), max(0, 33 + b - hoch.height))) if 33 + b - hoch.height >= 0 and int(19 + a - hoch.width / 2) >= 0 else t.alpha_composite(hoch, (max(0, int(19 + a - hoch.width / 2)), 0), (max(0, -int(19 + a - hoch.width / 2)), max(0, hoch.height - 33 - b)))

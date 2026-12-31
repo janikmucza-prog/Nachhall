@@ -19,7 +19,7 @@ const BILDKARTE = { ordner: {}, frage: {}, regt: {} };
 const { neu } = LANDBILD;
 
 // ---------- Anmelden ----------
-// angaben: von Hand (docs/bildkarten.md). mehr: { ordner, boden(X, k), innen } für das, was nicht in Angaben passt
+// angaben: von Hand (docs/bildkarten.md). mehr: { ordner, boden(X, k), innen, kette, dazu(k, t), finster(licht, k) } für das, was nicht in Angaben passt
 BILDKARTE.karte = (id, angaben, mehr = {}) => { BILDKARTE.ordner[id] = { angaben, mehr }; };
 BILDKARTE.bogen = (id, daten) => {
   const { angaben, mehr } = BILDKARTE.ordner[id];
@@ -61,7 +61,7 @@ function teile(k, L) {
     if (!wahl) { const b = EXTRA_BILD[e.bild](e, k); if (b) D.push({ extra: true, x: mitte - (b.width >> 1), t: (e.y + 1) * K2 - b.height, y, b }); }
     else if (wahl.length) D.push({ extra: true, mitte, unten: (e.y + 1) * K2, y, wahl, fx: e.x, fy: e.y, x: mitte, t: 0, b: LEER });
   }
-  const t = { boden, dinge: D, vorn, kaesten: [], leben: D.filter(o => o.wenn || o.wahl || o.regt) }; for (const o of t.leben) stellen(o, k); return t;
+  const t = { boden, dinge: D, vorn, kaesten: [], leben: D.filter(o => o.wenn || o.wahl || o.regt) }; for (const o of t.leben) stellen(o, k); if (L.dazu) L.dazu(k, t); return t;
 }
 const vordergrund = (L, boden) => L.stanzen.map(([, , w, h, x, t, y], i) => { const [b, X] = neu(w, h); X.drawImage(L.masken[i], 0, 0); X.globalCompositeOperation = 'source-in'; X.drawImage(boden, x, t, w, h, 0, 0, w, h); return { x, t, y, b, stanze: true, extra: true }; });
 // Was gerade zu sehen ist: Bedingung prüfen, bei Aufgabendingen die passende Fassung nehmen. Geändert wird nur, wenn eine andere gilt
@@ -85,6 +85,8 @@ const wasserrad = (ab, achse) => (X, b, x, y, nr) => {
 Object.assign(BILDKARTE.regt, {
   schaf(X, b, x, y, nr, saat) { const t = nr + saat * 7; X.drawImage(b, x + Math.round(Math.sin(t / 190) * 5), y + Math.round(Math.sin(t / 46) * 1.5)); },      // treibt auf der Wolke
   schnur(X, b, x, y, nr, saat) { streifen(X, b, x, y, 4, i => Math.sin(i / b.width * Math.PI) * Math.sin((nr + saat * 9) / 38) * 1.6); },      // an den Enden fest
+  feuer(X, b, x, y, nr, saat) { for (let j = 0; j < b.height; j += 2) { const p = Math.min(1, Math.max(0, 1 - (j + 4) / b.height * 1.5)); X.drawImage(b, 0, j, b.width, 2, x + Math.round(p * (Math.sin(nr / 7 + j / 7 + saat) * 2.4 + Math.sin(nr / 4.3 - j / 5) * 1.2)), y + j, b.width, 2); } },      // unten fest, oben züngelt es
+  dampf(X, b, x, y, nr, saat) { const p = (nr / 260 + saat / 97) % 1, vor = X.globalAlpha; X.globalAlpha = vor * Math.sin(p * Math.PI) * 0.85; X.drawImage(b, x + Math.round(Math.sin(p * 5 + saat) * 6), y + 16 - Math.round(p * 34)); X.globalAlpha = vor; },
   fahnen(X, b, x, y, nr, saat) { streifen(X, b, x, y, 3, i => i < 8 || i > b.width - 10 ? 0 : Math.sin(nr / 11 - i / 9 + saat) * 1.4); },
   boot(X, b, x, y, nr) { X.drawImage(b, x, y + Math.round(Math.sin(nr / 40) * 1.6)); },
   drachen(X, b, x, y, nr, saat) { X.drawImage(b, x + Math.round(Math.sin(nr / 50 + saat) * 30), y + Math.round(Math.sin(nr / 34 + saat) * 14)); },
@@ -105,15 +107,15 @@ function male(X, k, L, kx, ky, vw, vh, nr, bew, dunkel, danach) {
   X.fillStyle = L.farbe; X.fillRect(0, 0, vw, vh); X.drawImage(t.boden[0], -kx, -ky); for (const o of t.leben) stellen(o, k); if (L.bewege) L.bewege(k, t, nr);
   for (const o of t.dinge) if (im(o)) sicht.push(o); for (const o of bew) sicht.push(o); sicht.sort((a, b) => a.y - b.y);
   for (const o of sicht) if (o.regt) maleDing(X, o, o.b, kx, ky, nr); else if (o.b) X.drawImage(o.b, o.x - kx, o.t - ky); else o.z(X);
-  if (danach) danach(X); rauch(X, L, kx, ky, vw, vh, nr); if (dunkel > 0) nacht(X, L, t, kx, ky, vw, vh, nr, dunkel, im);
+  if (danach) danach(X); rauch(X, L, kx, ky, vw, vh, nr); if (dunkel > 0) nacht(X, k, L, t, kx, ky, vw, vh, nr, dunkel, im);
 }
 function trifftFluegel(o, x, y, nr) {
   const b = o.b, w = windWinkel(nr), dx = x - o.x - b.width / 2, dy = y - o.t - b.height / 2, a = Math.round(dx * Math.cos(w) + dy * Math.sin(w) + b.width / 2), c = Math.round(dy * Math.cos(w) - dx * Math.sin(w) + b.height / 2); if (a < 0 || c < 0 || a >= b.width || c >= b.height) return false;
   o.dicht = o.dicht || b.getContext('2d').getImageData(0, 0, b.width, b.height).data; return o.dicht[(c * b.width + a) * 4 + 3] > 120;
 }
-function nacht(X, L, t, kx, ky, vw, vh, nr, dunkel, im) {
+function nacht(X, k, L, t, kx, ky, vw, vh, nr, dunkel, im) {
   const fluegel = t.dinge.filter(o => o.regt === 'windmuehle' && im(o));      // was ein Flügel gerade verdeckt, leuchtet nicht
-  const lampen = [...L.scheiben.map(s => ({ o: s, b: s.b, l: [s.l] })), ...t.dinge.filter(o => o.g && o.b !== LEER).map(o => ({ o, b: o.g, l: o.l.map(l => [o.x + l[0], o.t + l[1], l[2], l[3]]) }))].filter(q => im(q.o, 50) && !fluegel.some(f => f.y > q.o.y && q.l.some(l => trifftFluegel(f, l[0], l[1], nr))));
+  const lampen = [...(L.finster ? L.scheiben.filter(s => !L.finster(s, k)) : L.scheiben).map(s => ({ o: s, b: s.b, l: [s.l] })), ...t.dinge.filter(o => o.g && o.b !== LEER).map(o => ({ o, b: o.g, l: o.l.map(l => [o.x + l[0], o.t + l[1], l[2], l[3]]) }))].filter(q => im(q.o, 50) && !fluegel.some(f => f.y > q.o.y && q.l.some(l => trifftFluegel(f, l[0], l[1], nr))));
   X.save(); X.fillStyle = 'rgba(18,22,78,' + (0.48 * dunkel).toFixed(3) + ')'; X.fillRect(0, 0, vw, vh);
   for (const { o, b, l } of lampen) {
     X.globalAlpha = Math.min(1, dunkel); X.globalCompositeOperation = 'source-over'; if (o.regt) maleDing(X, o, b, kx, ky, nr); else X.drawImage(b, o.x - kx, o.t - ky); X.globalCompositeOperation = 'lighter';

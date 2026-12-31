@@ -1257,7 +1257,9 @@ function kartenTeile(k) {
   }
   k.teile = { boden, dinge: d, kaesten }; return k.teile;
 }
+let FERTIGMALER = null;                                 // gesetzt von js/08t_land.js, solange eine fertig gemalte Karte gezeichnet wird: { k, male }
 function zeichneKarte(X, k, kx, ky, vw, vh, nr, bew, dunkel, danach) {
+  if (FERTIGMALER && FERTIGMALER.k === k) return FERTIGMALER.male(X, k, kx, ky, vw, vh, nr, bew, dunkel, danach);
   baueBaeume(); const kt = kartenTeile(k), sicht = [];
   if (!k.innen) { X.fillStyle = k.titel === 'Blätterdach' ? '#0a2418' : (typeof bioFarbe === 'function' && bioFarbe(k, 'aussen')) || '#1a4a32'; X.fillRect(0, 0, vw, vh); }
   X.drawImage(kt.boden[kt.boden.length > 1 ? (nr >> 4) % kt.boden.length : 0], -kx, -ky);
