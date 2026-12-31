@@ -283,7 +283,7 @@ Object.assign(LOOK, { wieke: { haar: '#e8c070', hemd: '#4a94b8', hose: '#f0e4c8'
   }
   const lauf = () => W && W.muehle ? W.muehle : null, hebelUm = {};
   // Liegt ein gemaltes Bild des Raums da, stehen die Möbel schon darin. js/08t_land_innen.js schneidet sie dann nach diesen Umrissen aus, hier werden sie nicht noch einmal gemalt
-  const moebel = (L, bild) => () => Object.entries(L).map(([n, q]) => ({ x: q[0], t: q[1], y: q[4], b: bild(n) })); KARTEN.halle_heide.moebel = moebel(DINGE, ding); KARTEN.halle_heide2.moebel = moebel(KOPF, kopfDing); KARTEN.halle_heide.fundSelbst = true;      // fundSelbst: Das Nest zeigt, ob noch etwas darin liegt, es braucht keinen Beutel
+  const moebel = (L, bild) => () => Object.entries(L).map(([n, q]) => ({ x: q[0], t: q[1], y: q[4], b: bild(n) })); KARTEN.halle_heide.schonImBild = moebel(DINGE, ding); KARTEN.halle_heide2.schonImBild = moebel(KOPF, kopfDing); KARTEN.halle_heide.fundSelbst = true;      // fundSelbst: Das Nest zeigt, ob noch etwas darin liegt, es braucht keinen Beutel
   const altInnen = innenBild; innenBild = function (k) { return k.id === 'halle_heide' ? [einmal('boden', mahlboden)] : k.id === 'halle_heide2' ? [einmal('kopfboden', kopfBoden)] : altInnen(k); };
   const altZeichne = zeichneKarte; zeichneKarte = function (X, k, kx, ky, vw, vh, nr, bew, ...r) {
     if (vorrat.length) { const t0 = performance.now(); while (vorrat.length && performance.now() - t0 < 9) if (vorrat[0]()) vorrat.shift(); }
