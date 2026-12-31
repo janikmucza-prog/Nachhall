@@ -641,5 +641,5 @@ const revanche = {};
     }, tipp() { this.taste(hinten ? 'b' : 'a'); }, taste(k) { if (t < 12) return; if (k === 'a' || k === 'left' || k === 'right') { if (hinten && k === 'a') { klick(); return this.fertig(); } hinten = !hinten; klick(); } else if (k === 'b' || k === 'm') { klick(); this.fertig(); } } });
   }
 
-  Object.assign(revanche, { ANGLEICH, HUETER, TRAINER, H_IDS, PLUS, rueckseite, stand, fehlt, stufe, will, willHeute, schauNach, wuerfleTag, wo, hueterTeam, rundenLevel, trainerTeam, trainerLevel, trainerGeld, leute, hueterRunde, trainerRunde, gruppenBild, bildMalen, dingBildR, attacken, lehren, jetzt, marke });
+  Object.assign(revanche, { ANGLEICH, HUETER, TRAINER, H_IDS, PLUS, rueckseite, stand, fehlt, stufe, will, willHeute, schauNach, wuerfleTag, wo, hueterTeam, rundenLevel, trainerTeam, trainerLevel, trainerGeld, leute, hueterRunde, trainerRunde, gruppenBild, bildMalen, dingBildR, attacken, lehren, jetzt, marke, tag, schnitt, klein, merken, zurueck });
 }

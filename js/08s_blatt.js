@@ -18,7 +18,7 @@
 //        leer        Satz, wenn id fehlt                                                 wo, witz '' lässt die Zeile weg, ein Text ersetzt sie
 //   LG.blattHoch(w, id, o)             so hoch wäre das Blatt mit allem
 // GEBEN (im Menü, nicht im Kampf)
-//   LG.wofuer(id)                      'eine', 'alle', 'stein', 'duft', 'falter', 'siegel' oder ''
+//   LG.wofuer(id)                      'eine', 'alle', 'stein', 'duft', 'falter', 'nutz', 'siegel' oder ''        'nutz': ITEMS[id].nutz = { wort, geht(), tu() }, etwas zum Benutzen, das man behält. geht: '' oder warum nicht. tu gibt den Satz danach zurück
 //   LG.hilft(id, k)                    '' wenn es hilft, sonst der Satz, warum nicht      LG.werWill(id)   Kreaturen im Team, denen es hilft
 //   LG.einmal(tu)                      für Knöpfe, die etwas verbrauchen: wirkt je Malen nur einmal, auch wenn zwei Tipps im selben Bild kommen
 //   LG.rasthausWeg()                   { wort, tu } für den Knopf, wenn keine Medizin mehr da ist: setzt den Weg zum nächsten bekannten Rasthaus, sonst nach Hause
@@ -36,7 +36,7 @@ LG.einmal = (tu) => { let schon = false; return () => { if (schon) return; schon
 LG.sprung = (da, knopf) => { if (da && KS.Z.tasten) KS.setzeFokus(knopf || 'knopf:blatt'); }; LG.zurListe = (id) => { if (!KS.Z.tasten || !/^(knopf:(blatt|insteam|ansehen)|menge:|krea:|gib:|passt:)/.test(KS.stand().fokus || '')) return false; KS.setzeFokus(id); return true; };
 const { einmal } = LG, anWen = (k) => ['An ' + wesenName(k) + ' geben', wesenName(k) + ' geben'];
 // ---------- Wem hilft es ----------
-LG.wofuer = (id) => { const it = ITEMS[id], q = essen(it); return istStein(id) ? 'stein' : q ? q.duft ? 'duft' : q.team ? 'alle' : 'eine' : it.heil || it.klar || it.weck ? 'eine' : id === 'sg_glas' ? 'falter' : it.bind ? 'siegel' : ''; };
+LG.wofuer = (id) => { const it = ITEMS[id], q = essen(it); return istStein(id) ? 'stein' : it.nutz ? 'nutz' : q ? q.duft ? 'duft' : q.team ? 'alle' : 'eine' : it.heil || it.klar || it.weck ? 'eine' : id === 'sg_glas' ? 'falter' : it.bind ? 'siegel' : ''; };
 LG.hilft = (id, k) => istStein(id) ? fundPasst(id, k) ? '' : wesenName(k) + ' schnuppert daran und niest. Hier passt es nicht.' : hilftNicht(ITEMS[id], k);
 LG.werWill = (id) => ['eine', 'alle', 'stein'].includes(LG.wofuer(id)) ? SP.team.filter(k => LG.wofuer(id) === 'alle' ? k.kp > 0 && !LG.hilft(id, k) : !LG.hilft(id, k)) : [];
 LG.zuwachs = (id, k) => { const it = ITEMS[id], q = essen(it) || it, m = maxKP(k); return q.weck ? k.kp > 0 ? 0 : Math.max(1, Math.floor(m / 2)) : q.heil && k.kp > 0 ? Math.min(m - k.kp, q.heil) : 0; };
@@ -48,6 +48,7 @@ const froh = () => ton(76, .2, 'triangle', .07);
 function fertigGegeben(id, satz) { if (LG.stand().seite === 'wem' && !(LG.wofuer(id) !== 'alle' && zahl(id) && LG.werWill(id).length)) LG.zurueck(); LG.sage(satz, 'gut'); return true; }
 LG.gib = (id, k) => {
   const it = ITEMS[id], art = LG.wofuer(id), q = essen(it), nein = (t) => { LG.sage(t, 'rot'); return false; }; if (!zahl(id)) return nein('Davon ist nichts mehr im Beutel.');
+  if (art === 'nutz') { const g = it.nutz.geht(); if (g) return nein(g); LG.sage(it.nutz.tu(), 'gut'); return true; }
   if (art === 'duft') { const b = BEET.stand(); if (riecht()) return nein(NOCH_DUFT); gib(id, -1); b.duft = b.uhr + q.duft; if (W.karte.wesen) { W.wesen = []; for (let i = 0; i < W.karte.wesen.zahl; i++) setzeWesen(); } ton(72, .4, 'sine', .08); ton(79, .5, 'sine', .06); LG.sage('Du hebst nur das Tuch an. Irgendwo weit weg im Gras hebt jemand Seltenes die Nase.', 'gut'); return true; }
   if (art === 'falter') { if (W.karte.innen) return nein('Lieber draußen. Drinnen setzen sie sich auf die Lampe und kommen nie wieder herunter.'); LG.aussen(async () => { await sag('Du schraubst den Deckel ab. Es kommt mehr heraus, als hineinpasst.'); schonung.falterLos(); return 'zu'; }); return true; }
   if (!SP.team.length) return nein(q ? 'Du hast noch niemanden dabei, der mitessen könnte.' : 'Du hast noch keine Kreatur dabei.');
@@ -64,7 +65,8 @@ LG.waermen = (i, id) => {
 // Was der Knopf unten sagt und tut
 function knoepfe(id) {
   const art = LG.wofuer(id), L = LG.werWill(id), R = []; if (!zahl(id)) return R; const matt = (t, warum) => R.push([t, () => LG.sage(warum, 'rot'), { matt: true }]);
-  if (art === 'duft') R.push(['Auspacken', () => riecht() ? LG.sage(NOCH_DUFT, 'rot') : LG.auf('duft', { id })]); else if (art === 'falter') R.push(['Glas öffnen', einmal(() => LG.gib(id))]);
+  if (art === 'nutz') { const { wort, geht } = ITEMS[id].nutz, g = geht(); if (g) matt(wort, g); else R.push([wort, einmal(() => LG.gib(id))]); }
+  else if (art === 'duft') R.push(['Auspacken', () => riecht() ? LG.sage(NOCH_DUFT, 'rot') : LG.auf('duft', { id })]); else if (art === 'falter') R.push(['Glas öffnen', einmal(() => LG.gib(id))]);
   else if (art === 'alle') { if (L.length) R.push(['Allen geben', einmal(() => LG.gib(id))]); else matt('Gerade nicht nötig', SP.team.length ? LG.hilft(id, SP.team[0]) : 'Du hast noch niemanden dabei, der mitessen könnte.'); }
   else if (art === 'eine' || art === 'stein') {
     if (L.length === 1) R.push([anWen(L[0]), einmal(() => LG.gib(id, L[0]))]); else if (L.length) R.push(['Wem geben?', () => LG.auf('wem', { id })]);
