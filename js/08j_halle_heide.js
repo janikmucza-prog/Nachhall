@@ -282,6 +282,8 @@ Object.assign(LOOK, { wieke: { haar: '#e8c070', hemd: '#4a94b8', hose: '#f0e4c8'
     else if (ziel === 'halle_heide2') { dazu(0, himmelBild); dazu(0, kopfRad); for (const n in KOPF) dazu(n, () => kopfDing(n)); }
   }
   const lauf = () => W && W.muehle ? W.muehle : null, hebelUm = {};
+  // Liegt ein gemaltes Bild des Raums da, stehen die Möbel schon darin. js/08t_land_innen.js schneidet sie dann nach diesen Umrissen aus, hier werden sie nicht noch einmal gemalt
+  const moebel = (L, bild) => () => Object.entries(L).map(([n, q]) => ({ x: q[0], t: q[1], y: q[4], b: bild(n) })); KARTEN.halle_heide.moebel = moebel(DINGE, ding); KARTEN.halle_heide2.moebel = moebel(KOPF, kopfDing); KARTEN.halle_heide.fundSelbst = true;      // fundSelbst: Das Nest zeigt, ob noch etwas darin liegt, es braucht keinen Beutel
   const altInnen = innenBild; innenBild = function (k) { return k.id === 'halle_heide' ? [einmal('boden', mahlboden)] : k.id === 'halle_heide2' ? [einmal('kopfboden', kopfBoden)] : altInnen(k); };
   const altZeichne = zeichneKarte; zeichneKarte = function (X, k, kx, ky, vw, vh, nr, bew, ...r) {
     if (vorrat.length) { const t0 = performance.now(); while (vorrat.length && performance.now() - t0 < 9) if (vorrat[0]()) vorrat.shift(); }
@@ -289,17 +291,17 @@ Object.assign(LOOK, { wieke: { haar: '#e8c070', hemd: '#4a94b8', hose: '#f0e4c8'
     const ox = -kx, oy = -ky, sicht = (x, y, b, h) => x < kx + vw && x + b > kx && y < ky + vh && y + h > ky;
     if (k.id === 'halle_heide2') {
       const w = nr * 0.006, mehr = [{ y: -1e6, z() { kopfLicht(X, ox, oy, w); } }]; auge(X, ox, oy, w, nr);
-      for (const n in KOPF) { const q = KOPF[n]; if (sicht(q[0], q[1], q[2], q[3])) mehr.push({ y: q[4], z() { X.drawImage(kopfDing(n), ox + q[0], oy + q[1]); } }); }
+      if (!k.gemalt) for (const n in KOPF) { const q = KOPF[n]; if (sicht(q[0], q[1], q[2], q[3])) mehr.push({ y: q[4], z() { X.drawImage(kopfDing(n), ox + q[0], oy + q[1]); } }); }
       mehr.push({ y: 316, z() { const b = kopfRad(); X.save(); X.translate(ox + 304, oy + 246); X.rotate(w); X.drawImage(b, -b.width / 2, -b.height / 2); X.restore(); } });
       return altZeichne(X, k, kx, ky, vw, vh, nr, mehr.concat(bew), ...r);
     }
     const D = lauf(), s = stand(), w = (D ? D.w : s * Math.PI / 4);
     schacht(X, ox, oy, w + nr * 0.0006);
-    const mehr = [{ y: -1e6, z() { stege(X, ox, oy, s, D ? D.w : null); } }, { y: -9e5, z() { X.drawImage(seile(D ? -1 : s), ox + 120, oy + 184); } }], stell = (y, b, x, t) => { if (sicht(x, t, 60, 70)) mehr.push({ y, z() { X.drawImage(b(), Math.round(ox + x), Math.round(oy + t)); } }); };
+    const mehr = [{ y: -1e6, z() { stege(X, ox, oy, s, D ? D.w : null); } }, { y: -9e5, z() { X.drawImage(seile(D ? -1 : s), ox + 120 + ruck, oy + 184); } }], stell = (y, b, x, t) => { if (sicht(x, t, 60, 70)) mehr.push({ y, z() { X.drawImage(b(), Math.round(ox + x + ruck), Math.round(oy + t)); } }); }, ruck = k.gemalt ? 5 : 0;      // im gemalten Bild steht alles etwas weiter rechts
     PFAHL_N.forEach(([x, y]) => stell(y - 4, () => pfahl(2), x - 10, y - 30)); PFAHL_A.forEach(([x, y, n]) => stell(y - 4, () => pfahl(!D && ganz(s, n) ? 1 : 0), x - 10, y - 30));
-    for (const n in DINGE) { const q = DINGE[n]; if (sicht(q[0], q[1], q[2], q[3])) mehr.push({ y: q[4], z() { X.drawImage(ding(n), ox + q[0], oy + q[1]); } }); }
+    if (!k.gemalt) for (const n in DINGE) { const q = DINGE[n]; if (sicht(q[0], q[1], q[2], q[3])) mehr.push({ y: q[4], z() { X.drawImage(ding(n), ox + q[0], oy + q[1]); } }); }
     for (const pos in HEBEL) { const [x, y] = pos.split(',').map(Number); stell(y * 32 + 28, () => hebelBild(HEBEL[pos], hebelUm[pos] || 0), x * 32 - 8, y * 32 - 31); }
-    stell(9 * 32 + 20, () => nest(k.z[9][2] === 'T' ? 1 : 0), 63, 9 * 32 + 3); mehr.push({ y: CY + 42, z() { mahlwerk(X, ox, oy, w * 3 + nr * 0.004); } });
+    stell(380, () => nest(k.z[9][2] === 'T' ? 1 : 0), 63, 9 * 32 + 3); mehr.push({ y: CY + 42, z() { mahlwerk(X, ox + ruck, oy, w * 3 + nr * 0.004); } });
     return altZeichne(X, k, kx, ky, vw, vh, nr, mehr.concat(bew), ...r);
   };
   // Durch die Tür: alles auf Anfang. Wer schon einmal oben war, bekommt den geraden Weg. Beim Laden mitten im Rätsel bleibt der Stand.
