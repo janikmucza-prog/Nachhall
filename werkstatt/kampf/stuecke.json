@@ -7,6 +7,10 @@
   "innen": {
    "vor": "Battle background scene for a creature role playing game, detailed hand made pixel art with crisp square pixels and rich soft shading, wide landscape view, bright saturated colors. High camera looking down into the scene, very high horizon line. ",
    "nach": " The floor is very wide and broad, it reaches almost to the left and right edge of the picture and far back. One continuous calm floor seen from above, evenly lit, completely empty, no objects on it. The back wall stands far behind in the upper third, all furnishing stands along the walls, only a narrow strip frames the far left and right edge. Adventurous, slightly mysterious but friendly mood. No creatures, no people, no writing, no text, no frame."
+  },
+  "stadt": {
+   "vor": "Battle background scene for a creature role playing game, detailed hand made pixel art with crisp square pixels and rich soft shading, wide landscape view, bright saturated colors. High camera looking down into the scene, very high horizon line. ",
+   "nach": " The square is very wide and broad, its floor reaches almost to the left and right edge of the picture and far back. One continuous calm floor seen from above, evenly lit, completely empty, no objects on it. The houses stand far back in a row behind the square in the upper third, small and friendly, with plants of the place between them, only a narrow strip frames the far left and right edge. Soft and paler toward the distance. No creatures, no people, no writing, no signs, no text, no frame."
   }
  },
  "stuecke": {
@@ -213,6 +217,498 @@
     232
    ],
    "text": "Inside an old wooden windmill: warm brown wooden walls and beams, huge red brown cog wheels, grain slides, full flour sacks and heaps of golden grain along the walls, ropes, dusty sunbeams from a small window. The floor is broad worn light brown wooden boards with a little flour dust."
+  },
+  "halle1": {
+   "art": "innen",
+   "malen": [
+    960,
+    720
+   ],
+   "ziel": [
+    480,
+    232
+   ],
+   "text": "Inside a giant golden beehive hall: walls of big glowing honeycomb cells, some filled with shining amber honey, straw beehive baskets on wooden shelves, green garlands of leaves and little flowers, warm golden light. The floor is smooth pale golden wax with a very faint honeycomb pattern."
+  },
+  "halle_kraft": {
+   "art": "innen",
+   "malen": [
+    960,
+    720
+   ],
+   "ziel": [
+    480,
+    232
+   ],
+   "text": "Inside a strong man's training hall in the jungle: back wall of mossy grey stone blocks framed by thick round tree logs, heavy log bundles, big round lifting stones and a hanging sand sack along the wall, ferns, warm sunbeams. The floor is pale packed sand of a wrestling ring with a faint rope circle."
+  },
+  "halle_flut": {
+   "art": "innen",
+   "malen": [
+    960,
+    720
+   ],
+   "ziel": [
+    480,
+    232
+   ],
+   "text": "Inside an old pump hall in the jungle: back wall of mossy stone covered by many turquoise and copper water pipes with red hand wheels, small waterfalls pouring from pipe ends into a narrow channel far back, ferns. The floor is broad flat grey green stone slabs, a little wet."
+  },
+  "halle_heide": {
+   "art": "innen",
+   "malen": [
+    960,
+    720
+   ],
+   "ziel": [
+    480,
+    232
+   ],
+   "text": "Inside a round wooden windmill hall: big wooden cogwheels and a thick turning shaft far back, flour sacks, baskets of wool, yellow straw, round windows with blue sky, warm light. The floor is light round stone of a giant flat millstone, smooth and pale."
+  },
+  "halle_heide2": {
+   "art": "innen",
+   "malen": [
+    960,
+    720
+   ],
+   "ziel": [
+    480,
+    232
+   ],
+   "text": "Inside the round top room of a windmill: curved blue wooden roof beams, one huge round window far back with windmill sails and white clouds outside, colorful kites and wind socks hanging along the walls, a big red spoked wheel. The floor is broad light wooden planks."
+  },
+  "halle_kerze": {
+   "art": "innen",
+   "malen": [
+    960,
+    720
+   ],
+   "ziel": [
+    480,
+    232
+   ],
+   "text": "Inside a candle vault: back wall of old mossy stone blocks with hundreds of burning white candles in niches and on ledges, strong warm golden glow filling the room, soft violet shadows at the edges. The floor is broad stone slabs in medium warm grey, clearly lit by the golden candle light."
+  },
+  "halle2": {
+   "art": "innen",
+   "malen": [
+    960,
+    720
+   ],
+   "ziel": [
+    480,
+    232
+   ],
+   "text": "Inside a mountain hall on a high terrace: layered violet grey rock walls, stacked round stones, snow on the ledges, icicles, a big opening far back with snowy mountain peaks and pale blue sky, bundles of golden hay. The floor is a broad flat pale grey stone terrace."
+  },
+  "halle_frost": {
+   "art": "innen",
+   "malen": [
+    960,
+    720
+   ],
+   "ziel": [
+    480,
+    232
+   ],
+   "text": "Inside a giant ice organ hall: back wall of tall shining blue ice organ pipes in rows, fluffy snow banks, small wooden balconies with snow, soft blue light and sparkles. The floor is a broad smooth pale blue ice rink with faint skating lines."
+  },
+  "halle3": {
+   "art": "innen",
+   "malen": [
+    960,
+    720
+   ],
+   "ziel": [
+    480,
+    232
+   ],
+   "text": "Inside a violet mushroom music cave: giant round mushrooms in pink, orange, turquoise and purple like drums stand along the dark violet back wall, glowing little crystals, soft sparkles. The floor is broad smooth flat violet blue rock, calm and a little lighter than the walls."
+  },
+  "halle_fund": {
+   "art": "innen",
+   "malen": [
+    960,
+    720
+   ],
+   "ziel": [
+    480,
+    232
+   ],
+   "text": "Inside a hall of lost things: back wall is one giant dark wooden shelf with many small square compartments full of old treasures, keys, teddy bears, boots, bottles, compasses, suitcases, pale blue light falling through high windows. The floor is broad pale blue grey stone slabs."
+  },
+  "halle_kueste": {
+   "art": "innen",
+   "malen": [
+    960,
+    720
+   ],
+   "ziel": [
+    480,
+    232
+   ],
+   "text": "Inside the wooden hull of a big old sailing ship: curved dark beams, far back a big round window with warm evening sun and sea, hanging lanterns, ropes, barrels, a narrow strip of turquoise water in front of the back wall. The floor is broad light worn ship planks."
+  },
+  "halle_sand": {
+   "art": "innen",
+   "malen": [
+    960,
+    720
+   ],
+   "ziel": [
+    480,
+    232
+   ],
+   "text": "Inside a magical mirror and door hall in the desert: back wall of deep violet with golden stars, many colorful ornate doors of different shape and big golden framed mirrors side by side, red and white striped curtains. The floor is pale sand colored marble with a very faint swirl."
+  },
+  "halle_asche": {
+   "art": "innen",
+   "malen": [
+    960,
+    720
+   ],
+   "ziel": [
+    480,
+    232
+   ],
+   "text": "Inside a volcanic forge hall: far back a gigantic iron melting pot full of glowing golden metal, dark basalt columns, bronze cogwheels and pipes, a narrow river of orange lava in front of the back wall. The floor is broad dark warm grey basalt slabs, calm, with a soft orange shine."
+  },
+  "halle_glocken": {
+   "art": "innen",
+   "malen": [
+    960,
+    720
+   ],
+   "ziel": [
+    480,
+    232
+   ],
+   "text": "Inside an underwater bell palace: a low wide row of pearl colored rounded arches with pink glowing lamps far back, deep blue sea behind them, in the middle arch a big old golden bell standing on the floor, shells, pastel corals, rising bubbles. The floor is broad pale turquoise tiles, calm."
+  },
+  "stille": {
+   "art": "innen",
+   "malen": [
+    960,
+    720
+   ],
+   "ziel": [
+    480,
+    232
+   ],
+   "text": "A silent dream cave at night: far back stands one gigantic cozy wooden bed with white pillows and a dark blue blanket with moons and stars, small softly glowing mushrooms and blue pine trees, tiny floating lights. The floor is broad smooth midnight blue ground, a little lighter in the middle."
+  },
+  "kaufhaus1": {
+   "art": "innen",
+   "malen": [
+    960,
+    720
+   ],
+   "ziel": [
+    480,
+    232
+   ],
+   "text": "Inside the very wide ground floor of a grand old department store: mint green and cream walls, a long low row of arched wooden shelves with fruit, bread, flowers and colorful jars along the far back wall only, round windows, golden lamps. The floor is broad cream colored polished marble with faint mint lines, it fills the whole lower two thirds from the left edge to the right edge."
+  },
+  "kaufhaus2": {
+   "art": "innen",
+   "malen": [
+    960,
+    720
+   ],
+   "ziel": [
+    480,
+    232
+   ],
+   "text": "Inside the fashion floor of a grand old department store: plum colored walls with pink velvet curtains and golden tassels, elegant round mirrors, hats on stands, umbrellas, gloves, pearl lamps. The floor is broad soft rose red carpet, plain and calm."
+  },
+  "kaufhaus3": {
+   "art": "innen",
+   "malen": [
+    960,
+    720
+   ],
+   "ziel": [
+    480,
+    232
+   ],
+   "text": "Inside the toy floor of a grand old department store: sky blue walls with painted clouds, hanging kites, wooden airplanes, a rainbow, hot air balloon models, shelves of colorful building blocks, rocking horses, toy trains. The floor is broad light blue with a few faint white cloud shapes, calm."
+  },
+  "kaufhaus4": {
+   "art": "innen",
+   "malen": [
+    960,
+    720
+   ],
+   "ziel": [
+    480,
+    232
+   ],
+   "text": "The roof garden of a grand old department store under a bright sky: striped umbrellas, flower tubs, little trees, strings of lights and a low white railing far back, rooftops and green hills in the distance. The floor is broad light wooden planks."
+  },
+  "stube": {
+   "art": "innen",
+   "malen": [
+    960,
+    720
+   ],
+   "ziel": [
+    480,
+    232
+   ],
+   "text": "Inside a cozy wooden cottage living room: back wall of warm honey colored timber with round windows, a fireplace with a small fire, shelves with pots and books, potted plants, a clock, hanging lamp. The floor is broad light wooden planks with one big plain faded round rug."
+  },
+  "sanduhr": {
+   "art": "innen",
+   "malen": [
+    960,
+    720
+   ],
+   "ziel": [
+    480,
+    232
+   ],
+   "text": "Inside a giant ancient hourglass tower in the desert: curved glass walls with golden frames, streams of golden sand trickling down far back, high dunes of sand along the walls, warm light. The floor is broad smooth pale golden sand."
+  },
+  "st_wurzelheim": {
+   "art": "stadt",
+   "malen": [
+    960,
+    720
+   ],
+   "ziel": [
+    480,
+    232
+   ],
+   "text": "Jungle village square: small houses grown out of thick tree roots with moss and leaf roofs, one red and white striped tent, giant trees with lianas, ferns, hibiscus flowers. The floor is soft short green grass."
+  },
+  "st_lianenfurt": {
+   "art": "stadt",
+   "malen": [
+    960,
+    720
+   ],
+   "ziel": [
+    480,
+    232
+   ],
+   "text": "Jungle river village square: round bamboo huts with big green leaf roofs, hanging fishing nets, a turquoise river with a wooden boat far back, lianas and banana plants. The floor is soft short green moss and grass."
+  },
+  "st_blaetterdach": {
+   "art": "stadt",
+   "malen": [
+    960,
+    720
+   ],
+   "ziel": [
+    480,
+    232
+   ],
+   "text": "Village square high up in the jungle tree tops: round dark wooden tree houses with red petal roofs between giant leaves, rope bridges, flower baskets. The floor is a broad platform of brown wooden planks."
+  },
+  "st_stelzenried": {
+   "art": "stadt",
+   "malen": [
+    960,
+    720
+   ],
+   "ziel": [
+    480,
+    232
+   ],
+   "text": "Foggy moor village square in pale morning light: a low wide row of wooden huts on stilts with pointed thatched roofs and warm lit windows, reeds, willow trees, lanterns, soft pale blue green fog. The floor is one very wide jetty platform of light grey brown wooden planks that fills the whole lower two thirds of the picture from the left edge to the right edge, no water in front."
+  },
+  "st_gipfel": {
+   "art": "stadt",
+   "malen": [
+    960,
+    720
+   ],
+   "ziel": [
+    480,
+    232
+   ],
+   "text": "Mountain village square in autumn with first snow: small houses of pinkish white stone with snowy roofs, a red cable car far back, orange maple trees with snow, low sandstone walls, peaks and clouds. The floor is a broad meadow of pale green grass with a few thin snow patches."
+  },
+  "st_pilzgarten": {
+   "art": "stadt",
+   "malen": [
+    960,
+    720
+   ],
+   "ziel": [
+    480,
+    232
+   ],
+   "text": "Cave village square: crooked houses inside giant purple mushrooms with little round windows, glowing blue and pink mushrooms, hanging lanterns, dark violet cave behind. The floor is broad calm violet blue moss ground."
+  },
+  "st_fundhafen": {
+   "art": "stadt",
+   "malen": [
+    960,
+    720
+   ],
+   "ziel": [
+    480,
+    232
+   ],
+   "text": "Beach harbor village square: cottages covered with colorful buttons and shells and an upside down boat used as a house, palm trees, pink flowers, turquoise sea and a wooden pier far back. The floor is broad pale golden sand."
+  },
+  "st_grosswinden": {
+   "art": "stadt",
+   "malen": [
+    960,
+    720
+   ],
+   "ziel": [
+    480,
+    232
+   ],
+   "text": "Country town square: round houses with thick golden straw roofs like beehives, small wooden windmills, sunflowers, a narrow canal with a wooden bridge far back, blue sky. The floor is broad warm cobblestone in soft beige, low contrast."
+  },
+  "st_strohweiler": {
+   "art": "stadt",
+   "malen": [
+    960,
+    720
+   ],
+   "ziel": [
+    480,
+    232
+   ],
+   "text": "Country hamlet square: long low white farmhouses with big mossy thatched roofs, golden wheat fields, sunflowers, a clothesline with colorful laundry far back, blue sky. The floor is a broad short meadow in soft natural fresh green, not yellow."
+  },
+  "st_hohenfrost": {
+   "art": "stadt",
+   "malen": [
+    960,
+    720
+   ],
+   "ziel": [
+    480,
+    232
+   ],
+   "text": "Winter town square: a low row of small houses far back, one shaped like a golden lantern, one like a blue wool hat, one like stacked patterned cups, all with thick snow on top, snowy fir trees, garlands of little flags, warm lit windows, pale blue sky above the roofs. The floor is broad packed pale blue white snow."
+  },
+  "st_daunendorf": {
+   "art": "stadt",
+   "malen": [
+    960,
+    720
+   ],
+   "ziel": [
+    480,
+    232
+   ],
+   "text": "Snow village square: round igloo houses with knitted striped scarves around them and houses like soft pillows under thick snow, snowy fir trees, lantern posts, mountains. The floor is broad soft pale white blue snow."
+  },
+  "st_tausendtor": {
+   "art": "stadt",
+   "malen": [
+    960,
+    720
+   ],
+   "ziel": [
+    480,
+    232
+   ],
+   "text": "Desert city square: clay houses with turquoise domes, a house of colorful rolled up carpets, spiral shaped sand towers, arches, palm trees, striped sunshades. The floor is broad warm rose beige sandstone paving, low contrast."
+  },
+  "st_siebenbrunn": {
+   "art": "stadt",
+   "malen": [
+    960,
+    720
+   ],
+   "ziel": [
+    480,
+    232
+   ],
+   "text": "Desert oasis village square: a pink clay house with a turquoise dome, yellow and red striped tents, a turquoise spring, cactus, red layered rocks, umbrella acacia trees. The floor is broad pale orange sand."
+  },
+  "st_hammerglut": {
+   "art": "stadt",
+   "malen": [
+    960,
+    720
+   ],
+   "ziel": [
+    480,
+    232
+   ],
+   "text": "Volcano smith town square: houses shaped like a giant copper teapot, an iron anvil and dark blue domes with round glowing yellow windows, chimneys, pipes, a narrow lava canal far back, smoky violet evening sky. The floor is broad dark grey violet stone slabs."
+  },
+  "st_russheim": {
+   "art": "stadt",
+   "malen": [
+    960,
+    720
+   ],
+   "ziel": [
+    480,
+    232
+   ],
+   "text": "Volcano village square in warm evening light: a low row of small round stone huts with green moss roofs, a glowing orange lava stream with an arched stone bridge far back, palm trees and green hills, a smoking volcano, orange sky. The floor is broad warm light brown ash ground with a few small cracks."
+  },
+  "st_unterblau": {
+   "art": "stadt",
+   "malen": [
+    960,
+    720
+   ],
+   "ziel": [
+    480,
+    232
+   ],
+   "text": "Underwater town square on the sea floor: houses made of upside down boats with portholes and of giant shells, glowing green glass lanterns, purple and orange corals, sun rays from above, bubbles. The floor is broad pale blue sea floor stone with soft light ripples."
+  },
+  "ub_riff": {
+   "art": "hoch",
+   "malen": [
+    960,
+    720
+   ],
+   "ziel": [
+    480,
+    232
+   ],
+   "text": "Sunny coral reef under water: big pink, orange and violet corals, sea fans, sponges and starfish far back, turquoise water with sun rays from above, bubbles. The floor is broad pale golden sand with soft light ripples."
+  },
+  "ub_tang": {
+   "art": "hoch",
+   "malen": [
+    960,
+    720
+   ],
+   "ziel": [
+    480,
+    232
+   ],
+   "text": "Kelp forest under water: tall swaying dark green kelp plants far back and at the edges, green golden sun rays falling through, bubbles. The floor is broad pale green sand with soft light ripples."
+  },
+  "ub_graben": {
+   "art": "hoch",
+   "malen": [
+    960,
+    720
+   ],
+   "ziel": [
+    480,
+    232
+   ],
+   "text": "Deep sea trench: dark blue rock walls far back with small glowing cyan anemones and glowing plankton like stars, deep dark water. The floor is broad calm blue grey sand, clearly lighter than the walls."
+  },
+  "ub_deck": {
+   "art": "innen",
+   "malen": [
+    960,
+    720
+   ],
+   "ziel": [
+    480,
+    232
+   ],
+   "text": "Inside an old sunken ship under water: curved barnacled wooden ribs, round portholes, far back a big hole in the hull with blue sea and corals, treasure chests, seaweed, glowing lanterns, bubbles. The floor is broad pale old ship planks with a little sand."
   }
  }
 }
