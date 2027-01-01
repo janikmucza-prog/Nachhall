@@ -66,7 +66,7 @@ Ordner `park/bilder/`: alle 10 Karten neu gemalt, Name gleich Karte, Originalgr�
 
 ## Glut und Flut (Wurzeltempel)
 
-Ordner `glutflut/`, Auftrag und Maße: `docs/glutflut.md` im Hauptbau. Noch nicht vom Besitzer abgenommen.
+Ordner `glutflut/`, Auftrag und Maße: `docs/glutflut.md` im Hauptbau. Vom Besitzer abgenommen, dem Hauptbau übergeben.
 
 - **Räume** `bilder/gf_wurzel1` bis `gf_wurzel4`, 608 breit, genau nach `plan.json` (Abschrift aus `js/05n_glutflut.js`). Säulen und Türschwelle sind im Bild, alles andere ist leerer Boden.
 - **Einzelstücke** `ding/`: alle Namen und Maße wie bestellt, dazu `rand_oben`, `rand_links`, `rand_unten`, `rand_rechts` (je 32 x 32, durchsichtig). Das ist der Steinrand der Becken: auf das Beckenfeld legen, wo kein gleiches Becken anschließt. Ausgenommen sind Stege, Mauern links und rechts sowie die Oberkante von Feuer. Ohne Rand liegen die Becken wie Teppiche auf dem Boden.
