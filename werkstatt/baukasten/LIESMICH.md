@@ -76,7 +76,7 @@ Ordner `glutflut/`, Auftrag und Maße: `docs/glutflut.md` im Hauptbau. Vom Besit
 
 ## Glut und Flut (Lichttempel, Farbentempel) und kleine Spiele
 
-Gleicher Ordner `glutflut/`, nach der Wunschliste des Hauptbaus. **Vom Besitzer noch nicht für das Spiel freigegeben.**
+Gleicher Ordner `glutflut/`, nach der Wunschliste des Hauptbaus. **Vom Besitzer für das Spiel freigegeben.**
 
 - **Räume** `bilder/gf_licht1` bis `gf_licht4` und `gf_farbe1` bis `gf_farbe3`, Plan mal 32 Punkte. Im Bild sind nur Boden, Mauern, Säulen und Türschwelle. Das Dunkel (`#`) ist normaler heller Boden, das Spiel legt es darüber. Augen in der Außenmauer und Fenster liegen auf Mauer.
 - **Säulen sind hier kurze Stümpfe**, die genau in ihr eigenes Feld passen. Sonst lägen Feuer, Wasser und Platten vom Feld darüber auf der Säule.

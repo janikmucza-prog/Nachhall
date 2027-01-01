@@ -1,6 +1,6 @@
 # Gemalte Kampfplätze
 
-**Stand: 17 gemalt (der Gletscher in vier Farbtönen, also 20 Bilder), vom Besitzer noch nicht freigegeben, nicht im Spiel.** Jedes Bild `NAME.png` ist 480 x 232, zusammen gut 1 MB.
+**Stand: 17 gemalt (der Gletscher in vier Farbtönen, also 20 Bilder), vom Besitzer für das Spiel freigegeben, nicht im Spiel.** Jedes Bild `NAME.png` ist 480 x 232, zusammen gut 1 MB.
 
 | Bild | Karten |
 |---|---|
