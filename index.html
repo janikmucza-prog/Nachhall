@@ -5,6 +5,11 @@
 <title>Nachhall</title>
 <meta name="claude:search" content="Nachhall ist ein eigenes Sammel-Rollenspiel im Retro Pixel Look für den Browser. Man erkundet eine Dschungelwelt in Draufsicht, bindet Kreaturen mit Siegeln, trainiert ein Team und kämpft rundenbasiert. Steuerung mit dem Finger, Touch Tasten oder Tastatur, auch am iPad. Andere Begriffe: Monster sammeln, Kreaturen fangen, RPG, Game.">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<!-- Vom Home-Bildschirm gestartet: ohne Leiste des Browsers, das Bild reicht bis unter die Uhr -->
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Nachhall">
 <link rel="stylesheet" href="fonts/schrift.css">
 <style>
   html, body { margin: 0; height: 100%; background: #14121c; color: #e8e0cc; overflow: hidden; font-family: 'DotGothic16', 'Trebuchet MS', sans-serif; touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; overscroll-behavior: none; }
@@ -53,6 +58,14 @@
     body:not(.mitkreuz) #tm { left: calc(20px * var(--k)); margin-left: 0; top: 50%; margin-top: calc(-19px * var(--k)); }
     body:not(.mitkreuz) #hinweis { bottom: auto; top: 50%; transform: translate(-50%, -50%); }
   }
+  /* Vollbild (js/06e_vollbild.js): Die Welt deckt den Schirm, Kreuz links unten, Menü, A und B rechts übereinander. Gespräche liegen dazwischen auf der Tafel */
+  /* Pfeile aus CSS: als Zeichen malt das iPad daraus blaue Emojis */
+  .kreuz .t i { width: 1em; height: .9em; background: currentColor; clip-path: polygon(50% 0, 100% 100%, 0 100%); pointer-events: none; } .kreuz .l i { transform: rotate(-90deg); } .kreuz .r i { transform: rotate(90deg); } .kreuz .u i { transform: rotate(180deg); }
+  #tafel { display: none; position: absolute; pointer-events: none; border-radius: 6px; }
+  body.voll #tafel { display: block; } body.voll #rahmen { position: fixed; inset: 0; margin: 0 !important; height: auto; max-height: none; } body.voll #bild { border-radius: 0; box-shadow: none; transition: filter .18s; } body.tafelganz #bild { filter: brightness(.4) saturate(.8); } body.tafelganz #tafel { box-shadow: 0 0 0 2px #2a2438, 0 0 0 4px #d8a84a, 0 0 0 5px #2a2438; }
+  body.voll #steuer { --k: var(--v, 1); position: fixed; inset: 0; height: auto !important; max-height: none; pointer-events: none; z-index: 2; } body.voll #steuer .t { pointer-events: auto; opacity: .78; } body.voll #steuer .t.an { opacity: .95; } body.voll #hinweis { display: none !important; }
+  body.voll #steuer { --u: calc(14px + env(safe-area-inset-bottom)); } body.voll .kreuz { left: 12px; top: auto; bottom: var(--u); margin: 0; } body.voll .kreuz::after { opacity: .5; }
+  body.voll #steuer #ta, body.voll #steuer #tb, body.voll #steuer #tm { left: auto; top: auto; right: 12px; margin: 0; } body.voll #steuer #tb { bottom: var(--u); } body.voll #steuer #ta { bottom: calc(86px * var(--k) + var(--u)); } body.voll #steuer #tm { bottom: calc(176px * var(--k) + var(--u)); width: calc(84px * var(--k)); right: 8px; }
   @media (orientation: portrait) {
     /* Hochformat: links unter dem Bild ist Platz zum Wischen, dort steht die Erklaerung */
     body:not(.mitkreuz) #hinweis { display: block; left: calc(22px * var(--k)); right: calc(196px * var(--k)); top: 50%; bottom: auto; transform: translateY(-50%); white-space: normal; font-size: calc(14px * var(--k)); line-height: 1.35; }
@@ -65,14 +78,14 @@
 <body>
 <div id="seite">
   <div id="update" role="status" hidden><span id="updatetext"></span><button id="updateknopf" type="button">Speichern und neu laden</button></div>
-  <div id="rahmen"><canvas id="bild" width="960" height="640"></canvas></div>
+  <div id="rahmen"><canvas id="bild" width="960" height="640"></canvas><canvas id="tafel"></canvas></div>
   <div id="steuer">
     <div id="hinweis"><span class="mk">A wählt und spricht, B bricht ab und rennt</span><span class="ok"><span>Wischen: laufen</span><span>Weit wischen: rennen</span><span>Tippen: wählen und sprechen</span></span></div>
     <div class="kreuz">
-      <div class="t o" data-t="up">▲</div>
-      <div class="t l" data-t="left">◀</div>
-      <div class="t r" data-t="right">▶</div>
-      <div class="t u" data-t="down">▼</div>
+      <div class="t o" data-t="up"><i></i></div>
+      <div class="t l" data-t="left"><i></i></div>
+      <div class="t r" data-t="right"><i></i></div>
+      <div class="t u" data-t="down"><i></i></div>
     </div>
     <div class="t" id="tm" data-t="m">Menü</div>
     <div class="t rund" id="tb" data-t="b">B</div>
@@ -132,6 +145,7 @@
 <script src="js/05b_figuren.js"></script>
 <script src="js/05c_symbole.js"></script>
 <script src="js/06_spiel.js"></script>
+<script src="js/06e_vollbild.js"></script>
 <script src="js/06b_menue.js"></script>
 <script src="js/06c_gehege.js"></script>
 <script src="js/06d_begleiter.js"></script>
@@ -226,6 +240,11 @@
 <script src="js/08w_feuer.js"></script>
 <script src="js/08w_feuer_leute.js"></script>
 <script src="js/08w_feuerbuch.js"></script>
+<!-- Zu zweit: Anleitung in docs/zuzweit.md -->
+<script src="js/08x_leitung.js"></script>
+<script src="js/08x_zuzweit.js"></script>
+<script src="js/08x_zuzweit_bild.js"></script>
+<script src="js/08x_zuzweit_seite.js"></script>
 <!-- Gemalte Landschaften: Laden und Einhängen, Boden, dann je Landschaft eine Datei mit Daten. Immer als letzte vor 09_update -->
 <script src="js/08t_land.js"></script>
 <script src="js/08t_land_boden.js"></script>

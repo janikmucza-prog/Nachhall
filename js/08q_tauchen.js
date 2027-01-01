@@ -165,7 +165,7 @@ const wal = () => stoff('ub_wal', () => { const c = leinen(210, 84), X = c.getCo
 
 // Ein Tauchgang: das Bild läuft, darunter wechselt die Karte. Ab dem zweiten Mal kürzt A ihn ab
 async function tauche(runter, ziel, x, y, o) {
-  if (SZ || W.wechsel) return; const s = W.s, k = W.karte, bw = k.w * K2, bh = k.h * K2, kx = bw <= 480 ? -Math.floor((480 - bw) / 2) : klemm(s.px * 2 + 16 - 240, 0, bw - 480), ky = bh <= 320 ? -Math.floor((320 - bh) / 2) : klemm(s.py * 2 + 16 - 160, 0, bh - 320);
+  if (SZ || W.wechsel) return; const s = W.s, k = W.karte, [kx, ky] = weltKamera(k, s);
   const lang = !!o.lang, N = o.bilder || (runter ? (lang ? 330 : 90) : lang ? 200 : 60), wb = runter ? ziel : stelleUnten(k.id) ? k.id : 'ub_riff'; tierBild(o.w ? o.w.nr : SP.team[0].nr, o.w && o.w.glanz); saeule(wb); waende(); kartenTeile(KARTEN[ziel]);      // alles vorher malen, damit nichts ruckelt
   const z = SZ = { runter, f: 0, t: 0, w: o.w, ziel: wb, lang, von: [s.px * 2 + 16 - kx, s.py * 2 + 4 - ky] }, S = { zeichne() { }, taste(t) { if (t === 'a' || t === 'b') z.eilig = true; } }; UI.push(S);
   let schritt = 1 / N, los = false, note = 0; const dichte = runter ? 6 : 5;

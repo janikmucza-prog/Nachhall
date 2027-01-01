@@ -397,7 +397,7 @@
 
   // ---------- Finger: gehalten zählt überall auf dem Schirm, außer auf den Tasten ----------
   const FINGER = { an: new Set(), fn: null };
-  const imBildPunkt = (e) => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * 240, (e.clientY - r.top) / r.height * 160]; };
+  const imBildPunkt = (e) => { const r = VOLL.flaeche().getBoundingClientRect(); return [(e.clientX - r.left) / r.width * 240, (e.clientY - r.top) / r.height * 160]; };
   document.addEventListener('pointerdown', (e) => { if (!FINGER.fn || (e.target && e.target.closest && e.target.closest('[data-t],#update')) || (e.pointerType === 'mouse' && e.button !== 0)) return; FINGER.an.add(e.pointerId); FINGER.fn(...imBildPunkt(e)); });
   for (const n of ['pointerup', 'pointercancel']) document.addEventListener(n, (e) => FINGER.an.delete(e.pointerId)); if (typeof addEventListener === 'function') addEventListener('blur', () => FINGER.an.clear());
   const haelt = () => !!gehalten.a || FINGER.an.size > 0;
@@ -470,7 +470,7 @@
     W.dinge = (W.dinge || []).filter(d => !d.angel).concat(D1, D2); W.angelt = 1; FINGER.an.clear();
     const oben = leisteOben(54, ziel.zy), panelY = () => oben ? 3 : 121, aus = { x: 196, w: 38 }, wieder = (n) => { S.biss = S.t + n; S.fx = zx + (S.fx - zx) * 1.2; plan(); S.zupf = S.zupf.filter(z => z > S.t + 8); };
     const f = {
-      merk: 'angelspiel', S, fang, phase: () => S.phase,
+      merk: 'angelspiel', anOben: oben, S, fang, phase: () => S.phase,
       schritt() {
         S.t++; const zu = (tx2, ty2, v) => { const a = tx2 - S.fx, b = ty2 - S.fy, l = Math.hypot(a, b); if (l > 1) { S.fx += a / l * Math.min(l, v); S.fy += b / l * Math.min(l, v); const w = Math.atan2(b, a); let e = w - S.fw; while (e > Math.PI) e -= 6.283; while (e < -Math.PI) e += 6.283; S.fw += e * 0.12; } return l; };
         if (S.phase === 'wurf') { if (S.t === 4) ton(66, 0.18, 'triangle', 0.05); if (S.t >= 28) { S.phase = 'warten'; S.t = 0; S.spr = bildNr; ton(55, 0.16, 'sine', 0.09); ton(79, 0.1, 'sine', 0.04); } }
