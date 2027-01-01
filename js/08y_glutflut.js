@@ -5,6 +5,7 @@
 // Beides wird jede Sekunde ganz geschickt, darum schadet ein Abriss der Verbindung nichts.
 //
 //   GLUTFLUT.lauf     null oder { nr, raum, glut: trage ich die Glut?, mein: { h, s }, sein: { h, s }, sand, gesehen, fertig }      h: wie oft umgelegt, je Hebel   s: Steine als Bits
+//   GLUTFLUT.strahl()  wohin das Licht gerade fällt (wie GLUTFLUT.licht)
 //   GLUTFLUT.tor(t)   steht dieses Tor gerade offen?      GLUTFLUT.hebel()  Stellung der Hebel als Bits      GLUTFLUT.steine()  was wir beide haben, als Bits
 // Nachrichten: gfb (Kommst du mit?), gfa (Antwort), gfs (Hebel und Steine)
 // Im Spielstand: SP.glutflut[raum] = Steine als Bits, SP.flags[raum] = geschafft
@@ -21,8 +22,9 @@
   G.hebel = () => G.lauf.mein.h.reduce((b, n, i) => b | (n + G.lauf.sein.h[i] & 1) << i, 0);
   G.steine = () => G.lauf.mein.s | G.lauf.sein.s;
   G.sandRest = (a) => Math.max(0, (G.lauf.sand[a] || 0) - jetzt()) / SANDZEIT;
-  G.tor = (t) => G.offen(raumVon(G.lauf.raum).L, t, felder(), G.hebel(), (a) => G.sandRest(a) > 0);
-  const traegt = (x, y) => G.traegt(raumVon(G.lauf.raum), x, y, G.lauf.glut, G.tor);
+  const sand = (a) => G.sandRest(a) > 0; G.tor = (t) => G.offen(raumVon(G.lauf.raum).L, t, felder(), G.hebel(), sand);
+  G.strahl = () => G.licht(raumVon(G.lauf.raum), felder(), G.hebel(), sand);
+  const traegt = (x, y) => G.traegt(raumVon(G.lauf.raum), x, y, G.lauf.glut, G.tor, (p) => G.strahl().hell.has(p));
 
   // ---------- Was ankommt ----------
   const ganz = (v, b) => Number.isInteger(v) && v >= 0 && v <= b;
@@ -36,7 +38,7 @@
   function hinein(b) { const r = raumVon(b.raum), L = G.lies(r), [x, y] = L.start[b.glut ? 'glut' : 'flut']; G.lauf = { nr: b.nr, raum: b.raum, glut: b.glut, mein: leer(L), sein: leer(L), sand: {}, seit: jetzt(), gesehen: false, fertig: false }; bitte = gefragt = los = null; Z.meldung = null; geschickt = ''; ton(60, 0.12, 'triangle', 0.07); ton(67, 0.2, 'triangle', 0.06); starteWechsel(b.raum, x, y, 1); }
   function hinaus(satz) { const T = G.TEMPEL[raumVon(W.karte.glutflut).tempel]; G.lauf = null; if (satz) Z.melde(satz); starteWechsel(T.vor.karte, T.vor.x, T.vor.y, 0); }
   function anfang(satz) { const l = G.lauf, s = W.s, [x, y] = raumVon(l.raum).L.start[l.glut ? 'glut' : 'flut']; Object.assign(s, { x, y, px: x * TS, py: y * TS, geht: 0, dir: 1 }); ZIEH.rest = 0; W.fade = 12; if (satz) Z.melde(satz); }
-  const AUTSCH = { '^': ['Zisch! Die Flutlaterne mag kein Feuer.', 'Das war warm. Zurück auf Anfang.'], '~': ['Pfff. Nasse Glut ist nur noch Dampf.', 'Das war nass. Zurück auf Anfang.'], '%': ['Blubb. Der Schlick gibt dich wieder her.', 'Der Schlick hat kurz probiert. Du schmeckst ihm nicht.'] };
+  const AUTSCH = { '^': ['Zisch! Die Flutlaterne mag kein Feuer.', 'Das war warm. Zurück auf Anfang.'], '~': ['Pfff. Nasse Glut ist nur noch Dampf.', 'Das war nass. Zurück auf Anfang.'], '%': ['Blubb. Der Schlick gibt dich wieder her.', 'Der Schlick hat kurz probiert. Du schmeckst ihm nicht.'], '#': ['Stockdunkel. Du bist im Kreis gelaufen, genau bis zum Anfang.', 'Im Dunkeln hast du jemanden gegrüßt. Es war die Wand am Anfang.'] };
 
   // Wer ohne laufendes Spiel in einem Raum landet (Neuladen, alter Stand), steht wieder draußen vor dem Tor
   { const alt = ladeKarte; ladeKarte = function (id, ...a) { const r = raumVon(id); if (r && !(G.lauf && G.lauf.raum === id)) { const v = G.TEMPEL[r.tempel].vor; return alt(v.karte, v.x, v.y, 0); } if (!r) G.lauf = null; return alt(id, ...a); }; }
@@ -48,8 +50,8 @@
     const l = G.lauf, r = raumVon(l.raum), T = G.TEMPEL[r.tempel], naechst = T.raeume[r.nr + 1], n = G.steine(); l.fertig = 'da'; sage();
     SP.flags[r.id] = 1; SP.glutflut = SP.glutflut || {}; SP.glutflut[r.id] = (SP.glutflut[r.id] || 0) | n; const fund = zaehle(SP.glutflut[r.id]), von = r.L.steine.length; for (const m of [67, 72, 76, 79]) { ton(m, 0.25, 'triangle', 0.07); await pause(7); }
     await sag(r.satz); await sag(fund === von ? 'Alle ' + von + ' Steine aus diesem Raum sind gefunden.' : fund + ' von ' + von + ' Steinen sind gefunden. Der Rest glitzert schadenfroh weiter.');
-    if (alle(T) && !SP.flags[T.andenken]) { SP.flags[T.andenken] = 1; gib(T.andenken, 1); ton(84, 0.5, 'triangle', 0.07); await sag('Alle Steine im ' + T.name + '! Sie schmelzen zusammen, zischen kurz und sind dann ein Docht, der auch unter Wasser brennt.'); await sag(ITEMS[T.andenken].name + ' eingesteckt.'); }
-    if (G.lauf !== l) return; if (naechst) return hinein({ nr: l.nr, raum: naechst.id, glut: l.glut }); await sag('Hinter der letzten Tür ist wieder der Wald. Ihr hängt die Laternen zurück. Mit der anderen in der Hand sieht hier alles anders aus.'); hinaus();
+    if (alle(T) && !SP.flags[T.andenken]) { SP.flags[T.andenken] = 1; gib(T.andenken, 1); ton(84, 0.5, 'triangle', 0.07); await sag('Alle Steine im ' + T.name + '! ' + T.schatz); await sag(ITEMS[T.andenken].name + ' eingesteckt.'); }
+    if (G.lauf !== l) return; if (naechst) return hinein({ nr: l.nr, raum: naechst.id, glut: l.glut }); await sag(T.ende); hinaus();
   }
 
   // ---------- Am Tor ----------
@@ -66,7 +68,11 @@
     const b = gefragt, n = Z.freund.name, T = G.TEMPEL[raumVon(b.raum).tempel]; gefragt = null; const hier = () => Z.stand === 'da' && W.karte.id === T.tuer.karte && Z.freund.karte === T.tuer.karte;
     const ja = hier() && await frage(n + ' nimmt die ' + LATERNE[!b.glut] + ' und hält dir die ' + LATERNE[b.glut] + ' hin. Zusammen in den ' + T.name + '?'); const gilt = ja && hier() && jetzt() - b.t < BITTE - 3000; Z.sende({ a: 'gfa', nr: b.nr, j: gilt ? 1 : 0 }); if (gilt) los = b; else if (ja) await sag('Zu lange überlegt. Die Laterne hängt schon wieder am Haken.');
   }
-  async function erklaere() { const l = G.lauf, f = l.glut ? 'gf_kennt_glut' : 'gf_kennt_flut'; if (SP.flags[f]) return; SP.flags[f] = 1; await sag(l.glut ? 'Mit der Glutlaterne kitzelt Feuer nur. Wasser macht sie aus. Sammle die roten Steine.' : 'Mit der Flutlaterne gehst du durch Wasser wie durch Luft. Feuer mag sie nicht. Sammle die blauen Steine.'); await sag('Steckst du fest, sieh ins Leere und drück A. Dann stehst du wieder am Anfang des Raums.'); }
+  // Was man noch nicht weiß, sobald man es braucht: die eigene Laterne, und im ersten Raum mit Lampen das Licht
+  const unbekannt = () => { const l = G.lauf, f = l.glut ? 'gf_kennt_glut' : 'gf_kennt_flut'; return !SP.flags[f] ? f : raumVon(l.raum).L.lampen.length && !SP.flags.gf_kennt_licht ? 'gf_kennt_licht' : null; };
+  async function erklaere() {
+    const f = unbekannt(); if (!f) return; SP.flags[f] = 1; if (f === 'gf_kennt_licht') { await sag('Im Dunkeln läufst du im Kreis. Nur wo der Lichtstrahl hinfällt, trägt der Weg.'); return sag('Spiegel drehst du mit A. Wohin das Licht dann fällt, ist meistens das Problem von jemand anderem.'); }
+    await sag(G.lauf.glut ? 'Mit der Glutlaterne kitzelt Feuer nur. Wasser macht sie aus. Sammle die roten Steine.' : 'Mit der Flutlaterne gehst du durch Wasser wie durch Luft. Feuer mag sie nicht. Sammle die blauen Steine.'); await sag('Steckst du fest, sieh ins Leere und drück A. Dann stehst du wieder am Anfang des Raums.'); }
 
   // ---------- Im Takt der Welt ----------
   function imRaum() {
@@ -74,12 +80,12 @@
     if (!l.fertig && l.gesehen && F.karte && !raumVon(F.karte)) return hinaus(F.name + ' ist hinausgegangen. Allein geht es hier nicht.'); if (!l.gesehen && Z.stand === 'da' && t - l.seit > WARTEN) return hinaus(F.name + ' ist nicht gekommen.');
     const wo = felder(); for (const p of L.platten) if ('yz'.includes(p.art) && wo.includes(p.x + ',' + p.y)) l.sand[p.art] = t + SANDZEIT;
     let auf = ''; for (const q in L.tore) auf += G.tor(L.tore[q]) ? 1 : 0; if (l.auf !== undefined && auf !== l.auf) ton(auf > l.auf ? 55 : 48, 0.14, 'triangle', 0.08); l.auf = auf; sage(); if (!ruhig()) return;
-    const w = Z.woIst(), z = (a, q) => a.x === q[0] && a.y === q[1]; if (l.fertig === 'gleich' || (!l.fertig && Z.stand === 'da' && w.karte === l.raum && z(W.s, L.ziel[l.glut ? 'glut' : 'flut']) && z(w, L.ziel[l.glut ? 'flut' : 'glut']))) { l.fertig = 'da'; return void ereignis(geschafft); } if (!l.fertig) { const k = l.glut ? 'gf_kennt_glut' : 'gf_kennt_flut'; if (!SP.flags[k]) ereignis(erklaere); }
+    const w = Z.woIst(), z = (a, q) => a.x === q[0] && a.y === q[1]; if (l.fertig === 'gleich' || (!l.fertig && Z.stand === 'da' && w.karte === l.raum && z(W.s, L.ziel[l.glut ? 'glut' : 'flut']) && z(w, L.ziel[l.glut ? 'flut' : 'glut']))) { l.fertig = 'da'; return void ereignis(geschafft); } if (!l.fertig && unbekannt()) ereignis(erklaere);
   }
   { const alt = weltSchritt; weltSchritt = function () { alt(); if (!W || W.wechsel) return; if (drin()) return imRaum(); if (Z.stand !== 'da') { bitte = gefragt = los = null; return; } if (bitte && jetzt() - bitte.t > BITTE) { bitte = null; Z.melde(Z.freund.name + ' hat die Laterne nicht genommen.'); } if (!ruhig()) return; if (los) hinein(los); else if (gefragt) ereignis(antworte); }; }
   { const alt = frei; frei = function (x, y) { return drin() ? alt(x, y) && traegt(x, y) !== false : !tuerBei(x, y) && alt(x, y); }; }
   { const alt = angekommen; angekommen = function () {
-    if (!drin()) return alt(); const l = G.lauf, L = raumVon(l.raum).L, s = W.s, p = s.x + ',' + s.y; if (traegt(s.x, s.y) === 'falsch') { const A = AUTSCH[L.becken[p]]; ton(44, 0.3, 'sawtooth', 0.05); return anfang(A[zufall(A.length)]); }
+    if (!drin()) return alt(); const l = G.lauf, L = raumVon(l.raum).L, s = W.s, p = s.x + ',' + s.y; if (traegt(s.x, s.y) === 'falsch') { const A = AUTSCH[L.becken[p] || raumVon(l.raum).plan[s.y][s.x]] || AUTSCH['%']; ton(44, 0.3, 'sawtooth', 0.05); return anfang(A[zufall(A.length)]); }
     const i = L.steine.findIndex(q => q.x === s.x && q.y === s.y); if (i >= 0 && L.steine[i].glut === l.glut && !(l.mein.s >> i & 1)) { l.mein.s |= 1 << i; ton(l.glut ? 79 : 84, 0.2, 'triangle', 0.07); Z.melde('Stein ' + zaehle(G.steine()) + ' von ' + L.steine.length); } return alt(); }; }
   { const alt = ansprechen; ansprechen = function () {
     const s = W.s, x = s.x + DX[s.dir], y = s.y + DY[s.dir], T = tuerBei(x, y); if (T) return void ereignis(() => amTor(T)); if (!drin()) return alt(); const l = G.lauf, i = raumVon(l.raum).L.hebel.findIndex(h => h.x === x && h.y === y); if (i >= 0) { l.mein.h[i]++; ton(52, 0.12, 'square', 0.05); return; }
@@ -87,6 +93,7 @@
 
   // ---------- Andenken ----------
   ITEMS.gf_docht = { name: 'Nassdocht', fach: 'besonderes', preis: 0, text: 'Brennt auch unter Wasser. Aus allen Steinen im Wurzeltempel.' };
-  DING_MALER.gf_docht = DING_MALER.glutkern;
+  ITEMS.gf_prisma = { name: 'Streuglas', fach: 'besonderes', preis: 0, text: 'Zerlegt Licht in Farben. Aus allen Steinen im Lichttempel.' };
+  DING_MALER.gf_docht = DING_MALER.glutkern; DING_MALER.gf_prisma = DING_MALER.lichtsplitter;
   G.probe = { hinein, hinaus, amTor, antworte, offen: () => ({ bitte, gefragt, los }) };      // nur für die Prüfungen
 }

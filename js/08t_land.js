@@ -211,6 +211,7 @@ function malen(alt, L, X, k, ...r) {
   const vor = FERTIGMALER; FERTIGMALER = { k, umgebung: L.eigen.umgebung, male: (Y, q, ...s) => L.eigen.male(Y, q, L, ...s) }; try { return alt(X, k, ...r); } finally { FERTIGMALER = vor; }
 }
 { const alt = zeichneKarte; zeichneKarte = function (X, k, kx, ky, vw, vh, nr, bew, dunkel, ...rest) {
+  if (bew && W && k === W.karte) for (const f of DAZWISCHEN) f(X, k, kx, ky, nr, bew);
   const M = landVon(k); if (!M) return alt(X, k, kx, ky, vw, vh, nr, bew, dunkel, ...rest); if (M.eigen && k.gemalt) return malen(alt, M, X, k, kx, ky, vw, vh, nr, bew, dunkel, ...rest);
   const t = kartenTeile(k), vor = MALT; MALT = gemalt(k); if (!MALT) { try { return alt(X, k, kx, ky, vw, vh, nr, bew, dunkel, ...rest); } finally { MALT = vor; } }
   // Die alten Holzbalken an den Kartenausgängen passen nicht dazu: Der Bodenstreifen kommt noch einmal darüber, bevor Bäume und Figuren gemalt werden

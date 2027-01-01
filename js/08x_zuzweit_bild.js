@@ -28,9 +28,9 @@ LOOK.freund = { haar: '#3a2a1c', hemd: '#e0a030', hose: '#4a5a8a', hut: '#3a78c8
     } X.restore();
   }
   function begleiter(X, kx, ky) { const F = Z.freund, B = F.bei; X.save(); if (Z.stand !== 'da') X.globalAlpha = 0.45; maleGang(X, Math.round(B.px * 2) - kx + 16, Math.round(B.py * 2) - ky + 29, { nr: F.tier.nr, glanz: F.tier.glanz, dir: B.dir, weg: B.lief, geht: !B.ruhe, ruhe: B.ruhe, froh: false }); X.restore(); gras(B.x, B.y, kx, ky); }
-  { const alt = zeichneKarte; zeichneKarte = function (X, k, kx, ky, vw, vh, nr, bew, ...r) {
-    if (X === ctx && bew && W && k === W.karte) { SICHT = null; if (hier()) { const F = Z.freund; SICHT = [F.px * 2 - kx + 16, F.py * 2 - ky]; bew.unshift({ y: F.py * 2 + 0.5, z() { figur(X, kx, ky); } }); if (F.tier && !k.innen && !F.ritt) bew.unshift({ y: F.bei.py * 2 - 0.5, z() { begleiter(X, kx, ky); } }); } }
-    return alt(X, k, kx, ky, vw, vh, nr, bew, ...r); }; }
+  DAZWISCHEN.push((X, k, kx, ky, nr, bew) => {
+    if (X === ctx) { SICHT = null; if (hier()) { const F = Z.freund; SICHT = [F.px * 2 - kx + 16, F.py * 2 - ky]; bew.unshift({ y: F.py * 2 + 0.5, z() { figur(X, kx, ky); } }); if (F.tier && !k.innen && !F.ritt) bew.unshift({ y: F.bei.py * 2 - 0.5, z() { begleiter(X, kx, ky); } }); } }
+  });
 
   // ---------- Darüber: Name, Sprechblase, Schild ----------
   const blase = (mitte, unten, text) => { const b = breite(text, 7) + 12, x = Math.max(2 + RAND.x / 2, Math.min(238 - RAND.x / 2 - b, mitte - b / 2)), y = Math.max(2 + RAND.y / 2, unten - 17); kasten(x, y, b, 14, { c: '#fffaf0' }); tx(text, x + 6, y + 3.4, { g: 7, c: TINTE }); };

@@ -1257,6 +1257,7 @@ function kartenTeile(k) {
   }
   k.teile = { boden, dinge: d, kaesten }; return k.teile;
 }
+const DAZWISCHEN = [];                                // (X, k, kx, ky, nr, bew): legt etwas zwischen die Figuren der Karte, auf der man steht ({ y, z() } in bew). Gilt auf jeder Karte, alt oder gemalt (js/08t_land.js)
 let FERTIGMALER = null;                                 // gesetzt von js/08t_land.js, solange eine fertig gemalte Karte gezeichnet wird: { k, male }
 function zeichneKarte(X, k, kx, ky, vw, vh, nr, bew, dunkel, danach) {
   if (FERTIGMALER && FERTIGMALER.k === k) return FERTIGMALER.male(X, k, kx, ky, vw, vh, nr, bew, dunkel, danach);

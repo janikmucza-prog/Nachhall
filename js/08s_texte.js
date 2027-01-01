@@ -106,6 +106,7 @@ const BESCHRIFTUNG = (() => {
   setz('ratsglut', 'Heilt einmal am Tag das ganze Team.', 'Im Beutel benutzen, überall. Nur nicht in der Feuerrunde.', 'Ein Stück vom Ratsfeuer. Es knackt manchmal, wenn man lacht.');
 
   // Glut und Flut
+  setz('gf_prisma', 'Ein Andenken. Tut nichts, macht aber Flecken, in allen Farben.', 'Aus allen Steinen im Lichttempel. Den gibt es nur zu zweit.', 'Hält man es an die Nase, hat man sieben. Nasen.');
   setz('gf_docht', 'Ein Andenken. Tut nichts, brennt aber, auch nass.', 'Aus allen Steinen im Wurzeltempel. Den gibt es nur zu zweit.', 'Er zischt leise. Das ist kein Streit, das ist Gewohnheit.');
 
   // Unterblau
