@@ -3,7 +3,8 @@
 # Danach Karte und Aufgaben auf Handys und iPads, hoch und quer, mit und ohne Kreuz: kein Knopf liegt auf der Karte, jede Tippfläche trifft sich selbst,
 # Land, Ort, Weg, Aufgabe, Schieben mit Schwung, Drehen und Schließen mit echten Tipps, dazu Kreuz, A, B und Menü auf dem Bildschirm.
 # Ebenso das Menü als Lager: jede Seite, nichts verdeckt, erster Tipp wählt und der Knopf benutzt, Zurück, X, Schieben, Drehen.
-# Aufruf: python3 tools/fingertest.py [--bild] [--karte] [--lager]   (--karte, --lager: nur dieser Teil)
+# Im Vollbild (iPad quer, js/06e_vollbild.js) deckt das Bild den Schirm. Dann darf keine Taste auf der Tafel mit den Gesprächen liegen.
+# Aufruf: python3 tools/fingertest.py [--bild] [--karte] [--lager] [--geraete]   (--karte, --lager, --geraete: nur dieser Teil)
 import asyncio, os, sys, json
 from playwright.async_api import async_playwright
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -103,7 +104,7 @@ async def karte(b, melde, bild):
             if sf or fehler: melde(False, name + ' Fehler', (sf + fehler)[:4])
             await cx.close()
 
-SEITEN = [('lager', ''), ('beutel', "{ fach: 'heilung' }"), ('kreatur', '{ k: SP.team[0] }'), ('gehege', ''), ('zeichen', ''), ('ausweis', ''), ('optionen', ''), ('buecher', ''), ('truhe', ''), ('chronik', ''), ('tagebuch', "{ teil: 'ziele' }"), ('kochbuch', ''), ('fangbuch', ''), ('grabbuch', ''), ('wartbuch', ''), ('feuerbuch', ''), ('heilen', ''), ('duft', "{ id: 'koch_duft' }"), ('attwahl', '{ k: SP.team[0], platz: 0 }'), ('name', '{ k: SP.team[0] }')]
+SEITEN = [('lager', ''), ('beutel', "{ fach: 'heilung' }"), ('kreatur', '{ k: SP.team[0] }'), ('gehege', ''), ('zeichen', ''), ('ausweis', ''), ('zuzweit', ''), ('optionen', ''), ('buecher', ''), ('truhe', ''), ('chronik', ''), ('tagebuch', "{ teil: 'ziele' }"), ('kochbuch', ''), ('fangbuch', ''), ('grabbuch', ''), ('wartbuch', ''), ('feuerbuch', ''), ('heilen', ''), ('duft', "{ id: 'koch_duft' }"), ('attwahl', '{ k: SP.team[0], platz: 0 }'), ('name', '{ k: SP.team[0] }')]
 async def lager(b, melde, bild):
     for w, h in groessen(KLEIN + [(390, 664), (750, 342)]):
         for kreuz in haelften():
@@ -160,10 +161,10 @@ async def main():
         print(('OK   ' if ok else 'FEHL ') + name + ': ' + json.dumps(was, ensure_ascii=False)[:600])
     async with async_playwright() as p:
         b = await p.chromium.launch(executable_path='/usr/bin/google-chrome', args=ARGS)
-        teile = [t for t in ('--karte', '--lager') if t in sys.argv]
+        teile = [t for t in ('--karte', '--lager', '--geraete') if t in sys.argv]
         if not teile or '--karte' in teile: await karte(b, melde, bild)
         if not teile or '--lager' in teile: await lager(b, melde, bild)
-        for name, w, h in ([] if teile else GERAETE):
+        for name, w, h in (GERAETE if not teile or '--geraete' in teile else []):
             cx = await b.new_context(viewport={'width': w, 'height': h}, has_touch=True, is_mobile=True, device_scale_factor=2)
             pg = await cx.new_page(); fehler = []
             pg.on('pageerror', lambda e: fehler.append(str(e)[:300]))
@@ -184,14 +185,16 @@ async def main():
             await finger('touchStart', [(gx, gy)]); await finger('touchMove', [(gx + 60, gy)]); await bilder(40); w1 = await pg.evaluate("W.s.x"); await finger('touchEnd', []); await bilder(30); w1 = max(w1, await pg.evaluate("W.s.x"))
             r = await pg.evaluate("(() => { const b = document.querySelector('.kreuz .r').getBoundingClientRect(); return [b.left + b.width / 2, b.top + b.height / 2]; })()")
             await finger('touchStart', [r]); await bilder(40); await finger('touchEnd', []); await bilder(30); w2 = await pg.evaluate("W.s.x")
-            VB = V['bild']; drauf = [k for k in 'abm' if V[k] and not (V[k][2] <= VB[0] or V[k][0] >= VB[2] or V[k][3] <= VB[1] or V[k][1] >= VB[3])] + await pg.evaluate("(() => { const b = document.getElementById('bild').getBoundingClientRect(); return [...document.querySelectorAll('.kreuz .t')].filter(e => { const r = e.getBoundingClientRect(); return r.left < b.right && r.right > b.left && r.top < b.bottom && r.bottom > b.top; }).map(e => e.dataset.t); })()")
+            voll = await pg.evaluate('VOLL.an'); TAFEL = '(() => { const b = document.getElementById("tafel").getBoundingClientRect(); return [b.left, b.top, b.right, b.bottom]; })()'; melde(voll == (w > h and h > 620), name + ' Vollbild', voll)
+            VB = await pg.evaluate(TAFEL) if voll else V['bild']; drauf = [k for k in 'abm' if V[k] and not (V[k][2] <= VB[0] or V[k][0] >= VB[2] or V[k][3] <= VB[1] or V[k][1] >= VB[3])] + await pg.evaluate("(() => { const b = (VOLL.an ? document.getElementById('tafel') : cv).getBoundingClientRect(); return [...document.querySelectorAll('.kreuz .t')].filter(e => { const r = e.getBoundingClientRect(); return r.left < b.right && r.right > b.left && r.top < b.bottom && r.bottom > b.top; }).map(e => e.dataset.t); })()")
             melde(not drauf, name + ' keine Taste liegt auf dem Bild', drauf); melde(V['kreuz'] and w1 == sx and w2 >= sx + 2, name + ' Kreuz ist Normalfall', {'gewischt': w1 - sx, 'kreuz': w2 - sx})
             await pg.evaluate("setzeKreuz(false); T.neu(); T.bilder(3)")
             L = await pg.evaluate("T.lage()")
-            bx0, by0, bx1, by1 = L['bild']; tasten = [L[k] for k in 'abm' if L[k]]
+            bx0, by0, bx1, by1 = await pg.evaluate(TAFEL) if voll else L['bild']; tasten = [L[k] for k in 'abm' if L[k]]
             imFenster = all(t[0] >= 0 and t[1] >= 0 and t[2] <= w and t[3] <= h for t in tasten) and bx0 >= 0 and by0 >= 0 and bx1 <= w and by1 <= h
             ueberBild = [k for k in 'abm' if L[k] and not (L[k][2] <= bx0 or L[k][0] >= bx1 or L[k][3] <= by0 or L[k][1] >= by1)]
             melde(not L['kreuz'] and len(tasten) == 3 and imFenster and not ueberBild, name + ' Aufteilung', {'bild': [bx1 - bx0, by1 - by0], 'anteil': round((bx1 - bx0) * (by1 - by0) / (w * h), 2), 'kreuz': L['kreuz'], 'tastenUeberBild': ueberBild, 'hinweis': bool(L['hinweis'])})
+            if voll: bx0, by0, bx1, by1 = L['bild']; melde(bx0 <= 1 and by0 <= 1 and bx1 >= w - 1 and by1 >= h - 1, name + ' Bild deckt den Schirm', L['bild'])
             if bild: await pg.screenshot(path=ROOT + '/shots/finger_' + name + '.png')
 
             # ---------- ziehen, rennen, wenden, loslassen ----------

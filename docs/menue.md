@@ -68,3 +68,5 @@ Ein neuer Eintrag im Lagerbild ist ein Ding in `LAGER.flaechen`, seine Kennung i
 - **`python3 tools/menuebild.py ordner 390 844`** macht Bilder von allen Seiten.
 
 In den Prüfungen helfen `KT.menue(seite, o, form)`, `KT.tipp(kennung)`, `KT.geh(kennung)` (nur mit Pfeilen), `KT.steht(satz, felder)` und `KT.schluss()`. In der Konsole zeigt `KS.stand()` Seite, Stapel, Meldung und alle Tippflächen.
+
+Zu zweit spielen und Vollbild: siehe [zuzweit.md](zuzweit.md).

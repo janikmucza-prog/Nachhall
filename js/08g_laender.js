@@ -90,7 +90,7 @@ async function eisGleiten() {
 // Eingehängt erst, wenn alle Dateien geladen sind: So liegt sie über jeder Stimmung, auch über schweren Lidern im Mohn
 document.addEventListener('DOMContentLoaded', () => { const alt = zeichneStimmung; zeichneStimmung = function (k, kx, ky, dunkel) {
   alt(k, kx, ky, dunkel);
-  if (W.meldung && W.meldung.t > 0 && !UI.length) { const q = W.meldung; q.t--; const b = breite(q.text, 7) + 16, y = 140 + Math.max(0, 10 - q.t) * 2.4 + Math.max(0, q.t - 190) * 2.4; kasten(120 - b / 2, y, b, 16, { c: '#fff7e6' }); tx(q.text, 120, y + 4, { a: 'center', g: 7, c: '#3a2618' }); }
+  if (W.meldung && W.meldung.t > 0 && !UI.length) { const q = W.meldung; q.t--; const b = breite(q.text, 7) + 16, y = 140 + Math.max(0, 10 - q.t) * 2.4 + Math.max(0, q.t - 190) * 2.4; VOLL.unten(() => { kasten(120 - b / 2, y, b, 16, { c: '#fff7e6' }); tx(q.text, 120, y + 4, { a: 'center', g: 7, c: '#3a2618' }); }); }
 }; });
 { const alt = zeichneKarte; zeichneKarte = function (X, k, ...r) { if (k.innen && k.neu && k.teile && k.hatEis) k.teile = null; return alt(X, k, ...r); }; }      // Innenraeume malt das Spiel ganz neu, dann muss auch das Eis wieder darauf
 

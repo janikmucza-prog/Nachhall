@@ -16,7 +16,7 @@ const ZIEH = { id: null, ax: 0, ay: 0, x: 0, y: 0, dir: null, fern: false, weit:
 let mitKreuz = true; try { mitKreuz = localStorage.getItem('nachhall_kreuz') !== '0'; } catch (e) { }       // Normalfall ist das Steuerkreuz, Wischen gibt es nur ohne
 function setzeKreuz(an) { mitKreuz = !!an; document.body.classList.toggle('mitkreuz', mitKreuz); try { localStorage.setItem('nachhall_kreuz', mitKreuz ? '1' : '0'); } catch (e) { } if (cv) groesse(); }
 // Sind die Zeilen auf diesem Bildschirm breit genug fuer den Finger, waehlt ein Tipp sofort. Sonst zeigt der erste Tipp nur hin.
-function tippGenau(zeile) { return cv ? zeile * cv.getBoundingClientRect().width / LW >= 30 : true; }
+function tippGenau(zeile) { return cv ? zeile * VOLL.flaeche().getBoundingClientRect().width / LW >= 30 : true; }
 const zufall = (n) => Math.floor(Math.random() * n);
 
 // ---------- Ton ----------
@@ -430,9 +430,8 @@ function zeichneAtmo(dunkel) {
   }
 }
 function zeichneWelt() {
-  const s = W.s, k = W.karte, bw = k.w * K2, bh = k.h * K2;
-  const kx = bw <= 480 ? -Math.floor((480 - bw) / 2) : Math.round(Math.max(0, Math.min(bw - 480, s.px * 2 + 16 - 240)));
-  const ky = bh <= 320 ? -Math.floor((320 - bh) / 2) : Math.round(Math.max(0, Math.min(bh - 320, s.py * 2 + 16 - 160))) - (k.kamera || 0);
+  const s = W.s, k = W.karte;
+  const [kx, ky] = weltKamera(k, s);
   ctx.setTransform(SC / 2, 0, 0, SC / 2, 0, 0);                    // feine Ebene: 480 x 320
   if (k.innen) { ctx.fillStyle = '#14101c'; ctx.fillRect(0, 0, 480, 320); }
   const bew = [], schatten = (x, y) => { ctx.fillStyle = 'rgba(16,24,20,0.28)'; ctx.beginPath(); ctx.ellipse(x + 16, y + 30, 12, 4.4, 0, 0, Math.PI * 2); ctx.fill(); };
@@ -479,7 +478,7 @@ function zeichneWelt() {
   if (W.titelT > 0 && !UI.length) {
     const ein = W.titelEin > 0 ? (18 - W.titelEin) / 18 : 1, aus = W.titelT < 28 ? W.titelT / 28 : 1, a = Math.min(ein, aus);
     const w = breite(k.titel, 8) + 16, bx = 4 - (1 - ein) * (w + 8);
-    ctx.globalAlpha = a; kasten(bx, 4, w, 16); tx(k.titel, bx + 8, 8); ctx.globalAlpha = 1;
+    VOLL.oben(() => { ctx.globalAlpha = a; kasten(bx, 4, w, 16); tx(k.titel, bx + 8, 8); ctx.globalAlpha = 1; });
   }
 }
 function zeichneTitel() {
@@ -505,15 +504,15 @@ function bild() {
   if (modus === 'welt' && W && !K) weltSchritt();
   if (WOLKE.frage && WOLKE.stand && modus === 'welt' && W && !K && !UI.length && sperre === 0) ereignis(async () => { const neu = WOLKE.stand; if (zuNeu(neu)) { WOLKE.zuNeu = true; WOLKE.bereit = false; WOLKE.frage = false; return sag('Auf einem anderen Gerät hast du schon in einer neueren Fassung gespielt. Schließ das Spiel einmal und öffne es neu, dann geht es dort weiter.'); } if (await frage('Auf einem anderen Gerät liegt ein neuerer Spielstand. Den laden?')) { SP = neu; WOLKE.geladenT = WOLKE.t; ladeKarte(SP.karte, SP.x, SP.y, SP.dir); } WOLKE.frage = false; });
   for (const k in gedr) gedr[k] = false;
-  ctx.setTransform(SC, 0, 0, SC, 0, 0); ctx.imageSmoothingEnabled = false;
+  VOLL.beginn(); if (modus === 'titel' || K) VOLL.vorn(); ctx.setTransform(SC, 0, 0, SC, 0, 0); ctx.imageSmoothingEnabled = false;
   if (modus === 'titel') zeichneTitel(); else if (K) zeichneKampf(); else if (W) zeichneWelt();
-  for (const f of UI.slice()) f.zeichne();
+  if (UI.length) VOLL.vorn(); for (const f of UI.slice()) f.zeichne(); VOLL.fertig();
 }
 function druck(k, an) { if (an && !gehalten[k]) { gedr[k] = true; tonStart(); if (AC && AC.state === 'suspended') AC.resume(); } gehalten[k] = an; }
 function groesse() {
   // Das Bild fuellt den Rahmen. Gerechnet wird mit dem naechsten geraden Massstab darueber und dann weich verkleinert:
   // so bleiben alle Bildpunkte gleich gross, auch wenn der Bildschirm kein glattes Vielfaches hergibt.
-  const r = document.getElementById('rahmen'), breit = Math.max(120, r.clientWidth - 12), hoch = Math.max(80, r.clientHeight - 12);
+  if (VOLL.groesse()) return; const r = document.getElementById('rahmen'), breit = Math.max(120, r.clientWidth - 12), hoch = Math.max(80, r.clientHeight - 12);
   const f = Math.min(breit / LW, hoch / LH), ziel = f * (window.devicePixelRatio || 1), neu = Math.max(2, Math.min(10, 2 * Math.ceil(ziel / 2 - 0.02)));
   cv.style.width = Math.floor(LW * f) + 'px'; cv.style.height = Math.floor(LH * f) + 'px'; cv.style.imageRendering = neu >= ziel - 0.05 ? 'auto' : 'pixelated';
   if (neu !== SC || cv.width !== LW * neu) { SC = neu; cv.width = LW * SC; cv.height = LH * SC; }
@@ -531,7 +530,7 @@ function start(heiss) {
   }
   // Finger (und Maus) ueberall ausser auf den Tasten: wischen haelt eine Richtung, ein kurzer Tipp aufs Bild waehlt
   const finger = new Map();
-  const imBild = (e) => { const r = cv.getBoundingClientRect(); return e.clientX >= r.left && e.clientX < r.right && e.clientY >= r.top && e.clientY < r.bottom ? { x: (e.clientX - r.left) / r.width * LW, y: (e.clientY - r.top) / r.height * LH } : null; };
+  const imBild = (e) => { if (VOLL.an) return VOLL.punkt(e); const r = cv.getBoundingClientRect(); return e.clientX >= r.left && e.clientX < r.right && e.clientY >= r.top && e.clientY < r.bottom ? { x: (e.clientX - r.left) / r.width * LW, y: (e.clientY - r.top) / r.height * LH } : null; };
   const ziehe = () => {
     let dx = ZIEH.x - ZIEH.ax, dy = ZIEH.y - ZIEH.ay, d = Math.hypot(dx, dy);
     if (d > ZIEH_MAX) { const f = (d - ZIEH_MAX) / d; ZIEH.ax += dx * f; ZIEH.ay += dy * f; dx -= dx * f; dy -= dy * f; d = ZIEH_MAX; }     // der Aufsetzpunkt wandert mit, so bleibt jede Wende kurz

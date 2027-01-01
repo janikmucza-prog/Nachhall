@@ -49,7 +49,7 @@ const ding = (key, w, h, fn, rand) => stoff('ar_' + key, () => { const b = new B
 
 // ---------- Kleines, das nichts anhält: eine Zeile am unteren Rand und auffliegender Staub ----------
 function kurzmeldung(text) { W.zeile = { text, t: 200 }; }
-function zeigeZeile() { const q = W.zeile; if (!q || q.t <= 0 || UI.length) return; q.t--; const b = breite(q.text, 7) + 16, y = 140 + Math.max(0, 10 - q.t) * 2.4 + Math.max(0, q.t - 190) * 2.4; kasten(120 - b / 2, y, b, 16, { c: '#fff7e6' }); tx(q.text, 120, y + 4, { a: 'center', g: 7, c: '#3a2618' }); }
+function zeigeZeile() { const q = W.zeile; if (!q || q.t <= 0 || UI.length) return; q.t--; const b = breite(q.text, 7) + 16, y = 140 + Math.max(0, 10 - q.t) * 2.4 + Math.max(0, q.t - 190) * 2.4; VOLL.unten(() => { kasten(120 - b / 2, y, b, 16, { c: '#fff7e6' }); tx(q.text, 120, y + 4, { a: 'center', g: 7, c: '#3a2618' }); }); }
 function staub(x, y, n, farben, hub) { if (!W.blaetter) W.blaetter = []; for (let i = 0; i < n; i++) W.blaetter.push({ x: x * 32 + 6 + Math.random() * 20, y: y * 32 + 14 + Math.random() * 14, vx: (Math.random() - 0.5) * 2.4, vy: -(hub || 0.6) - Math.random() * 0.9, t: 16 + Math.random() * 16, c: farben[i % farben.length] }); }      // x, y in Feldern
 
 // ---------- Umriss: aus einer Form (true = Boden) werden Abstände, Rückwand und Rand berechnet ----------

@@ -303,5 +303,5 @@ function klangSchritt() {
   if (W.ruettel > 0) { W.ruettel--; const r = Math.min(2.4, W.ruettel / 14); cv.style.translate = W.ruettel ? (bildNr % 2 ? r : -r).toFixed(1) + 'px ' + ((bildNr % 3 - 1) * r * 0.7).toFixed(1) + 'px' : ''; } else if (cv.style.translate) cv.style.translate = '';      // translate und nicht transform: damit wird das Bild in die Mitte gerückt
   // Ein neues Ziel wird einmal kurz gezeigt
   if (!sperre && !UI.length && !(W.titelT > 0) && fl('starter')) { const z = zielHier(); if (z !== SP.ziel) { if (SP.ziel !== undefined && z) W.zielT = 260; SP.ziel = z; } }
-  if (W.zielT > 0 && !UI.length) { W.zielT--; const y = Math.min(0, (260 - W.zielT) * 1.5 - 44, W.zielT * 1.5 - 44), L = umbruch(zielHier(), 216, 7).slice(0, 3); kasten(4, 4 + y, 232, 17 + L.length * 9, { c: '#fff7e6' }); tx('Neues Ziel', 11, 8 + y, { g: 6, c: '#8a4a2a' }); L.forEach((t, i) => tx(t, 11, 16 + y + i * 9, { g: 7, c: '#3a2618' })); }
+  if (W.zielT > 0 && !UI.length) { W.zielT--; const y = Math.min(0, (260 - W.zielT) * 1.5 - 44, W.zielT * 1.5 - 44), L = umbruch(zielHier(), 216, 7).slice(0, 3); VOLL.oben(() => { kasten(4, 4 + y, 232, 17 + L.length * 9, { c: '#fff7e6' }); tx('Neues Ziel', 11, 8 + y, { g: 6, c: '#8a4a2a' }); L.forEach((t, i) => tx(t, 11, 16 + y + i * 9, { g: 7, c: '#3a2618' })); }); }
 }; }

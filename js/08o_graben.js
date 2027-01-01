@@ -247,7 +247,7 @@
     });
   }
   const FINGER = { fn: null, zieh: null, an: null, los: -9 }, wischt = () => FINGER.an !== null || bildNr - FINGER.los < 3;      // graben braucht den Finger schon beim Aufsetzen und beim Wischen, nicht erst beim Loslassen
-  const imBild = (e) => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * 240, (e.clientY - r.top) / r.height * 160]; };
+  const imBild = (e) => { const r = VOLL.flaeche().getBoundingClientRect(); return [(e.clientX - r.left) / r.width * 240, (e.clientY - r.top) / r.height * 160]; };
   document.addEventListener('pointerdown', (e) => { if (!FINGER.fn || (e.target && e.target.closest && e.target.closest('[data-t],#update')) || (e.pointerType === 'mouse' && e.button !== 0)) return; FINGER.an = e.pointerId; FINGER.fn(...imBild(e)); });
   document.addEventListener('pointermove', (e) => { if (FINGER.zieh && FINGER.an === e.pointerId) FINGER.zieh(...imBild(e)); });
   for (const n of ['pointerup', 'pointercancel']) document.addEventListener(n, (e) => { if (FINGER.an === e.pointerId) { FINGER.an = null; FINGER.los = bildNr; } }); if (typeof addEventListener === 'function') addEventListener('blur', () => { FINGER.an = null; });
