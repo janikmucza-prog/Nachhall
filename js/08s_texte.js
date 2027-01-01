@@ -105,6 +105,9 @@ const BESCHRIFTUNG = (() => {
   setz('feuerbuch', 'Zeigt, mit wem du die Feuerrunde gewonnen hast.', 'Hier aufschlagen oder am Ratsfeuer.', 'Riecht nach Rauch. Dabei macht das Feuer gar keinen.');
   setz('ratsglut', 'Heilt einmal am Tag das ganze Team.', 'Im Beutel benutzen, überall. Nur nicht in der Feuerrunde.', 'Ein Stück vom Ratsfeuer. Es knackt manchmal, wenn man lacht.');
 
+  // Glut und Flut
+  setz('gf_docht', 'Ein Andenken. Tut nichts, brennt aber, auch nass.', 'Aus allen Steinen im Wurzeltempel. Den gibt es nur zu zweit.', 'Er zischt leise. Das ist kein Streit, das ist Gewohnheit.');
+
   // Unterblau
   setz('ub_kamm', 'Ein Andenken. Tut nichts, summt aber.', 'Aus der letzten der zwölf Summmuscheln in Unterblau.', 'Zwölf Zinken, zwölf Töne. Kämmen kann man sich damit auch.');
 
