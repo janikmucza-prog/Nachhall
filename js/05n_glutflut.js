@@ -12,6 +12,7 @@
 //   > < u v  Lampe mit Strahl nach rechts, links, oben, unten      # Dunkel: trägt nur, wo der Strahl hinfällt, sonst läuft man im Kreis bis zum Anfang
 //   / \      Drehspiegel, so steht er am Anfang. Zählt als Hebel      { }  fester Spiegel, { steht wie / und } wie \      = Fenster: für Licht, nicht für Leute
 //   p q      Auge: solange Licht darauf fällt, ist das Tor P oder Q offen. Durch ein Augentor fällt nie Licht, durch jedes andere nur, wenn es offen ist
+//   g f      Farbplatten: rote nur für die Glut, blaue nur für die Flut. Ein Tritt auf Rot macht alle blauen Tore F auf und alle roten G zu, ein Tritt auf Blau umgekehrt. Das bleibt bis zum nächsten Tritt
 //   r w      roter Stein für die Glut, blauer für die Flut      X V  Ziel der Glut, Ziel der Flut
 // Ein Tor im Schlick ist ein Steg: Ist er unten, geht man im Schlick unter. Unter jemandem schließt nie ein Tor.
 // Ob ein Raum zu zweit lösbar ist und allein nicht, rechnet tools/glutfluttest.js nach.
@@ -170,6 +171,58 @@ const GLUTFLUT = { TEMPEL: [
       '|||||||||m|||||||||',
       '|||||||||||||||||||'] },
   ] },
+  { id: 'farbe', name: 'Farbentempel', tuer: { karte: 'mohnfelder', felder: [[19, 3], [20, 3]] }, vor: { karte: 'mohnfelder', x: 19, y: 4 }, andenken: 'gf_knopf',
+    schatz: 'Sie klacken aneinander, streiten kurz um die Vorderseite und sind dann ein Knopf mit zwei davon.', ende: 'Draußen sind alle Farben wieder durcheinander. Ihr hängt die Laternen zurück. Mit der anderen in der Hand sieht hier alles anders aus.', raeume: [
+    { id: 'gf_farbe1', titel: 'Nach dir', satz: 'So viel Höflichkeit hat dieser Gang seit hundert Jahren nicht gesehen.', plan: [
+      '|||||||||||||||||||',
+      '|_X_____|||_____V_|',
+      '|____r__|||__w____|',
+      '|||G|||||||||||f|||',
+      '|_______|||_______|',
+      '|||g|||||||||||F|||',
+      '|____r__|||__w____|',
+      '|||G|||||||||||f|||',
+      '|_______|||_______|',
+      '|||g|||||||||||F|||',
+      '|_o_____________o_|',
+      '|_______s_t_______|',
+      '|||||||||m|||||||||',
+      '|||||||||||||||||||'] },
+    { id: 'gf_farbe2', titel: 'Über Kreuz', satz: 'Irgendwo fällt ein letztes Tor zu. Ihr steht beide auf der richtigen Seite. Es ärgert sich.', plan: [
+      '|||||||||||||||||||',
+      '|_X__r|__f__|w__V_|',
+      '|_____|_____|_____|',
+      '|||F|||||F|||||G|||',
+      '|__g__|_____|__f__|',
+      '|||G|||_____|||F|||',
+      '|_________________|',
+      '|________g________|',
+      '|||G|||_____|||F|||',
+      '|_r___|_____|___w_|',
+      '|||||||_____|||||||',
+      '|_o_____s_t_____o_|',
+      '|||||||||m|||||||||',
+      '|||||||||||||||||||'] },
+    { id: 'gf_farbe3', titel: 'Einer bleibt zurück', satz: 'Keiner bleibt zurück. Der Titel über der Tür schämt sich und blättert ab.', plan: [
+      '|||||||||||||||||||',
+      '|_X___r|||||w___V_|',
+      '|______|||||______|',
+      '|||F|||||||||||G|||',
+      '|_________________|',
+      '|__a____________f_|',
+      '|||||||||F|||||||||',
+      '|_________________|',
+      '|____________w____|',
+      '|%%%A%%%|_________|',
+      '|___g___|_________|',
+      '|_r_____|_________|',
+      '|||||||||||||G|||||',
+      '|_________________|',
+      '|_g_____________f_|',
+      '|_o_____s_t_____o_|',
+      '|||||||||m|||||||||',
+      '|||||||||||||||||||'] },
+  ] },
 ] };
 {
   const SAND = 16, LANG = 60, LAMPE = { '>': [1, 0], '<': [-1, 0], u: [0, -1], v: [0, 1] }, FEST = { '{': '/', '}': '\\' }, DREH = { '/': '\\', '\\': '/' }, AUS = { hell: new Set(), augen: new Set(), strecke: [] }, HEBEL = { H: [0, 0], I: [0, 1], J: [1, 0], K: [1, 1], L: [2, 0], M: [2, 1] };      // Tor: [Hebel, Stellung, in der es offen ist]
@@ -180,7 +233,7 @@ const GLUTFLUT = { TEMPEL: [
   GLUTFLUT.lies = (r) => {
     if (r.L) return r.L; const L = r.L = { raum: r, b: r.plan[0].length, h: r.plan.length, becken: {}, platten: [], tore: {}, hebel: [], lampen: [], spiegel: {}, augen: {}, licht: {}, steine: [], start: {}, ziel: {}, matte: null };
     r.plan.forEach((z, y) => [...z].forEach((c, x) => {
-      const p = x + ',' + y; if ('^~%'.includes(c)) L.becken[p] = c; else if (LAMPE[c]) L.lampen.push({ x, y, art: c }); else if (FEST[c] || DREH[c]) L.spiegel[p] = { x, y, lage: FEST[c] || c, fest: !!FEST[c] }; else if (c === 'p' || c === 'q') L.augen[p] = { x, y, art: c }; else if (/[a-eyz]/.test(c)) L.platten.push({ x, y, art: c }); else if (/[A-EYZH-MPQ]/.test(c)) L.tore[p] = { x, y, art: c, steg: '%' === z[x - 1] || '%' === z[x + 1] }; else if (/[123]/.test(c)) L.hebel[c - 1] = { x, y };
+      const p = x + ',' + y; if ('^~%'.includes(c)) L.becken[p] = c; else if (LAMPE[c]) L.lampen.push({ x, y, art: c }); else if (FEST[c] || DREH[c]) L.spiegel[p] = { x, y, lage: FEST[c] || c, fest: !!FEST[c] }; else if (c === 'p' || c === 'q') L.augen[p] = { x, y, art: c }; else if (/[a-gyz]/.test(c)) L.platten.push({ x, y, art: c }); else if (/[A-GYZH-MPQ]/.test(c)) L.tore[p] = { x, y, art: c, steg: '%' === z[x - 1] || '%' === z[x + 1] }; else if (/[123]/.test(c)) L.hebel[c - 1] = { x, y };
       else if (c === 'r' || c === 'w') L.steine.push({ x, y, glut: c === 'r' }); else if (c === 's') L.start.glut = [x, y]; else if (c === 't') L.start.flut = [x, y]; else if (c === 'X') L.ziel.glut = [x, y]; else if (c === 'V') L.ziel.flut = [x, y]; else if (c === 'm') L.matte = [x, y];
     })); for (const p in L.spiegel) { const s = L.spiegel[p]; if (!s.fest) { s.hebel = L.hebel.length; L.hebel.push(s); } } return L;
   };
@@ -196,9 +249,13 @@ const GLUTFLUT = { TEMPEL: [
     return E;
   };
   const AUGENTOR = (t) => t.art === 'P' || t.art === 'Q';
-  // Ist dieses Tor offen? wo: Felder, auf denen gerade jemand steht ('x,y'), hebel: Bits, sand(art): läuft der Sand noch?
+  // Die Farbe steht in den zwei Bits über den Hebeln: 1 blaue Tore offen, 2 rote offen, 0 noch keine getreten
+  GLUTFLUT.farbe = (L, hebel) => hebel >> L.hebel.length & 3;
+  // Was ein Tritt auf dieses Feld ändert: 1, 2 oder 0 (nichts)
+  GLUTFLUT.tritt = (L, p, glut) => L.platten.some(q => q.art === (glut ? 'g' : 'f') && q.x + ',' + q.y === p) ? glut ? 1 : 2 : 0;
+  // Ist dieses Tor offen? wo: die Felder, auf denen Glut und Flut stehen ('x,y'), hebel: Bits, sand(art): läuft der Sand noch?
   GLUTFLUT.offen = (L, tor, wo, hebel, sand) => {
-    if (wo.includes(tor.x + ',' + tor.y)) return true; if (AUGENTOR(tor)) { const a = tor.art.toLowerCase(); return [...GLUTFLUT.licht(L.raum, wo, hebel, sand).augen].some(p => L.augen[p].art === a); } const H = HEBEL[tor.art]; if (H) return (hebel >> H[0] & 1) === H[1];
+    if (wo.includes(tor.x + ',' + tor.y)) return true; if (tor.art === 'F' || tor.art === 'G') return GLUTFLUT.farbe(L, hebel) === (tor.art === 'F' ? 1 : 2); if (AUGENTOR(tor)) { const a = tor.art.toLowerCase(); return [...GLUTFLUT.licht(L.raum, wo, hebel, sand).augen].some(p => L.augen[p].art === a); } const H = HEBEL[tor.art]; if (H) return (hebel >> H[0] & 1) === H[1];
     const a = tor.art.toLowerCase(); return L.platten.some(p => p.art === a && wo.includes(p.x + ',' + p.y)) || ('yz'.includes(a) && sand(a));
   };
   // hell(p): fällt auf das Feld 'x,y' gerade Licht? Nur für Räume mit Dunkel

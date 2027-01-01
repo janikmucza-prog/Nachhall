@@ -6,7 +6,7 @@
 // ===================================================================
 {
   const G = GLUTFLUT, Z = ZUZWEIT, BODEN = -9990, TORHEBEL = { H: 0, I: 0, J: 1, K: 1, L: 2, M: 2 }, DUNKEL = '#3a2a38';
-  const FARBE = { a: [255, 205, 80], b: [110, 190, 255], c: [240, 140, 220], d: [150, 225, 110], p: [255, 236, 150], q: [180, 220, 255], e: [255, 150, 100], y: [255, 225, 120], z: [130, 230, 225], 0: [255, 205, 80], 1: [195, 160, 255], 2: [150, 225, 110] }, FORM = { a: 'kreis', b: 'raute', c: 'kreuz', d: 'eck', e: 'dreieck' };
+  const FARBE = { a: [255, 205, 80], b: [110, 190, 255], c: [240, 140, 220], d: [150, 225, 110], f: [96, 160, 255], g: [255, 112, 92], p: [255, 236, 150], q: [180, 220, 255], e: [255, 150, 100], y: [255, 225, 120], z: [130, 230, 225], 0: [255, 205, 80], 1: [195, 160, 255], 2: [150, 225, 110] }, FORM = { f: 'raute', g: 'dreieck', a: 'kreis', b: 'raute', c: 'kreuz', d: 'eck', e: 'dreieck' };
   const farbe = (art) => TORHEBEL[art] !== undefined ? TORHEBEL[art] : art.toLowerCase(), form = (art) => TORHEBEL[art] !== undefined ? 'HJL'.includes(art) ? 'links' : 'rechts' : 'PQ'.includes(art) ? 'auge' : FORM[art.toLowerCase()] || 'uhr';
 
   // ---------- Der Bogen: lädt, sobald man in die Nähe kommt. Bis dahin stehen schlichte Flächen da, damit niemand blind ins Feuer läuft ----------
@@ -38,7 +38,7 @@
     bew.push({ y: BODEN, z() {
       for (const b of becken(r)) { steht(b.c === '^' ? stueck('feuer_' + (((nr >> 3) + b.x + b.y) % 4 + 1)) : stueck(b.c === '~' ? 'wasser_' + ((nr >> 4) % 3 + 1) : 'schlick'), b.x, b.y); for (const n of b.rand) steht(stueck(n), b.x, b.y); }
       steht(stueck('ziel_glut'), ...L.ziel.glut); steht(stueck('ziel_flut'), ...L.ziel.flut); const wir = [W.s.x + ',' + W.s.y], w = Z.woIst(); if (w && w.karte === k.id) wir.push(w.x + ',' + w.y);
-      for (const p of L.platten) { const tief = wir.includes(p.x + ',' + p.y), sand = 'yz'.includes(p.art), rest = sand ? G.sandRest(p.art) : 0; steht(gefaerbt((sand ? 'sandplatte' : 'platte') + (tief ? '_tief' : ''), p.art, sand ? '' : form(p.art), 14, tief ? 15 : 10), p.x, p.y, 4); if (rest) { const a = p.x * 32 - kx, c = p.y * 32 - ky; X.fillStyle = '#1c1418'; X.fillRect(a + 3, c - 4, 26, 5); X.fillStyle = 'rgb(' + FARBE[p.art] + ')'; X.fillRect(a + 4, c - 3, 24 * rest, 3); } }
+      for (const p of L.platten) { const tief = 'gf'.includes(p.art) ? G.farbe(L, hebel) === (p.art === 'g' ? 1 : 2) : wir.includes(p.x + ',' + p.y), sand = 'yz'.includes(p.art), rest = sand ? G.sandRest(p.art) : 0; steht(gefaerbt((sand ? 'sandplatte' : 'platte') + (tief ? '_tief' : ''), p.art, sand ? '' : form(p.art), 14, tief ? 15 : 10), p.x, p.y, 4); if (rest) { const a = p.x * 32 - kx, c = p.y * 32 - ky; X.fillStyle = '#1c1418'; X.fillRect(a + 3, c - 4, 26, 5); X.fillStyle = 'rgb(' + FARBE[p.art] + ')'; X.fillRect(a + 4, c - 3, 24 * rest, 3); } }
       for (const q in L.tore) { const t = L.tore[q], auf = G.tor(t); if (!t.steg) { if (auf) steht(gefaerbt('tor_offen', farbe(t.art), ''), t.x, t.y); continue; } steht(stueck('schlick'), t.x, t.y); if (!auf) X.globalAlpha = 0.22; steht(stueck('steg'), t.x, t.y); X.globalAlpha = 1; }
     } });
     for (const q in L.tore) { const t = L.tore[q]; if (!t.steg && !G.tor(t)) bew.push({ y: t.y * 32 + 0.2, z: () => steht(gefaerbt('tor', farbe(t.art), form(t.art), 16, 26), t.x, t.y) }); }

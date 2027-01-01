@@ -106,7 +106,8 @@ const BESCHRIFTUNG = (() => {
   setz('ratsglut', 'Heilt einmal am Tag das ganze Team.', 'Im Beutel benutzen, überall. Nur nicht in der Feuerrunde.', 'Ein Stück vom Ratsfeuer. Es knackt manchmal, wenn man lacht.');
 
   // Glut und Flut
-  setz('gf_prisma', 'Ein Andenken. Tut nichts, macht aber Flecken, in allen Farben.', 'Aus allen Steinen im Lichttempel. Den gibt es nur zu zweit.', 'Hält man es an die Nase, hat man sieben. Nasen.');
+  setz('gf_knopf', 'Ein Andenken. Tut nichts, sieht aber beide Seiten.', 'Aus allen Steinen im Farbentempel. Den gibt es nur zu zweit.', 'Vorn rot, hinten blau. Er hält sich für zwei Knöpfe.');
+  setz('gf_prisma', 'Ein Andenken. Tut nichts, macht aber bunte Flecken.', 'Aus allen Steinen im Lichttempel. Den gibt es nur zu zweit.', 'Hält man es an die Nase, hat man sieben. Nasen.');
   setz('gf_docht', 'Ein Andenken. Tut nichts, brennt aber, auch nass.', 'Aus allen Steinen im Wurzeltempel. Den gibt es nur zu zweit.', 'Er zischt leise. Das ist kein Streit, das ist Gewohnheit.');
 
   // Unterblau
@@ -117,7 +118,7 @@ const BESCHRIFTUNG = (() => {
   // Wohin es gehört. Jedes Ding genau an eine Stelle, nur Ilvas Briefe (liegen im Tagebuch) nirgends
   const STEINE = Object.keys(ITEMS).filter(id => WESEN.some(w => w && w.evo && w.evo.item === id)), BUECHER = ['kochbuch', 'angel_buch', 'graben_buch', 'sg_buch', 'feuerbuch'];
   const fach = (id) => id === 'brief' ? '' : STEINE.includes(id) ? 'entwicklung' : BUECHER.includes(id) ? 'buch' : id.startsWith('stein_') ? 'schlaefer' : ['siegel', 'heilung', 'kueche'].includes(ITEMS[id].fach) ? ITEMS[id].fach : ITEMS[id].fach === 'zutaten' ? 'garten'
-    : id.startsWith('fund_') || id === 'ub_kamm' || (id.startsWith('angel_') && !/^angel_(rute|schwimmer)/.test(id)) ? 'andenken' : 'werkzeug';
+    : id.startsWith('fund_') || id.startsWith('gf_') || id === 'ub_kamm' || (id.startsWith('angel_') && !/^angel_(rute|schwimmer)/.test(id)) ? 'andenken' : 'werkzeug';
   const gruppe = (id) => { const it = ITEMS[id]; return it.fach !== 'zutaten' ? '' : it.beet === 'ernte' ? 'Beeren' : it.beet === 'saat' ? 'Saat' : 'Fische'; };
   const passtJetzt = (id) => STEINE.includes(id) ? SP.team.filter(k => fundPasst(id, k)).length : 0;
   return { holen, passtSatz, passtJetzt, fach, gruppe, verkauf: halb, STEINE, ids: Object.keys(T) };
