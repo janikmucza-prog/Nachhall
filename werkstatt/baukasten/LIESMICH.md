@@ -47,7 +47,7 @@ Ordner `innen/bilder/`: alle 189 Räume neu gemalt, je Raum ein Bild in Original
 
 ## Aschenland
 
-Ordner `asche/bilder/`: alle 12 Karten neu gemalt, je Karte ein Bild in Originalgröße (Name gleich Karte), dazu `krater1_kalt`, `krater2_kalt`, `krater4_kalt` für die Zeit vor `asche_fertig`. Noch nicht vom Besitzer abgenommen, noch nicht im Spiel.
+Ordner `asche/bilder/`: alle 12 Karten neu gemalt, je Karte ein Bild in Originalgröße (Name gleich Karte), dazu `krater1_kalt`, `krater2_kalt`, `krater4_kalt` für die Zeit vor `asche_fertig`. Vom Besitzer abgenommen, vom Hauptbau eingebaut.
 
 - **Nicht im Bild (weiter obendrauf zeichnen):** alles aus `asche.dinge` (Wellen, Rauch, Säulen und Trittsteine, Dampf, Flammen auf den Schalen, Lichtstrahlen, Kokel, Herz im Lavasee, Dinge im Nest), Figuren, Funde und die Einzelstücke, die ihren Zustand wechseln.
 - **Einzelstücke** in `asche/ding/`, gleiche Bildgröße wie die alten in `EXTRA_BILD`, ohne Schatten: `schale0` bis `schale3` (Mond, Tropfen, Stern, Flamme), `spiegel` und `spiegel_sonne` (für alle vier Plätze, die alte Drehung fehlt), `prisma` und `prisma_hell`, `windspiel`, `winde`, `decke` und `decke2` (gefaltet), `schiff`, `burg` und `burg_warm`, `haufen`, `staffelei` und `staffelei_warm`, `mann` und `mann_warm`, `nest` (mit Ei) und `nest2`, `perle` (leere Schale, die runde Perle zeichnet das Spiel), `glutnest`. Phönax bleibt sein Wesenbild.
