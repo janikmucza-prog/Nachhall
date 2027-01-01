@@ -1,10 +1,10 @@
-// Prueft die Lernlisten aller Arten gegen die Regeln aus dem Dokument Attacken und Typen. Aufruf: node tools/lerntest.js
+// Gelernt wird nach der Anlage einer Art, nicht nach dem Typ im Kampf (js/04e_typen.js). Prueft die Lernlisten aller Arten gegen die Regeln aus dem Dokument Attacken und Typen. Aufruf: node tools/lerntest.js
 const fs = require('fs'), path = require('path'), root = path.join(__dirname, '..');
-const src = ['00_inhalte', '01_gfx', '03_daten_wesen', '04_daten_kampf', '04b_kueken', '04c_parkarten', '04d_meerwesen'].map(f => fs.readFileSync(path.join(root, 'js', f + '.js'), 'utf8')).join('\n');
-const { WESEN, WESEN_ANZAHL, ATTACKEN, lernliste, schwaechen, typWirkung, TYP_STARK, entwicklungsAttacke, neueKreatur } = new Function(src + ';return {WESEN,WESEN_ANZAHL,ATTACKEN,lernliste,schwaechen,typWirkung,TYP_STARK,entwicklungsAttacke,neueKreatur};')();
+const src = ['00_inhalte', '01_gfx', '03_daten_wesen', '04_daten_kampf', '04b_kueken', '04c_parkarten', '04d_meerwesen', '04e_typen'].map(f => fs.readFileSync(path.join(root, 'js', f + '.js'), 'utf8')).join('\n');
+const { WESEN, WESEN_ANZAHL, ATTACKEN, lernliste, nachAnlage, schwaechen, typWirkung, TYP_STARK, entwicklungsAttacke, neueKreatur } = new Function(src + ';return {WESEN,WESEN_ANZAHL,ATTACKEN,lernliste,nachAnlage,schwaechen,typWirkung,TYP_STARK,entwicklungsAttacke,neueKreatur};')();
 let fehler = 0, laengen = {}, ohneAntwort = [], benutzt = new Set(), ohneEntw = 0;
 for (let nr = 1; nr <= WESEN_ANZAHL; nr++) {
-  const w = WESEN[nr], L = lernliste(w), schwach = schwaechen(w), ids = L.map(e => e[1]);
+  const w = nachAnlage(WESEN[nr]), L = lernliste(w), schwach = schwaechen(w), ids = L.map(e => e[1]);
   laengen[L.length] = (laengen[L.length] || 0) + 1; ids.forEach(i => benutzt.add(i));
   if (L.length < 10 || L.length > 15) { fehler++; console.log('FEHLER ' + w.name + ': ' + L.length + ' Attacken'); }
   const eigen = ids.filter(i => ATTACKEN[i].typ === w.t1 || ATTACKEN[i].typ === w.t2).length; if (eigen * 2 < L.length) { fehler++; console.log('FEHLER ' + w.name + ': nur ' + eigen + ' von ' + L.length + ' aus eigenen Typen'); }
