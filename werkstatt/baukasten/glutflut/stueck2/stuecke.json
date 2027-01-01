@@ -1,0 +1,245 @@
+{
+ "arten": {
+  "d": {
+   "vor": "Paint this rough sketch as one beautiful, highly detailed hand painted pixel art game object: crisp dark outline, few big clear shapes, rich texture, plastic soft shading, seen from slightly above. Same shape, same view, same direction, same proportions. It shows ",
+   "nach": ". Plain flat solid bright magenta background, no ground, no shadow, no text, no letters, no face."
+  },
+  "f": {
+   "vor": "Paint a beautiful, highly detailed hand painted pixel art texture for a game, seen straight from above, flat, evenly filling the whole picture, same look everywhere, no border, no frame, no objects, no light beam. It shows ",
+   "nach": ". No text, no letters, no animals."
+  }
+ },
+ "stuecke": {
+  "spiegel": {
+   "art": "d",
+   "vorlage": [
+    "spiegel"
+   ],
+   "malen": [
+    768,
+    960
+   ],
+   "text": "a tall standing mirror in a thick ornate golden bronze frame, leaning diagonally from the upper left to the lower right, smooth bright sky blue glass with one white shine, standing on a low round sandstone foot with a bronze turning ring"
+  },
+  "spiegelfest": {
+   "art": "d",
+   "vorlage": [
+    "spiegelfest"
+   ],
+   "malen": [
+    768,
+    960
+   ],
+   "text": "a tall standing mirror in a thick plain grey stone frame, leaning diagonally from the upper left to the lower right, smooth bright sky blue glass with one white shine, walled firmly into a square grey stone block as its foot"
+  },
+  "auge_zu": {
+   "art": "d",
+   "vorlage": [
+    "auge_zu"
+   ],
+   "malen": [
+    768,
+    960
+   ],
+   "text": "a big round sandstone disc standing upright on a low round sandstone foot, in the middle one big closed stone eyelid like a shut shell, two smooth halves meeting in one dark horizontal slit, dull, asleep"
+  },
+  "auge_auf": {
+   "art": "d",
+   "vorlage": [
+    "auge_auf"
+   ],
+   "malen": [
+    768,
+    960
+   ],
+   "text": "a big round sandstone disc standing upright on a low round sandstone foot, in the middle one big round glowing amber crystal lens like a small sun, shining golden light, bronze ring around it"
+  },
+  "lampe_rechts": {
+   "art": "d",
+   "vorlage": [
+    "lampe_rechts"
+   ],
+   "malen": [
+    768,
+    960
+   ],
+   "text": "an old round polished golden brass lamp like a small searchlight on a low round sandstone foot, seen from the side, its wide open round glass front points to the right and glows bright white yellow, round brass back on the left"
+  },
+  "lampe_unten": {
+   "art": "d",
+   "vorlage": [
+    "lampe_unten"
+   ],
+   "malen": [
+    768,
+    960
+   ],
+   "text": "an old round polished golden brass lamp like a small searchlight on a low round sandstone foot, seen from the front, its big round glass front looks straight at the viewer and glows bright white yellow, thick brass rim with a few rivets"
+  },
+  "lampe_oben": {
+   "art": "d",
+   "vorlage": [
+    "lampe_oben"
+   ],
+   "malen": [
+    768,
+    960
+   ],
+   "text": "an old round polished golden brass lamp like a small searchlight on a low round sandstone foot, seen from behind, only the closed round golden brass back is visible, one big smooth brass dome with a small round knob in the middle and a few rivets, a thin bright glow along the upper edge, no glass"
+  },
+  "fenster": {
+   "art": "d",
+   "vorlage": [
+    "fenster"
+   ],
+   "malen": [
+    768,
+    960
+   ],
+   "text": "a low wide opening in a golden sandstone wall in front view, a thick pale sandstone frame on all four sides filling the whole picture, in the opening exactly four upright round golden brass bars, dark brown shadow behind them"
+  },
+  "tor": {
+   "art": "d",
+   "vorlage": [
+    "tor"
+   ],
+   "malen": [
+    640,
+    960
+   ],
+   "text": "a closed temple gate, one solid upright slab of pale golden sandstone as wide as the picture, a darker ledge on top, straight simple carved grooves, in the middle a big round pale ivory stone disc without any sign"
+  },
+  "tor_offen": {
+   "art": "d",
+   "vorlage": [
+    "tor_offen"
+   ],
+   "malen": [
+    768,
+    384
+   ],
+   "text": "the top edge of a pale golden sandstone slab sunk into the floor: one flat long low stone bar lying in a narrow dark slot"
+  },
+  "gf_prisma": {
+   "art": "d",
+   "vorlage": [
+    "gf_prisma"
+   ],
+   "malen": [
+    768,
+    768
+   ],
+   "text": "one thick triangular glass prism, clear pale glass with few big facets and white edges, and a short bright rainbow fan of light coming out of its right side"
+  },
+  "gf_knopf": {
+   "art": "d",
+   "vorlage": [
+    "gf_knopf"
+   ],
+   "malen": [
+    768,
+    768
+   ],
+   "text": "one big thick round coat button, tilted a little: the front face is shiny red with a raised rim and four round holes, the back half behind it is shiny blue and peeks out as a wide blue edge on the right and at the bottom"
+  },
+  "steinblock": {
+   "art": "d",
+   "vorlage": [
+    "steinblock"
+   ],
+   "malen": [
+    768,
+    768
+   ],
+   "text": "one square block of blue grey stone seen straight from above, filling the picture, light bevelled upper edge, dark lower edge, smooth empty top"
+  },
+  "schluessel": {
+   "art": "d",
+   "vorlage": [
+    "schluessel"
+   ],
+   "malen": [
+    768,
+    768
+   ],
+   "text": "one big old golden key lying diagonally, round ring at the upper left, thick shaft, two big teeth at the lower right"
+  },
+  "falltuer": {
+   "art": "d",
+   "vorlage": [
+    "falltuer"
+   ],
+   "malen": [
+    768,
+    768
+   ],
+   "text": "a square trap door in the floor seen straight from above, filling the picture, thick dark wooden frame, both wooden flaps hanging open, in the middle a deep black square hole with the top of a wooden slide going down"
+  },
+  "labtor_zu": {
+   "art": "d",
+   "vorlage": [
+    "labtor_zu"
+   ],
+   "malen": [
+    768,
+    768
+   ],
+   "text": "a closed heavy arched door of dark brown wood with iron bands in a thick golden stone frame, one big keyhole in the middle"
+  },
+  "labtor_auf": {
+   "art": "d",
+   "vorlage": [
+    "labtor_auf"
+   ],
+   "malen": [
+    768,
+    768
+   ],
+   "text": "an open arched gateway in a thick golden stone frame, the doorway is filled with warm bright pale yellow light"
+  },
+  "labboden": {
+   "art": "f",
+   "vorlage": [
+    "labboden"
+   ],
+   "malen": [
+    768,
+    768
+   ],
+   "text": "a cellar floor of worn square grey brown stone slabs with narrow dark joints and fine cracks"
+  },
+  "labdach": {
+   "art": "f",
+   "vorlage": [
+    "labdach"
+   ],
+   "malen": [
+    768,
+    768
+   ],
+   "text": "the top of a thick old wall of dark blue violet stone bricks, calm and dark"
+  },
+  "labwand": {
+   "art": "f",
+   "vorlage": [
+    "labwand"
+   ],
+   "malen": [
+    768,
+    768
+   ],
+   "text": "the front of an old wall of big violet grey stone blocks with dark joints"
+  },
+  "spurboden": {
+   "art": "f",
+   "vorlage": [
+    "spurboden"
+   ],
+   "malen": [
+    1392,
+    816
+   ],
+   "text": "a very dark, very calm midnight blue floor made of a regular grid of small square slate tiles with thin darker joints, every tile almost the same dark blue, low contrast"
+  }
+ }
+}

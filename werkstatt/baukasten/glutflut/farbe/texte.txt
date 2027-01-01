@@ -1,0 +1,3 @@
+gf_farbe1=a temple room of two halves with several small chambers one above the other, a thick flower wall between them, two round pale columns, one pale light stone slab at the bottom as the way out
+gf_farbe2=a temple room with a wide middle hall and small side chambers, two round pale columns, one pale light stone slab at the bottom as the way out
+gf_farbe3=a temple room with wide halls one above the other joined by narrow gaps, two round pale columns, one pale light stone slab at the bottom as the way out

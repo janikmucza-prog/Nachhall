@@ -1,0 +1,112 @@
+{
+ "arten": {
+  "karte": {
+   "vor": "Repaint this top-down video game room map as a beautiful, highly detailed hand painted pixel art scene: crisp thin dark outlines, rich colours, clear contrast, rich visible textures of old warm sandstone, plastic soft shading, soft shadows at the foot of the walls. A bright ancient temple of light high in the mountains seen from above: the floor is worn square pale cream sandstone slabs, every single slab clearly visible, with fine cracks, the thick walls have golden sandstone fronts with a pale ledge and dark warm brown brick tops, clearly darker than the light floor. The row of stone blocks at the very top of the picture is a plain bare golden sandstone wall. The whole floor is completely bare, flat, clean and evenly light: no plants, no grass, no shadows, no objects on it. It shows \n",
+   "nach": " Same camera, same size, same colours of the ground, the exact position of every path, lake, house, tree, rock and object unchanged, same kind of object at the same place. Paths stay free and clearly readable. No text, no letters, no people, no animals, no new objects."
+  }
+ },
+ "stuecke": {
+  "gf_licht1": {
+   "art": "karte",
+   "vorlage": [
+    "gf_licht1"
+   ],
+   "malen": [
+    1024,
+    832
+   ],
+   "text": "a temple room of two halves with a thick dark brown wall between them, two round sandstone columns, one pale light stone slab at the bottom as the way out"
+  },
+  "gf_licht2": {
+   "art": "karte",
+   "vorlage": [
+    "gf_licht2"
+   ],
+   "malen": [
+    960,
+    1024
+   ],
+   "text": "a tall temple room with several chambers, three round sandstone columns, one pale light stone slab at the bottom as the way out"
+  },
+  "gf_licht3": {
+   "art": "karte",
+   "vorlage": [
+    "gf_licht3"
+   ],
+   "malen": [
+    960,
+    1024
+   ],
+   "text": "a tall temple room with a middle hall and side chambers, two round sandstone columns, one pale light stone slab at the bottom as the way out"
+  },
+  "gf_licht4": {
+   "art": "karte",
+   "vorlage": [
+    "gf_licht4"
+   ],
+   "malen": [
+    960,
+    1024
+   ],
+   "text": "a tall temple room of two long halves with a thick dark brown wall between them, two round sandstone columns, one pale light stone slab at the bottom as the way out"
+  }
+ },
+ "karten": {
+  "gf_licht1": {
+   "mass": [
+    608,
+    480
+   ],
+   "teile": [
+    [
+     0,
+     0,
+     608,
+     480
+    ]
+   ]
+  },
+  "gf_licht2": {
+   "mass": [
+    608,
+    640
+   ],
+   "teile": [
+    [
+     0,
+     0,
+     608,
+     640
+    ]
+   ]
+  },
+  "gf_licht3": {
+   "mass": [
+    608,
+    640
+   ],
+   "teile": [
+    [
+     0,
+     0,
+     608,
+     640
+    ]
+   ]
+  },
+  "gf_licht4": {
+   "mass": [
+    608,
+    640
+   ],
+   "teile": [
+    [
+     0,
+     0,
+     608,
+     640
+    ]
+   ]
+  }
+ }
+}

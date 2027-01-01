@@ -1,0 +1,4 @@
+gf_licht1=a temple room of two halves with a thick dark brown wall between them, two round sandstone columns, one pale light stone slab at the bottom as the way out
+gf_licht2=a tall temple room with several chambers, three round sandstone columns, one pale light stone slab at the bottom as the way out
+gf_licht3=a tall temple room with a middle hall and side chambers, two round sandstone columns, one pale light stone slab at the bottom as the way out
+gf_licht4=a tall temple room of two long halves with a thick dark brown wall between them, two round sandstone columns, one pale light stone slab at the bottom as the way out

@@ -73,3 +73,16 @@ Ordner `glutflut/`, Auftrag und Maße: `docs/glutflut.md` im Hauptbau. Vom Besit
 - **Höhen:** Steine etwa 15 Punkte über die Unterkante des Felds setzen, sonst verdeckt ein Tor im Feld darunter sie. Feuer von oben nach unten zeichnen, die Spitzen ragen 8 Punkte ins Feld darüber. Nebeneinander liegende Feuer mit verschobenem Bild (`(x+y)%4`) laufen lassen.
 - **Einfärben:** nur die hellen Punkte (Helligkeit über 165) malnehmen, dann bleiben Rahmen und Wurzeln, wie sie sind. So macht es `probe.py`, das einen Raum zum Anschauen zusammensetzt.
 - **Neu malen:** `leer.py` (Vorlagen aus dem Plan), `vorbereiten.py` und `fertig.py` aus `asche/` mit `ORT=<Pfad>/glutflut`, danach `raum.py`. Einzelstücke: `skizze.py`, malen, `ding.py`.
+
+## Glut und Flut (Lichttempel, Farbentempel) und kleine Spiele
+
+Gleicher Ordner `glutflut/`, nach der Wunschliste des Hauptbaus. **Vom Besitzer noch nicht für das Spiel freigegeben.**
+
+- **Räume** `bilder/gf_licht1` bis `gf_licht4` und `gf_farbe1` bis `gf_farbe3`, Plan mal 32 Punkte. Im Bild sind nur Boden, Mauern, Säulen und Türschwelle. Das Dunkel (`#`) ist normaler heller Boden, das Spiel legt es darüber. Augen in der Außenmauer und Fenster liegen auf Mauer.
+- **Säulen sind hier kurze Stümpfe**, die genau in ihr eigenes Feld passen. Sonst lägen Feuer, Wasser und Platten vom Feld darüber auf der Säule.
+- **Lichttempel** in `ding/`: `lampe_rechts/links/oben/unten`, `spiegel_a/b` (goldener Rahmen, drehbar), `spiegelfest_a/b` (grauer Stein, fest), `auge_zu/auf` je 32 x 40, `fenster` 32 x 48.
+- **Zusätzlich, nicht bestellt:** `tor_stein` und `tor_stein_offen`, 32 x 48, das Tor ohne Wurzeln für Licht- und Farbentempel. Gleiche Lage und gleiches Einfärben wie `tor` und `tor_offen`. Ohne Umbau geht das alte Tor weiter.
+- **Andenken** in `ding/`: `gf_prisma` (Streuglas), `gf_knopf` (Wendeknopf), je 32 x 32 wie die anderen Gegenstände.
+- **Kleine Spiele** in `spiele/`: `spurboden` 464 x 272 (ganze Fläche für die Leuchtspur, jede Platte liegt genau auf ihrem 16er Feld), `steinblock` 16 x 16 (dazu `steinblock_gross` 32 x 32). Labyrinth je 32 x 32: `labboden` und `labdach` (Wand von oben, beide kacheln in alle Richtungen), `labwand` (Wandfront, kachelt waagerecht), `labtor_zu`, `labtor_auf`, `schluessel`, `falltuer`.
+- **Anschauen:** `probe.py gf_licht1 ziel.png`. **Nachmessen:** `lage.py licht gf_licht1 fertig` sagt, um wie viele Punkte das Bild gegen den Plan verschoben ist (alle sieben im Mittel höchstens 2).
+- **Neu malen:** `leer2.py`, dann `asche/vorbereiten.py` und `asche/fertig.py` mit `ORT=<Pfad>/glutflut/licht` oder `farbe`, danach einmal `stumpf.py`. Einzelstücke: `skizze2.py`, malen, `ding2.py`.

@@ -1,0 +1,87 @@
+{
+ "arten": {
+  "karte": {
+   "vor": "Repaint this top-down video game room map as a beautiful, highly detailed hand painted pixel art scene: crisp thin dark outlines, rich colours, clear contrast, plastic soft shading, soft shadows at the foot of the walls. A bright ancient temple in a flower field seen from above: the floor is worn square tiles of very pale, almost white limestone, every single tile clearly visible, with fine cracks. The low walls between the rooms are warm terracotta red brown brick with a pale ledge and one thin painted stripe, clearly darker than the white floor. Dark green hedges with small red poppies and small blue cornflowers stand exactly where the green areas are and nowhere else. The brick row at the very top of the picture is a plain bare brick wall. The whole floor is completely bare, flat, clean and evenly light: no plants, no leaves, no objects on it. It shows \n",
+   "nach": " Same camera, same size, same colours of the ground, the exact position of every path, lake, house, tree, rock and object unchanged, same kind of object at the same place. Paths stay free and clearly readable. No text, no letters, no people, no animals, no new objects."
+  }
+ },
+ "stuecke": {
+  "gf_farbe1": {
+   "art": "karte",
+   "vorlage": [
+    "gf_farbe1"
+   ],
+   "malen": [
+    1024,
+    768
+   ],
+   "text": "a temple room of two halves with several small chambers one above the other, a thick flower wall between them, two round pale columns, one pale light stone slab at the bottom as the way out"
+  },
+  "gf_farbe2": {
+   "art": "karte",
+   "vorlage": [
+    "gf_farbe2"
+   ],
+   "malen": [
+    1024,
+    768
+   ],
+   "text": "a temple room with a wide middle hall and small side chambers, two round pale columns, one pale light stone slab at the bottom as the way out"
+  },
+  "gf_farbe3": {
+   "art": "karte",
+   "vorlage": [
+    "gf_farbe3"
+   ],
+   "malen": [
+    1024,
+    960
+   ],
+   "text": "a temple room with wide halls one above the other joined by narrow gaps, two round pale columns, one pale light stone slab at the bottom as the way out"
+  }
+ },
+ "karten": {
+  "gf_farbe1": {
+   "mass": [
+    608,
+    448
+   ],
+   "teile": [
+    [
+     0,
+     0,
+     608,
+     448
+    ]
+   ]
+  },
+  "gf_farbe2": {
+   "mass": [
+    608,
+    448
+   ],
+   "teile": [
+    [
+     0,
+     0,
+     608,
+     448
+    ]
+   ]
+  },
+  "gf_farbe3": {
+   "mass": [
+    608,
+    576
+   ],
+   "teile": [
+    [
+     0,
+     0,
+     608,
+     576
+    ]
+   ]
+  }
+ }
+}
