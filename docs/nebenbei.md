@@ -489,7 +489,7 @@ Fett: läuft nirgends sonst wild herum. In Schonung, Stillsee und Mooshang komme
 | Glutgarten | **Kratergroll** | 42 | immer, sehr selten, nur am Lockstein | Dunbeere | nichts |
 | Glutgarten | **Öfchen** | 40 bis 42 | immer, nur hier | Lumbeere | Glimbeere, Wolbeere |
 
-Die neun neuen Arten (Nr. 391 bis 399) stehen in `js/04c_parkarten.js`, ihre handgemalten Bilder und Gangarten in `js/06e_park_bild.js`. `maleGang` nimmt bei ihnen `o.tut`: `true` erzwingt die Eigenart im Stehen, `false` verhindert sie.
+Die neun neuen Arten (Nr. 391 bis 399) stehen in `js/04c_parkarten.js`, ihre handgemalten Bilder und Gangarten in `js/06e_park_bild.js`. `maleGang` nimmt bei ihnen `o.tut`: `true` erzwingt die Eigenart im Stehen, `false` verhindert sie. Seit alle neun in `js/02e_gemalt.js` gemalt sind, gelten diese Zeichnungen nur noch als Ersatz. Die gemalten laufen wie alle anderen, nur Räkel treibt und Stapfel geht rückwärts.
 
 ### Eine Zone bauen
 Die Schnittstelle steht am Kopf von `js/08p_begegnung.js`: `schonung.zone(kennung, { herein, takt, schritt, laut, unter, ueber, grundrate, fund, neu, urWort, bank, spur, kniff })` und `await schonung.begegne({ ... })`. Karten und Arten meldet `parkKarten(karten, arten)` an (`js/05k_schonung.js`), dort steht auch `wiese`. Eine weitere Art ist eine Zeile mehr in der Liste der Karte, dazu die Zahl in `SG` (dort sind es neun je Zone und die neue). Böden, auf denen keine Blüten schimmern sollen (Sand, Schnee, Stein, Asche), bekommen `kahl: true`. Kennt das Spiel den Namen noch nicht, wartet sie in `parkKarten.fehlt`: Wartbuch, Zähler und Gewichte rechnen mit der Länge.

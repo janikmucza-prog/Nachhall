@@ -17,6 +17,7 @@ from stufenbogen import ROOT, packe, sauber, GUETE
 
 KARTEN = 'sg_platz schonung stillwasser mooshang pk_heide pk_schnee pk_kristall pk_lagune pk_wueste pk_vulkan'.split()
 LAENDERTORE = ['pk_heide', 'pk_schnee', 'pk_kristall', 'pk_lagune', 'pk_wueste', 'pk_vulkan']
+MITTE = {'pk_kristall': (40, 26, 14), 'pk_lagune': (80, 27, 19), 'pk_wueste': (140, 25, 20), 'pk_vulkan': (200, 19, 20), 'pk_schnee': (240, 17, 18), 'pk_heide': (280, 16, 16)}      # Blatt, Sockel (KARTEN.sg_platz.sockel)
 DINGE = {'sg_platz': KARTEN[1:], 'stillwasser': ['ansitz', 'kahn'], 'mooshang': ['hoehle', 'hoehle2', 'ohr']}      # Einzelstücke: js/08t_land_park.js holt sie aus dem Vorrat
 OHNE_LICHT = {'pk_kristall'}                                                                                      # im Glimmgang gibt es keine Nacht
 LAMPE_FEST = {'mooshang': (16, 0, 5, 4), 'pk_schnee': (15, -12, 5, 7)}      # matte Laternen: wo im Feld das Glas sitzt (Mitte x, y, halbe Breite, halbe Höhe)
@@ -90,6 +91,9 @@ def torflaechen(zu, auf, tore):
     Y, X = np.mgrid[:H, :W]; L = [(t[0] * 32 + 16, t[1] * 32 + 16) for n in LAENDERTORE for t in tore if t[2] == n]; fern = np.stack([np.hypot(X - x, Y - y) for x, y in L]); nah = fern.argmin(0); aus = {}
     korn, schnee = (LAENDERTORE.index(n) for n in ('pk_heide', 'pk_schnee')); beide = (nah == korn) | (nah == schnee); nah[beide] = np.where(Y < np.where(X < 160, 402, 450), korn, schnee)[beide]      # hier verläuft die gemalte Grenze, nicht auf halbem Weg
     for i, n in enumerate(LAENDERTORE): aus[n] = np.clip(nd.gaussian_filter((d & (nah == i) & (fern[i] < 430)).astype(float), 7, mode='nearest'), 0, 1)
+    # In der Platzmitte hat jedes Land ein Blütenblatt (Winkel im Uhrzeigersinn ab oben) und einen Sockel. Die liegen weit weg vom Tor und gehen mit ihm auf
+    weit = np.hypot(X - 719, Y - 558); winkel = np.degrees(np.arctan2(X - 719, 558 - Y)) % 360
+    for n, (w, sx, sy) in MITTE.items(): aus[n] = np.maximum(aus[n], ((weit > 10) & (weit < 64) & (np.abs(winkel - w) < 20)) | (np.hypot(X - sx * 32 - 16, Y - sy * 32 - 10) < 24))
     return aus
 
 
