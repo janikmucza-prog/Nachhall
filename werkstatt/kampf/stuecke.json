@@ -1,0 +1,22 @@
+{
+ "arten": {
+  "hoch": {
+   "vor": "Battle background scene for a creature role playing game, detailed hand made pixel art with crisp square pixels and rich soft shading, wide landscape view, bright saturated colors. High camera looking down into the scene, very high horizon line. ",
+   "nach": " The clearing is very wide and broad, its floor reaches almost to the left and right edge of the picture and far back. One continuous calm floor seen from above, evenly lit, completely empty, no objects on it. The scenery stands far back in a row behind the clearing in the upper third, only a narrow strip of leaves frames the far left and right edge. Soft and paler toward the distance. Friendly, lush, adventurous mood. No creatures, no people, no buildings, no text, no frame."
+  }
+ },
+ "stuecke": {
+  "dschungel": {
+   "art": "hoch",
+   "malen": [
+    960,
+    720
+   ],
+   "ziel": [
+    480,
+    232
+   ],
+   "text": "Clearing in a dense tropical jungle in warm morning light: giant trees with buttress roots and hanging lianas, broad palm fronds and banana leaves, ferns, a few big pink and orange hibiscus flowers, golden green sunbeams falling through the canopy. The floor is soft short green moss and grass."
+  }
+ }
+}
