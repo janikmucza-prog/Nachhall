@@ -444,7 +444,8 @@
   };
 
   // ---------- Malen ----------
-  const NEU = { Pfiffel: PFIFFEL, Räkel: RAEKEL, Hügling: HUEGLING, Ährwin: AEHRWIN, Stapfel: STAPFEL, Dimmel: DIMMEL, Rüschel: RUESCHEL, Lugaus: LUGAUS, Öfchen: OEFCHEN };
+  // Wer in js/02e_gemalt.js ein gemaltes Bild hat, bekommt es. Diese Zeichnungen gelten nur noch, wo eines fehlt
+  const NEU = { Pfiffel: PFIFFEL, Räkel: RAEKEL, Hügling: HUEGLING, Ährwin: AEHRWIN, Stapfel: STAPFEL, Dimmel: DIMMEL, Rüschel: RUESCHEL, Lugaus: LUGAUS, Öfchen: OEFCHEN }; for (const n in window.GEMALTE_BILDER) delete NEU[n];
   // L: 0 steht, 1 bis 3 wie oben, 4 der Zwischenschritt, 5 seine Eigenart
   const malPark = (c, o, L) => {
     const Z = NEU[c.name]; if (!Z) return null; const n = o.mini ? 48 : o.gross ? 192 : 128, hinten = o.view === 'back', g = o.mini ? Z.klein : hinten && o.gross ? Z.gr || Math.min(1, Z.g * 1.12) : Z.g, s = new Stift(n * 6, g); s.nach = [];
@@ -457,7 +458,7 @@
   // ---------- Gang ----------
   if (typeof fundorte !== 'undefined') {               // die Vorschau in tools/ lädt nur die Bilder
   // Sechs Bilder nebeneinander: steht, linker Fuß, rechter Fuß, in der Luft, Zwischenschritt, seine Eigenart. gangBild und maleGang kommen aus 06d_begleiter.js
-  const GANG_P = {}, IST = (nr) => !!WESEN[nr].park;
+  const GANG_P = {}, IST = (nr) => !!NEU[WESEN[nr].name];
   { const alt = gangBild; gangBild = function (nr, sicht, glanz, zu) {
     if (!IST(nr)) return alt(nr, sicht, glanz, zu); const key = nr + sicht + (glanz ? 'g' : '') + (zu ? 'z' : ''); if (GANG_P[key]) return GANG_P[key];
     const c = leinwand(48 * 6, 48), g = c.getContext('2d'); let r = null; for (let n = 0; n < 6; n++) { const b = n ? malPark(WESEN[nr], { view: sicht === 'r' ? 'back' : 'front', shiny: glanz, mini: true, zu }, n) : wesenBild(nr, sicht, glanz, true, zu); if (!n) r = bildRand(b); g.drawImage(b, n * 48, 0); }
@@ -478,6 +479,17 @@
     X.save(); X.fillStyle = 'rgba(16,24,20,0.28)'; X.beginPath(); const k = 1 - Math.min(0.45, hoch / 22); X.ellipse(mx, fy, Math.min(17, (G.r.x1 - G.r.x0) * 0.42) * k, 4.4 * k, 0, 0, 7); X.fill();
     X.translate(mx, fy - Math.round(hoch)); if (dreh) X.rotate(dreh); X.scale(spiegel ? -sx : sx, sy); X.drawImage(G.b, n * G.w, 0, G.w, G.h, -(G.r.x0 + G.r.x1 + 1) / 2, -(G.r.y1 + 1), G.w, G.h); X.restore();
   }; }
+  // Gemalt laufen die neun wie alle anderen (06d_begleiter.js). Zwei behalten ihren Gang, weil die Chronik ihn beschreibt
+  const GEMALTER_GANG = {
+    Räkel(X, mx, fy, o, alt) {                       // treibt: Die Pfütze ist im Bild, sie bleibt unten liegen und wiegt sich
+      if (o.ruhe > 1500 && !o.geht) return alt(X, mx, fy, o);
+      const u = bildNr + o.nr * 97, G = gangBild(o.nr, o.dir === 1 ? 'r' : 'f', o.glanz, u % 210 < 7), w = o.geht ? (o.weg || 0) / 14 : u / (o.froh ? 10 : 38), q = S(w);
+      X.save(); X.translate(mx + (o.geht ? q * 1.5 : 0), fy); X.transform(1, 0, q * (o.geht || o.froh ? 0.07 : 0.035), 1, 0, 0); X.scale((o.dir === 3 ? -1 : 1) * (1 + S(w * 2) * 0.02), 1 - S(w * 2) * 0.02);
+      X.drawImage(G.b, 0, 0, G.w, G.h, -(G.r.x0 + G.r.x1 + 1) / 2, -(G.r.y1 + 1), G.w, G.h); X.restore();
+    },
+    Stapfel(X, mx, fy, o, alt) { alt(X, mx, fy, o.geht && o.dir > 1 ? Object.assign({}, o, { dir: 5 - o.dir }) : o); },      // geht rückwärts, damit es sieht, wo es herkommt
+  };
+  { const alt = maleGang; maleGang = function (X, mx, fy, o) { const g = !IST(o.nr) && GEMALTER_GANG[WESEN[o.nr].name]; return g ? g(X, mx, fy, o, alt) : alt(X, mx, fy, o); }; }
   // Chronik: Diese neun gibt es nur im Park
   { const alt = fundorte; fundorte = function (name) { const nr = WESEN_NAME[name]; if (!nr || !WESEN[nr].park) return alt(name); const L = []; for (const id in KARTEN) if (KARTEN[id].wesen && KARTEN[id].wesen.arten.some(a => a[0] === name)) L.push('Park, ' + KARTEN[id].titel); return L.length ? L : ['Park']; }; }
   }

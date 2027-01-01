@@ -270,7 +270,8 @@
     },
   };
 
-  const NEU = { Schmus: SCHMUS, Fussel: FUSSEL, Huhu: HUHU, Knubbel: KNUBBEL };
+  // Wer in js/02e_gemalt.js ein gemaltes Bild hat, bekommt es. Diese Zeichnungen gelten nur noch, wo eines fehlt
+  const NEU = { Schmus: SCHMUS, Fussel: FUSSEL, Huhu: HUHU, Knubbel: KNUBBEL }; for (const n in window.GEMALTE_BILDER) delete NEU[n];
   const malKueken = (c, o, L) => {
     const Z = NEU[c.name]; if (!Z) return null; const n = o.mini ? 48 : o.gross ? 192 : 128, hinten = o.view === 'back', g = o.mini ? Z.klein * 1.18 : hinten && o.gross ? Z.g * 1.12 : Z.g, s = new Stift(n * 6, g); s.nach = [];
     s.lw = 128 / n * (o.mini ? 0.72 : 0.95) / s.g; const alt = o.shiny ? GLANZ.map(([f, neu]) => { const a = f.slice(); neu.forEach((t, i) => { f[i] = t; }); return a; }) : null;
