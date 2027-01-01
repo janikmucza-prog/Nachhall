@@ -1,0 +1,4 @@
+gf_wurzel1=a temple room of two halves with a thick dark wall between them, big warm brown tree roots with lush green leaves and ferns on the walls, two round stone columns, one pale light stone slab at the bottom as the way out
+gf_wurzel2=a tall temple room with several chambers, big old grey violet tree roots with teal coloured moss and small pale blue mushrooms on the walls, round stone columns, one pale light stone slab at the bottom as the way out
+gf_wurzel3=a temple room with several chambers, big reddish brown tree roots with ochre and red autumn leaves on the walls, one round stone column, one pale light stone slab at the bottom as the way out
+gf_wurzel4=a temple room with several chambers, big golden ochre tree roots with yellow moss and dry golden leaves on the walls, round stone columns, one pale light stone slab at the bottom as the way out

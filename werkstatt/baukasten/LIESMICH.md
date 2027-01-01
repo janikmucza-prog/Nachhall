@@ -57,10 +57,19 @@ Ordner `asche/bilder/`: alle 12 Karten neu gemalt, je Karte ein Bild in Original
 
 ## Park
 
-Ordner `park/bilder/`: alle 10 Karten neu gemalt, Name gleich Karte, Originalgröße, dazu `sg_platz_offen`. Noch nicht vom Besitzer abgenommen, noch nicht im Spiel.
+Ordner `park/bilder/`: alle 10 Karten neu gemalt, Name gleich Karte, Originalgröße, dazu `sg_platz_offen`. Vom Besitzer abgenommen, dem Hauptbau übergeben.
 
 - **Wartplatz:** `sg_platz` = die sechs Ländertore zu (mit Seil und Zettel), `sg_platz_offen` = alle offen (Wimpel, Farben und Bäume des Landes). Wo sich im Spiel nichts ändert, sind beide Bilder Punkt für Punkt fast gleich. Je offenem Tor einen weichen Kreis um `TOR[id]` aus dem offenen Bild einblenden, zwischen zwei nahen Toren gilt das nähere (wie in `platzBoden`).
 - **Einzelstücke** in `park/ding/`, Bildgröße wie im Spiel: neun Fundstücke für die Sockel (Name gleich Zone, ersetzt `stueckBild`), `hoehle` und `hoehle2` (`sgHoehle` v 0 und 1), `ohr` (`sgOhr`), `ansitz` (`sgAnsitz`), `kahn` (`sgKahn`). Diese Extras sind **nicht** in den Kartenbildern.
 - **Weiter live zeichnen:** Korn im Kornmeer (die vorhandenen Büschel passen gut auf den neuen Acker), Fährten im Schnee, Wasser, Schatten und Leuchten im Riff, Ringe im Sand, Gluten, Köder auf den Stellen, Figuren und Wesen.
 - **Neu malen:** Werkzeug aus `asche/` mit `ORT=<Pfad>/park` (`vorbereiten.py`, `fertig.py`), dann `park/platz.py LEER` für den Wartplatz und `park/ding.py` für die Einzelstücke. Der zweite Durchgang (`zwei.py`) war hier schlechter und wird nicht benutzt.
 
+## Glut und Flut (Wurzeltempel)
+
+Ordner `glutflut/`, Auftrag und Maße: `docs/glutflut.md` im Hauptbau. Noch nicht vom Besitzer abgenommen.
+
+- **Räume** `bilder/gf_wurzel1` bis `gf_wurzel4`, 608 breit, genau nach `plan.json` (Abschrift aus `js/05n_glutflut.js`). Säulen und Türschwelle sind im Bild, alles andere ist leerer Boden.
+- **Einzelstücke** `ding/`: alle Namen und Maße wie bestellt, dazu `rand_oben`, `rand_links`, `rand_unten`, `rand_rechts` (je 32 x 32, durchsichtig). Das ist der Steinrand der Becken: auf das Beckenfeld legen, wo kein gleiches Becken anschließt. Ausgenommen sind Stege, Mauern links und rechts sowie die Oberkante von Feuer. Ohne Rand liegen die Becken wie Teppiche auf dem Boden.
+- **Höhen:** Steine etwa 15 Punkte über die Unterkante des Felds setzen, sonst verdeckt ein Tor im Feld darunter sie. Feuer von oben nach unten zeichnen, die Spitzen ragen 8 Punkte ins Feld darüber. Nebeneinander liegende Feuer mit verschobenem Bild (`(x+y)%4`) laufen lassen.
+- **Einfärben:** nur die hellen Punkte (Helligkeit über 165) malnehmen, dann bleiben Rahmen und Wurzeln, wie sie sind. So macht es `probe.py`, das einen Raum zum Anschauen zusammensetzt.
+- **Neu malen:** `leer.py` (Vorlagen aus dem Plan), `vorbereiten.py` und `fertig.py` aus `asche/` mit `ORT=<Pfad>/glutflut`, danach `raum.py`. Einzelstücke: `skizze.py`, malen, `ding.py`.

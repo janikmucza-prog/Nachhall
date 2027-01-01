@@ -1,0 +1,203 @@
+{
+ "arten": {
+  "d": {
+   "vor": "Paint this rough sketch as one beautiful, highly detailed hand painted pixel art game object for an old jungle temple: crisp dark outline, few big clear shapes, rich texture, plastic soft shading, seen from slightly above. Same shape, same view, same proportions. It shows ",
+   "nach": ". Plain flat solid bright magenta background, no ground, no shadow, no text, no letters, no face."
+  },
+  "w": {
+   "vor": "Paint this as beautiful, highly detailed hand painted pixel art: crisp dark outline, plastic shading. Only fire, nothing else, no bowl, no stone, no building. It shows ",
+   "nach": ". Plain flat solid bright magenta background."
+  },
+  "f": {
+   "vor": "Paint a beautiful, highly detailed hand painted pixel art floor texture for a game, seen straight from above, evenly filling the whole picture, same look everywhere, no border, no frame, no objects, no light beam. It shows ",
+   "nach": ". No text, no letters, no animals."
+  }
+ },
+ "stuecke": {
+  "platte": {
+   "art": "d",
+   "vorlage": [
+    "platte"
+   ],
+   "malen": [
+    768,
+    640
+   ],
+   "text": "a low square pressure plate of pale ivory stone in a darker stone frame, smooth empty surface with one simple raised ring, a small gap all around"
+  },
+  "sandplatte": {
+   "art": "d",
+   "vorlage": [
+    "sandplatte"
+   ],
+   "malen": [
+    768,
+    640
+   ],
+   "text": "a low square pressure plate of pale ivory stone in a darker stone frame, with one big simple hourglass shape carved into its surface"
+  },
+  "tor": {
+   "art": "d",
+   "vorlage": [
+    "tor"
+   ],
+   "malen": [
+    640,
+    960
+   ],
+   "text": "a closed temple gate, one solid upright stone slab as wide as the picture with rounded top edge, covered by a lattice of thick brown roots crossing it, in the middle a big round pale ivory stone disc without any sign"
+  },
+  "tor_offen": {
+   "art": "d",
+   "vorlage": [
+    "tor_offen"
+   ],
+   "malen": [
+    768,
+    384
+   ],
+   "text": "the top edge of a stone slab sunk into the floor: one flat long low stone bar with two cut brown roots on it, lying in a narrow dark slot"
+  },
+  "steg": {
+   "art": "d",
+   "vorlage": [
+    "steg"
+   ],
+   "malen": [
+    768,
+    768
+   ],
+   "text": "a narrow straight foot bridge of flat pale old stone slabs running from the top edge to the bottom edge, with a darker stone side below it"
+  },
+  "hebel": {
+   "art": "d",
+   "vorlage": [
+    "hebel"
+   ],
+   "malen": [
+    768,
+    960
+   ],
+   "text": "a stone lever: a low round stone base with a slot, and one thick stone handle with a round pale knob leaning strongly to the left"
+  },
+  "stein_rot": {
+   "art": "d",
+   "vorlage": [
+    "stein_rot"
+   ],
+   "malen": [
+    704,
+    768
+   ],
+   "text": "one cut glowing ember red gemstone, a tall pointed oval with few big facets and one bright highlight"
+  },
+  "stein_blau": {
+   "art": "d",
+   "vorlage": [
+    "stein_blau"
+   ],
+   "malen": [
+    704,
+    768
+   ],
+   "text": "one cut clear sea blue gemstone, a tall pointed oval with few big facets and one bright highlight"
+  },
+  "ziel_glut": {
+   "art": "d",
+   "vorlage": [
+    "ziel_glut"
+   ],
+   "malen": [
+    768,
+    768
+   ],
+   "text": "a flat round stone disc in the floor seen from above, warm pale stone ring, in the middle one big simple orange flame inlay"
+  },
+  "ziel_flut": {
+   "art": "d",
+   "vorlage": [
+    "ziel_flut"
+   ],
+   "malen": [
+    768,
+    768
+   ],
+   "text": "a flat round stone disc in the floor seen from above, pale stone ring, in the middle one big simple bright blue sea wave with a curling crest and white foam tip, inlaid"
+  },
+  "laterne_glut": {
+   "art": "d",
+   "vorlage": [
+    "laterne_glut"
+   ],
+   "malen": [
+    640,
+    896
+   ],
+   "text": "a small old bronze hand lantern with a ring handle on top, glass full of bright orange fire light"
+  },
+  "laterne_flut": {
+   "art": "d",
+   "vorlage": [
+    "laterne_flut"
+   ],
+   "malen": [
+    640,
+    896
+   ],
+   "text": "a small old silver hand lantern with a ring handle on top, glass full of bright blue water light"
+  },
+  "eingang": {
+   "art": "d",
+   "vorlage": [
+    "eingang"
+   ],
+   "malen": [
+    896,
+    1024
+   ],
+   "text": "a small ancient stone portal in front view, overgrown by very thick brown tree roots that arch over it, dark passage with steps leading down, on the left and on the right pillar one empty iron lantern hook, moss and a few ferns at the foot"
+  },
+  "wasser": {
+   "art": "f",
+   "vorlage": [
+    "wasser"
+   ],
+   "malen": [
+    768,
+    768
+   ],
+   "text": "deep clear blue green water with soft light ripple lines"
+  },
+  "schlick": {
+   "art": "f",
+   "vorlage": [
+    "schlick"
+   ],
+   "malen": [
+    768,
+    768
+   ],
+   "text": "thick sticky swamp mud in dull olive green with round bubbles of different size"
+  },
+  "glut": {
+   "art": "f",
+   "vorlage": [
+    "glut"
+   ],
+   "malen": [
+    768,
+    768
+   ],
+   "text": "dark cracked coal and glowing orange embers"
+  },
+  "flammen": {
+   "art": "w",
+   "vorlage": [],
+   "malen": [
+    1024,
+    1024
+   ],
+   "text": "four separate campfire flames in a 2 by 2 grid with wide gaps, each one a lively curling flame of a different shape, orange outside and bright yellow inside, wide at the bottom"
+  }
+ }
+}
