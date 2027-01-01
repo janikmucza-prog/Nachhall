@@ -3,6 +3,10 @@
   "hoch": {
    "vor": "Battle background scene for a creature role playing game, detailed hand made pixel art with crisp square pixels and rich soft shading, wide landscape view, bright saturated colors. High camera looking down into the scene, very high horizon line. ",
    "nach": " The clearing is very wide and broad, its floor reaches almost to the left and right edge of the picture and far back. One continuous calm floor seen from above, evenly lit, completely empty, no objects on it. The scenery stands far back in a row behind the clearing in the upper third, only a narrow strip of leaves frames the far left and right edge. Soft and paler toward the distance. Friendly, lush, adventurous mood. No creatures, no people, no buildings, no text, no frame."
+  },
+  "innen": {
+   "vor": "Battle background scene for a creature role playing game, detailed hand made pixel art with crisp square pixels and rich soft shading, wide landscape view, bright saturated colors. High camera looking down into the scene, very high horizon line. ",
+   "nach": " The floor is very wide and broad, it reaches almost to the left and right edge of the picture and far back. One continuous calm floor seen from above, evenly lit, completely empty, no objects on it. The back wall stands far behind in the upper third, all furnishing stands along the walls, only a narrow strip frames the far left and right edge. Adventurous, slightly mysterious but friendly mood. No creatures, no people, no writing, no text, no frame."
   }
  },
  "stuecke": {
@@ -17,6 +21,198 @@
     232
    ],
    "text": "Clearing in a dense tropical jungle in warm morning light: giant trees with buttress roots and hanging lianas, broad palm fronds and banana leaves, ferns, a few big pink and orange hibiscus flowers, golden green sunbeams falling through the canopy. The floor is soft short green moss and grass."
+  },
+  "moor": {
+   "art": "hoch",
+   "malen": [
+    960,
+    720
+   ],
+   "ziel": [
+    480,
+    232
+   ],
+   "text": "Misty moor in the early morning: a row of dark still ponds with pale yellow reeds and crooked old willow trees with hanging leaves far back, thick veils of pale fog drifting between them, rounded mossy stones, pale blue green light, a few tiny warm will o the wisps. The floor is broad soft muted green moss with short sedge grass and a little mist over it."
+  },
+  "stufen": {
+   "art": "hoch",
+   "malen": [
+    960,
+    720
+   ],
+   "ziel": [
+    480,
+    232
+   ],
+   "text": "High autumn mountain terraces above the clouds: low warm sandstone walls in steps, orange and red maple trees, dark green firs, golden grass, white fluffy clouds between tall sandstone pillars in the distance, warm light. The floor is a broad meadow terrace of soft green golden grass."
+  },
+  "kueste": {
+   "art": "hoch",
+   "malen": [
+    960,
+    720
+   ],
+   "ziel": [
+    480,
+    232
+   ],
+   "text": "Sunny sea coast: turquoise sea with white surf and grey rock needles far back, palm trees, beach roses, tufts of dune grass and sea lavender at the edges, blue sky with small clouds. The floor is broad pale golden beach sand with fine ripples."
+  },
+  "heide": {
+   "art": "hoch",
+   "malen": [
+    960,
+    720
+   ],
+   "ziel": [
+    480,
+    232
+   ],
+   "text": "Golden farm heath in late summer: ripe wheat fields, straw sheaves and a round hay stack, red poppies and blue cornflowers at the edges, apple trees with red apples, soft rolling fields and a small windmill far away in the distance, blue sky with white clouds. The floor is a broad mown meadow of soft yellow green grass."
+  },
+  "frost": {
+   "art": "hoch",
+   "malen": [
+    960,
+    720
+   ],
+   "ziel": [
+    480,
+    232
+   ],
+   "text": "Snowy mountain pass: tall fir trees heavy with snow, frozen waterfall with icicles, red winter berries, snow covered rocks, pale blue jagged mountains far away, clear cold sunlight. The floor is broad smooth white snow with soft blue shadows."
+  },
+  "sand": {
+   "art": "hoch",
+   "malen": [
+    960,
+    720
+   ],
+   "ziel": [
+    480,
+    232
+   ],
+   "text": "Warm orange desert: tall wind shaped red sandstone arches and table mountains far back, a few date palms, dry blond grass tufts, agave plants, purple desert flowers at the edges, big golden dunes, light blue sky. The floor is broad smooth orange golden sand with fine wind ripples."
+  },
+  "asche": {
+   "art": "hoch",
+   "malen": [
+    960,
+    720
+   ],
+   "ziel": [
+    480,
+    232
+   ],
+   "text": "Volcanic ash land at dusk: a dark volcano with glowing lava streams far back in the middle, groups of black basalt columns, violet black obsidian shards and bare charred trees at the left and right edge, warm grey orange sky with smoke. The floor is broad smooth warm grey stone covered with soft pale ash and fine cracks. A few fresh green ferns at the lower edges. No lava on the floor."
+  },
+  "nordlicht": {
+   "art": "hoch",
+   "malen": [
+    960,
+    720
+   ],
+   "ziel": [
+    480,
+    232
+   ],
+   "text": "A magical place high in the night sky above the mountains: huge curtains of northern lights in turquoise, green, pink and violet, many stars, a row of dark blue snowy jagged mountain peaks in the distance. The floor is a broad flat plateau of pale snow and ice that reflects the northern lights in soft mint and lilac, with faint ripples and glitter. Clusters of blue ice crystals and frosty white ice flowers at the edges. Absolutely no trees, no green leaves."
+  },
+  "gletscher": {
+   "art": "innen",
+   "malen": [
+    960,
+    720
+   ],
+   "ziel": [
+    480,
+    232
+   ],
+   "text": "Inside a great glacier cave: smooth blue ice walls with a soft inner glow, long icicles from the ceiling, clusters of turquoise ice crystals along the walls, snow drifts in the corners. The floor is broad smooth pale blue ice with a thin layer of snow."
+  },
+  "tiefe_hoehle": {
+   "art": "innen",
+   "malen": [
+    960,
+    720
+   ],
+   "ziel": [
+    480,
+    232
+   ],
+   "text": "Enchanted underground cave: big stalactites and stone pillars, glowing violet and blue crystal clusters, large softly glowing mushrooms in coral orange and turquoise along the walls, small glow points in the dark. The floor is a broad cave floor of worn violet grey rock with clearly visible flat stone plates, fine cracks, little pebbles and patches of dark teal moss."
+  },
+  "tempel": {
+   "art": "innen",
+   "malen": [
+    960,
+    720
+   ],
+   "ziel": [
+    480,
+    232
+   ],
+   "text": "Inside an overgrown old jungle temple: mossy carved stone block walls with round stone pillars, hanging ivy and roots, ferns in the cracks, shafts of warm sunlight from above, two small burning bowls at the back wall. The floor is broad worn grey green stone slabs with a little moss."
+  },
+  "turm": {
+   "art": "innen",
+   "malen": [
+    960,
+    720
+   ],
+   "ziel": [
+    480,
+    232
+   ],
+   "text": "Inside an old round bell tower room: curved dark teal stone wall, small arched windows with pale light, large old bronze bells hanging high above from wooden beams, ivy, a few reeds in shallow puddles along the wall. The floor is broad worn grey teal stone slabs, slightly wet."
+  },
+  "rueckgrat": {
+   "art": "innen",
+   "malen": [
+    960,
+    720
+   ],
+   "ziel": [
+    480,
+    232
+   ],
+   "text": "Inside a friendly old temple built from giant dragon ribs: huge curved ivory rib arches with golden bands rise left and right like a vault, walls of warm golden scales, moss patches, small blue crystals, warm golden light. The floor is broad and flat with a faint pattern of sandy golden scales."
+  },
+  "traum": {
+   "art": "innen",
+   "malen": [
+    960,
+    720
+   ],
+   "ziel": [
+    480,
+    232
+   ],
+   "text": "Inside a surreal dream bedroom at night: violet wooden walls that open into a starry sky, little soft clouds floating, a crescent moon, hanging curtains, strings of stars, a giant patchwork blanket and pillows along the walls, doors standing alone. The floor is broad smooth violet wooden boards with a soft pink glow."
+  },
+  "wrack": {
+   "art": "innen",
+   "malen": [
+    960,
+    720
+   ],
+   "ziel": [
+    480,
+    232
+   ],
+   "text": "Inside the crew deck of an old sunken ship: curved dark brown wooden hull walls with ribs, round brass portholes with blue green light, hammocks, old barrels and ropes, hanging brass lamps with warm light, seaweed and barnacles at the beams. The floor is broad worn brown ship planks."
+  },
+  "muehle": {
+   "art": "innen",
+   "malen": [
+    960,
+    720
+   ],
+   "ziel": [
+    480,
+    232
+   ],
+   "text": "Inside an old wooden windmill: warm brown wooden walls and beams, huge red brown cog wheels, grain slides, full flour sacks and heaps of golden grain along the walls, ropes, dusty sunbeams from a small window. The floor is broad worn light brown wooden boards with a little flour dust."
   }
  }
 }
