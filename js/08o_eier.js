@@ -23,7 +23,7 @@ let eier = null;
   const alsNr = (v) => typeof v === 'number' ? v : /^\d+$/.test(v) ? +v : wesenNr(v);
   function unterste(nr) { const e = WESEN[nr].erste || nr, T = typeof KUEKEN !== 'undefined' && KUEKEN; if (T) for (const q in T) if (alsNr(q) === e) return alsNr(T[q]) || e; return e; }
   // Eine Vorstufe gehört zur Familie ihrer großen Geschwister, auch wenn sie in WESEN für sich steht
-  const familie = (nr) => { const T = typeof KUEKEN !== 'undefined' && KUEKEN; if (T) for (const q in T) if (alsNr(T[q]) === nr) return alsNr(q); return WESEN[nr].erste || nr; }, typen = (nr) => [WESEN[nr].t1, WESEN[nr].t2].filter(Boolean);
+  const familie = (nr) => { const T = typeof KUEKEN !== 'undefined' && KUEKEN; if (T) for (const q in T) if (alsNr(T[q]) === nr) return alsNr(q); return WESEN[nr].erste || nr; }, typen = (nr) => WESEN[nr].anlage || [WESEN[nr].t1];      // im Nest zählt die ganze Anlage (04e_typen.js), sonst fänden viele Paare nicht mehr zueinander
   // Aus welchen Ländern eine Familie stammt: aus dem hohen Gras der Karten
   let HEIMAT = null; const heimat = (nr) => { if (!HEIMAT) { HEIMAT = {}; for (const id in KARTEN) { const k = KARTEN[id]; for (const a of (k.wesen || { arten: [] }).arten) { const w = wesenNr(a[0]); if (!w) continue; const f = familie(w); (HEIMAT[f] = HEIMAT[f] || new Set()).add(k.region || 'gruen'); } } } return HEIMAT[familie(nr)] || new Set(); };
   const fremd = (a, b) => { const A = heimat(a), B = heimat(b); return A.size > 0 && B.size > 0 && ![...A].some(r => B.has(r)); };

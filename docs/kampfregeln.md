@@ -7,7 +7,7 @@ Grundlage sind die Dokumente „Mechanik“ und „Attacken und Typen“. Hier s
 `Schaden = (((2 × Level ÷ 5 + 2) × Stärke × Angriff ÷ Verteidigung) ÷ 50 + 2) × Typ-Bonus × Typwirkung × Feld × Volltreffer × Zufall`
 
 - Typ-Bonus 1,5, wenn der Typ der Attacke zu einem Typ der Kreatur passt. Schlichte Attacken bekommen keinen.
-- Typwirkung aus `inhalte/typen.json`: stark 2, Abwehr 0,5, eigener Typ 0,5, keine Immunität. Bei zwei Typen wird multipliziert.
+- Typwirkung aus `inhalte/typen.json`: stark 2, Abwehr 0,5, eigener Typ 0,5, keine Immunität. Bei zwei Typen wird multipliziert. Zwei haben aber nur Legenden und ein paar seltene letzte Gestalten: `js/04e_typen.js` gibt jeder Art einen Typ, damit ein Gegensatz verlässlich wirkt. `node tools/typentest.js` prüft das.
 - Volltreffer mit 1 zu 16 und Faktor 1,5. Zufall von 0,85 bis 1,00.
 - Körperlich nutzt Angriff und Verteidigung, speziell nutzt Spezial-Angriff und Spezial-Abwehr.
 
@@ -74,7 +74,7 @@ Die Dokumente sagen nur „Feldeffekt für fünf Runden“. Das Spiel legt fest:
 
 ## Lernlisten
 
-Nach „Wer was lernt“: 14 Attacken je Art bis Level 60, die meisten aus den eigenen Typen, dazu eine aus einem Nebentyp, der gegen einen Schwächetyp stark ist. Keine Art lernt aus einem Typ, gegen den sie schwach ist. Bei jeder Entwicklung kommt eine Attacke dazu, die nicht auf der Lernliste steht. Signaturattacken stehen in `inhalte/signaturen.json`. `node tools/lerntest.js` prüft das für alle 390 Arten.
+Nach „Wer was lernt“: 14 Attacken je Art bis Level 60, die meisten aus den Typen ihrer Anlage (`w.anlage`, die Typen aus den Artenlisten), dazu eine aus einem Nebentyp, der gegen einen Schwächetyp stark ist. Keine Art lernt aus einem Typ, gegen den sie schwach ist. Bei jeder Entwicklung kommt eine Attacke dazu, die nicht auf der Lernliste steht. Signaturattacken stehen in `inhalte/signaturen.json`. `node tools/lerntest.js` prüft das für alle 390 Arten.
 
 ## Animationen
 

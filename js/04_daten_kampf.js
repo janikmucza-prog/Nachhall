@@ -48,8 +48,10 @@ function nebentyp(w) {
   kand.sort((a, b) => TYP_STARK[b].filter(z => schwach.includes(z)).length - TYP_STARK[a].filter(z => schwach.includes(z)).length || hashStr(a + w.fam) - hashStr(b + w.fam));
   return kand[0];
 }
+// Lernlisten und Wegkünste richten sich nach der Anlage, nicht nach dem Typ im Kampf (js/04e_typen.js)
+const nachAnlage = (w) => w.anlage ? Object.assign({}, w, { t1: w.anlage[0], t2: w.anlage[1] }) : w;
 function lernliste(w) {
-  if (LERN_CACHE[w.nr]) return LERN_CACHE[w.nr];
+  if (LERN_CACHE[w.nr]) return LERN_CACHE[w.nr]; w = nachAnlage(w);
   const koerp = w.basis[1] >= w.basis[3], t1 = w.t1, t2 = w.t2, L = [];
   const erste = (typ, plaetze) => { for (const p of plaetze) { const ids = PLATZ[typ + ':' + p]; if (ids) return ids[0]; } return null; };
   const push = (lv, id) => { if (id && !L.some(e => e[1] === id)) L.push([lv, id]); };
@@ -75,6 +77,7 @@ function lernliste(w) {
 }
 // Bei jeder Entwicklung lernt die Kreatur eine Attacke, die nicht auf der Lernliste steht
 function entwicklungsAttacke(w) {
+  w = nachAnlage(w);
   const hat = new Set(lernliste(w).map(e => e[1])), koerp = w.basis[1] >= w.basis[3];
   const wunsch = w.k >= 2 || w.k === w.n - 1 ? [koerp ? 'spezial_stark' : 'koerper_stark', 'schutz_schild', 'zustand_feld', 'schutz_hilfe'] : ['effekt_saugen', 'effekt_zustand', 'mehrfach', 'erstschlag', 'effekt_wert'];
   for (const p of wunsch) for (const t of [w.t1, w.t2]) { const ids = t && PLATZ[t + ':' + p]; if (ids && !hat.has(ids[0])) return ids[0]; }
