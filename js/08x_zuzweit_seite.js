@@ -33,6 +33,7 @@
     const h = Z.hin(); y = knopf(y, w, 'Zu ' + P.name + ' gehen', () => { const q = Z.hin(); if (weg || !q.ziel) return LG.sage(weg ? 'Warte, bis ' + P.name + ' wieder da ist.' : q.grund); LG.aussen(async () => { Z.geh(); return 'zu'; }); }, { gold: !!h.ziel && !weg, matt: !h.ziel || weg });
     y = knopf(y, w, 'Etwas schenken', () => weg ? LG.sage('Warte, bis ' + P.name + ' wieder da ist.') : LG.auf('schenken'), { matt: weg, bild: dingBild('heiltee') });
     y = LG.abschnitt(0, y + 2, w, 'Zurufen') + 6; const sp = w > 520 ? 4 : 2, b = (w - (sp - 1) * 8) / sp; Z.SPRUECHE.forEach((t, i) => LG.knopf((i % sp) * (b + 8), y + Math.floor(i / sp) * 54, b, 46, t, { g: 16, matt: weg, id: 'zz:ruf' + i, tu: () => { if (weg) return LG.sage('Das hört gerade niemand.'); Z.rufe(i); LG.sage('Du rufst: ' + t, 'gut'); } })); y += Math.ceil(Z.SPRUECHE.length / sp) * 54 + 8;
+    if (!SP.flags.gf_wurzel1) y = wort(y, w, 'Im Tempelhain hängen neben der großen Treppe zwei Laternen. Allein trägt sie keiner.', { c: F.braun });
     return knopf(y, w, 'Wieder allein weiter', () => LG.auf('zzende'));
   }
   const codeTippen = () => LG.aussen(async () => { const t = await namensFeld('Wie heißt der Code?', '', LEITUNG.LAENGE); if (t) Z.besuchen(t); });

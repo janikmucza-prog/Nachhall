@@ -10,6 +10,8 @@
 //   ZUZWEIT.stand     'aus', 'sucht' (Vermittler), 'wartet' (Code gilt), 'klopft' (Gast wartet auf das Ja), 'fragt' (Gastgeber soll Ja sagen), 'da', 'kurzweg' (Draht gerissen)
 //   ZUZWEIT.freund    null oder { name, karte, x, y, px, py, dir, geht, schritt, ritt, tier, was, spruch, bei: Begleiter }
 //   ZUZWEIT.einladen(), besuchen(code), antwort(ja), ende()
+//   ZUZWEIT.nachricht(art, pruefe, tu), sende(o)   eigene Nachrichten für ein Spiel zu zweit (js/08y_glutflut.js). pruefe gibt null zurück, wenn etwas nicht stimmt
+//   ZUZWEIT.woIst()   das Feld, auf das der andere zuletzt getreten ist, auch wenn seine Figur hier noch dorthin läuft
 //   ZUZWEIT.rufe(nr)  einen Spruch sagen      ZUZWEIT.schenke(id)      ZUZWEIT.hin()  { ziel } oder { grund }      ZUZWEIT.geh()
 // Nachrichten: hallo, ja, nein, ort, ich, ruf, gabe, hab, fang, ende
 // ===================================================================
@@ -53,6 +55,9 @@ const ZUZWEIT = { stand: 'aus', rolle: '', code: '', freund: null, satz: '', SPR
     fang(o) { Z.melde(Z.freund.name + ' hat zum ersten Mal ' + WESEN[o.nr].name + ' gebunden!'); ton(81, 0.2, 'triangle', 0.05); },
     ende() { const n = Z.freund.name; schluss(n + ' ist wieder allein unterwegs.'); Z.melde(n + ' ist gegangen. Die Fußspuren sind noch da.'); },
   };
+  Z.nachricht = (art, pruefe, tu) => { PRUEFE[art] = pruefe; TU[art] = tu; };
+  Z.sende = (o) => { if (!da() || !offen()) return false; draht.sende(o); return true; };
+  Z.woIst = () => { const F = Z.freund, e = F && (F.weg[F.weg.length - 1] || F.ziel || F); return e ? { karte: F.karte, x: e.x, y: e.y } : null; };
   Z.meldung = null; Z.melde = (text) => { Z.meldung = { text, t: 300 }; if (Z.neu) Z.neu(); };
   function empfange(o) { gehoert = jetzt(); const p = Object.prototype.hasOwnProperty.call(PRUEFE, o.a) && Z.freund && da() ? PRUEFE[o.a](o) : null; if (p) TU[o.a](p); }
 

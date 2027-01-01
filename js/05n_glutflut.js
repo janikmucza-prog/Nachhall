@@ -14,8 +14,8 @@
 // Ob ein Raum zu zweit lösbar ist und allein nicht, rechnet tools/glutfluttest.js nach.
 // ===================================================================
 const GLUTFLUT = { TEMPEL: [
-  { id: 'wurzel', name: 'Wurzeltempel', raeume: [
-    { id: 'gf_wurzel1', titel: 'Zwei Ufer', plan: [
+  { id: 'wurzel', name: 'Wurzeltempel', tuer: { karte: 'tempelhain', felder: [[17, 4], [18, 4]] }, vor: { karte: 'tempelhain', x: 17, y: 5 }, andenken: 'gf_docht', raeume: [
+    { id: 'gf_wurzel1', titel: 'Zwei Ufer', satz: 'Zwei Türen, zwei Laternen, kein Streit. Der Tempel wirkt überrascht.', plan: [
       '|||||||||||||||||||',
       '|_X_____|||_____V_|',
       '|____r__|||__w__a_|',
@@ -29,7 +29,7 @@ const GLUTFLUT = { TEMPEL: [
       '|____~__s_t__^____|',
       '|||||||||m|||||||||',
       '|||||||||||||||||||'] },
-    { id: 'gf_wurzel2', titel: 'Hin und her', plan: [
+    { id: 'gf_wurzel2', titel: 'Hin und her', satz: 'Irgendwo in der Wand knackt eine Wurzel. Es klingt wie Applaus.', plan: [
       '|||||||||||||||||||',
       '|_V_____|||_____X_|',
       '|___w_e_|||___r___|',
@@ -49,7 +49,7 @@ const GLUTFLUT = { TEMPEL: [
       '|_o_____s_t_____o_|',
       '|||||||||m|||||||||',
       '|||||||||||||||||||'] },
-    { id: 'gf_wurzel3', titel: 'Drei Hebel', plan: [
+    { id: 'gf_wurzel3', titel: 'Drei Hebel', satz: 'Nach dir. Nein, nach dir. So geht das hier seit tausend Jahren.', plan: [
       '|||||||||||||||||||',
       '|_X_____|||_____V_|',
       '|_______|||__w____|',
@@ -66,7 +66,7 @@ const GLUTFLUT = { TEMPEL: [
       '|_______s_t_______|',
       '|||||||||m|||||||||',
       '|||||||||||||||||||'] },
-    { id: 'gf_wurzel4', titel: 'Der Sand läuft', plan: [
+    { id: 'gf_wurzel4', titel: 'Der Sand läuft', satz: 'Der Sand ist durchgelaufen. Ihr auch.', plan: [
       '|||||||||||||||||||',
       '|_X_____|||_____V_|',
       '|____r__|||__w____|',
@@ -110,7 +110,7 @@ const GLUTFLUT = { TEMPEL: [
   };
   // Die Karte dazu: für alles andere im Spiel ist es ein Tempelraum mit Boden
   if (typeof KARTEN !== 'undefined') for (const r of Object.values(GLUTFLUT.RAEUME)) {
-    const L = GLUTFLUT.lies(r); KARTEN[r.id] = { id: r.id, titel: r.titel, innen: true, tempel: 1, hell: true, musik: 'halle', glutflut: r.id, z: r.plan.map(z => [...z.replace(/[^|om]/g, '_').replace(/o/g, 'c')]), w: L.b, h: L.h, tore: [[...L.matte, 'tempelhain', 12, 13]], figuren: [], items: [] };
+    const L = GLUTFLUT.lies(r), { karte, x, y } = GLUTFLUT.TEMPEL[r.tempel].vor; KARTEN[r.id] = { id: r.id, titel: r.titel, innen: true, glutflut: r.id, keinFlug: true, musik: 'halle', z: r.plan.map(z => [...z.replace(/[^|om]/g, '_').replace(/o/g, 'c')]), w: L.b, h: L.h, tore: [[...L.matte, karte, x, y]], figuren: [], items: [] };
   }
 }
 if (typeof module !== 'undefined') module.exports = GLUTFLUT;

@@ -4,13 +4,16 @@
 #   PEER=/pfad/node_modules/.bin/peerjs python3 tools/zuzweittest.py [ordner für Bilder]
 #   python3 tools/zuzweittest.py --echt      über den öffentlichen Vermittler, den auch das Spiel benutzt
 # Die Regeln ohne Netz prüft ZW in tools/schnelltest.py
-import asyncio, os, subprocess, sys
+import asyncio, json, os, subprocess, sys
 from playwright.async_api import async_playwright
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); ECHT = '--echt' in sys.argv; BILD = next((a for a in sys.argv[1:] if a[0] != '-'), None); PORT = 9017
 AMT = "null" if ECHT else "{ host: '127.0.0.1', port: p, path: '/', config: { iceServers: [] } }"
 HILFE = """window.Z2 = {
   neu(name, karte, x, y) { UI.length = 0; K = null; sperre = 0; modus = 'welt'; SP = neuerStand(name); Object.assign(SP.flags, { intro: 1, beben: 1, starter: 'Zündel', boKampf: 1 }); SP.ziel = ''; SP.team = ['Zündel', 'Plitsch'].map(n => neueKreatur(wesenNr(name === 'Mika' ? n : 'Knospel'), 20)); SP.beutel = { heiltee: 3 }; SP.besucht = { wurzelheim: 1, farnpfad: 1 }; ladeKarte(karte, x, y, 0); },
   async bis(f, ms) { const t = performance.now(); while (performance.now() - t < (ms || 8000)) { if (f()) return true; await new Promise(r => setTimeout(r, 30)); } return false; },
+  // Den nachgerechneten Weg gehen, jeder seinen Teil. Schritt i erst, wenn der andere i - 1 getan hat
+  async weg(W_, glut) { const ich = glut ? 0 : 2, er = 2 - ich; for (let i = 1; i < W_.length; i++) { const [x, y] = W_[i].slice(ich, ich + 2), s = W.s; if (!await Z2.bis(() => { const q = ZUZWEIT.woIst(); return q && [W_[i - 1], W_[i]].some(w => q.x === w[er] && q.y === w[er + 1]) || SP.flags[W.karte.id]; }, 6000)) return 'wartet bei ' + i; if (s.x === x && s.y === y) continue; const k = x > s.x ? 'right' : x < s.x ? 'left' : y > s.y ? 'down' : 'up'; druck(k, true); const da = await Z2.bis(() => s.x === x && s.y === y, 3000); druck(k, false); if (!da || !await Z2.bis(() => s.geht <= 0, 2000) || s.x !== x || s.y !== y) return 'hängt bei ' + i + ' auf ' + s.x + ',' + s.y; } return 'da'; },
+  async lies(ms) { const t = performance.now(); while (performance.now() - t < ms) { if (!UI.length && !sperre && !W.wechsel) return true; druck('a', true); await new Promise(r => setTimeout(r, 40)); druck('a', false); await new Promise(r => setTimeout(r, 40)); } return false; },
 };"""
 async def main():
     amt = None if ECHT else subprocess.Popen([os.environ.get('PEER', 'peerjs'), '--host', '127.0.0.1', '--port', str(PORT)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); fehl = []
@@ -34,6 +37,12 @@ async def main():
             await r.evaluate("() => ZUZWEIT.schenke('heiltee')"); soll('Geschenk', await auf(m, "SP.beutel.heiltee === 4") and await r.evaluate("SP.beutel.heiltee") == 2)
             await r.evaluate("() => ladeKarte('farnpfad', 8, 8, 0)"); soll('andere Karte', await auf(m, "ZUZWEIT.freund.karte === 'farnpfad'")); await m.wait_for_timeout(2500); await bild(m, 'zz_schild'); await m.evaluate("() => { ereignis(() => LG.auf('zuzweit')); }"); await m.wait_for_timeout(500); await bild(m, 'zz_seite'); await m.evaluate("() => KS.zu()"); await m.wait_for_timeout(200)
             soll('hingehen', await m.evaluate("ZUZWEIT.geh()") and await auf(m, "W.karte.id === 'farnpfad' && !W.wechsel"))
+            # Glut und Flut: fragen, annehmen, den ersten Raum zusammen gehen, in den zweiten, einer geht hinaus
+            for q, x in ((m, 17), (r, 18)): await q.evaluate("x => { SP.flags['k_g:tempelhain3'] = 1; SP.flags.gf_kennt_glut = SP.flags.gf_kennt_flut = 1; ladeKarte('tempelhain', x, 5, 1); W.wesen = []; }", x)
+            soll('beide am Tor', await auf(m, "ZUZWEIT.freund.karte === 'tempelhain'") and await auf(r, "ZUZWEIT.freund.karte === 'tempelhain'")); await m.wait_for_timeout(400); await bild(m, 'gf_tor'); await m.keyboard.press('ArrowUp'); await m.evaluate("() => ansprechen()"); await m.wait_for_timeout(300); await bild(m, 'gf_laterne'); await m.evaluate("() => Z2.lies(4000)"); await auf(r, "UI.length > 0"); await r.wait_for_timeout(600); await bild(r, 'gf_frage'); await r.evaluate("() => Z2.lies(6000)")
+            soll('beide im Raum', await auf(m, "W.karte.id === 'gf_wurzel1' && !W.wechsel && GLUTFLUT.lauf.gesehen && GLUTFLUT.lauf.glut") and await auf(r, "W.karte.id === 'gf_wurzel1' && !W.wechsel && GLUTFLUT.lauf.gesehen && !GLUTFLUT.lauf.glut")); weg = json.load(open(ROOT + '/tools/glutflut_wege.json'))['gf_wurzel1']; await m.wait_for_timeout(300); await bild(m, 'gf_raum')
+            L = await asyncio.gather(*[q.evaluate("([w, g]) => Z2.weg(w, g)", [weg, g]) for q, g in ((m, True), (r, False))]); soll('Weg zu zweit ' + str(L), L == ['da', 'da']); await auf(m, 'UI.length > 0'); await m.wait_for_timeout(500); await bild(m, 'gf_ziel'); await asyncio.gather(*[q.evaluate("() => Z2.lies(9000)") for q in S])
+            soll('beide im zweiten Raum', await auf(m, "SP.flags.gf_wurzel1 && W.karte.id === 'gf_wurzel2' && !W.wechsel && GLUTFLUT.lauf.gesehen") and await auf(r, "SP.flags.gf_wurzel1 && W.karte.id === 'gf_wurzel2' && GLUTFLUT.lauf.gesehen")); await m.evaluate("() => starteWechsel('tempelhain', 17, 5, 0)"); soll('beide wieder draußen', await auf(r, "W.karte.id === 'tempelhain' && !GLUTFLUT.lauf") and await auf(m, "W.karte.id === 'tempelhain' && !GLUTFLUT.lauf"))
             # Gast lädt die Seite neu, danach geht es ohne zweites Ja weiter. Dann dasselbe beim Gastgeber
             for q, a, n, nm in ((r, m, 'Gast', 'Runa'), (m, r, 'Gastgeber', 'Mika')):
                 await q.reload(); await q.wait_for_timeout(600); await q.evaluate(HILFE); await q.evaluate("([n, p]) => { LEITUNG.server = " + AMT + "; Z2.neu(n, 'farnpfad', 8, 9); }", [nm, PORT]); soll(n + ' kommt zurück', await auf(q, "ZUZWEIT.stand === 'da'", 32000) and await auf(a, "ZUZWEIT.stand === 'da'", 32000))
