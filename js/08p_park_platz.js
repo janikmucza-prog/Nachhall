@@ -197,7 +197,7 @@ SEITENWEG.sg_platz = { boden: platzBoden, dinge(D, k) { if (!D.some(d => d.pkTor
 // Was da ist, hängt daran, wo man schon war: Dann wird der Platz neu gemalt
 let STAND = ''; { const alt = betreten; betreten = function (id, k) {
   alt(id, k); if (id !== 'sg_platz') return; const neu = RING.filter(offen).join(); if (k.teile && STAND !== neu) { k.teile = null; k.bodenJe = null; } STAND = neu;
-  for (const z of ZONEN) { const [x, y] = SOCKEL[z]; W.dinge.push({ px: x * 16, py: y * 16 + 1, tief: 34, male: () => liegt(z) ? stueckBild(z) : null, hoch: 22 }); }
+  for (const z of ZONEN) { const [x, y] = SOCKEL[z]; W.dinge.push({ px: x * 16, py: y * 16 + 1, tief: 34, male: () => liegt(z) ? schonung.stueckBild(z) : null, hoch: 22 }); }
   W.dinge.push({ px: 19 * 16, py: 25 * 16, tief: 34, hoch: 18, male: () => SP.schonung && SP.schonung.lohn && SP.schonung.lohn.alle ? schildchen() : null });
 }; }
 // Nachts glimmen die Stücke auf den Sockeln und die Blätter in der Mitte ein wenig nach
@@ -225,7 +225,7 @@ async function stuecke() {
 }
 { const alt = weltSchritt; weltSchritt = function () { alt(); if (!W || W.karte !== PLATZ || W.wechsel || UI.length || sperre || K || W.s.geht > 0 || W.pkSzene) return; if (Math.hypot(W.s.x - 22, W.s.y - 17) > 5.6) return; W.pkSzene = 1; if (neueStuecke().length) ereignis(stuecke); }; }
 const schildchen = () => stoff('pk_schildchen', () => { const m = mal(18, 12, 3); m.re(1, 2, 16, 8, '#c8a040'); m.re(1, 2, 16, 1, '#fff0b0'); m.re(4, 5, 10, 1, '#6e4e18'); m.re(5, 7, 7, 1, '#6e4e18'); return umriss(m.c, '#3a2c18'); });
-schonung.stueckBild = (z) => stueckBild(z);
+schonung.stueckBild = (z) => stueckBild(z); schonung.torOffen = offen;
 const liegt = (z) => !LANDTOR[z] || !!SP.flags['pk_stueck_' + z];
 
 // ---------- Der Park als eigenes Land auf der Karte. Wer das Torhaus nicht kennt, sieht ihn nicht ----------

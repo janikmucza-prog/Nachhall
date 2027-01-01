@@ -1886,7 +1886,7 @@ ABSCHNITTE['LB'] = ("Bildkarten: fertig gemalte Karten", r"""async () => {
   const neben = (S, x, y) => S.has(x + ',' + y) || [0, 1, 2, 3].some(d => S.has((x + DX[d]) + ',' + (y + DY[d])));
   const bild = (k, x, y, dunkel) => { const c = document.createElement('canvas'); c.width = 160; c.height = 160; zeichneKarte(c.getContext('2d'), k, x * K2 - 64, y * K2 - 96, 160, 160, 0, [], dunkel || 0, null); return summe(c); };
   try {
-    await LANDBILD.bereit(); aus.karten = LAENDER.length; { const je = {}; for (const L of LAENDER) je[L.ordner] = (je[L.ordner] || 0) + 1; aus.je = je; for (const [o, n] of [['stufen', 12], ['tief', 12], ['heide', 9], ['frost', 12], ['sand', 12], ['asche', 12]]) soll(o + ' hat ' + je[o] + ' Karten', je[o] === n); }
+    await LANDBILD.bereit(); aus.karten = LAENDER.length; { const je = {}; for (const L of LAENDER) je[L.ordner] = (je[L.ordner] || 0) + 1; aus.je = je; for (const [o, n] of [['stufen', 12], ['tief', 12], ['heide', 9], ['frost', 12], ['sand', 12], ['asche', 12], ['park', 10]]) soll(o + ' hat ' + je[o] + ' Karten', je[o] === n); }
     for (const L of LAENDER) {
       const id = L.karten[0], k = KARTEN[id]; soll(id + ' nicht geladen', L.zustand === 'da'); if (L.zustand !== 'da') continue; rein(id);      // Steilwände und Felsblöcke kommen erst beim Betreten dazu
      
@@ -2160,6 +2160,24 @@ ABSCHNITTE['FE'] = ("Feuerrunde: wer antritt, fünf Kämpfe, Verlieren, Aufhöre
     soll('Fehler: ' + T.fehler.slice(0, 3), !T.fehler.length);
   } catch (e) { fehl.push('ABBRUCH ' + (e.stack || e)); } finally { kampf = echt.kampf; wahl = echt.wahl; teamListe = echt.teamListe; revanche.schnitt = echt.schnitt; LEUTE.still = still0; KS.probe = null; UI.length = 0; sperre = 0; }
   aus.fehl = fehl.slice(0, 30); aus.ok = !fehl.length; return aus; }""")
+
+ABSCHNITTE['PG'] = ("Park gemalt: jedes Ländertor zu und offen, Schablonen und Licht dazu, Höhlen, Ohr, Ansitz, Kahn, Fundstücke, Wellen, Glimmen", r"""async () => {
+  const fehl = [], aus = {}, soll = (n, w) => { if (!w) fehl.push(n); }, still0 = LEUTE.still; LEUTE.still = true; T.neu(50); SP.flags.starter = 'Zündel'; const TOR = { pk_heide: 'strohweiler', pk_schnee: 'daunendorf', pk_kristall: 'pilzgarten', pk_lagune: 'fundhafen', pk_wueste: 'siebenbrunn', pk_vulkan: 'russheim' };
+  const k = KARTEN.sg_platz, L = LANDBILD.von(k), rein = async (id, x, y) => { ladeKarte(id, x, y, 0); UI.length = 0; W.wechsel = null; W.titelT = 0; W.fade = 0; await T.bilder(3); UI.length = 0; };
+  const lage = async (offen) => { SP.besucht = {}; for (const z of offen) SP.besucht[TOR[z]] = 1; await rein('pk_heide', 24, 12); await rein('sg_platz', 22, 20); const t = kartenTeile(k), c = document.createElement('canvas'); c.width = 1408; c.height = 1088; let y = 0; for (const b of t.boden) { c.getContext('2d').drawImage(b, 0, y); y += b.height; } return { t, c, d: c.getContext('2d').getImageData(0, 0, 1408, 1088).data }; };
+  const anders = (a, b) => { const je = Object.fromEntries(Object.keys(TOR).map(z => [z, 0])); for (let y = 4; y < 1088; y += 8) for (let x = 4; x < 1408; x += 8) { const i = (y * 1408 + x) * 4; if (Math.abs(a[i] - b[i]) + Math.abs(a[i + 1] - b[i + 1]) + Math.abs(a[i + 2] - b[i + 2]) < 40) continue; let n = null, w = 1e9; for (const z in TOR) { const t = k.tore.find(q => q[2] === z), e = Math.hypot(t[0] * 32 + 16 - x, t[1] * 32 + 16 - y); if (e < w) { w = e; n = z; } } je[n]++; } return je; };
+  try {
+    await LANDBILD.bereit(); for (const id of ['sg_platz', 'schonung', 'stillwasser', 'mooshang', 'pk_heide', 'pk_schnee', 'pk_kristall', 'pk_lagune', 'pk_wueste', 'pk_vulkan']) { await LANDBILD.lade(LANDBILD.von(KARTEN[id])); soll(id + ' nicht gemalt', LANDBILD.von(KARTEN[id]).zustand === 'da'); }
+    const zu = await lage([]), tags = (t, n) => t.dinge.filter(o => o.tor && o.tor[0] === n).map(o => o.tor[1]); soll('zweites Bild fehlt', L.grundZweit); aus.tore = {};
+    for (const z in TOR) { soll(z + ' schon offen', !schonung.torOffen(z)); soll(z + ' Schablonen zu', tags(zu.t, z).length && tags(zu.t, z).every(v => v === 0)); }
+    for (const z in TOR) { const a = await lage([z]), je = anders(zu.d, a.d); aus.tore[z] = je[z]; soll(z + ' geht nicht auf ' + je[z], je[z] > 60); for (const q in TOR) soll(z + ' färbt auf ' + q + ' ab: ' + je[q], q === z || je[q] < je[z] * .2); soll(z + ' Schablonen offen', tags(a.t, z).length && tags(a.t, z).every(v => v === 1)); soll(z + ' andere Schablonen', Object.keys(TOR).every(q => q === z || tags(a.t, q).every(v => v === 0))); }
+    const alle = await lage(Object.keys(TOR)), voll = anders(zu.d, alle.d); aus.alle = voll; soll('alle offen', Object.values(voll).every(n => n > 60)); const wieder = await lage([]); soll('wieder zu', Object.values(anders(zu.d, wieder.d)).every(n => n === 0));
+    for (const z of Object.keys(TOR).concat('schonung', 'stillwasser', 'mooshang')) soll('Fundstück ' + z, BILDKARTE.vorrat(k, z) && schonung.stueckBild(z) === BILDKARTE.vorrat(k, z));
+    for (const [n, id, v, e] of [['sgHoehle', 'mooshang', 'hoehle', { v: 0 }], ['sgHoehle', 'mooshang', 'hoehle2', { v: 1 }], ['sgOhr', 'mooshang', 'ohr', {}], ['sgAnsitz', 'stillwasser', 'ansitz', {}], ['sgKahn', 'stillwasser', 'kahn', {}]]) { const m = KARTEN[id]; await rein(id, ...(id === 'mooshang' ? [15, 24] : [32, 13])); soll(v + ' nicht gemalt', BILDKARTE.vorrat(m, v) && EXTRA_BILD[n](e, m) === BILDKARTE.vorrat(m, v)); soll(v + ' steht nirgends', (m.extras || []).some(x => x.bild === n)); }
+    for (const [id, x, y] of [['schonung', 20, 20], ['stillwasser', 32, 13], ['mooshang', 15, 24], ['pk_schnee', 16, 38], ['pk_kristall', 22, 20], ['pk_lagune', 5, 20], ['pk_wueste', 38, 21], ['pk_vulkan', 20, 20]]) for (const zeit of [600, 2200]) { SP.zeit = zeit; await rein(id, x, y); soll(id + ' Fehler um ' + zeit + ': ' + T.fehler.slice(0, 1), !T.fehler.length); }
+    soll('kein Glimmen', (KARTEN.pk_kristall.glimm || []).length > 20); soll('keine Wellen', (KARTEN.pk_lagune.saum || []).length > 60); aus.saum = (KARTEN.pk_lagune.saum || []).length;
+  } catch (e) { fehl.push('ABBRUCH ' + (e.stack || e)); } finally { LEUTE.still = still0; }
+  aus.fehl = fehl.slice(0, 20); aus.ok = !fehl.length; return aus; }""")
 
 async def main():
     wahl = [a for a in sys.argv[1:] if a in ABSCHNITTE] or list(ABSCHNITTE)

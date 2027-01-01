@@ -91,3 +91,14 @@ Diese zwölf Karten kommen als ganze Bilder, nicht als Einzelteile. Darum packt 
 - Säulen, Trittsteine, Dampf, Strahlen und Flammen malt weiter `js/08i_asche.js`.
 
 `LB` prüft diese Karten mit, `AS` prüft den Wechsel kalt und warm, Lava, Häuser am Abend, Spiegel und Schalen.
+
+## Park
+
+Der Wartplatz und die neun Zonen kommen ebenfalls als ganze Bilder: `python3 tools/parkbogen.py BILDER [--probe ORDNER] [karte …]`. BILDER ist der Ordner `werkstatt/baukasten/park` des Zeichen-Zweigs. Ohne Kartennamen packt es alle zehn, das dauert eine knappe Minute.
+
+- `js/08t_land_park.js` meldet die Karten an, `js/08t_land_park_bogen.js` schreibt das Werkzeug.
+- Den Wartplatz gibt es zweimal: alle Ländertore zu und alle offen (`sg_platz_offen.webp`, Angabe `zweit`). Je offenem Tor blendet `boden` eine weiche Fläche aus dem offenen Bild ein (`tor_<zone>` im Vorrat). Schablonen und Lampen, die nur zu einem Zustand gehören, tragen am Ende `[zone, 0 zu oder 1 offen]`.
+- Laub auf Wiese lässt sich an der Farbe nicht trennen. Findet das Nachziehen zu wenig, gilt der alte Umriss.
+- Höhlen, Ohr, Ansitz, Kahn und die neun Fundstücke liegen als Einzelstücke im Vorrat. Korn, Fährten, Wellen, Schatten, Ringe und Gluten malen weiter die Dateien `js/08p_*.js`.
+
+`LB` prüft diese Karten mit, `PG` prüft Tore, Einzelstücke und Bewegliches.

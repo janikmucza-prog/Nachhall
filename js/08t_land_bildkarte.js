@@ -12,6 +12,7 @@
 //   extras    neue Bilder für die Aufgabendinge der Karte (k.extras). Fehlt ein Name, bleibt das alte Bild. Eine leere Liste heißt: steckt schon im Grund
 //   licht     helle Scheiben und Lampen für die Nacht
 //   strom     Schablonen für Lava: Der Grund fließt dort und leuchtet nachts
+//   <karte>_<zweit>.webp  ein Bild, aus dem boden(X, k) Stücke holt (Wartplatz: alle Ländertore offen). stanzen und licht nennen dort am Ende ihr Tor: [Kennung, 0 zu oder 1 offen]
 //   <karte>_kalt.webp  ein zweiter Grund. Er gilt, solange mehr.kalt(k) es sagt (Krater im Aschenland)
 //
 // BEDINGUNGEN (wenn): 'lach1' Merker gesetzt, '!griff' nicht gesetzt, 'q_horn=2' Merker hat diesen Wert, '@spiegel' Frage aus BILDKARTE.frage. Mit & verbunden müssen alle gelten
@@ -33,9 +34,9 @@ const hole = (L, datei) => new Promise((gut, schlecht) => { const i = new Image(
 const stueck = (bild, [x, y, w, h]) => { const [c, X] = neu(w, h); X.drawImage(bild, x, y, w, h, 0, 0, w, h); return c; };
 async function lade(L) {
   const id = L.karten[0], [grund, bogen] = await Promise.all([hole(L, id), hole(L, id + '_teile')]), aus = (d) => Object.assign({}, d, { b: stueck(bogen, d.b), g: d.g ? stueck(bogen, d.g) : null });
-  if (L.kalt) L.grundKalt = await hole(L, id + '_kalt'); L.stroeme = (L.strom || []).map(s => ({ b: stueck(bogen, s), x: s[4], t: s[5] }));
+  if (L.kalt) L.grundKalt = await hole(L, id + '_kalt'); if (L.zweit) L.grundZweit = await hole(L, id + '_' + L.zweit); L.stroeme = (L.strom || []).map(s => ({ b: stueck(bogen, s), x: s[4], t: s[5] }));
   L.grund = grund; L.bild = L.hochbild ? { hoch: stueck(bogen, L.hochbild) } : {};
-  L.masken = L.stanzen.map(s => stueck(bogen, s)); L.scheiben = L.licht.map(s => ({ b: stueck(bogen, s), x: s[4], t: s[5], y: s[6], l: s[7] })); L.lose = L.dinge.map(aus); L.neuExtra = {};
+  L.masken = L.stanzen.map(s => stueck(bogen, s)); L.scheiben = L.licht.map(s => ({ b: stueck(bogen, s), x: s[4], t: s[5], y: s[6], l: s[7], tor: s[8] })); L.lose = L.dinge.map(aus); L.neuExtra = {};
   L.lager = {}; for (const n in L.vorrat) L.lager[n] = stueck(bogen, L.vorrat[n]);
   for (const n in L.extras) L.neuExtra[n] = L.extras[n].map(d => typeof d === 'object' ? aus(d) : d);
 }
@@ -73,7 +74,7 @@ function teile(k, L) {
   }
   const t = { boden, dinge: D, vorn, kalt: alt ? !!alt.kalt : istKalt(k, L), kaesten: [], leben: D.filter(o => o.wenn || o.wahl || o.regt) }; for (const o of t.leben) stellen(o, k); if (L.dazu) L.dazu(k, t); return t;
 }
-const vordergrund = (L, boden) => L.stanzen.map(([, , w, h, x, t, y], i) => { const [b, X] = neu(w, h); X.drawImage(L.masken[i], 0, 0); X.globalCompositeOperation = 'source-in'; X.drawImage(boden, x, t, w, h, 0, 0, w, h); return { x, t, y, b, stanze: true, extra: true }; });
+const vordergrund = (L, boden) => L.stanzen.map(([, , w, h, x, t, y, tor], i) => { const [b, X] = neu(w, h); X.drawImage(L.masken[i], 0, 0); X.globalCompositeOperation = 'source-in'; X.drawImage(boden, x, t, w, h, 0, 0, w, h); return { x, t, y, b, tor, stanze: true, extra: true }; });
 // Was gerade zu sehen ist: Bedingung prüfen, bei Aufgabendingen die passende Fassung nehmen. Geändert wird nur, wenn eine andere gilt
 function stellen(o, k) {
   if (!o.wahl) { const an = gilt(o, k); if (o.jetzt !== an) { o.jetzt = an; o.b = an ? o.bild : LEER; } return; }
