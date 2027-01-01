@@ -8,6 +8,9 @@ Zwei Geräte, jeder spielt seinen eigenen Stand. Geteilt wird nur, was man sieht
 - `js/08x_zuzweit_bild.js` malt den Freund (die eigene Figur mit blauer Kappe), Name, Sprechblase und das Schild oben rechts.
 - `js/08x_zuzweit_seite.js` enthält die Seiten im Menü. Einstieg: Ausweis und Optionen.
 
+Kleine Spiele für zwischendurch: [spiele.md](spiele.md). Tempel zu zweit: [glutflut.md](glutflut.md).
+Was zwischen Boden und Figuren in der Welt zu sehen sein soll, trägt sich in `DAZWISCHEN` ein (`js/05b_bilder.js`), nie um `zeichneKarte` herum: Gemalte Karten überspringen alte Hüllen.
+
 Neue Nachricht: in `PRUEFE` prüfen, in `TU` ausführen, im Kopf der Datei nennen.
 Prüfen: `tools/schnelltest.py ZW` (ohne Netz) und `tools/zuzweittest.py` (zwei Browser, echte Verbindung, mit `--echt` über den öffentlichen Vermittler).
 

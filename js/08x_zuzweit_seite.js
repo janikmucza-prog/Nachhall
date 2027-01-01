@@ -8,7 +8,7 @@
   const knopf = (y, w, t, tu, o) => { LG.knopf(0, y, w, 50, t, Object.assign({ tu, id: 'zz:' + t }, o)); return y + 58; };
   const codeTafel = (y, w, code) => { const n = code.length, z = Math.min(58, (w - 20) / n), x0 = (w - z * n) / 2; [...code].forEach((c, i) => { LG.kasten(x0 + i * z + 3, y, z - 6, 64, 'gold'); S(x0 + i * z + z / 2, y + 44, c, { a: 'center', g: 34, fett: true }); }); return y + 76; };
   const wort = (y, w, t, o) => LG.absatz(4, y, w - 8, t, Object.assign({ g: 16 }, o)) + 10;
-  const warte = () => '.'.repeat(1 + Math.floor(Date.now() / 600) % 3);
+  const warte = () => ' .'.repeat(1 + Math.floor(Date.now() / 600) % 3);
 
   // Ein Bild je Stand. Jedes malt ab y und gibt zurück, wo es aufhört
   const BILD = {
@@ -31,6 +31,7 @@
     const P = Z.freund, k = P && KARTEN[P.karte], weg = Z.stand !== 'da'; if (!P) return y; LG.kasten(0, y, w, 92, weg ? 'blass' : ''); LG.bild(figurKopf('freund'), 6, y + 8, 76); S(90, y + 32, P.name, { g: 21, fett: true });
     S(90, y + 54, LG.kurz(weg ? 'ist kurz weg' : k ? k.titel : 'kommt gerade an', w - 172, 15), { g: 15, c: F.braun }); S(90, y + 75, LG.kurz(weg ? 'Ich rufe weiter.' : P.was === 'kampf' ? 'mitten im Kampf' : P.tier ? 'mit ' + WESEN[P.tier.nr].name : '', w - 172, 14.5), { g: 14.5, c: F.braun }); if (P.tier) LG.wesen(P.tier.nr, w - 42, y + 84, 70, 74, { glanz: P.tier.glanz, blass: weg }); y += 102;
     const h = Z.hin(); y = knopf(y, w, 'Zu ' + P.name + ' gehen', () => { const q = Z.hin(); if (weg || !q.ziel) return LG.sage(weg ? 'Warte, bis ' + P.name + ' wieder da ist.' : q.grund); LG.aussen(async () => { Z.geh(); return 'zu'; }); }, { gold: !!h.ziel && !weg, matt: !h.ziel || weg });
+    y = knopf(y, w, 'Zusammen spielen', () => weg ? LG.sage('Warte, bis ' + P.name + ' wieder da ist.') : LG.auf('spiele'), { matt: weg });
     y = knopf(y, w, 'Etwas schenken', () => weg ? LG.sage('Warte, bis ' + P.name + ' wieder da ist.') : LG.auf('schenken'), { matt: weg, bild: dingBild('heiltee') });
     y = LG.abschnitt(0, y + 2, w, 'Zurufen') + 6; const sp = w > 520 ? 4 : 2, b = (w - (sp - 1) * 8) / sp; Z.SPRUECHE.forEach((t, i) => LG.knopf((i % sp) * (b + 8), y + Math.floor(i / sp) * 54, b, 46, t, { g: 16, matt: weg, id: 'zz:ruf' + i, tu: () => { if (weg) return LG.sage('Das hört gerade niemand.'); Z.rufe(i); LG.sage('Du rufst: ' + t, 'gut'); } })); y += Math.ceil(Z.SPRUECHE.length / sp) * 54 + 8;
     if (!SP.flags.gf_wurzel1) y = wort(y, w, 'Im Tempelhain hängen neben der großen Treppe zwei Laternen. Allein trägt sie keiner.', { c: F.braun });
@@ -51,7 +52,7 @@
   // ---------- In der Welt: A vor dem Freund, ein Tipp auf das Schild, die Frage an der Tür ----------
   const davor = () => { const s = W.s, P = Z.freund, x = s.x + DX[s.dir], y = s.y + DY[s.dir]; return Z.stand === 'da' && P.karte === W.karte.id && !figurBei(x, y) && ((P.x === x && P.y === y) || (P.x === s.x && P.y === s.y && !FEST.includes(kachel(x, y)) && !(W.partner && W.partner.x === x && W.partner.y === y))); };
   async function gespraech() {
-    const P = Z.freund, L = Z.SPRUECHE.slice(0, 7), n = await wahl(L.concat('Etwas schenken', 'Nichts'), { x: 56, y: 42, w: 128, spalten: 2, merk: 'zuzweit', titel: P.name, schild: true }); if (!Z.freund || n < 0 || n > L.length) return; if (n === L.length) return void setTimeout(() => ereignis(() => LG.auf('schenken')), 0); Z.rufe(n);
+    const P = Z.freund, L = Z.SPRUECHE.slice(0, 7), n = await wahl(L.concat('Zusammen spielen', 'Etwas schenken', 'Nichts'), { x: 56, y: 42, w: 128, spalten: 2, merk: 'zuzweit', titel: P.name, schild: true }); if (!Z.freund || n < 0 || n > L.length + 1) return; if (n >= L.length) return void setTimeout(() => ereignis(() => LG.auf(n > L.length ? 'schenken' : 'spiele')), 0); Z.rufe(n);
   }
   { const alt = ansprechen; ansprechen = function () { if (Z.freund && davor()) { W.s.schub = 0; return void ereignis(gespraech); } return alt(); }; }
   { const alt = bild; bild = function () { const p = ZIEH.tipp, q = Z.schild; if (p && q && modus === 'welt' && !K && !UI.length && !sperre && !KS.offen && p.x >= q.x - 4 && p.x <= q.x + q.w + 4 && p.y >= q.y - 5 && p.y <= q.y + q.h + 5) { ZIEH.tipp = null; klick(); ereignis(() => LG.auf('zuzweit')); } return alt(); }; }
