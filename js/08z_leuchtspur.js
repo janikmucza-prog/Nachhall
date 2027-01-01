@@ -40,12 +40,12 @@
 
   // ---------- Bild ----------
   let boden = null;
-  function bodenBild() {                               // Nachtwiese von oben: dunkle Platten mit Fugen, ein paar Funken
-    if (boden) return boden; boden = document.createElement('canvas'); boden.width = B * Q * 2; boden.height = H * Q * 2; const c = boden.getContext('2d'), z = (a, b) => ((a * 7919 + b * 104729) % 1009) / 1009;
+  function bodenBild() {                               // Bis das gemalte Bild da ist, eine Nachtwiese von oben: dunkle Platten mit Fugen, ein paar Funken
+    const b = SPIELE.bild('spurboden'); if (b) return b; if (boden) return boden; boden = document.createElement('canvas'); boden.width = B * Q * 2; boden.height = H * Q * 2; const c = boden.getContext('2d'), z = (a, b) => ((a * 7919 + b * 104729) % 1009) / 1009;
     for (let y = 0; y < H; y++) for (let x = 0; x < B; x++) { const v = z(x, y); c.fillStyle = ['#151a3c', '#171d42', '#131838', '#191f48'][Math.floor(v * 4)]; c.fillRect(x * 16, y * 16, 16, 16); c.fillStyle = 'rgba(120,140,220,0.10)'; c.fillRect(x * 16, y * 16, 16, 1); c.fillRect(x * 16, y * 16, 1, 16); if (v > 0.9) { c.fillStyle = 'rgba(180,200,255,0.35)'; c.fillRect(x * 16 + 3 + v * 9 % 9, y * 16 + 5, 1, 1); } }
     return boden;
   }
-  function stein(x, y) { ctx.fillStyle = '#0a0c1e'; ctx.fillRect(x, y + 1, Q, Q - 0.5); ctx.fillStyle = '#5c6288'; ctx.fillRect(x + 0.5, y, Q - 1, Q - 2); ctx.fillStyle = '#8a92bc'; ctx.fillRect(x + 0.5, y, Q - 1, 1.5); ctx.fillStyle = '#3c4066'; ctx.fillRect(x + 0.5, y + Q - 3, Q - 1, 1.5); }
+  function stein(x, y) { const b = SPIELE.bild('steinblock'); if (b) return void ctx.drawImage(b, x, y, Q, Q); ctx.fillStyle = '#0a0c1e'; ctx.fillRect(x, y + 1, Q, Q - 0.5); ctx.fillStyle = '#5c6288'; ctx.fillRect(x + 0.5, y, Q - 1, Q - 2); ctx.fillStyle = '#8a92bc'; ctx.fillRect(x + 0.5, y, Q - 1, 1.5); ctx.fillStyle = '#3c4066'; ctx.fillRect(x + 0.5, y + Q - 3, Q - 1, 1.5); }
   function linie(P, breit, farbe) { ctx.strokeStyle = farbe; ctx.lineWidth = breit; ctx.beginPath(); P.forEach(([x, y], i) => { const a = X0 + (x + 0.5) * Q, b = Y0 + (y + 0.5) * Q; if (i) ctx.lineTo(a, b); else ctx.moveTo(a, b); }); ctx.stroke(); }
   const tierVon = (l, i) => { const t = i === ich(l) ? SP.team[0] : ZUZWEIT.freund && ZUZWEIT.freund.tier; return t ? wesenBild(t.nr, 'f', t.glanz, true) : null; };
   function kopf(l, i) {

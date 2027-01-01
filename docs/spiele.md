@@ -14,4 +14,6 @@ Für zwischendurch, in einem Fenster über der Welt. Start: Menü, Zu zweit, Zus
 Regeln nach `js/05p_name.js`, Ablauf nach `js/08z_name.js` mit `SPIELE.neu({ ... })`, beide in `index.html`. Fragen, Menü und Ende kommen von allein.
 Jede Nachricht geht durch `pruefe`. `melde` schickt jede Sekunde den ganzen eigenen Stand, damit nach einem Abriss nichts fehlt.
 
+Bilder: `python3 tools/glutflutbogen.py …/glutflut/spiele spiele` packt sie nach `grafik/spiele.webp`. `SPIELE.bild(name)` gibt ein Stück oder null, solange es lädt. Dann zeichnet das Spiel schlicht selbst.
+
 Prüfen: `node tools/spieletest.js` (Regeln), `tools/schnelltest.py SP` (ohne Netz), `tools/zuzweittest.py` (zwei Browser).

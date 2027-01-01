@@ -19,6 +19,7 @@
 //     wieder(l)            nach einem Abriss                 stand(e)   Satz fürs Menü aus dem Gemerkten SP.spiele[id]
 //   SPIELE.lauf            null oder l = { spiel, o, saat, wirt, lader: habe ich gefragt?, n: das wievielte Spiel, phase: 'vor' (Regeln), 'warte', 'laeuft', 'ende', ... was das Spiel sich dazulegt }
 //   SPIELE.fertig(l, titel, zeile, art)   das Spiel ist aus. art: 'gut' oder 'rot'
+//   SPIELE.bild(name)      ein gemaltes Stück aus grafik/spiele.webp oder null, solange es lädt (js/08z_spiele_bogen.js, gepackt von tools/glutflutbogen.py)
 //   SPIELE.merke(id)       das Gemerkte zum Lesen und Ändern   SPIELE.frage(spiel)   den anderen fragen, in der Welt zu rufen
 // Nachrichten: spb (Spielst du mit?), spa (Antwort), spn (ich bin bereit für Spiel n), spz (etwas aus dem Spiel), spe (ich höre auf)
 // ===================================================================
@@ -29,6 +30,11 @@ const SPIELE = { liste: [], lauf: null };
   let bitte = null, gefragt = null, los = null, fensterW = null;      // bitte: ich habe gefragt   gefragt: ich wurde gefragt   los: gleich geht es an
   S.neu = (s) => { S.liste.push(Object.assign({ wahlen: [], folge: (o) => o, pruefe: () => null, an() { }, taste() { }, tipp() { }, melde() { }, wieder() { }, stand: () => '' }, s)); };
   S.merke = (id) => { SP.spiele = SP.spiele || {}; return SP.spiele[id] = SP.spiele[id] || {}; };
+
+  // ---------- Bilder ----------
+  let bogen = null, wann = 0; const STUECK = {};
+  const hole = () => { if (bogen || performance.now() < wann) return; wann = performance.now() + 4000; const i = new Image(); i.onload = () => { bogen = i; }; i.src = 'grafik/spiele.webp?' + S.BOGEN.stand; };
+  S.bild = (name) => { if (STUECK[name]) return STUECK[name]; if (!bogen) { hole(); return null; } const [x, y, w, h] = S.BOGEN.wo[name], c = document.createElement('canvas'); c.width = w; c.height = h; c.getContext('2d').drawImage(bogen, x, y, w, h, 0, 0, w, h); return STUECK[name] = c; };
 
   // ---------- Was ankommt ----------
   const meins = (o) => S.lauf && S.lauf.nr === o.nr ? S.lauf : null;
@@ -41,7 +47,7 @@ const SPIELE = { liste: [], lauf: null };
   const bereit = (l) => Z.sende({ a: 'spn', nr: l.nr, n: l.phase === 'vor' ? -1 : l.n });
 
   // ---------- Anfang und Ende ----------
-  function oeffne(b) { bitte = gefragt = los = null; Z.meldung = null; const l = S.lauf = { nr: b.nr, spiel: b.spiel, o0: b.o, o: b.o, wirt: Z.rolle === 'wirt', lader: b.lader, n: 0, er: -1, phase: 'vor', uhr: 0, t: 0 }; fensterW = { zeichne: male, taste, tipp }; fenster(fensterW); ton(60, 0.12, 'triangle', 0.07); ton(67, 0.2, 'triangle', 0.06); bereit(l); }
+  function oeffne(b) { hole(); bitte = gefragt = los = null; Z.meldung = null; const l = S.lauf = { nr: b.nr, spiel: b.spiel, o0: b.o, o: b.o, wirt: Z.rolle === 'wirt', lader: b.lader, n: 0, er: -1, phase: 'vor', uhr: 0, t: 0 }; fensterW = { zeichne: male, taste, tipp }; fenster(fensterW); ton(60, 0.12, 'triangle', 0.07); ton(67, 0.2, 'triangle', 0.06); bereit(l); }
   function schliesse() { S.lauf = null; if (fensterW && UI.includes(fensterW)) fensterW.fertig(); fensterW = null; }
   function beginne(l) { l.phase = 'laeuft'; l.t = 0; l.saat = (l.nr % 1e6) * 31 + l.n * 97 + 1; l.o = l.o0; for (let i = 0; i < l.n; i++) l.o = l.spiel.folge(l.o); l.ende = null; l.spiel.beginne(l); }
   S.fertig = (l, titel, zeile, art) => { if (l.phase !== 'laeuft') return; l.phase = 'ende'; l.ende = { titel, zeile, art, t: 0 }; speichern(true); for (const [i, m] of (art === 'rot' ? [64, 60, 55] : [67, 72, 76, 79]).entries()) setTimeout(() => ton(m, 0.25, 'triangle', 0.07), i * 120); };
@@ -76,7 +82,7 @@ const SPIELE = { liste: [], lauf: null };
   function tipp(x, y) { const l = S.lauf; if (!l) return; if (l.phase === 'laeuft') return l.spiel.tipp(l, x, y); if (drauf(KNOPF.nein, x, y) && (l.phase !== 'ende' || l.ende.t > 40)) return gehe(); if (drauf(KNOPF.ja, x, y)) weiter(l); }
 
   // ---------- Im Menü ----------
-  LG.seite('spiele', { titel: 'Zusammen spielen', gilt: () => !!Z.freund, male(w) {
+  LG.seite('spiele', { titel: 'Zusammen spielen', gilt: () => !!Z.freund, auf: hole, male(w) {
     let y = LG.absatz(4, 2, w - 8, 'Für zwischendurch. Gespielt wird dort, wo ihr gerade steht.', { g: 15.5, c: LG.F.braun }) + 8;
     for (const s of S.liste) { const e = s.stand((SP.spiele || {})[s.id] || {}), h = 62 + LG.zeilen(s.text, w - 24, 15).length * 19 + (e ? 20 : 0); LG.kasten(0, y, w, h + 28, ''); LG.S(12, y + 26, s.name, { g: 19, fett: true }); let q = LG.absatz(12, y + 34, w - 24, s.text, { g: 15, zh: 19 }); if (e) q = LG.absatz(12, q, w - 24, e, { g: 14.5, zh: 19, c: LG.F.braun }); LG.knopf(10, y + h - 24, w - 20, 44, 'Fragen', { gold: true, id: 'zz:sp:' + s.id, tu: () => LG.aussen(async () => { await S.frage(s); return 'zu'; }) }); y += h + 38; }
     LG.inhalt(y); } });

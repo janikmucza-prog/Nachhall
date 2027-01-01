@@ -44,7 +44,7 @@ In `index.html` stehen die drei Sorten in dieser Reihenfolge als letzte vor `09_
 | `riese`, `riesentuer` | das eine große Bild auf den Feldern `O`, und über welcher Spalte seine Tür sitzt |
 | `wasser` | eigene Wasserfarben, fünf Töne von tief bis Schaum. Fehlt das Feld, gilt das Wasser von Grünwirr |
 | `schatten` | wie viel Rot, Grün und Blau der Schatten unter Bäumen wegnimmt. Auf Sand weich und warm, auf Gras kräftig und kühl |
-| `kampf` | Farben für Luft und Licht auf dem Kampfplatz, Namen siehe `LANDBILD.kampf` in `js/08t_land_boden.js` |
+| `kampf` | Farben für Luft und Licht auf dem Kampfplatz, Namen siehe `LANDBILD.kampf` in `js/08t_land_boden.js`. Zu sehen nur, bis der gemalte Kampfplatz da ist |
 | `steg` | je Karte: Zeichen, die auf Stegen stehen. Darunter laufen die Bretter weiter, und die Häuser der Karte stehen auf Pfählen im Wasser |
 | `stellen` | je Karte: einzelne Dinge an festen Stellen, `[Bild, Mitte x, Fuß y, 'g' gespiegelt, 'f' flach auf dem Wasser]` in Punkten |
 | `ersatz` | je Karte: altes Aufgaben- oder Schmuckding (Name in `EXTRA_BILD`) und das neue Bild, `null` lässt es weg |

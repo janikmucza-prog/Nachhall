@@ -38,7 +38,7 @@ Die 330 Attacken, die Typentabelle, die Chroniktexte, die Dialoge und Ilvas Brie
 | `js/08_…` bis `js/08m_…` | Geschichte, Aufgaben, Rätsel und Bilder der Biotope, Hallen und Orte. Welche Datei wozu gehört, steht in `docs/biotope.md` und `docs/hallen.md` |
 | `js/08s_texte.js` | Beschriftung aller Gegenstände: was es tut, wo oder für wen, ein lieber Satz. Beutel, Kampf und Läden fragen dort. Ein neuer Gegenstand bekommt hier seine drei Texte, geprüft von `GE` |
 | `js/08s_…` (die übrigen) | Das Menü als Lager: Bild, Seiten, Beutel, Laden, Team, Bücher. Anleitung in `docs/menue.md`, geprüft von `LG`, `TM`, `GL`, `KL`, `BU` |
-| `js/08t_…` | Gemalte Landschaften: Laden, Boden, je Landschaft eine Datei mit Daten. Bilder in `grafik/land/`, Anleitung in `docs/landschaften.md`, geprüft von `LD`. Karten, die ein einziges fertiges Bild sind (Stufenland, Leisenarchiv, Tieflicht, Goldheide), beschreibt `docs/bildkarten.md`, geprüft von `LB` |
+| `js/08t_…` | Gemalte Landschaften: Laden, Boden, je Landschaft eine Datei mit Daten. Bilder in `grafik/land/`, Anleitung in `docs/landschaften.md`, geprüft von `LD`. Kampfplätze in `grafik/kampf/`, Anleitung in `docs/kampfplaetze.md`, geprüft von `KP`. Karten, die ein einziges fertiges Bild sind (Stufenland, Leisenarchiv, Tieflicht, Goldheide), beschreibt `docs/bildkarten.md`, geprüft von `LB` |
 | `js/09_update.js` | Fassungsnummer und Update-Leiste |
 | `fonts/` | Schrift DotGothic16 (SIL Open Font License) |
 | `inhalte/` | Attacken, Typentabelle, Signaturen, Chronik, Dialoge, Briefe |

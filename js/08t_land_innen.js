@@ -19,7 +19,8 @@ const RAUMBILD = { laender: {}, bereit: (ids) => Promise.all((ids || Object.keys
 // BILDER ANFANG
 const BILDER = {
   atem: 0xbfdd8984, dd_haus_a: 0xaa85544e, dd_haus_b: 0xb1543f5c, dd_haus_c: 0x3ebfc023, dd_haus_d: 0xba8e1882, dd_haus_e: 0x358294f6, dd_haus_f: 0xbbaafbfa,
-  fundbuero: 0x2526ced6, geroell: 0x8c071231, gf_wurzel1: 0xb30abffb, gf_wurzel2: 0x0b95f372, gf_wurzel3: 0x0f18540e, gf_wurzel4: 0x21ef9725, grotte: 0xf7f64cfb,
+  fundbuero: 0x2526ced6, geroell: 0x8c071231, gf_farbe1: 0x755d1ea9, gf_farbe2: 0x996bcd6d, gf_farbe3: 0x3c4ab0da, gf_licht1: 0x2767e746, gf_licht2: 0x77dcbff4,
+  gf_licht3: 0xb6cee46c, gf_licht4: 0xc6184757, gf_wurzel1: 0xb30abffb, gf_wurzel2: 0x0b95f372, gf_wurzel3: 0x0f18540e, gf_wurzel4: 0x21ef9725, grotte: 0xf7f64cfb,
   gw_haus_a: 0x16037112, gw_haus_b: 0x80cb4072, gw_haus_c: 0x6478fca3, gw_haus_d: 0x2fef6794, gw_haus_e: 0x020da492, gw_haus_f: 0xe6e063bc, gw_haus_f_oben: 0xb2dfda9d,
   gw_haus_g: 0xb1e712ec, gw_haus_h: 0xc7079872, gw_haus_j: 0x27e2271d, gw_haus_k: 0x0262e456, gw_haus_l: 0x2c4f13d3, gw_haus_m: 0x8d74e0f7, gw_muehle: 0x222b9dd7,
   gw_muehle_oben: 0x613be671, halle1: 0x55d72233, halle2: 0xda053a88, halle3: 0x8eab42cd, halle_asche: 0x7287ee71, halle_flut: 0xe9dd4cb4, halle_frost: 0x3cd9d731,

@@ -25,7 +25,9 @@ Prüfen: `tools/schnelltest.py GF` (ohne Netz) und `tools/zuzweittest.py` (zwei 
 ## Bilder
 Gemalt im Zeichen-Zweig, `werkstatt/baukasten/glutflut/` (Hinweise dort in `LIESMICH.md`).
 
-- Räume: `python3 tools/innenbogen.py …/glutflut/bilder gf_wurzel1 …`. Sie laufen wie alle gemalten Innenräume, Säulen und Türschwelle sind im Bild, alles andere ist leerer Boden. `js/08j_glutflut_raum.js` ist der Rückfall und gibt den Umriss der Säulen.
+- Räume: `python3 tools/innenbogen.py …/glutflut/bilder gf_wurzel1 …`. Sie laufen wie alle gemalten Innenräume, Säulen und Türschwelle sind im Bild, alles andere ist leerer Boden, auch das Dunkel im Lichttempel. `js/08j_glutflut_raum.js` ist der Rückfall und gibt den Umriss der Säulen: im Wurzeltempel hohe, in den anderen Tempeln Stümpfe, die genau in ihr Feld passen.
 - Stücke (Becken mit Rand, Platten, Tore, Hebel, Steine, Ziele, Laternen, Eingang): `python3 tools/glutflutbogen.py …/glutflut/ding` schreibt `grafik/glutflut.webp` und `js/08y_glutflut_bogen.js`. Fehlen im Bogen Stücke für das Licht (lampe_rechts, lampe_links, lampe_oben, lampe_unten, spiegel_a, spiegel_b, spiegelfest_a, spiegelfest_b, auge_zu, auge_auf, fenster), malt `js/08y_glutflut_licht.js` einen Ersatz. Farbe und Zeichen der Platten und Tore setzt `js/08y_glutflut_bild.js`.
+
+Der Wurzeltempel hat `tor`, die anderen `tor_stein`. Auch die Andenken `gf_prisma` und `gf_knopf` liegen in diesem Bogen.
 
 Ein neuer Raum braucht ein Bild von Plan x 32 Punkten. Steine hängen 14 Punkte über der Unterkante des Felds, sonst verdeckt sie ein Tor darunter.
