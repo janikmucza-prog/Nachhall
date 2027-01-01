@@ -9,7 +9,7 @@ Zwei Geräte, jeder spielt seinen eigenen Stand. Geteilt wird nur, was man sieht
 - `js/08x_zuzweit_seite.js` enthält die Seiten im Menü. Einstieg: Ausweis und Optionen.
 
 Neue Nachricht: in `PRUEFE` prüfen, in `TU` ausführen, im Kopf der Datei nennen.
-Prüfen: `tools/schnelltest.py ZW` (ohne Netz) und `tools/zuzweittest.py` (zwei Browser, echte Verbindung).
+Prüfen: `tools/schnelltest.py ZW` (ohne Netz) und `tools/zuzweittest.py` (zwei Browser, echte Verbindung, mit `--echt` über den öffentlichen Vermittler).
 
 ## Vollbild
 Auf Tablets im Querformat deckt die Welt den ganzen Schirm (`js/06e_vollbild.js`, Schalter in den Optionen). Gespräche, Kampf und Spiele liegen auf einer zweiten Leinwand zwischen Kreuz und A/B.
