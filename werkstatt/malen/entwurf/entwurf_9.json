@@ -1,0 +1,119 @@
+[
+ {
+  "nr": 391,
+  "name": "Pfiffel",
+  "idee": "Ein schlanker Wiesel-Marder, dessen Schwanz eine lebende Bambusfloete ist.",
+  "vorn": "A slender playful young weasel creature standing on four short legs, all four clearly visible, facing left, long low body. Warm orange brown fur, cream throat and belly, dark brown paws, one darker stripe on the forehead, small round ears. Instead of a furry tail it has a thick fresh green bamboo stalk as its tail: the bamboo starts directly at its rump, stands up high and curves slightly, has visible bamboo joints, three round dark flute holes and two fresh leaves. No fur on the tail, only green bamboo. Small closed smile, round green animal eye.",
+  "hinten": "",
+  "hoehe": 74,
+  "vorlage": "entwurf/vorlage/391.png"
+ },
+ {
+  "nr": 392,
+  "name": "Räkel",
+  "idee": "Eine faule Seekuh, die auf dem Ruecken im Wasser treibt und ein Seerosenblatt als Decke hat.",
+  "vorn": "A chubby lazy baby manatee creature sleeping on its back in the water like an otter, belly up, head on the left side, tail flipper up on the right side, plump soft lilac grey body, both small front flippers folded on its chest. A big round green lily pad covers its belly like a blanket, one pink water lily blooms on top of it. Small oval puddle of clear blue water with light ripples around the body. Broad soft muzzle with a dreamy little smile, one sleepy half closed eye.",
+  "hinten": "",
+  "hoehe": 56,
+  "vorlage": "entwurf/vorlage/392.png"
+ },
+ {
+  "nr": 393,
+  "name": "Hügling",
+  "idee": "Ein gemuetlicher Wombat, der einen ganzen Mooshuegel als Fell traegt.",
+  "vorn": "A heavy cozy wombat creature standing on four thick short legs, all four clearly visible, facing left. Its whole back is one high round hill of lush green moss fur with a few tiny white daisies, the moss grows softly out of its stone grey fur, one curled young fern frond grows from the top of the back. Broad grey head, small round ears, big dark nose, sleepy calm half closed dark eyes, closed mouth.",
+  "hinten": "",
+  "hoehe": 92,
+  "vorlage": "entwurf/vorlage/393.png"
+ },
+ {
+  "nr": 394,
+  "name": "Ährwin",
+  "idee": "Eine winzige Feldmaus haelt Wache, ihr Schwanz endet in einer goldenen Aehre.",
+  "vorn": "A tiny brave harvest mouse creature standing upright on two hind legs like a guard, facing left, big round ears with pink inside. Honey brown fur, cream belly, a little scarf of one long green leaf around the neck. Its long thin tail grows into a tall golden ear of wheat that stands up behind it like a banner. One small paw raised over its eye to look into the distance, the other paw on the belly, both arms clearly visible, shiny dark animal eyes, small closed mouth.",
+  "hinten": "",
+  "hoehe": 66,
+  "vorlage": "entwurf/vorlage/394.png"
+ },
+ {
+  "nr": 395,
+  "name": "Stapfel",
+  "idee": "Ein kraeftiger Schneedachs mit Schneeschuh-Pfoten, der ueber die Schulter zurueckschaut.",
+  "vorn": "A sturdy stocky badger creature standing upright on two short strong legs, facing left. Thick plum violet fur, white badger face with two plum stripes, fluffy white cheek tufts, a white round belly, a small cap of fresh snow on the head between the ears. Its two bare feet are very wide flat snow paws covered with long icy pale blue fur, with four big toes and short icy claws, like natural snowshoes, no shoes. Two strong arms with round paws held ready in front of the body, short white fluffy tail, cheeky bold look, small closed mouth.",
+  "hinten": "",
+  "hoehe": 84,
+  "vorlage": "entwurf/vorlage/395.png"
+ },
+ {
+  "nr": 396,
+  "name": "Dimmel",
+  "idee": "Ein scheuer Maulwurf, dessen dunkles Fell wie eine Kapuze faellt, mit einem Licht in den Pfoten.",
+  "vorn": "A shy small round mole creature standing on two short feet, facing left. Its thick dark teal fur falls over the head and the back like a soft hooded cape with one bent pointed tip, smooth violet grey face with a long soft pink nose, clearly an animal snout. With its two big digging paws it holds a small warm golden glowing light ball in front of its belly and half covers it, golden light shines on the fur. Small shiny dark eyes, tiny closed mouth.",
+  "hinten": "",
+  "hoehe": 76,
+  "vorlage": "entwurf/vorlage/396.png"
+ },
+ {
+  "nr": 397,
+  "name": "Rüschel",
+  "idee": "Eine Meeresnacktschnecke, deren Mantel wie ein Ballkleid faellt.",
+  "vorn": "An elegant sea slug creature gliding on one flat soft peach coloured foot, facing left, no legs, no arms. Its back is covered with many layers of wavy flowing frills like a ball gown, the frills grow out of the body and change from coral orange at the neck to pink and to deep purple at the hem, with thin cream edges. Long soft neck, smooth peach head, two soft turquoise feelers with round tips on top of the head. Small gentle shiny dark eye, tiny closed mouth.",
+  "hinten": "",
+  "hoehe": 82,
+  "vorlage": "entwurf/vorlage/397.png"
+ },
+ {
+  "nr": 398,
+  "name": "Lugaus",
+  "idee": "Eine neugierige Wuestenechse mit einem Hals wie ein ausziehbares Fernrohr.",
+  "vorn": "A curious desert lizard creature standing on four legs, all four clearly visible, facing left. Sandy golden skin with soft brown bands, a very long straight upright neck made of natural ring segments that slide into each other like a telescope, with three thicker golden brown rings. Small slim lizard head with a pointed snout, two pointed dark ear tufts, one very big round teal lizard eye with a golden ring of scales around it. Long tail rolled up at the end, closed mouth.",
+  "hinten": "",
+  "hoehe": 104,
+  "vorlage": "entwurf/vorlage/398.png"
+ },
+ {
+  "nr": 399,
+  "name": "Öfchen",
+  "idee": "Ein dicker kleiner Kachelofen auf zwei Beinen, der sich zu jedem setzt, der friert.",
+  "vorn": "A chubby friendly little golem creature that is a living round tiled stove, standing on two short thick dark iron feet, facing slightly left. Round body of cream white glazed tiles with small blue flowers, closed domed ceramic lid on top, a short bent dark iron chimney pipe on the lid, no smoke. Two strong dark iron arms hanging at the sides. The face is on the upper half of the round body: two big round warm amber glowing eyes with dark pupils. Below the eyes a wide arched oven opening with warm orange embers that looks like a friendly smiling mouth.",
+  "hinten": "",
+  "hoehe": 92,
+  "vorlage": "entwurf/vorlage/399.png"
+ },
+ {
+  "nr": 387,
+  "name": "Schmus",
+  "idee": "Ein Katzenbaby, das seinen eigenen Ringelschwanz umarmt.",
+  "vorn": "The newborn baby of this cat creature, smaller, rounder and fluffier, sitting on its bottom, facing left. Same dusk blue fur, same big ears rolled at the tips with apricot inside, same pale yellow spots on the back. It has only one single tail: a long fluffy tail with apricot rings that comes from behind around the body to the front, and it hugs the tip of this tail with both front paws against its chest. Nothing stands up behind its back. Very big head, tiny body, big round shiny dark animal eyes, tiny happy mouth.",
+  "hinten": "",
+  "hoehe": 52,
+  "vorlage": "bilder/045_v_80.png"
+ },
+ {
+  "nr": 388,
+  "name": "Fussel",
+  "idee": "Ein Laemmchen, das fast nur aus Wolle besteht.",
+  "vorn": "The newborn baby of this lamb creature, much smaller and rounder, almost only one big round ball of fluffy lilac wool, standing on four tiny short legs with mint green hooves, all four visible, facing left. Same peach face peeking out of the wool, one single long wool curl on top of the head, short floppy peach ears, no horns. Big round shiny dark teal eye, tiny sleepy smile.",
+  "hinten": "",
+  "hoehe": 50,
+  "vorlage": "bilder/150_v_80.png"
+ },
+ {
+  "nr": 389,
+  "name": "Huhu",
+  "idee": "Ein Eulenkueken, das die untere Schale noch anbehaelt.",
+  "vorn": "The newborn baby of this owl creature, much smaller and rounder, sitting in the lower half of its own egg shell, the shell is cream with golden yellow stripes and a jagged broken edge, only the upper body of the chick looks out. Fluffy cream down, a first small ring of short golden feathers around the face, a small piece of egg shell on top of the head like a cap, tiny sky blue wings spread out at both sides. Small orange beak, two very big round dark blue eyes with highlight, facing left.",
+  "hinten": "",
+  "hoehe": 56,
+  "vorlage": "bilder/128_v_80.png"
+ },
+ {
+  "nr": 390,
+  "name": "Knubbel",
+  "idee": "Ein winziger Ruesseligel mit genau drei Nadeln.",
+  "vorn": "The newborn baby of this creature, much smaller and rounder, sitting on its bottom, facing left. Same berry pink fur, cream belly, violet feet, the same bendy long nose but shorter and soft, smooth dark silver grey rounded back shell. Exactly three long silver pins with one round shiny ball on each tip stand up from its back. Very big round shiny dark eye, tiny paws on the belly, small curious smile.",
+  "hinten": "",
+  "hoehe": 50,
+  "vorlage": "bilder/156_v_80.png"
+ }
+]

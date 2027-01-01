@@ -11,6 +11,8 @@ Alle Kreaturen, auch die neun Starter (Nr 1 bis 9, `entwurf_8.json`), werden gem
 
 **Blick ändern:** Mit `FLICKDATEI=datei.json python wolke.py KONTO flick ZAHL nr ...` ein Bild nachbessern lassen, dann `python augen.py auswahl.json ZIELZAHL`. Das übernimmt nur die Augen, Maul, Zähne und Beine bleiben Punkt für Punkt stehen. Erste Stufe süß, zweite frech, dritte ernst.
 
+**Parkwesen und Vorstufen aus dem Ei** (Nr 387 bis 399, `entwurf_9.json`): gemalt wie alle anderen. Damit man sie sieht, müssen ihre alten Handbilder aus: in `js/06e_park_bild.js` und `js/06e_kueken_bild.js` `const NEU = {}` setzen, in `06e_park_bild.js` dazu `IST = (nr) => !!NEU[WESEN[nr].name]`. Dann laufen sie mit dem gewöhnlichen Gang aus `06d_begleiter.js`. Räkel darf dabei nicht hüpfen, es hat eine Pfütze unter sich und soll treiben. Die kleinen Eigenarten im Stehen gibt es für die gemalten Bilder nicht.
+
 Nur was in `einbau.json` steht, ist im Spiel. Für alle anderen gilt die ältere Zeichnung.
 
 ## Ohne Konto auf dem eigenen Rechner
