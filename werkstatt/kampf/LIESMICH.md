@@ -17,7 +17,7 @@ Im Park passen die vorhandenen Bilder auch: pk_lagune wie kueste, pk_kristall wi
 
 ## Hallen, Städte und Innenräume
 
-**41 weitere Bilder, vom Besitzer noch nicht für das Spiel freigegeben.** Gleiche Größe, gleiche Maße. Sie gehen den Bildern der Gegend oben vor.
+**41 weitere Bilder, vom Besitzer für das Spiel freigegeben.** Gleiche Größe, gleiche Maße. Sie gehen den Bildern der Gegend oben vor.
 
 | Bild | Karten |
 |---|---|
